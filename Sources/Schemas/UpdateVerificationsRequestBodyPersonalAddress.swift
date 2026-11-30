@@ -18,6 +18,8 @@ public struct UpdateVerificationsRequestBodyPersonalAddress: Codable, Hashable, 
     public let personalAddress: UpdateVerificationsRequestBodyPersonalAddressPersonalAddress?
     /// Phone number of the person, with country code.
     public let phone: String?
+    /// When `true`, checks the `requested_information` answers and does not submit them. Each answered item in the response gets a `quote`. Other fields in the request are ignored.
+    public let quote: Bool?
     /// Answers to items in `requested_information`. Each entry pairs the item `id` with one answer payload matching its `type`.
     public let requestedInformation: [UpdateVerificationsRequestBodyPersonalAddressRequestedInformationItem]?
     /// The government-issued ID number of the person being verified — the individual for a KYC verification, or the business representative for a KYB verification — as appropriate for their country. Examples are a Social Security Number (SSN) in the US, or a Social Insurance Number in Canada.
@@ -35,6 +37,7 @@ public struct UpdateVerificationsRequestBodyPersonalAddress: Codable, Hashable, 
         lastName: String? = nil,
         personalAddress: UpdateVerificationsRequestBodyPersonalAddressPersonalAddress? = nil,
         phone: String? = nil,
+        quote: Bool? = nil,
         requestedInformation: [UpdateVerificationsRequestBodyPersonalAddressRequestedInformationItem]? = nil,
         taxIdentificationNumber: String? = nil,
         additionalProperties: [String: JSONValue] = .init()
@@ -48,6 +51,7 @@ public struct UpdateVerificationsRequestBodyPersonalAddress: Codable, Hashable, 
         self.lastName = lastName
         self.personalAddress = personalAddress
         self.phone = phone
+        self.quote = quote
         self.requestedInformation = requestedInformation
         self.taxIdentificationNumber = taxIdentificationNumber
         self.additionalProperties = additionalProperties
@@ -64,6 +68,7 @@ public struct UpdateVerificationsRequestBodyPersonalAddress: Codable, Hashable, 
         self.lastName = try container.decodeIfPresent(String.self, forKey: .lastName)
         self.personalAddress = try container.decodeIfPresent(UpdateVerificationsRequestBodyPersonalAddressPersonalAddress.self, forKey: .personalAddress)
         self.phone = try container.decodeIfPresent(String.self, forKey: .phone)
+        self.quote = try container.decodeIfPresent(Bool.self, forKey: .quote)
         self.requestedInformation = try container.decodeIfPresent([UpdateVerificationsRequestBodyPersonalAddressRequestedInformationItem].self, forKey: .requestedInformation)
         self.taxIdentificationNumber = try container.decodeIfPresent(String.self, forKey: .taxIdentificationNumber)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -81,6 +86,7 @@ public struct UpdateVerificationsRequestBodyPersonalAddress: Codable, Hashable, 
         try container.encodeIfPresent(self.lastName, forKey: .lastName)
         try container.encodeIfPresent(self.personalAddress, forKey: .personalAddress)
         try container.encodeIfPresent(self.phone, forKey: .phone)
+        try container.encodeIfPresent(self.quote, forKey: .quote)
         try container.encodeIfPresent(self.requestedInformation, forKey: .requestedInformation)
         try container.encodeIfPresent(self.taxIdentificationNumber, forKey: .taxIdentificationNumber)
     }
@@ -96,6 +102,7 @@ public struct UpdateVerificationsRequestBodyPersonalAddress: Codable, Hashable, 
         case lastName = "last_name"
         case personalAddress = "personal_address"
         case phone
+        case quote
         case requestedInformation = "requested_information"
         case taxIdentificationNumber = "tax_identification_number"
     }

@@ -28,6 +28,8 @@ public struct UpdateVerificationsRequestBodyBusinessAddress: Codable, Hashable, 
     public let phone: String?
     /// State or region where the business is incorporated. Sent to the verification provider and returned in the response; `requested_information` asks for it while it is still missing.
     public let placeOfIncorporation: String?
+    /// When `true`, checks the `requested_information` answers and does not submit them. Each answered item in the response gets a `quote`. Other fields in the request are ignored.
+    public let quote: Bool?
     /// Number the business was registered under in its place of incorporation, such as a state file number in the US or a Company Number in the UK. Sent to the verification provider and returned in the response; `requested_information` asks for it while it is still missing.
     public let registrationNumber: String?
     /// Answers to items in `requested_information`. Each entry pairs the item `id` with one answer payload matching its `type`.
@@ -51,6 +53,7 @@ public struct UpdateVerificationsRequestBodyBusinessAddress: Codable, Hashable, 
         owners: [UpdateVerificationsRequestBodyBusinessAddressOwnersItem]? = nil,
         phone: String? = nil,
         placeOfIncorporation: String? = nil,
+        quote: Bool? = nil,
         registrationNumber: String? = nil,
         requestedInformation: [UpdateVerificationsRequestBodyBusinessAddressRequestedInformationItem]? = nil,
         taxIdentificationNumber: String? = nil,
@@ -69,6 +72,7 @@ public struct UpdateVerificationsRequestBodyBusinessAddress: Codable, Hashable, 
         self.owners = owners
         self.phone = phone
         self.placeOfIncorporation = placeOfIncorporation
+        self.quote = quote
         self.registrationNumber = registrationNumber
         self.requestedInformation = requestedInformation
         self.taxIdentificationNumber = taxIdentificationNumber
@@ -90,6 +94,7 @@ public struct UpdateVerificationsRequestBodyBusinessAddress: Codable, Hashable, 
         self.owners = try container.decodeIfPresent([UpdateVerificationsRequestBodyBusinessAddressOwnersItem].self, forKey: .owners)
         self.phone = try container.decodeIfPresent(String.self, forKey: .phone)
         self.placeOfIncorporation = try container.decodeIfPresent(String.self, forKey: .placeOfIncorporation)
+        self.quote = try container.decodeIfPresent(Bool.self, forKey: .quote)
         self.registrationNumber = try container.decodeIfPresent(String.self, forKey: .registrationNumber)
         self.requestedInformation = try container.decodeIfPresent([UpdateVerificationsRequestBodyBusinessAddressRequestedInformationItem].self, forKey: .requestedInformation)
         self.taxIdentificationNumber = try container.decodeIfPresent(String.self, forKey: .taxIdentificationNumber)
@@ -112,6 +117,7 @@ public struct UpdateVerificationsRequestBodyBusinessAddress: Codable, Hashable, 
         try container.encodeIfPresent(self.owners, forKey: .owners)
         try container.encodeIfPresent(self.phone, forKey: .phone)
         try container.encodeIfPresent(self.placeOfIncorporation, forKey: .placeOfIncorporation)
+        try container.encodeIfPresent(self.quote, forKey: .quote)
         try container.encodeIfPresent(self.registrationNumber, forKey: .registrationNumber)
         try container.encodeIfPresent(self.requestedInformation, forKey: .requestedInformation)
         try container.encodeIfPresent(self.taxIdentificationNumber, forKey: .taxIdentificationNumber)
@@ -132,6 +138,7 @@ public struct UpdateVerificationsRequestBodyBusinessAddress: Codable, Hashable, 
         case owners
         case phone
         case placeOfIncorporation = "place_of_incorporation"
+        case quote
         case registrationNumber = "registration_number"
         case requestedInformation = "requested_information"
         case taxIdentificationNumber = "tax_identification_number"

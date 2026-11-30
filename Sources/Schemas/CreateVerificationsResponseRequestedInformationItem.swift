@@ -21,6 +21,8 @@ public struct CreateVerificationsResponseRequestedInformationItem: Codable, Hash
     public let optional: Bool?
     /// The values `value` may take on a `select` item. On an `id_document` item these are the ID types accepted, and the chosen one decides which `documents` slots to send. Absent when the item has no choice to make.
     public let options: [String]?
+    /// How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `quote` set to `true`.
+    public let quote: CreateVerificationsResponseRequestedInformationItemQuote?
     /// What is needed: a document name such as `bank_statement`, or a field key such as `ssn` or `identity_document`. Handle unrecognized values by `type`.
     public let requirement: String
     /// Optional native input format for a text response.
@@ -51,6 +53,7 @@ public struct CreateVerificationsResponseRequestedInformationItem: Codable, Hash
         label: String,
         optional: Bool? = nil,
         options: [String]? = nil,
+        quote: CreateVerificationsResponseRequestedInformationItemQuote? = nil,
         requirement: String,
         responseType: CreateVerificationsResponseRequestedInformationItemResponseType? = nil,
         selectionMode: CreateVerificationsResponseRequestedInformationItemSelectionMode? = nil,
@@ -71,6 +74,7 @@ public struct CreateVerificationsResponseRequestedInformationItem: Codable, Hash
         self.label = label
         self.optional = optional
         self.options = options
+        self.quote = quote
         self.requirement = requirement
         self.responseType = responseType
         self.selectionMode = selectionMode
@@ -94,6 +98,7 @@ public struct CreateVerificationsResponseRequestedInformationItem: Codable, Hash
         self.label = try container.decode(String.self, forKey: .label)
         self.optional = try container.decodeIfPresent(Bool.self, forKey: .optional)
         self.options = try container.decodeIfPresent([String].self, forKey: .options)
+        self.quote = try container.decodeIfPresent(CreateVerificationsResponseRequestedInformationItemQuote.self, forKey: .quote)
         self.requirement = try container.decode(String.self, forKey: .requirement)
         self.responseType = try container.decodeIfPresent(CreateVerificationsResponseRequestedInformationItemResponseType.self, forKey: .responseType)
         self.selectionMode = try container.decodeIfPresent(CreateVerificationsResponseRequestedInformationItemSelectionMode.self, forKey: .selectionMode)
@@ -118,6 +123,7 @@ public struct CreateVerificationsResponseRequestedInformationItem: Codable, Hash
         try container.encode(self.label, forKey: .label)
         try container.encodeIfPresent(self.optional, forKey: .optional)
         try container.encodeIfPresent(self.options, forKey: .options)
+        try container.encodeIfPresent(self.quote, forKey: .quote)
         try container.encode(self.requirement, forKey: .requirement)
         try container.encodeIfPresent(self.responseType, forKey: .responseType)
         try container.encodeIfPresent(self.selectionMode, forKey: .selectionMode)
@@ -140,6 +146,7 @@ public struct CreateVerificationsResponseRequestedInformationItem: Codable, Hash
         case label
         case optional
         case options
+        case quote
         case requirement
         case responseType = "response_type"
         case selectionMode = "selection_mode"

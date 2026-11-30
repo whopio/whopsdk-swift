@@ -79,6 +79,10 @@ import WhopSDK
                           "options": [
                             "sole_proprietorship"
                           ],
+                          "quote": {
+                            "approval_likelihood": "low",
+                            "description": "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director."
+                          },
                           "requirement": "bank_statement",
                           "supporting_documents": [
                             {
@@ -216,6 +220,10 @@ import WhopSDK
                             options: Optional([
                                 "sole_proprietorship"
                             ]),
+                            quote: Optional(ListVerificationsResponseDataItemRequestedInformationItemQuote(
+                                approvalLikelihood: ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood.low,
+                                description: "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director."
+                            )),
                             requirement: "bank_statement",
                             supportingDocuments: Optional([
                                 File(
@@ -404,6 +412,10 @@ import WhopSDK
                             "options",
                             "options"
                           ],
+                          "quote": {
+                            "approval_likelihood": "low",
+                            "description": "description"
+                          },
                           "requirement": "requirement",
                           "response_type": "yes_no",
                           "selection_mode": "single",
@@ -489,6 +501,10 @@ import WhopSDK
                             "options",
                             "options"
                           ],
+                          "quote": {
+                            "approval_likelihood": "low",
+                            "description": "description"
+                          },
                           "requirement": "requirement",
                           "response_type": "yes_no",
                           "selection_mode": "single",
@@ -688,6 +704,10 @@ import WhopSDK
                             "options",
                             "options"
                           ],
+                          "quote": {
+                            "approval_likelihood": "low",
+                            "description": "description"
+                          },
                           "requirement": "requirement",
                           "response_type": "yes_no",
                           "selection_mode": "single",
@@ -773,6 +793,10 @@ import WhopSDK
                             "options",
                             "options"
                           ],
+                          "quote": {
+                            "approval_likelihood": "low",
+                            "description": "description"
+                          },
                           "requirement": "requirement",
                           "response_type": "yes_no",
                           "selection_mode": "single",
@@ -990,6 +1014,10 @@ import WhopSDK
                                 "options",
                                 "options"
                             ]),
+                            quote: Optional(ListVerificationsResponseDataItemRequestedInformationItemQuote(
+                                approvalLikelihood: ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood.low,
+                                description: "description"
+                            )),
                             requirement: "requirement",
                             responseType: Optional(ListVerificationsResponseDataItemRequestedInformationItemResponseType.yesNo),
                             selectionMode: Optional(ListVerificationsResponseDataItemRequestedInformationItemSelectionMode.single),
@@ -1075,6 +1103,10 @@ import WhopSDK
                                 "options",
                                 "options"
                             ]),
+                            quote: Optional(ListVerificationsResponseDataItemRequestedInformationItemQuote(
+                                approvalLikelihood: ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood.low,
+                                description: "description"
+                            )),
                             requirement: "requirement",
                             responseType: Optional(ListVerificationsResponseDataItemRequestedInformationItemResponseType.yesNo),
                             selectionMode: Optional(ListVerificationsResponseDataItemRequestedInformationItemSelectionMode.single),
@@ -1274,6 +1306,10 @@ import WhopSDK
                                 "options",
                                 "options"
                             ]),
+                            quote: Optional(ListVerificationsResponseDataItemRequestedInformationItemQuote(
+                                approvalLikelihood: ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood.low,
+                                description: "description"
+                            )),
                             requirement: "requirement",
                             responseType: Optional(ListVerificationsResponseDataItemRequestedInformationItemResponseType.yesNo),
                             selectionMode: Optional(ListVerificationsResponseDataItemRequestedInformationItemSelectionMode.single),
@@ -1359,6 +1395,10 @@ import WhopSDK
                                 "options",
                                 "options"
                             ]),
+                            quote: Optional(ListVerificationsResponseDataItemRequestedInformationItemQuote(
+                                approvalLikelihood: ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood.low,
+                                description: "description"
+                            )),
                             requirement: "requirement",
                             responseType: Optional(ListVerificationsResponseDataItemRequestedInformationItemResponseType.yesNo),
                             selectionMode: Optional(ListVerificationsResponseDataItemRequestedInformationItemSelectionMode.single),
@@ -1531,6 +1571,10 @@ import WhopSDK
                       "options": [
                         "sole_proprietorship"
                       ],
+                      "quote": {
+                        "approval_likelihood": "low",
+                        "description": "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director."
+                      },
                       "requirement": "bank_statement",
                       "response_type": "yes_no",
                       "selection_mode": "single",
@@ -1672,6 +1716,10 @@ import WhopSDK
                     options: Optional([
                         "sole_proprietorship"
                     ]),
+                    quote: Optional(CreateVerificationsResponseRequestedInformationItemQuote(
+                        approvalLikelihood: CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood.low,
+                        description: "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director."
+                    )),
                     requirement: "bank_statement",
                     responseType: Optional(CreateVerificationsResponseRequestedInformationItemResponseType.yesNo),
                     selectionMode: Optional(CreateVerificationsResponseRequestedInformationItemSelectionMode.single),
@@ -1865,6 +1913,10 @@ import WhopSDK
                         "options",
                         "options"
                       ],
+                      "quote": {
+                        "approval_likelihood": "low",
+                        "description": "description"
+                      },
                       "requirement": "requirement",
                       "response_type": "yes_no",
                       "selection_mode": "single",
@@ -1958,6 +2010,10 @@ import WhopSDK
                         "options",
                         "options"
                       ],
+                      "quote": {
+                        "approval_likelihood": "low",
+                        "description": "description"
+                      },
                       "requirement": "requirement",
                       "response_type": "yes_no",
                       "selection_mode": "single",
@@ -2173,6 +2229,10 @@ import WhopSDK
                         "options",
                         "options"
                     ]),
+                    quote: Optional(CreateVerificationsResponseRequestedInformationItemQuote(
+                        approvalLikelihood: CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood.low,
+                        description: "description"
+                    )),
                     requirement: "requirement",
                     responseType: Optional(CreateVerificationsResponseRequestedInformationItemResponseType.yesNo),
                     selectionMode: Optional(CreateVerificationsResponseRequestedInformationItemSelectionMode.single),
@@ -2270,6 +2330,10 @@ import WhopSDK
                         "options",
                         "options"
                     ]),
+                    quote: Optional(CreateVerificationsResponseRequestedInformationItemQuote(
+                        approvalLikelihood: CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood.low,
+                        description: "description"
+                    )),
                     requirement: "requirement",
                     responseType: Optional(CreateVerificationsResponseRequestedInformationItemResponseType.yesNo),
                     selectionMode: Optional(CreateVerificationsResponseRequestedInformationItemSelectionMode.single),
@@ -2453,6 +2517,10 @@ import WhopSDK
                       "options": [
                         "sole_proprietorship"
                       ],
+                      "quote": {
+                        "approval_likelihood": "low",
+                        "description": "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director."
+                      },
                       "requirement": "bank_statement",
                       "response_type": "yes_no",
                       "selection_mode": "single",
@@ -2594,6 +2662,10 @@ import WhopSDK
                     options: Optional([
                         "sole_proprietorship"
                     ]),
+                    quote: Optional(RetrieveVerificationsResponseRequestedInformationItemQuote(
+                        approvalLikelihood: RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood.low,
+                        description: "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director."
+                    )),
                     requirement: "bank_statement",
                     responseType: Optional(RetrieveVerificationsResponseRequestedInformationItemResponseType.yesNo),
                     selectionMode: Optional(RetrieveVerificationsResponseRequestedInformationItemSelectionMode.single),
@@ -2783,6 +2855,10 @@ import WhopSDK
                         "options",
                         "options"
                       ],
+                      "quote": {
+                        "approval_likelihood": "low",
+                        "description": "description"
+                      },
                       "requirement": "requirement",
                       "response_type": "yes_no",
                       "selection_mode": "single",
@@ -2876,6 +2952,10 @@ import WhopSDK
                         "options",
                         "options"
                       ],
+                      "quote": {
+                        "approval_likelihood": "low",
+                        "description": "description"
+                      },
                       "requirement": "requirement",
                       "response_type": "yes_no",
                       "selection_mode": "single",
@@ -3091,6 +3171,10 @@ import WhopSDK
                         "options",
                         "options"
                     ]),
+                    quote: Optional(RetrieveVerificationsResponseRequestedInformationItemQuote(
+                        approvalLikelihood: RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood.low,
+                        description: "description"
+                    )),
                     requirement: "requirement",
                     responseType: Optional(RetrieveVerificationsResponseRequestedInformationItemResponseType.yesNo),
                     selectionMode: Optional(RetrieveVerificationsResponseRequestedInformationItemSelectionMode.single),
@@ -3188,6 +3272,10 @@ import WhopSDK
                         "options",
                         "options"
                     ]),
+                    quote: Optional(RetrieveVerificationsResponseRequestedInformationItemQuote(
+                        approvalLikelihood: RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood.low,
+                        description: "description"
+                    )),
                     requirement: "requirement",
                     responseType: Optional(RetrieveVerificationsResponseRequestedInformationItemResponseType.yesNo),
                     selectionMode: Optional(RetrieveVerificationsResponseRequestedInformationItemSelectionMode.single),
@@ -3367,6 +3455,10 @@ import WhopSDK
                       "options": [
                         "sole_proprietorship"
                       ],
+                      "quote": {
+                        "approval_likelihood": "low",
+                        "description": "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director."
+                      },
                       "requirement": "bank_statement",
                       "response_type": "yes_no",
                       "selection_mode": "single",
@@ -3508,6 +3600,10 @@ import WhopSDK
                     options: Optional([
                         "sole_proprietorship"
                     ]),
+                    quote: Optional(UpdateVerificationsResponseRequestedInformationItemQuote(
+                        approvalLikelihood: UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood.low,
+                        description: "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director."
+                    )),
                     requirement: "bank_statement",
                     responseType: Optional(UpdateVerificationsResponseRequestedInformationItemResponseType.yesNo),
                     selectionMode: Optional(UpdateVerificationsResponseRequestedInformationItemSelectionMode.single),
@@ -3702,6 +3798,10 @@ import WhopSDK
                         "options",
                         "options"
                       ],
+                      "quote": {
+                        "approval_likelihood": "low",
+                        "description": "description"
+                      },
                       "requirement": "requirement",
                       "response_type": "yes_no",
                       "selection_mode": "single",
@@ -3795,6 +3895,10 @@ import WhopSDK
                         "options",
                         "options"
                       ],
+                      "quote": {
+                        "approval_likelihood": "low",
+                        "description": "description"
+                      },
                       "requirement": "requirement",
                       "response_type": "yes_no",
                       "selection_mode": "single",
@@ -4010,6 +4114,10 @@ import WhopSDK
                         "options",
                         "options"
                     ]),
+                    quote: Optional(UpdateVerificationsResponseRequestedInformationItemQuote(
+                        approvalLikelihood: UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood.low,
+                        description: "description"
+                    )),
                     requirement: "requirement",
                     responseType: Optional(UpdateVerificationsResponseRequestedInformationItemResponseType.yesNo),
                     selectionMode: Optional(UpdateVerificationsResponseRequestedInformationItemSelectionMode.single),
@@ -4107,6 +4215,10 @@ import WhopSDK
                         "options",
                         "options"
                     ]),
+                    quote: Optional(UpdateVerificationsResponseRequestedInformationItemQuote(
+                        approvalLikelihood: UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood.low,
+                        description: "description"
+                    )),
                     requirement: "requirement",
                     responseType: Optional(UpdateVerificationsResponseRequestedInformationItemResponseType.yesNo),
                     selectionMode: Optional(UpdateVerificationsResponseRequestedInformationItemSelectionMode.single),
