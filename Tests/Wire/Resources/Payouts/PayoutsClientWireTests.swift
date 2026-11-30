@@ -27,6 +27,15 @@ import WhopSDK
                       "failure": {
                         "code": "beneficiary_name_mismatch",
                         "funds_returned_at": null,
+                        "limit": {
+                          "amount": {
+                            "amount": "-1234.56",
+                            "currency": "usd",
+                            "decimals": 2,
+                            "display_decimals": 2
+                          },
+                          "type": "amount"
+                        },
                         "message": null,
                         "next_step": null
                       },
@@ -93,6 +102,19 @@ import WhopSDK
                     failure: Nullable<ListPayoutsResponseDataItemFailure>.value(ListPayoutsResponseDataItemFailure(
                         code: Nullable<String>.value("beneficiary_name_mismatch"),
                         fundsReturnedAt: .null,
+                        limit: Nullable<PayoutFailureLimit>.value(PayoutFailureLimit.amount(
+                            .init(
+                                amount: Money(
+                                    amount: "-1234.56",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    displayDecimals: 2
+                                ),
+                                additionalProperties: [
+                                    "type": JSONValue.string("amount")
+                                ]
+                            )
+                        )),
                         message: .null,
                         nextStep: .null
                     )),
@@ -160,6 +182,15 @@ import WhopSDK
                       "failure": {
                         "code": "code",
                         "funds_returned_at": "2024-01-15T09:30:00Z",
+                        "limit": {
+                          "type": "amount",
+                          "amount": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          }
+                        },
                         "message": "message",
                         "next_step": "update_payout_method"
                       },
@@ -208,6 +239,15 @@ import WhopSDK
                       "failure": {
                         "code": "code",
                         "funds_returned_at": "2024-01-15T09:30:00Z",
+                        "limit": {
+                          "type": "amount",
+                          "amount": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          }
+                        },
                         "message": "message",
                         "next_step": "update_payout_method"
                       },
@@ -274,6 +314,19 @@ import WhopSDK
                     failure: Nullable<ListPayoutsResponseDataItemFailure>.value(ListPayoutsResponseDataItemFailure(
                         code: Nullable<String>.value("code"),
                         fundsReturnedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                        limit: Nullable<PayoutFailureLimit>.value(PayoutFailureLimit.amount(
+                            .init(
+                                amount: Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                ),
+                                additionalProperties: [
+                                    "type": JSONValue.string("amount")
+                                ]
+                            )
+                        )),
                         message: Nullable<String>.value("message"),
                         nextStep: Nullable<ListPayoutsResponseDataItemFailureNextStep>.value(ListPayoutsResponseDataItemFailureNextStep.updatePayoutMethod)
                     )),
@@ -322,6 +375,19 @@ import WhopSDK
                     failure: Nullable<ListPayoutsResponseDataItemFailure>.value(ListPayoutsResponseDataItemFailure(
                         code: Nullable<String>.value("code"),
                         fundsReturnedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                        limit: Nullable<PayoutFailureLimit>.value(PayoutFailureLimit.amount(
+                            .init(
+                                amount: Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                ),
+                                additionalProperties: [
+                                    "type": JSONValue.string("amount")
+                                ]
+                            )
+                        )),
                         message: Nullable<String>.value("message"),
                         nextStep: Nullable<ListPayoutsResponseDataItemFailureNextStep>.value(ListPayoutsResponseDataItemFailureNextStep.updatePayoutMethod)
                     )),
@@ -387,6 +453,15 @@ import WhopSDK
                   "failure": {
                     "code": "beneficiary_name_mismatch",
                     "funds_returned_at": "2024-01-15T09:30:00Z",
+                    "limit": {
+                      "amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "type": "amount"
+                    },
                     "message": "message",
                     "next_step": "update_payout_method"
                   },
@@ -443,6 +518,19 @@ import WhopSDK
             failure: Nullable<CreatePayoutsResponseFailure>.value(CreatePayoutsResponseFailure(
                 code: Nullable<String>.value("beneficiary_name_mismatch"),
                 fundsReturnedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                limit: Nullable<PayoutFailureLimit>.value(PayoutFailureLimit.amount(
+                    .init(
+                        amount: Money(
+                            amount: "-1234.56",
+                            currency: "usd",
+                            decimals: 2,
+                            displayDecimals: 2
+                        ),
+                        additionalProperties: [
+                            "type": JSONValue.string("amount")
+                        ]
+                    )
+                )),
                 message: Nullable<String>.value("message"),
                 nextStep: Nullable<CreatePayoutsResponseFailureNextStep>.value(CreatePayoutsResponseFailureNextStep.updatePayoutMethod)
             )),
@@ -507,6 +595,15 @@ import WhopSDK
                   "failure": {
                     "code": "code",
                     "funds_returned_at": "2024-01-15T09:30:00Z",
+                    "limit": {
+                      "type": "amount",
+                      "amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      }
+                    },
                     "message": "message",
                     "next_step": "update_payout_method"
                   },
@@ -563,6 +660,19 @@ import WhopSDK
             failure: Nullable<CreatePayoutsResponseFailure>.value(CreatePayoutsResponseFailure(
                 code: Nullable<String>.value("code"),
                 fundsReturnedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                limit: Nullable<PayoutFailureLimit>.value(PayoutFailureLimit.amount(
+                    .init(
+                        amount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        ),
+                        additionalProperties: [
+                            "type": JSONValue.string("amount")
+                        ]
+                    )
+                )),
                 message: Nullable<String>.value("message"),
                 nextStep: Nullable<CreatePayoutsResponseFailureNextStep>.value(CreatePayoutsResponseFailureNextStep.updatePayoutMethod)
             )),
@@ -961,6 +1071,15 @@ import WhopSDK
                   "failure": {
                     "code": "beneficiary_name_mismatch",
                     "funds_returned_at": "2024-01-15T09:30:00Z",
+                    "limit": {
+                      "amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "type": "amount"
+                    },
                     "message": "message",
                     "next_step": "update_payout_method"
                   },
@@ -1030,6 +1149,19 @@ import WhopSDK
             failure: Nullable<RetrievePayoutsResponseFailure>.value(RetrievePayoutsResponseFailure(
                 code: Nullable<String>.value("beneficiary_name_mismatch"),
                 fundsReturnedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                limit: Nullable<PayoutFailureLimit>.value(PayoutFailureLimit.amount(
+                    .init(
+                        amount: Money(
+                            amount: "-1234.56",
+                            currency: "usd",
+                            decimals: 2,
+                            displayDecimals: 2
+                        ),
+                        additionalProperties: [
+                            "type": JSONValue.string("amount")
+                        ]
+                    )
+                )),
                 message: Nullable<String>.value("message"),
                 nextStep: Nullable<RetrievePayoutsResponseFailureNextStep>.value(RetrievePayoutsResponseFailureNextStep.updatePayoutMethod)
             )),
@@ -1103,6 +1235,15 @@ import WhopSDK
                   "failure": {
                     "code": "code",
                     "funds_returned_at": "2024-01-15T09:30:00Z",
+                    "limit": {
+                      "type": "amount",
+                      "amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      }
+                    },
                     "message": "message",
                     "next_step": "update_payout_method"
                   },
@@ -1179,6 +1320,19 @@ import WhopSDK
             failure: Nullable<RetrievePayoutsResponseFailure>.value(RetrievePayoutsResponseFailure(
                 code: Nullable<String>.value("code"),
                 fundsReturnedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                limit: Nullable<PayoutFailureLimit>.value(PayoutFailureLimit.amount(
+                    .init(
+                        amount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        ),
+                        additionalProperties: [
+                            "type": JSONValue.string("amount")
+                        ]
+                    )
+                )),
                 message: Nullable<String>.value("message"),
                 nextStep: Nullable<RetrievePayoutsResponseFailureNextStep>.value(RetrievePayoutsResponseFailureNextStep.updatePayoutMethod)
             )),
@@ -1257,6 +1411,15 @@ import WhopSDK
                   "failure": {
                     "code": "beneficiary_name_mismatch",
                     "funds_returned_at": "2024-01-15T09:30:00Z",
+                    "limit": {
+                      "amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "type": "amount"
+                    },
                     "message": "Canceled by the account owner",
                     "next_step": "update_payout_method"
                   },
@@ -1313,6 +1476,19 @@ import WhopSDK
             failure: Nullable<CancelPayoutsResponseFailure>.value(CancelPayoutsResponseFailure(
                 code: Nullable<String>.value("beneficiary_name_mismatch"),
                 fundsReturnedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                limit: Nullable<PayoutFailureLimit>.value(PayoutFailureLimit.amount(
+                    .init(
+                        amount: Money(
+                            amount: "-1234.56",
+                            currency: "usd",
+                            decimals: 2,
+                            displayDecimals: 2
+                        ),
+                        additionalProperties: [
+                            "type": JSONValue.string("amount")
+                        ]
+                    )
+                )),
                 message: Nullable<String>.value("Canceled by the account owner"),
                 nextStep: Nullable<CancelPayoutsResponseFailureNextStep>.value(CancelPayoutsResponseFailureNextStep.updatePayoutMethod)
             )),
@@ -1373,6 +1549,15 @@ import WhopSDK
                   "failure": {
                     "code": "code",
                     "funds_returned_at": "2024-01-15T09:30:00Z",
+                    "limit": {
+                      "type": "amount",
+                      "amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      }
+                    },
                     "message": "message",
                     "next_step": "update_payout_method"
                   },
@@ -1429,6 +1614,19 @@ import WhopSDK
             failure: Nullable<CancelPayoutsResponseFailure>.value(CancelPayoutsResponseFailure(
                 code: Nullable<String>.value("code"),
                 fundsReturnedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                limit: Nullable<PayoutFailureLimit>.value(PayoutFailureLimit.amount(
+                    .init(
+                        amount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        ),
+                        additionalProperties: [
+                            "type": JSONValue.string("amount")
+                        ]
+                    )
+                )),
                 message: Nullable<String>.value("message"),
                 nextStep: Nullable<CancelPayoutsResponseFailureNextStep>.value(CancelPayoutsResponseFailureNextStep.updatePayoutMethod)
             )),

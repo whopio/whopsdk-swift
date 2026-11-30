@@ -2631,6 +2631,9 @@ Sources/Schemas/PayoutAccountBusinessRepresentative.swift
 Sources/Schemas/PayoutAccountCalculatedStatuses.swift
 Sources/Schemas/PayoutAccountLatestVerification.swift
 Sources/Schemas/PayoutDestinationCategory.swift
+Sources/Schemas/PayoutFailureLimit.swift
+Sources/Schemas/PayoutFailureLimitAmount.swift
+Sources/Schemas/PayoutFailureLimitCount.swift
 Sources/Schemas/PayoutMethod.swift
 Sources/Schemas/PayoutMethodCompany.swift
 Sources/Schemas/PayoutMethodDestination.swift
