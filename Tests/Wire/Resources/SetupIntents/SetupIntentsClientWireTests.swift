@@ -33,7 +33,14 @@ import WhopSDK
                           "last4": "4242",
                           "network_transaction_id": "016153570198200"
                         },
-                        "crypto": null,
+                        "crypto": {
+                          "deposit_address": null,
+                          "network": null,
+                          "sender_address": null,
+                          "token": "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
+                          "token_amount": null,
+                          "transaction_hash": null
+                        },
                         "display_name": "Visa •••• 4242",
                         "icons": {
                           "card": {
@@ -130,7 +137,14 @@ import WhopSDK
                             last4: Nullable<String>.value("4242"),
                             networkTransactionId: Nullable<String>.value("016153570198200")
                         )),
-                        crypto: .null,
+                        crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                            depositAddress: .null,
+                            network: .null,
+                            senderAddress: .null,
+                            token: Nullable<String>.value("eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx"),
+                            tokenAmount: .null,
+                            transactionHash: .null
+                        )),
                         displayName: "Visa •••• 4242",
                         icons: PaymentMethodIcons(
                             card: PaymentMethodIconVariants(
@@ -231,6 +245,11 @@ import WhopSDK
                           "network_transaction_id": "network_transaction_id"
                         },
                         "crypto": {
+                          "deposit_address": "deposit_address",
+                          "network": "network",
+                          "sender_address": "sender_address",
+                          "token": "token",
+                          "token_amount": "token_amount",
                           "transaction_hash": "transaction_hash"
                         },
                         "display_name": "display_name",
@@ -317,6 +336,11 @@ import WhopSDK
                           "network_transaction_id": "network_transaction_id"
                         },
                         "crypto": {
+                          "deposit_address": "deposit_address",
+                          "network": "network",
+                          "sender_address": "sender_address",
+                          "token": "token",
+                          "token_amount": "token_amount",
                           "transaction_hash": "transaction_hash"
                         },
                         "display_name": "display_name",
@@ -423,6 +447,11 @@ import WhopSDK
                             networkTransactionId: Nullable<String>.value("network_transaction_id")
                         )),
                         crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                            depositAddress: Nullable<String>.value("deposit_address"),
+                            network: Nullable<String>.value("network"),
+                            senderAddress: Nullable<String>.value("sender_address"),
+                            token: Nullable<String>.value("token"),
+                            tokenAmount: Nullable<String>.value("token_amount"),
                             transactionHash: Nullable<String>.value("transaction_hash")
                         )),
                         displayName: "display_name",
@@ -511,6 +540,11 @@ import WhopSDK
                             networkTransactionId: Nullable<String>.value("network_transaction_id")
                         )),
                         crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                            depositAddress: Nullable<String>.value("deposit_address"),
+                            network: Nullable<String>.value("network"),
+                            senderAddress: Nullable<String>.value("sender_address"),
+                            token: Nullable<String>.value("token"),
+                            tokenAmount: Nullable<String>.value("token_amount"),
                             transactionHash: Nullable<String>.value("transaction_hash")
                         )),
                         displayName: "display_name",
@@ -612,6 +646,11 @@ import WhopSDK
                       "network_transaction_id": "016153570198200"
                     },
                     "crypto": {
+                      "deposit_address": "deposit_address",
+                      "network": "network",
+                      "sender_address": "sender_address",
+                      "token": "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
+                      "token_amount": "token_amount",
                       "transaction_hash": "transaction_hash"
                     },
                     "display_name": "Visa •••• 4242",
@@ -701,6 +740,11 @@ import WhopSDK
                     networkTransactionId: Nullable<String>.value("016153570198200")
                 )),
                 crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                    depositAddress: Nullable<String>.value("deposit_address"),
+                    network: Nullable<String>.value("network"),
+                    senderAddress: Nullable<String>.value("sender_address"),
+                    token: Nullable<String>.value("eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx"),
+                    tokenAmount: Nullable<String>.value("token_amount"),
                     transactionHash: Nullable<String>.value("transaction_hash")
                 )),
                 displayName: "Visa •••• 4242",
@@ -796,6 +840,11 @@ import WhopSDK
                       "network_transaction_id": "network_transaction_id"
                     },
                     "crypto": {
+                      "deposit_address": "deposit_address",
+                      "network": "network",
+                      "sender_address": "sender_address",
+                      "token": "token",
+                      "token_amount": "token_amount",
                       "transaction_hash": "transaction_hash"
                     },
                     "display_name": "display_name",
@@ -892,6 +941,11 @@ import WhopSDK
                     networkTransactionId: Nullable<String>.value("network_transaction_id")
                 )),
                 crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                    depositAddress: Nullable<String>.value("deposit_address"),
+                    network: Nullable<String>.value("network"),
+                    senderAddress: Nullable<String>.value("sender_address"),
+                    token: Nullable<String>.value("token"),
+                    tokenAmount: Nullable<String>.value("token_amount"),
                     transactionHash: Nullable<String>.value("transaction_hash")
                 )),
                 displayName: "display_name",
@@ -988,6 +1042,11 @@ import WhopSDK
                       "network_transaction_id": "016153570198200"
                     },
                     "crypto": {
+                      "deposit_address": "deposit_address",
+                      "network": "network",
+                      "sender_address": "sender_address",
+                      "token": "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
+                      "token_amount": "token_amount",
                       "transaction_hash": "transaction_hash"
                     },
                     "display_name": "Visa •••• 4242",
@@ -1077,6 +1136,11 @@ import WhopSDK
                     networkTransactionId: Nullable<String>.value("016153570198200")
                 )),
                 crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                    depositAddress: Nullable<String>.value("deposit_address"),
+                    network: Nullable<String>.value("network"),
+                    senderAddress: Nullable<String>.value("sender_address"),
+                    token: Nullable<String>.value("eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx"),
+                    tokenAmount: Nullable<String>.value("token_amount"),
                     transactionHash: Nullable<String>.value("transaction_hash")
                 )),
                 displayName: "Visa •••• 4242",
@@ -1172,6 +1236,11 @@ import WhopSDK
                       "network_transaction_id": "network_transaction_id"
                     },
                     "crypto": {
+                      "deposit_address": "deposit_address",
+                      "network": "network",
+                      "sender_address": "sender_address",
+                      "token": "token",
+                      "token_amount": "token_amount",
                       "transaction_hash": "transaction_hash"
                     },
                     "display_name": "display_name",
@@ -1268,6 +1337,11 @@ import WhopSDK
                     networkTransactionId: Nullable<String>.value("network_transaction_id")
                 )),
                 crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                    depositAddress: Nullable<String>.value("deposit_address"),
+                    network: Nullable<String>.value("network"),
+                    senderAddress: Nullable<String>.value("sender_address"),
+                    token: Nullable<String>.value("token"),
+                    tokenAmount: Nullable<String>.value("token_amount"),
                     transactionHash: Nullable<String>.value("transaction_hash")
                 )),
                 displayName: "display_name",
