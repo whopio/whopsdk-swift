@@ -2748,6 +2748,7 @@ import WhopSDK
                         "params": {
                           "params": "params"
                         },
+                        "sample_size": 1,
                         "statistically_significant": true,
                         "value": 1.1
                       },
@@ -2774,6 +2775,7 @@ import WhopSDK
                         "params": {
                           "params": "params"
                         },
+                        "sample_size": 1,
                         "statistically_significant": true,
                         "value": 1.1
                       },
@@ -2821,6 +2823,7 @@ import WhopSDK
                         params: Optional(Nullable<[String: Nullable<String>]>.value([
                             "params": Nullable<String>.value("params")
                         ])),
+                        sampleSize: Optional(Nullable<Int>.value(1)),
                         statisticallySignificant: Optional(Nullable<Bool>.value(true)),
                         value: Nullable<Double>.value(1.1)
                     ),
@@ -2847,6 +2850,7 @@ import WhopSDK
                         params: Optional(Nullable<[String: Nullable<String>]>.value([
                             "params": Nullable<String>.value("params")
                         ])),
+                        sampleSize: Optional(Nullable<Int>.value(1)),
                         statisticallySignificant: Optional(Nullable<Bool>.value(true)),
                         value: Nullable<Double>.value(1.1)
                     ),

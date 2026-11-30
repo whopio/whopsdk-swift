@@ -11,6 +11,8 @@ public struct ExperimentArmResults: Codable, Hashable, Sendable {
     public let liftUnit: Nullable<Double>?
     /// This arm's own parameters where they differ from the reading's. `null` when they do not.
     public let params: Nullable<[String: Nullable<String>]>?
+    /// How many entered the measure on this arm, such as the visitors shown this version for a funnel. `null` when the measure has no such count.
+    public let sampleSize: Nullable<Int>?
     /// Whether `lift_confidence_interval` excludes zero, so the lift is unlikely to be noise. `false` while the interval is unknown. `null` on the control.
     public let statisticallySignificant: Nullable<Bool>?
     /// The measure on this arm, in the reading's unit. `null` when unknown.
@@ -24,6 +26,7 @@ public struct ExperimentArmResults: Codable, Hashable, Sendable {
         liftPercentage: Nullable<Double>? = nil,
         liftUnit: Nullable<Double>? = nil,
         params: Nullable<[String: Nullable<String>]>? = nil,
+        sampleSize: Nullable<Int>? = nil,
         statisticallySignificant: Nullable<Bool>? = nil,
         value: Nullable<Double>,
         additionalProperties: [String: JSONValue] = .init()
@@ -33,6 +36,7 @@ public struct ExperimentArmResults: Codable, Hashable, Sendable {
         self.liftPercentage = liftPercentage
         self.liftUnit = liftUnit
         self.params = params
+        self.sampleSize = sampleSize
         self.statisticallySignificant = statisticallySignificant
         self.value = value
         self.additionalProperties = additionalProperties
@@ -45,6 +49,7 @@ public struct ExperimentArmResults: Codable, Hashable, Sendable {
         self.liftPercentage = try container.decodeNullableIfPresent(Double.self, forKey: .liftPercentage)
         self.liftUnit = try container.decodeNullableIfPresent(Double.self, forKey: .liftUnit)
         self.params = try container.decodeNullableIfPresent([String: Nullable<String>].self, forKey: .params)
+        self.sampleSize = try container.decodeNullableIfPresent(Int.self, forKey: .sampleSize)
         self.statisticallySignificant = try container.decodeNullableIfPresent(Bool.self, forKey: .statisticallySignificant)
         self.value = try container.decode(Nullable<Double>.self, forKey: .value)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -58,6 +63,7 @@ public struct ExperimentArmResults: Codable, Hashable, Sendable {
         try container.encodeNullableIfPresent(self.liftPercentage, forKey: .liftPercentage)
         try container.encodeNullableIfPresent(self.liftUnit, forKey: .liftUnit)
         try container.encodeNullableIfPresent(self.params, forKey: .params)
+        try container.encodeNullableIfPresent(self.sampleSize, forKey: .sampleSize)
         try container.encodeNullableIfPresent(self.statisticallySignificant, forKey: .statisticallySignificant)
         try container.encode(self.value, forKey: .value)
     }
@@ -69,6 +75,7 @@ public struct ExperimentArmResults: Codable, Hashable, Sendable {
         case liftPercentage = "lift_percentage"
         case liftUnit = "lift_unit"
         case params
+        case sampleSize = "sample_size"
         case statisticallySignificant = "statistically_significant"
         case value
     }
