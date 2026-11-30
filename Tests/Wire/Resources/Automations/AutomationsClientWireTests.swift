@@ -16,7 +16,7 @@ import WhopSDK
                       "created_at": "2026-01-01T12:00:00.000Z",
                       "created_by_actor": {
                         "id": "biz_xxxxxxxxxxxxxx",
-                        "object": "user"
+                        "resource_type": "user"
                       },
                       "draft_version": 2,
                       "has_unpublished_changes": false,
@@ -25,7 +25,7 @@ import WhopSDK
                       "published_at": "2026-01-01T12:00:00.000Z",
                       "published_by_actor": {
                         "id": "biz_xxxxxxxxxxxxxx",
-                        "object": "user"
+                        "resource_type": "user"
                       },
                       "published_version": 1,
                       "secret_names": [
@@ -60,7 +60,7 @@ import WhopSDK
                     createdAt: "2026-01-01T12:00:00.000Z",
                     createdByActor: AutomationActor(
                         id: "biz_xxxxxxxxxxxxxx",
-                        object: AutomationActorObject.user
+                        resourceType: AutomationActorResourceType.user
                     ),
                     draftVersion: 2,
                     hasUnpublishedChanges: false,
@@ -69,7 +69,7 @@ import WhopSDK
                     publishedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                     publishedByActor: Nullable<AutomationActor>.value(AutomationActor(
                         id: "biz_xxxxxxxxxxxxxx",
-                        object: AutomationActorObject.user
+                        resourceType: AutomationActorResourceType.user
                     )),
                     publishedVersion: Nullable<Int>.value(1),
                     secretNames: [
@@ -105,7 +105,7 @@ import WhopSDK
                       "created_at": "created_at",
                       "created_by_actor": {
                         "id": "id",
-                        "object": "user"
+                        "resource_type": "user"
                       },
                       "draft_version": 1,
                       "has_unpublished_changes": true,
@@ -114,7 +114,7 @@ import WhopSDK
                       "published_at": "published_at",
                       "published_by_actor": {
                         "id": "id",
-                        "object": "user"
+                        "resource_type": "user"
                       },
                       "published_version": 1,
                       "secret_names": [
@@ -132,7 +132,7 @@ import WhopSDK
                       "created_at": "created_at",
                       "created_by_actor": {
                         "id": "id",
-                        "object": "user"
+                        "resource_type": "user"
                       },
                       "draft_version": 1,
                       "has_unpublished_changes": true,
@@ -141,7 +141,7 @@ import WhopSDK
                       "published_at": "published_at",
                       "published_by_actor": {
                         "id": "id",
-                        "object": "user"
+                        "resource_type": "user"
                       },
                       "published_version": 1,
                       "secret_names": [
@@ -177,7 +177,7 @@ import WhopSDK
                     createdAt: "created_at",
                     createdByActor: AutomationActor(
                         id: "id",
-                        object: AutomationActorObject.user
+                        resourceType: AutomationActorResourceType.user
                     ),
                     draftVersion: 1,
                     hasUnpublishedChanges: true,
@@ -186,7 +186,7 @@ import WhopSDK
                     publishedAt: Nullable<String>.value("published_at"),
                     publishedByActor: Nullable<AutomationActor>.value(AutomationActor(
                         id: "id",
-                        object: AutomationActorObject.user
+                        resourceType: AutomationActorResourceType.user
                     )),
                     publishedVersion: Nullable<Int>.value(1),
                     secretNames: [
@@ -204,7 +204,7 @@ import WhopSDK
                     createdAt: "created_at",
                     createdByActor: AutomationActor(
                         id: "id",
-                        object: AutomationActorObject.user
+                        resourceType: AutomationActorResourceType.user
                     ),
                     draftVersion: 1,
                     hasUnpublishedChanges: true,
@@ -213,7 +213,7 @@ import WhopSDK
                     publishedAt: Nullable<String>.value("published_at"),
                     publishedByActor: Nullable<AutomationActor>.value(AutomationActor(
                         id: "id",
-                        object: AutomationActorObject.user
+                        resourceType: AutomationActorResourceType.user
                     )),
                     publishedVersion: Nullable<Int>.value(1),
                     secretNames: [
@@ -248,7 +248,7 @@ import WhopSDK
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "created_by_actor": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "object": "user"
+                    "resource_type": "user"
                   },
                   "draft_version": 2,
                   "has_unpublished_changes": false,
@@ -257,7 +257,7 @@ import WhopSDK
                   "published_at": "2026-01-01T12:00:00.000Z",
                   "published_by_actor": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "object": "user"
+                    "resource_type": "user"
                   },
                   "published_version": 1,
                   "secret_names": [
@@ -282,7 +282,7 @@ import WhopSDK
             createdAt: "2026-01-01T12:00:00.000Z",
             createdByActor: AutomationActor(
                 id: "biz_xxxxxxxxxxxxxx",
-                object: AutomationActorObject.user
+                resourceType: AutomationActorResourceType.user
             ),
             draftVersion: 2,
             hasUnpublishedChanges: false,
@@ -291,7 +291,7 @@ import WhopSDK
             publishedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             publishedByActor: Nullable<AutomationActor>.value(AutomationActor(
                 id: "biz_xxxxxxxxxxxxxx",
-                object: AutomationActorObject.user
+                resourceType: AutomationActorResourceType.user
             )),
             publishedVersion: Nullable<Int>.value(1),
             secretNames: [
@@ -320,7 +320,7 @@ import WhopSDK
                   "created_at": "created_at",
                   "created_by_actor": {
                     "id": "id",
-                    "object": "user"
+                    "resource_type": "user"
                   },
                   "draft_version": 1,
                   "has_unpublished_changes": true,
@@ -329,7 +329,7 @@ import WhopSDK
                   "published_at": "published_at",
                   "published_by_actor": {
                     "id": "id",
-                    "object": "user"
+                    "resource_type": "user"
                   },
                   "published_version": 1,
                   "secret_names": [
@@ -355,7 +355,7 @@ import WhopSDK
             createdAt: "created_at",
             createdByActor: AutomationActor(
                 id: "id",
-                object: AutomationActorObject.user
+                resourceType: AutomationActorResourceType.user
             ),
             draftVersion: 1,
             hasUnpublishedChanges: true,
@@ -364,7 +364,7 @@ import WhopSDK
             publishedAt: Nullable<String>.value("published_at"),
             publishedByActor: Nullable<AutomationActor>.value(AutomationActor(
                 id: "id",
-                object: AutomationActorObject.user
+                resourceType: AutomationActorResourceType.user
             )),
             publishedVersion: Nullable<Int>.value(1),
             secretNames: [
@@ -394,7 +394,7 @@ import WhopSDK
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "created_by_actor": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "object": "user"
+                    "resource_type": "user"
                   },
                   "draft_version": 2,
                   "has_unpublished_changes": false,
@@ -403,7 +403,7 @@ import WhopSDK
                   "published_at": "2026-01-01T12:00:00.000Z",
                   "published_by_actor": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "object": "user"
+                    "resource_type": "user"
                   },
                   "published_version": 1,
                   "secret_names": [
@@ -428,7 +428,7 @@ import WhopSDK
             createdAt: "2026-01-01T12:00:00.000Z",
             createdByActor: AutomationActor(
                 id: "biz_xxxxxxxxxxxxxx",
-                object: AutomationActorObject.user
+                resourceType: AutomationActorResourceType.user
             ),
             draftVersion: 2,
             hasUnpublishedChanges: false,
@@ -437,7 +437,7 @@ import WhopSDK
             publishedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             publishedByActor: Nullable<AutomationActor>.value(AutomationActor(
                 id: "biz_xxxxxxxxxxxxxx",
-                object: AutomationActorObject.user
+                resourceType: AutomationActorResourceType.user
             )),
             publishedVersion: Nullable<Int>.value(1),
             secretNames: [
@@ -466,7 +466,7 @@ import WhopSDK
                   "created_at": "created_at",
                   "created_by_actor": {
                     "id": "id",
-                    "object": "user"
+                    "resource_type": "user"
                   },
                   "draft_version": 1,
                   "has_unpublished_changes": true,
@@ -475,7 +475,7 @@ import WhopSDK
                   "published_at": "published_at",
                   "published_by_actor": {
                     "id": "id",
-                    "object": "user"
+                    "resource_type": "user"
                   },
                   "published_version": 1,
                   "secret_names": [
@@ -501,7 +501,7 @@ import WhopSDK
             createdAt: "created_at",
             createdByActor: AutomationActor(
                 id: "id",
-                object: AutomationActorObject.user
+                resourceType: AutomationActorResourceType.user
             ),
             draftVersion: 1,
             hasUnpublishedChanges: true,
@@ -510,7 +510,7 @@ import WhopSDK
             publishedAt: Nullable<String>.value("published_at"),
             publishedByActor: Nullable<AutomationActor>.value(AutomationActor(
                 id: "id",
-                object: AutomationActorObject.user
+                resourceType: AutomationActorResourceType.user
             )),
             publishedVersion: Nullable<Int>.value(1),
             secretNames: [
@@ -540,7 +540,7 @@ import WhopSDK
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "created_by_actor": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "object": "user"
+                    "resource_type": "user"
                   },
                   "draft_version": 2,
                   "has_unpublished_changes": false,
@@ -549,7 +549,7 @@ import WhopSDK
                   "published_at": "2026-01-01T12:00:00.000Z",
                   "published_by_actor": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "object": "user"
+                    "resource_type": "user"
                   },
                   "published_version": 1,
                   "secret_names": [
@@ -574,7 +574,7 @@ import WhopSDK
             createdAt: "2026-01-01T12:00:00.000Z",
             createdByActor: AutomationActor(
                 id: "biz_xxxxxxxxxxxxxx",
-                object: AutomationActorObject.user
+                resourceType: AutomationActorResourceType.user
             ),
             draftVersion: 2,
             hasUnpublishedChanges: false,
@@ -583,7 +583,7 @@ import WhopSDK
             publishedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             publishedByActor: Nullable<AutomationActor>.value(AutomationActor(
                 id: "biz_xxxxxxxxxxxxxx",
-                object: AutomationActorObject.user
+                resourceType: AutomationActorResourceType.user
             )),
             publishedVersion: Nullable<Int>.value(1),
             secretNames: [
@@ -612,7 +612,7 @@ import WhopSDK
                   "created_at": "created_at",
                   "created_by_actor": {
                     "id": "id",
-                    "object": "user"
+                    "resource_type": "user"
                   },
                   "draft_version": 1,
                   "has_unpublished_changes": true,
@@ -621,7 +621,7 @@ import WhopSDK
                   "published_at": "published_at",
                   "published_by_actor": {
                     "id": "id",
-                    "object": "user"
+                    "resource_type": "user"
                   },
                   "published_version": 1,
                   "secret_names": [
@@ -647,7 +647,7 @@ import WhopSDK
             createdAt: "created_at",
             createdByActor: AutomationActor(
                 id: "id",
-                object: AutomationActorObject.user
+                resourceType: AutomationActorResourceType.user
             ),
             draftVersion: 1,
             hasUnpublishedChanges: true,
@@ -656,7 +656,7 @@ import WhopSDK
             publishedAt: Nullable<String>.value("published_at"),
             publishedByActor: Nullable<AutomationActor>.value(AutomationActor(
                 id: "id",
-                object: AutomationActorObject.user
+                resourceType: AutomationActorResourceType.user
             )),
             publishedVersion: Nullable<Int>.value(1),
             secretNames: [
@@ -686,7 +686,7 @@ import WhopSDK
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "created_by_actor": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "object": "user"
+                    "resource_type": "user"
                   },
                   "draft_version": 2,
                   "has_unpublished_changes": false,
@@ -695,7 +695,7 @@ import WhopSDK
                   "published_at": "2026-01-01T12:00:00.000Z",
                   "published_by_actor": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "object": "user"
+                    "resource_type": "user"
                   },
                   "published_version": 1,
                   "secret_names": [
@@ -720,7 +720,7 @@ import WhopSDK
             createdAt: "2026-01-01T12:00:00.000Z",
             createdByActor: AutomationActor(
                 id: "biz_xxxxxxxxxxxxxx",
-                object: AutomationActorObject.user
+                resourceType: AutomationActorResourceType.user
             ),
             draftVersion: 2,
             hasUnpublishedChanges: false,
@@ -729,7 +729,7 @@ import WhopSDK
             publishedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             publishedByActor: Nullable<AutomationActor>.value(AutomationActor(
                 id: "biz_xxxxxxxxxxxxxx",
-                object: AutomationActorObject.user
+                resourceType: AutomationActorResourceType.user
             )),
             publishedVersion: Nullable<Int>.value(1),
             secretNames: [
@@ -759,7 +759,7 @@ import WhopSDK
                   "created_at": "created_at",
                   "created_by_actor": {
                     "id": "id",
-                    "object": "user"
+                    "resource_type": "user"
                   },
                   "draft_version": 1,
                   "has_unpublished_changes": true,
@@ -768,7 +768,7 @@ import WhopSDK
                   "published_at": "published_at",
                   "published_by_actor": {
                     "id": "id",
-                    "object": "user"
+                    "resource_type": "user"
                   },
                   "published_version": 1,
                   "secret_names": [
@@ -794,7 +794,7 @@ import WhopSDK
             createdAt: "created_at",
             createdByActor: AutomationActor(
                 id: "id",
-                object: AutomationActorObject.user
+                resourceType: AutomationActorResourceType.user
             ),
             draftVersion: 1,
             hasUnpublishedChanges: true,
@@ -803,7 +803,7 @@ import WhopSDK
             publishedAt: Nullable<String>.value("published_at"),
             publishedByActor: Nullable<AutomationActor>.value(AutomationActor(
                 id: "id",
-                object: AutomationActorObject.user
+                resourceType: AutomationActorResourceType.user
             )),
             publishedVersion: Nullable<Int>.value(1),
             secretNames: [
@@ -834,7 +834,7 @@ import WhopSDK
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "created_by_actor": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "object": "user"
+                    "resource_type": "user"
                   },
                   "draft_version": 2,
                   "has_unpublished_changes": false,
@@ -843,7 +843,7 @@ import WhopSDK
                   "published_at": "2026-01-01T12:00:00.000Z",
                   "published_by_actor": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "object": "user"
+                    "resource_type": "user"
                   },
                   "published_version": 1,
                   "secret_names": [
@@ -868,7 +868,7 @@ import WhopSDK
             createdAt: "2026-01-01T12:00:00.000Z",
             createdByActor: AutomationActor(
                 id: "biz_xxxxxxxxxxxxxx",
-                object: AutomationActorObject.user
+                resourceType: AutomationActorResourceType.user
             ),
             draftVersion: 2,
             hasUnpublishedChanges: false,
@@ -877,7 +877,7 @@ import WhopSDK
             publishedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             publishedByActor: Nullable<AutomationActor>.value(AutomationActor(
                 id: "biz_xxxxxxxxxxxxxx",
-                object: AutomationActorObject.user
+                resourceType: AutomationActorResourceType.user
             )),
             publishedVersion: Nullable<Int>.value(1),
             secretNames: [
@@ -906,7 +906,7 @@ import WhopSDK
                   "created_at": "created_at",
                   "created_by_actor": {
                     "id": "id",
-                    "object": "user"
+                    "resource_type": "user"
                   },
                   "draft_version": 1,
                   "has_unpublished_changes": true,
@@ -915,7 +915,7 @@ import WhopSDK
                   "published_at": "published_at",
                   "published_by_actor": {
                     "id": "id",
-                    "object": "user"
+                    "resource_type": "user"
                   },
                   "published_version": 1,
                   "secret_names": [
@@ -941,7 +941,7 @@ import WhopSDK
             createdAt: "created_at",
             createdByActor: AutomationActor(
                 id: "id",
-                object: AutomationActorObject.user
+                resourceType: AutomationActorResourceType.user
             ),
             draftVersion: 1,
             hasUnpublishedChanges: true,
@@ -950,7 +950,7 @@ import WhopSDK
             publishedAt: Nullable<String>.value("published_at"),
             publishedByActor: Nullable<AutomationActor>.value(AutomationActor(
                 id: "id",
-                object: AutomationActorObject.user
+                resourceType: AutomationActorResourceType.user
             )),
             publishedVersion: Nullable<Int>.value(1),
             secretNames: [
@@ -980,7 +980,7 @@ import WhopSDK
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "created_by_actor": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "object": "user"
+                    "resource_type": "user"
                   },
                   "draft_version": 2,
                   "has_unpublished_changes": false,
@@ -989,7 +989,7 @@ import WhopSDK
                   "published_at": "2026-01-01T12:00:00.000Z",
                   "published_by_actor": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "object": "user"
+                    "resource_type": "user"
                   },
                   "published_version": 1,
                   "secret_names": [
@@ -1014,7 +1014,7 @@ import WhopSDK
             createdAt: "2026-01-01T12:00:00.000Z",
             createdByActor: AutomationActor(
                 id: "biz_xxxxxxxxxxxxxx",
-                object: AutomationActorObject.user
+                resourceType: AutomationActorResourceType.user
             ),
             draftVersion: 2,
             hasUnpublishedChanges: false,
@@ -1023,7 +1023,7 @@ import WhopSDK
             publishedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             publishedByActor: Nullable<AutomationActor>.value(AutomationActor(
                 id: "biz_xxxxxxxxxxxxxx",
-                object: AutomationActorObject.user
+                resourceType: AutomationActorResourceType.user
             )),
             publishedVersion: Nullable<Int>.value(1),
             secretNames: [
@@ -1057,7 +1057,7 @@ import WhopSDK
                   "created_at": "created_at",
                   "created_by_actor": {
                     "id": "id",
-                    "object": "user"
+                    "resource_type": "user"
                   },
                   "draft_version": 1,
                   "has_unpublished_changes": true,
@@ -1066,7 +1066,7 @@ import WhopSDK
                   "published_at": "published_at",
                   "published_by_actor": {
                     "id": "id",
-                    "object": "user"
+                    "resource_type": "user"
                   },
                   "published_version": 1,
                   "secret_names": [
@@ -1092,7 +1092,7 @@ import WhopSDK
             createdAt: "created_at",
             createdByActor: AutomationActor(
                 id: "id",
-                object: AutomationActorObject.user
+                resourceType: AutomationActorResourceType.user
             ),
             draftVersion: 1,
             hasUnpublishedChanges: true,
@@ -1101,7 +1101,7 @@ import WhopSDK
             publishedAt: Nullable<String>.value("published_at"),
             publishedByActor: Nullable<AutomationActor>.value(AutomationActor(
                 id: "id",
-                object: AutomationActorObject.user
+                resourceType: AutomationActorResourceType.user
             )),
             publishedVersion: Nullable<Int>.value(1),
             secretNames: [

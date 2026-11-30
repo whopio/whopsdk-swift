@@ -15,7 +15,7 @@ import WhopSDK
                       "experience": {
                         "id": "exp_xxxxxxxxxxxxxx",
                         "is_public": true,
-                        "name": "Trading Signals Chat"
+                        "name": "Detailing Tips Chat"
                       },
                       "id": "id",
                       "who_can_comment": "everyone",
@@ -44,7 +44,7 @@ import WhopSDK
                     experience: ForumListItemExperience(
                         id: "exp_xxxxxxxxxxxxxx",
                         isPublic: true,
-                        name: "Trading Signals Chat"
+                        name: "Detailing Tips Chat"
                     ),
                     id: "id",
                     whoCanComment: ForumWhoCanCommentTypes.everyone,
@@ -171,7 +171,7 @@ import WhopSDK
                   "experience": {
                     "id": "exp_xxxxxxxxxxxxxx",
                     "is_public": true,
-                    "name": "Trading Signals Chat"
+                    "name": "Detailing Tips Chat"
                   },
                   "id": "id",
                   "who_can_comment": "everyone",
@@ -199,7 +199,7 @@ import WhopSDK
             experience: ForumExperience(
                 id: "exp_xxxxxxxxxxxxxx",
                 isPublic: true,
-                name: "Trading Signals Chat"
+                name: "Detailing Tips Chat"
             ),
             id: "id",
             whoCanComment: ForumWhoCanCommentTypes.everyone,
@@ -293,7 +293,7 @@ import WhopSDK
                   "experience": {
                     "id": "exp_xxxxxxxxxxxxxx",
                     "is_public": true,
-                    "name": "Trading Signals Chat"
+                    "name": "Detailing Tips Chat"
                   },
                   "id": "id",
                   "who_can_comment": "everyone",
@@ -321,7 +321,7 @@ import WhopSDK
             experience: ForumExperience(
                 id: "exp_xxxxxxxxxxxxxx",
                 isPublic: true,
-                name: "Trading Signals Chat"
+                name: "Detailing Tips Chat"
             ),
             id: "id",
             whoCanComment: ForumWhoCanCommentTypes.everyone,

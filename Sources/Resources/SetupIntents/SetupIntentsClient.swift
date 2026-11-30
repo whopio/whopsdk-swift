@@ -1,9 +1,11 @@
 import Foundation
 
 public final class SetupIntentsClient: Sendable {
+    public let direct: SetupIntentsDirectClient
     private let httpClient: HTTPClient
 
     init(config: ClientConfig) {
+        self.direct = SetupIntentsDirectClient(config: config)
         self.httpClient = HTTPClient(config: config)
     }
 

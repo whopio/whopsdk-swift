@@ -1,7 +1,7 @@
 import Foundation
 
 public struct AdGroupGeoLocationsBodyCitiesItem: Codable, Hashable, Sendable {
-    /// The city's key in the location taxonomy.
+    /// The city's key: its US state or country, then its name, such as `US-TX:Austin`. An older ad group can hold a numeric key, which stays valid.
     public let key: String
     /// City name, such as `Austin`.
     public let name: String?

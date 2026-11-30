@@ -1,14 +1,14 @@
 import Foundation
 
-/// Details for the invited cardholder, accepted only while completing onboarding on an invited card. The legal name comes from an approved identity verification when the invited user has one, and from these fields when they do not.
+/// Details for the cardholder. On an invited card, these fields complete onboarding. The legal name comes from an approved identity verification when the invited user has one, and from these fields when they do not. On an issued card, only email and phone can be changed. 3D Secure verification codes go to that email and phone.
 public struct UpdateCardsRequestCardholder: Codable, Hashable, Sendable {
-    /// Email address for the invited cardholder.
+    /// Email address for the cardholder.
     public let email: String?
-    /// Legal first name of the invited cardholder.
+    /// Legal first name of the invited cardholder. Only accepted on an invited card.
     public let firstName: String?
-    /// Legal last name of the invited cardholder.
+    /// Legal last name of the invited cardholder. Only accepted on an invited card.
     public let lastName: String?
-    /// Phone number for the invited cardholder.
+    /// Phone number for the cardholder, in international format with the country code (for example `+14155550100`).
     public let phone: String?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]

@@ -7,7 +7,7 @@ public final class ChannelMembersClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// List or search the people in a channel.
+    /// List or search the current members of a channel. Set include_deleted to true to include former members with a deleted_at timestamp.
     ///
     /// ```swift
     /// import Foundation
@@ -31,8 +31,9 @@ public final class ChannelMembersClient: Sendable {
     /// - Parameter before: Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
     /// - Parameter channelId: The channel whose members to list.
     /// - Parameter query: Search by name or username.
+    /// - Parameter includeDeleted: Include former members with a deleted_at timestamp. Defaults to current members only.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func list(first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, channelId: String, query: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListChannelMembersResponse {
+    public func list(first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, channelId: String, query: String? = nil, includeDeleted: Bool? = nil, requestOptions: RequestOptions? = nil) async throws -> ListChannelMembersResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/channel_members",
@@ -42,7 +43,8 @@ public final class ChannelMembersClient: Sendable {
                 "last": last.map { .int($0) }, 
                 "before": before.map { .string($0) }, 
                 "channel_id": .string(channelId), 
-                "query": query.map { .string($0) }
+                "query": query.map { .string($0) }, 
+                "include_deleted": includeDeleted.map { .bool($0) }
             ],
             requestOptions: requestOptions,
             responseType: ListChannelMembersResponse.self

@@ -4,7 +4,7 @@ import Foundation
 public struct UpdatePreferencesResponseAdsTripleWhaleIntegration: Codable, Hashable, Sendable {
     /// The leading characters of the stored Data-In API key, followed by asterisks. The full key is never returned. `null` when no key is stored.
     public let maskedApiKey: Nullable<String>
-    /// The shop domain spend is reported for, such as `acme.myshopify.com` or a custom domain for a non-Shopify store. `null` when none is set.
+    /// The shop domain spend is reported for, such as `shine-time.myshopify.com` or a custom domain for a non-Shopify store. `null` when none is set.
     public let shopDomain: Nullable<String>
     /// Where the integration stands. `requires_shop_domain` means no shop domain is configured — set `shop_domain` before spend can be reported.
     public let status: UpdatePreferencesResponseAdsTripleWhaleIntegrationStatus

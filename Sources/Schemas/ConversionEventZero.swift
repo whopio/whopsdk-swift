@@ -8,8 +8,8 @@ public enum ConversionEventZero: String, Codable, Hashable, CaseIterable, Sendab
     case completeRegistration = "complete_registration"
     case lead
     case contentView = "content_view"
-    case search
     case contact
+    case search
     case customizeProduct = "customize_product"
     case donate
     case findLocation = "find_location"

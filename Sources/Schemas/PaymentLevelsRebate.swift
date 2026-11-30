@@ -7,6 +7,8 @@ public struct PaymentLevelsRebate: Codable, Hashable, Sendable {
     public let coveredShare: Nullable<Double>
     /// Processing fee as a percentage of the amount it was charged on, before the rebate, where `2.7` means 2.7%. `null` unless `status` is `rebated`.
     public let effectiveRatePercentage: Nullable<Double>
+    /// Estimate of the payment's part of its account's monthly rebate, as if its month closed now. It uses the account's level so far and the share of the payment that its spend so far covers. Both can change until the month closes. `null` unless `status` is `pending` with the processing fee posted, and when estimates are unavailable.
+    public let estimate: Nullable<PaymentLevelsRebateEstimate>
     /// Why the payment can't earn a rebate: `not_card_payment`, `before_levels` (made before Whop Levels started), `not_in_levels` (its account wasn't in Whop Levels that month), `fee_not_posted`, `fee_at_level_rate` (its fee was already at or below the level's rate) or `no_level_rate` (its fee matched no level rate). `null` unless `status` is `ineligible`.
     public let ineligibleReason: Nullable<PaymentLevelsRebateIneligibleReason>
     /// Level the account's month closed at, from `0` up to `10`. `null` until that month's close has applied to the payment, and for a payment that can't earn a rebate before then, such as a non-card payment.
@@ -28,6 +30,7 @@ public struct PaymentLevelsRebate: Codable, Hashable, Sendable {
         amount: Nullable<Money>,
         coveredShare: Nullable<Double>,
         effectiveRatePercentage: Nullable<Double>,
+        estimate: Nullable<PaymentLevelsRebateEstimate>,
         ineligibleReason: Nullable<PaymentLevelsRebateIneligibleReason>,
         level: Nullable<Int>,
         monthStartedAt: Nullable<String>,
@@ -40,6 +43,7 @@ public struct PaymentLevelsRebate: Codable, Hashable, Sendable {
         self.amount = amount
         self.coveredShare = coveredShare
         self.effectiveRatePercentage = effectiveRatePercentage
+        self.estimate = estimate
         self.ineligibleReason = ineligibleReason
         self.level = level
         self.monthStartedAt = monthStartedAt
@@ -55,6 +59,7 @@ public struct PaymentLevelsRebate: Codable, Hashable, Sendable {
         self.amount = try container.decode(Nullable<Money>.self, forKey: .amount)
         self.coveredShare = try container.decode(Nullable<Double>.self, forKey: .coveredShare)
         self.effectiveRatePercentage = try container.decode(Nullable<Double>.self, forKey: .effectiveRatePercentage)
+        self.estimate = try container.decode(Nullable<PaymentLevelsRebateEstimate>.self, forKey: .estimate)
         self.ineligibleReason = try container.decode(Nullable<PaymentLevelsRebateIneligibleReason>.self, forKey: .ineligibleReason)
         self.level = try container.decode(Nullable<Int>.self, forKey: .level)
         self.monthStartedAt = try container.decode(Nullable<String>.self, forKey: .monthStartedAt)
@@ -71,6 +76,7 @@ public struct PaymentLevelsRebate: Codable, Hashable, Sendable {
         try container.encode(self.amount, forKey: .amount)
         try container.encode(self.coveredShare, forKey: .coveredShare)
         try container.encode(self.effectiveRatePercentage, forKey: .effectiveRatePercentage)
+        try container.encode(self.estimate, forKey: .estimate)
         try container.encode(self.ineligibleReason, forKey: .ineligibleReason)
         try container.encode(self.level, forKey: .level)
         try container.encode(self.monthStartedAt, forKey: .monthStartedAt)
@@ -85,6 +91,7 @@ public struct PaymentLevelsRebate: Codable, Hashable, Sendable {
         case amount
         case coveredShare = "covered_share"
         case effectiveRatePercentage = "effective_rate_percentage"
+        case estimate
         case ineligibleReason = "ineligible_reason"
         case level
         case monthStartedAt = "month_started_at"

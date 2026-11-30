@@ -9,6 +9,7 @@ public enum MembershipStatus: String, Codable, Hashable, CaseIterable, Sendable 
     case canceled
     case expired
     case unresolved
+    case scheduled
     case drafted
     case canceling
 }

@@ -32,6 +32,7 @@ public enum PaymentLastPaymentErrorDeclineCode: String, Codable, Hashable, CaseI
     case closedAccount = "closed_account"
     case issuerUnavailable = "issuer_unavailable"
     case invalidZip = "invalid_zip"
+    case invalidBillingAddress = "invalid_billing_address"
     case invalidExpiryMonth = "invalid_expiry_month"
     case invalidExpiryYear = "invalid_expiry_year"
     case invalidExpiry = "invalid_expiry"

@@ -1,6 +1,8 @@
 import Foundation
 
 public struct ReceiptLineItem: Codable, Hashable, Sendable {
+    /// The amount taken off this item's `subtotal` by discounts and the promo code, before tax. Returns `null` when no discount was recorded for the item.
+    public let discountAmount: Nullable<Money>
     /// Line item ID, prefixed `li_`. Null when the payment predates item snapshots and the item is read from the payment's variant.
     public let id: Nullable<String>
     /// The item's name as shown at checkout (the product title, else the variant title).
@@ -23,6 +25,7 @@ public struct ReceiptLineItem: Codable, Hashable, Sendable {
     public let additionalProperties: [String: JSONValue]
 
     public init(
+        discountAmount: Nullable<Money>,
         id: Nullable<String>,
         label: Nullable<String>,
         productId: Nullable<String>,
@@ -34,6 +37,7 @@ public struct ReceiptLineItem: Codable, Hashable, Sendable {
         variantTitle: Nullable<String>,
         additionalProperties: [String: JSONValue] = .init()
     ) {
+        self.discountAmount = discountAmount
         self.id = id
         self.label = label
         self.productId = productId
@@ -48,6 +52,7 @@ public struct ReceiptLineItem: Codable, Hashable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.discountAmount = try container.decode(Nullable<Money>.self, forKey: .discountAmount)
         self.id = try container.decode(Nullable<String>.self, forKey: .id)
         self.label = try container.decode(Nullable<String>.self, forKey: .label)
         self.productId = try container.decode(Nullable<String>.self, forKey: .productId)
@@ -63,6 +68,7 @@ public struct ReceiptLineItem: Codable, Hashable, Sendable {
     public func encode(to encoder: Encoder) throws -> Void {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
+        try container.encode(self.discountAmount, forKey: .discountAmount)
         try container.encode(self.id, forKey: .id)
         try container.encode(self.label, forKey: .label)
         try container.encode(self.productId, forKey: .productId)
@@ -76,6 +82,7 @@ public struct ReceiptLineItem: Codable, Hashable, Sendable {
 
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
+        case discountAmount = "discount_amount"
         case id
         case label
         case productId = "product_id"

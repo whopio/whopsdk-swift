@@ -2,7 +2,7 @@ import Foundation
 
 extension Requests {
     public struct ActivateExperimentsRequest: Codable, Hashable, Sendable {
-        /// Reporting window length in days. Omit to use the default. This does not automatically end the experiment.
+        /// Reporting window length in days, at most 7. Omit to use the default of 7 days. This does not automatically end the experiment.
         public let durationDays: Nullable<Int>?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]

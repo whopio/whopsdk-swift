@@ -92,4 +92,5 @@ public enum PromoCodeListItemCurrency: String, Codable, Hashable, CaseIterable, 
     case awg
     case whopUsd = "whop_usd"
     case xau
+    case hnl
 }

@@ -20,6 +20,8 @@ public struct CreateVerificationsResponse: Codable, Hashable, Sendable {
     public let firstName: Nullable<String>?
     /// Verification profile ID, prefixed `idpf_`.
     public let id: String?
+    /// Identity document on file for the person. Individual verifications only. `null` until the person sends a document.
+    public let identityDocument: Nullable<CreateVerificationsResponseIdentityDocument>?
     /// Date the business was incorporated, formatted as `YYYY-MM-DD`, as on file for the business verification. Business verifications only; `null` until it is sent.
     public let incorporationDate: Nullable<String>?
     public let kind: CreateVerificationsResponseKind?
@@ -32,10 +34,12 @@ public struct CreateVerificationsResponse: Codable, Hashable, Sendable {
     public let placeOfIncorporation: Nullable<String>?
     /// Number the business was registered under in its place of incorporation, such as a state file number in the US or a Company Number in the UK. Business verifications only; as on file for the business verification, or `null` until it is sent.
     public let registrationNumber: Nullable<String>?
-    /// What Whop still needs before review can continue — one requirement per entry. Answer with Update Verification; nothing from the response is echoed back. Keys that don't apply are omitted. For a business verification created with `documents` or `owners`, this includes the company details and documents still missing before it can be sent for review; each owner's documents are listed under that owner.
+    /// What Whop still needs before review can continue, with one requirement per entry. Answer with Update Verification. Nothing from the response is echoed back. Keys that don't apply are omitted. For a business verification created with `documents` or `owners`, this includes the business details and documents still missing before it can be sent for review. Each owner's documents are listed under that owner.
     public let requestedInformation: [CreateVerificationsResponseRequestedInformationItem]?
     /// Documents for a document-upload verification and their progress. Present only on individual verifications created by sending `documents`. `pending_upload` documents were not accepted yet — send the full set again with another Create Verification call.
     public let requiredDocuments: [CreateVerificationsResponseRequiredDocumentsItem]?
+    /// Selfie check of the person. Individual verifications only. `null` when the verification has no selfie check.
+    public let selfie: Nullable<CreateVerificationsResponseSelfie>?
     /// Hosted verification session URL for the user to complete identity checks. Expires 7 days after creation.
     public let sessionUrl: Nullable<String>?
     /// Current verification state. `not_started` before any session exists; `pending` while a session needs the user's input; `processing` while the provider's automated checks run on a fresh submission; `action_required` when `requested_information` needs answers; `manual_review` while information already sent is under review — an audit answer, or a document the payout provider holds — nothing to submit, usually done within 3 business days; `approved` on success; `rejected` on failure. Call Create Verification again to start a new session.
@@ -56,6 +60,7 @@ public struct CreateVerificationsResponse: Codable, Hashable, Sendable {
         email: Nullable<String>? = nil,
         firstName: Nullable<String>? = nil,
         id: String? = nil,
+        identityDocument: Nullable<CreateVerificationsResponseIdentityDocument>? = nil,
         incorporationDate: Nullable<String>? = nil,
         kind: CreateVerificationsResponseKind? = nil,
         lastName: Nullable<String>? = nil,
@@ -65,6 +70,7 @@ public struct CreateVerificationsResponse: Codable, Hashable, Sendable {
         registrationNumber: Nullable<String>? = nil,
         requestedInformation: [CreateVerificationsResponseRequestedInformationItem]? = nil,
         requiredDocuments: [CreateVerificationsResponseRequiredDocumentsItem]? = nil,
+        selfie: Nullable<CreateVerificationsResponseSelfie>? = nil,
         sessionUrl: Nullable<String>? = nil,
         status: CreateVerificationsResponseStatus? = nil,
         updatedAt: String? = nil,
@@ -80,6 +86,7 @@ public struct CreateVerificationsResponse: Codable, Hashable, Sendable {
         self.email = email
         self.firstName = firstName
         self.id = id
+        self.identityDocument = identityDocument
         self.incorporationDate = incorporationDate
         self.kind = kind
         self.lastName = lastName
@@ -89,6 +96,7 @@ public struct CreateVerificationsResponse: Codable, Hashable, Sendable {
         self.registrationNumber = registrationNumber
         self.requestedInformation = requestedInformation
         self.requiredDocuments = requiredDocuments
+        self.selfie = selfie
         self.sessionUrl = sessionUrl
         self.status = status
         self.updatedAt = updatedAt
@@ -107,6 +115,7 @@ public struct CreateVerificationsResponse: Codable, Hashable, Sendable {
         self.email = try container.decodeNullableIfPresent(String.self, forKey: .email)
         self.firstName = try container.decodeNullableIfPresent(String.self, forKey: .firstName)
         self.id = try container.decodeIfPresent(String.self, forKey: .id)
+        self.identityDocument = try container.decodeNullableIfPresent(CreateVerificationsResponseIdentityDocument.self, forKey: .identityDocument)
         self.incorporationDate = try container.decodeNullableIfPresent(String.self, forKey: .incorporationDate)
         self.kind = try container.decodeIfPresent(CreateVerificationsResponseKind.self, forKey: .kind)
         self.lastName = try container.decodeNullableIfPresent(String.self, forKey: .lastName)
@@ -116,6 +125,7 @@ public struct CreateVerificationsResponse: Codable, Hashable, Sendable {
         self.registrationNumber = try container.decodeNullableIfPresent(String.self, forKey: .registrationNumber)
         self.requestedInformation = try container.decodeIfPresent([CreateVerificationsResponseRequestedInformationItem].self, forKey: .requestedInformation)
         self.requiredDocuments = try container.decodeIfPresent([CreateVerificationsResponseRequiredDocumentsItem].self, forKey: .requiredDocuments)
+        self.selfie = try container.decodeNullableIfPresent(CreateVerificationsResponseSelfie.self, forKey: .selfie)
         self.sessionUrl = try container.decodeNullableIfPresent(String.self, forKey: .sessionUrl)
         self.status = try container.decodeIfPresent(CreateVerificationsResponseStatus.self, forKey: .status)
         self.updatedAt = try container.decodeIfPresent(String.self, forKey: .updatedAt)
@@ -135,6 +145,7 @@ public struct CreateVerificationsResponse: Codable, Hashable, Sendable {
         try container.encodeNullableIfPresent(self.email, forKey: .email)
         try container.encodeNullableIfPresent(self.firstName, forKey: .firstName)
         try container.encodeIfPresent(self.id, forKey: .id)
+        try container.encodeNullableIfPresent(self.identityDocument, forKey: .identityDocument)
         try container.encodeNullableIfPresent(self.incorporationDate, forKey: .incorporationDate)
         try container.encodeIfPresent(self.kind, forKey: .kind)
         try container.encodeNullableIfPresent(self.lastName, forKey: .lastName)
@@ -144,6 +155,7 @@ public struct CreateVerificationsResponse: Codable, Hashable, Sendable {
         try container.encodeNullableIfPresent(self.registrationNumber, forKey: .registrationNumber)
         try container.encodeIfPresent(self.requestedInformation, forKey: .requestedInformation)
         try container.encodeIfPresent(self.requiredDocuments, forKey: .requiredDocuments)
+        try container.encodeNullableIfPresent(self.selfie, forKey: .selfie)
         try container.encodeNullableIfPresent(self.sessionUrl, forKey: .sessionUrl)
         try container.encodeIfPresent(self.status, forKey: .status)
         try container.encodeIfPresent(self.updatedAt, forKey: .updatedAt)
@@ -161,6 +173,7 @@ public struct CreateVerificationsResponse: Codable, Hashable, Sendable {
         case email
         case firstName = "first_name"
         case id
+        case identityDocument = "identity_document"
         case incorporationDate = "incorporation_date"
         case kind
         case lastName = "last_name"
@@ -170,6 +183,7 @@ public struct CreateVerificationsResponse: Codable, Hashable, Sendable {
         case registrationNumber = "registration_number"
         case requestedInformation = "requested_information"
         case requiredDocuments = "required_documents"
+        case selfie
         case sessionUrl = "session_url"
         case status
         case updatedAt = "updated_at"

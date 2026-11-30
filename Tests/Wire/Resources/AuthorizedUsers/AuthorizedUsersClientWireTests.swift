@@ -13,15 +13,15 @@ import WhopSDK
                     {
                       "company": {
                         "id": "biz_xxxxxxxxxxxxxx",
-                        "title": "Pickaxe"
+                        "title": "Shine Time Auto Detailing"
                       },
                       "id": "ausr_xxxxxxxxxxxxx",
                       "role": "owner",
                       "user": {
                         "email": "john.doe@example.com",
                         "id": "user_xxxxxxxxxxxxx",
-                        "name": "John Doe",
-                        "username": "johndoe42"
+                        "name": "Marcus Webb",
+                        "username": "marcuswebb"
                       }
                     }
                   ],
@@ -45,15 +45,15 @@ import WhopSDK
                 AuthorizedUserListItem(
                     company: AuthorizedUserListItemCompany(
                         id: "biz_xxxxxxxxxxxxxx",
-                        title: "Pickaxe"
+                        title: "Shine Time Auto Detailing"
                     ),
                     id: "ausr_xxxxxxxxxxxxx",
                     role: AuthorizedUserRoles.owner,
                     user: AuthorizedUserListItemUser(
                         email: Nullable<String>.value("john.doe@example.com"),
                         id: "user_xxxxxxxxxxxxx",
-                        name: Nullable<String>.value("John Doe"),
-                        username: "johndoe42"
+                        name: Nullable<String>.value("Marcus Webb"),
+                        username: "marcuswebb"
                     )
                 )
             ],
@@ -177,15 +177,15 @@ import WhopSDK
                 {
                   "company": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Pickaxe"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "id": "ausr_xxxxxxxxxxxxx",
                   "role": "owner",
                   "user": {
                     "email": "john.doe@example.com",
                     "id": "user_xxxxxxxxxxxxx",
-                    "name": "John Doe",
-                    "username": "johndoe42"
+                    "name": "Marcus Webb",
+                    "username": "marcuswebb"
                   }
                 }
                 """#.utf8
@@ -199,15 +199,15 @@ import WhopSDK
         let expectedResponse = AuthorizedUser(
             company: AuthorizedUserCompany(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Pickaxe"
+                title: "Shine Time Auto Detailing"
             ),
             id: "ausr_xxxxxxxxxxxxx",
             role: AuthorizedUserRoles.owner,
             user: AuthorizedUserUser(
                 email: Nullable<String>.value("john.doe@example.com"),
                 id: "user_xxxxxxxxxxxxx",
-                name: Nullable<String>.value("John Doe"),
-                username: "johndoe42"
+                name: Nullable<String>.value("Marcus Webb"),
+                username: "marcuswebb"
             )
         )
         let response = try await client.authorizedUsers.create(
@@ -281,15 +281,15 @@ import WhopSDK
                 {
                   "company": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Pickaxe"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "id": "ausr_xxxxxxxxxxxxx",
                   "role": "owner",
                   "user": {
                     "email": "john.doe@example.com",
                     "id": "user_xxxxxxxxxxxxx",
-                    "name": "John Doe",
-                    "username": "johndoe42"
+                    "name": "Marcus Webb",
+                    "username": "marcuswebb"
                   }
                 }
                 """#.utf8
@@ -303,15 +303,15 @@ import WhopSDK
         let expectedResponse = AuthorizedUser(
             company: AuthorizedUserCompany(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Pickaxe"
+                title: "Shine Time Auto Detailing"
             ),
             id: "ausr_xxxxxxxxxxxxx",
             role: AuthorizedUserRoles.owner,
             user: AuthorizedUserUser(
                 email: Nullable<String>.value("john.doe@example.com"),
                 id: "user_xxxxxxxxxxxxx",
-                name: Nullable<String>.value("John Doe"),
-                username: "johndoe42"
+                name: Nullable<String>.value("Marcus Webb"),
+                username: "marcuswebb"
             )
         )
         let response = try await client.authorizedUsers.retrieve(

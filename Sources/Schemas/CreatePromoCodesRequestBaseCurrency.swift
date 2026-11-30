@@ -91,4 +91,5 @@ public enum CreatePromoCodesRequestBaseCurrency: String, Codable, Hashable, Case
     case awg
     case whopUsd = "whop_usd"
     case xau
+    case hnl
 }

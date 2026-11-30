@@ -5,6 +5,7 @@ public enum CreateDepositsResponseMethodsCryptoItemName: String, Codable, Hashab
     case ethereum = "Ethereum"
     case solana = "Solana"
     case bitcoin = "Bitcoin"
+    case tron = "Tron"
     case base = "Base"
     case bnbSmartChain = "BNB Smart Chain"
     case hyperliquid = "Hyperliquid"

@@ -30,7 +30,7 @@ public final class PlansClient: Sendable {
     /// - Parameter last: Number of results to return from the end of the range.
     /// - Parameter before: Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func list(accountId: String? = nil, direction: ListPlansRequestDirection? = nil, order: ListPlansRequestOrder? = nil, releaseMethods: [String]? = nil, visibilities: [String]? = nil, billingTypes: [String]? = nil, productIds: [String]? = nil, createdBefore: String? = nil, createdAfter: String? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListPlansResponse {
+    public func list(accountId: String? = nil, direction: ListPlansRequestDirection? = nil, order: ListPlansRequestOrder? = nil, releaseMethods: [String]? = nil, visibilities: [String]? = nil, billingTypes: [String]? = nil, productIds: [String]? = nil, sku: String? = nil, createdBefore: String? = nil, createdAfter: String? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListPlansResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/plans",
@@ -42,6 +42,7 @@ public final class PlansClient: Sendable {
                 "visibilities": visibilities.map { .stringArray($0) }, 
                 "billing_types": billingTypes.map { .stringArray($0) }, 
                 "product_ids": productIds.map { .stringArray($0) }, 
+                "sku": sku.map { .string($0) }, 
                 "created_before": createdBefore.map { .string($0) }, 
                 "created_after": createdAfter.map { .string($0) }, 
                 "first": first.map { .int($0) }, 

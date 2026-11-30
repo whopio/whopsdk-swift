@@ -1,6 +1,6 @@
 import Foundation
 
-/// The record a result points to. Its fields depend on `object`, and every type shares basics like `title` and `image_url`.
+/// The record a result points to. Its fields depend on `type`, and every type shares basics like `title` and `image_url`.
 public enum SearchRecord: Codable, Hashable, Sendable {
     case account(SearchRecordAccount)
     case affiliate(SearchRecordAffiliate)
@@ -13,7 +13,7 @@ public enum SearchRecord: Codable, Hashable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        let discriminant = try container.decode(String.self, forKey: .object)
+        let discriminant = try container.decode(String.self, forKey: .type)
         switch discriminant {
         case "account":
             self = .account(try SearchRecordAccount(from: decoder))
@@ -45,33 +45,33 @@ public enum SearchRecord: Codable, Hashable, Sendable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         switch self {
         case .account(let data):
-            try container.encode("account", forKey: .object)
+            try container.encode("account", forKey: .type)
             try data.encode(to: encoder)
         case .affiliate(let data):
-            try container.encode("affiliate", forKey: .object)
+            try container.encode("affiliate", forKey: .type)
             try data.encode(to: encoder)
         case .member(let data):
-            try container.encode("member", forKey: .object)
+            try container.encode("member", forKey: .type)
             try data.encode(to: encoder)
         case .membership(let data):
-            try container.encode("membership", forKey: .object)
+            try container.encode("membership", forKey: .type)
             try data.encode(to: encoder)
         case .payment(let data):
-            try container.encode("payment", forKey: .object)
+            try container.encode("payment", forKey: .type)
             try data.encode(to: encoder)
         case .promoCode(let data):
-            try container.encode("promo_code", forKey: .object)
+            try container.encode("promo_code", forKey: .type)
             try data.encode(to: encoder)
         case .resolutionCenterCase(let data):
-            try container.encode("resolution_center_case", forKey: .object)
+            try container.encode("resolution_center_case", forKey: .type)
             try data.encode(to: encoder)
         case .review(let data):
-            try container.encode("review", forKey: .object)
+            try container.encode("review", forKey: .type)
             try data.encode(to: encoder)
         }
     }
 
     enum CodingKeys: String, CodingKey, CaseIterable {
-        case object
+        case type
     }
 }

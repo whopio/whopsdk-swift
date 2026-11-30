@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# whopsdk-swift's CI, in the swift:6.1-noble container its tests are written against (Linux
+# Foundation). .github/workflows/ci.yml runs it, and so does whop-monorepo's SDK pipeline over every
+# build it delivers. The compiler's job caps are for the CI runner's memory.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+# The guards and the test repairs are Python, which the container lacks.
+if ! command -v python3 >/dev/null; then
+  apt-get update -qq
+  apt-get install -y --no-install-recommends python3
+fi
+
+# The wire fixes survived the delivery: each file still carries its marker.
+failures=0
+while IFS='|' read -r file marker consequence; do
+  [ -n "$file" ] || continue
+  if [ ! -f "$file" ]; then
+    echo "::error::${file} is gone."
+    failures=$((failures + 1))
+  elif grep -qF -- "$marker" "$file"; then
+    echo "ok: ${file} still carries \"${marker}\""
+  else
+    echo "::error::${file} no longer carries \"${marker}\": ${consequence}. The patch is whop-monorepo's sdks/swift/patches; restore it there."
+    failures=$((failures + 1))
+  fi
+done <<'PATCHES'
+Sources/Core/Serde/Serde.swift|outputFormatting = [.sortedKeys]|request bodies go back to being byte-unstable, and Idempotency-Key stops working from Swift
+Sources/Core/Serde/Encoder+AdditionalProperties.swift|var container = self.container(keyedBy: StringKey.self)|open empty request objects fail to encode before HTTP
+Sources/Core/Serde/KeyedDecodingContainer+Nullable.swift|_ type: Nullable<T>.Type|an absent nullable response field goes back to failing the whole decode
+Sources/Core/Networking/HTTPClient.swift|generatedAgainstApiVersionDate|the client stops sending its generated API-version pin
+Sources/Core/Networking/HTTPClient.swift|X-Fern-SDK-Version|the client stops identifying itself on the wire
+Sources/Core/Networking/QueryParameter.swift|func queryItems(name:|structured query filters stop being encoded
+Sources/Core/Networking/HTTPClient.swift|requestOptions?.additionalBodyProperties|the generated JSONValue extension pipeline has been lost
+Sources/Core/Networking/HTTPClient.swift|isCancellation|a cancelled request throws a different type depending on maxRetries
+PATCHES
+[ "$failures" -eq 0 ]
+
+# Generated query inputs have wire fixtures, and the test repairs reject mismatched examples.
+python3 Scripts/check-query-inputs.py
+python3 -m unittest discover -s Scripts -p 'test_*.py'
+
+swift build --jobs 2
+
+# Repairs of proven generator test examples, and enum cases named after the self keyword escaped in
+# the generated tests: Tests/ alone, before swift test.
+python3 Scripts/repair-generated-tests.py
+python3 Scripts/factor-generated-tests.py
+python3 Scripts/escape-self-cases.py
+
+swift test --jobs 1

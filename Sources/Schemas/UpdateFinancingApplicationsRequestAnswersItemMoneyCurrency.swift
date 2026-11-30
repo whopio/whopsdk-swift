@@ -86,4 +86,5 @@ public enum UpdateFinancingApplicationsRequestAnswersItemMoneyCurrency: String, 
     case cny
     case kzt
     case awg
+    case hnl
 }

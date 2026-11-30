@@ -82,10 +82,16 @@ import WhopSDK
                           "id": "pay_xxxxxxxxxxxxxx",
                           "line_items": [
                             {
+                              "discount_amount": {
+                                "amount": "-1234.56",
+                                "currency": "usd",
+                                "decimals": 2,
+                                "display_decimals": 2
+                              },
                               "id": "li_xxxxxxxxxxxxxx",
-                              "label": "Ceramic Coating Package",
+                              "label": "Credit card surcharge",
                               "product_id": "prod_xxxxxxxxxxxxxx",
-                              "product_title": "Ceramic Coating Package",
+                              "product_title": "Credit card surcharge",
                               "quantity": 1,
                               "sku": null,
                               "subtotal": {
@@ -95,7 +101,7 @@ import WhopSDK
                                 "display_decimals": 2
                               },
                               "variant_id": "plan_xxxxxxxxxxxxxx",
-                              "variant_title": "Ceramic Coating — Full Vehicle"
+                              "variant_title": "Credit card surcharge"
                             }
                           ],
                           "provider": "stripe"
@@ -223,10 +229,16 @@ import WhopSDK
                             id: Optional("pay_xxxxxxxxxxxxxx"),
                             lineItems: Optional([
                                 ReceiptLineItem(
+                                    discountAmount: Nullable<Money>.value(Money(
+                                        amount: "-1234.56",
+                                        currency: "usd",
+                                        decimals: 2,
+                                        displayDecimals: 2
+                                    )),
                                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                                    label: Nullable<String>.value("Ceramic Coating Package"),
+                                    label: Nullable<String>.value("Credit card surcharge"),
                                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
-                                    productTitle: Nullable<String>.value("Ceramic Coating Package"),
+                                    productTitle: Nullable<String>.value("Credit card surcharge"),
                                     quantity: 1,
                                     sku: .null,
                                     subtotal: Nullable<Money>.value(Money(
@@ -236,7 +248,7 @@ import WhopSDK
                                         displayDecimals: 2
                                     )),
                                     variantId: Nullable<String>.value("plan_xxxxxxxxxxxxxx"),
-                                    variantTitle: Nullable<String>.value("Ceramic Coating — Full Vehicle")
+                                    variantTitle: Nullable<String>.value("Credit card surcharge")
                                 )
                             ]),
                             provider: Optional(Nullable<String>.value("stripe"))

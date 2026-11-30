@@ -3,8 +3,10 @@ import Foundation
 public struct Payment: Codable, Hashable, Sendable {
     /// The account that received the payment, prefixed `biz_`.
     public let accountId: Nullable<String>
-    /// What the account keeps: the total less Whop's fees.
-    public let amountAfterFees: Money
+    /// What the account keeps: the total less Whop's fees. Null when you read the payment as its buyer.
+    public let amountAfterFees: Nullable<Money>
+    /// What the buyer is charged for this payment: the total plus any buyer fees, in the currency the buyer pays in. Refunds do not reduce it; `presentment_refunded_amount` states them in the same currency.
+    public let amountCharged: Money
     /// When Whop will capture this authorized card payment automatically unless it is voided first, as an ISO 8601 timestamp. Null when no automatic capture was requested.
     public let autoCaptureAt: Nullable<String>
     /// True when Whop refunded the payment automatically, for example on a dispute alert.
@@ -21,7 +23,7 @@ public struct Payment: Codable, Hashable, Sendable {
     public let checkoutOrigin: Nullable<String>
     /// The checkout experience that produced this payment, such as `embedded_checkout` for a checkout on the account's own website or `off_session` for a subscription renewal. Null when the checkout was not recorded.
     public let checkoutSurface: Nullable<PaymentCheckoutSurface>
-    /// The credential a buyer's surface presents to poll this payment, set its return URL and resume it when the bank asked the customer to authenticate. Only on payments created from a confirmation token or waiting on that authentication, and always null in list responses — retrieve the payment for it.
+    /// The credential a buyer's surface presents to poll this payment, set its return URL and resume it when the bank asked the customer to authenticate. Only on payments created from a confirmation token or waiting on that authentication, null when you read the payment as its buyer, and always null in list responses — retrieve the payment for it.
     public let clientSecret: Nullable<String>
     /// When the payment was created, as an ISO 8601 timestamp.
     public let createdAt: String
@@ -44,16 +46,16 @@ public struct Payment: Codable, Hashable, Sendable {
     public let holds: [PaymentHold]
     /// Payment ID, prefixed `pay_`.
     public let id: String
-    /// The buyer's IP address at checkout: the one Whop's fraud screening identified, otherwise the one Whop captured from the buyer's browser at checkout. Null when the buyer was not present at checkout, such as a subscription renewal or a charge made without the buyer present.
+    /// IP address that Whop captured from the buyer's browser at checkout. Null when the buyer was not present at checkout, for example a subscription renewal or a charge made without the buyer. Also null when you read the payment as its buyer.
     public let ipAddress: Nullable<String>
     /// When the most recent charge attempt ran, or null.
     public let lastPaymentAttemptAt: Nullable<String>
     public let lineItems: [ReceiptLineItem]
-    /// The buyer's member record on the account, prefixed `mber_`. Null without the member:basic:read permission.
+    /// The buyer's member record on the account, prefixed `mber_`. Null without the member:basic:read permission, unless you are the buyer.
     public let memberId: Nullable<String>
-    /// The membership this payment is billed against, prefixed `mem_`. Null for one-off purchases or without the member:basic:read permission.
+    /// The membership this payment is billed against, prefixed `mem_`. Null for one-off purchases, or without the member:basic:read permission unless you are the buyer.
     public let membershipId: Nullable<String>
-    /// Your own key-value data attached when the payment was created.
+    /// Your own key-value data attached when the payment was created. Null when you read the payment as its buyer.
     public let metadata: Nullable<[String: JSONValue]>
     /// True for a paid payment with a shipping address, no shipment, and no full refund. Null without the shipment:basic:read permission.
     public let missingTracking: Nullable<Bool>
@@ -63,7 +65,7 @@ public struct Payment: Codable, Hashable, Sendable {
     public let nextPaymentAttemptAt: Nullable<String>
     /// When the money was collected, or null while it has not been.
     public let paidAt: Nullable<String>
-    /// The instrument shaped for display: a buyer-facing name, the standard icon set, and when it was a card, the card's brand, last four, issuer identification number, and the network transaction id the account uses for the card.
+    /// The instrument shaped for display: a buyer-facing name, the standard icon set, and when it was a card, the card's brand, last four, issuer identification number, and the network transaction id the account uses for the card. The network transaction id is null when you read the payment as its buyer.
     public let paymentInstrument: Nullable<PaymentInstrument>
     /// The stored payment method that was charged, prefixed `payt_`. Null when the method was not saved.
     public let paymentMethodId: Nullable<String>
@@ -92,27 +94,33 @@ public struct Payment: Codable, Hashable, Sendable {
     public let refundedAmount: Nullable<Money>
     /// When the payment was refunded, or null.
     public let refundedAt: Nullable<String>
+    /// Why the buyer cannot open a Resolution Center case on this payment with `POST /resolution_center_cases`, or null when they can. `already_opened`: a case is already open or was decided (a withdrawn case does not count). `unsupported_payment_processor`: the payment method does not support cases. `out_of_date`: the window to open a case has passed. `not_paid`: the payment is not `paid`. `free`: nothing was charged. `already_refunded`: some of it has been refunded.
+    public let resolutionCenterIneligibleReason: Nullable<PaymentResolutionCenterIneligibleReason>
     /// When the earliest response is due on a dispute or Resolution Center case awaiting the account's response, as an ISO 8601 timestamp. Null when nothing awaits a response, or without the permission to read that dispute or case.
     public let responseDueAt: Nullable<String>
-    /// True when the payment is `open` and can be retried by hand with `POST /payments/{id}/retry`: its membership is `active`, `trialing`, or `past_due` (or it is a failed first payment on a `drafted` membership), it is not paid through an invoice payment link, and its one manual retry is not used up. A retry can still be refused when the company cannot currently accept payments.
+    /// True when the payment can be retried by hand with `POST /payments/{id}/retry`. The payment must be `open` and not paid through an invoice payment link. Its membership must be `active`, `trialing`, or `past_due`, or the payment must be a failed first payment on a `drafted` membership. Its one manual retry must not be used up. A retry can still be refused when the account cannot currently accept payments.
     public let retryable: Bool
-    /// Whop's published risk index from 0 (lowest) to 100 (highest), including enforced decision floors. This is not a fraud probability. Null when no score is available.
+    /// Whop's published risk index from 0 (lowest) to 100 (highest), including enforced decision floors. This is not a fraud probability. Null when no score is available or you read the payment as its buyer.
     public let riskScore: Nullable<Double>
     /// Deprecated. Risk score explanations are no longer provided; always null.
     /// DEPRECATED: Risk score explanations are no longer provided. Always null.
     public let riskSignals: Nullable<[String: JSONValue]>
-    /// When the portion not listed in `holds` posts to the account's available balance, at midnight UTC. The `financial_activity.funds_available` webhook's `posted_at` carries the same value when the settlement that clears it posts. Null until the payment is paid, and always null in list responses — retrieve the payment for it.
+    /// When the portion not listed in `holds` posts to the account's available balance, at midnight UTC. The `financial_activity.funds_available` webhook's `posted_at` carries the same value when the settlement that clears it posts. Null until the payment is paid or when you read the payment as its buyer, and always null in list responses — retrieve the payment for it.
     public let settlementTimeAt: Nullable<String>
     /// The shipment fulfilling this payment, prefixed `ship_`. Null when nothing ships or without the shipment:basic:read permission.
     public let shipmentId: Nullable<String>
     /// The shipping address for physical goods, or null.
     public let shippingAddress: Nullable<PaymentAddress>
+    /// The text the buyer's bank or card statement shows for this payment. Null when the processor did not report one.
+    public let statementDescriptor: Nullable<String>
     /// The lifecycle state of the charge: `open` while collection is outstanding, `paid` once the money moved, `pending` while a settlement rail clears, `void`/`uncollectible` when it ended without collecting.
     public let status: ReceiptStatus
     /// The dashboard's finer-grained reading of the payment, folding in refunds, disputes and Resolution Center cases.
     public let substatus: FriendlyReceiptStatus
     /// The price before discounts, tax and fees.
     public let subtotal: Nullable<Money>
+    /// The card surcharge the buyer pays for paying by credit card. It is included in `total` and `amount_charged`, and appears in `line_items` as a line of its own. Null when the payment has no surcharge.
+    public let surcharge: Nullable<Money>
     /// The sales tax or VAT collected. Null when no tax applied.
     public let taxAmount: Nullable<Money>
     /// Whether `tax_amount` was added on top of the price (`exclusive`) or was already inside it (`inclusive`).
@@ -121,19 +129,19 @@ public struct Payment: Codable, Hashable, Sendable {
     public let taxRefundedAmount: Money
     /// True when the buyer completed 3D Secure for this payment.
     public let threeDsVerified: Bool
-    /// The account-facing total: the price after discounts, plus any tax added on top. Excludes buyer fees, which the buyer pays above this amount — so this is not necessarily what the buyer's statement shows.
+    /// The account-facing total: the price after discounts, plus any tax added on top. Excludes buyer fees, which the buyer pays above this amount — so this is not necessarily what the buyer's statement shows; `amount_charged` is what the buyer is charged.
     public let total: Nullable<Money>
     /// When the payment last changed, as an ISO 8601 timestamp.
     public let updatedAt: String
-    /// The total converted to USD at the time of the charge, for reporting across currencies. Excludes the adaptive pricing FX markup, which the account does not keep.
+    /// The total converted to USD at the time of the charge, for reporting across currencies. Excludes the adaptive pricing FX markup, which the account does not keep. Null when you read the payment as its buyer.
     public let usdTotal: Nullable<Money>
-    /// The buyer. Null when the payment belongs to a company buyer rather than a user.
+    /// The buyer. Null when the buyer is an account rather than a user.
     public let user: Nullable<UserSummary>
     /// The buyer's browser user agent at checkout. Null when the buyer was not present at checkout, such as a subscription renewal, or without the member:basic:read permission.
     public let userAgent: Nullable<String>
     /// The variant that was charged, prefixed `plan_`.
     public let variantId: Nullable<String>
-    /// The Address Verification Service (AVS), cardholder name, and Card Verification Value (CVV/CVC) results, or null when the processor returned none.
+    /// The Address Verification Service (AVS), cardholder name, and Card Verification Value (CVV/CVC) results, or null when the processor returned none or you read the payment as its buyer.
     public let verificationChecks: Nullable<PaymentVerificationChecks>
     /// True when the payment can be voided or canceled. The request is rejected if the payment is no longer eligible — see `POST /payments/{id}/void`.
     public let voidable: Bool
@@ -144,7 +152,8 @@ public struct Payment: Codable, Hashable, Sendable {
 
     public init(
         accountId: Nullable<String>,
-        amountAfterFees: Money,
+        amountAfterFees: Nullable<Money>,
+        amountCharged: Money,
         autoCaptureAt: Nullable<String>,
         autoRefunded: Bool,
         billingAddress: Nullable<PaymentAddress>,
@@ -190,6 +199,7 @@ public struct Payment: Codable, Hashable, Sendable {
         refundable: Bool,
         refundedAmount: Nullable<Money>,
         refundedAt: Nullable<String>,
+        resolutionCenterIneligibleReason: Nullable<PaymentResolutionCenterIneligibleReason>,
         responseDueAt: Nullable<String>,
         retryable: Bool,
         riskScore: Nullable<Double>,
@@ -197,9 +207,11 @@ public struct Payment: Codable, Hashable, Sendable {
         settlementTimeAt: Nullable<String>,
         shipmentId: Nullable<String>,
         shippingAddress: Nullable<PaymentAddress>,
+        statementDescriptor: Nullable<String>,
         status: ReceiptStatus,
         substatus: FriendlyReceiptStatus,
         subtotal: Nullable<Money>,
+        surcharge: Nullable<Money>,
         taxAmount: Nullable<Money>,
         taxBehavior: Nullable<ReceiptTaxBehaviors>,
         taxRefundedAmount: Money,
@@ -217,6 +229,7 @@ public struct Payment: Codable, Hashable, Sendable {
     ) {
         self.accountId = accountId
         self.amountAfterFees = amountAfterFees
+        self.amountCharged = amountCharged
         self.autoCaptureAt = autoCaptureAt
         self.autoRefunded = autoRefunded
         self.billingAddress = billingAddress
@@ -262,6 +275,7 @@ public struct Payment: Codable, Hashable, Sendable {
         self.refundable = refundable
         self.refundedAmount = refundedAmount
         self.refundedAt = refundedAt
+        self.resolutionCenterIneligibleReason = resolutionCenterIneligibleReason
         self.responseDueAt = responseDueAt
         self.retryable = retryable
         self.riskScore = riskScore
@@ -269,9 +283,11 @@ public struct Payment: Codable, Hashable, Sendable {
         self.settlementTimeAt = settlementTimeAt
         self.shipmentId = shipmentId
         self.shippingAddress = shippingAddress
+        self.statementDescriptor = statementDescriptor
         self.status = status
         self.substatus = substatus
         self.subtotal = subtotal
+        self.surcharge = surcharge
         self.taxAmount = taxAmount
         self.taxBehavior = taxBehavior
         self.taxRefundedAmount = taxRefundedAmount
@@ -291,7 +307,8 @@ public struct Payment: Codable, Hashable, Sendable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.accountId = try container.decode(Nullable<String>.self, forKey: .accountId)
-        self.amountAfterFees = try container.decode(Money.self, forKey: .amountAfterFees)
+        self.amountAfterFees = try container.decode(Nullable<Money>.self, forKey: .amountAfterFees)
+        self.amountCharged = try container.decode(Money.self, forKey: .amountCharged)
         self.autoCaptureAt = try container.decode(Nullable<String>.self, forKey: .autoCaptureAt)
         self.autoRefunded = try container.decode(Bool.self, forKey: .autoRefunded)
         self.billingAddress = try container.decode(Nullable<PaymentAddress>.self, forKey: .billingAddress)
@@ -337,6 +354,7 @@ public struct Payment: Codable, Hashable, Sendable {
         self.refundable = try container.decode(Bool.self, forKey: .refundable)
         self.refundedAmount = try container.decode(Nullable<Money>.self, forKey: .refundedAmount)
         self.refundedAt = try container.decode(Nullable<String>.self, forKey: .refundedAt)
+        self.resolutionCenterIneligibleReason = try container.decode(Nullable<PaymentResolutionCenterIneligibleReason>.self, forKey: .resolutionCenterIneligibleReason)
         self.responseDueAt = try container.decode(Nullable<String>.self, forKey: .responseDueAt)
         self.retryable = try container.decode(Bool.self, forKey: .retryable)
         self.riskScore = try container.decode(Nullable<Double>.self, forKey: .riskScore)
@@ -344,9 +362,11 @@ public struct Payment: Codable, Hashable, Sendable {
         self.settlementTimeAt = try container.decode(Nullable<String>.self, forKey: .settlementTimeAt)
         self.shipmentId = try container.decode(Nullable<String>.self, forKey: .shipmentId)
         self.shippingAddress = try container.decode(Nullable<PaymentAddress>.self, forKey: .shippingAddress)
+        self.statementDescriptor = try container.decode(Nullable<String>.self, forKey: .statementDescriptor)
         self.status = try container.decode(ReceiptStatus.self, forKey: .status)
         self.substatus = try container.decode(FriendlyReceiptStatus.self, forKey: .substatus)
         self.subtotal = try container.decode(Nullable<Money>.self, forKey: .subtotal)
+        self.surcharge = try container.decode(Nullable<Money>.self, forKey: .surcharge)
         self.taxAmount = try container.decode(Nullable<Money>.self, forKey: .taxAmount)
         self.taxBehavior = try container.decode(Nullable<ReceiptTaxBehaviors>.self, forKey: .taxBehavior)
         self.taxRefundedAmount = try container.decode(Money.self, forKey: .taxRefundedAmount)
@@ -368,6 +388,7 @@ public struct Payment: Codable, Hashable, Sendable {
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.accountId, forKey: .accountId)
         try container.encode(self.amountAfterFees, forKey: .amountAfterFees)
+        try container.encode(self.amountCharged, forKey: .amountCharged)
         try container.encode(self.autoCaptureAt, forKey: .autoCaptureAt)
         try container.encode(self.autoRefunded, forKey: .autoRefunded)
         try container.encode(self.billingAddress, forKey: .billingAddress)
@@ -413,6 +434,7 @@ public struct Payment: Codable, Hashable, Sendable {
         try container.encode(self.refundable, forKey: .refundable)
         try container.encode(self.refundedAmount, forKey: .refundedAmount)
         try container.encode(self.refundedAt, forKey: .refundedAt)
+        try container.encode(self.resolutionCenterIneligibleReason, forKey: .resolutionCenterIneligibleReason)
         try container.encode(self.responseDueAt, forKey: .responseDueAt)
         try container.encode(self.retryable, forKey: .retryable)
         try container.encode(self.riskScore, forKey: .riskScore)
@@ -420,9 +442,11 @@ public struct Payment: Codable, Hashable, Sendable {
         try container.encode(self.settlementTimeAt, forKey: .settlementTimeAt)
         try container.encode(self.shipmentId, forKey: .shipmentId)
         try container.encode(self.shippingAddress, forKey: .shippingAddress)
+        try container.encode(self.statementDescriptor, forKey: .statementDescriptor)
         try container.encode(self.status, forKey: .status)
         try container.encode(self.substatus, forKey: .substatus)
         try container.encode(self.subtotal, forKey: .subtotal)
+        try container.encode(self.surcharge, forKey: .surcharge)
         try container.encode(self.taxAmount, forKey: .taxAmount)
         try container.encode(self.taxBehavior, forKey: .taxBehavior)
         try container.encode(self.taxRefundedAmount, forKey: .taxRefundedAmount)
@@ -442,6 +466,7 @@ public struct Payment: Codable, Hashable, Sendable {
     enum CodingKeys: String, CodingKey, CaseIterable {
         case accountId = "account_id"
         case amountAfterFees = "amount_after_fees"
+        case amountCharged = "amount_charged"
         case autoCaptureAt = "auto_capture_at"
         case autoRefunded = "auto_refunded"
         case billingAddress = "billing_address"
@@ -487,6 +512,7 @@ public struct Payment: Codable, Hashable, Sendable {
         case refundable
         case refundedAmount = "refunded_amount"
         case refundedAt = "refunded_at"
+        case resolutionCenterIneligibleReason = "resolution_center_ineligible_reason"
         case responseDueAt = "response_due_at"
         case retryable
         case riskScore = "risk_score"
@@ -494,9 +520,11 @@ public struct Payment: Codable, Hashable, Sendable {
         case settlementTimeAt = "settlement_time_at"
         case shipmentId = "shipment_id"
         case shippingAddress = "shipping_address"
+        case statementDescriptor = "statement_descriptor"
         case status
         case substatus
         case subtotal
+        case surcharge
         case taxAmount = "tax_amount"
         case taxBehavior = "tax_behavior"
         case taxRefundedAmount = "tax_refunded_amount"

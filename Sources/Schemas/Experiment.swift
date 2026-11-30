@@ -14,10 +14,10 @@ public struct Experiment: Codable, Hashable, Sendable {
     public let createdAt: Nullable<String>?
     /// ID of the user who created the experiment, prefixed `user_`. `null` for experiments created before creators were recorded.
     public let createdBy: Nullable<String>?
+    /// How the experiment is decided. `autopilot` ends it as soon as a result is outside the margin of error, shipping the arm that won or keeping control if it lost. If its window passes with no clear result, `autopilot` keeps control. `require_approval` leaves every arm serving for the owner to end. `null` leaves it to the owner.
+    public let decisionMode: Nullable<ExperimentDecisionMode>?
     /// When the experiment stopped collecting data, as an ISO 8601 timestamp. `null` while still running.
     public let endedAt: Nullable<String>?
-    /// `true` when this was created as a feature flag rather than a full experiment. Feature flags share the same evaluation API but do not collect metric results.
-    public let featureFlagOnly: Nullable<Bool>?
     /// What was learned and why this outcome, recorded when the experiment was ended. `null` until then.
     public let findings: Nullable<String>?
     /// Developer-chosen handle referenced from code. Anywhere the API takes an experiment identifier, the `expt_` id and the flag_key are interchangeable.
@@ -26,6 +26,8 @@ public struct Experiment: Codable, Hashable, Sendable {
     public let hypothesis: Nullable<String>?
     /// Unique identifier for the experiment, prefixed `expt_`.
     public let id: String
+    /// The kind of experiment: `boolean` is a feature flag, `experiment` assigns its subjects to arms, `beforeafter` compares a change with the period before it.
+    public let kind: ExperimentKind?
     /// Key-value pairs attached when the experiment was created. Empty when none were set.
     public let metadata: [String: String]?
     /// Human-readable display name.
@@ -36,9 +38,9 @@ public struct Experiment: Codable, Hashable, Sendable {
     public let startedAt: Nullable<String>?
     /// Lifecycle state. `draft` — not yet live; `active` — currently running; `paused` — traffic paused; `ended` — concluded.
     public let status: ExperimentStatus
-    /// Rules gating who is in the experiment at all. Conditions within a rule are AND-ed, rules are OR-ed, and `exclude` rules always win. Empty means everyone qualifies.
-    public let targetingRules: [ExperimentTargetingRulesItem]
-    public let updatedAt: Nullable<String>
+    /// The measures the experiment sets out to move, as the stats API reads them. `null` when there are none.
+    public let targetStats: Nullable<[ExperimentStat]>?
+    public let updatedAt: Nullable<Date>
     /// Treatment arms. Users outside every arm's allocation form the implicit `control` group. Weights only ever grow and arms are never removed, so a user moves from control into a treatment at most once.
     public let variants: [ExperimentVariantsItem]
     /// The treatment that won, set when the experiment was ended. Once set, every evaluation returns this arm to every caller regardless of targeting or allocation, and no further exposures are recorded. `null` means control won — an ended experiment with no winning arm evaluates to `control` for everyone. Always `null` for feature flags, which simply evaluate to disabled once ended.
@@ -54,19 +56,20 @@ public struct Experiment: Codable, Hashable, Sendable {
         control: ExperimentControl,
         createdAt: Nullable<String>? = nil,
         createdBy: Nullable<String>? = nil,
+        decisionMode: Nullable<ExperimentDecisionMode>? = nil,
         endedAt: Nullable<String>? = nil,
-        featureFlagOnly: Nullable<Bool>? = nil,
         findings: Nullable<String>? = nil,
         flagKey: String,
         hypothesis: Nullable<String>? = nil,
         id: String,
+        kind: ExperimentKind? = nil,
         metadata: [String: String]? = nil,
         name: String,
         relatedResource: ExperimentResourceReference,
         startedAt: Nullable<String>? = nil,
         status: ExperimentStatus,
-        targetingRules: [ExperimentTargetingRulesItem],
-        updatedAt: Nullable<String>,
+        targetStats: Nullable<[ExperimentStat]>? = nil,
+        updatedAt: Nullable<Date>,
         variants: [ExperimentVariantsItem],
         winningArm: Nullable<String>? = nil,
         additionalProperties: [String: JSONValue] = .init()
@@ -78,18 +81,19 @@ public struct Experiment: Codable, Hashable, Sendable {
         self.control = control
         self.createdAt = createdAt
         self.createdBy = createdBy
+        self.decisionMode = decisionMode
         self.endedAt = endedAt
-        self.featureFlagOnly = featureFlagOnly
         self.findings = findings
         self.flagKey = flagKey
         self.hypothesis = hypothesis
         self.id = id
+        self.kind = kind
         self.metadata = metadata
         self.name = name
         self.relatedResource = relatedResource
         self.startedAt = startedAt
         self.status = status
-        self.targetingRules = targetingRules
+        self.targetStats = targetStats
         self.updatedAt = updatedAt
         self.variants = variants
         self.winningArm = winningArm
@@ -105,19 +109,20 @@ public struct Experiment: Codable, Hashable, Sendable {
         self.control = try container.decode(ExperimentControl.self, forKey: .control)
         self.createdAt = try container.decodeNullableIfPresent(String.self, forKey: .createdAt)
         self.createdBy = try container.decodeNullableIfPresent(String.self, forKey: .createdBy)
+        self.decisionMode = try container.decodeNullableIfPresent(ExperimentDecisionMode.self, forKey: .decisionMode)
         self.endedAt = try container.decodeNullableIfPresent(String.self, forKey: .endedAt)
-        self.featureFlagOnly = try container.decodeNullableIfPresent(Bool.self, forKey: .featureFlagOnly)
         self.findings = try container.decodeNullableIfPresent(String.self, forKey: .findings)
         self.flagKey = try container.decode(String.self, forKey: .flagKey)
         self.hypothesis = try container.decodeNullableIfPresent(String.self, forKey: .hypothesis)
         self.id = try container.decode(String.self, forKey: .id)
+        self.kind = try container.decodeIfPresent(ExperimentKind.self, forKey: .kind)
         self.metadata = try container.decodeIfPresent([String: String].self, forKey: .metadata)
         self.name = try container.decode(String.self, forKey: .name)
         self.relatedResource = try container.decode(ExperimentResourceReference.self, forKey: .relatedResource)
         self.startedAt = try container.decodeNullableIfPresent(String.self, forKey: .startedAt)
         self.status = try container.decode(ExperimentStatus.self, forKey: .status)
-        self.targetingRules = try container.decode([ExperimentTargetingRulesItem].self, forKey: .targetingRules)
-        self.updatedAt = try container.decode(Nullable<String>.self, forKey: .updatedAt)
+        self.targetStats = try container.decodeNullableIfPresent([ExperimentStat].self, forKey: .targetStats)
+        self.updatedAt = try container.decode(Nullable<Date>.self, forKey: .updatedAt)
         self.variants = try container.decode([ExperimentVariantsItem].self, forKey: .variants)
         self.winningArm = try container.decodeNullableIfPresent(String.self, forKey: .winningArm)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -133,18 +138,19 @@ public struct Experiment: Codable, Hashable, Sendable {
         try container.encode(self.control, forKey: .control)
         try container.encodeNullableIfPresent(self.createdAt, forKey: .createdAt)
         try container.encodeNullableIfPresent(self.createdBy, forKey: .createdBy)
+        try container.encodeNullableIfPresent(self.decisionMode, forKey: .decisionMode)
         try container.encodeNullableIfPresent(self.endedAt, forKey: .endedAt)
-        try container.encodeNullableIfPresent(self.featureFlagOnly, forKey: .featureFlagOnly)
         try container.encodeNullableIfPresent(self.findings, forKey: .findings)
         try container.encode(self.flagKey, forKey: .flagKey)
         try container.encodeNullableIfPresent(self.hypothesis, forKey: .hypothesis)
         try container.encode(self.id, forKey: .id)
+        try container.encodeIfPresent(self.kind, forKey: .kind)
         try container.encodeIfPresent(self.metadata, forKey: .metadata)
         try container.encode(self.name, forKey: .name)
         try container.encode(self.relatedResource, forKey: .relatedResource)
         try container.encodeNullableIfPresent(self.startedAt, forKey: .startedAt)
         try container.encode(self.status, forKey: .status)
-        try container.encode(self.targetingRules, forKey: .targetingRules)
+        try container.encodeNullableIfPresent(self.targetStats, forKey: .targetStats)
         try container.encode(self.updatedAt, forKey: .updatedAt)
         try container.encode(self.variants, forKey: .variants)
         try container.encodeNullableIfPresent(self.winningArm, forKey: .winningArm)
@@ -159,18 +165,19 @@ public struct Experiment: Codable, Hashable, Sendable {
         case control
         case createdAt = "created_at"
         case createdBy = "created_by"
+        case decisionMode = "decision_mode"
         case endedAt = "ended_at"
-        case featureFlagOnly = "feature_flag_only"
         case findings
         case flagKey = "flag_key"
         case hypothesis
         case id
+        case kind
         case metadata
         case name
         case relatedResource = "related_resource"
         case startedAt = "started_at"
         case status
-        case targetingRules = "targeting_rules"
+        case targetStats = "target_stats"
         case updatedAt = "updated_at"
         case variants
         case winningArm = "winning_arm"

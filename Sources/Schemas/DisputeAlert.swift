@@ -9,8 +9,6 @@ public struct DisputeAlert: Codable, Hashable, Sendable {
     public let autoRefunded: Bool
     /// The card network as reported by the issuer, lowercased, such as `visa` or `mastercard`. `unknown` when the report carries neither a network nor a recognizable BIN.
     public let cardBrand: Nullable<String>
-    /// What the cardholder claims. `fraud` when they say they didn't make the payment: always for an `early_fraud_warning`, and for Ethoca fraud alerts and Visa RDR cases filed under a fraud reason. `customer_dispute` when they made the payment but dispute it, such as a product not received or a canceled subscription. `null` when the alert carries no claim, such as an issuer's request for transaction documents.
-    public let category: Nullable<DisputeAlertCategory>
     /// When Whop received the alert, as an ISO 8601 timestamp.
     public let createdAt: String
     /// Three-letter ISO currency code of the alerted amount.
@@ -28,6 +26,8 @@ public struct DisputeAlert: Codable, Hashable, Sendable {
     public let paymentId: Nullable<String>
     /// The product the alerted payment was for, prefixed `prod_`.
     public let productId: Nullable<String>
+    /// What the cardholder claims. `fraud` when they say they didn't make the payment: always for an `early_fraud_warning`, and for Ethoca fraud alerts and Visa RDR cases filed under a fraud reason. `customer_dispute` when they made the payment but dispute it, such as a product not received or a canceled subscription. `null` when the alert carries no claim, such as an issuer's request for transaction documents.
+    public let reason: Nullable<DisputeAlertReason>
     /// When the issuer filed the report, as an ISO 8601 timestamp. Earlier than `created_at`, which is when Whop received it.
     public let reportedAt: String
     /// The network program that sent the alert, which `type` alone doesn't tell apart. `ethoca` for Mastercard Ethoca, `cdrn` for Visa Verifi CDRN, `rdr` for Visa RDR, `tc40` / `safe` for a Visa / Mastercard fraud report, `paypal` for a PayPal alert. `null` when the network didn't say.
@@ -46,7 +46,6 @@ public struct DisputeAlert: Codable, Hashable, Sendable {
         amount: Double,
         autoRefunded: Bool,
         cardBrand: Nullable<String>,
-        category: Nullable<DisputeAlertCategory>,
         createdAt: String,
         currency: String,
         fee: Nullable<Money>,
@@ -55,6 +54,7 @@ public struct DisputeAlert: Codable, Hashable, Sendable {
         issuer: Nullable<String>,
         paymentId: Nullable<String>,
         productId: Nullable<String>,
+        reason: Nullable<DisputeAlertReason>,
         reportedAt: String,
         source: Nullable<DisputeAlertSource>,
         transactionAt: Nullable<String>,
@@ -66,7 +66,6 @@ public struct DisputeAlert: Codable, Hashable, Sendable {
         self.amount = amount
         self.autoRefunded = autoRefunded
         self.cardBrand = cardBrand
-        self.category = category
         self.createdAt = createdAt
         self.currency = currency
         self.fee = fee
@@ -75,6 +74,7 @@ public struct DisputeAlert: Codable, Hashable, Sendable {
         self.issuer = issuer
         self.paymentId = paymentId
         self.productId = productId
+        self.reason = reason
         self.reportedAt = reportedAt
         self.source = source
         self.transactionAt = transactionAt
@@ -89,7 +89,6 @@ public struct DisputeAlert: Codable, Hashable, Sendable {
         self.amount = try container.decode(Double.self, forKey: .amount)
         self.autoRefunded = try container.decode(Bool.self, forKey: .autoRefunded)
         self.cardBrand = try container.decode(Nullable<String>.self, forKey: .cardBrand)
-        self.category = try container.decode(Nullable<DisputeAlertCategory>.self, forKey: .category)
         self.createdAt = try container.decode(String.self, forKey: .createdAt)
         self.currency = try container.decode(String.self, forKey: .currency)
         self.fee = try container.decode(Nullable<Money>.self, forKey: .fee)
@@ -98,6 +97,7 @@ public struct DisputeAlert: Codable, Hashable, Sendable {
         self.issuer = try container.decode(Nullable<String>.self, forKey: .issuer)
         self.paymentId = try container.decode(Nullable<String>.self, forKey: .paymentId)
         self.productId = try container.decode(Nullable<String>.self, forKey: .productId)
+        self.reason = try container.decode(Nullable<DisputeAlertReason>.self, forKey: .reason)
         self.reportedAt = try container.decode(String.self, forKey: .reportedAt)
         self.source = try container.decode(Nullable<DisputeAlertSource>.self, forKey: .source)
         self.transactionAt = try container.decode(Nullable<String>.self, forKey: .transactionAt)
@@ -113,7 +113,6 @@ public struct DisputeAlert: Codable, Hashable, Sendable {
         try container.encode(self.amount, forKey: .amount)
         try container.encode(self.autoRefunded, forKey: .autoRefunded)
         try container.encode(self.cardBrand, forKey: .cardBrand)
-        try container.encode(self.category, forKey: .category)
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.currency, forKey: .currency)
         try container.encode(self.fee, forKey: .fee)
@@ -122,6 +121,7 @@ public struct DisputeAlert: Codable, Hashable, Sendable {
         try container.encode(self.issuer, forKey: .issuer)
         try container.encode(self.paymentId, forKey: .paymentId)
         try container.encode(self.productId, forKey: .productId)
+        try container.encode(self.reason, forKey: .reason)
         try container.encode(self.reportedAt, forKey: .reportedAt)
         try container.encode(self.source, forKey: .source)
         try container.encode(self.transactionAt, forKey: .transactionAt)
@@ -135,7 +135,6 @@ public struct DisputeAlert: Codable, Hashable, Sendable {
         case amount
         case autoRefunded = "auto_refunded"
         case cardBrand = "card_brand"
-        case category
         case createdAt = "created_at"
         case currency
         case fee
@@ -144,6 +143,7 @@ public struct DisputeAlert: Codable, Hashable, Sendable {
         case issuer
         case paymentId = "payment_id"
         case productId = "product_id"
+        case reason
         case reportedAt = "reported_at"
         case source
         case transactionAt = "transaction_at"

@@ -1,12 +1,12 @@
 import Foundation
 
 public struct ListPermissionsResponse: Codable, Hashable, Sendable {
-    public let data: [ListPermissionsResponseDataItem]
+    public let data: [PermissionGrant]
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
     public init(
-        data: [ListPermissionsResponseDataItem],
+        data: [PermissionGrant],
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.data = data
@@ -15,7 +15,7 @@ public struct ListPermissionsResponse: Codable, Hashable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.decode([ListPermissionsResponseDataItem].self, forKey: .data)
+        self.data = try container.decode([PermissionGrant].self, forKey: .data)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 

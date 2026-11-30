@@ -29,7 +29,7 @@ import WhopSDK
                       "budget_amount_local": 60,
                       "budget_currency": "usd",
                       "budget_type": "daily",
-                      "click_through_rate": 0.025,
+                      "click_through_rate": 0.02,
                       "clicks": 5500,
                       "completed_registration_value": 1650,
                       "completed_registrations": 55,
@@ -37,7 +37,7 @@ import WhopSDK
                       "contacts": 88,
                       "conversion_event": "purchase",
                       "cost_per_added_to_cart": 8,
-                      "cost_per_click": 0.24,
+                      "cost_per_click": 0.3,
                       "cost_per_completed_registration": 24,
                       "cost_per_contact": 15,
                       "cost_per_lead": 10,
@@ -102,7 +102,7 @@ import WhopSDK
                           }
                         ]
                       },
-                      "delivery_status": "in_appeal",
+                      "delivery_status": "rejected",
                       "demographics": {
                         "automatic": false,
                         "gender": "all",
@@ -272,7 +272,7 @@ import WhopSDK
                     budgetAmountLocal: Nullable<Double>.value(60),
                     budgetCurrency: "usd",
                     budgetType: Nullable<AdGroupBudgetType>.value(AdGroupBudgetType.daily),
-                    clickThroughRate: 0.025,
+                    clickThroughRate: 0.02,
                     clicks: 5500,
                     completedRegistrationValue: 1650,
                     completedRegistrations: 55,
@@ -282,7 +282,7 @@ import WhopSDK
                         ConversionEventZero.purchase
                     )),
                     costPerAddedToCart: Nullable<Double>.value(8),
-                    costPerClick: 0.24,
+                    costPerClick: 0.3,
                     costPerCompletedRegistration: Nullable<Double>.value(24),
                     costPerContact: Nullable<Double>.value(15),
                     costPerLead: Nullable<Double>.value(10),
@@ -347,7 +347,7 @@ import WhopSDK
                             )
                         ])
                     )),
-                    deliveryStatus: AdGroupDeliveryStatus.inAppeal,
+                    deliveryStatus: AdGroupDeliveryStatus.rejected,
                     demographics: AdGroupDemographics(
                         automatic: false,
                         gender: AdGroupDemographicsGender.all,
@@ -628,7 +628,7 @@ import WhopSDK
                           }
                         ]
                       },
-                      "delivery_status": "in_appeal",
+                      "delivery_status": "rejected",
                       "demographics": {
                         "automatic": true,
                         "gender": "all",
@@ -938,7 +938,7 @@ import WhopSDK
                           }
                         ]
                       },
-                      "delivery_status": "in_appeal",
+                      "delivery_status": "rejected",
                       "demographics": {
                         "automatic": true,
                         "gender": "all",
@@ -1272,7 +1272,7 @@ import WhopSDK
                             )
                         ])
                     )),
-                    deliveryStatus: AdGroupDeliveryStatus.inAppeal,
+                    deliveryStatus: AdGroupDeliveryStatus.rejected,
                     demographics: AdGroupDemographics(
                         automatic: true,
                         gender: AdGroupDemographicsGender.all,
@@ -1588,7 +1588,7 @@ import WhopSDK
                             )
                         ])
                     )),
-                    deliveryStatus: AdGroupDeliveryStatus.inAppeal,
+                    deliveryStatus: AdGroupDeliveryStatus.rejected,
                     demographics: AdGroupDemographics(
                         automatic: true,
                         gender: AdGroupDemographicsGender.all,
@@ -1810,7 +1810,7 @@ import WhopSDK
                   "budget_amount_local": 60,
                   "budget_currency": "usd",
                   "budget_type": "daily",
-                  "click_through_rate": 0.025,
+                  "click_through_rate": 0.02,
                   "clicks": 5500,
                   "completed_registration_value": 1650,
                   "completed_registrations": 55,
@@ -1818,7 +1818,7 @@ import WhopSDK
                   "contacts": 88,
                   "conversion_event": "purchase",
                   "cost_per_added_to_cart": 8,
-                  "cost_per_click": 0.24,
+                  "cost_per_click": 0.3,
                   "cost_per_completed_registration": 24,
                   "cost_per_contact": 15,
                   "cost_per_lead": 10,
@@ -1883,7 +1883,7 @@ import WhopSDK
                       }
                     ]
                   },
-                  "delivery_status": "in_appeal",
+                  "delivery_status": "rejected",
                   "demographics": {
                     "automatic": false,
                     "gender": "all",
@@ -2043,7 +2043,7 @@ import WhopSDK
             budgetAmountLocal: Nullable<Double>.value(60),
             budgetCurrency: "usd",
             budgetType: Nullable<AdGroupBudgetType>.value(AdGroupBudgetType.daily),
-            clickThroughRate: 0.025,
+            clickThroughRate: 0.02,
             clicks: 5500,
             completedRegistrationValue: 1650,
             completedRegistrations: 55,
@@ -2053,7 +2053,7 @@ import WhopSDK
                 ConversionEventZero.purchase
             )),
             costPerAddedToCart: Nullable<Double>.value(8),
-            costPerClick: 0.24,
+            costPerClick: 0.3,
             costPerCompletedRegistration: Nullable<Double>.value(24),
             costPerContact: Nullable<Double>.value(15),
             costPerLead: Nullable<Double>.value(10),
@@ -2118,7 +2118,7 @@ import WhopSDK
                     )
                 ])
             )),
-            deliveryStatus: AdGroupDeliveryStatus.inAppeal,
+            deliveryStatus: AdGroupDeliveryStatus.rejected,
             demographics: AdGroupDemographics(
                 automatic: false,
                 gender: AdGroupDemographicsGender.all,
@@ -2387,7 +2387,7 @@ import WhopSDK
                       }
                     ]
                   },
-                  "delivery_status": "in_appeal",
+                  "delivery_status": "rejected",
                   "demographics": {
                     "automatic": true,
                     "gender": "all",
@@ -2711,7 +2711,7 @@ import WhopSDK
                     )
                 ])
             )),
-            deliveryStatus: AdGroupDeliveryStatus.inAppeal,
+            deliveryStatus: AdGroupDeliveryStatus.rejected,
             demographics: AdGroupDemographics(
                 automatic: true,
                 gender: AdGroupDemographicsGender.all,
@@ -2928,7 +2928,7 @@ import WhopSDK
                   "budget_amount_local": 60,
                   "budget_currency": "usd",
                   "budget_type": "daily",
-                  "click_through_rate": 0.025,
+                  "click_through_rate": 0.02,
                   "clicks": 5500,
                   "completed_registration_value": 1650,
                   "completed_registrations": 55,
@@ -2936,7 +2936,7 @@ import WhopSDK
                   "contacts": 88,
                   "conversion_event": "purchase",
                   "cost_per_added_to_cart": 8,
-                  "cost_per_click": 0.24,
+                  "cost_per_click": 0.3,
                   "cost_per_completed_registration": 24,
                   "cost_per_contact": 15,
                   "cost_per_lead": 10,
@@ -3001,7 +3001,7 @@ import WhopSDK
                       }
                     ]
                   },
-                  "delivery_status": "in_appeal",
+                  "delivery_status": "rejected",
                   "demographics": {
                     "automatic": false,
                     "gender": "all",
@@ -3161,7 +3161,7 @@ import WhopSDK
             budgetAmountLocal: Nullable<Double>.value(60),
             budgetCurrency: "usd",
             budgetType: Nullable<AdGroupBudgetType>.value(AdGroupBudgetType.daily),
-            clickThroughRate: 0.025,
+            clickThroughRate: 0.02,
             clicks: 5500,
             completedRegistrationValue: 1650,
             completedRegistrations: 55,
@@ -3171,7 +3171,7 @@ import WhopSDK
                 ConversionEventZero.purchase
             )),
             costPerAddedToCart: Nullable<Double>.value(8),
-            costPerClick: 0.24,
+            costPerClick: 0.3,
             costPerCompletedRegistration: Nullable<Double>.value(24),
             costPerContact: Nullable<Double>.value(15),
             costPerLead: Nullable<Double>.value(10),
@@ -3236,7 +3236,7 @@ import WhopSDK
                     )
                 ])
             )),
-            deliveryStatus: AdGroupDeliveryStatus.inAppeal,
+            deliveryStatus: AdGroupDeliveryStatus.rejected,
             demographics: AdGroupDemographics(
                 automatic: false,
                 gender: AdGroupDemographicsGender.all,
@@ -3505,7 +3505,7 @@ import WhopSDK
                       }
                     ]
                   },
-                  "delivery_status": "in_appeal",
+                  "delivery_status": "rejected",
                   "demographics": {
                     "automatic": true,
                     "gender": "all",
@@ -3829,7 +3829,7 @@ import WhopSDK
                     )
                 ])
             )),
-            deliveryStatus: AdGroupDeliveryStatus.inAppeal,
+            deliveryStatus: AdGroupDeliveryStatus.rejected,
             demographics: AdGroupDemographics(
                 automatic: true,
                 gender: AdGroupDemographicsGender.all,
@@ -4102,7 +4102,7 @@ import WhopSDK
                   "budget_amount_local": 60,
                   "budget_currency": "usd",
                   "budget_type": "daily",
-                  "click_through_rate": 0.025,
+                  "click_through_rate": 0.02,
                   "clicks": 5500,
                   "completed_registration_value": 1650,
                   "completed_registrations": 55,
@@ -4110,7 +4110,7 @@ import WhopSDK
                   "contacts": 88,
                   "conversion_event": "purchase",
                   "cost_per_added_to_cart": 8,
-                  "cost_per_click": 0.24,
+                  "cost_per_click": 0.3,
                   "cost_per_completed_registration": 24,
                   "cost_per_contact": 15,
                   "cost_per_lead": 10,
@@ -4175,7 +4175,7 @@ import WhopSDK
                       }
                     ]
                   },
-                  "delivery_status": "in_appeal",
+                  "delivery_status": "rejected",
                   "demographics": {
                     "automatic": false,
                     "gender": "all",
@@ -4335,7 +4335,7 @@ import WhopSDK
             budgetAmountLocal: Nullable<Double>.value(60),
             budgetCurrency: "usd",
             budgetType: Nullable<AdGroupBudgetType>.value(AdGroupBudgetType.daily),
-            clickThroughRate: 0.025,
+            clickThroughRate: 0.02,
             clicks: 5500,
             completedRegistrationValue: 1650,
             completedRegistrations: 55,
@@ -4345,7 +4345,7 @@ import WhopSDK
                 ConversionEventZero.purchase
             )),
             costPerAddedToCart: Nullable<Double>.value(8),
-            costPerClick: 0.24,
+            costPerClick: 0.3,
             costPerCompletedRegistration: Nullable<Double>.value(24),
             costPerContact: Nullable<Double>.value(15),
             costPerLead: Nullable<Double>.value(10),
@@ -4410,7 +4410,7 @@ import WhopSDK
                     )
                 ])
             )),
-            deliveryStatus: AdGroupDeliveryStatus.inAppeal,
+            deliveryStatus: AdGroupDeliveryStatus.rejected,
             demographics: AdGroupDemographics(
                 automatic: false,
                 gender: AdGroupDemographicsGender.all,
@@ -4680,7 +4680,7 @@ import WhopSDK
                       }
                     ]
                   },
-                  "delivery_status": "in_appeal",
+                  "delivery_status": "rejected",
                   "demographics": {
                     "automatic": true,
                     "gender": "all",
@@ -5004,7 +5004,7 @@ import WhopSDK
                     )
                 ])
             )),
-            deliveryStatus: AdGroupDeliveryStatus.inAppeal,
+            deliveryStatus: AdGroupDeliveryStatus.rejected,
             demographics: AdGroupDemographics(
                 automatic: true,
                 gender: AdGroupDemographicsGender.all,
@@ -5224,7 +5224,7 @@ import WhopSDK
                       "budget_amount_local": 60,
                       "budget_currency": "usd",
                       "budget_type": "daily",
-                      "click_through_rate": 0.025,
+                      "click_through_rate": 0.02,
                       "clicks": 5500,
                       "completed_registration_value": 1650,
                       "completed_registrations": 55,
@@ -5232,7 +5232,7 @@ import WhopSDK
                       "contacts": 88,
                       "conversion_event": "purchase",
                       "cost_per_added_to_cart": 8,
-                      "cost_per_click": 0.24,
+                      "cost_per_click": 0.3,
                       "cost_per_completed_registration": 24,
                       "cost_per_contact": 15,
                       "cost_per_lead": 10,
@@ -5297,7 +5297,7 @@ import WhopSDK
                           }
                         ]
                       },
-                      "delivery_status": "in_appeal",
+                      "delivery_status": "rejected",
                       "demographics": {
                         "automatic": false,
                         "gender": "all",
@@ -5461,7 +5461,7 @@ import WhopSDK
                     budgetAmountLocal: Nullable<Double>.value(60),
                     budgetCurrency: "usd",
                     budgetType: Nullable<AdGroupBudgetType>.value(AdGroupBudgetType.daily),
-                    clickThroughRate: 0.025,
+                    clickThroughRate: 0.02,
                     clicks: 5500,
                     completedRegistrationValue: 1650,
                     completedRegistrations: 55,
@@ -5471,7 +5471,7 @@ import WhopSDK
                         ConversionEventZero.purchase
                     )),
                     costPerAddedToCart: Nullable<Double>.value(8),
-                    costPerClick: 0.24,
+                    costPerClick: 0.3,
                     costPerCompletedRegistration: Nullable<Double>.value(24),
                     costPerContact: Nullable<Double>.value(15),
                     costPerLead: Nullable<Double>.value(10),
@@ -5536,7 +5536,7 @@ import WhopSDK
                             )
                         ])
                     )),
-                    deliveryStatus: AdGroupDeliveryStatus.inAppeal,
+                    deliveryStatus: AdGroupDeliveryStatus.rejected,
                     demographics: AdGroupDemographics(
                         automatic: false,
                         gender: AdGroupDemographicsGender.all,
@@ -5810,7 +5810,7 @@ import WhopSDK
                           }
                         ]
                       },
-                      "delivery_status": "in_appeal",
+                      "delivery_status": "rejected",
                       "demographics": {
                         "automatic": true,
                         "gender": "all",
@@ -6120,7 +6120,7 @@ import WhopSDK
                           }
                         ]
                       },
-                      "delivery_status": "in_appeal",
+                      "delivery_status": "rejected",
                       "demographics": {
                         "automatic": true,
                         "gender": "all",
@@ -6448,7 +6448,7 @@ import WhopSDK
                             )
                         ])
                     )),
-                    deliveryStatus: AdGroupDeliveryStatus.inAppeal,
+                    deliveryStatus: AdGroupDeliveryStatus.rejected,
                     demographics: AdGroupDemographics(
                         automatic: true,
                         gender: AdGroupDemographicsGender.all,
@@ -6764,7 +6764,7 @@ import WhopSDK
                             )
                         ])
                     )),
-                    deliveryStatus: AdGroupDeliveryStatus.inAppeal,
+                    deliveryStatus: AdGroupDeliveryStatus.rejected,
                     demographics: AdGroupDemographics(
                         automatic: true,
                         gender: AdGroupDemographicsGender.all,
@@ -6984,7 +6984,7 @@ import WhopSDK
                   "budget_amount_local": 60,
                   "budget_currency": "usd",
                   "budget_type": "daily",
-                  "click_through_rate": 0.025,
+                  "click_through_rate": 0.02,
                   "clicks": 5500,
                   "completed_registration_value": 1650,
                   "completed_registrations": 55,
@@ -6992,7 +6992,7 @@ import WhopSDK
                   "contacts": 88,
                   "conversion_event": "purchase",
                   "cost_per_added_to_cart": 8,
-                  "cost_per_click": 0.24,
+                  "cost_per_click": 0.3,
                   "cost_per_completed_registration": 24,
                   "cost_per_contact": 15,
                   "cost_per_lead": 10,
@@ -7057,7 +7057,7 @@ import WhopSDK
                       }
                     ]
                   },
-                  "delivery_status": "in_appeal",
+                  "delivery_status": "rejected",
                   "demographics": {
                     "automatic": false,
                     "gender": "all",
@@ -7217,7 +7217,7 @@ import WhopSDK
             budgetAmountLocal: Nullable<Double>.value(60),
             budgetCurrency: "usd",
             budgetType: Nullable<AdGroupBudgetType>.value(AdGroupBudgetType.daily),
-            clickThroughRate: 0.025,
+            clickThroughRate: 0.02,
             clicks: 5500,
             completedRegistrationValue: 1650,
             completedRegistrations: 55,
@@ -7227,7 +7227,7 @@ import WhopSDK
                 ConversionEventZero.purchase
             )),
             costPerAddedToCart: Nullable<Double>.value(8),
-            costPerClick: 0.24,
+            costPerClick: 0.3,
             costPerCompletedRegistration: Nullable<Double>.value(24),
             costPerContact: Nullable<Double>.value(15),
             costPerLead: Nullable<Double>.value(10),
@@ -7292,7 +7292,7 @@ import WhopSDK
                     )
                 ])
             )),
-            deliveryStatus: AdGroupDeliveryStatus.inAppeal,
+            deliveryStatus: AdGroupDeliveryStatus.rejected,
             demographics: AdGroupDemographics(
                 automatic: false,
                 gender: AdGroupDemographicsGender.all,
@@ -7561,7 +7561,7 @@ import WhopSDK
                       }
                     ]
                   },
-                  "delivery_status": "in_appeal",
+                  "delivery_status": "rejected",
                   "demographics": {
                     "automatic": true,
                     "gender": "all",
@@ -7885,7 +7885,7 @@ import WhopSDK
                     )
                 ])
             )),
-            deliveryStatus: AdGroupDeliveryStatus.inAppeal,
+            deliveryStatus: AdGroupDeliveryStatus.rejected,
             demographics: AdGroupDemographics(
                 automatic: true,
                 gender: AdGroupDemographicsGender.all,
@@ -8102,7 +8102,7 @@ import WhopSDK
                   "budget_amount_local": 60,
                   "budget_currency": "usd",
                   "budget_type": "daily",
-                  "click_through_rate": 0.025,
+                  "click_through_rate": 0.02,
                   "clicks": 5500,
                   "completed_registration_value": 1650,
                   "completed_registrations": 55,
@@ -8110,7 +8110,7 @@ import WhopSDK
                   "contacts": 88,
                   "conversion_event": "purchase",
                   "cost_per_added_to_cart": 8,
-                  "cost_per_click": 0.24,
+                  "cost_per_click": 0.3,
                   "cost_per_completed_registration": 24,
                   "cost_per_contact": 15,
                   "cost_per_lead": 10,
@@ -8175,7 +8175,7 @@ import WhopSDK
                       }
                     ]
                   },
-                  "delivery_status": "in_appeal",
+                  "delivery_status": "rejected",
                   "demographics": {
                     "automatic": false,
                     "gender": "all",
@@ -8335,7 +8335,7 @@ import WhopSDK
             budgetAmountLocal: Nullable<Double>.value(60),
             budgetCurrency: "usd",
             budgetType: Nullable<AdGroupBudgetType>.value(AdGroupBudgetType.daily),
-            clickThroughRate: 0.025,
+            clickThroughRate: 0.02,
             clicks: 5500,
             completedRegistrationValue: 1650,
             completedRegistrations: 55,
@@ -8345,7 +8345,7 @@ import WhopSDK
                 ConversionEventZero.purchase
             )),
             costPerAddedToCart: Nullable<Double>.value(8),
-            costPerClick: 0.24,
+            costPerClick: 0.3,
             costPerCompletedRegistration: Nullable<Double>.value(24),
             costPerContact: Nullable<Double>.value(15),
             costPerLead: Nullable<Double>.value(10),
@@ -8410,7 +8410,7 @@ import WhopSDK
                     )
                 ])
             )),
-            deliveryStatus: AdGroupDeliveryStatus.inAppeal,
+            deliveryStatus: AdGroupDeliveryStatus.rejected,
             demographics: AdGroupDemographics(
                 automatic: false,
                 gender: AdGroupDemographicsGender.all,
@@ -8679,7 +8679,7 @@ import WhopSDK
                       }
                     ]
                   },
-                  "delivery_status": "in_appeal",
+                  "delivery_status": "rejected",
                   "demographics": {
                     "automatic": true,
                     "gender": "all",
@@ -9003,7 +9003,7 @@ import WhopSDK
                     )
                 ])
             )),
-            deliveryStatus: AdGroupDeliveryStatus.inAppeal,
+            deliveryStatus: AdGroupDeliveryStatus.rejected,
             demographics: AdGroupDemographics(
                 automatic: true,
                 gender: AdGroupDemographicsGender.all,

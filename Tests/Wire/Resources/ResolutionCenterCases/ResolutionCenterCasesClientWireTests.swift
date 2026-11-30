@@ -13,9 +13,24 @@ import WhopSDK
                     {
                       "account": {
                         "id": "biz_xxxxxxxxxxxxxx",
-                        "title": "Acme Bookkeeping"
+                        "title": "Shine Time Auto Detailing"
                       },
                       "amount": 249,
+                      "answers": [
+                        {
+                          "attachments": [
+                            {
+                              "content_type": "image/png",
+                              "filename": "booking-confirmation.png",
+                              "id": "file_xxxxxxxxxxxxxx",
+                              "url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+                            }
+                          ],
+                          "id": "inrqi_xxxxxxxxxxxxxx",
+                          "question": "purchased",
+                          "value": "January 5"
+                        }
+                      ],
                       "available_actions": [
                         "accept"
                       ],
@@ -26,6 +41,7 @@ import WhopSDK
                         "user_id": "user_xxxxxxxxxxxxxx",
                         "username": "danawhitfield"
                       },
+                      "closed_at": "2026-01-01T12:00:00.000Z",
                       "created_at": "2026-01-01T12:00:00.000Z",
                       "currency": "usd",
                       "customer_appealed": false,
@@ -33,10 +49,16 @@ import WhopSDK
                       "id": "reso_xxxxxxxxxxxxxx",
                       "line_items": [
                         {
+                          "discount_amount": {
+                            "amount": "-1234.56",
+                            "currency": "usd",
+                            "decimals": 2,
+                            "display_decimals": 2
+                          },
                           "id": "li_xxxxxxxxxxxxxx",
-                          "label": "Ceramic Coating Package",
+                          "label": "Credit card surcharge",
                           "product_id": "prod_xxxxxxxxxxxxxx",
-                          "product_title": "Ceramic Coating Package",
+                          "product_title": "Credit card surcharge",
                           "quantity": 1,
                           "sku": null,
                           "subtotal": {
@@ -46,7 +68,7 @@ import WhopSDK
                             "display_decimals": 2
                           },
                           "variant_id": "plan_xxxxxxxxxxxxxx",
-                          "variant_title": "Ceramic Coating — Full Vehicle"
+                          "variant_title": "Credit card surcharge"
                         }
                       ],
                       "outcome": "customer_won",
@@ -86,9 +108,24 @@ import WhopSDK
                 ResolutionCenterCase(
                     account: Nullable<AccountSummary>.value(AccountSummary(
                         id: "biz_xxxxxxxxxxxxxx",
-                        title: "Acme Bookkeeping"
+                        title: "Shine Time Auto Detailing"
                     )),
                     amount: 249,
+                    answers: [
+                        ResolutionCenterCaseAnswer(
+                            attachments: [
+                                ResolutionAttachment(
+                                    contentType: Nullable<String>.value("image/png"),
+                                    filename: Nullable<String>.value("booking-confirmation.png"),
+                                    id: "file_xxxxxxxxxxxxxx",
+                                    url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx")
+                                )
+                            ],
+                            id: "inrqi_xxxxxxxxxxxxxx",
+                            question: ResolutionCenterCaseAnswerQuestion.purchased,
+                            value: Nullable<String>.value("January 5")
+                        )
+                    ],
                     availableActions: [
                         ResolutionCenterCaseAvailableActionsItem.accept
                     ],
@@ -99,6 +136,7 @@ import WhopSDK
                         userId: Nullable<String>.value("user_xxxxxxxxxxxxxx"),
                         username: Nullable<String>.value("danawhitfield")
                     ),
+                    closedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                     createdAt: "2026-01-01T12:00:00.000Z",
                     currency: Nullable<String>.value("usd"),
                     customerAppealed: false,
@@ -106,10 +144,16 @@ import WhopSDK
                     id: "reso_xxxxxxxxxxxxxx",
                     lineItems: [
                         ReceiptLineItem(
+                            discountAmount: Nullable<Money>.value(Money(
+                                amount: "-1234.56",
+                                currency: "usd",
+                                decimals: 2,
+                                displayDecimals: 2
+                            )),
                             id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                            label: Nullable<String>.value("Ceramic Coating Package"),
+                            label: Nullable<String>.value("Credit card surcharge"),
                             productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
-                            productTitle: Nullable<String>.value("Ceramic Coating Package"),
+                            productTitle: Nullable<String>.value("Credit card surcharge"),
                             quantity: 1,
                             sku: .null,
                             subtotal: Nullable<Money>.value(Money(
@@ -119,7 +163,7 @@ import WhopSDK
                                 displayDecimals: 2
                             )),
                             variantId: Nullable<String>.value("plan_xxxxxxxxxxxxxx"),
-                            variantTitle: Nullable<String>.value("Ceramic Coating — Full Vehicle")
+                            variantTitle: Nullable<String>.value("Credit card surcharge")
                         )
                     ],
                     outcome: Nullable<ResolutionCenterCaseOutcome>.value(ResolutionCenterCaseOutcome.customerWon),
@@ -146,7 +190,15 @@ import WhopSDK
                 startCursor: Nullable<String>.value("WyJjdXJzb3IiLDFd")
             )
         )
-        let response = try await client.resolutionCenterCases.list(requestOptions: RequestOptions(additionalHeaders: stub.headers))
+        let response = try await client.resolutionCenterCases.list(
+            productIds: [
+                "prod_xxxxxxxxxxxxx"
+            ],
+            paymentId: [
+                "pay_xxxxxxxxxxxxxx"
+            ],
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
         try #require(response == expectedResponse)
     }
 
@@ -163,6 +215,46 @@ import WhopSDK
                         "title": "title"
                       },
                       "amount": 1.1,
+                      "answers": [
+                        {
+                          "attachments": [
+                            {
+                              "content_type": "content_type",
+                              "filename": "filename",
+                              "id": "id",
+                              "url": "url"
+                            },
+                            {
+                              "content_type": "content_type",
+                              "filename": "filename",
+                              "id": "id",
+                              "url": "url"
+                            }
+                          ],
+                          "id": "id",
+                          "question": "purchased",
+                          "value": "value"
+                        },
+                        {
+                          "attachments": [
+                            {
+                              "content_type": "content_type",
+                              "filename": "filename",
+                              "id": "id",
+                              "url": "url"
+                            },
+                            {
+                              "content_type": "content_type",
+                              "filename": "filename",
+                              "id": "id",
+                              "url": "url"
+                            }
+                          ],
+                          "id": "id",
+                          "question": "purchased",
+                          "value": "value"
+                        }
+                      ],
                       "available_actions": [
                         "accept",
                         "accept"
@@ -174,6 +266,7 @@ import WhopSDK
                         "user_id": "user_id",
                         "username": "username"
                       },
+                      "closed_at": "closed_at",
                       "created_at": "created_at",
                       "currency": "currency",
                       "customer_appealed": true,
@@ -181,6 +274,12 @@ import WhopSDK
                       "id": "id",
                       "line_items": [
                         {
+                          "discount_amount": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
                           "id": "id",
                           "label": "label",
                           "product_id": "product_id",
@@ -197,6 +296,12 @@ import WhopSDK
                           "variant_title": "variant_title"
                         },
                         {
+                          "discount_amount": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
                           "id": "id",
                           "label": "label",
                           "product_id": "product_id",
@@ -235,6 +340,46 @@ import WhopSDK
                         "title": "title"
                       },
                       "amount": 1.1,
+                      "answers": [
+                        {
+                          "attachments": [
+                            {
+                              "content_type": "content_type",
+                              "filename": "filename",
+                              "id": "id",
+                              "url": "url"
+                            },
+                            {
+                              "content_type": "content_type",
+                              "filename": "filename",
+                              "id": "id",
+                              "url": "url"
+                            }
+                          ],
+                          "id": "id",
+                          "question": "purchased",
+                          "value": "value"
+                        },
+                        {
+                          "attachments": [
+                            {
+                              "content_type": "content_type",
+                              "filename": "filename",
+                              "id": "id",
+                              "url": "url"
+                            },
+                            {
+                              "content_type": "content_type",
+                              "filename": "filename",
+                              "id": "id",
+                              "url": "url"
+                            }
+                          ],
+                          "id": "id",
+                          "question": "purchased",
+                          "value": "value"
+                        }
+                      ],
                       "available_actions": [
                         "accept",
                         "accept"
@@ -246,6 +391,7 @@ import WhopSDK
                         "user_id": "user_id",
                         "username": "username"
                       },
+                      "closed_at": "closed_at",
                       "created_at": "created_at",
                       "currency": "currency",
                       "customer_appealed": true,
@@ -253,6 +399,12 @@ import WhopSDK
                       "id": "id",
                       "line_items": [
                         {
+                          "discount_amount": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
                           "id": "id",
                           "label": "label",
                           "product_id": "product_id",
@@ -269,6 +421,12 @@ import WhopSDK
                           "variant_title": "variant_title"
                         },
                         {
+                          "discount_amount": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
                           "id": "id",
                           "label": "label",
                           "product_id": "product_id",
@@ -325,6 +483,46 @@ import WhopSDK
                         title: "title"
                     )),
                     amount: 1.1,
+                    answers: [
+                        ResolutionCenterCaseAnswer(
+                            attachments: [
+                                ResolutionAttachment(
+                                    contentType: Nullable<String>.value("content_type"),
+                                    filename: Nullable<String>.value("filename"),
+                                    id: "id",
+                                    url: Nullable<String>.value("url")
+                                ),
+                                ResolutionAttachment(
+                                    contentType: Nullable<String>.value("content_type"),
+                                    filename: Nullable<String>.value("filename"),
+                                    id: "id",
+                                    url: Nullable<String>.value("url")
+                                )
+                            ],
+                            id: "id",
+                            question: ResolutionCenterCaseAnswerQuestion.purchased,
+                            value: Nullable<String>.value("value")
+                        ),
+                        ResolutionCenterCaseAnswer(
+                            attachments: [
+                                ResolutionAttachment(
+                                    contentType: Nullable<String>.value("content_type"),
+                                    filename: Nullable<String>.value("filename"),
+                                    id: "id",
+                                    url: Nullable<String>.value("url")
+                                ),
+                                ResolutionAttachment(
+                                    contentType: Nullable<String>.value("content_type"),
+                                    filename: Nullable<String>.value("filename"),
+                                    id: "id",
+                                    url: Nullable<String>.value("url")
+                                )
+                            ],
+                            id: "id",
+                            question: ResolutionCenterCaseAnswerQuestion.purchased,
+                            value: Nullable<String>.value("value")
+                        )
+                    ],
                     availableActions: [
                         ResolutionCenterCaseAvailableActionsItem.accept,
                         ResolutionCenterCaseAvailableActionsItem.accept
@@ -336,6 +534,7 @@ import WhopSDK
                         userId: Nullable<String>.value("user_id"),
                         username: Nullable<String>.value("username")
                     ),
+                    closedAt: Nullable<String>.value("closed_at"),
                     createdAt: "created_at",
                     currency: Nullable<String>.value("currency"),
                     customerAppealed: true,
@@ -343,6 +542,12 @@ import WhopSDK
                     id: "id",
                     lineItems: [
                         ReceiptLineItem(
+                            discountAmount: Nullable<Money>.value(Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )),
                             id: Nullable<String>.value("id"),
                             label: Nullable<String>.value("label"),
                             productId: Nullable<String>.value("product_id"),
@@ -359,6 +564,12 @@ import WhopSDK
                             variantTitle: Nullable<String>.value("variant_title")
                         ),
                         ReceiptLineItem(
+                            discountAmount: Nullable<Money>.value(Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )),
                             id: Nullable<String>.value("id"),
                             label: Nullable<String>.value("label"),
                             productId: Nullable<String>.value("product_id"),
@@ -397,6 +608,46 @@ import WhopSDK
                         title: "title"
                     )),
                     amount: 1.1,
+                    answers: [
+                        ResolutionCenterCaseAnswer(
+                            attachments: [
+                                ResolutionAttachment(
+                                    contentType: Nullable<String>.value("content_type"),
+                                    filename: Nullable<String>.value("filename"),
+                                    id: "id",
+                                    url: Nullable<String>.value("url")
+                                ),
+                                ResolutionAttachment(
+                                    contentType: Nullable<String>.value("content_type"),
+                                    filename: Nullable<String>.value("filename"),
+                                    id: "id",
+                                    url: Nullable<String>.value("url")
+                                )
+                            ],
+                            id: "id",
+                            question: ResolutionCenterCaseAnswerQuestion.purchased,
+                            value: Nullable<String>.value("value")
+                        ),
+                        ResolutionCenterCaseAnswer(
+                            attachments: [
+                                ResolutionAttachment(
+                                    contentType: Nullable<String>.value("content_type"),
+                                    filename: Nullable<String>.value("filename"),
+                                    id: "id",
+                                    url: Nullable<String>.value("url")
+                                ),
+                                ResolutionAttachment(
+                                    contentType: Nullable<String>.value("content_type"),
+                                    filename: Nullable<String>.value("filename"),
+                                    id: "id",
+                                    url: Nullable<String>.value("url")
+                                )
+                            ],
+                            id: "id",
+                            question: ResolutionCenterCaseAnswerQuestion.purchased,
+                            value: Nullable<String>.value("value")
+                        )
+                    ],
                     availableActions: [
                         ResolutionCenterCaseAvailableActionsItem.accept,
                         ResolutionCenterCaseAvailableActionsItem.accept
@@ -408,6 +659,7 @@ import WhopSDK
                         userId: Nullable<String>.value("user_id"),
                         username: Nullable<String>.value("username")
                     ),
+                    closedAt: Nullable<String>.value("closed_at"),
                     createdAt: "created_at",
                     currency: Nullable<String>.value("currency"),
                     customerAppealed: true,
@@ -415,6 +667,12 @@ import WhopSDK
                     id: "id",
                     lineItems: [
                         ReceiptLineItem(
+                            discountAmount: Nullable<Money>.value(Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )),
                             id: Nullable<String>.value("id"),
                             label: Nullable<String>.value("label"),
                             productId: Nullable<String>.value("product_id"),
@@ -431,6 +689,12 @@ import WhopSDK
                             variantTitle: Nullable<String>.value("variant_title")
                         ),
                         ReceiptLineItem(
+                            discountAmount: Nullable<Money>.value(Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )),
                             id: Nullable<String>.value("id"),
                             label: Nullable<String>.value("label"),
                             productId: Nullable<String>.value("product_id"),
@@ -483,9 +747,24 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "amount": 249,
+                  "answers": [
+                    {
+                      "attachments": [
+                        {
+                          "content_type": "image/png",
+                          "filename": "booking-confirmation.png",
+                          "id": "file_xxxxxxxxxxxxxx",
+                          "url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+                        }
+                      ],
+                      "id": "inrqi_xxxxxxxxxxxxxx",
+                      "question": "purchased",
+                      "value": "January 5"
+                    }
+                  ],
                   "available_actions": [
                     "accept"
                   ],
@@ -496,6 +775,7 @@ import WhopSDK
                     "user_id": "user_xxxxxxxxxxxxxx",
                     "username": "danawhitfield"
                   },
+                  "closed_at": "2026-01-01T12:00:00.000Z",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "currency": "usd",
                   "customer_appealed": false,
@@ -503,10 +783,16 @@ import WhopSDK
                   "id": "reso_xxxxxxxxxxxxxx",
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
                       "id": "li_xxxxxxxxxxxxxx",
-                      "label": "Ceramic Coating Package",
+                      "label": "Credit card surcharge",
                       "product_id": "prod_xxxxxxxxxxxxxx",
-                      "product_title": "Ceramic Coating Package",
+                      "product_title": "Credit card surcharge",
                       "quantity": 1,
                       "sku": "sku",
                       "subtotal": {
@@ -516,7 +802,7 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "variant_id": "plan_xxxxxxxxxxxxxx",
-                      "variant_title": "Ceramic Coating — Full Vehicle"
+                      "variant_title": "Credit card surcharge"
                     }
                   ],
                   "outcome": "customer_won",
@@ -546,9 +832,24 @@ import WhopSDK
         let expectedResponse = ResolutionCenterCase(
             account: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             amount: 249,
+            answers: [
+                ResolutionCenterCaseAnswer(
+                    attachments: [
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("image/png"),
+                            filename: Nullable<String>.value("booking-confirmation.png"),
+                            id: "file_xxxxxxxxxxxxxx",
+                            url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx")
+                        )
+                    ],
+                    id: "inrqi_xxxxxxxxxxxxxx",
+                    question: ResolutionCenterCaseAnswerQuestion.purchased,
+                    value: Nullable<String>.value("January 5")
+                )
+            ],
             availableActions: [
                 ResolutionCenterCaseAvailableActionsItem.accept
             ],
@@ -559,6 +860,7 @@ import WhopSDK
                 userId: Nullable<String>.value("user_xxxxxxxxxxxxxx"),
                 username: Nullable<String>.value("danawhitfield")
             ),
+            closedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             createdAt: "2026-01-01T12:00:00.000Z",
             currency: Nullable<String>.value("usd"),
             customerAppealed: false,
@@ -566,10 +868,16 @@ import WhopSDK
             id: "reso_xxxxxxxxxxxxxx",
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                    label: Nullable<String>.value("Ceramic Coating Package"),
+                    label: Nullable<String>.value("Credit card surcharge"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
-                    productTitle: Nullable<String>.value("Ceramic Coating Package"),
+                    productTitle: Nullable<String>.value("Credit card surcharge"),
                     quantity: 1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
@@ -579,7 +887,7 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     variantId: Nullable<String>.value("plan_xxxxxxxxxxxxxx"),
-                    variantTitle: Nullable<String>.value("Ceramic Coating — Full Vehicle")
+                    variantTitle: Nullable<String>.value("Credit card surcharge")
                 )
             ],
             outcome: Nullable<ResolutionCenterCaseOutcome>.value(ResolutionCenterCaseOutcome.customerWon),
@@ -620,6 +928,46 @@ import WhopSDK
                     "title": "title"
                   },
                   "amount": 1.1,
+                  "answers": [
+                    {
+                      "attachments": [
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        },
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        }
+                      ],
+                      "id": "id",
+                      "question": "purchased",
+                      "value": "value"
+                    },
+                    {
+                      "attachments": [
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        },
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        }
+                      ],
+                      "id": "id",
+                      "question": "purchased",
+                      "value": "value"
+                    }
+                  ],
                   "available_actions": [
                     "accept",
                     "accept"
@@ -631,6 +979,7 @@ import WhopSDK
                     "user_id": "user_id",
                     "username": "username"
                   },
+                  "closed_at": "closed_at",
                   "created_at": "created_at",
                   "currency": "currency",
                   "customer_appealed": true,
@@ -638,6 +987,12 @@ import WhopSDK
                   "id": "id",
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -654,6 +1009,12 @@ import WhopSDK
                       "variant_title": "variant_title"
                     },
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -700,6 +1061,46 @@ import WhopSDK
                 title: "title"
             )),
             amount: 1.1,
+            answers: [
+                ResolutionCenterCaseAnswer(
+                    attachments: [
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        ),
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        )
+                    ],
+                    id: "id",
+                    question: ResolutionCenterCaseAnswerQuestion.purchased,
+                    value: Nullable<String>.value("value")
+                ),
+                ResolutionCenterCaseAnswer(
+                    attachments: [
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        ),
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        )
+                    ],
+                    id: "id",
+                    question: ResolutionCenterCaseAnswerQuestion.purchased,
+                    value: Nullable<String>.value("value")
+                )
+            ],
             availableActions: [
                 ResolutionCenterCaseAvailableActionsItem.accept,
                 ResolutionCenterCaseAvailableActionsItem.accept
@@ -711,6 +1112,7 @@ import WhopSDK
                 userId: Nullable<String>.value("user_id"),
                 username: Nullable<String>.value("username")
             ),
+            closedAt: Nullable<String>.value("closed_at"),
             createdAt: "created_at",
             currency: Nullable<String>.value("currency"),
             customerAppealed: true,
@@ -718,6 +1120,12 @@ import WhopSDK
             id: "id",
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -734,6 +1142,12 @@ import WhopSDK
                     variantTitle: Nullable<String>.value("variant_title")
                 ),
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -790,6 +1204,7 @@ import WhopSDK
                       "withdrawn": 0
                     },
                     "reason": {
+                      "credit_not_processed": 0,
                       "fraudulent": 0,
                       "not_as_described": 0,
                       "product_not_received": 1,
@@ -821,6 +1236,7 @@ import WhopSDK
                     withdrawn: 0
                 )),
                 reason: Optional(SummaryResolutionCenterCasesResponseGroupsReason(
+                    creditNotProcessed: 0,
                     fraudulent: 0,
                     notAsDescribed: 0,
                     productNotReceived: 1,
@@ -836,7 +1252,15 @@ import WhopSDK
             ),
             total: 1
         )
-        let response = try await client.resolutionCenterCases.summary(requestOptions: RequestOptions(additionalHeaders: stub.headers))
+        let response = try await client.resolutionCenterCases.summary(
+            productIds: [
+                "prod_xxxxxxxxxxxxx"
+            ],
+            paymentId: [
+                "pay_xxxxxxxxxxxxxx"
+            ],
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
         try #require(response == expectedResponse)
     }
 
@@ -853,6 +1277,7 @@ import WhopSDK
                       "withdrawn": 1
                     },
                     "reason": {
+                      "credit_not_processed": 1,
                       "fraudulent": 1,
                       "not_as_described": 1,
                       "product_not_received": 1,
@@ -884,6 +1309,7 @@ import WhopSDK
                     withdrawn: 1
                 )),
                 reason: Optional(SummaryResolutionCenterCasesResponseGroupsReason(
+                    creditNotProcessed: 1,
                     fraudulent: 1,
                     notAsDescribed: 1,
                     productNotReceived: 1,
@@ -911,9 +1337,24 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "amount": 249,
+                  "answers": [
+                    {
+                      "attachments": [
+                        {
+                          "content_type": "image/png",
+                          "filename": "booking-confirmation.png",
+                          "id": "file_xxxxxxxxxxxxxx",
+                          "url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+                        }
+                      ],
+                      "id": "inrqi_xxxxxxxxxxxxxx",
+                      "question": "purchased",
+                      "value": "January 5"
+                    }
+                  ],
                   "available_actions": [
                     "accept"
                   ],
@@ -924,6 +1365,7 @@ import WhopSDK
                     "user_id": "user_xxxxxxxxxxxxxx",
                     "username": "danawhitfield"
                   },
+                  "closed_at": "2026-01-01T12:00:00.000Z",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "currency": "usd",
                   "customer_appealed": false,
@@ -931,10 +1373,16 @@ import WhopSDK
                   "id": "reso_xxxxxxxxxxxxxx",
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
                       "id": "li_xxxxxxxxxxxxxx",
-                      "label": "Ceramic Coating Package",
+                      "label": "Credit card surcharge",
                       "product_id": "prod_xxxxxxxxxxxxxx",
-                      "product_title": "Ceramic Coating Package",
+                      "product_title": "Credit card surcharge",
                       "quantity": 1,
                       "sku": "sku",
                       "subtotal": {
@@ -944,7 +1392,7 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "variant_id": "plan_xxxxxxxxxxxxxx",
-                      "variant_title": "Ceramic Coating — Full Vehicle"
+                      "variant_title": "Credit card surcharge"
                     }
                   ],
                   "outcome": "customer_won",
@@ -974,9 +1422,24 @@ import WhopSDK
         let expectedResponse = ResolutionCenterCase(
             account: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             amount: 249,
+            answers: [
+                ResolutionCenterCaseAnswer(
+                    attachments: [
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("image/png"),
+                            filename: Nullable<String>.value("booking-confirmation.png"),
+                            id: "file_xxxxxxxxxxxxxx",
+                            url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx")
+                        )
+                    ],
+                    id: "inrqi_xxxxxxxxxxxxxx",
+                    question: ResolutionCenterCaseAnswerQuestion.purchased,
+                    value: Nullable<String>.value("January 5")
+                )
+            ],
             availableActions: [
                 ResolutionCenterCaseAvailableActionsItem.accept
             ],
@@ -987,6 +1450,7 @@ import WhopSDK
                 userId: Nullable<String>.value("user_xxxxxxxxxxxxxx"),
                 username: Nullable<String>.value("danawhitfield")
             ),
+            closedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             createdAt: "2026-01-01T12:00:00.000Z",
             currency: Nullable<String>.value("usd"),
             customerAppealed: false,
@@ -994,10 +1458,16 @@ import WhopSDK
             id: "reso_xxxxxxxxxxxxxx",
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                    label: Nullable<String>.value("Ceramic Coating Package"),
+                    label: Nullable<String>.value("Credit card surcharge"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
-                    productTitle: Nullable<String>.value("Ceramic Coating Package"),
+                    productTitle: Nullable<String>.value("Credit card surcharge"),
                     quantity: 1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
@@ -1007,7 +1477,7 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     variantId: Nullable<String>.value("plan_xxxxxxxxxxxxxx"),
-                    variantTitle: Nullable<String>.value("Ceramic Coating — Full Vehicle")
+                    variantTitle: Nullable<String>.value("Credit card surcharge")
                 )
             ],
             outcome: Nullable<ResolutionCenterCaseOutcome>.value(ResolutionCenterCaseOutcome.customerWon),
@@ -1044,6 +1514,46 @@ import WhopSDK
                     "title": "title"
                   },
                   "amount": 1.1,
+                  "answers": [
+                    {
+                      "attachments": [
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        },
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        }
+                      ],
+                      "id": "id",
+                      "question": "purchased",
+                      "value": "value"
+                    },
+                    {
+                      "attachments": [
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        },
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        }
+                      ],
+                      "id": "id",
+                      "question": "purchased",
+                      "value": "value"
+                    }
+                  ],
                   "available_actions": [
                     "accept",
                     "accept"
@@ -1055,6 +1565,7 @@ import WhopSDK
                     "user_id": "user_id",
                     "username": "username"
                   },
+                  "closed_at": "closed_at",
                   "created_at": "created_at",
                   "currency": "currency",
                   "customer_appealed": true,
@@ -1062,6 +1573,12 @@ import WhopSDK
                   "id": "id",
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -1078,6 +1595,12 @@ import WhopSDK
                       "variant_title": "variant_title"
                     },
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -1124,6 +1647,46 @@ import WhopSDK
                 title: "title"
             )),
             amount: 1.1,
+            answers: [
+                ResolutionCenterCaseAnswer(
+                    attachments: [
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        ),
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        )
+                    ],
+                    id: "id",
+                    question: ResolutionCenterCaseAnswerQuestion.purchased,
+                    value: Nullable<String>.value("value")
+                ),
+                ResolutionCenterCaseAnswer(
+                    attachments: [
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        ),
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        )
+                    ],
+                    id: "id",
+                    question: ResolutionCenterCaseAnswerQuestion.purchased,
+                    value: Nullable<String>.value("value")
+                )
+            ],
             availableActions: [
                 ResolutionCenterCaseAvailableActionsItem.accept,
                 ResolutionCenterCaseAvailableActionsItem.accept
@@ -1135,6 +1698,7 @@ import WhopSDK
                 userId: Nullable<String>.value("user_id"),
                 username: Nullable<String>.value("username")
             ),
+            closedAt: Nullable<String>.value("closed_at"),
             createdAt: "created_at",
             currency: Nullable<String>.value("currency"),
             customerAppealed: true,
@@ -1142,6 +1706,12 @@ import WhopSDK
             id: "id",
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -1158,6 +1728,12 @@ import WhopSDK
                     variantTitle: Nullable<String>.value("variant_title")
                 ),
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -1205,9 +1781,24 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "amount": 249,
+                  "answers": [
+                    {
+                      "attachments": [
+                        {
+                          "content_type": "image/png",
+                          "filename": "booking-confirmation.png",
+                          "id": "file_xxxxxxxxxxxxxx",
+                          "url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+                        }
+                      ],
+                      "id": "inrqi_xxxxxxxxxxxxxx",
+                      "question": "purchased",
+                      "value": "January 5"
+                    }
+                  ],
                   "available_actions": [
                     "accept"
                   ],
@@ -1218,6 +1809,7 @@ import WhopSDK
                     "user_id": "user_xxxxxxxxxxxxxx",
                     "username": "danawhitfield"
                   },
+                  "closed_at": "2026-01-01T12:00:00.000Z",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "currency": "usd",
                   "customer_appealed": false,
@@ -1225,10 +1817,16 @@ import WhopSDK
                   "id": "reso_xxxxxxxxxxxxxx",
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
                       "id": "li_xxxxxxxxxxxxxx",
-                      "label": "Ceramic Coating Package",
+                      "label": "Credit card surcharge",
                       "product_id": "prod_xxxxxxxxxxxxxx",
-                      "product_title": "Ceramic Coating Package",
+                      "product_title": "Credit card surcharge",
                       "quantity": 1,
                       "sku": "sku",
                       "subtotal": {
@@ -1238,7 +1836,7 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "variant_id": "plan_xxxxxxxxxxxxxx",
-                      "variant_title": "Ceramic Coating — Full Vehicle"
+                      "variant_title": "Credit card surcharge"
                     }
                   ],
                   "outcome": "customer_won",
@@ -1268,9 +1866,24 @@ import WhopSDK
         let expectedResponse = ResolutionCenterCase(
             account: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             amount: 249,
+            answers: [
+                ResolutionCenterCaseAnswer(
+                    attachments: [
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("image/png"),
+                            filename: Nullable<String>.value("booking-confirmation.png"),
+                            id: "file_xxxxxxxxxxxxxx",
+                            url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx")
+                        )
+                    ],
+                    id: "inrqi_xxxxxxxxxxxxxx",
+                    question: ResolutionCenterCaseAnswerQuestion.purchased,
+                    value: Nullable<String>.value("January 5")
+                )
+            ],
             availableActions: [
                 ResolutionCenterCaseAvailableActionsItem.accept
             ],
@@ -1281,6 +1894,7 @@ import WhopSDK
                 userId: Nullable<String>.value("user_xxxxxxxxxxxxxx"),
                 username: Nullable<String>.value("danawhitfield")
             ),
+            closedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             createdAt: "2026-01-01T12:00:00.000Z",
             currency: Nullable<String>.value("usd"),
             customerAppealed: false,
@@ -1288,10 +1902,16 @@ import WhopSDK
             id: "reso_xxxxxxxxxxxxxx",
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                    label: Nullable<String>.value("Ceramic Coating Package"),
+                    label: Nullable<String>.value("Credit card surcharge"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
-                    productTitle: Nullable<String>.value("Ceramic Coating Package"),
+                    productTitle: Nullable<String>.value("Credit card surcharge"),
                     quantity: 1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
@@ -1301,7 +1921,7 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     variantId: Nullable<String>.value("plan_xxxxxxxxxxxxxx"),
-                    variantTitle: Nullable<String>.value("Ceramic Coating — Full Vehicle")
+                    variantTitle: Nullable<String>.value("Credit card surcharge")
                 )
             ],
             outcome: Nullable<ResolutionCenterCaseOutcome>.value(ResolutionCenterCaseOutcome.customerWon),
@@ -1339,6 +1959,46 @@ import WhopSDK
                     "title": "title"
                   },
                   "amount": 1.1,
+                  "answers": [
+                    {
+                      "attachments": [
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        },
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        }
+                      ],
+                      "id": "id",
+                      "question": "purchased",
+                      "value": "value"
+                    },
+                    {
+                      "attachments": [
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        },
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        }
+                      ],
+                      "id": "id",
+                      "question": "purchased",
+                      "value": "value"
+                    }
+                  ],
                   "available_actions": [
                     "accept",
                     "accept"
@@ -1350,6 +2010,7 @@ import WhopSDK
                     "user_id": "user_id",
                     "username": "username"
                   },
+                  "closed_at": "closed_at",
                   "created_at": "created_at",
                   "currency": "currency",
                   "customer_appealed": true,
@@ -1357,6 +2018,12 @@ import WhopSDK
                   "id": "id",
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -1373,6 +2040,12 @@ import WhopSDK
                       "variant_title": "variant_title"
                     },
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -1419,6 +2092,46 @@ import WhopSDK
                 title: "title"
             )),
             amount: 1.1,
+            answers: [
+                ResolutionCenterCaseAnswer(
+                    attachments: [
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        ),
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        )
+                    ],
+                    id: "id",
+                    question: ResolutionCenterCaseAnswerQuestion.purchased,
+                    value: Nullable<String>.value("value")
+                ),
+                ResolutionCenterCaseAnswer(
+                    attachments: [
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        ),
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        )
+                    ],
+                    id: "id",
+                    question: ResolutionCenterCaseAnswerQuestion.purchased,
+                    value: Nullable<String>.value("value")
+                )
+            ],
             availableActions: [
                 ResolutionCenterCaseAvailableActionsItem.accept,
                 ResolutionCenterCaseAvailableActionsItem.accept
@@ -1430,6 +2143,7 @@ import WhopSDK
                 userId: Nullable<String>.value("user_id"),
                 username: Nullable<String>.value("username")
             ),
+            closedAt: Nullable<String>.value("closed_at"),
             createdAt: "created_at",
             currency: Nullable<String>.value("currency"),
             customerAppealed: true,
@@ -1437,6 +2151,12 @@ import WhopSDK
             id: "id",
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -1453,6 +2173,12 @@ import WhopSDK
                     variantTitle: Nullable<String>.value("variant_title")
                 ),
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -1501,9 +2227,24 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "amount": 249,
+                  "answers": [
+                    {
+                      "attachments": [
+                        {
+                          "content_type": "image/png",
+                          "filename": "booking-confirmation.png",
+                          "id": "file_xxxxxxxxxxxxxx",
+                          "url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+                        }
+                      ],
+                      "id": "inrqi_xxxxxxxxxxxxxx",
+                      "question": "purchased",
+                      "value": "January 5"
+                    }
+                  ],
                   "available_actions": [
                     "accept"
                   ],
@@ -1514,6 +2255,7 @@ import WhopSDK
                     "user_id": "user_xxxxxxxxxxxxxx",
                     "username": "danawhitfield"
                   },
+                  "closed_at": "2026-01-01T12:00:00.000Z",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "currency": "usd",
                   "customer_appealed": false,
@@ -1521,10 +2263,16 @@ import WhopSDK
                   "id": "reso_xxxxxxxxxxxxxx",
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
                       "id": "li_xxxxxxxxxxxxxx",
-                      "label": "Ceramic Coating Package",
+                      "label": "Credit card surcharge",
                       "product_id": "prod_xxxxxxxxxxxxxx",
-                      "product_title": "Ceramic Coating Package",
+                      "product_title": "Credit card surcharge",
                       "quantity": 1,
                       "sku": "sku",
                       "subtotal": {
@@ -1534,7 +2282,7 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "variant_id": "plan_xxxxxxxxxxxxxx",
-                      "variant_title": "Ceramic Coating — Full Vehicle"
+                      "variant_title": "Credit card surcharge"
                     }
                   ],
                   "outcome": "customer_won",
@@ -1564,9 +2312,24 @@ import WhopSDK
         let expectedResponse = ResolutionCenterCase(
             account: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             amount: 249,
+            answers: [
+                ResolutionCenterCaseAnswer(
+                    attachments: [
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("image/png"),
+                            filename: Nullable<String>.value("booking-confirmation.png"),
+                            id: "file_xxxxxxxxxxxxxx",
+                            url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx")
+                        )
+                    ],
+                    id: "inrqi_xxxxxxxxxxxxxx",
+                    question: ResolutionCenterCaseAnswerQuestion.purchased,
+                    value: Nullable<String>.value("January 5")
+                )
+            ],
             availableActions: [
                 ResolutionCenterCaseAvailableActionsItem.accept
             ],
@@ -1577,6 +2340,7 @@ import WhopSDK
                 userId: Nullable<String>.value("user_xxxxxxxxxxxxxx"),
                 username: Nullable<String>.value("danawhitfield")
             ),
+            closedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             createdAt: "2026-01-01T12:00:00.000Z",
             currency: Nullable<String>.value("usd"),
             customerAppealed: false,
@@ -1584,10 +2348,16 @@ import WhopSDK
             id: "reso_xxxxxxxxxxxxxx",
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                    label: Nullable<String>.value("Ceramic Coating Package"),
+                    label: Nullable<String>.value("Credit card surcharge"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
-                    productTitle: Nullable<String>.value("Ceramic Coating Package"),
+                    productTitle: Nullable<String>.value("Credit card surcharge"),
                     quantity: 1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
@@ -1597,7 +2367,7 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     variantId: Nullable<String>.value("plan_xxxxxxxxxxxxxx"),
-                    variantTitle: Nullable<String>.value("Ceramic Coating — Full Vehicle")
+                    variantTitle: Nullable<String>.value("Credit card surcharge")
                 )
             ],
             outcome: Nullable<ResolutionCenterCaseOutcome>.value(ResolutionCenterCaseOutcome.customerWon),
@@ -1635,6 +2405,46 @@ import WhopSDK
                     "title": "title"
                   },
                   "amount": 1.1,
+                  "answers": [
+                    {
+                      "attachments": [
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        },
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        }
+                      ],
+                      "id": "id",
+                      "question": "purchased",
+                      "value": "value"
+                    },
+                    {
+                      "attachments": [
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        },
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        }
+                      ],
+                      "id": "id",
+                      "question": "purchased",
+                      "value": "value"
+                    }
+                  ],
                   "available_actions": [
                     "accept",
                     "accept"
@@ -1646,6 +2456,7 @@ import WhopSDK
                     "user_id": "user_id",
                     "username": "username"
                   },
+                  "closed_at": "closed_at",
                   "created_at": "created_at",
                   "currency": "currency",
                   "customer_appealed": true,
@@ -1653,6 +2464,12 @@ import WhopSDK
                   "id": "id",
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -1669,6 +2486,12 @@ import WhopSDK
                       "variant_title": "variant_title"
                     },
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -1715,6 +2538,46 @@ import WhopSDK
                 title: "title"
             )),
             amount: 1.1,
+            answers: [
+                ResolutionCenterCaseAnswer(
+                    attachments: [
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        ),
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        )
+                    ],
+                    id: "id",
+                    question: ResolutionCenterCaseAnswerQuestion.purchased,
+                    value: Nullable<String>.value("value")
+                ),
+                ResolutionCenterCaseAnswer(
+                    attachments: [
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        ),
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        )
+                    ],
+                    id: "id",
+                    question: ResolutionCenterCaseAnswerQuestion.purchased,
+                    value: Nullable<String>.value("value")
+                )
+            ],
             availableActions: [
                 ResolutionCenterCaseAvailableActionsItem.accept,
                 ResolutionCenterCaseAvailableActionsItem.accept
@@ -1726,6 +2589,7 @@ import WhopSDK
                 userId: Nullable<String>.value("user_id"),
                 username: Nullable<String>.value("username")
             ),
+            closedAt: Nullable<String>.value("closed_at"),
             createdAt: "created_at",
             currency: Nullable<String>.value("currency"),
             customerAppealed: true,
@@ -1733,6 +2597,12 @@ import WhopSDK
             id: "id",
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -1749,6 +2619,12 @@ import WhopSDK
                     variantTitle: Nullable<String>.value("variant_title")
                 ),
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -1797,9 +2673,24 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "amount": 249,
+                  "answers": [
+                    {
+                      "attachments": [
+                        {
+                          "content_type": "image/png",
+                          "filename": "booking-confirmation.png",
+                          "id": "file_xxxxxxxxxxxxxx",
+                          "url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+                        }
+                      ],
+                      "id": "inrqi_xxxxxxxxxxxxxx",
+                      "question": "purchased",
+                      "value": "January 5"
+                    }
+                  ],
                   "available_actions": [
                     "accept"
                   ],
@@ -1810,6 +2701,7 @@ import WhopSDK
                     "user_id": "user_xxxxxxxxxxxxxx",
                     "username": "danawhitfield"
                   },
+                  "closed_at": "2026-01-01T12:00:00.000Z",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "currency": "usd",
                   "customer_appealed": false,
@@ -1817,10 +2709,16 @@ import WhopSDK
                   "id": "reso_xxxxxxxxxxxxxx",
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
                       "id": "li_xxxxxxxxxxxxxx",
-                      "label": "Ceramic Coating Package",
+                      "label": "Credit card surcharge",
                       "product_id": "prod_xxxxxxxxxxxxxx",
-                      "product_title": "Ceramic Coating Package",
+                      "product_title": "Credit card surcharge",
                       "quantity": 1,
                       "sku": "sku",
                       "subtotal": {
@@ -1830,7 +2728,7 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "variant_id": "plan_xxxxxxxxxxxxxx",
-                      "variant_title": "Ceramic Coating — Full Vehicle"
+                      "variant_title": "Credit card surcharge"
                     }
                   ],
                   "outcome": "customer_won",
@@ -1860,9 +2758,24 @@ import WhopSDK
         let expectedResponse = ResolutionCenterCase(
             account: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             amount: 249,
+            answers: [
+                ResolutionCenterCaseAnswer(
+                    attachments: [
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("image/png"),
+                            filename: Nullable<String>.value("booking-confirmation.png"),
+                            id: "file_xxxxxxxxxxxxxx",
+                            url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx")
+                        )
+                    ],
+                    id: "inrqi_xxxxxxxxxxxxxx",
+                    question: ResolutionCenterCaseAnswerQuestion.purchased,
+                    value: Nullable<String>.value("January 5")
+                )
+            ],
             availableActions: [
                 ResolutionCenterCaseAvailableActionsItem.accept
             ],
@@ -1873,6 +2786,7 @@ import WhopSDK
                 userId: Nullable<String>.value("user_xxxxxxxxxxxxxx"),
                 username: Nullable<String>.value("danawhitfield")
             ),
+            closedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             createdAt: "2026-01-01T12:00:00.000Z",
             currency: Nullable<String>.value("usd"),
             customerAppealed: false,
@@ -1880,10 +2794,16 @@ import WhopSDK
             id: "reso_xxxxxxxxxxxxxx",
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                    label: Nullable<String>.value("Ceramic Coating Package"),
+                    label: Nullable<String>.value("Credit card surcharge"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
-                    productTitle: Nullable<String>.value("Ceramic Coating Package"),
+                    productTitle: Nullable<String>.value("Credit card surcharge"),
                     quantity: 1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
@@ -1893,7 +2813,7 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     variantId: Nullable<String>.value("plan_xxxxxxxxxxxxxx"),
-                    variantTitle: Nullable<String>.value("Ceramic Coating — Full Vehicle")
+                    variantTitle: Nullable<String>.value("Credit card surcharge")
                 )
             ],
             outcome: Nullable<ResolutionCenterCaseOutcome>.value(ResolutionCenterCaseOutcome.customerWon),
@@ -1931,6 +2851,46 @@ import WhopSDK
                     "title": "title"
                   },
                   "amount": 1.1,
+                  "answers": [
+                    {
+                      "attachments": [
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        },
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        }
+                      ],
+                      "id": "id",
+                      "question": "purchased",
+                      "value": "value"
+                    },
+                    {
+                      "attachments": [
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        },
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        }
+                      ],
+                      "id": "id",
+                      "question": "purchased",
+                      "value": "value"
+                    }
+                  ],
                   "available_actions": [
                     "accept",
                     "accept"
@@ -1942,6 +2902,7 @@ import WhopSDK
                     "user_id": "user_id",
                     "username": "username"
                   },
+                  "closed_at": "closed_at",
                   "created_at": "created_at",
                   "currency": "currency",
                   "customer_appealed": true,
@@ -1949,6 +2910,12 @@ import WhopSDK
                   "id": "id",
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -1965,6 +2932,12 @@ import WhopSDK
                       "variant_title": "variant_title"
                     },
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -2011,6 +2984,46 @@ import WhopSDK
                 title: "title"
             )),
             amount: 1.1,
+            answers: [
+                ResolutionCenterCaseAnswer(
+                    attachments: [
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        ),
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        )
+                    ],
+                    id: "id",
+                    question: ResolutionCenterCaseAnswerQuestion.purchased,
+                    value: Nullable<String>.value("value")
+                ),
+                ResolutionCenterCaseAnswer(
+                    attachments: [
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        ),
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        )
+                    ],
+                    id: "id",
+                    question: ResolutionCenterCaseAnswerQuestion.purchased,
+                    value: Nullable<String>.value("value")
+                )
+            ],
             availableActions: [
                 ResolutionCenterCaseAvailableActionsItem.accept,
                 ResolutionCenterCaseAvailableActionsItem.accept
@@ -2022,6 +3035,7 @@ import WhopSDK
                 userId: Nullable<String>.value("user_id"),
                 username: Nullable<String>.value("username")
             ),
+            closedAt: Nullable<String>.value("closed_at"),
             createdAt: "created_at",
             currency: Nullable<String>.value("currency"),
             customerAppealed: true,
@@ -2029,6 +3043,12 @@ import WhopSDK
             id: "id",
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -2045,6 +3065,12 @@ import WhopSDK
                     variantTitle: Nullable<String>.value("variant_title")
                 ),
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -2299,9 +3325,24 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "amount": 249,
+                  "answers": [
+                    {
+                      "attachments": [
+                        {
+                          "content_type": "image/png",
+                          "filename": "booking-confirmation.png",
+                          "id": "file_xxxxxxxxxxxxxx",
+                          "url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+                        }
+                      ],
+                      "id": "inrqi_xxxxxxxxxxxxxx",
+                      "question": "purchased",
+                      "value": "January 5"
+                    }
+                  ],
                   "available_actions": [
                     "accept"
                   ],
@@ -2312,6 +3353,7 @@ import WhopSDK
                     "user_id": "user_xxxxxxxxxxxxxx",
                     "username": "danawhitfield"
                   },
+                  "closed_at": "2026-01-01T12:00:00.000Z",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "currency": "usd",
                   "customer_appealed": false,
@@ -2319,10 +3361,16 @@ import WhopSDK
                   "id": "reso_xxxxxxxxxxxxxx",
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
                       "id": "li_xxxxxxxxxxxxxx",
-                      "label": "Ceramic Coating Package",
+                      "label": "Credit card surcharge",
                       "product_id": "prod_xxxxxxxxxxxxxx",
-                      "product_title": "Ceramic Coating Package",
+                      "product_title": "Credit card surcharge",
                       "quantity": 1,
                       "sku": "sku",
                       "subtotal": {
@@ -2332,7 +3380,7 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "variant_id": "plan_xxxxxxxxxxxxxx",
-                      "variant_title": "Ceramic Coating — Full Vehicle"
+                      "variant_title": "Credit card surcharge"
                     }
                   ],
                   "outcome": "customer_won",
@@ -2362,9 +3410,24 @@ import WhopSDK
         let expectedResponse = ResolutionCenterCase(
             account: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             amount: 249,
+            answers: [
+                ResolutionCenterCaseAnswer(
+                    attachments: [
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("image/png"),
+                            filename: Nullable<String>.value("booking-confirmation.png"),
+                            id: "file_xxxxxxxxxxxxxx",
+                            url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx")
+                        )
+                    ],
+                    id: "inrqi_xxxxxxxxxxxxxx",
+                    question: ResolutionCenterCaseAnswerQuestion.purchased,
+                    value: Nullable<String>.value("January 5")
+                )
+            ],
             availableActions: [
                 ResolutionCenterCaseAvailableActionsItem.accept
             ],
@@ -2375,6 +3438,7 @@ import WhopSDK
                 userId: Nullable<String>.value("user_xxxxxxxxxxxxxx"),
                 username: Nullable<String>.value("danawhitfield")
             ),
+            closedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             createdAt: "2026-01-01T12:00:00.000Z",
             currency: Nullable<String>.value("usd"),
             customerAppealed: false,
@@ -2382,10 +3446,16 @@ import WhopSDK
             id: "reso_xxxxxxxxxxxxxx",
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                    label: Nullable<String>.value("Ceramic Coating Package"),
+                    label: Nullable<String>.value("Credit card surcharge"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
-                    productTitle: Nullable<String>.value("Ceramic Coating Package"),
+                    productTitle: Nullable<String>.value("Credit card surcharge"),
                     quantity: 1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
@@ -2395,7 +3465,7 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     variantId: Nullable<String>.value("plan_xxxxxxxxxxxxxx"),
-                    variantTitle: Nullable<String>.value("Ceramic Coating — Full Vehicle")
+                    variantTitle: Nullable<String>.value("Credit card surcharge")
                 )
             ],
             outcome: Nullable<ResolutionCenterCaseOutcome>.value(ResolutionCenterCaseOutcome.customerWon),
@@ -2433,6 +3503,46 @@ import WhopSDK
                     "title": "title"
                   },
                   "amount": 1.1,
+                  "answers": [
+                    {
+                      "attachments": [
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        },
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        }
+                      ],
+                      "id": "id",
+                      "question": "purchased",
+                      "value": "value"
+                    },
+                    {
+                      "attachments": [
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        },
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        }
+                      ],
+                      "id": "id",
+                      "question": "purchased",
+                      "value": "value"
+                    }
+                  ],
                   "available_actions": [
                     "accept",
                     "accept"
@@ -2444,6 +3554,7 @@ import WhopSDK
                     "user_id": "user_id",
                     "username": "username"
                   },
+                  "closed_at": "closed_at",
                   "created_at": "created_at",
                   "currency": "currency",
                   "customer_appealed": true,
@@ -2451,6 +3562,12 @@ import WhopSDK
                   "id": "id",
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -2467,6 +3584,12 @@ import WhopSDK
                       "variant_title": "variant_title"
                     },
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -2513,6 +3636,46 @@ import WhopSDK
                 title: "title"
             )),
             amount: 1.1,
+            answers: [
+                ResolutionCenterCaseAnswer(
+                    attachments: [
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        ),
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        )
+                    ],
+                    id: "id",
+                    question: ResolutionCenterCaseAnswerQuestion.purchased,
+                    value: Nullable<String>.value("value")
+                ),
+                ResolutionCenterCaseAnswer(
+                    attachments: [
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        ),
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        )
+                    ],
+                    id: "id",
+                    question: ResolutionCenterCaseAnswerQuestion.purchased,
+                    value: Nullable<String>.value("value")
+                )
+            ],
             availableActions: [
                 ResolutionCenterCaseAvailableActionsItem.accept,
                 ResolutionCenterCaseAvailableActionsItem.accept
@@ -2524,6 +3687,7 @@ import WhopSDK
                 userId: Nullable<String>.value("user_id"),
                 username: Nullable<String>.value("username")
             ),
+            closedAt: Nullable<String>.value("closed_at"),
             createdAt: "created_at",
             currency: Nullable<String>.value("currency"),
             customerAppealed: true,
@@ -2531,6 +3695,12 @@ import WhopSDK
             id: "id",
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -2547,6 +3717,12 @@ import WhopSDK
                     variantTitle: Nullable<String>.value("variant_title")
                 ),
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -2595,9 +3771,24 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "amount": 249,
+                  "answers": [
+                    {
+                      "attachments": [
+                        {
+                          "content_type": "image/png",
+                          "filename": "booking-confirmation.png",
+                          "id": "file_xxxxxxxxxxxxxx",
+                          "url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+                        }
+                      ],
+                      "id": "inrqi_xxxxxxxxxxxxxx",
+                      "question": "purchased",
+                      "value": "January 5"
+                    }
+                  ],
                   "available_actions": [
                     "accept"
                   ],
@@ -2608,6 +3799,7 @@ import WhopSDK
                     "user_id": "user_xxxxxxxxxxxxxx",
                     "username": "danawhitfield"
                   },
+                  "closed_at": "2026-01-01T12:00:00.000Z",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "currency": "usd",
                   "customer_appealed": false,
@@ -2615,10 +3807,16 @@ import WhopSDK
                   "id": "reso_xxxxxxxxxxxxxx",
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
                       "id": "li_xxxxxxxxxxxxxx",
-                      "label": "Ceramic Coating Package",
+                      "label": "Credit card surcharge",
                       "product_id": "prod_xxxxxxxxxxxxxx",
-                      "product_title": "Ceramic Coating Package",
+                      "product_title": "Credit card surcharge",
                       "quantity": 1,
                       "sku": "sku",
                       "subtotal": {
@@ -2628,7 +3826,7 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "variant_id": "plan_xxxxxxxxxxxxxx",
-                      "variant_title": "Ceramic Coating — Full Vehicle"
+                      "variant_title": "Credit card surcharge"
                     }
                   ],
                   "outcome": "customer_won",
@@ -2658,9 +3856,24 @@ import WhopSDK
         let expectedResponse = ResolutionCenterCase(
             account: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             amount: 249,
+            answers: [
+                ResolutionCenterCaseAnswer(
+                    attachments: [
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("image/png"),
+                            filename: Nullable<String>.value("booking-confirmation.png"),
+                            id: "file_xxxxxxxxxxxxxx",
+                            url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx")
+                        )
+                    ],
+                    id: "inrqi_xxxxxxxxxxxxxx",
+                    question: ResolutionCenterCaseAnswerQuestion.purchased,
+                    value: Nullable<String>.value("January 5")
+                )
+            ],
             availableActions: [
                 ResolutionCenterCaseAvailableActionsItem.accept
             ],
@@ -2671,6 +3884,7 @@ import WhopSDK
                 userId: Nullable<String>.value("user_xxxxxxxxxxxxxx"),
                 username: Nullable<String>.value("danawhitfield")
             ),
+            closedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             createdAt: "2026-01-01T12:00:00.000Z",
             currency: Nullable<String>.value("usd"),
             customerAppealed: false,
@@ -2678,10 +3892,16 @@ import WhopSDK
             id: "reso_xxxxxxxxxxxxxx",
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                    label: Nullable<String>.value("Ceramic Coating Package"),
+                    label: Nullable<String>.value("Credit card surcharge"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
-                    productTitle: Nullable<String>.value("Ceramic Coating Package"),
+                    productTitle: Nullable<String>.value("Credit card surcharge"),
                     quantity: 1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
@@ -2691,7 +3911,7 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     variantId: Nullable<String>.value("plan_xxxxxxxxxxxxxx"),
-                    variantTitle: Nullable<String>.value("Ceramic Coating — Full Vehicle")
+                    variantTitle: Nullable<String>.value("Credit card surcharge")
                 )
             ],
             outcome: Nullable<ResolutionCenterCaseOutcome>.value(ResolutionCenterCaseOutcome.customerWon),
@@ -2729,6 +3949,46 @@ import WhopSDK
                     "title": "title"
                   },
                   "amount": 1.1,
+                  "answers": [
+                    {
+                      "attachments": [
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        },
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        }
+                      ],
+                      "id": "id",
+                      "question": "purchased",
+                      "value": "value"
+                    },
+                    {
+                      "attachments": [
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        },
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        }
+                      ],
+                      "id": "id",
+                      "question": "purchased",
+                      "value": "value"
+                    }
+                  ],
                   "available_actions": [
                     "accept",
                     "accept"
@@ -2740,6 +4000,7 @@ import WhopSDK
                     "user_id": "user_id",
                     "username": "username"
                   },
+                  "closed_at": "closed_at",
                   "created_at": "created_at",
                   "currency": "currency",
                   "customer_appealed": true,
@@ -2747,6 +4008,12 @@ import WhopSDK
                   "id": "id",
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -2763,6 +4030,12 @@ import WhopSDK
                       "variant_title": "variant_title"
                     },
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -2809,6 +4082,46 @@ import WhopSDK
                 title: "title"
             )),
             amount: 1.1,
+            answers: [
+                ResolutionCenterCaseAnswer(
+                    attachments: [
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        ),
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        )
+                    ],
+                    id: "id",
+                    question: ResolutionCenterCaseAnswerQuestion.purchased,
+                    value: Nullable<String>.value("value")
+                ),
+                ResolutionCenterCaseAnswer(
+                    attachments: [
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        ),
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        )
+                    ],
+                    id: "id",
+                    question: ResolutionCenterCaseAnswerQuestion.purchased,
+                    value: Nullable<String>.value("value")
+                )
+            ],
             availableActions: [
                 ResolutionCenterCaseAvailableActionsItem.accept,
                 ResolutionCenterCaseAvailableActionsItem.accept
@@ -2820,6 +4133,7 @@ import WhopSDK
                 userId: Nullable<String>.value("user_id"),
                 username: Nullable<String>.value("username")
             ),
+            closedAt: Nullable<String>.value("closed_at"),
             createdAt: "created_at",
             currency: Nullable<String>.value("currency"),
             customerAppealed: true,
@@ -2827,6 +4141,12 @@ import WhopSDK
             id: "id",
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -2843,6 +4163,12 @@ import WhopSDK
                     variantTitle: Nullable<String>.value("variant_title")
                 ),
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -2891,9 +4217,24 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "amount": 249,
+                  "answers": [
+                    {
+                      "attachments": [
+                        {
+                          "content_type": "image/png",
+                          "filename": "booking-confirmation.png",
+                          "id": "file_xxxxxxxxxxxxxx",
+                          "url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+                        }
+                      ],
+                      "id": "inrqi_xxxxxxxxxxxxxx",
+                      "question": "purchased",
+                      "value": "January 5"
+                    }
+                  ],
                   "available_actions": [
                     "accept"
                   ],
@@ -2904,6 +4245,7 @@ import WhopSDK
                     "user_id": "user_xxxxxxxxxxxxxx",
                     "username": "danawhitfield"
                   },
+                  "closed_at": "2026-01-01T12:00:00.000Z",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "currency": "usd",
                   "customer_appealed": false,
@@ -2911,10 +4253,16 @@ import WhopSDK
                   "id": "reso_xxxxxxxxxxxxxx",
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
                       "id": "li_xxxxxxxxxxxxxx",
-                      "label": "Ceramic Coating Package",
+                      "label": "Credit card surcharge",
                       "product_id": "prod_xxxxxxxxxxxxxx",
-                      "product_title": "Ceramic Coating Package",
+                      "product_title": "Credit card surcharge",
                       "quantity": 1,
                       "sku": "sku",
                       "subtotal": {
@@ -2924,7 +4272,7 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "variant_id": "plan_xxxxxxxxxxxxxx",
-                      "variant_title": "Ceramic Coating — Full Vehicle"
+                      "variant_title": "Credit card surcharge"
                     }
                   ],
                   "outcome": "customer_won",
@@ -2954,9 +4302,24 @@ import WhopSDK
         let expectedResponse = ResolutionCenterCase(
             account: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             amount: 249,
+            answers: [
+                ResolutionCenterCaseAnswer(
+                    attachments: [
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("image/png"),
+                            filename: Nullable<String>.value("booking-confirmation.png"),
+                            id: "file_xxxxxxxxxxxxxx",
+                            url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx")
+                        )
+                    ],
+                    id: "inrqi_xxxxxxxxxxxxxx",
+                    question: ResolutionCenterCaseAnswerQuestion.purchased,
+                    value: Nullable<String>.value("January 5")
+                )
+            ],
             availableActions: [
                 ResolutionCenterCaseAvailableActionsItem.accept
             ],
@@ -2967,6 +4330,7 @@ import WhopSDK
                 userId: Nullable<String>.value("user_xxxxxxxxxxxxxx"),
                 username: Nullable<String>.value("danawhitfield")
             ),
+            closedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             createdAt: "2026-01-01T12:00:00.000Z",
             currency: Nullable<String>.value("usd"),
             customerAppealed: false,
@@ -2974,10 +4338,16 @@ import WhopSDK
             id: "reso_xxxxxxxxxxxxxx",
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                    label: Nullable<String>.value("Ceramic Coating Package"),
+                    label: Nullable<String>.value("Credit card surcharge"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
-                    productTitle: Nullable<String>.value("Ceramic Coating Package"),
+                    productTitle: Nullable<String>.value("Credit card surcharge"),
                     quantity: 1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
@@ -2987,7 +4357,7 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     variantId: Nullable<String>.value("plan_xxxxxxxxxxxxxx"),
-                    variantTitle: Nullable<String>.value("Ceramic Coating — Full Vehicle")
+                    variantTitle: Nullable<String>.value("Credit card surcharge")
                 )
             ],
             outcome: Nullable<ResolutionCenterCaseOutcome>.value(ResolutionCenterCaseOutcome.customerWon),
@@ -3008,6 +4378,7 @@ import WhopSDK
         )
         let response = try await client.resolutionCenterCases.withdraw(
             id: "id",
+            request: .init(),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -3024,6 +4395,46 @@ import WhopSDK
                     "title": "title"
                   },
                   "amount": 1.1,
+                  "answers": [
+                    {
+                      "attachments": [
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        },
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        }
+                      ],
+                      "id": "id",
+                      "question": "purchased",
+                      "value": "value"
+                    },
+                    {
+                      "attachments": [
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        },
+                        {
+                          "content_type": "content_type",
+                          "filename": "filename",
+                          "id": "id",
+                          "url": "url"
+                        }
+                      ],
+                      "id": "id",
+                      "question": "purchased",
+                      "value": "value"
+                    }
+                  ],
                   "available_actions": [
                     "accept",
                     "accept"
@@ -3035,6 +4446,7 @@ import WhopSDK
                     "user_id": "user_id",
                     "username": "username"
                   },
+                  "closed_at": "closed_at",
                   "created_at": "created_at",
                   "currency": "currency",
                   "customer_appealed": true,
@@ -3042,6 +4454,12 @@ import WhopSDK
                   "id": "id",
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -3058,6 +4476,12 @@ import WhopSDK
                       "variant_title": "variant_title"
                     },
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -3104,6 +4528,46 @@ import WhopSDK
                 title: "title"
             )),
             amount: 1.1,
+            answers: [
+                ResolutionCenterCaseAnswer(
+                    attachments: [
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        ),
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        )
+                    ],
+                    id: "id",
+                    question: ResolutionCenterCaseAnswerQuestion.purchased,
+                    value: Nullable<String>.value("value")
+                ),
+                ResolutionCenterCaseAnswer(
+                    attachments: [
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        ),
+                        ResolutionAttachment(
+                            contentType: Nullable<String>.value("content_type"),
+                            filename: Nullable<String>.value("filename"),
+                            id: "id",
+                            url: Nullable<String>.value("url")
+                        )
+                    ],
+                    id: "id",
+                    question: ResolutionCenterCaseAnswerQuestion.purchased,
+                    value: Nullable<String>.value("value")
+                )
+            ],
             availableActions: [
                 ResolutionCenterCaseAvailableActionsItem.accept,
                 ResolutionCenterCaseAvailableActionsItem.accept
@@ -3115,6 +4579,7 @@ import WhopSDK
                 userId: Nullable<String>.value("user_id"),
                 username: Nullable<String>.value("username")
             ),
+            closedAt: Nullable<String>.value("closed_at"),
             createdAt: "created_at",
             currency: Nullable<String>.value("currency"),
             customerAppealed: true,
@@ -3122,6 +4587,12 @@ import WhopSDK
             id: "id",
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -3138,6 +4609,12 @@ import WhopSDK
                     variantTitle: Nullable<String>.value("variant_title")
                 ),
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -3172,6 +4649,7 @@ import WhopSDK
         )
         let response = try await client.resolutionCenterCases.withdraw(
             id: "id",
+            request: .init(),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)

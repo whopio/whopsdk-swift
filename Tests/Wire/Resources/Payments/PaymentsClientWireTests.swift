@@ -18,6 +18,12 @@ import WhopSDK
                         "decimals": 2,
                         "display_decimals": 2
                       },
+                      "amount_charged": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
                       "auto_capture_at": "auto_capture_at",
                       "auto_refunded": false,
                       "billing_address": {
@@ -62,10 +68,16 @@ import WhopSDK
                       "last_payment_attempt_at": "last_payment_attempt_at",
                       "line_items": [
                         {
+                          "discount_amount": {
+                            "amount": "-1234.56",
+                            "currency": "usd",
+                            "decimals": 2,
+                            "display_decimals": 2
+                          },
                           "id": "li_xxxxxxxxxxxxxx",
-                          "label": "Ceramic Coating Package",
+                          "label": "Credit card surcharge",
                           "product_id": "prod_xxxxxxxxxxxxxx",
-                          "product_title": "Ceramic Coating Package",
+                          "product_title": "Credit card surcharge",
                           "quantity": 1,
                           "sku": null,
                           "subtotal": {
@@ -75,7 +87,7 @@ import WhopSDK
                             "display_decimals": 2
                           },
                           "variant_id": "plan_xxxxxxxxxxxxxx",
-                          "variant_title": "Ceramic Coating — Full Vehicle"
+                          "variant_title": "Credit card surcharge"
                         }
                       ],
                       "member_id": "mber_xxxxxxxxxxxxxx",
@@ -96,6 +108,7 @@ import WhopSDK
                           "last4": "4242",
                           "network_transaction_id": "016153570198200"
                         },
+                        "crypto": null,
                         "display_name": "Visa •••• 4242",
                         "icons": {
                           "card": {
@@ -170,6 +183,7 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "refunded_at": "refunded_at",
+                      "resolution_center_ineligible_reason": "already_opened",
                       "response_due_at": "response_due_at",
                       "retryable": true,
                       "risk_score": 1.1,
@@ -187,9 +201,16 @@ import WhopSDK
                         "postal_code": "78704",
                         "state": "TX"
                       },
+                      "statement_descriptor": "statement_descriptor",
                       "status": "draft",
                       "substatus": "succeeded",
                       "subtotal": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "surcharge": {
                         "amount": "-1234.56",
                         "currency": "usd",
                         "decimals": 2,
@@ -223,6 +244,11 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "user_xxxxxxxxxxxxxx",
                         "name": "Dana Whitfield",
                         "profile_picture": {
@@ -265,7 +291,13 @@ import WhopSDK
             data: [
                 Payment(
                     accountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
-                    amountAfterFees: Money(
+                    amountAfterFees: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
+                    amountCharged: Money(
                         amount: "-1234.56",
                         currency: "usd",
                         decimals: 2,
@@ -315,10 +347,16 @@ import WhopSDK
                     lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
                     lineItems: [
                         ReceiptLineItem(
+                            discountAmount: Nullable<Money>.value(Money(
+                                amount: "-1234.56",
+                                currency: "usd",
+                                decimals: 2,
+                                displayDecimals: 2
+                            )),
                             id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                            label: Nullable<String>.value("Ceramic Coating Package"),
+                            label: Nullable<String>.value("Credit card surcharge"),
                             productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
-                            productTitle: Nullable<String>.value("Ceramic Coating Package"),
+                            productTitle: Nullable<String>.value("Credit card surcharge"),
                             quantity: 1,
                             sku: .null,
                             subtotal: Nullable<Money>.value(Money(
@@ -328,7 +366,7 @@ import WhopSDK
                                 displayDecimals: 2
                             )),
                             variantId: Nullable<String>.value("plan_xxxxxxxxxxxxxx"),
-                            variantTitle: Nullable<String>.value("Ceramic Coating — Full Vehicle")
+                            variantTitle: Nullable<String>.value("Credit card surcharge")
                         )
                     ],
                     memberId: Nullable<String>.value("mber_xxxxxxxxxxxxxx"),
@@ -349,6 +387,7 @@ import WhopSDK
                             last4: Nullable<String>.value("4242"),
                             networkTransactionId: Nullable<String>.value("016153570198200")
                         )),
+                        crypto: .null,
                         displayName: "Visa •••• 4242",
                         icons: PaymentMethodIcons(
                             card: PaymentMethodIconVariants(
@@ -423,6 +462,7 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     refundedAt: Nullable<String>.value("refunded_at"),
+                    resolutionCenterIneligibleReason: Nullable<PaymentResolutionCenterIneligibleReason>.value(PaymentResolutionCenterIneligibleReason.alreadyOpened),
                     responseDueAt: Nullable<String>.value("response_due_at"),
                     retryable: true,
                     riskScore: Nullable<Double>.value(1.1),
@@ -440,9 +480,16 @@ import WhopSDK
                         postalCode: Nullable<String>.value("78704"),
                         state: Nullable<String>.value("TX")
                     )),
+                    statementDescriptor: Nullable<String>.value("statement_descriptor"),
                     status: ReceiptStatus.draft,
                     substatus: FriendlyReceiptStatus.succeeded,
                     subtotal: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
+                    surcharge: Nullable<Money>.value(Money(
                         amount: "-1234.56",
                         currency: "usd",
                         decimals: 2,
@@ -476,6 +523,11 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     user: Nullable<UserSummary>.value(UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "user_xxxxxxxxxxxxxx",
                         name: Nullable<String>.value("Dana Whitfield"),
                         profilePicture: UserProfilePicture(
@@ -538,6 +590,12 @@ import WhopSDK
                         "decimals": 1,
                         "display_decimals": 1
                       },
+                      "amount_charged": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "auto_capture_at": "auto_capture_at",
                       "auto_refunded": true,
                       "billing_address": {
@@ -593,6 +651,12 @@ import WhopSDK
                       "last_payment_attempt_at": "last_payment_attempt_at",
                       "line_items": [
                         {
+                          "discount_amount": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
                           "id": "id",
                           "label": "label",
                           "product_id": "product_id",
@@ -609,6 +673,12 @@ import WhopSDK
                           "variant_title": "variant_title"
                         },
                         {
+                          "discount_amount": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
                           "id": "id",
                           "label": "label",
                           "product_id": "product_id",
@@ -644,6 +714,9 @@ import WhopSDK
                           "issuer_identification_number": "issuer_identification_number",
                           "last4": "last4",
                           "network_transaction_id": "network_transaction_id"
+                        },
+                        "crypto": {
+                          "transaction_hash": "transaction_hash"
                         },
                         "display_name": "display_name",
                         "icons": {
@@ -724,6 +797,7 @@ import WhopSDK
                         "display_decimals": 1
                       },
                       "refunded_at": "refunded_at",
+                      "resolution_center_ineligible_reason": "already_opened",
                       "response_due_at": "response_due_at",
                       "retryable": true,
                       "risk_score": 1.1,
@@ -743,9 +817,16 @@ import WhopSDK
                         "postal_code": "postal_code",
                         "state": "state"
                       },
+                      "statement_descriptor": "statement_descriptor",
                       "status": "draft",
                       "substatus": "succeeded",
                       "subtotal": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "surcharge": {
                         "amount": "amount",
                         "currency": "currency",
                         "decimals": 1,
@@ -779,6 +860,14 @@ import WhopSDK
                         "display_decimals": 1
                       },
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -807,6 +896,12 @@ import WhopSDK
                         "decimals": 1,
                         "display_decimals": 1
                       },
+                      "amount_charged": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "auto_capture_at": "auto_capture_at",
                       "auto_refunded": true,
                       "billing_address": {
@@ -862,6 +957,12 @@ import WhopSDK
                       "last_payment_attempt_at": "last_payment_attempt_at",
                       "line_items": [
                         {
+                          "discount_amount": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
                           "id": "id",
                           "label": "label",
                           "product_id": "product_id",
@@ -878,6 +979,12 @@ import WhopSDK
                           "variant_title": "variant_title"
                         },
                         {
+                          "discount_amount": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
                           "id": "id",
                           "label": "label",
                           "product_id": "product_id",
@@ -913,6 +1020,9 @@ import WhopSDK
                           "issuer_identification_number": "issuer_identification_number",
                           "last4": "last4",
                           "network_transaction_id": "network_transaction_id"
+                        },
+                        "crypto": {
+                          "transaction_hash": "transaction_hash"
                         },
                         "display_name": "display_name",
                         "icons": {
@@ -993,6 +1103,7 @@ import WhopSDK
                         "display_decimals": 1
                       },
                       "refunded_at": "refunded_at",
+                      "resolution_center_ineligible_reason": "already_opened",
                       "response_due_at": "response_due_at",
                       "retryable": true,
                       "risk_score": 1.1,
@@ -1012,9 +1123,16 @@ import WhopSDK
                         "postal_code": "postal_code",
                         "state": "state"
                       },
+                      "statement_descriptor": "statement_descriptor",
                       "status": "draft",
                       "substatus": "succeeded",
                       "subtotal": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "surcharge": {
                         "amount": "amount",
                         "currency": "currency",
                         "decimals": 1,
@@ -1048,6 +1166,14 @@ import WhopSDK
                         "display_decimals": 1
                       },
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -1090,7 +1216,13 @@ import WhopSDK
             data: [
                 Payment(
                     accountId: Nullable<String>.value("account_id"),
-                    amountAfterFees: Money(
+                    amountAfterFees: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
+                    amountCharged: Money(
                         amount: "amount",
                         currency: "currency",
                         decimals: 1,
@@ -1151,6 +1283,12 @@ import WhopSDK
                     lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
                     lineItems: [
                         ReceiptLineItem(
+                            discountAmount: Nullable<Money>.value(Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )),
                             id: Nullable<String>.value("id"),
                             label: Nullable<String>.value("label"),
                             productId: Nullable<String>.value("product_id"),
@@ -1167,6 +1305,12 @@ import WhopSDK
                             variantTitle: Nullable<String>.value("variant_title")
                         ),
                         ReceiptLineItem(
+                            discountAmount: Nullable<Money>.value(Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )),
                             id: Nullable<String>.value("id"),
                             label: Nullable<String>.value("label"),
                             productId: Nullable<String>.value("product_id"),
@@ -1204,6 +1348,9 @@ import WhopSDK
                             issuerIdentificationNumber: Nullable<String>.value("issuer_identification_number"),
                             last4: Nullable<String>.value("last4"),
                             networkTransactionId: Nullable<String>.value("network_transaction_id")
+                        )),
+                        crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                            transactionHash: Nullable<String>.value("transaction_hash")
                         )),
                         displayName: "display_name",
                         icons: PaymentMethodIcons(
@@ -1284,6 +1431,7 @@ import WhopSDK
                         displayDecimals: 1
                     )),
                     refundedAt: Nullable<String>.value("refunded_at"),
+                    resolutionCenterIneligibleReason: Nullable<PaymentResolutionCenterIneligibleReason>.value(PaymentResolutionCenterIneligibleReason.alreadyOpened),
                     responseDueAt: Nullable<String>.value("response_due_at"),
                     retryable: true,
                     riskScore: Nullable<Double>.value(1.1),
@@ -1305,9 +1453,16 @@ import WhopSDK
                         postalCode: Nullable<String>.value("postal_code"),
                         state: Nullable<String>.value("state")
                     )),
+                    statementDescriptor: Nullable<String>.value("statement_descriptor"),
                     status: ReceiptStatus.draft,
                     substatus: FriendlyReceiptStatus.succeeded,
                     subtotal: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
+                    surcharge: Nullable<Money>.value(Money(
                         amount: "amount",
                         currency: "currency",
                         decimals: 1,
@@ -1341,6 +1496,14 @@ import WhopSDK
                         displayDecimals: 1
                     )),
                     user: Nullable<UserSummary>.value(UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -1363,7 +1526,13 @@ import WhopSDK
                 ),
                 Payment(
                     accountId: Nullable<String>.value("account_id"),
-                    amountAfterFees: Money(
+                    amountAfterFees: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
+                    amountCharged: Money(
                         amount: "amount",
                         currency: "currency",
                         decimals: 1,
@@ -1424,6 +1593,12 @@ import WhopSDK
                     lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
                     lineItems: [
                         ReceiptLineItem(
+                            discountAmount: Nullable<Money>.value(Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )),
                             id: Nullable<String>.value("id"),
                             label: Nullable<String>.value("label"),
                             productId: Nullable<String>.value("product_id"),
@@ -1440,6 +1615,12 @@ import WhopSDK
                             variantTitle: Nullable<String>.value("variant_title")
                         ),
                         ReceiptLineItem(
+                            discountAmount: Nullable<Money>.value(Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )),
                             id: Nullable<String>.value("id"),
                             label: Nullable<String>.value("label"),
                             productId: Nullable<String>.value("product_id"),
@@ -1477,6 +1658,9 @@ import WhopSDK
                             issuerIdentificationNumber: Nullable<String>.value("issuer_identification_number"),
                             last4: Nullable<String>.value("last4"),
                             networkTransactionId: Nullable<String>.value("network_transaction_id")
+                        )),
+                        crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                            transactionHash: Nullable<String>.value("transaction_hash")
                         )),
                         displayName: "display_name",
                         icons: PaymentMethodIcons(
@@ -1557,6 +1741,7 @@ import WhopSDK
                         displayDecimals: 1
                     )),
                     refundedAt: Nullable<String>.value("refunded_at"),
+                    resolutionCenterIneligibleReason: Nullable<PaymentResolutionCenterIneligibleReason>.value(PaymentResolutionCenterIneligibleReason.alreadyOpened),
                     responseDueAt: Nullable<String>.value("response_due_at"),
                     retryable: true,
                     riskScore: Nullable<Double>.value(1.1),
@@ -1578,9 +1763,16 @@ import WhopSDK
                         postalCode: Nullable<String>.value("postal_code"),
                         state: Nullable<String>.value("state")
                     )),
+                    statementDescriptor: Nullable<String>.value("statement_descriptor"),
                     status: ReceiptStatus.draft,
                     substatus: FriendlyReceiptStatus.succeeded,
                     subtotal: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
+                    surcharge: Nullable<Money>.value(Money(
                         amount: "amount",
                         currency: "currency",
                         decimals: 1,
@@ -1614,6 +1806,14 @@ import WhopSDK
                         displayDecimals: 1
                     )),
                     user: Nullable<UserSummary>.value(UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -1656,6 +1856,12 @@ import WhopSDK
                 {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "amount_charged": {
                     "amount": "-1234.56",
                     "currency": "usd",
                     "decimals": 2,
@@ -1705,10 +1911,16 @@ import WhopSDK
                   "last_payment_attempt_at": "last_payment_attempt_at",
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
                       "id": "li_xxxxxxxxxxxxxx",
-                      "label": "Ceramic Coating Package",
+                      "label": "Credit card surcharge",
                       "product_id": "prod_xxxxxxxxxxxxxx",
-                      "product_title": "Ceramic Coating Package",
+                      "product_title": "Credit card surcharge",
                       "quantity": 1,
                       "sku": "sku",
                       "subtotal": {
@@ -1718,7 +1930,7 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "variant_id": "plan_xxxxxxxxxxxxxx",
-                      "variant_title": "Ceramic Coating — Full Vehicle"
+                      "variant_title": "Credit card surcharge"
                     }
                   ],
                   "member_id": "mber_xxxxxxxxxxxxxx",
@@ -1738,6 +1950,9 @@ import WhopSDK
                       "issuer_identification_number": "41111111",
                       "last4": "4242",
                       "network_transaction_id": "016153570198200"
+                    },
+                    "crypto": {
+                      "transaction_hash": "transaction_hash"
                     },
                     "display_name": "Visa •••• 4242",
                     "icons": {
@@ -1813,6 +2028,7 @@ import WhopSDK
                     "display_decimals": 2
                   },
                   "refunded_at": "refunded_at",
+                  "resolution_center_ineligible_reason": "already_opened",
                   "response_due_at": "response_due_at",
                   "retryable": true,
                   "risk_score": 1.1,
@@ -1830,9 +2046,16 @@ import WhopSDK
                     "postal_code": "78704",
                     "state": "TX"
                   },
+                  "statement_descriptor": "statement_descriptor",
                   "status": "draft",
                   "substatus": "succeeded",
                   "subtotal": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "surcharge": {
                     "amount": "-1234.56",
                     "currency": "usd",
                     "decimals": 2,
@@ -1866,6 +2089,11 @@ import WhopSDK
                     "display_decimals": 2
                   },
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -1896,7 +2124,13 @@ import WhopSDK
         )
         let expectedResponse = Payment(
             accountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
-            amountAfterFees: Money(
+            amountAfterFees: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            amountCharged: Money(
                 amount: "-1234.56",
                 currency: "usd",
                 decimals: 2,
@@ -1946,10 +2180,16 @@ import WhopSDK
             lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                    label: Nullable<String>.value("Ceramic Coating Package"),
+                    label: Nullable<String>.value("Credit card surcharge"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
-                    productTitle: Nullable<String>.value("Ceramic Coating Package"),
+                    productTitle: Nullable<String>.value("Credit card surcharge"),
                     quantity: 1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
@@ -1959,7 +2199,7 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     variantId: Nullable<String>.value("plan_xxxxxxxxxxxxxx"),
-                    variantTitle: Nullable<String>.value("Ceramic Coating — Full Vehicle")
+                    variantTitle: Nullable<String>.value("Credit card surcharge")
                 )
             ],
             memberId: Nullable<String>.value("mber_xxxxxxxxxxxxxx"),
@@ -1979,6 +2219,9 @@ import WhopSDK
                     issuerIdentificationNumber: Nullable<String>.value("41111111"),
                     last4: Nullable<String>.value("4242"),
                     networkTransactionId: Nullable<String>.value("016153570198200")
+                )),
+                crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                    transactionHash: Nullable<String>.value("transaction_hash")
                 )),
                 displayName: "Visa •••• 4242",
                 icons: PaymentMethodIcons(
@@ -2054,6 +2297,7 @@ import WhopSDK
                 displayDecimals: 2
             )),
             refundedAt: Nullable<String>.value("refunded_at"),
+            resolutionCenterIneligibleReason: Nullable<PaymentResolutionCenterIneligibleReason>.value(PaymentResolutionCenterIneligibleReason.alreadyOpened),
             responseDueAt: Nullable<String>.value("response_due_at"),
             retryable: true,
             riskScore: Nullable<Double>.value(1.1),
@@ -2071,9 +2315,16 @@ import WhopSDK
                 postalCode: Nullable<String>.value("78704"),
                 state: Nullable<String>.value("TX")
             )),
+            statementDescriptor: Nullable<String>.value("statement_descriptor"),
             status: ReceiptStatus.draft,
             substatus: FriendlyReceiptStatus.succeeded,
             subtotal: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            surcharge: Nullable<Money>.value(Money(
                 amount: "-1234.56",
                 currency: "usd",
                 decimals: 2,
@@ -2107,6 +2358,11 @@ import WhopSDK
                 displayDecimals: 2
             )),
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -2142,6 +2398,12 @@ import WhopSDK
                 {
                   "account_id": "account_id",
                   "amount_after_fees": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "amount_charged": {
                     "amount": "amount",
                     "currency": "currency",
                     "decimals": 1,
@@ -2202,6 +2464,12 @@ import WhopSDK
                   "last_payment_attempt_at": "last_payment_attempt_at",
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -2218,6 +2486,12 @@ import WhopSDK
                       "variant_title": "variant_title"
                     },
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -2253,6 +2527,9 @@ import WhopSDK
                       "issuer_identification_number": "issuer_identification_number",
                       "last4": "last4",
                       "network_transaction_id": "network_transaction_id"
+                    },
+                    "crypto": {
+                      "transaction_hash": "transaction_hash"
                     },
                     "display_name": "display_name",
                     "icons": {
@@ -2333,6 +2610,7 @@ import WhopSDK
                     "display_decimals": 1
                   },
                   "refunded_at": "refunded_at",
+                  "resolution_center_ineligible_reason": "already_opened",
                   "response_due_at": "response_due_at",
                   "retryable": true,
                   "risk_score": 1.1,
@@ -2352,9 +2630,16 @@ import WhopSDK
                     "postal_code": "postal_code",
                     "state": "state"
                   },
+                  "statement_descriptor": "statement_descriptor",
                   "status": "draft",
                   "substatus": "succeeded",
                   "subtotal": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "surcharge": {
                     "amount": "amount",
                     "currency": "currency",
                     "decimals": 1,
@@ -2388,6 +2673,14 @@ import WhopSDK
                     "display_decimals": 1
                   },
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -2418,7 +2711,13 @@ import WhopSDK
         )
         let expectedResponse = Payment(
             accountId: Nullable<String>.value("account_id"),
-            amountAfterFees: Money(
+            amountAfterFees: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            amountCharged: Money(
                 amount: "amount",
                 currency: "currency",
                 decimals: 1,
@@ -2479,6 +2778,12 @@ import WhopSDK
             lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -2495,6 +2800,12 @@ import WhopSDK
                     variantTitle: Nullable<String>.value("variant_title")
                 ),
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -2532,6 +2843,9 @@ import WhopSDK
                     issuerIdentificationNumber: Nullable<String>.value("issuer_identification_number"),
                     last4: Nullable<String>.value("last4"),
                     networkTransactionId: Nullable<String>.value("network_transaction_id")
+                )),
+                crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                    transactionHash: Nullable<String>.value("transaction_hash")
                 )),
                 displayName: "display_name",
                 icons: PaymentMethodIcons(
@@ -2612,6 +2926,7 @@ import WhopSDK
                 displayDecimals: 1
             )),
             refundedAt: Nullable<String>.value("refunded_at"),
+            resolutionCenterIneligibleReason: Nullable<PaymentResolutionCenterIneligibleReason>.value(PaymentResolutionCenterIneligibleReason.alreadyOpened),
             responseDueAt: Nullable<String>.value("response_due_at"),
             retryable: true,
             riskScore: Nullable<Double>.value(1.1),
@@ -2633,9 +2948,16 @@ import WhopSDK
                 postalCode: Nullable<String>.value("postal_code"),
                 state: Nullable<String>.value("state")
             )),
+            statementDescriptor: Nullable<String>.value("statement_descriptor"),
             status: ReceiptStatus.draft,
             substatus: FriendlyReceiptStatus.succeeded,
             subtotal: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            surcharge: Nullable<Money>.value(Money(
                 amount: "amount",
                 currency: "currency",
                 decimals: 1,
@@ -2669,6 +2991,14 @@ import WhopSDK
                 displayDecimals: 1
             )),
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -2908,6 +3238,12 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
+                  "amount_charged": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
                   "auto_capture_at": "auto_capture_at",
                   "auto_refunded": false,
                   "billing_address": {
@@ -2952,10 +3288,16 @@ import WhopSDK
                   "last_payment_attempt_at": "last_payment_attempt_at",
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
                       "id": "li_xxxxxxxxxxxxxx",
-                      "label": "Ceramic Coating Package",
+                      "label": "Credit card surcharge",
                       "product_id": "prod_xxxxxxxxxxxxxx",
-                      "product_title": "Ceramic Coating Package",
+                      "product_title": "Credit card surcharge",
                       "quantity": 1,
                       "sku": "sku",
                       "subtotal": {
@@ -2965,7 +3307,7 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "variant_id": "plan_xxxxxxxxxxxxxx",
-                      "variant_title": "Ceramic Coating — Full Vehicle"
+                      "variant_title": "Credit card surcharge"
                     }
                   ],
                   "member_id": "mber_xxxxxxxxxxxxxx",
@@ -2985,6 +3327,9 @@ import WhopSDK
                       "issuer_identification_number": "41111111",
                       "last4": "4242",
                       "network_transaction_id": "016153570198200"
+                    },
+                    "crypto": {
+                      "transaction_hash": "transaction_hash"
                     },
                     "display_name": "Visa •••• 4242",
                     "icons": {
@@ -3060,6 +3405,7 @@ import WhopSDK
                     "display_decimals": 2
                   },
                   "refunded_at": "refunded_at",
+                  "resolution_center_ineligible_reason": "already_opened",
                   "response_due_at": "response_due_at",
                   "retryable": true,
                   "risk_score": 1.1,
@@ -3077,9 +3423,16 @@ import WhopSDK
                     "postal_code": "78704",
                     "state": "TX"
                   },
+                  "statement_descriptor": "statement_descriptor",
                   "status": "draft",
                   "substatus": "succeeded",
                   "subtotal": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "surcharge": {
                     "amount": "-1234.56",
                     "currency": "usd",
                     "decimals": 2,
@@ -3113,6 +3466,11 @@ import WhopSDK
                     "display_decimals": 2
                   },
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -3143,7 +3501,13 @@ import WhopSDK
         )
         let expectedResponse = Payment(
             accountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
-            amountAfterFees: Money(
+            amountAfterFees: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            amountCharged: Money(
                 amount: "-1234.56",
                 currency: "usd",
                 decimals: 2,
@@ -3193,10 +3557,16 @@ import WhopSDK
             lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                    label: Nullable<String>.value("Ceramic Coating Package"),
+                    label: Nullable<String>.value("Credit card surcharge"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
-                    productTitle: Nullable<String>.value("Ceramic Coating Package"),
+                    productTitle: Nullable<String>.value("Credit card surcharge"),
                     quantity: 1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
@@ -3206,7 +3576,7 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     variantId: Nullable<String>.value("plan_xxxxxxxxxxxxxx"),
-                    variantTitle: Nullable<String>.value("Ceramic Coating — Full Vehicle")
+                    variantTitle: Nullable<String>.value("Credit card surcharge")
                 )
             ],
             memberId: Nullable<String>.value("mber_xxxxxxxxxxxxxx"),
@@ -3226,6 +3596,9 @@ import WhopSDK
                     issuerIdentificationNumber: Nullable<String>.value("41111111"),
                     last4: Nullable<String>.value("4242"),
                     networkTransactionId: Nullable<String>.value("016153570198200")
+                )),
+                crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                    transactionHash: Nullable<String>.value("transaction_hash")
                 )),
                 displayName: "Visa •••• 4242",
                 icons: PaymentMethodIcons(
@@ -3301,6 +3674,7 @@ import WhopSDK
                 displayDecimals: 2
             )),
             refundedAt: Nullable<String>.value("refunded_at"),
+            resolutionCenterIneligibleReason: Nullable<PaymentResolutionCenterIneligibleReason>.value(PaymentResolutionCenterIneligibleReason.alreadyOpened),
             responseDueAt: Nullable<String>.value("response_due_at"),
             retryable: true,
             riskScore: Nullable<Double>.value(1.1),
@@ -3318,9 +3692,16 @@ import WhopSDK
                 postalCode: Nullable<String>.value("78704"),
                 state: Nullable<String>.value("TX")
             )),
+            statementDescriptor: Nullable<String>.value("statement_descriptor"),
             status: ReceiptStatus.draft,
             substatus: FriendlyReceiptStatus.succeeded,
             subtotal: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            surcharge: Nullable<Money>.value(Money(
                 amount: "-1234.56",
                 currency: "usd",
                 decimals: 2,
@@ -3354,6 +3735,11 @@ import WhopSDK
                 displayDecimals: 2
             )),
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -3389,6 +3775,12 @@ import WhopSDK
                 {
                   "account_id": "account_id",
                   "amount_after_fees": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "amount_charged": {
                     "amount": "amount",
                     "currency": "currency",
                     "decimals": 1,
@@ -3449,6 +3841,12 @@ import WhopSDK
                   "last_payment_attempt_at": "last_payment_attempt_at",
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -3465,6 +3863,12 @@ import WhopSDK
                       "variant_title": "variant_title"
                     },
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -3500,6 +3904,9 @@ import WhopSDK
                       "issuer_identification_number": "issuer_identification_number",
                       "last4": "last4",
                       "network_transaction_id": "network_transaction_id"
+                    },
+                    "crypto": {
+                      "transaction_hash": "transaction_hash"
                     },
                     "display_name": "display_name",
                     "icons": {
@@ -3580,6 +3987,7 @@ import WhopSDK
                     "display_decimals": 1
                   },
                   "refunded_at": "refunded_at",
+                  "resolution_center_ineligible_reason": "already_opened",
                   "response_due_at": "response_due_at",
                   "retryable": true,
                   "risk_score": 1.1,
@@ -3599,9 +4007,16 @@ import WhopSDK
                     "postal_code": "postal_code",
                     "state": "state"
                   },
+                  "statement_descriptor": "statement_descriptor",
                   "status": "draft",
                   "substatus": "succeeded",
                   "subtotal": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "surcharge": {
                     "amount": "amount",
                     "currency": "currency",
                     "decimals": 1,
@@ -3635,6 +4050,14 @@ import WhopSDK
                     "display_decimals": 1
                   },
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -3665,7 +4088,13 @@ import WhopSDK
         )
         let expectedResponse = Payment(
             accountId: Nullable<String>.value("account_id"),
-            amountAfterFees: Money(
+            amountAfterFees: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            amountCharged: Money(
                 amount: "amount",
                 currency: "currency",
                 decimals: 1,
@@ -3726,6 +4155,12 @@ import WhopSDK
             lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -3742,6 +4177,12 @@ import WhopSDK
                     variantTitle: Nullable<String>.value("variant_title")
                 ),
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -3779,6 +4220,9 @@ import WhopSDK
                     issuerIdentificationNumber: Nullable<String>.value("issuer_identification_number"),
                     last4: Nullable<String>.value("last4"),
                     networkTransactionId: Nullable<String>.value("network_transaction_id")
+                )),
+                crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                    transactionHash: Nullable<String>.value("transaction_hash")
                 )),
                 displayName: "display_name",
                 icons: PaymentMethodIcons(
@@ -3859,6 +4303,7 @@ import WhopSDK
                 displayDecimals: 1
             )),
             refundedAt: Nullable<String>.value("refunded_at"),
+            resolutionCenterIneligibleReason: Nullable<PaymentResolutionCenterIneligibleReason>.value(PaymentResolutionCenterIneligibleReason.alreadyOpened),
             responseDueAt: Nullable<String>.value("response_due_at"),
             retryable: true,
             riskScore: Nullable<Double>.value(1.1),
@@ -3880,9 +4325,16 @@ import WhopSDK
                 postalCode: Nullable<String>.value("postal_code"),
                 state: Nullable<String>.value("state")
             )),
+            statementDescriptor: Nullable<String>.value("statement_descriptor"),
             status: ReceiptStatus.draft,
             substatus: FriendlyReceiptStatus.succeeded,
             subtotal: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            surcharge: Nullable<Money>.value(Money(
                 amount: "amount",
                 currency: "currency",
                 decimals: 1,
@@ -3916,6 +4368,14 @@ import WhopSDK
                 displayDecimals: 1
             )),
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -3951,6 +4411,12 @@ import WhopSDK
                 {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "amount_charged": {
                     "amount": "-1234.56",
                     "currency": "usd",
                     "decimals": 2,
@@ -4000,10 +4466,16 @@ import WhopSDK
                   "last_payment_attempt_at": "last_payment_attempt_at",
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
                       "id": "li_xxxxxxxxxxxxxx",
-                      "label": "Ceramic Coating Package",
+                      "label": "Credit card surcharge",
                       "product_id": "prod_xxxxxxxxxxxxxx",
-                      "product_title": "Ceramic Coating Package",
+                      "product_title": "Credit card surcharge",
                       "quantity": 1,
                       "sku": "sku",
                       "subtotal": {
@@ -4013,7 +4485,7 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "variant_id": "plan_xxxxxxxxxxxxxx",
-                      "variant_title": "Ceramic Coating — Full Vehicle"
+                      "variant_title": "Credit card surcharge"
                     }
                   ],
                   "member_id": "mber_xxxxxxxxxxxxxx",
@@ -4033,6 +4505,9 @@ import WhopSDK
                       "issuer_identification_number": "41111111",
                       "last4": "4242",
                       "network_transaction_id": "016153570198200"
+                    },
+                    "crypto": {
+                      "transaction_hash": "transaction_hash"
                     },
                     "display_name": "Visa •••• 4242",
                     "icons": {
@@ -4108,6 +4583,7 @@ import WhopSDK
                     "display_decimals": 2
                   },
                   "refunded_at": "refunded_at",
+                  "resolution_center_ineligible_reason": "already_opened",
                   "response_due_at": "response_due_at",
                   "retryable": true,
                   "risk_score": 1.1,
@@ -4125,9 +4601,16 @@ import WhopSDK
                     "postal_code": "78704",
                     "state": "TX"
                   },
+                  "statement_descriptor": "statement_descriptor",
                   "status": "draft",
                   "substatus": "succeeded",
                   "subtotal": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "surcharge": {
                     "amount": "-1234.56",
                     "currency": "usd",
                     "decimals": 2,
@@ -4161,6 +4644,11 @@ import WhopSDK
                     "display_decimals": 2
                   },
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -4191,7 +4679,13 @@ import WhopSDK
         )
         let expectedResponse = Payment(
             accountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
-            amountAfterFees: Money(
+            amountAfterFees: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            amountCharged: Money(
                 amount: "-1234.56",
                 currency: "usd",
                 decimals: 2,
@@ -4241,10 +4735,16 @@ import WhopSDK
             lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                    label: Nullable<String>.value("Ceramic Coating Package"),
+                    label: Nullable<String>.value("Credit card surcharge"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
-                    productTitle: Nullable<String>.value("Ceramic Coating Package"),
+                    productTitle: Nullable<String>.value("Credit card surcharge"),
                     quantity: 1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
@@ -4254,7 +4754,7 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     variantId: Nullable<String>.value("plan_xxxxxxxxxxxxxx"),
-                    variantTitle: Nullable<String>.value("Ceramic Coating — Full Vehicle")
+                    variantTitle: Nullable<String>.value("Credit card surcharge")
                 )
             ],
             memberId: Nullable<String>.value("mber_xxxxxxxxxxxxxx"),
@@ -4274,6 +4774,9 @@ import WhopSDK
                     issuerIdentificationNumber: Nullable<String>.value("41111111"),
                     last4: Nullable<String>.value("4242"),
                     networkTransactionId: Nullable<String>.value("016153570198200")
+                )),
+                crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                    transactionHash: Nullable<String>.value("transaction_hash")
                 )),
                 displayName: "Visa •••• 4242",
                 icons: PaymentMethodIcons(
@@ -4349,6 +4852,7 @@ import WhopSDK
                 displayDecimals: 2
             )),
             refundedAt: Nullable<String>.value("refunded_at"),
+            resolutionCenterIneligibleReason: Nullable<PaymentResolutionCenterIneligibleReason>.value(PaymentResolutionCenterIneligibleReason.alreadyOpened),
             responseDueAt: Nullable<String>.value("response_due_at"),
             retryable: true,
             riskScore: Nullable<Double>.value(1.1),
@@ -4366,9 +4870,16 @@ import WhopSDK
                 postalCode: Nullable<String>.value("78704"),
                 state: Nullable<String>.value("TX")
             )),
+            statementDescriptor: Nullable<String>.value("statement_descriptor"),
             status: ReceiptStatus.draft,
             substatus: FriendlyReceiptStatus.succeeded,
             subtotal: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            surcharge: Nullable<Money>.value(Money(
                 amount: "-1234.56",
                 currency: "usd",
                 decimals: 2,
@@ -4402,6 +4913,11 @@ import WhopSDK
                 displayDecimals: 2
             )),
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -4443,6 +4959,12 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
+                  "amount_charged": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
                   "auto_capture_at": "auto_capture_at",
                   "auto_refunded": true,
                   "billing_address": {
@@ -4498,6 +5020,12 @@ import WhopSDK
                   "last_payment_attempt_at": "last_payment_attempt_at",
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -4514,6 +5042,12 @@ import WhopSDK
                       "variant_title": "variant_title"
                     },
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -4549,6 +5083,9 @@ import WhopSDK
                       "issuer_identification_number": "issuer_identification_number",
                       "last4": "last4",
                       "network_transaction_id": "network_transaction_id"
+                    },
+                    "crypto": {
+                      "transaction_hash": "transaction_hash"
                     },
                     "display_name": "display_name",
                     "icons": {
@@ -4629,6 +5166,7 @@ import WhopSDK
                     "display_decimals": 1
                   },
                   "refunded_at": "refunded_at",
+                  "resolution_center_ineligible_reason": "already_opened",
                   "response_due_at": "response_due_at",
                   "retryable": true,
                   "risk_score": 1.1,
@@ -4648,9 +5186,16 @@ import WhopSDK
                     "postal_code": "postal_code",
                     "state": "state"
                   },
+                  "statement_descriptor": "statement_descriptor",
                   "status": "draft",
                   "substatus": "succeeded",
                   "subtotal": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "surcharge": {
                     "amount": "amount",
                     "currency": "currency",
                     "decimals": 1,
@@ -4684,6 +5229,14 @@ import WhopSDK
                     "display_decimals": 1
                   },
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -4714,7 +5267,13 @@ import WhopSDK
         )
         let expectedResponse = Payment(
             accountId: Nullable<String>.value("account_id"),
-            amountAfterFees: Money(
+            amountAfterFees: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            amountCharged: Money(
                 amount: "amount",
                 currency: "currency",
                 decimals: 1,
@@ -4775,6 +5334,12 @@ import WhopSDK
             lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -4791,6 +5356,12 @@ import WhopSDK
                     variantTitle: Nullable<String>.value("variant_title")
                 ),
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -4828,6 +5399,9 @@ import WhopSDK
                     issuerIdentificationNumber: Nullable<String>.value("issuer_identification_number"),
                     last4: Nullable<String>.value("last4"),
                     networkTransactionId: Nullable<String>.value("network_transaction_id")
+                )),
+                crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                    transactionHash: Nullable<String>.value("transaction_hash")
                 )),
                 displayName: "display_name",
                 icons: PaymentMethodIcons(
@@ -4908,6 +5482,7 @@ import WhopSDK
                 displayDecimals: 1
             )),
             refundedAt: Nullable<String>.value("refunded_at"),
+            resolutionCenterIneligibleReason: Nullable<PaymentResolutionCenterIneligibleReason>.value(PaymentResolutionCenterIneligibleReason.alreadyOpened),
             responseDueAt: Nullable<String>.value("response_due_at"),
             retryable: true,
             riskScore: Nullable<Double>.value(1.1),
@@ -4929,9 +5504,16 @@ import WhopSDK
                 postalCode: Nullable<String>.value("postal_code"),
                 state: Nullable<String>.value("state")
             )),
+            statementDescriptor: Nullable<String>.value("statement_descriptor"),
             status: ReceiptStatus.draft,
             substatus: FriendlyReceiptStatus.succeeded,
             subtotal: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            surcharge: Nullable<Money>.value(Money(
                 amount: "amount",
                 currency: "currency",
                 decimals: 1,
@@ -4965,6 +5547,14 @@ import WhopSDK
                 displayDecimals: 1
             )),
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -5001,7 +5591,7 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "auto_capture_at": "auto_capture_at",
                   "capture_expires_at": "2026-01-01T12:00:00.000Z",
@@ -5038,7 +5628,7 @@ import WhopSDK
         let expectedResponse = PaymentStatus(
             account: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             autoCaptureAt: Nullable<String>.value("auto_capture_at"),
             captureExpiresAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -5070,6 +5660,7 @@ import WhopSDK
         )
         let response = try await client.payments.capture(
             id: "id",
+            request: .init(),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -5154,6 +5745,7 @@ import WhopSDK
         )
         let response = try await client.payments.capture(
             id: "id",
+            request: .init(),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -5422,6 +6014,12 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
+                  "amount_charged": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
                   "auto_capture_at": "auto_capture_at",
                   "auto_refunded": false,
                   "billing_address": {
@@ -5466,10 +6064,16 @@ import WhopSDK
                   "last_payment_attempt_at": "last_payment_attempt_at",
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
                       "id": "li_xxxxxxxxxxxxxx",
-                      "label": "Ceramic Coating Package",
+                      "label": "Credit card surcharge",
                       "product_id": "prod_xxxxxxxxxxxxxx",
-                      "product_title": "Ceramic Coating Package",
+                      "product_title": "Credit card surcharge",
                       "quantity": 1,
                       "sku": "sku",
                       "subtotal": {
@@ -5479,7 +6083,7 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "variant_id": "plan_xxxxxxxxxxxxxx",
-                      "variant_title": "Ceramic Coating — Full Vehicle"
+                      "variant_title": "Credit card surcharge"
                     }
                   ],
                   "member_id": "mber_xxxxxxxxxxxxxx",
@@ -5499,6 +6103,9 @@ import WhopSDK
                       "issuer_identification_number": "41111111",
                       "last4": "4242",
                       "network_transaction_id": "016153570198200"
+                    },
+                    "crypto": {
+                      "transaction_hash": "transaction_hash"
                     },
                     "display_name": "Visa •••• 4242",
                     "icons": {
@@ -5574,6 +6181,7 @@ import WhopSDK
                     "display_decimals": 2
                   },
                   "refunded_at": "refunded_at",
+                  "resolution_center_ineligible_reason": "already_opened",
                   "response_due_at": "response_due_at",
                   "retryable": true,
                   "risk_score": 1.1,
@@ -5591,9 +6199,16 @@ import WhopSDK
                     "postal_code": "78704",
                     "state": "TX"
                   },
+                  "statement_descriptor": "statement_descriptor",
                   "status": "draft",
                   "substatus": "succeeded",
                   "subtotal": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "surcharge": {
                     "amount": "-1234.56",
                     "currency": "usd",
                     "decimals": 2,
@@ -5627,6 +6242,11 @@ import WhopSDK
                     "display_decimals": 2
                   },
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -5657,7 +6277,13 @@ import WhopSDK
         )
         let expectedResponse = Payment(
             accountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
-            amountAfterFees: Money(
+            amountAfterFees: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            amountCharged: Money(
                 amount: "-1234.56",
                 currency: "usd",
                 decimals: 2,
@@ -5707,10 +6333,16 @@ import WhopSDK
             lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                    label: Nullable<String>.value("Ceramic Coating Package"),
+                    label: Nullable<String>.value("Credit card surcharge"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
-                    productTitle: Nullable<String>.value("Ceramic Coating Package"),
+                    productTitle: Nullable<String>.value("Credit card surcharge"),
                     quantity: 1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
@@ -5720,7 +6352,7 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     variantId: Nullable<String>.value("plan_xxxxxxxxxxxxxx"),
-                    variantTitle: Nullable<String>.value("Ceramic Coating — Full Vehicle")
+                    variantTitle: Nullable<String>.value("Credit card surcharge")
                 )
             ],
             memberId: Nullable<String>.value("mber_xxxxxxxxxxxxxx"),
@@ -5740,6 +6372,9 @@ import WhopSDK
                     issuerIdentificationNumber: Nullable<String>.value("41111111"),
                     last4: Nullable<String>.value("4242"),
                     networkTransactionId: Nullable<String>.value("016153570198200")
+                )),
+                crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                    transactionHash: Nullable<String>.value("transaction_hash")
                 )),
                 displayName: "Visa •••• 4242",
                 icons: PaymentMethodIcons(
@@ -5815,6 +6450,7 @@ import WhopSDK
                 displayDecimals: 2
             )),
             refundedAt: Nullable<String>.value("refunded_at"),
+            resolutionCenterIneligibleReason: Nullable<PaymentResolutionCenterIneligibleReason>.value(PaymentResolutionCenterIneligibleReason.alreadyOpened),
             responseDueAt: Nullable<String>.value("response_due_at"),
             retryable: true,
             riskScore: Nullable<Double>.value(1.1),
@@ -5832,9 +6468,16 @@ import WhopSDK
                 postalCode: Nullable<String>.value("78704"),
                 state: Nullable<String>.value("TX")
             )),
+            statementDescriptor: Nullable<String>.value("statement_descriptor"),
             status: ReceiptStatus.draft,
             substatus: FriendlyReceiptStatus.succeeded,
             subtotal: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            surcharge: Nullable<Money>.value(Money(
                 amount: "-1234.56",
                 currency: "usd",
                 decimals: 2,
@@ -5868,6 +6511,11 @@ import WhopSDK
                 displayDecimals: 2
             )),
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -5909,6 +6557,12 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
+                  "amount_charged": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
                   "auto_capture_at": "auto_capture_at",
                   "auto_refunded": true,
                   "billing_address": {
@@ -5964,6 +6618,12 @@ import WhopSDK
                   "last_payment_attempt_at": "last_payment_attempt_at",
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -5980,6 +6640,12 @@ import WhopSDK
                       "variant_title": "variant_title"
                     },
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -6015,6 +6681,9 @@ import WhopSDK
                       "issuer_identification_number": "issuer_identification_number",
                       "last4": "last4",
                       "network_transaction_id": "network_transaction_id"
+                    },
+                    "crypto": {
+                      "transaction_hash": "transaction_hash"
                     },
                     "display_name": "display_name",
                     "icons": {
@@ -6095,6 +6764,7 @@ import WhopSDK
                     "display_decimals": 1
                   },
                   "refunded_at": "refunded_at",
+                  "resolution_center_ineligible_reason": "already_opened",
                   "response_due_at": "response_due_at",
                   "retryable": true,
                   "risk_score": 1.1,
@@ -6114,9 +6784,16 @@ import WhopSDK
                     "postal_code": "postal_code",
                     "state": "state"
                   },
+                  "statement_descriptor": "statement_descriptor",
                   "status": "draft",
                   "substatus": "succeeded",
                   "subtotal": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "surcharge": {
                     "amount": "amount",
                     "currency": "currency",
                     "decimals": 1,
@@ -6150,6 +6827,14 @@ import WhopSDK
                     "display_decimals": 1
                   },
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -6180,7 +6865,13 @@ import WhopSDK
         )
         let expectedResponse = Payment(
             accountId: Nullable<String>.value("account_id"),
-            amountAfterFees: Money(
+            amountAfterFees: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            amountCharged: Money(
                 amount: "amount",
                 currency: "currency",
                 decimals: 1,
@@ -6241,6 +6932,12 @@ import WhopSDK
             lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -6257,6 +6954,12 @@ import WhopSDK
                     variantTitle: Nullable<String>.value("variant_title")
                 ),
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -6294,6 +6997,9 @@ import WhopSDK
                     issuerIdentificationNumber: Nullable<String>.value("issuer_identification_number"),
                     last4: Nullable<String>.value("last4"),
                     networkTransactionId: Nullable<String>.value("network_transaction_id")
+                )),
+                crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                    transactionHash: Nullable<String>.value("transaction_hash")
                 )),
                 displayName: "display_name",
                 icons: PaymentMethodIcons(
@@ -6374,6 +7080,7 @@ import WhopSDK
                 displayDecimals: 1
             )),
             refundedAt: Nullable<String>.value("refunded_at"),
+            resolutionCenterIneligibleReason: Nullable<PaymentResolutionCenterIneligibleReason>.value(PaymentResolutionCenterIneligibleReason.alreadyOpened),
             responseDueAt: Nullable<String>.value("response_due_at"),
             retryable: true,
             riskScore: Nullable<Double>.value(1.1),
@@ -6395,9 +7102,16 @@ import WhopSDK
                 postalCode: Nullable<String>.value("postal_code"),
                 state: Nullable<String>.value("state")
             )),
+            statementDescriptor: Nullable<String>.value("statement_descriptor"),
             status: ReceiptStatus.draft,
             substatus: FriendlyReceiptStatus.succeeded,
             subtotal: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            surcharge: Nullable<Money>.value(Money(
                 amount: "amount",
                 currency: "currency",
                 decimals: 1,
@@ -6431,6 +7145,14 @@ import WhopSDK
                 displayDecimals: 1
             )),
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -6472,6 +7194,12 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
+                  "amount_charged": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
                   "auto_capture_at": "auto_capture_at",
                   "auto_refunded": false,
                   "billing_address": {
@@ -6516,10 +7244,16 @@ import WhopSDK
                   "last_payment_attempt_at": "last_payment_attempt_at",
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
                       "id": "li_xxxxxxxxxxxxxx",
-                      "label": "Ceramic Coating Package",
+                      "label": "Credit card surcharge",
                       "product_id": "prod_xxxxxxxxxxxxxx",
-                      "product_title": "Ceramic Coating Package",
+                      "product_title": "Credit card surcharge",
                       "quantity": 1,
                       "sku": "sku",
                       "subtotal": {
@@ -6529,7 +7263,7 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "variant_id": "plan_xxxxxxxxxxxxxx",
-                      "variant_title": "Ceramic Coating — Full Vehicle"
+                      "variant_title": "Credit card surcharge"
                     }
                   ],
                   "member_id": "mber_xxxxxxxxxxxxxx",
@@ -6549,6 +7283,9 @@ import WhopSDK
                       "issuer_identification_number": "41111111",
                       "last4": "4242",
                       "network_transaction_id": "016153570198200"
+                    },
+                    "crypto": {
+                      "transaction_hash": "transaction_hash"
                     },
                     "display_name": "Visa •••• 4242",
                     "icons": {
@@ -6624,6 +7361,7 @@ import WhopSDK
                     "display_decimals": 2
                   },
                   "refunded_at": "refunded_at",
+                  "resolution_center_ineligible_reason": "already_opened",
                   "response_due_at": "response_due_at",
                   "retryable": true,
                   "risk_score": 1.1,
@@ -6641,9 +7379,16 @@ import WhopSDK
                     "postal_code": "78704",
                     "state": "TX"
                   },
+                  "statement_descriptor": "statement_descriptor",
                   "status": "draft",
                   "substatus": "succeeded",
                   "subtotal": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "surcharge": {
                     "amount": "-1234.56",
                     "currency": "usd",
                     "decimals": 2,
@@ -6677,6 +7422,11 @@ import WhopSDK
                     "display_decimals": 2
                   },
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -6707,7 +7457,13 @@ import WhopSDK
         )
         let expectedResponse = Payment(
             accountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
-            amountAfterFees: Money(
+            amountAfterFees: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            amountCharged: Money(
                 amount: "-1234.56",
                 currency: "usd",
                 decimals: 2,
@@ -6757,10 +7513,16 @@ import WhopSDK
             lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                    label: Nullable<String>.value("Ceramic Coating Package"),
+                    label: Nullable<String>.value("Credit card surcharge"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
-                    productTitle: Nullable<String>.value("Ceramic Coating Package"),
+                    productTitle: Nullable<String>.value("Credit card surcharge"),
                     quantity: 1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
@@ -6770,7 +7532,7 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     variantId: Nullable<String>.value("plan_xxxxxxxxxxxxxx"),
-                    variantTitle: Nullable<String>.value("Ceramic Coating — Full Vehicle")
+                    variantTitle: Nullable<String>.value("Credit card surcharge")
                 )
             ],
             memberId: Nullable<String>.value("mber_xxxxxxxxxxxxxx"),
@@ -6790,6 +7552,9 @@ import WhopSDK
                     issuerIdentificationNumber: Nullable<String>.value("41111111"),
                     last4: Nullable<String>.value("4242"),
                     networkTransactionId: Nullable<String>.value("016153570198200")
+                )),
+                crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                    transactionHash: Nullable<String>.value("transaction_hash")
                 )),
                 displayName: "Visa •••• 4242",
                 icons: PaymentMethodIcons(
@@ -6865,6 +7630,7 @@ import WhopSDK
                 displayDecimals: 2
             )),
             refundedAt: Nullable<String>.value("refunded_at"),
+            resolutionCenterIneligibleReason: Nullable<PaymentResolutionCenterIneligibleReason>.value(PaymentResolutionCenterIneligibleReason.alreadyOpened),
             responseDueAt: Nullable<String>.value("response_due_at"),
             retryable: true,
             riskScore: Nullable<Double>.value(1.1),
@@ -6882,9 +7648,16 @@ import WhopSDK
                 postalCode: Nullable<String>.value("78704"),
                 state: Nullable<String>.value("TX")
             )),
+            statementDescriptor: Nullable<String>.value("statement_descriptor"),
             status: ReceiptStatus.draft,
             substatus: FriendlyReceiptStatus.succeeded,
             subtotal: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            surcharge: Nullable<Money>.value(Money(
                 amount: "-1234.56",
                 currency: "usd",
                 decimals: 2,
@@ -6918,6 +7691,11 @@ import WhopSDK
                 displayDecimals: 2
             )),
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -6958,6 +7736,12 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
+                  "amount_charged": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
                   "auto_capture_at": "auto_capture_at",
                   "auto_refunded": true,
                   "billing_address": {
@@ -7013,6 +7797,12 @@ import WhopSDK
                   "last_payment_attempt_at": "last_payment_attempt_at",
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -7029,6 +7819,12 @@ import WhopSDK
                       "variant_title": "variant_title"
                     },
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -7064,6 +7860,9 @@ import WhopSDK
                       "issuer_identification_number": "issuer_identification_number",
                       "last4": "last4",
                       "network_transaction_id": "network_transaction_id"
+                    },
+                    "crypto": {
+                      "transaction_hash": "transaction_hash"
                     },
                     "display_name": "display_name",
                     "icons": {
@@ -7144,6 +7943,7 @@ import WhopSDK
                     "display_decimals": 1
                   },
                   "refunded_at": "refunded_at",
+                  "resolution_center_ineligible_reason": "already_opened",
                   "response_due_at": "response_due_at",
                   "retryable": true,
                   "risk_score": 1.1,
@@ -7163,9 +7963,16 @@ import WhopSDK
                     "postal_code": "postal_code",
                     "state": "state"
                   },
+                  "statement_descriptor": "statement_descriptor",
                   "status": "draft",
                   "substatus": "succeeded",
                   "subtotal": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "surcharge": {
                     "amount": "amount",
                     "currency": "currency",
                     "decimals": 1,
@@ -7199,6 +8006,14 @@ import WhopSDK
                     "display_decimals": 1
                   },
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -7229,7 +8044,13 @@ import WhopSDK
         )
         let expectedResponse = Payment(
             accountId: Nullable<String>.value("account_id"),
-            amountAfterFees: Money(
+            amountAfterFees: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            amountCharged: Money(
                 amount: "amount",
                 currency: "currency",
                 decimals: 1,
@@ -7290,6 +8111,12 @@ import WhopSDK
             lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -7306,6 +8133,12 @@ import WhopSDK
                     variantTitle: Nullable<String>.value("variant_title")
                 ),
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -7343,6 +8176,9 @@ import WhopSDK
                     issuerIdentificationNumber: Nullable<String>.value("issuer_identification_number"),
                     last4: Nullable<String>.value("last4"),
                     networkTransactionId: Nullable<String>.value("network_transaction_id")
+                )),
+                crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                    transactionHash: Nullable<String>.value("transaction_hash")
                 )),
                 displayName: "display_name",
                 icons: PaymentMethodIcons(
@@ -7423,6 +8259,7 @@ import WhopSDK
                 displayDecimals: 1
             )),
             refundedAt: Nullable<String>.value("refunded_at"),
+            resolutionCenterIneligibleReason: Nullable<PaymentResolutionCenterIneligibleReason>.value(PaymentResolutionCenterIneligibleReason.alreadyOpened),
             responseDueAt: Nullable<String>.value("response_due_at"),
             retryable: true,
             riskScore: Nullable<Double>.value(1.1),
@@ -7444,9 +8281,16 @@ import WhopSDK
                 postalCode: Nullable<String>.value("postal_code"),
                 state: Nullable<String>.value("state")
             )),
+            statementDescriptor: Nullable<String>.value("statement_descriptor"),
             status: ReceiptStatus.draft,
             substatus: FriendlyReceiptStatus.succeeded,
             subtotal: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            surcharge: Nullable<Money>.value(Money(
                 amount: "amount",
                 currency: "currency",
                 decimals: 1,
@@ -7480,6 +8324,14 @@ import WhopSDK
                 displayDecimals: 1
             )),
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -7515,6 +8367,12 @@ import WhopSDK
                 {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "amount_charged": {
                     "amount": "-1234.56",
                     "currency": "usd",
                     "decimals": 2,
@@ -7564,10 +8422,16 @@ import WhopSDK
                   "last_payment_attempt_at": "last_payment_attempt_at",
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
                       "id": "li_xxxxxxxxxxxxxx",
-                      "label": "Ceramic Coating Package",
+                      "label": "Credit card surcharge",
                       "product_id": "prod_xxxxxxxxxxxxxx",
-                      "product_title": "Ceramic Coating Package",
+                      "product_title": "Credit card surcharge",
                       "quantity": 1,
                       "sku": "sku",
                       "subtotal": {
@@ -7577,7 +8441,7 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "variant_id": "plan_xxxxxxxxxxxxxx",
-                      "variant_title": "Ceramic Coating — Full Vehicle"
+                      "variant_title": "Credit card surcharge"
                     }
                   ],
                   "member_id": "mber_xxxxxxxxxxxxxx",
@@ -7597,6 +8461,9 @@ import WhopSDK
                       "issuer_identification_number": "41111111",
                       "last4": "4242",
                       "network_transaction_id": "016153570198200"
+                    },
+                    "crypto": {
+                      "transaction_hash": "transaction_hash"
                     },
                     "display_name": "Visa •••• 4242",
                     "icons": {
@@ -7672,6 +8539,7 @@ import WhopSDK
                     "display_decimals": 2
                   },
                   "refunded_at": "refunded_at",
+                  "resolution_center_ineligible_reason": "already_opened",
                   "response_due_at": "response_due_at",
                   "retryable": true,
                   "risk_score": 1.1,
@@ -7689,9 +8557,16 @@ import WhopSDK
                     "postal_code": "78704",
                     "state": "TX"
                   },
+                  "statement_descriptor": "statement_descriptor",
                   "status": "draft",
                   "substatus": "succeeded",
                   "subtotal": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "surcharge": {
                     "amount": "-1234.56",
                     "currency": "usd",
                     "decimals": 2,
@@ -7725,6 +8600,11 @@ import WhopSDK
                     "display_decimals": 2
                   },
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -7755,7 +8635,13 @@ import WhopSDK
         )
         let expectedResponse = Payment(
             accountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
-            amountAfterFees: Money(
+            amountAfterFees: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            amountCharged: Money(
                 amount: "-1234.56",
                 currency: "usd",
                 decimals: 2,
@@ -7805,10 +8691,16 @@ import WhopSDK
             lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                    label: Nullable<String>.value("Ceramic Coating Package"),
+                    label: Nullable<String>.value("Credit card surcharge"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
-                    productTitle: Nullable<String>.value("Ceramic Coating Package"),
+                    productTitle: Nullable<String>.value("Credit card surcharge"),
                     quantity: 1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
@@ -7818,7 +8710,7 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     variantId: Nullable<String>.value("plan_xxxxxxxxxxxxxx"),
-                    variantTitle: Nullable<String>.value("Ceramic Coating — Full Vehicle")
+                    variantTitle: Nullable<String>.value("Credit card surcharge")
                 )
             ],
             memberId: Nullable<String>.value("mber_xxxxxxxxxxxxxx"),
@@ -7838,6 +8730,9 @@ import WhopSDK
                     issuerIdentificationNumber: Nullable<String>.value("41111111"),
                     last4: Nullable<String>.value("4242"),
                     networkTransactionId: Nullable<String>.value("016153570198200")
+                )),
+                crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                    transactionHash: Nullable<String>.value("transaction_hash")
                 )),
                 displayName: "Visa •••• 4242",
                 icons: PaymentMethodIcons(
@@ -7913,6 +8808,7 @@ import WhopSDK
                 displayDecimals: 2
             )),
             refundedAt: Nullable<String>.value("refunded_at"),
+            resolutionCenterIneligibleReason: Nullable<PaymentResolutionCenterIneligibleReason>.value(PaymentResolutionCenterIneligibleReason.alreadyOpened),
             responseDueAt: Nullable<String>.value("response_due_at"),
             retryable: true,
             riskScore: Nullable<Double>.value(1.1),
@@ -7930,9 +8826,16 @@ import WhopSDK
                 postalCode: Nullable<String>.value("78704"),
                 state: Nullable<String>.value("TX")
             )),
+            statementDescriptor: Nullable<String>.value("statement_descriptor"),
             status: ReceiptStatus.draft,
             substatus: FriendlyReceiptStatus.succeeded,
             subtotal: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            surcharge: Nullable<Money>.value(Money(
                 amount: "-1234.56",
                 currency: "usd",
                 decimals: 2,
@@ -7966,6 +8869,11 @@ import WhopSDK
                 displayDecimals: 2
             )),
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -8001,6 +8909,12 @@ import WhopSDK
                 {
                   "account_id": "account_id",
                   "amount_after_fees": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "amount_charged": {
                     "amount": "amount",
                     "currency": "currency",
                     "decimals": 1,
@@ -8061,6 +8975,12 @@ import WhopSDK
                   "last_payment_attempt_at": "last_payment_attempt_at",
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -8077,6 +8997,12 @@ import WhopSDK
                       "variant_title": "variant_title"
                     },
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -8112,6 +9038,9 @@ import WhopSDK
                       "issuer_identification_number": "issuer_identification_number",
                       "last4": "last4",
                       "network_transaction_id": "network_transaction_id"
+                    },
+                    "crypto": {
+                      "transaction_hash": "transaction_hash"
                     },
                     "display_name": "display_name",
                     "icons": {
@@ -8192,6 +9121,7 @@ import WhopSDK
                     "display_decimals": 1
                   },
                   "refunded_at": "refunded_at",
+                  "resolution_center_ineligible_reason": "already_opened",
                   "response_due_at": "response_due_at",
                   "retryable": true,
                   "risk_score": 1.1,
@@ -8211,9 +9141,16 @@ import WhopSDK
                     "postal_code": "postal_code",
                     "state": "state"
                   },
+                  "statement_descriptor": "statement_descriptor",
                   "status": "draft",
                   "substatus": "succeeded",
                   "subtotal": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "surcharge": {
                     "amount": "amount",
                     "currency": "currency",
                     "decimals": 1,
@@ -8247,6 +9184,14 @@ import WhopSDK
                     "display_decimals": 1
                   },
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -8277,7 +9222,13 @@ import WhopSDK
         )
         let expectedResponse = Payment(
             accountId: Nullable<String>.value("account_id"),
-            amountAfterFees: Money(
+            amountAfterFees: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            amountCharged: Money(
                 amount: "amount",
                 currency: "currency",
                 decimals: 1,
@@ -8338,6 +9289,12 @@ import WhopSDK
             lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -8354,6 +9311,12 @@ import WhopSDK
                     variantTitle: Nullable<String>.value("variant_title")
                 ),
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -8391,6 +9354,9 @@ import WhopSDK
                     issuerIdentificationNumber: Nullable<String>.value("issuer_identification_number"),
                     last4: Nullable<String>.value("last4"),
                     networkTransactionId: Nullable<String>.value("network_transaction_id")
+                )),
+                crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                    transactionHash: Nullable<String>.value("transaction_hash")
                 )),
                 displayName: "display_name",
                 icons: PaymentMethodIcons(
@@ -8471,6 +9437,7 @@ import WhopSDK
                 displayDecimals: 1
             )),
             refundedAt: Nullable<String>.value("refunded_at"),
+            resolutionCenterIneligibleReason: Nullable<PaymentResolutionCenterIneligibleReason>.value(PaymentResolutionCenterIneligibleReason.alreadyOpened),
             responseDueAt: Nullable<String>.value("response_due_at"),
             retryable: true,
             riskScore: Nullable<Double>.value(1.1),
@@ -8492,9 +9459,16 @@ import WhopSDK
                 postalCode: Nullable<String>.value("postal_code"),
                 state: Nullable<String>.value("state")
             )),
+            statementDescriptor: Nullable<String>.value("statement_descriptor"),
             status: ReceiptStatus.draft,
             substatus: FriendlyReceiptStatus.succeeded,
             subtotal: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            surcharge: Nullable<Money>.value(Money(
                 amount: "amount",
                 currency: "currency",
                 decimals: 1,
@@ -8528,6 +9502,14 @@ import WhopSDK
                 displayDecimals: 1
             )),
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -8563,7 +9545,7 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "auto_capture_at": "auto_capture_at",
                   "capture_expires_at": "2026-01-01T12:00:00.000Z",
@@ -8600,7 +9582,7 @@ import WhopSDK
         let expectedResponse = PaymentStatus(
             account: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             autoCaptureAt: Nullable<String>.value("auto_capture_at"),
             captureExpiresAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -8731,7 +9713,7 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "auto_capture_at": "auto_capture_at",
                   "capture_expires_at": "2026-01-01T12:00:00.000Z",
@@ -8768,7 +9750,7 @@ import WhopSDK
         let expectedResponse = PaymentStatus(
             account: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             autoCaptureAt: Nullable<String>.value("auto_capture_at"),
             captureExpiresAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -8899,7 +9881,7 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "auto_capture_at": "auto_capture_at",
                   "capture_expires_at": "2026-01-01T12:00:00.000Z",
@@ -8936,7 +9918,7 @@ import WhopSDK
         let expectedResponse = PaymentStatus(
             account: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             autoCaptureAt: Nullable<String>.value("auto_capture_at"),
             captureExpiresAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),

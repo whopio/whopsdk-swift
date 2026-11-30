@@ -1,27 +1,23 @@
 import Foundation
 
 public enum CreateExternalAccountsRequestBody: Codable, Hashable, Sendable {
-    /// Connects the account's Aimerce shop with an API key and turns on the Aimerce tracking pixel. Requires the `company:manage_checkout` scope instead of `social_account:create`.
-    case aimerce(CreateExternalAccountsRequestBodyAimerce)
-    /// Whop no longer creates Facebook pages, so this returns a `facebook_page_provisioning_retired` error.
-    case facebook(CreateExternalAccountsRequestBodyFacebook)
-    /// Connects the account's existing Klaviyo account with a private API key.
-    case klaviyo(CreateExternalAccountsRequestBodyKlaviyo)
-    /// Provisions a Whop-managed TikTok account for the account. Requires the account's `logo`; configure it with [Update Account](/api-reference/accounts/update-account). The account is returned before TikTok has created it — its `id` is usable right away, and the rest of the profile fills in once provisioning finishes.
-    case tiktok(CreateExternalAccountsRequestBodyTiktok)
+    case aimerce(CreateAimerceExternalAccount)
+    case facebook(CreateFacebookExternalAccount)
+    case klaviyo(CreateKlaviyoExternalAccount)
+    case tiktok(CreateTiktokExternalAccount)
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let discriminant = try container.decode(String.self, forKey: .platform)
         switch discriminant {
         case "aimerce":
-            self = .aimerce(try CreateExternalAccountsRequestBodyAimerce(from: decoder))
+            self = .aimerce(try CreateAimerceExternalAccount(from: decoder))
         case "facebook":
-            self = .facebook(try CreateExternalAccountsRequestBodyFacebook(from: decoder))
+            self = .facebook(try CreateFacebookExternalAccount(from: decoder))
         case "klaviyo":
-            self = .klaviyo(try CreateExternalAccountsRequestBodyKlaviyo(from: decoder))
+            self = .klaviyo(try CreateKlaviyoExternalAccount(from: decoder))
         case "tiktok":
-            self = .tiktok(try CreateExternalAccountsRequestBodyTiktok(from: decoder))
+            self = .tiktok(try CreateTiktokExternalAccount(from: decoder))
         default:
             throw DecodingError.dataCorrupted(
                 DecodingError.Context(

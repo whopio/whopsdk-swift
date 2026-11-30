@@ -15,9 +15,9 @@ import WhopSDK
                         "id": "aff_xxxxxxxxxxxxxx",
                         "user": {
                           "id": "user_xxxxxxxxxxxxxx",
-                          "name": "Jack Sharkey the 3rd",
+                          "name": "Dana Whitfield",
                           "profile_pic": "https://ui-avatars.com/api/",
-                          "username": "newpromoaffiliate"
+                          "username": "danawhitfield"
                         }
                       },
                       "amount_off": 0.1,
@@ -36,7 +36,7 @@ import WhopSDK
                       "one_per_customer": true,
                       "product": {
                         "id": "prod_xxxxxxxxxxxxxx",
-                        "title": "Ceramic Coating Package"
+                        "title": "Ceramic Coating Masterclass"
                       },
                       "promo_duration_months": 1,
                       "promo_type": "percentage",
@@ -71,9 +71,9 @@ import WhopSDK
                         id: "aff_xxxxxxxxxxxxxx",
                         user: PromoCodeAffiliateUser(
                             id: "user_xxxxxxxxxxxxxx",
-                            name: Nullable<String>.value("Jack Sharkey the 3rd"),
+                            name: Nullable<String>.value("Dana Whitfield"),
                             profilePic: "https://ui-avatars.com/api/",
-                            username: Nullable<String>.value("newpromoaffiliate")
+                            username: Nullable<String>.value("danawhitfield")
                         )
                     )),
                     amountOff: 0.1,
@@ -92,7 +92,7 @@ import WhopSDK
                     onePerCustomer: true,
                     product: Nullable<PromoCodeProduct>.value(PromoCodeProduct(
                         id: "prod_xxxxxxxxxxxxxx",
-                        title: "Ceramic Coating Package"
+                        title: "Ceramic Coating Masterclass"
                     )),
                     promoDurationMonths: Nullable<Int>.value(1),
                     promoType: PromoCodeListItemPromoType.percentage,
@@ -333,20 +333,20 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "affiliate": {
                     "id": "aff_xxxxxxxxxxxxxx",
                     "user": {
                       "id": "user_xxxxxxxxxxxxxx",
-                      "name": "Jack Sharkey the 3rd",
+                      "name": "Dana Whitfield",
                       "profile_pic": "https://ui-avatars.com/api/",
-                      "username": "newpromoaffiliate"
+                      "username": "danawhitfield"
                     }
                   },
-                  "amount_off": 0.25,
+                  "amount_off": 0.1,
                   "churned_users_only": false,
-                  "code": "affiliate25",
+                  "code": "welcome",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "currency": "usd",
                   "duration": "forever",
@@ -360,15 +360,15 @@ import WhopSDK
                   "one_per_customer": true,
                   "product": {
                     "id": "prod_xxxxxxxxxxxxxx",
-                    "title": "Ceramic Coating Package"
+                    "title": "Ceramic Coating Masterclass"
                   },
-                  "promo_duration_months": 3,
+                  "promo_duration_months": 1,
                   "promo_type": "percentage",
                   "status": "active",
-                  "stock": 200,
+                  "stock": 25,
                   "unlimited_stock": false,
                   "updated_at": "2026-01-01T12:00:00.000Z",
-                  "uses": 0
+                  "uses": 1
                 }
                 """#.utf8
             )
@@ -381,20 +381,20 @@ import WhopSDK
         let expectedResponse = PromoCode(
             account: AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             ),
             affiliate: Nullable<PromoCodeAffiliate>.value(PromoCodeAffiliate(
                 id: "aff_xxxxxxxxxxxxxx",
                 user: PromoCodeAffiliateUser(
                     id: "user_xxxxxxxxxxxxxx",
-                    name: Nullable<String>.value("Jack Sharkey the 3rd"),
+                    name: Nullable<String>.value("Dana Whitfield"),
                     profilePic: "https://ui-avatars.com/api/",
-                    username: Nullable<String>.value("newpromoaffiliate")
+                    username: Nullable<String>.value("danawhitfield")
                 )
             )),
-            amountOff: 0.25,
+            amountOff: 0.1,
             churnedUsersOnly: false,
-            code: Nullable<String>.value("affiliate25"),
+            code: Nullable<String>.value("welcome"),
             createdAt: "2026-01-01T12:00:00.000Z",
             currency: PromoCodeCurrency.usd,
             duration: PromoCodeDuration.forever,
@@ -408,15 +408,15 @@ import WhopSDK
             onePerCustomer: true,
             product: Nullable<PromoCodeProduct>.value(PromoCodeProduct(
                 id: "prod_xxxxxxxxxxxxxx",
-                title: "Ceramic Coating Package"
+                title: "Ceramic Coating Masterclass"
             )),
-            promoDurationMonths: Nullable<Int>.value(3),
+            promoDurationMonths: Nullable<Int>.value(1),
             promoType: PromoCodePromoType.percentage,
             status: PromoCodeStatus.active,
-            stock: 200,
+            stock: 25,
             unlimitedStock: false,
             updatedAt: "2026-01-01T12:00:00.000Z",
-            uses: 0
+            uses: 1
         )
         let response = try await client.promoCodes.create(
             request: .init(
@@ -555,20 +555,20 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "affiliate": {
                     "id": "aff_xxxxxxxxxxxxxx",
                     "user": {
                       "id": "user_xxxxxxxxxxxxxx",
-                      "name": "Jack Sharkey the 3rd",
+                      "name": "Dana Whitfield",
                       "profile_pic": "https://ui-avatars.com/api/",
-                      "username": "newpromoaffiliate"
+                      "username": "danawhitfield"
                     }
                   },
-                  "amount_off": 0.25,
+                  "amount_off": 0.1,
                   "churned_users_only": false,
-                  "code": "affiliate25",
+                  "code": "welcome",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "currency": "usd",
                   "duration": "forever",
@@ -582,15 +582,15 @@ import WhopSDK
                   "one_per_customer": true,
                   "product": {
                     "id": "prod_xxxxxxxxxxxxxx",
-                    "title": "Ceramic Coating Package"
+                    "title": "Ceramic Coating Masterclass"
                   },
-                  "promo_duration_months": 3,
+                  "promo_duration_months": 1,
                   "promo_type": "percentage",
                   "status": "active",
-                  "stock": 200,
+                  "stock": 25,
                   "unlimited_stock": false,
                   "updated_at": "2026-01-01T12:00:00.000Z",
-                  "uses": 0
+                  "uses": 1
                 }
                 """#.utf8
             )
@@ -603,20 +603,20 @@ import WhopSDK
         let expectedResponse = PromoCode(
             account: AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             ),
             affiliate: Nullable<PromoCodeAffiliate>.value(PromoCodeAffiliate(
                 id: "aff_xxxxxxxxxxxxxx",
                 user: PromoCodeAffiliateUser(
                     id: "user_xxxxxxxxxxxxxx",
-                    name: Nullable<String>.value("Jack Sharkey the 3rd"),
+                    name: Nullable<String>.value("Dana Whitfield"),
                     profilePic: "https://ui-avatars.com/api/",
-                    username: Nullable<String>.value("newpromoaffiliate")
+                    username: Nullable<String>.value("danawhitfield")
                 )
             )),
-            amountOff: 0.25,
+            amountOff: 0.1,
             churnedUsersOnly: false,
-            code: Nullable<String>.value("affiliate25"),
+            code: Nullable<String>.value("welcome"),
             createdAt: "2026-01-01T12:00:00.000Z",
             currency: PromoCodeCurrency.usd,
             duration: PromoCodeDuration.forever,
@@ -630,15 +630,15 @@ import WhopSDK
             onePerCustomer: true,
             product: Nullable<PromoCodeProduct>.value(PromoCodeProduct(
                 id: "prod_xxxxxxxxxxxxxx",
-                title: "Ceramic Coating Package"
+                title: "Ceramic Coating Masterclass"
             )),
-            promoDurationMonths: Nullable<Int>.value(3),
+            promoDurationMonths: Nullable<Int>.value(1),
             promoType: PromoCodePromoType.percentage,
             status: PromoCodeStatus.active,
-            stock: 200,
+            stock: 25,
             unlimitedStock: false,
             updatedAt: "2026-01-01T12:00:00.000Z",
-            uses: 0
+            uses: 1
         )
         let response = try await client.promoCodes.retrieve(
             id: "id",
@@ -817,20 +817,20 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "affiliate": {
                     "id": "aff_xxxxxxxxxxxxxx",
                     "user": {
                       "id": "user_xxxxxxxxxxxxxx",
-                      "name": "Jack Sharkey the 3rd",
+                      "name": "Dana Whitfield",
                       "profile_pic": "https://ui-avatars.com/api/",
-                      "username": "newpromoaffiliate"
+                      "username": "danawhitfield"
                     }
                   },
-                  "amount_off": 0.25,
+                  "amount_off": 0.1,
                   "churned_users_only": false,
-                  "code": "affiliate25",
+                  "code": "welcome",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "currency": "usd",
                   "duration": "forever",
@@ -844,15 +844,15 @@ import WhopSDK
                   "one_per_customer": true,
                   "product": {
                     "id": "prod_xxxxxxxxxxxxxx",
-                    "title": "Ceramic Coating Package"
+                    "title": "Ceramic Coating Masterclass"
                   },
-                  "promo_duration_months": 3,
+                  "promo_duration_months": 1,
                   "promo_type": "percentage",
                   "status": "active",
-                  "stock": 200,
+                  "stock": 25,
                   "unlimited_stock": false,
                   "updated_at": "2026-01-01T12:00:00.000Z",
-                  "uses": 0
+                  "uses": 1
                 }
                 """#.utf8
             )
@@ -865,20 +865,20 @@ import WhopSDK
         let expectedResponse = PromoCode(
             account: AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             ),
             affiliate: Nullable<PromoCodeAffiliate>.value(PromoCodeAffiliate(
                 id: "aff_xxxxxxxxxxxxxx",
                 user: PromoCodeAffiliateUser(
                     id: "user_xxxxxxxxxxxxxx",
-                    name: Nullable<String>.value("Jack Sharkey the 3rd"),
+                    name: Nullable<String>.value("Dana Whitfield"),
                     profilePic: "https://ui-avatars.com/api/",
-                    username: Nullable<String>.value("newpromoaffiliate")
+                    username: Nullable<String>.value("danawhitfield")
                 )
             )),
-            amountOff: 0.25,
+            amountOff: 0.1,
             churnedUsersOnly: false,
-            code: Nullable<String>.value("affiliate25"),
+            code: Nullable<String>.value("welcome"),
             createdAt: "2026-01-01T12:00:00.000Z",
             currency: PromoCodeCurrency.usd,
             duration: PromoCodeDuration.forever,
@@ -892,15 +892,15 @@ import WhopSDK
             onePerCustomer: true,
             product: Nullable<PromoCodeProduct>.value(PromoCodeProduct(
                 id: "prod_xxxxxxxxxxxxxx",
-                title: "Ceramic Coating Package"
+                title: "Ceramic Coating Masterclass"
             )),
-            promoDurationMonths: Nullable<Int>.value(3),
+            promoDurationMonths: Nullable<Int>.value(1),
             promoType: PromoCodePromoType.percentage,
             status: PromoCodeStatus.active,
-            stock: 200,
+            stock: 25,
             unlimitedStock: false,
             updatedAt: "2026-01-01T12:00:00.000Z",
-            uses: 0
+            uses: 1
         )
         let response = try await client.promoCodes.activate(
             id: "id",
@@ -1023,20 +1023,20 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "affiliate": {
                     "id": "aff_xxxxxxxxxxxxxx",
                     "user": {
                       "id": "user_xxxxxxxxxxxxxx",
-                      "name": "Jack Sharkey the 3rd",
+                      "name": "Dana Whitfield",
                       "profile_pic": "https://ui-avatars.com/api/",
-                      "username": "newpromoaffiliate"
+                      "username": "danawhitfield"
                     }
                   },
-                  "amount_off": 0.25,
+                  "amount_off": 0.1,
                   "churned_users_only": false,
-                  "code": "affiliate25",
+                  "code": "welcome",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "currency": "usd",
                   "duration": "forever",
@@ -1050,15 +1050,15 @@ import WhopSDK
                   "one_per_customer": true,
                   "product": {
                     "id": "prod_xxxxxxxxxxxxxx",
-                    "title": "Ceramic Coating Package"
+                    "title": "Ceramic Coating Masterclass"
                   },
-                  "promo_duration_months": 3,
+                  "promo_duration_months": 1,
                   "promo_type": "percentage",
                   "status": "active",
-                  "stock": 200,
+                  "stock": 25,
                   "unlimited_stock": false,
                   "updated_at": "2026-01-01T12:00:00.000Z",
-                  "uses": 0
+                  "uses": 1
                 }
                 """#.utf8
             )
@@ -1071,20 +1071,20 @@ import WhopSDK
         let expectedResponse = PromoCode(
             account: AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             ),
             affiliate: Nullable<PromoCodeAffiliate>.value(PromoCodeAffiliate(
                 id: "aff_xxxxxxxxxxxxxx",
                 user: PromoCodeAffiliateUser(
                     id: "user_xxxxxxxxxxxxxx",
-                    name: Nullable<String>.value("Jack Sharkey the 3rd"),
+                    name: Nullable<String>.value("Dana Whitfield"),
                     profilePic: "https://ui-avatars.com/api/",
-                    username: Nullable<String>.value("newpromoaffiliate")
+                    username: Nullable<String>.value("danawhitfield")
                 )
             )),
-            amountOff: 0.25,
+            amountOff: 0.1,
             churnedUsersOnly: false,
-            code: Nullable<String>.value("affiliate25"),
+            code: Nullable<String>.value("welcome"),
             createdAt: "2026-01-01T12:00:00.000Z",
             currency: PromoCodeCurrency.usd,
             duration: PromoCodeDuration.forever,
@@ -1098,15 +1098,15 @@ import WhopSDK
             onePerCustomer: true,
             product: Nullable<PromoCodeProduct>.value(PromoCodeProduct(
                 id: "prod_xxxxxxxxxxxxxx",
-                title: "Ceramic Coating Package"
+                title: "Ceramic Coating Masterclass"
             )),
-            promoDurationMonths: Nullable<Int>.value(3),
+            promoDurationMonths: Nullable<Int>.value(1),
             promoType: PromoCodePromoType.percentage,
             status: PromoCodeStatus.active,
-            stock: 200,
+            stock: 25,
             unlimitedStock: false,
             updatedAt: "2026-01-01T12:00:00.000Z",
-            uses: 0
+            uses: 1
         )
         let response = try await client.promoCodes.deactivate(
             id: "id",

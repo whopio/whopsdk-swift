@@ -4,6 +4,8 @@ public struct ChannelMember: Codable, Hashable, Sendable {
     public let channelId: String
     /// When the stored channel membership was created, as an ISO 8601 timestamp. Null for users whose access does not have a stored membership.
     public let createdAt: Nullable<String>
+    /// When the membership was removed, as an ISO 8601 timestamp. Null for current members and access-derived users.
+    public let deletedAt: Nullable<String>
     /// Stored membership ID, or null for access-derived users.
     public let id: Nullable<String>
     /// Your inbox state for a private channel. `null` for other users and other channel kinds.
@@ -25,6 +27,7 @@ public struct ChannelMember: Codable, Hashable, Sendable {
     public init(
         channelId: String,
         createdAt: Nullable<String>,
+        deletedAt: Nullable<String>,
         id: Nullable<String>,
         inboxStatus: Nullable<ChannelMemberInboxStatus>,
         lastViewedAt: Nullable<String>,
@@ -38,6 +41,7 @@ public struct ChannelMember: Codable, Hashable, Sendable {
     ) {
         self.channelId = channelId
         self.createdAt = createdAt
+        self.deletedAt = deletedAt
         self.id = id
         self.inboxStatus = inboxStatus
         self.lastViewedAt = lastViewedAt
@@ -54,6 +58,7 @@ public struct ChannelMember: Codable, Hashable, Sendable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.channelId = try container.decode(String.self, forKey: .channelId)
         self.createdAt = try container.decode(Nullable<String>.self, forKey: .createdAt)
+        self.deletedAt = try container.decode(Nullable<String>.self, forKey: .deletedAt)
         self.id = try container.decode(Nullable<String>.self, forKey: .id)
         self.inboxStatus = try container.decode(Nullable<ChannelMemberInboxStatus>.self, forKey: .inboxStatus)
         self.lastViewedAt = try container.decode(Nullable<String>.self, forKey: .lastViewedAt)
@@ -71,6 +76,7 @@ public struct ChannelMember: Codable, Hashable, Sendable {
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.channelId, forKey: .channelId)
         try container.encode(self.createdAt, forKey: .createdAt)
+        try container.encode(self.deletedAt, forKey: .deletedAt)
         try container.encode(self.id, forKey: .id)
         try container.encode(self.inboxStatus, forKey: .inboxStatus)
         try container.encode(self.lastViewedAt, forKey: .lastViewedAt)
@@ -86,6 +92,7 @@ public struct ChannelMember: Codable, Hashable, Sendable {
     enum CodingKeys: String, CodingKey, CaseIterable {
         case channelId = "channel_id"
         case createdAt = "created_at"
+        case deletedAt = "deleted_at"
         case id
         case inboxStatus = "inbox_status"
         case lastViewedAt = "last_viewed_at"

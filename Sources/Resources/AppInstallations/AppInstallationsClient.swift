@@ -31,14 +31,16 @@ public final class AppInstallationsClient: Sendable {
     /// - Parameter externalId: Only return the installation with this `external_id`, the installed app's own identifier for it. Only the app and its developer can filter by it.
     /// - Parameter createdBefore: Only return installations created before this ISO 8601 timestamp.
     /// - Parameter createdAfter: Only return installations created after this ISO 8601 timestamp.
+    /// - Parameter requestingReauthorization: When `true`, only return installations whose app asks for permissions the account hasn't approved yet. When `false`, only return the others.
     /// - Parameter first: Number of results to return from the start of the range.
     /// - Parameter after: Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     /// - Parameter last: Number of results to return from the end of the range.
     /// - Parameter before: Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    /// - Parameter includeTotalCount: Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
     /// - Parameter order: Field to sort installations by. `name` sorts by app name, and only when listing the apps installed on one account.
     /// - Parameter direction: Sort direction.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func list(accountId: String? = nil, appId: String? = nil, viewType: ListAppInstallationsRequestViewType? = nil, externalId: String? = nil, createdBefore: String? = nil, createdAfter: String? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, order: ListAppInstallationsRequestOrder? = nil, direction: ListAppInstallationsRequestDirection? = nil, requestOptions: RequestOptions? = nil) async throws -> ListAppInstallationsResponse {
+    public func list(accountId: String? = nil, appId: String? = nil, viewType: ListAppInstallationsRequestViewType? = nil, externalId: String? = nil, createdBefore: String? = nil, createdAfter: String? = nil, requestingReauthorization: Bool? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, includeTotalCount: Bool? = nil, order: ListAppInstallationsRequestOrder? = nil, direction: ListAppInstallationsRequestDirection? = nil, requestOptions: RequestOptions? = nil) async throws -> ListAppInstallationsResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/app_installations",
@@ -49,10 +51,12 @@ public final class AppInstallationsClient: Sendable {
                 "external_id": externalId.map { .string($0) }, 
                 "created_before": createdBefore.map { .string($0) }, 
                 "created_after": createdAfter.map { .string($0) }, 
+                "requesting_reauthorization": requestingReauthorization.map { .bool($0) }, 
                 "first": first.map { .int($0) }, 
                 "after": after.map { .string($0) }, 
                 "last": last.map { .int($0) }, 
                 "before": before.map { .string($0) }, 
+                "include_total_count": includeTotalCount.map { .bool($0) }, 
                 "order": order.map { .string($0.rawValue) }, 
                 "direction": direction.map { .string($0.rawValue) }
             ],

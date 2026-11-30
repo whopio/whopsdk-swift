@@ -11,6 +11,8 @@ public struct AdCreative: Codable, Hashable, Sendable {
     public let language: Nullable<String>
     /// The kind of asset, image or video.
     public let mediaType: Nullable<String>
+    /// The file this format was cut out of, prefixed `file_`. Null for the original asset or a format uploaded as it is.
+    public let sourceId: Nullable<String>
     /// CDN url of the asset.
     public let url: Nullable<String>
     /// Additional properties that are not explicitly defined in the schema
@@ -22,6 +24,7 @@ public struct AdCreative: Codable, Hashable, Sendable {
         id: String,
         language: Nullable<String>,
         mediaType: Nullable<String>,
+        sourceId: Nullable<String>,
         url: Nullable<String>,
         additionalProperties: [String: JSONValue] = .init()
     ) {
@@ -30,6 +33,7 @@ public struct AdCreative: Codable, Hashable, Sendable {
         self.id = id
         self.language = language
         self.mediaType = mediaType
+        self.sourceId = sourceId
         self.url = url
         self.additionalProperties = additionalProperties
     }
@@ -41,6 +45,7 @@ public struct AdCreative: Codable, Hashable, Sendable {
         self.id = try container.decode(String.self, forKey: .id)
         self.language = try container.decode(Nullable<String>.self, forKey: .language)
         self.mediaType = try container.decode(Nullable<String>.self, forKey: .mediaType)
+        self.sourceId = try container.decode(Nullable<String>.self, forKey: .sourceId)
         self.url = try container.decode(Nullable<String>.self, forKey: .url)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
@@ -53,6 +58,7 @@ public struct AdCreative: Codable, Hashable, Sendable {
         try container.encode(self.id, forKey: .id)
         try container.encode(self.language, forKey: .language)
         try container.encode(self.mediaType, forKey: .mediaType)
+        try container.encode(self.sourceId, forKey: .sourceId)
         try container.encode(self.url, forKey: .url)
     }
 
@@ -63,6 +69,7 @@ public struct AdCreative: Codable, Hashable, Sendable {
         case id
         case language
         case mediaType = "media_type"
+        case sourceId = "source_id"
         case url
     }
 }

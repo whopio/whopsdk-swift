@@ -10,6 +10,7 @@ public enum CreateDepositsResponseMethodsCryptoItemSupportedCurrenciesItemName: 
     case hype = "HYPE"
     case pyusd = "PYUSD"
     case sol = "SOL"
+    case trx = "TRX"
     case usd1 = "USD1"
     case usdc = "USDC"
     case usdcE = "USDC.e"

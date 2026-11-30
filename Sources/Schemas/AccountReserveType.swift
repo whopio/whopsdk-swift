@@ -7,7 +7,7 @@ public struct AccountReserveType: Codable, Hashable, Sendable {
     public let holdPeriodDays: Nullable<Int>
     /// Percentage of each incoming payment currently held for this reason, or `null` when the reason is not a percentage of anything. Money already held keeps the release date it was given, which `unlocks_by_date` reflects.
     public let percentage: Nullable<Double>
-    /// Why this part of the balance is held. `regular` is the account's standing risk reserve; `bnpl` and `sequra` cover buy-now-pay-later settlement; `preshipment_hold` covers a physical order that has not shipped yet; `fraud_hold` is held while activity is reviewed.
+    /// Why this part of the balance is held. `regular` is the account's standing risk reserve. `bnpl` and `sequra` cover buy-now-pay-later settlement. `preshipment_hold` covers a physical order that has not shipped yet. `fraud_hold` is held while activity is reviewed. `subaccount_negative_balances` is held by a platform for the negative balances of its sub-accounts.
     public let type: AccountReserveTypeType
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]

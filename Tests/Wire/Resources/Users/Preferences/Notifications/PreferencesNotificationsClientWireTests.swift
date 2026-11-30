@@ -12,14 +12,14 @@ import WhopSDK
                   "data": [
                     {
                       "level": "all",
-                      "object": "notification_preference",
                       "scope": {
                         "account_id": "biz_xxxxxxxxxxxxxx",
                         "channel": null,
                         "experience_id": "exp_xxxxxxxxxxxxxx",
                         "team_account_id": "biz_xxxxxxxxxxxxxx",
                         "topic_id": "topic_xxxxxxxxxxxxxx"
-                      }
+                      },
+                      "type": "notification_preference"
                     }
                   ]
                 }
@@ -35,14 +35,14 @@ import WhopSDK
             data: [
                 NotificationPreferenceState(
                     level: Nullable<NotificationPreferenceStateLevel>.value(NotificationPreferenceStateLevel.all),
-                    object: NotificationPreferenceStateObject.notificationPreference,
                     scope: NotificationPreferenceScope(
                         accountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
                         channel: .null,
                         experienceId: Nullable<String>.value("exp_xxxxxxxxxxxxxx"),
                         teamAccountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
                         topicId: Nullable<String>.value("topic_xxxxxxxxxxxxxx")
-                    )
+                    ),
+                    type: NotificationPreferenceStateType.notificationPreference
                 )
             ]
         )
@@ -69,25 +69,25 @@ import WhopSDK
                   "data": [
                     {
                       "level": "all",
-                      "object": "notification_preference",
                       "scope": {
                         "account_id": "account_id",
                         "channel": "in_app",
                         "experience_id": "experience_id",
                         "team_account_id": "team_account_id",
                         "topic_id": "topic_id"
-                      }
+                      },
+                      "type": "notification_preference"
                     },
                     {
                       "level": "all",
-                      "object": "notification_preference",
                       "scope": {
                         "account_id": "account_id",
                         "channel": "in_app",
                         "experience_id": "experience_id",
                         "team_account_id": "team_account_id",
                         "topic_id": "topic_id"
-                      }
+                      },
+                      "type": "notification_preference"
                     }
                   ]
                 }
@@ -103,25 +103,25 @@ import WhopSDK
             data: [
                 NotificationPreferenceState(
                     level: Nullable<NotificationPreferenceStateLevel>.value(NotificationPreferenceStateLevel.all),
-                    object: NotificationPreferenceStateObject.notificationPreference,
                     scope: NotificationPreferenceScope(
                         accountId: Nullable<String>.value("account_id"),
                         channel: Nullable<NotificationPreferenceScopeChannel>.value(NotificationPreferenceScopeChannel.inApp),
                         experienceId: Nullable<String>.value("experience_id"),
                         teamAccountId: Nullable<String>.value("team_account_id"),
                         topicId: Nullable<String>.value("topic_id")
-                    )
+                    ),
+                    type: NotificationPreferenceStateType.notificationPreference
                 ),
                 NotificationPreferenceState(
                     level: Nullable<NotificationPreferenceStateLevel>.value(NotificationPreferenceStateLevel.all),
-                    object: NotificationPreferenceStateObject.notificationPreference,
                     scope: NotificationPreferenceScope(
                         accountId: Nullable<String>.value("account_id"),
                         channel: Nullable<NotificationPreferenceScopeChannel>.value(NotificationPreferenceScopeChannel.inApp),
                         experienceId: Nullable<String>.value("experience_id"),
                         teamAccountId: Nullable<String>.value("team_account_id"),
                         topicId: Nullable<String>.value("topic_id")
-                    )
+                    ),
+                    type: NotificationPreferenceStateType.notificationPreference
                 )
             ]
         )

@@ -19,10 +19,7 @@ public final class MediaClient: Sendable {
     ///         token: "<token>"
     ///     )
     ///
-    ///     _ = try await client.media.generate(request: .init(
-    ///         prompt: "A 9:16 product showcase of a cordless power scrubber",
-    ///         type: .video
-    ///     ))
+    ///     _ = try await client.media.generate(request: .init(type: .video))
     /// }
     ///
     /// try await main()

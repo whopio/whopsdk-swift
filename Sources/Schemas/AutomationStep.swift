@@ -5,7 +5,7 @@ public struct AutomationStep: Codable, Hashable, Sendable {
     public let actionType: AutomationStepActionType
     /// ID of the automation the step belongs to, prefixed `ato_`.
     public let automationId: String
-    /// The step's settings for its `action_type`: `delay_seconds` for a `wait`, `sender_id` for an `email` or `message`. Writing it replaces the whole object.
+    /// The step's settings for its `action_type`: `delay_seconds` for a `wait`, and `sender_id` and `attachment_ids` for an `email` or `message`. Writing it replaces the whole object, except that a step keeps its `attachment_ids` when the write leaves them out.
     public let config: AutomationStepConfig
     /// When the step was created, as an ISO 8601 timestamp.
     public let createdAt: String

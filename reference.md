@@ -501,7 +501,7 @@ try await main()
 <dl>
 <dd>
 
-Finds accounts by name among the accounts the credential can list. Support searches cover every company and return only the 50 best matches.
+Finds accounts by name among the accounts the credential can list. Support searches cover every account and return only the 50 best matches.
 </dd>
 </dl>
 </dd>
@@ -1446,7 +1446,7 @@ private func main() async throws {
     )
 
     _ = try await client.adCampaigns.create(request: .init(
-        objective: .traffic,
+        objective: .awareness,
         title: "Now hiring mobile detailers — Austin"
     ))
 }
@@ -1763,7 +1763,7 @@ try await main()
 <dl>
 <dd>
 
-Attributes the whole campaign and its daily budget to the calling user as its runner. One runner holds a campaign at a time. Takes the runner's Whop session, or a user API key with `ad_campaign:update`. The caller also needs active advertiser-supplier program access. Everyone else gets a 404. Returns 403 until the caller has verified their identity and added a phone number and a social account. Returns 403 when the claim would take the daily budget the caller holds past the limit for their score. Returns 409 when another user holds the campaign. Changes nothing when the caller already holds it.
+Attributes the whole campaign and its daily budget to the calling user as its runner. One runner holds a campaign at a time. Takes the runner's Whop session, or a user API key with `ad_campaign:update`. The caller also needs active advertiser-supplier program access. Everyone else gets a 404. Returns 403 until the caller has verified their identity and added a phone number and a social account. Returns 409 when another user holds the campaign. Changes nothing when the caller already holds it. Returns 429 when the caller already claimed the campaign in the last hour: a runner can claim each campaign once an hour.
 </dd>
 </dl>
 </dd>
@@ -1837,7 +1837,7 @@ try await main()
 <dl>
 <dd>
 
-Creates copies of the campaign in `duplicating` status and returns them; each copy transitions to `draft` once duplication completes. Poll each returned campaign until it leaves `duplicating` — a copy that could not be completed is deleted and returns 404.
+Creates copies of the campaign in `duplicating` status and returns them. Each copy moves to `draft` when duplication completes. Poll each returned campaign until it leaves `duplicating`. A copy that could not be completed is deleted and returns 404. A campaign with a lifetime budget, or with an ad group on one, can't be duplicated.
 </dd>
 </dl>
 </dd>
@@ -2614,7 +2614,7 @@ try await main()
 <dl>
 <dd>
 
-Starts copying an ad group and returns the copies in `duplicating` status. Poll each returned ad group until it leaves `duplicating`: it then takes the source's `active` or `paused` status, or, if the copy could not be completed, is deleted and returns 404.
+Starts copying an ad group and returns the copies in `duplicating` status. Poll each returned ad group until it leaves `duplicating`. A copy then takes the source's `active` or `paused` status. A copy that could not be completed is deleted and returns 404. An ad group with a lifetime budget can't be duplicated.
 </dd>
 </dl>
 </dd>
@@ -3539,6 +3539,91 @@ try await main()
 <dd>
 
 **request:** `Requests.UpdateAdsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ads.<a href="/Sources/Resources/Ads/AdsClient.swift">appeal</a>(id: String, request: Requests.AppealAdsRequest, requestOptions: RequestOptions?) -> Ad</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Asks Whop to review the ad again. A `website` appeal reviews the ad against its website as it is now. It only applies to an ad held back for something found on its website. An ad can be appealed once an hour.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.ads.appeal(
+        id: "id",
+        request: .init(type: .website)
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The ad ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.AppealAdsRequest` 
     
 </dd>
 </dl>
@@ -6244,7 +6329,7 @@ try await main()
 </details>
 
 ## App Installations
-<details><summary><code>client.appInstallations.<a href="/Sources/Resources/AppInstallations/AppInstallationsClient.swift">list</a>(accountId: String?, appId: String?, viewType: ListAppInstallationsRequestViewType?, externalId: String?, createdBefore: String?, createdAfter: String?, first: Int?, after: String?, last: Int?, before: String?, order: ListAppInstallationsRequestOrder?, direction: ListAppInstallationsRequestDirection?, requestOptions: RequestOptions?) -> ListAppInstallationsResponse</code></summary>
+<details><summary><code>client.appInstallations.<a href="/Sources/Resources/AppInstallations/AppInstallationsClient.swift">list</a>(accountId: String?, appId: String?, viewType: ListAppInstallationsRequestViewType?, externalId: String?, createdBefore: String?, createdAfter: String?, requestingReauthorization: Bool?, first: Int?, after: String?, last: Int?, before: String?, includeTotalCount: Bool?, order: ListAppInstallationsRequestOrder?, direction: ListAppInstallationsRequestDirection?, requestOptions: RequestOptions?) -> ListAppInstallationsResponse</code></summary>
 <dl>
 <dd>
 
@@ -6346,6 +6431,14 @@ try await main()
 <dl>
 <dd>
 
+**requestingReauthorization:** `Bool?` — When `true`, only return installations whose app asks for permissions the account hasn't approved yet. When `false`, only return the others.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **first:** `Int?` — Number of results to return from the start of the range.
     
 </dd>
@@ -6371,6 +6464,14 @@ try await main()
 <dd>
 
 **before:** `String?` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**includeTotalCount:** `Bool?` — Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
     
 </dd>
 </dl>
@@ -6904,7 +7005,7 @@ try await main()
 <dl>
 <dd>
 
-**id:** `String` — App ID (prefixed `app_`). Retrieval also accepts the app's claimed route, an active verified custom hostname, or its proxy domain id; a custom hostname returns `404` when its assignment is inactive, the owning account is suspended, or the app is deleted.
+**id:** `String` — App ID (prefixed `app_`). Retrieval also accepts the app's claimed route, an active verified custom hostname, or its proxy domain id. A custom hostname returns `404` when its assignment is inactive or the app or its owning account is deleted.
     
 </dd>
 </dl>
@@ -6978,7 +7079,7 @@ try await main()
 <dl>
 <dd>
 
-**id:** `String` — App ID (prefixed `app_`). Retrieval also accepts the app's claimed route, an active verified custom hostname, or its proxy domain id; a custom hostname returns `404` when its assignment is inactive, the owning account is suspended, or the app is deleted.
+**id:** `String` — App ID (prefixed `app_`). Retrieval also accepts the app's claimed route, an active verified custom hostname, or its proxy domain id. A custom hostname returns `404` when its assignment is inactive or the app or its owning account is deleted.
     
 </dd>
 </dl>
@@ -7055,7 +7156,7 @@ try await main()
 <dl>
 <dd>
 
-**id:** `String` — App ID (prefixed `app_`). Retrieval also accepts the app's claimed route, an active verified custom hostname, or its proxy domain id; a custom hostname returns `404` when its assignment is inactive, the owning account is suspended, or the app is deleted.
+**id:** `String` — App ID (prefixed `app_`). Retrieval also accepts the app's claimed route, an active verified custom hostname, or its proxy domain id. A custom hostname returns `404` when its assignment is inactive or the app or its owning account is deleted.
     
 </dd>
 </dl>
@@ -7524,7 +7625,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a custom audience from a customer list or your account's Whop People data, or a lookalike audience that reaches people similar to an existing one. Processing runs asynchronously. A custom audience returns one audience; a lookalike returns the requested similarity bands in `data`.
+Creates a custom audience from a CSV or Whop People filters, or lookalikes of an existing audience. Processing is asynchronous.
 </dd>
 </dl>
 </dd>
@@ -10976,7 +11077,7 @@ try await main()
 <dl>
 <dd>
 
-**accountId:** `String?` — The owning account ID (a biz_ identifier). Provide this or user_id.
+**accountId:** `String?` — The owning account ID: a biz_ identifier for a business, or a user_ identifier for a personal account. Provide this or user_id.
     
 </dd>
 </dl>
@@ -11140,7 +11241,7 @@ try await main()
 <dl>
 <dd>
 
-**accountId:** `String?` — The owning account ID (a biz_ identifier). Provide this or user_id.
+**accountId:** `String?` — The owning account ID: a biz_ identifier for a business, or a user_ identifier for a personal account. Provide this or user_id.
     
 </dd>
 </dl>
@@ -11605,7 +11706,7 @@ try await main()
 </details>
 
 ## Channel Members
-<details><summary><code>client.channelMembers.<a href="/Sources/Resources/ChannelMembers/ChannelMembersClient.swift">list</a>(first: Int?, after: String?, last: Int?, before: String?, channelId: String, query: String?, requestOptions: RequestOptions?) -> ListChannelMembersResponse</code></summary>
+<details><summary><code>client.channelMembers.<a href="/Sources/Resources/ChannelMembers/ChannelMembersClient.swift">list</a>(first: Int?, after: String?, last: Int?, before: String?, channelId: String, query: String?, includeDeleted: Bool?, requestOptions: RequestOptions?) -> ListChannelMembersResponse</code></summary>
 <dl>
 <dd>
 
@@ -11617,7 +11718,7 @@ try await main()
 <dl>
 <dd>
 
-List or search the people in a channel.
+List or search the current members of a channel. Set include_deleted to true to include former members with a deleted_at timestamp.
 </dd>
 </dl>
 </dd>
@@ -11700,6 +11801,14 @@ try await main()
 <dd>
 
 **query:** `String?` — Search by name or username.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**includeDeleted:** `Bool?` — Include former members with a deleted_at timestamp. Defaults to current members only.
     
 </dd>
 </dl>
@@ -12030,7 +12139,7 @@ try await main()
 </details>
 
 ## Channels
-<details><summary><code>client.channels.<a href="/Sources/Resources/Channels/ChannelsClient.swift">list</a>(first: Int?, after: String?, last: Int?, before: String?, includeTotalCount: Bool?, kind: [ListChannelsRequestKindItem]?, supportRole: ListChannelsRequestSupportRole?, accountId: String?, query: String?, status: ListChannelsRequestStatus?, awaitingReply: Bool?, unread: Bool?, pinned: Bool?, viewed: Bool?, requested: Bool?, order: ListChannelsRequestOrder?, includeMembers: Bool?, includeLastMessage: Bool?, direction: ListChannelsRequestDirection?, includeDeleted: Bool?, updatedAfter: String?, createdBefore: String?, createdAfter: String?, requestOptions: RequestOptions?) -> ListChannelsResponse</code></summary>
+<details><summary><code>client.channels.<a href="/Sources/Resources/Channels/ChannelsClient.swift">list</a>(first: Int?, after: String?, last: Int?, before: String?, includeTotalCount: Bool?, kind: [ListChannelsRequestKindItem]?, supportRole: ListChannelsRequestSupportRole?, accountId: String?, query: String?, status: ListChannelsRequestStatus?, awaitingReply: Bool?, unread: Bool?, pinned: Bool?, viewed: Bool?, requested: Bool?, order: ListChannelsRequestOrder?, includeMembers: Nullable&lt;ListChannelsRequestIncludeMembers&gt;?, includeLastMessage: Bool?, direction: ListChannelsRequestDirection?, includeDeleted: Bool?, updatedAfter: String?, createdBefore: String?, createdAfter: String?, requestOptions: RequestOptions?) -> ListChannelsResponse</code></summary>
 <dl>
 <dd>
 
@@ -12214,7 +12323,7 @@ try await main()
 <dl>
 <dd>
 
-**includeMembers:** `Bool?` — Include the current members of private and support channels, including you, with their public profiles.
+**includeMembers:** `Nullable<ListChannelsRequestIncludeMembers>?` — Members to include for private and support channels, with their public profiles. `current` includes current members. `current_and_deleted` also includes former members, marked with `deleted_at`. Omit or pass `null` to leave out members.
     
 </dd>
 </dl>
@@ -12601,7 +12710,7 @@ try await main()
 <dl>
 <dd>
 
-Accept a direct-message request.
+Accept a direct-message request or restore a hidden conversation. Your membership must not have been removed.
 </dd>
 </dl>
 </dd>
@@ -13239,294 +13348,6 @@ try await main()
 <dd>
 
 **id:** `String` — The channel ID, prefixed `feed_`.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## ChatChannels
-<details><summary><code>client.chatChannels.<a href="/Sources/Resources/ChatChannels/ChatChannelsClient.swift">list</a>(after: String?, before: String?, first: Int?, last: Int?, productId: String?, accountId: String, requestOptions: RequestOptions?) -> ListChatChannelsResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Lists the chat channels in an account.
-
-Required permissions:
- - `chat:read`
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import WhopSDK
-
-private func main() async throws {
-    let client = Whop(
-        baseURL: "https://api.whop.com/api/v1",
-        token: "<token>"
-    )
-
-    _ = try await client.chatChannels.list(
-        first: 42,
-        last: 42,
-        productId: "prod_xxxxxxxxxxxxx",
-        accountId: "biz_xxxxxxxxxxxxxx"
-    )
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**after:** `String?` — Returns the elements in the list that come after the specified cursor.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**before:** `String?` — Returns the elements in the list that come before the specified cursor.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**first:** `Int?` — Returns the first _n_ elements from the list.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**last:** `Int?` — Returns the last _n_ elements from the list.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**productId:** `String?` — The unique identifier of a product to filter by. When set, only chat channels connected to this product are returned.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**accountId:** `String` — The unique identifier of the company to list chat channels for.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.chatChannels.<a href="/Sources/Resources/ChatChannels/ChatChannelsClient.swift">retrieve</a>(id: String, requestOptions: RequestOptions?) -> ChatChannel</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieves the details of an existing chat channel.
-
-Required permissions:
- - `chat:read`
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import WhopSDK
-
-private func main() async throws {
-    let client = Whop(
-        baseURL: "https://api.whop.com/api/v1",
-        token: "<token>"
-    )
-
-    _ = try await client.chatChannels.retrieve(id: "id")
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `String` — The unique identifier of the chat channel or experience to retrieve.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.chatChannels.<a href="/Sources/Resources/ChatChannels/ChatChannelsClient.swift">update</a>(id: String, request: Requests.UpdateChatChannelsRequest, requestOptions: RequestOptions?) -> ChatChannel</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Updates a chat channel's moderation settings, such as who can post, banned words, and media restrictions.
-
-Required permissions:
- - `chat:moderate`
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import WhopSDK
-
-private func main() async throws {
-    let client = Whop(
-        baseURL: "https://api.whop.com/api/v1",
-        token: "<token>"
-    )
-
-    _ = try await client.chatChannels.update(
-        id: "id",
-        request: .init()
-    )
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `String` — The unique identifier of the chat channel to update. Accepts either an experience ID (e.g. 'exp_xxxxx') or a chat channel ID.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `Requests.UpdateChatChannelsRequest` 
     
 </dd>
 </dl>
@@ -15424,7 +15245,7 @@ try await main()
 <dl>
 <dd>
 
-**id:** `String` — The unique identifier of the lesson to delete (e.g., "les_XXXXX").
+**id:** `String` — The unique identifier of the lesson to delete (for example, "lesn_XXXXX").
     
 </dd>
 </dl>
@@ -15504,7 +15325,7 @@ try await main()
 <dl>
 <dd>
 
-**id:** `String` — The unique identifier of the lesson to update (e.g., "les_XXXXX").
+**id:** `String` — The unique identifier of the lesson to update (for example, "lesn_XXXXX").
     
 </dd>
 </dl>
@@ -15586,7 +15407,7 @@ try await main()
 <dl>
 <dd>
 
-**lessonId:** `String` — The unique identifier of the lesson to mark as completed (e.g., "les_XXXXX").
+**lessonId:** `String` — The unique identifier of the lesson to mark as completed (for example, "lesn_XXXXX").
     
 </dd>
 </dl>
@@ -15660,7 +15481,7 @@ try await main()
 <dl>
 <dd>
 
-**lessonId:** `String` — The unique identifier of the lesson the user is starting (e.g., "les_XXXXX").
+**lessonId:** `String` — The unique identifier of the lesson the user is starting (for example, "lesn_XXXXX").
     
 </dd>
 </dl>
@@ -15741,7 +15562,7 @@ try await main()
 <dl>
 <dd>
 
-**lessonId:** `String` — The unique identifier of the quiz or knowledge check lesson to submit answers for (e.g., "les_XXXXX").
+**lessonId:** `String` — The unique identifier of the quiz or knowledge check lesson to submit answers for (for example, "lesn_XXXXX").
     
 </dd>
 </dl>
@@ -16307,7 +16128,7 @@ try await main()
 <dl>
 <dd>
 
-**id:** `String` — The unique identifier of the course to delete (e.g., "course_XXXXX").
+**id:** `String` — The unique identifier of the course to delete (for example, "cors_XXXXX").
     
 </dd>
 </dl>
@@ -16387,7 +16208,7 @@ try await main()
 <dl>
 <dd>
 
-**id:** `String` — The unique identifier of the course to update (e.g., "course_XXXXX").
+**id:** `String` — The unique identifier of the course to update (for example, "cors_XXXXX").
     
 </dd>
 </dl>
@@ -16428,7 +16249,7 @@ try await main()
 <dl>
 <dd>
 
-Returns the deposit methods for an account or user, including crypto addresses, bank transfer instructions, and, for a business, a hosted deposit page. Bitcoin deposits are converted to USDT on Plasma in the destination's wallet. Business destinations require no authentication. Pass `payment_method_id` to also charge a business's saved payment method for `amount` in USD and add it to the business's balance; that requires authentication with the `payment:charge` scope. The charge has no fees or taxes and does not count as revenue.
+Returns the deposit methods for an account or user, including crypto addresses, bank transfer instructions, and, for a business, a hosted deposit page. Bitcoin and Tron deposits are converted to USDT on Plasma in the destination's wallet. Business destinations require no authentication. Pass `payment_method_id` to also charge a business's saved payment method for `amount` in USD and add it to the business's balance. That requires authentication with the `payment:charge` scope. The charge has no fees or taxes and does not count as revenue.
 </dd>
 </dl>
 </dd>
@@ -17504,885 +17325,6 @@ try await main()
 </dl>
 </details>
 
-## DmChannels
-<details><summary><code>client.dmChannels.<a href="/Sources/Resources/DmChannels/DmChannelsClient.swift">list</a>(after: String?, before: String?, first: Int?, last: Int?, accountId: String?, requestOptions: RequestOptions?) -> ListDmChannelsResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Lists the authenticated user's DM channels, most recently active first.
-
-Required permissions:
- - `dms:read`
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import WhopSDK
-
-private func main() async throws {
-    let client = Whop(
-        baseURL: "https://api.whop.com/api/v1",
-        token: "<token>"
-    )
-
-    _ = try await client.dmChannels.list(
-        first: 42,
-        last: 42,
-        accountId: "biz_xxxxxxxxxxxxxx"
-    )
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**after:** `String?` — Returns the elements in the list that come after the specified cursor.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**before:** `String?` — Returns the elements in the list that come before the specified cursor.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**first:** `Int?` — Returns the first _n_ elements from the list.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**last:** `Int?` — Returns the last _n_ elements from the list.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**accountId:** `String?` — The unique identifier of a company to filter DM channels by. Only returns channels scoped to this company.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.dmChannels.<a href="/Sources/Resources/DmChannels/DmChannelsClient.swift">create</a>(request: Requests.CreateDmChannelsRequest, requestOptions: RequestOptions?) -> DmChannel</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Creates a DM channel between two or more users, optionally scoped to an account. Returns the existing channel if one already exists.
-
-Required permissions:
- - `dms:channel:manage`
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import WhopSDK
-
-private func main() async throws {
-    let client = Whop(
-        baseURL: "https://api.whop.com/api/v1",
-        token: "<token>"
-    )
-
-    _ = try await client.dmChannels.create(request: .init(withUserIds: [
-        "with_user_ids"
-    ]))
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `Requests.CreateDmChannelsRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.dmChannels.<a href="/Sources/Resources/DmChannels/DmChannelsClient.swift">retrieve</a>(id: String, requestOptions: RequestOptions?) -> DmChannel</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieves the details of an existing DM channel.
-
-Required permissions (one of):
- - `dms:read`
- - `support_chat:read`
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import WhopSDK
-
-private func main() async throws {
-    let client = Whop(
-        baseURL: "https://api.whop.com/api/v1",
-        token: "<token>"
-    )
-
-    _ = try await client.dmChannels.retrieve(id: "id")
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `String` — The unique identifier of the DM channel to retrieve.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.dmChannels.<a href="/Sources/Resources/DmChannels/DmChannelsClient.swift">delete</a>(id: String, requestOptions: RequestOptions?) -> Bool</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Permanently deletes a DM channel and all of its messages. Only a channel admin can delete it.
-
-Required permissions (one of):
- - `dms:channel:manage`
- - `support_chat:create`
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import WhopSDK
-
-private func main() async throws {
-    let client = Whop(
-        baseURL: "https://api.whop.com/api/v1",
-        token: "<token>"
-    )
-
-    _ = try await client.dmChannels.delete(id: "id")
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `String` — The unique identifier of the DM channel to delete.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.dmChannels.<a href="/Sources/Resources/DmChannels/DmChannelsClient.swift">update</a>(id: String, request: Requests.UpdateDmChannelsRequest, requestOptions: RequestOptions?) -> DmChannel</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Updates a DM channel's settings, such as its display name. Only a channel admin can update it.
-
-Required permissions (one of):
- - `dms:channel:manage`
- - `support_chat:create`
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import WhopSDK
-
-private func main() async throws {
-    let client = Whop(
-        baseURL: "https://api.whop.com/api/v1",
-        token: "<token>"
-    )
-
-    _ = try await client.dmChannels.update(
-        id: "id",
-        request: .init()
-    )
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `String` — The unique identifier of the DM channel to update.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `Requests.UpdateDmChannelsRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## DmMembers
-<details><summary><code>client.dmMembers.<a href="/Sources/Resources/DmMembers/DmMembersClient.swift">list</a>(after: String?, before: String?, first: Int?, last: Int?, channelId: String, requestOptions: RequestOptions?) -> ListDmMembersResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Returns a paginated list of members in a specific DM channel, sorted by the date they were added.
-
-Required permissions (one of):
- - `dms:read`
- - `support_chat:read`
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import WhopSDK
-
-private func main() async throws {
-    let client = Whop(
-        baseURL: "https://api.whop.com/api/v1",
-        token: "<token>"
-    )
-
-    _ = try await client.dmMembers.list(
-        first: 42,
-        last: 42,
-        channelId: "channel_id"
-    )
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**after:** `String?` — Returns the elements in the list that come after the specified cursor.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**before:** `String?` — Returns the elements in the list that come before the specified cursor.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**first:** `Int?` — Returns the first _n_ elements from the list.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**last:** `Int?` — Returns the last _n_ elements from the list.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**channelId:** `String` — The unique identifier of the DM channel to list members for.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.dmMembers.<a href="/Sources/Resources/DmMembers/DmMembersClient.swift">create</a>(request: Requests.CreateDmMembersRequest, requestOptions: RequestOptions?) -> DmMember</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Add a new user to an existing DM channel. Only an admin of the channel can add members.
-
-Required permissions (one of):
- - `dms:message:manage`
- - `support_chat:message:create`
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import WhopSDK
-
-private func main() async throws {
-    let client = Whop(
-        baseURL: "https://api.whop.com/api/v1",
-        token: "<token>"
-    )
-
-    _ = try await client.dmMembers.create(request: .init(
-        channelId: "channel_id",
-        userId: "user_xxxxxxxxxxxxx"
-    ))
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `Requests.CreateDmMembersRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.dmMembers.<a href="/Sources/Resources/DmMembers/DmMembersClient.swift">retrieve</a>(id: String, requestOptions: RequestOptions?) -> DmMember</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieves the details of an existing DM member.
-
-Required permissions (one of):
- - `dms:read`
- - `support_chat:read`
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import WhopSDK
-
-private func main() async throws {
-    let client = Whop(
-        baseURL: "https://api.whop.com/api/v1",
-        token: "<token>"
-    )
-
-    _ = try await client.dmMembers.retrieve(id: "id")
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `String` — The unique identifier of the DM channel member to retrieve.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.dmMembers.<a href="/Sources/Resources/DmMembers/DmMembersClient.swift">delete</a>(id: String, requestOptions: RequestOptions?) -> Bool</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Remove a user from a DM channel. An admin can remove any member, and a member can remove themselves.
-
-Required permissions (one of):
- - `dms:read`
- - `support_chat:read`
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import WhopSDK
-
-private func main() async throws {
-    let client = Whop(
-        baseURL: "https://api.whop.com/api/v1",
-        token: "<token>"
-    )
-
-    _ = try await client.dmMembers.delete(id: "id")
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `String` — The unique identifier of the DM channel member to remove.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.dmMembers.<a href="/Sources/Resources/DmMembers/DmMembersClient.swift">update</a>(id: String, request: Requests.UpdateDmMembersRequest, requestOptions: RequestOptions?) -> DmMember</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Update a DM channel member's settings, such as their notification preferences or membership status.
-
-Required permissions (one of):
- - `dms:read`
- - `support_chat:read`
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import WhopSDK
-
-private func main() async throws {
-    let client = Whop(
-        baseURL: "https://api.whop.com/api/v1",
-        token: "<token>"
-    )
-
-    _ = try await client.dmMembers.update(
-        id: "id",
-        request: .init()
-    )
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `String` — The unique identifier of the DM channel member to update.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `Requests.UpdateDmMembersRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 ## Domains
 <details><summary><code>client.domains.<a href="/Sources/Resources/Domains/DomainsClient.swift">list</a>(accountId: String?, appId: String?, status: ListDomainsRequestStatus?, order: ListDomainsRequestOrder?, direction: ListDomainsRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, search: String?, tlds: [String]?, domain: String?, verification: ListDomainsRequestVerification?, registration: ListDomainsRequestRegistration?, platform: ListDomainsRequestPlatform?, subdomain: ListDomainsRequestSubdomain?, website: ListDomainsRequestWebsite?, applePay: ListDomainsRequestApplePay?, pixel: ListDomainsRequestPixel?, email: ListDomainsRequestEmail?, transfer: ListDomainsRequestTransfer?, requestOptions: RequestOptions?) -> ListDomainsResponse</code></summary>
 <dl>
@@ -19014,7 +17956,7 @@ try await main()
 </details>
 
 ## Economic Intelligence
-<details><summary><code>client.economicIntelligence.<a href="/Sources/Resources/EconomicIntelligence/EconomicIntelligenceClient.swift">list</a>(accountId: String?, status: ListEconomicIntelligenceRequestStatus?, input: String?, hasRun: Bool?, order: ListEconomicIntelligenceRequestOrder?, direction: ListEconomicIntelligenceRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, requestOptions: RequestOptions?) -> ListEconomicIntelligenceResponse</code></summary>
+<details><summary><code>client.economicIntelligence.<a href="/Sources/Resources/EconomicIntelligence/EconomicIntelligenceClient.swift">list</a>(accountId: String?, status: ListEconomicIntelligenceRequestStatus?, hasRun: Bool?, order: ListEconomicIntelligenceRequestOrder?, direction: ListEconomicIntelligenceRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, requestOptions: RequestOptions?) -> ListEconomicIntelligenceResponse</code></summary>
 <dl>
 <dd>
 
@@ -19026,7 +17968,7 @@ try await main()
 <dl>
 <dd>
 
-Lists an account's recommendations, newest first by default. `status: ready` is what the account can act on now. Any other listing is its history of runs. Executed recommendations and runs stay listed after Economic Intelligence turns off, but new recommendations are offered only to businesses it is written for. For visitor countries, page views, ad impressions and clicks, or payment volume over a time range, use `GET /stats/time_series/:metric`.
+Deprecated. Use `GET /recommended_actions` instead. Lists an account's recommendations, newest first by default. `status: ready` lists what the account can act on now. Any other listing is its history of runs. Executed recommendations and runs stay listed after Economic Intelligence turns off. New recommendations are offered only to businesses it is written for. For visitor countries, page views, ad impressions and clicks, or payment volume over a time range, use `GET /stats/time_series/:metric`.
 </dd>
 </dl>
 </dd>
@@ -19077,14 +18019,6 @@ try await main()
 <dd>
 
 **status:** `ListEconomicIntelligenceRequestStatus?` — `ready` lists the recommendations the account can run now. A run status lists only the runs in that state. `queued`, `pending` and `superseded` are no longer listed and answer nothing.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**input:** `String?` — No longer read: recommendations are written for the business as it changes. Up to 1000 characters.
     
 </dd>
 </dl>
@@ -19172,7 +18106,7 @@ try await main()
 <dl>
 <dd>
 
-Updates a recommendation status, records feedback, or both. Send `sentiment` to rate it. Include `status: superseded` to retire a ready recommendation. A rating alone leaves its status unchanged. To run a recommendation yourself, send `status: running` to start. Send `status: executed` when it is carried out, or `status: incomplete` if the run ended without carrying it out. With `executed`, name what changed in `result_id` or where the run worked in `result_page`, and the result links there. Whop AI reports its own runs the same way. Send `status: acknowledged` once an executed run's result has been seen.
+Deprecated. Use `POST /recommended_actions/:id/dismiss` instead.Dismisses a ready recommendation. Send `status: superseded`. A recommendation that is already superseded stays unchanged. Other statuses and fields return a `400` that names `/api/v1/recommended_actions`.
 </dd>
 </dl>
 </dd>
@@ -19198,7 +18132,7 @@ private func main() async throws {
 
     _ = try await client.economicIntelligence.update(
         id: "id",
-        request: .init()
+        request: .init(status: .superseded)
     )
 }
 
@@ -21140,7 +20074,7 @@ try await main()
 <dl>
 <dd>
 
-**order:** `ListExperimentsRequestOrder?` — The field to sort experiments by.
+**order:** `ListExperimentsRequestOrder?` — The field to sort experiments by. `lift` puts the experiment whose primary measure moved the most first. With `account_id=global` it is the only order allowed.
     
 </dd>
 </dl>
@@ -21413,7 +20347,7 @@ try await main()
 <dl>
 <dd>
 
-**id:** `String` — The experiment identifier — the `expt_` id or the flag_key handle.
+**id:** `String` — The experiment identifier, the `expt_` id or the `flag_key` handle.
     
 </dd>
 </dl>
@@ -21421,7 +20355,7 @@ try await main()
 <dl>
 <dd>
 
-**accountId:** `String?` — Owning account ID. Required when id is a flag key; optional for an expt_ ID.
+**accountId:** `String?` — Owning account ID. Required when `id` is a flag key, optional for an `expt_` ID.
     
 </dd>
 </dl>
@@ -21498,7 +20432,7 @@ try await main()
 <dl>
 <dd>
 
-**id:** `String` — The experiment identifier — the `expt_` id or the flag_key handle.
+**id:** `String` — The experiment identifier, the `expt_` id or the `flag_key` handle.
     
 </dd>
 </dl>
@@ -21506,7 +20440,7 @@ try await main()
 <dl>
 <dd>
 
-**accountId:** `String?` — Owning account ID. Required when id is a flag key; optional for an expt_ ID.
+**accountId:** `String?` — Owning account ID. Required when `id` is a flag key, optional for an `expt_` ID.
     
 </dd>
 </dl>
@@ -21546,7 +20480,7 @@ try await main()
 <dl>
 <dd>
 
-Starts (or resumes) an experiment or feature flag so evaluation begins serving it. Activating a draft stamps `started_at`; resuming a paused experiment keeps the original start. Only drafts and paused experiments can be activated. Requires `experiment:manage` on the owning account. Activating needs Economic Intelligence on for the owning account: while the account's `economic_intelligence` is `false`, this returns a `403` and the experiment keeps its status. Turn it on with `PATCH /accounts/:account_id/preferences`. Creating, editing, pausing and ending an experiment don't need it.
+Starts or resumes an experiment or feature flag so evaluation begins serving it. Activating a draft sets `started_at`. Activating a paused experiment keeps the original start. Only drafts and paused experiments can be activated. Requires `experiment:manage` on the owning account. Activating needs Economic Intelligence on for the owning account. When it is off, the request returns `403` and the experiment keeps its status. Turn it on with `PATCH /accounts/:account_id/preferences`. Creating, editing, pausing, and ending an experiment without a winner do not need it.
 </dd>
 </dl>
 </dd>
@@ -21591,7 +20525,7 @@ try await main()
 <dl>
 <dd>
 
-**id:** `String` — The experiment identifier — the `expt_` id or the flag_key handle.
+**id:** `String` — The experiment identifier, the `expt_` id or the `flag_key` handle.
     
 </dd>
 </dl>
@@ -21599,7 +20533,7 @@ try await main()
 <dl>
 <dd>
 
-**accountId:** `String?` — Owning account ID. Required when id is a flag key; optional for an expt_ ID.
+**accountId:** `String?` — Owning account ID. Required when `id` is a flag key, optional for an `expt_` ID.
     
 </dd>
 </dl>
@@ -21639,7 +20573,7 @@ try await main()
 <dl>
 <dd>
 
-Concludes the experiment and records required `findings`. Pass `winning_arm` to serve the winning treatment to everyone; omit it when control won. Ended experiments cannot restart, but may be ended again to correct the winner. Requires `experiment:manage` on the owning account.
+Concludes the experiment and records required `findings`. Pass `winning_arm` to serve the winning treatment to everyone. Omit it when control won. Ended experiments cannot restart, but may be ended again to correct the winner. Requires `experiment:manage` on the owning account. Passing `winning_arm` needs Economic Intelligence on for the owning account, like activating. Ending without one does not.
 </dd>
 </dl>
 </dd>
@@ -21684,7 +20618,7 @@ try await main()
 <dl>
 <dd>
 
-**id:** `String` — The experiment identifier — the `expt_` id or the flag_key handle.
+**id:** `String` — The experiment identifier, the `expt_` id or the `flag_key` handle.
     
 </dd>
 </dl>
@@ -21692,7 +20626,7 @@ try await main()
 <dl>
 <dd>
 
-**accountId:** `String?` — Owning account ID. Required when id is a flag key; optional for an expt_ ID.
+**accountId:** `String?` — Owning account ID. Required when `id` is a flag key, optional for an `expt_` ID.
     
 </dd>
 </dl>
@@ -21774,7 +20708,7 @@ try await main()
 <dl>
 <dd>
 
-**id:** `String` — The experiment identifier — the `expt_` id or the flag_key handle.
+**id:** `String` — The experiment identifier, the `expt_` id or the `flag_key` handle.
     
 </dd>
 </dl>
@@ -21782,7 +20716,105 @@ try await main()
 <dl>
 <dd>
 
-**accountId:** `String?` — Owning account ID. Required when id is a flag key; optional for an expt_ ID.
+**accountId:** `String?` — Owning account ID. Required when `id` is a flag key, optional for an `expt_` ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.experiments.<a href="/Sources/Resources/Experiments/ExperimentsClient.swift">results</a>(id: String, accountId: String?, from: String?, to: String?, requestOptions: RequestOptions?) -> ResultsExperimentsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns an experiment's results: one reading per target stat, with the arms it was read on. Requires `experiment:read` on the owning account, and the read scope of each target stat's metric, `stats:read` for most.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.experiments.results(id: "id")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The experiment identifier, the `expt_` id or the `flag_key` handle.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**accountId:** `String?` — Owning account ID. Required when `id` is a flag key, optional for an `expt_` ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**from:** `String?` — Start of the reporting window, as an ISO 8601 date or timestamp. Defaults to the experiment's start date.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**to:** `String?` — End of the reporting window, as an ISO 8601 date or timestamp. Defaults to today.
     
 </dd>
 </dl>
@@ -22144,7 +21176,7 @@ try await main()
 <dl>
 <dd>
 
-**platform:** `ListExternalAccountsRequestPlatform?` — Only return external accounts for the platform that is specified. An `aimerce` account is returned only with this filter, which requires the `company:manage_checkout` scope instead of `social_account:read`.
+**platform:** `ListExternalAccountsRequestPlatform?` — Only return external accounts for the platform that is specified. An `aimerce` account is returned only with this filter, which requires the `company:manage_checkout` scope instead of `social_account:read`. A `stripe` account is also returned only with this filter, which requires the `payout:account:update` scope.
     
 </dd>
 </dl>
@@ -22272,9 +21304,9 @@ private func main() async throws {
         token: "<token>"
     )
 
-    _ = try await client.externalAccounts.create(request: CreateExternalAccountsRequestBody.facebook(
-        CreateExternalAccountsRequestBodyFacebook(
-
+    _ = try await client.externalAccounts.create(request: CreateExternalAccountsRequestBody.aimerce(
+        CreateAimerceExternalAccount(
+            apiKey: "api_key"
         )
     ))
 }
@@ -22493,7 +21525,7 @@ try await main()
 <dl>
 <dd>
 
-Refreshes the state of an external account. Use it to clear an `error` that has been resolved.
+Deprecated. Returns the external account unchanged.
 </dd>
 </dl>
 </dd>
@@ -25212,7 +24244,7 @@ try await main()
 </details>
 
 ## Invoices
-<details><summary><code>client.invoices.<a href="/Sources/Resources/Invoices/InvoicesClient.swift">list</a>(accountId: String?, status: ListInvoicesRequestStatus?, overdue: Bool?, scheduled: Bool?, memberId: String?, productId: String?, createdAfter: Date?, createdBefore: Date?, order: ListInvoicesRequestOrder?, direction: ListInvoicesRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, includeTotalCount: Bool?, requestOptions: RequestOptions?) -> ListInvoicesResponse</code></summary>
+<details><summary><code>client.invoices.<a href="/Sources/Resources/Invoices/InvoicesClient.swift">list</a>(accountId: String?, status: ListInvoicesRequestStatus?, statuses: [ListInvoicesRequestStatusesItem]?, overdue: Bool?, scheduled: Bool?, memberId: String?, productId: String?, variantId: String?, query: String?, createdAfter: Date?, createdBefore: Date?, order: ListInvoicesRequestOrder?, direction: ListInvoicesRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, includeTotalCount: Bool?, requestOptions: RequestOptions?) -> ListInvoicesResponse</code></summary>
 <dl>
 <dd>
 
@@ -25282,6 +24314,14 @@ try await main()
 <dl>
 <dd>
 
+**statuses:** `[ListInvoicesRequestStatusesItem]?` — Only invoices in any of these statuses. Repeat the parameter to pass several. Combined with `status` when both are sent.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **overdue:** `Bool?` 
     
 </dd>
@@ -25307,6 +24347,22 @@ try await main()
 <dd>
 
 **productId:** `String?` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**variantId:** `String?` — Only invoices that bill this variant, prefixed `plan_`. An invoice matches when the variant is any of its items.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**query:** `String?` — Text to find invoices by. It matches the invoice number, the invoice ID, and the customer's name, username, or email address. A number matches with or without its prefix and leading zeros. A name matches on any part. An email address matches from its start. The match ignores letter case. `%` and `_` match literally. Combined with the other filters. Name matches need `member:basic:read`. Email matches need `member:email:read`.
     
 </dd>
 </dl>
@@ -25565,7 +24621,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes a draft or void invoice. A deleted invoice no longer appears in invoice or payment lists, and its ID returns a `404`. Deleting can't be undone. Void an open invoice before you delete it. A draft with a scheduled send or charge must be unscheduled first. A draft renewal invoice can't be deleted, and neither can a void invoice that collected money or still awaits a bank wire. The invoice's `deletable` field is `true` when this call can delete it.
+Deletes a draft or void invoice. A deleted invoice no longer appears in invoice or payment lists, and its ID returns a `404`. Deleting can't be undone. `invoice:create` can delete only a draft that has no `payment_method_id` and was never sent as a quote. Void an open invoice before you delete it. A draft with a scheduled send or charge must be unscheduled first. A draft renewal invoice can't be deleted, and neither can a void invoice that collected money or still awaits a bank wire. The invoice's `deletable` field is `true` when this call can delete it.
 </dd>
 </dl>
 </dd>
@@ -26053,7 +25109,7 @@ try await main()
 <dl>
 <dd>
 
-Issues a draft and emails it to its recipients, with reminders after the due date. A draft with no `payment_method_id` needs `invoice:update`, `invoice:create`, or `payment:charge`, and is never charged. A draft with a `payment_method_id` needs `payment:charge`: with a `charge_at`, or when its `due_at` is still ahead, it is emailed now and charged to that method at that time (see `scheduled_charge_at`); otherwise it is charged right away instead of emailed. Voiding the invoice, marking it uncollectible, or paying it first cancels the scheduled charge, and its recipients get the payment link if a charge fails. Sending an open invoice needs `payment:charge` and emails it again, up to three emails a day including the first send. With `send_at`, the draft is sent at that time instead, and cannot be edited, except its recipients, until it is sent or unscheduled. Each email, reminders included, is sent separately to the customer email shown on the invoice and to each address in `recipient_emails`, so recipients never see each other's addresses.
+Issues a draft and emails it to its recipients, with reminders after the due date. A draft with no `payment_method_id` needs `invoice:update`, `invoice:create`, or `payment:charge`, and is never charged. A draft with a `payment_method_id` needs `payment:charge`: with a `charge_at`, or when its `due_at` is still ahead, it is emailed now and charged to that method at that time (see `scheduled_charge_at`); otherwise it is charged right away instead of emailed. Voiding the invoice, marking it uncollectible, or paying it first cancels the scheduled charge, and its recipients get the payment link if a charge fails. Sending an open invoice needs `payment:charge` and emails it again, up to three emails a day including the first send. With `send_at`, the draft is sent at that time instead, and cannot be edited, except its recipients, until it is sent or unscheduled. Each email, reminders included, is sent separately to the customer email shown on the invoice and to each address in `recipient_emails`, so recipients never see each other's addresses. With `send_as` set to `quote`, the draft is emailed as a quote with a link to view it, and it stays a draft. It can still be edited, it cannot be paid, and nothing is charged. A draft sent as a quote is not issued automatically on its `due_at`. The link stops working when the invoice is paid, void, or deleted. Send the quote again after an edit. A draft can be sent as a quote up to five times a day. A quote cannot use `send_at`, `charge_at`, or `collection_method`.
 </dd>
 </dl>
 </dd>
@@ -26416,7 +25472,7 @@ try await main()
 <dl>
 <dd>
 
-**pinned:** `Bool?` — When `true`, only pinned livestreams, most recently pinned first. When `false`, only livestreams that are not pinned.
+**pinned:** `Bool?` — When `true`, only pinned livestreams, newest `pinned_at` first. When `false`, only livestreams that are not pinned.
     
 </dd>
 </dl>
@@ -26488,7 +25544,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves a livestream by ID.
+Retrieves a livestream by ID. Callers with the `livestream:moderate` permission also get its `recap`: the top moments AI picked from chat, and chat activity.
 </dd>
 </dl>
 </dd>
@@ -26550,7 +25606,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.livestreams.<a href="/Sources/Resources/Livestreams/LivestreamsClient.swift">pin</a>(id: String, requestOptions: RequestOptions?) -> Livestream</code></summary>
+<details><summary><code>client.livestreams.<a href="/Sources/Resources/Livestreams/LivestreamsClient.swift">addCoHost</a>(id: String, request: Requests.AddCoHostLivestreamsRequest, requestOptions: RequestOptions?) -> Livestream</code></summary>
 <dl>
 <dd>
 
@@ -26562,7 +25618,7 @@ try await main()
 <dl>
 <dd>
 
-Pins an ended livestream's recording so everyone in the experience sees it featured. Pinning it again keeps the original `pinned_at`.
+Makes someone in a live livestream a co-host until it ends. Co-hosts can change chat settings, manage the stage, and moderate chat, but can't end the livestream.
 </dd>
 </dl>
 </dd>
@@ -26586,7 +25642,10 @@ private func main() async throws {
         token: "<token>"
     )
 
-    _ = try await client.livestreams.pin(id: "id")
+    _ = try await client.livestreams.addCoHost(
+        id: "id",
+        request: .init(userId: "user_xxxxxxxxxxxxxx")
+    )
 }
 
 try await main()
@@ -26605,6 +25664,184 @@ try await main()
 <dd>
 
 **id:** `String` — Livestream ID, prefixed `lfeed_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.AddCoHostLivestreamsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.livestreams.<a href="/Sources/Resources/Livestreams/LivestreamsClient.swift">pin</a>(id: String, request: Requests.PinLivestreamsRequest, requestOptions: RequestOptions?) -> Livestream</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Pins an ended livestream's recording so everyone in the experience sees it featured, up to 3 per experience. Without `position`, a new pin goes first and an existing pin keeps its place. With `position`, the pin moves there and every pinned livestream in that experience gets a new `pinned_at` in the new order.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.livestreams.pin(
+        id: "id",
+        request: .init()
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Livestream ID, prefixed `lfeed_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.PinLivestreamsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.livestreams.<a href="/Sources/Resources/Livestreams/LivestreamsClient.swift">removeCoHost</a>(id: String, request: Requests.RemoveCoHostLivestreamsRequest, requestOptions: RequestOptions?) -> Livestream</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Removes a co-host from a live livestream.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.livestreams.removeCoHost(
+        id: "id",
+        request: .init(userId: "user_xxxxxxxxxxxxxx")
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Livestream ID, prefixed `lfeed_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.RemoveCoHostLivestreamsRequest` 
     
 </dd>
 </dl>
@@ -26698,6 +25935,80 @@ try await main()
 </dl>
 </details>
 
+<details><summary><code>client.livestreams.<a href="/Sources/Resources/Livestreams/LivestreamsClient.swift">retrieveViewership</a>(id: String, requestOptions: RequestOptions?) -> LivestreamViewership</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieves a livestream's viewership: peak, average, and unique viewers, total watch time, viewers for each minute, and how many members joined the account during it. Counts update while the livestream is live and settle about five minutes after it ends.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.livestreams.retrieveViewership(id: "id")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Livestream ID, prefixed `lfeed_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Media
 <details><summary><code>client.media.<a href="/Sources/Resources/Media/MediaClient.swift">generate</a>(request: Requests.GenerateMediaRequest, requestOptions: RequestOptions?) -> MediaAsset</code></summary>
 <dl>
@@ -26735,10 +26046,7 @@ private func main() async throws {
         token: "<token>"
     )
 
-    _ = try await client.media.generate(request: .init(
-        prompt: "A 9:16 product showcase of a cordless power scrubber",
-        type: .video
-    ))
+    _ = try await client.media.generate(request: .init(type: .video))
 }
 
 try await main()
@@ -26851,7 +26159,7 @@ try await main()
 </details>
 
 ## Members
-<details><summary><code>client.members.<a href="/Sources/Resources/Members/MembersClient.swift">list</a>(accountId: String?, accessLevel: ListMembersRequestAccessLevel?, status: ListMembersRequestStatus?, userIds: [String]?, mostRecentActions: [ListMembersRequestMostRecentActionsItem]?, membershipStatus: ListMembersRequestMembershipStatus?, productIds: [String]?, variantIds: [String]?, promoCodeIds: [String]?, query: String?, createdAfter: String?, createdBefore: String?, order: ListMembersRequestOrder?, direction: ListMembersRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, includeTotalCount: Bool?, requestOptions: RequestOptions?) -> ListMembersResponse</code></summary>
+<details><summary><code>client.members.<a href="/Sources/Resources/Members/MembersClient.swift">list</a>(accountId: String?, accessLevel: ListMembersRequestAccessLevel?, status: ListMembersRequestStatus?, userIds: [String]?, mostRecentActions: [ListMembersRequestMostRecentActionsItem]?, membershipStatus: ListMembersRequestMembershipStatus?, productIds: [String]?, variantIds: [String]?, promoCodeIds: [String]?, affiliateId: String?, buyerAccountIds: [String]?, metadata: String?, query: String?, createdAfter: String?, createdBefore: String?, order: ListMembersRequestOrder?, direction: ListMembersRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, includeTotalCount: Bool?, requestOptions: RequestOptions?) -> ListMembersResponse</code></summary>
 <dl>
 <dd>
 
@@ -26899,6 +26207,10 @@ private func main() async throws {
         ],
         promoCodeIds: [
             "promo_xxxxxxxxxxxx"
+        ],
+        affiliateId: "aff_xxxxxxxxxxxxxx",
+        buyerAccountIds: [
+            "biz_xxxxxxxxxxxxxx"
         ]
     )
 }
@@ -26990,6 +26302,30 @@ try await main()
 <dl>
 <dd>
 
+**affiliateId:** `String?` — Only return members this affiliate referred, prefixed `aff_`. Requires `affiliate:basic:read` and sorts by `created_at` only. Unknown IDs match nothing.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**buyerAccountIds:** `[String]?` — Only return members bought by these accounts, prefixed `biz_`. Unknown IDs match nothing.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**metadata:** `String?` — JSON-encoded object of key and value pairs. Only returns members whose own metadata holds every pair with exactly that value, for example `{"utm_source":"twitter"}`. Takes up to 5 keys. Only the account's newest 50,000 members are searched, and a search that takes over 5 seconds returns a 400. Stored numbers and true or false values match their text. Nested query keys such as `metadata[utm_source]=twitter` also work.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **query:** `String?` — Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.
     
 </dd>
@@ -27014,7 +26350,7 @@ try await main()
 <dl>
 <dd>
 
-**order:** `ListMembersRequestOrder?` — Sort field. `most_recent_action_at` and `last_activity_at` place members without one first when ascending and last when descending.
+**order:** `ListMembersRequestOrder?` — Sort field. `most_recent_action_at` and `last_activity_at` place members without one first when ascending and last when descending. `needs_reply` lists customers awaiting a support reply first, ordered by their latest qualifying message. Other members follow in last-activity order. Direction applies within each group. Requires `support_chat:read`.
     
 </dd>
 </dl>
@@ -27118,7 +26454,7 @@ private func main() async throws {
         token: "<token>"
     )
 
-    _ = try await client.members.create(request: .init(email: "jane@example.com"))
+    _ = try await client.members.create(request: .init(email: "dana@shinetime.example"))
 }
 
 try await main()
@@ -27498,7 +26834,7 @@ try await main()
 <dl>
 <dd>
 
-**status:** `ListMembershipsRequestStatus?` — Filter by billing state. `trialing`, `active`, `past_due`, `completed`, `canceled`, and `expired` match the membership's `status`; `active`, `trialing`, and `past_due` exclude memberships set to cancel at period end. The other values are derived buckets that never appear as a `status`: `canceling` matches memberships set to cancel at period end; `paused` matches memberships with payment collection paused; `expiring` matches one-time purchases that have not yet expired; `one_time` matches one-time purchases that never expire; `unclaimed` matches memberships with no buyer user, including memberships bought by another business; `banned` matches memberships whose buyer is banned from the account.
+**status:** `ListMembershipsRequestStatus?` — Filter by billing state. `trialing`, `active`, `scheduled`, `past_due`, `completed`, `canceled`, and `expired` match the membership's `status`. `active`, `trialing`, and `past_due` exclude memberships set to cancel at period end. The other values are derived buckets that never appear as a `status`. `canceling` matches memberships set to cancel at period end. `paused` matches memberships with payment collection paused. `expiring` matches one-time purchases that have not yet expired. `one_time` matches one-time purchases that never expire. `unclaimed` matches memberships with no buyer user, including memberships bought by another business. `banned` matches memberships whose buyer is banned from the account.
     
 </dd>
 </dl>
@@ -28608,7 +27944,7 @@ try await main()
 </details>
 
 ## Messages
-<details><summary><code>client.messages.<a href="/Sources/Resources/Messages/MessagesClient.swift">list</a>(channelId: String, replyingToMessageId: String?, pinned: Bool?, includeDeleted: Bool?, createdAfter: String?, createdBefore: String?, updatedAfter: String?, beforeMessageId: String?, afterMessageId: String?, aroundMessageId: String?, aroundTimestamp: String?, order: ListMessagesRequestOrder?, direction: ListMessagesRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, requestOptions: RequestOptions?) -> ListMessagesResponse</code></summary>
+<details><summary><code>client.messages.<a href="/Sources/Resources/Messages/MessagesClient.swift">list</a>(channelId: String, replyingToMessageId: String?, pinned: Bool?, includeDeleted: Bool?, includeReplyingToMessage: Bool?, createdAfter: String?, createdBefore: String?, updatedAfter: String?, beforeMessageId: String?, afterMessageId: String?, aroundMessageId: String?, aroundTimestamp: String?, order: ListMessagesRequestOrder?, direction: ListMessagesRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, requestOptions: RequestOptions?) -> ListMessagesResponse</code></summary>
 <dl>
 <dd>
 
@@ -28687,6 +28023,14 @@ try await main()
 <dd>
 
 **includeDeleted:** `Bool?` — Include redacted deletion entries for cache synchronization.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**includeReplyingToMessage:** `Bool?` — Include the full replied-to message. Nested replies are not included.
     
 </dd>
 </dl>
@@ -28848,7 +28192,7 @@ private func main() async throws {
 
     _ = try await client.messages.create(request: .init(
         channelId: "feed_xxxxxxxxxxxxxxxxxxxxxx",
-        content: "New **message**"
+        content: "Your **ceramic coating** is booked for Tuesday."
     ))
 }
 
@@ -28887,7 +28231,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.messages.<a href="/Sources/Resources/Messages/MessagesClient.swift">retrieve</a>(id: String, requestOptions: RequestOptions?) -> ChatMessage</code></summary>
+<details><summary><code>client.messages.<a href="/Sources/Resources/Messages/MessagesClient.swift">retrieve</a>(id: String, includeReplyingToMessage: Bool?, requestOptions: RequestOptions?) -> ChatMessage</code></summary>
 <dl>
 <dd>
 
@@ -28942,6 +28286,14 @@ try await main()
 <dd>
 
 **id:** `String` — Existing public message ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**includeReplyingToMessage:** `Bool?` — Include the full replied-to message. Nested replies are not included.
     
 </dd>
 </dl>
@@ -29829,7 +29181,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.notifications.<a href="/Sources/Resources/Notifications/NotificationsClient.swift">badges</a>(experienceIds: [String]?, lastFetchedAt: String?, requestOptions: RequestOptions?) -> BadgesNotificationsResponse</code></summary>
+<details><summary><code>client.notifications.<a href="/Sources/Resources/Notifications/NotificationsClient.swift">badges</a>(experienceIds: [String]?, lastFetchedAt: String?, unread: Bool?, requestOptions: RequestOptions?) -> BadgesNotificationsResponse</code></summary>
 <dl>
 <dd>
 
@@ -29894,6 +29246,14 @@ try await main()
 <dd>
 
 **lastFetchedAt:** `String?` — The client's last fetched-at ISO 8601 timestamp, used to partially refresh badges after a websocket message.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**unread:** `Bool?` — Only return badges for experiences with unread notifications.
     
 </dd>
 </dl>
@@ -30074,7 +29434,7 @@ try await main()
 <dl>
 <dd>
 
-Lists your referral links and attribution requests, including incoming requests for you or businesses you own, with filters for recipient, partner, type, and status.
+Lists your referral links and attribution requests, including incoming requests for businesses you own, with filters for business, partner, type, and status.
 </dd>
 </dl>
 </dd>
@@ -30124,7 +29484,7 @@ try await main()
 <dl>
 <dd>
 
-**targetUserId:** `String?` — Only requests received by this user ID, prefixed `user_`.
+**targetUserId:** `String?` — Deprecated: requests to a user have ended. Returns no requests.
     
 </dd>
 </dl>
@@ -30140,7 +29500,7 @@ try await main()
 <dl>
 <dd>
 
-**referringAccountId:** `String?` — Only the referral links created for memberships on this business's team, prefixed `biz_`. Needs read access to the business: its owner sees every member's links, a manager the links of the people reporting to them, and other members only their own.
+**referringAccountId:** `String?` — Only the referral links created for memberships on this business's team, prefixed `biz_`. Needs read access to the business: its owner sees every member's links, a manager the links of the people reporting to them, and other members only their own. With `request_type=lead`, it lists your lead offers that count toward this team, plus your personal lead offers.
     
 </dd>
 </dl>
@@ -30260,7 +29620,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a referral link, or sends an attribution request to an existing business or user for approval. Links require an enrolled partner who is not suspended; attribution requests require an enrolled, verified partner. Recipients do not need to join the partner program.
+Creates a referral link, or sends an attribution request to an existing business for approval. Links require an enrolled partner who is not suspended. Attribution requests require an enrolled, verified partner. Recipients do not need to join the partner program.
 </dd>
 </dl>
 </dd>
@@ -30829,168 +30189,6 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.partners.<a href="/Sources/Resources/Partners/PartnersClient.swift">referredUsers</a>(earningPartnerId: String?, earningPartnerUsername: String?, referringAccountId: String?, query: String?, hasBusinesses: Bool?, hasEarningBusinesses: Bool?, order: ReferredUsersPartnersRequestOrder?, direction: ReferredUsersPartnersRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, requestOptions: RequestOptions?) -> ReferredUsersPartnersResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Lists the users the caller referred onto Whop, newest first by default, each with the caller's total affiliate earnings from that user across all tiers. Deprecated: this list is retired and no longer appears in the API reference. It keeps responding for existing integrations and has no replacement.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import WhopSDK
-
-private func main() async throws {
-    let client = Whop(
-        baseURL: "https://api.whop.com/api/v1",
-        token: "<token>"
-    )
-
-    _ = try await client.partners.referredUsers()
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**earningPartnerId:** `String?` — The selected referring partner's user_ ID. Requires user_id=global; cannot be combined with earning_partner_username.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**earningPartnerUsername:** `String?` — The selected referring partner's exact username. Requires user_id=global; cannot be combined with earning_partner_id.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**referringAccountId:** `String?` — List the users this business's team members referred, past members included, instead of the caller's own. Requires company:basic:read on that business, which every team member holds, and cannot be combined with user_id. The owner role reads every team member's referrals; anyone else reads only their own and those of the people under them in the org chart. earning_partner_id or earning_partner_username then narrows to one team member.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**query:** `String?` — Search referred users by name or username. In global mode, matches the beginning of usernames only.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**hasBusinesses:** `Bool?` — When true, only referred users who brought at least one business onto Whop.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**hasEarningBusinesses:** `Bool?` — When true, only referred users with at least one business that has generated earnings.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**order:** `ReferredUsersPartnersRequestOrder?` — The field to sort by. created_at uses the user's signup date; earnings_usd uses the current primary referrer's cached total affiliate earnings from that user.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**direction:** `ReferredUsersPartnersRequestDirection?` — The direction to sort results.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**first:** `Int?` — Number of results to return from the start of the range.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**after:** `String?` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**last:** `Int?` — Number of results to return from the end of the range.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**before:** `String?` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 <details><summary><code>client.partners.<a href="/Sources/Resources/Partners/PartnersClient.swift">retrieve</a>(id: String, accountId: String?, requestOptions: RequestOptions?) -> Partner</code></summary>
 <dl>
 <dd>
@@ -31086,7 +30284,7 @@ try await main()
 <dl>
 <dd>
 
-Lists the payment method domains registered for your account and its subaccounts. Deprecated: list domains with `GET /domains` and the `apple_pay` filter instead.
+Lists the payment method domains registered for your account and its subaccounts. Deprecated: list domains with `GET /domains` and the `apple_pay` filter instead. Stops responding after 2026-12-23.
 </dd>
 </dl>
 </dd>
@@ -31248,7 +30446,7 @@ try await main()
 <dl>
 <dd>
 
-Registers a hostname with the wallet provider and attempts verification inline. Returns `verified` when the provider fetched the domain-association file (for Apple Pay, `/.well-known/apple-developer-merchantid-domain-association`), or `pending` when it could not: host the file, then retry with `POST /payment_method_domains/:id/verify`. Deprecated: add Apple Pay with `POST /domains` and `apple_pay: {}` instead.
+Registers a hostname with the wallet provider and attempts verification inline. Returns `verified` when the provider fetched the domain-association file (for Apple Pay, `/.well-known/apple-developer-merchantid-domain-association`), or `pending` when it could not: host the file, then retry with `POST /payment_method_domains/:id/verify`. Deprecated: add Apple Pay with `POST /domains` and `apple_pay: {}` instead. Stops responding after 2026-12-23.
 </dd>
 </dl>
 </dd>
@@ -31322,7 +30520,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves a payment method domain to check its verification status. Deprecated: retrieve the domain with `GET /domains/{id}` instead, using the same ID.
+Retrieves a payment method domain to check its verification status. Deprecated: retrieve the domain with `GET /domains/{id}` instead, using the same ID. Stops responding after 2026-12-23.
 </dd>
 </dl>
 </dd>
@@ -31470,7 +30668,7 @@ try await main()
 <dl>
 <dd>
 
-Re-attempts provider verification of a pending domain once the association file is hosted. Fails with a `bad_request` explaining what to fix; verifying an already `verified` domain is a no-op. Deprecated: check the domain with `POST /domains/{id}/check` instead.
+Re-attempts provider verification of a pending domain once the association file is hosted. Fails with a `bad_request` explaining what to fix; verifying an already `verified` domain is a no-op. Deprecated: check the domain with `POST /domains/{id}/check` instead. Stops responding after 2026-12-23.
 </dd>
 </dl>
 </dd>
@@ -32231,7 +31429,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a payment rule. It is created `active` and applies its `action` to new payments that match all of its `conditions`.
+Creates a payment rule. It is created `active` and applies its `action` to new payments that match all of its `conditions`. A rule on a bank check field applies after the bank authorizes the card.
 </dd>
 </dl>
 </dd>
@@ -32307,7 +31505,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.paymentRules.<a href="/Sources/Resources/PaymentRules/PaymentRulesClient.swift">listFields</a>(requestOptions: RequestOptions?) -> ListFieldsPaymentRulesResponse</code></summary>
+<details><summary><code>client.paymentRules.<a href="/Sources/Resources/PaymentRules/PaymentRulesClient.swift">listFields</a>(accountId: String?, requestOptions: RequestOptions?) -> ListFieldsPaymentRulesResponse</code></summary>
 <dl>
 <dd>
 
@@ -32357,6 +31555,14 @@ try await main()
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**accountId:** `String?` — The account to list fields for. Defaults to the account the request is acting for.
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -32865,7 +32071,7 @@ try await main()
 <dl>
 <dd>
 
-Lists payments, newest first. By default, returns sales for the accounts your credential can read: an account credential's own account, or every account a user can read payments for. Set `mode` to `user_sales` to list the sales the signed-in user received personally, outside any account.
+Lists payments, newest first. By default, returns sales for the accounts your credential can read: an account credential's own account, or every account a user can read payments for. Set `mode` to `user_sales` to list the sales the signed-in user received personally, outside any account. With a user credential, set `user_id` to `me` to list the user's own payments, including their purchases from any account; a purchase leaves out the account's side of the payment, such as `amount_after_fees`, `metadata` and the risk fields.
 </dd>
 </dl>
 </dd>
@@ -32919,7 +32125,7 @@ try await main()
 <dl>
 <dd>
 
-**mode:** `ListPaymentsRequestMode?` — Which sales to list. `account_sales` returns sales for the accounts the caller can read. `user_sales` returns only sales the signed-in user received personally, outside any account; it requires the user's own Whop login session and cannot be combined with `account_id`.
+**mode:** `ListPaymentsRequestMode?` — Which sales to list. `account_sales` returns sales for the accounts the caller can read, and with `user_id=me` the user's own purchases too. `user_sales` returns only sales the signed-in user received personally, outside any account; it requires the user's own Whop login session and cannot be combined with `account_id`.
     
 </dd>
 </dl>
@@ -32927,7 +32133,7 @@ try await main()
 <dl>
 <dd>
 
-**accountId:** `String?` — Only payments charged by this account, prefixed `biz_`.
+**accountId:** `String?` — Only payments charged by this account, prefixed `biz_`. With `user_id=me`, an account whose payments you cannot read lists only your own purchases from it.
     
 </dd>
 </dl>
@@ -32943,7 +32149,7 @@ try await main()
 <dl>
 <dd>
 
-**trackingStatus:** `ListPaymentsRequestTrackingStatus?` — Only payments whose most recently attached kept shipment is in this tracking state. `missing_tracking` selects paid payments with a captured shipping address and no kept shipment, excluding fully refunded payments. `needs_tracking` selects payments with an open pre-shipment funds hold and no kept shipment. Shipment states do not imply a payment or refund state. Requires `shipment:basic:read` as well as `payment:basic:read`; user-wide lists include only accounts readable under both scopes. Only supported with `mode=account_sales`.
+**trackingStatus:** `ListPaymentsRequestTrackingStatus?` — Only payments whose most recently attached kept shipment is in this tracking state. `missing_tracking` selects paid payments with a captured shipping address and no kept shipment, excluding fully refunded payments. `needs_tracking` selects payments with an open pre-shipment funds hold and no kept shipment. Shipment states do not imply a payment or refund state. Requires `shipment:basic:read` as well as `payment:basic:read`; user-wide lists include only accounts readable under both scopes, and none of the user's purchases. Only supported with `mode=account_sales`.
     
 </dd>
 </dl>
@@ -32967,7 +32173,7 @@ try await main()
 <dl>
 <dd>
 
-**userId:** `String?` — Only payments made by this buyer, prefixed `user_`. This filters sales the caller can read, so `me` is not accepted; list the caller's own purchases with `GET /memberships?user_id=me`.
+**userId:** `String?` — Only payments made by this buyer, prefixed `user_`. `me` is the signed-in user and needs a user credential: a whop.com session, an OAuth token or a user-scoped token. It lists the user's own payments: their purchases from any account, and their payments on accounts they read as the seller.
     
 </dd>
 </dl>
@@ -33047,7 +32253,7 @@ try await main()
 <dl>
 <dd>
 
-**substatuses:** `[ListPaymentsRequestSubstatusesItem]?` — Only payments whose `substatus` is any of these. Repeat the parameter to pass several. `incomplete` also matches payments that report `incomplete` because no finer status was recorded.
+**substatuses:** `[ListPaymentsRequestSubstatusesItem]?` — Only payments whose `substatus` is any of these. Repeat the parameter to pass several. `incomplete` also matches payments that report `incomplete` because no finer status was recorded. A purchase Whop's risk checks blocked reports `failed`, so `failed` matches it and `blocked` does not.
     
 </dd>
 </dl>
@@ -33167,7 +32373,7 @@ try await main()
 <dl>
 <dd>
 
-**order:** `ListPaymentsRequestOrder?` — The field to sort by. `amount` sorts by the amount charged, in the currency it was charged in.
+**order:** `ListPaymentsRequestOrder?` — The field to sort by. `amount` sorts by the amount charged, in the currency it was charged in. `status`, `product`, `plan` (initial price, no currency) and `method` are a 400 unless the list is filtered to 50,000 payments or fewer.
     
 </dd>
 </dl>
@@ -33575,7 +32781,7 @@ try await main()
 <dl>
 <dd>
 
-Returns one payment, including every purchased line item with its quantity and subtotal. Related records are ids — resolve a variant, membership, member or shipment on its own endpoint, and list this payment's refunds, disputes or Resolution Center cases with `?payment_id=`.
+Returns one payment, including every purchased line item with its quantity and subtotal. Related records are ids — resolve a variant, membership, member or shipment on its own endpoint, and list this payment's refunds, disputes or Resolution Center cases with `?payment_id=`. A buyer can retrieve their own payment with a user credential; it leaves out the account's side of the payment, as the list does.
 </dd>
 </dl>
 </dd>
@@ -33722,7 +32928,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.payments.<a href="/Sources/Resources/Payments/PaymentsClient.swift">capture</a>(id: String, requestOptions: RequestOptions?) -> PaymentStatus</code></summary>
+<details><summary><code>client.payments.<a href="/Sources/Resources/Payments/PaymentsClient.swift">capture</a>(id: String, request: Requests.CapturePaymentsRequest, requestOptions: RequestOptions?) -> PaymentStatus</code></summary>
 <dl>
 <dd>
 
@@ -33734,7 +32940,7 @@ try await main()
 <dl>
 <dd>
 
-Captures the full amount of a card payment created with `capture: false`. The payment must still be in `requires_capture` before `capture_expires_at`. Partial capture, multiple captures, capturing more than the authorized amount, and tips are not supported.
+Captures a card payment created with `capture: false` for its `total`. The payment must still be in `requires_capture` before `capture_expires_at`. An in-person payment's total can move away from its authorized amount when its line items change after the card was authorized. Above it, Whop captures the difference where Stripe allows it for the merchant's category, and otherwise raises the authorization first, which the card can decline. Capturing more or less than the authorized amount is off by default. Contact Whop support to turn it on for your account. Multiple captures are not supported.
 </dd>
 </dl>
 </dd>
@@ -33758,7 +32964,10 @@ private func main() async throws {
         token: "<token>"
     )
 
-    _ = try await client.payments.capture(id: "id")
+    _ = try await client.payments.capture(
+        id: "id",
+        request: .init()
+    )
 }
 
 try await main()
@@ -33777,6 +32986,14 @@ try await main()
 <dd>
 
 **id:** `String` — The unique identifier of the payment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.CapturePaymentsRequest` 
     
 </dd>
 </dl>
@@ -35793,7 +35010,7 @@ try await main()
 </details>
 
 ## Plans
-<details><summary><code>client.plans.<a href="/Sources/Resources/Plans/PlansClient.swift">list</a>(accountId: String?, direction: ListPlansRequestDirection?, order: ListPlansRequestOrder?, releaseMethods: [String]?, visibilities: [String]?, billingTypes: [String]?, productIds: [String]?, createdBefore: String?, createdAfter: String?, first: Int?, after: String?, last: Int?, before: String?, requestOptions: RequestOptions?) -> ListPlansResponse</code></summary>
+<details><summary><code>client.plans.<a href="/Sources/Resources/Plans/PlansClient.swift">list</a>(accountId: String?, direction: ListPlansRequestDirection?, order: ListPlansRequestOrder?, releaseMethods: [String]?, visibilities: [String]?, billingTypes: [String]?, productIds: [String]?, sku: String?, createdBefore: String?, createdAfter: String?, first: Int?, after: String?, last: Int?, before: String?, requestOptions: RequestOptions?) -> ListPlansResponse</code></summary>
 <dl>
 <dd>
 
@@ -35896,6 +35113,14 @@ try await main()
 <dd>
 
 **productIds:** `[String]?` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sku:** `String?` 
     
 </dd>
 </dl>
@@ -38106,6 +37331,450 @@ try await main()
 </dl>
 </details>
 
+## Recommended Actions
+<details><summary><code>client.recommendedActions.<a href="/Sources/Resources/RecommendedActions/RecommendedActionsClient.swift">list</a>(accountId: String?, statuses: [ListRecommendedActionsRequestStatusesItem]?, order: ListRecommendedActionsRequestOrder?, direction: ListRecommendedActionsRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, requestOptions: RequestOptions?) -> ListRecommendedActionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the actions Whop recommends for accounts with Economic Intelligence, newest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.recommendedActions.list()
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**accountId:** `String?` — Only this account's actions, prefixed `biz_`. Without it, a user gets the actions of every account they can read that has Economic Intelligence. An account credential gets its own account.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**statuses:** `[ListRecommendedActionsRequestStatusesItem]?` — Only actions in any of these statuses. Repeat the parameter to pass several.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**order:** `ListRecommendedActionsRequestOrder?` — Field to sort by. With `lift`, the list holds only the actions whose experiment has a result.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**direction:** `ListRecommendedActionsRequestDirection?` — Sort direction.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first:** `Int?` — Number of results to return from the start of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**after:** `String?` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**last:** `Int?` — Number of results to return from the end of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**before:** `String?` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.recommendedActions.<a href="/Sources/Resources/RecommendedActions/RecommendedActionsClient.swift">retrieve</a>(id: String, requestOptions: RequestOptions?) -> RecommendedAction</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieves one recommended action.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.recommendedActions.retrieve(id: "reca_xxxxxxxxxxxxx")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Recommended action ID, prefixed `reca_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.recommendedActions.<a href="/Sources/Resources/RecommendedActions/RecommendedActionsClient.swift">update</a>(id: String, request: Requests.UpdateRecommendedActionsRequest, requestOptions: RequestOptions?) -> RecommendedAction</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Edits the arguments of a `ready` action's steps before it runs. Send the action's `workflow` back with one entry for each step, in the same order. An entry with `arguments` replaces that step's arguments. An entry without them leaves the step as it is. Only `arguments` can change. Other step fields can be sent back only with the values the action has. Changing the `kind` of the `createExperiment` step rewrites the steps around it: `beforeafter` publishes the change before measuring it, and `experiment` tests it on a share of visitors.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.recommendedActions.update(
+        id: "reca_xxxxxxxxxxxxx",
+        request: .init(workflow: UpdateRecommendedActionsRequestWorkflow(
+            steps: [
+                UpdateRecommendedActionsRequestWorkflowStepsItem(
+
+                )
+            ]
+        ))
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Recommended action ID, prefixed `reca_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.UpdateRecommendedActionsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.recommendedActions.<a href="/Sources/Resources/RecommendedActions/RecommendedActionsClient.swift">dismiss</a>(id: String, requestOptions: RequestOptions?) -> RecommendedAction</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Dismisses a `ready` or `preparing` action, so it does not run.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.recommendedActions.dismiss(id: "reca_xxxxxxxxxxxxx")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Recommended action ID, prefixed `reca_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.recommendedActions.<a href="/Sources/Resources/RecommendedActions/RecommendedActionsClient.swift">execute</a>(id: String, requestOptions: RequestOptions?) -> RecommendedAction</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Runs a `ready` action. The caller must be a user. The caller must also have every scope that the operations in the action's `workflow` steps need. Each step is sent in order, as the caller. The response returns when the run starts. Retrieve the action to follow the `status` of each step.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.recommendedActions.execute(id: "reca_xxxxxxxxxxxxx")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Recommended action ID, prefixed `reca_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Refunds
 <details><summary><code>client.refunds.<a href="/Sources/Resources/Refunds/RefundsClient.swift">list</a>(accountId: String?, paymentId: String?, userId: String?, createdBefore: Date?, createdAfter: Date?, order: ListRefundsRequestOrder?, direction: ListRefundsRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, requestOptions: RequestOptions?) -> ListRefundsResponse</code></summary>
 <dl>
@@ -38336,7 +38005,7 @@ try await main()
 </details>
 
 ## Resolution Center Cases
-<details><summary><code>client.resolutionCenterCases.<a href="/Sources/Resources/ResolutionCenterCases/ResolutionCenterCasesClient.swift">list</a>(accountId: String?, userId: String?, first: Int?, after: String?, last: Int?, before: String?, order: ListResolutionCenterCasesRequestOrder?, direction: ListResolutionCenterCasesRequestDirection?, status: [ListResolutionCenterCasesRequestStatusItem]?, reason: [ListResolutionCenterCasesRequestReasonItem]?, outcome: [ListResolutionCenterCasesRequestOutcomeItem]?, createdBefore: String?, createdAfter: String?, requestOptions: RequestOptions?) -> ListResolutionCenterCasesResponse</code></summary>
+<details><summary><code>client.resolutionCenterCases.<a href="/Sources/Resources/ResolutionCenterCases/ResolutionCenterCasesClient.swift">list</a>(accountId: String?, userId: String?, first: Int?, after: String?, last: Int?, before: String?, order: ListResolutionCenterCasesRequestOrder?, direction: ListResolutionCenterCasesRequestDirection?, status: [ListResolutionCenterCasesRequestStatusItem]?, reason: [ListResolutionCenterCasesRequestReasonItem]?, outcome: [ListResolutionCenterCasesRequestOutcomeItem]?, createdBefore: String?, createdAfter: String?, productIds: [String]?, paymentId: [String]?, paymentMethods: [ListResolutionCenterCasesRequestPaymentMethodsItem]?, query: String?, requestOptions: RequestOptions?) -> ListResolutionCenterCasesResponse</code></summary>
 <dl>
 <dd>
 
@@ -38348,7 +38017,7 @@ try await main()
 <dl>
 <dd>
 
-Lists resolution center cases. Without `account_id` you get every case you can read — the ones you opened as a buyer and every account you are a team member of; the filters narrow that list.
+Lists resolution center cases. Without `account_id` you get every case you can read: cases you opened as a buyer, and cases on accounts where you are on the team. The filters narrow that list.
 </dd>
 </dl>
 </dd>
@@ -38372,7 +38041,14 @@ private func main() async throws {
         token: "<token>"
     )
 
-    _ = try await client.resolutionCenterCases.list()
+    _ = try await client.resolutionCenterCases.list(
+        productIds: [
+            "prod_xxxxxxxxxxxxx"
+        ],
+        paymentId: [
+            "pay_xxxxxxxxxxxxxx"
+        ]
+    )
 }
 
 try await main()
@@ -38398,7 +38074,7 @@ try await main()
 <dl>
 <dd>
 
-**userId:** `String?` — Only cases opened by this customer — a `user_` tag, or `me` for the calling user. It narrows what you can already read, so `me` lists the cases you opened without the ones on accounts you are a team member of.
+**userId:** `String?` — Only cases opened by this customer: a `user_` tag, or `me` for the calling user. It narrows what you can already read, so `me` lists the cases you opened without the ones on accounts you are a team member of.
     
 </dd>
 </dl>
@@ -38454,7 +38130,7 @@ try await main()
 <dl>
 <dd>
 
-**status:** `[ListResolutionCenterCasesRequestStatusItem]?` — Only cases in these statuses. Repeat the parameter to pass several — one paginated list covers all of them.
+**status:** `[ListResolutionCenterCasesRequestStatusItem]?` — Only cases in these statuses. Repeat the parameter to pass several. One paginated list covers all of them.
     
 </dd>
 </dl>
@@ -38494,6 +38170,38 @@ try await main()
 <dl>
 <dd>
 
+**productIds:** `[String]?` — Only cases about a payment for these products, each prefixed `prod_`. A case matches when any item on its payment is one of them. Repeat the parameter to pass several.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**paymentId:** `[String]?` — Only cases opened on these payments, each prefixed `pay_`. Repeat the parameter to pass several.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**paymentMethods:** `[ListResolutionCenterCasesRequestPaymentMethodsItem]?` — Only cases about a payment made with one of these methods. Takes card brands such as `amex`, wallets such as `apple_pay`, and types such as `paypal`. Repeat the parameter to pass several.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**query:** `String?` — Search cases by case ID, payment ID, user ID, membership ID, user email, name, or username. Email search requires the member:email:read permission.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
     
 </dd>
@@ -38518,7 +38226,7 @@ try await main()
 <dl>
 <dd>
 
-Opens a case, as the customer, against one of your own payments. Provide the payment (`receipt_id`), the `reason`, and a `message`.
+Opens a case, as the customer, against one of your own payments. Provide the payment (`receipt_id`), the `reason`, and a `message`. Send `answers` to record the customer's answers to the questions for that reason.
 </dd>
 </dl>
 </dd>
@@ -38584,7 +38292,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.resolutionCenterCases.<a href="/Sources/Resources/ResolutionCenterCases/ResolutionCenterCasesClient.swift">summary</a>(groups: [SummaryResolutionCenterCasesRequestGroupsItem]?, accountId: String?, userId: String?, status: [SummaryResolutionCenterCasesRequestStatusItem]?, reason: [SummaryResolutionCenterCasesRequestReasonItem]?, outcome: [SummaryResolutionCenterCasesRequestOutcomeItem]?, createdBefore: String?, createdAfter: String?, requestOptions: RequestOptions?) -> SummaryResolutionCenterCasesResponse</code></summary>
+<details><summary><code>client.resolutionCenterCases.<a href="/Sources/Resources/ResolutionCenterCases/ResolutionCenterCasesClient.swift">summary</a>(groups: [SummaryResolutionCenterCasesRequestGroupsItem]?, accountId: String?, userId: String?, status: [SummaryResolutionCenterCasesRequestStatusItem]?, reason: [SummaryResolutionCenterCasesRequestReasonItem]?, outcome: [SummaryResolutionCenterCasesRequestOutcomeItem]?, createdBefore: String?, createdAfter: String?, productIds: [String]?, paymentId: [String]?, paymentMethods: [SummaryResolutionCenterCasesRequestPaymentMethodsItem]?, query: String?, requestOptions: RequestOptions?) -> SummaryResolutionCenterCasesResponse</code></summary>
 <dl>
 <dd>
 
@@ -38620,7 +38328,14 @@ private func main() async throws {
         token: "<token>"
     )
 
-    _ = try await client.resolutionCenterCases.summary()
+    _ = try await client.resolutionCenterCases.summary(
+        productIds: [
+            "prod_xxxxxxxxxxxxx"
+        ],
+        paymentId: [
+            "pay_xxxxxxxxxxxxxx"
+        ]
+    )
 }
 
 try await main()
@@ -38654,7 +38369,7 @@ try await main()
 <dl>
 <dd>
 
-**userId:** `String?` — Only cases opened by this customer — a `user_` tag, or `me` for the calling user.
+**userId:** `String?` — Only cases opened by this customer: a `user_` tag, or `me` for the calling user.
     
 </dd>
 </dl>
@@ -38695,6 +38410,38 @@ try await main()
 <dd>
 
 **createdAfter:** `String?` — Only count cases created after this ISO 8601 timestamp.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**productIds:** `[String]?` — Only count cases about a payment for these products, each prefixed `prod_`. Repeat the parameter to pass several.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**paymentId:** `[String]?` — Only count cases opened on these payments, each prefixed `pay_`. Repeat the parameter to pass several.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**paymentMethods:** `[SummaryResolutionCenterCasesRequestPaymentMethodsItem]?` — Only count cases about a payment paid with any of these methods. Repeat the parameter to pass several.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**query:** `String?` — Only count cases that match this search, as on the list.
     
 </dd>
 </dl>
@@ -39319,7 +39066,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.resolutionCenterCases.<a href="/Sources/Resources/ResolutionCenterCases/ResolutionCenterCasesClient.swift">withdraw</a>(id: String, requestOptions: RequestOptions?) -> ResolutionCenterCase</code></summary>
+<details><summary><code>client.resolutionCenterCases.<a href="/Sources/Resources/ResolutionCenterCases/ResolutionCenterCasesClient.swift">withdraw</a>(id: String, request: Requests.WithdrawResolutionCenterCasesRequest, requestOptions: RequestOptions?) -> ResolutionCenterCase</code></summary>
 <dl>
 <dd>
 
@@ -39355,7 +39102,10 @@ private func main() async throws {
         token: "<token>"
     )
 
-    _ = try await client.resolutionCenterCases.withdraw(id: "id")
+    _ = try await client.resolutionCenterCases.withdraw(
+        id: "id",
+        request: .init()
+    )
 }
 
 try await main()
@@ -39374,6 +39124,14 @@ try await main()
 <dd>
 
 **id:** `String` — The resolution center case ID (`reso_` tag).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.WithdrawResolutionCenterCasesRequest` 
     
 </dd>
 </dl>
@@ -39886,13 +39644,13 @@ try await main()
 <dl>
 <dd>
 
-Searches one account's records in one call. `account` rows are `account_id` itself and, when you send `include_subaccounts`, its subaccounts; every other row belongs to one of those accounts.
+Searches one account's records in one call. `account` rows include the account in `account_id`. Use `include_subaccounts` to include its subaccounts. Every other row belongs to one of those accounts.
 
-Each `object` needs its own read permission on the record's account, and rows you can't read are left out without an error: `account` (`biz_`, `company:basic:read`), `member` (`mber_`, `member:basic:read`), `membership` (`mem_`, `member:basic:read`), `payment` (`pay_`, `payment:basic:read`), `affiliate` (`aff_`, `affiliate:basic:read`), `review` (`rev_`, `company:basic:read`), `resolution_center_case` (`reso_`, `payment:resolution_center_case:read`) and `promo_code` (`promo_`, `promo_code:basic:read`). A query containing `@` also needs `member:email:read`, and a phone match `member:phone:read`. An invoice's number finds the invoice as its `payment`.
+Each `type` needs its own read permission on the record's account, and rows you can't read are left out without an error: `account` (`biz_`, `company:basic:read`), `member` (`mber_`, `member:basic:read`), `membership` (`mem_`, `member:basic:read`), `payment` (`pay_`, `payment:basic:read`), `affiliate` (`aff_`, `affiliate:basic:read`), `review` (`rev_`, `company:basic:read`), `resolution_center_case` (`reso_`, `payment:resolution_center_case:read`) and `promo_code` (`promo_`, `promo_code:basic:read`). A query containing `@` also needs `member:email:read`, and a phone match `member:phone:read`. An invoice's number finds the invoice as its `payment`.
 
-`query` is trimmed and has to be 2 to 250 characters; a full card number returns a `400`. `data` comes identifier matches first, such as a pasted ID, email address, card digits or invoice number, newest first within each kind of match. Every query of 3 or more characters is also ranked, and ranked rows follow, best match first. Each record appears once, and `match_reason` says why it matched. [Search](/api-reference/search/search) lists the query shapes and match reasons.
+`query` must be 2 to 250 characters after trimming. A full card number returns a `400`. `data` lists identifier matches first, such as an ID, email address, card digits or invoice number. Within each identifier match type, the newest records appear first. Queries of 3 or more characters also return ranked results after identifier matches, best match first. Each record appears once. `match_reason` explains why a record matched. [Search](/api-reference/search/search) lists the query shapes and match reasons.
 
-`first` caps the rows, 20 by default and up to 100. There is no cursor yet, so the response is a single page. Search ranks; to filter one resource or page through every match, use its list endpoint, such as `GET /payments?query=`.
+`first` limits the response to 20 rows by default and up to 100. Search returns a single page. To filter one resource or page through every match, use its list endpoint, such as `GET /payments?query=`.
 </dd>
 </dl>
 </dd>
@@ -40992,7 +40750,7 @@ try await main()
 <dl>
 <dd>
 
-**platform:** `ListSocialAccountsRequestPlatform?` — Only return external accounts for the platform that is specified. An `aimerce` account is returned only with this filter, which requires the `company:manage_checkout` scope instead of `social_account:read`.
+**platform:** `ListSocialAccountsRequestPlatform?` — Only return external accounts for the platform that is specified. An `aimerce` account is returned only with this filter, which requires the `company:manage_checkout` scope instead of `social_account:read`. A `stripe` account is also returned only with this filter, which requires the `payout:account:update` scope.
     
 </dd>
 </dl>
@@ -41120,9 +40878,9 @@ private func main() async throws {
         token: "<token>"
     )
 
-    _ = try await client.socialAccounts.create(request: CreateSocialAccountsRequestBody.facebook(
-        CreateSocialAccountsRequestBodyFacebook(
-
+    _ = try await client.socialAccounts.create(request: CreateSocialAccountsRequestBody.aimerce(
+        CreateAimerceExternalAccount(
+            apiKey: "api_key"
         )
     ))
 }
@@ -41341,7 +41099,7 @@ try await main()
 <dl>
 <dd>
 
-Deprecated compatibility endpoint. Refresh external accounts with `POST /external_accounts/{id}/refresh` instead.
+Deprecated compatibility endpoint. Returns the social account unchanged.
 </dd>
 </dl>
 </dd>
@@ -41481,7 +41239,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.stats.<a href="/Sources/Resources/Stats/StatsClient.swift">retrieve</a>(metric: String, accountId: String?, userId: String?, from: String, to: String, interval: RetrieveStatsRequestInterval?, breakdownBy: String?, convertTo: String?, currency: String?, timeZone: String?, paymentMethod: String?, cardNetwork: String?, disputeReason: String?, source: String?, hostname: String?, page: String?, deviceType: String?, countryCode: String?, eventName: String?, eventType: RetrieveStatsRequestEventType?, customName: String?, segment: String?, category: String?, merchant: String?, feeType: String?, product: String?, status: String?, accessLevel: String?, mostRecentAction: String?, referredUserId: String?, adCampaignIds: [String]?, adGroupIds: [String]?, adIds: [String]?, snapshotWindow: RetrieveStatsRequestSnapshotWindow?, event: String?, businessType: String?, industryType: String?, productCategory: String?, accountCountry: String?, issuer: String?, webhookId: String?, conversionWindow: String?, matureOnly: Bool?, steps: RetrieveStatsRequestSteps?, compareTo: String?, confidenceLevel: Double?, contactable: Bool?, hasPurchased: Bool?, firstSeenAfter: Date?, firstSeenBefore: Date?, lastSeenAfter: Date?, lastSeenBefore: Date?, firstSeenWithinDays: Int?, lastSeenWithinDays: Int?, known: Bool?, hasEmail: Bool?, hasPhone: Bool?, ltvGt: Double?, ltvGte: Double?, ltvLt: Double?, ltvLte: Double?, aovGt: Double?, aovGte: Double?, aovLt: Double?, aovLte: Double?, purchaseCountGt: Double?, purchaseCountGte: Double?, purchaseCountLt: Double?, purchaseCountLte: Double?, eventCountGt: Double?, eventCountGte: Double?, eventCountLt: Double?, eventCountLte: Double?, referringAccountId: String?, teamLeadId: String?, activity: RetrieveStatsRequestActivity?, breakdownLimit: Int?, requestOptions: RequestOptions?) -> RetrieveStatsResponse</code></summary>
+<details><summary><code>client.stats.<a href="/Sources/Resources/Stats/StatsClient.swift">retrieve</a>(metric: String, accountId: String?, userId: String?, from: String, to: String, interval: RetrieveStatsRequestInterval?, breakdownBy: String?, convertTo: String?, currency: String?, timeZone: String?, paymentMethod: String?, cardNetwork: String?, disputeReason: String?, source: String?, hostname: String?, page: String?, deviceType: String?, countryCode: String?, eventName: String?, eventType: RetrieveStatsRequestEventType?, customName: String?, segment: String?, category: String?, merchant: String?, feeType: String?, product: String?, status: String?, accessLevel: String?, mostRecentAction: String?, referredUserId: String?, adCampaignIds: [String]?, adGroupIds: [String]?, adIds: [String]?, snapshotWindow: RetrieveStatsRequestSnapshotWindow?, event: String?, businessType: String?, industryType: String?, productCategory: String?, accountCountry: String?, issuer: String?, webhookId: String?, conversionWindow: String?, matureOnly: Bool?, steps: RetrieveStatsRequestSteps?, compareTo: String?, confidenceLevel: Double?, contactable: Bool?, hasPurchased: Bool?, firstSeenAfter: Date?, firstSeenBefore: Date?, lastSeenAfter: Date?, lastSeenBefore: Date?, firstSeenWithinDays: Int?, lastSeenWithinDays: Int?, known: Bool?, hasEmail: Bool?, hasPhone: Bool?, ltvGt: Double?, ltvGte: Double?, ltvLt: Double?, ltvLte: Double?, aovGt: Double?, aovGte: Double?, aovLt: Double?, aovLte: Double?, purchaseCountGt: Double?, purchaseCountGte: Double?, purchaseCountLt: Double?, purchaseCountLte: Double?, eventCountGt: Double?, eventCountGte: Double?, eventCountLt: Double?, eventCountLte: Double?, referringAccountId: String?, teamLeadId: String?, activity: RetrieveStatsRequestActivity?, breakdownLimit: Int?, mode: RetrieveStatsRequestMode?, accountIds: [String]?, runnerIds: [String]?, requestOptions: RequestOptions?) -> RetrieveStatsResponse</code></summary>
 <dl>
 <dd>
 
@@ -41529,6 +41287,12 @@ private func main() async throws {
         ],
         adIds: [
             "ad_xxxxxxxxxxxxxx"
+        ],
+        accountIds: [
+            "biz_xxxxxxxxxxxxxx"
+        ],
+        runnerIds: [
+            "user_xxxxxxxxxxxxxx"
         ]
     )
 }
@@ -41844,7 +41608,7 @@ try await main()
 <dl>
 <dd>
 
-**productCategory:** `String?` — Filter to one product category, for example `algo_trading_course`. Pair with `breakdown_by=product_category` to split by product category. Available on metrics that list `product_category`.
+**productCategory:** `String?` — Filter to one product category, for example `algo_trading_program`. Pair with `breakdown_by=product_category` to split by product category. Available on metrics that list `product_category`.
     
 </dd>
 </dl>
@@ -41900,7 +41664,7 @@ try await main()
 <dl>
 <dd>
 
-**compareTo:** `String?` — Funnel only. The breakdown value to use as baseline for whole-window final conversion. Requires breakdown_by and mature_only=true; defaults confidence_level to 0.95.
+**compareTo:** `String?` — Funnel only. The breakdown value to use as baseline for whole-window final conversion. Requires breakdown_by and mature_only=true. Defaults confidence_level to 0.95. Also returns all_entrant_totals, which include entrants whose conversion window has not elapsed yet. Comparisons are left out until the baseline has mature entrants.
     
 </dd>
 </dl>
@@ -42156,7 +41920,31 @@ try await main()
 <dl>
 <dd>
 
-**breakdownLimit:** `Int?` — With a single breakdown_by, keep the groups with the highest whole-range values, up to this many, and fold every other group into one entry named other. A rate or an average ranks its groups by the deals it divides by. The other entry is measured from the underlying rows, so a distinct count or a rate stays exact rather than being added up from groups. Available on partner metrics only.
+**breakdownLimit:** `Int?` — With a single breakdown_by, keep this many groups with the highest whole-range values. Every other group folds into one entry named other. A rate or an average ranks its groups by the deals it divides by. The other entry is measured from the underlying rows, so a distinct count or a rate stays exact rather than being added up from groups.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mode:** `RetrieveStatsRequestMode?` — Whose figures the metric reads, one of the modes the metric lists. `global` reads all of Whop and takes no account_id. `public` reads the figures of Whop that are shown in public, and takes no account_id. Without it, the metric reads the account or user named.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**accountIds:** `[String]?` — Business ids (biz_...) to scope the series to. The series sums their figures. On a metric that lists account as a breakdown, it replaces account_id and takes at most 50 ids. On such a metric, breakdown_by=account returns an entry for each id. Available on metrics that list account_ids. With a mode other than `owner`, `global` and `public`, it is used with account_id. It keeps only these accounts inside the mode. An account that is not inside the mode adds nothing. It cannot be combined with `global` or `public`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**runnerIds:** `[String]?` — Runner user ids (user_...) to scope the series to; the series sums the figures of the campaigns they hold. Available on metrics that list runner_ids.
     
 </dd>
 </dl>
@@ -42176,8 +41964,8 @@ try await main()
 </dl>
 </details>
 
-## SupportChannels
-<details><summary><code>client.supportChannels.<a href="/Sources/Resources/SupportChannels/SupportChannelsClient.swift">list</a>(after: String?, before: String?, first: Int?, last: Int?, view: SupportChannelView?, open: Bool?, customerUserId: String?, customerUserIds: [String]?, participated: Bool?, includeLastMessage: Bool?, includeParticipated: Bool?, direction: Direction?, order: MessageChannelOrder?, accountId: String?, requestOptions: RequestOptions?) -> ListSupportChannelsResponse</code></summary>
+## SuspensionAppeals
+<details><summary><code>client.suspensionAppeals.<a href="/Sources/Resources/SuspensionAppeals/SuspensionAppealsClient.swift">create</a>(request: Requests.CreateSuspensionAppealsRequest, requestOptions: RequestOptions?) -> SuspensionAppeal</code></summary>
 <dl>
 <dd>
 
@@ -42189,10 +41977,7 @@ try await main()
 <dl>
 <dd>
 
-Lists support channels between an account's team and its customers, most recently active first by default. Pass `open=true` to find channels awaiting a support response.
-
-Required permissions:
- - `support_chat:read`
+Submits an appeal for one direct subaccount using a platform account API key with company:suspend_child. First retrieve the appeal context and copy its account IDs and suspension timestamps into the submission. Submitting accepts the declaration returned by the context. Provide written business answers or a private video uploaded through POST /files with the same platform account. Supporting files must also be private and uploaded by that platform. One appeal is accepted per suspension. Submission does not reinstate the account. Use Idempotency-Key to safely retry, and retrieve the context to check the decision.
 </dd>
 </dl>
 </dd>
@@ -42216,11 +42001,14 @@ private func main() async throws {
         token: "<token>"
     )
 
-    _ = try await client.supportChannels.list(
-        first: 42,
-        last: 42,
-        accountId: "biz_xxxxxxxxxxxxxx"
-    )
+    _ = try await client.suspensionAppeals.create(request: .init(suspensionAppealSubmission: CreateSuspensionAppealsRequestSuspensionAppealSubmission(
+        accounts: [
+            CreateSuspensionAppealsRequestSuspensionAppealSubmissionAccountsItem(
+                id: "biz_xxxxxxxxxxxxxx",
+                suspendedAt: "2026-01-01T12:00:00.000Z"
+            )
+        ]
+    )))
 }
 
 try await main()
@@ -42238,111 +42026,7 @@ try await main()
 <dl>
 <dd>
 
-**after:** `String?` — Returns the elements in the list that come after the specified cursor.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**before:** `String?` — Returns the elements in the list that come before the specified cursor.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**first:** `Int?` — Returns the first _n_ elements from the list.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**last:** `Int?` — Returns the last _n_ elements from the list.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**view:** `SupportChannelView?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**open:** `Bool?` — Whether to filter by open or resolved support channels. Set to true to only return channels awaiting a response, or false for resolved channels.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**customerUserId:** `String?` — Only return support channels opened by this customer.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**customerUserIds:** `[String]?` — Only return support channels opened by any of these customers. Maximum 100 IDs per request.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**participated:** `Bool?` — Set to true to only return channels the authenticated user has joined as a participant. Requires a user.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**includeLastMessage:** `Bool?` — Set to true to return `last_message` and `unread` on each channel. Both are `null` otherwise, which keeps large lists fast.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**includeParticipated:** `Bool?` — Set to true to return `participated` on each channel. It is `null` otherwise, which keeps large lists fast.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**direction:** `Direction?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**order:** `MessageChannelOrder?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**accountId:** `String?` — The unique identifier of the company to list support channels for. Includes channels of child companies. When omitted, returns support channels across all companies the user has access to.
+**request:** `Requests.CreateSuspensionAppealsRequest` 
     
 </dd>
 </dl>
@@ -42362,7 +42046,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.supportChannels.<a href="/Sources/Resources/SupportChannels/SupportChannelsClient.swift">create</a>(request: Requests.CreateSupportChannelsRequest, requestOptions: RequestOptions?) -> SupportChannel</code></summary>
+<details><summary><code>client.suspensionAppeals.<a href="/Sources/Resources/SuspensionAppeals/SuspensionAppealsClient.swift">context</a>(accountId: String?, requestOptions: RequestOptions?) -> SuspensionAppealContext</code></summary>
 <dl>
 <dd>
 
@@ -42374,10 +42058,7 @@ try await main()
 <dl>
 <dd>
 
-Opens a support channel between an account's team and a customer. Returns the existing channel if that customer already has one.
-
-Required permissions:
- - `support_chat:create`
+Returns appeal eligibility, the declaration accepted on submission, and optional fulfillment evidence requests for a direct subaccount. Requires a platform account API key with company:suspend_child and account_id. Only the requested subaccount is included. After submission, use this endpoint to read the appeal status and decision.
 </dd>
 </dl>
 </dd>
@@ -42401,10 +42082,7 @@ private func main() async throws {
         token: "<token>"
     )
 
-    _ = try await client.supportChannels.create(request: .init(
-        accountId: "biz_xxxxxxxxxxxxxx",
-        userId: "user_xxxxxxxxxxxxx"
-    ))
+    _ = try await client.suspensionAppeals.context()
 }
 
 try await main()
@@ -42422,84 +42100,7 @@ try await main()
 <dl>
 <dd>
 
-**request:** `Requests.CreateSupportChannelsRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.supportChannels.<a href="/Sources/Resources/SupportChannels/SupportChannelsClient.swift">retrieve</a>(id: String, requestOptions: RequestOptions?) -> SupportChannel</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieves the details of an existing support channel.
-
-Required permissions:
- - `support_chat:read`
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import WhopSDK
-
-private func main() async throws {
-    let client = Whop(
-        baseURL: "https://api.whop.com/api/v1",
-        token: "<token>"
-    )
-
-    _ = try await client.supportChannels.retrieve(id: "id")
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `String` — The unique identifier of the support channel to retrieve.
+**accountId:** `String?` — Direct subaccount ID, prefixed biz_. Required for platform API keys. Whop sessions may omit it for a personal appeal.
     
 </dd>
 </dl>
@@ -44015,7 +43616,7 @@ try await main()
 <dl>
 <dd>
 
-**originId:** `String` — The account sending the money: a company account ID (`biz_`), or a user ID (`user_`) for that user's own personal balance.
+**originId:** `String` — The account sending the money: an account ID (`biz_`), or a user ID (`user_`) for that user's own personal balance.
     
 </dd>
 </dl>
@@ -44023,7 +43624,7 @@ try await main()
 <dl>
 <dd>
 
-**query:** `String?` — Search anyone on Whop by name or username, plus your own accounts by name or ID. An exact business ID (`biz_`), user ID (`user_`), or username returns that recipient first; an ID or an `@username` returns only that recipient. Omit it to get the team around the balance, the people you follow, and your own accounts. The list is the same whether the balance belongs to a company or to you. Searching from a `biz_` origin additionally requires the member:basic:read scope. A credential scoped to a single company is the exception to the search itself: it only ever sees that company's own people. Complete email addresses return no matches. Search results are limited to 20 recipients.
+**query:** `String?` — Search anyone on Whop by name or username, plus your own accounts by name or ID. An exact account ID (`biz_`), user ID (`user_`), or username returns that recipient first. An ID or an `@username` returns only that recipient. Omit it to get the team around the balance, the people you follow, and your own accounts. The list is the same whether the balance belongs to an account or to you. Searching from a `biz_` origin additionally requires the member:basic:read scope. A credential scoped to a single account is the exception to the search itself: it only ever sees that account's own people. Complete email addresses return no matches. Search results are limited to 20 recipients.
     
 </dd>
 </dl>
@@ -44851,7 +44452,7 @@ try await main()
 </details>
 
 ## Variants
-<details><summary><code>client.variants.<a href="/Sources/Resources/Variants/VariantsClient.swift">list</a>(accountId: String?, direction: ListVariantsRequestDirection?, order: ListVariantsRequestOrder?, releaseMethods: [String]?, visibilities: [String]?, billingTypes: [String]?, productIds: [String]?, createdBefore: String?, createdAfter: String?, presentmentCurrency: Nullable&lt;String&gt;?, ipAddress: Nullable&lt;String&gt;?, presentmentCountry: Nullable&lt;String&gt;?, first: Int?, after: String?, last: Int?, before: String?, requestOptions: RequestOptions?) -> ListVariantsResponse</code></summary>
+<details><summary><code>client.variants.<a href="/Sources/Resources/Variants/VariantsClient.swift">list</a>(accountId: String?, direction: ListVariantsRequestDirection?, order: ListVariantsRequestOrder?, releaseMethods: [String]?, visibilities: [String]?, billingTypes: [String]?, productIds: [String]?, sku: String?, createdBefore: String?, createdAfter: String?, presentmentCurrency: Nullable&lt;String&gt;?, ipAddress: Nullable&lt;String&gt;?, presentmentCountry: Nullable&lt;String&gt;?, first: Int?, after: String?, last: Int?, before: String?, requestOptions: RequestOptions?) -> ListVariantsResponse</code></summary>
 <dl>
 <dd>
 
@@ -44900,6 +44501,7 @@ private func main() async throws {
         productIds: [
             "prod_xxxxxxxxxxxxxx"
         ],
+        sku: "TEE-LARGE-BLUE",
         presentmentCurrency: .value("auto"),
         ipAddress: .value("203.0.113.7"),
         presentmentCountry: .value("JP")
@@ -44970,6 +44572,14 @@ try await main()
 <dd>
 
 **productIds:** `[String]?` — Filter to only variants belonging to these product identifiers. When `account_id` is omitted, this is required and the response is publicly readable: only visible, non-invoice variants are returned.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sku:** `String?` — Filter to only variants with this stock keeping unit. The match is on the full value and is not case-sensitive.
     
 </dd>
 </dl>
@@ -45324,7 +44934,7 @@ try await main()
 <dl>
 <dd>
 
-Updates a variant's pricing, billing interval, visibility, stock, and other settings.
+Updates a variant's pricing, billing interval, visibility, stock, and other settings. While `unpaid_invoice_count` is above `0`, a change to the prices, billing period, trial, number of payments, currency or billing type returns a `400`.
 </dd>
 </dl>
 </dd>
@@ -45804,7 +45414,7 @@ try await main()
 <dl>
 <dd>
 
-Updates editable profile details or submits answers for items returned in `requested_information`. On a business verification still collecting details, company details, `documents`, and `owners` also go to the verification provider; call Create Verification again to send the business for review once everything is in. Under review, `registration_number`, `incorporation_date`, `place_of_incorporation`, and `documents` are refused. While the review waits on owners, owners can still be added, changed, or removed with `remove`; otherwise only an owner's missing documents can still be sent. Once a verification is `approved` its profile details are locked and can no longer be edited.
+Updates profile details or submits answers for items returned in `requested_information`. Approved verifications from a supported provider can update names, birth date, phone, country, address, business name, business structure, and tax IDs. The verification returns to review without creating a new verification. Owners, documents, and registration details remain locked after approval. Business verifications can update details, `documents`, and `owners` while still collecting information. Call Create Verification again after completing the details to send the business for review. During review, `registration_number`, `incorporation_date`, `place_of_incorporation`, and `documents` are refused. Owners can still be added, changed, or removed while the review waits on them. Otherwise, only missing owner documents can be sent.
 </dd>
 </dl>
 </dd>
@@ -45881,8 +45491,93 @@ try await main()
 </dl>
 </details>
 
+<details><summary><code>client.verifications.<a href="/Sources/Resources/Verifications/VerificationsClient.swift">generateDocumentUrl</a>(id: String, request: Requests.GenerateDocumentUrlVerificationsRequest, requestOptions: RequestOptions?) -> GenerateDocumentUrlVerificationsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Generates a short-lived link to download one image that a person sent for an individual verification. Ask for `front`, `back`, or `selfie`. The link always downloads the document that passed the check, whatever its type.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.verifications.generateDocumentUrl(
+        id: "id",
+        request: .init(document: .front)
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Verification profile ID, prefixed `idpf_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.GenerateDocumentUrlVerificationsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Waitlist Entries
-<details><summary><code>client.waitlistEntries.<a href="/Sources/Resources/WaitlistEntries/WaitlistEntriesClient.swift">list</a>(first: Int?, after: String?, last: Int?, before: String?, variantId: String?, accountId: String?, productId: String?, buyerAccountId: String?, status: ListWaitlistEntriesRequestStatus?, query: String?, createdBefore: String?, createdAfter: String?, order: ListWaitlistEntriesRequestOrder?, direction: ListWaitlistEntriesRequestDirection?, requestOptions: RequestOptions?) -> ListWaitlistEntriesResponse</code></summary>
+<details><summary><code>client.waitlistEntries.<a href="/Sources/Resources/WaitlistEntries/WaitlistEntriesClient.swift">list</a>(first: Int?, after: String?, last: Int?, before: String?, includeTotalCount: Bool?, variantId: String?, accountId: String?, productId: String?, productIds: [String]?, buyerAccountId: String?, status: ListWaitlistEntriesRequestStatus?, query: String?, createdBefore: Date?, createdAfter: Date?, order: ListWaitlistEntriesRequestOrder?, direction: ListWaitlistEntriesRequestDirection?, requestOptions: RequestOptions?) -> ListWaitlistEntriesResponse</code></summary>
 <dl>
 <dd>
 
@@ -45918,7 +45613,9 @@ private func main() async throws {
         token: "<token>"
     )
 
-    _ = try await client.waitlistEntries.list()
+    _ = try await client.waitlistEntries.list(productIds: [
+        "prod_xxxxxxxxxxxxx"
+    ])
 }
 
 try await main()
@@ -45968,6 +45665,14 @@ try await main()
 <dl>
 <dd>
 
+**includeTotalCount:** `Bool?` — Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **variantId:** `String?` — Only return signups for this variant, prefixed `plan_`.
     
 </dd>
@@ -45985,6 +45690,14 @@ try await main()
 <dd>
 
 **productId:** `String?` — Only return signups for variants on this product, prefixed `prod_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**productIds:** `[String]?` — Only return signups for variants on any of these products, prefixed `prod_`. Unknown IDs match nothing.
     
 </dd>
 </dl>
@@ -46016,7 +45729,7 @@ try await main()
 <dl>
 <dd>
 
-**createdBefore:** `String?` — Only return signups submitted at or before this ISO 8601 timestamp.
+**createdBefore:** `Date?` — Only return signups submitted at or before this ISO 8601 timestamp.
     
 </dd>
 </dl>
@@ -46024,7 +45737,7 @@ try await main()
 <dl>
 <dd>
 
-**createdAfter:** `String?` — Only return signups submitted at or after this ISO 8601 timestamp.
+**createdAfter:** `Date?` — Only return signups submitted at or after this ISO 8601 timestamp.
     
 </dd>
 </dl>
@@ -47339,6 +47052,81 @@ try await main()
 </dl>
 </details>
 
+## Accounts AffiliateProgram
+<details><summary><code>client.accounts.affiliateProgram.<a href="/Sources/Resources/Accounts/AffiliateProgram/AffiliateProgramClient.swift">retrieve</a>(accountId: String, requestOptions: RequestOptions?) -> AccountAffiliateProgram</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieves the account's affiliate program. It holds the instructions for its affiliates, its affiliate application and the product it features for affiliates. This endpoint needs no authentication. To change the program, update the `affiliate_program` key of the account's preferences. To turn affiliates on or off, set `global_affiliate_status` and `member_affiliate_status` on each product.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.accounts.affiliateProgram.retrieve(accountId: "account_id")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**accountId:** `String` — The account ID, prefixed `biz_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Accounts CustomerTracking
 <details><summary><code>client.accounts.customerTracking.<a href="/Sources/Resources/Accounts/CustomerTracking/CustomerTrackingClient.swift">retrieve</a>(accountId: String, requestOptions: RequestOptions?) -> AccountCustomerTracking</code></summary>
 <dl>
@@ -47776,15 +47564,17 @@ try await main()
 <dl>
 <dd>
 
-Updates the account's preferences. Each top-level key in the body replaces its stored value as a whole. Keys left out keep their current values.
+Updates the account's preferences. Keys left out keep their current values. In `affiliate_program` and `ads_triple_whale_integration`, only the fields you send change. `customer_tracking`, `card_surcharge` and `ads_payment_methods` replace their stored value as a whole.
 
 The required scope depends on which preferences you update.
 
 - `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`.
-- `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`.
+- `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`, `merchant_of_record`.
+- `payment:manage`: `off_session_payment_rules`.
 - `payment:dispute`: `dispute_fighter_enabled`.
-- `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `subaccount_notifications`, `subaccount_team_view_only`.
+- `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.
 - `company:manage_checkout`: `feedback_options`, `customer_tracking`.
+- `affiliate:update`: `affiliate_program`.
 
 To update keys under more than one scope, the API key needs all of those scopes.
 </dd>
@@ -49314,6 +49104,91 @@ try await main()
 </dl>
 </details>
 
+<details><summary><code>client.members.notes.<a href="/Sources/Resources/Members/Notes/NotesClient.swift">delete</a>(memberId: String, id: String, requestOptions: RequestOptions?) -> DeleteNotesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a note from a member, whoever wrote it. A deleted note's ID returns a `404`. Deleting can't be undone.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.members.notes.delete(
+        memberId: "member_id",
+        id: "id"
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**memberId:** `String` — The member the note is about, prefixed `mber_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**id:** `String` — The ID of the note to delete, prefixed `note_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Notifications Topics
 <details><summary><code>client.notifications.topics.<a href="/Sources/Resources/Notifications/Topics/TopicsClient.swift">list</a>(topicType: ListTopicsRequestTopicType?, first: Int?, after: String?, requestOptions: RequestOptions?) -> ListTopicsResponse</code></summary>
 <dl>
@@ -49406,7 +49281,7 @@ try await main()
 </details>
 
 ## Partners Businesses
-<details><summary><code>client.partners.businesses.<a href="/Sources/Resources/Partners/Businesses/BusinessesClient.swift">list</a>(referringAccountId: String?, advanceStatus: ListBusinessesRequestAdvanceStatus?, status: ListBusinessesRequestStatus?, hasEarnings: Bool?, first: Int?, after: String?, last: Int?, before: String?, includeTotalCount: Bool?, order: ListBusinessesRequestOrder?, direction: ListBusinessesRequestDirection?, createdBefore: String?, createdAfter: String?, firstSaleBefore: String?, firstSaleAfter: String?, referredUserId: String?, referredUsername: String?, tier: ListBusinessesRequestTier?, businessPrefixQuery: String?, earningPartnerId: String?, requestOptions: RequestOptions?) -> ListBusinessesResponse</code></summary>
+<details><summary><code>client.partners.businesses.<a href="/Sources/Resources/Partners/Businesses/BusinessesClient.swift">list</a>(referringAccountId: String?, advanceStatus: ListBusinessesRequestAdvanceStatus?, status: ListBusinessesRequestStatus?, hasEarnings: Bool?, countedInNetworkVolume: Bool?, first: Int?, after: String?, last: Int?, before: String?, includeTotalCount: Bool?, order: ListBusinessesRequestOrder?, direction: ListBusinessesRequestDirection?, createdBefore: String?, createdAfter: String?, firstSaleBefore: String?, firstSaleAfter: String?, referredUserId: String?, referredUsername: String?, tier: ListBusinessesRequestTier?, businessPrefixQuery: String?, earningPartnerId: String?, requestOptions: RequestOptions?) -> ListBusinessesResponse</code></summary>
 <dl>
 <dd>
 
@@ -49485,6 +49360,14 @@ try await main()
 <dd>
 
 **hasEarnings:** `Bool?` — When true, only businesses with pending or completed earnings paid to the caller.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**countedInNetworkVolume:** `Bool?` — When true, only the referrals that the `partner_network_volume` series count today. A referral whose window has ended is left out. Requires `referring_account_id`.
     
 </dd>
 </dl>
@@ -50125,6 +50008,94 @@ try await main()
 </dl>
 </details>
 
+## Payments Direct
+<details><summary><code>client.payments.direct.<a href="/Sources/Resources/Payments/Direct/DirectClient.swift">create</a>(request: Requests.CreateDirectRequest, requestOptions: RequestOptions?) -> Payment</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Charges a buyer for a variant from card details you hold yourself, for integrators whose own systems are PCI compliant. Card details are accepted only on the vault host, which tokenizes the card before it reaches Whop; the official SDKs route this operation there, and raw card details sent to the regular host are refused. Collection runs in the background, so the response is the payment as created, not its outcome: poll Retrieve payment status for how far it has got and what the buyer must still do, such as 3D Secure.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.payments.direct.create(request: .init(
+        accountId: "biz_xxxxxxxxxxxxxx",
+        billingDetails: CreateDirectRequestBillingDetails(
+            address: CreateDirectRequestBillingDetailsAddress(
+                country: "US",
+                postalCode: "94105"
+            ),
+            email: "dana@shinetime.example",
+            name: "Dana Whitfield"
+        ),
+        paymentMethod: CreateDirectRequestPaymentMethod(
+            type: .card
+        )
+    ))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Requests.CreateDirectRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Payments LevelsRebate
 <details><summary><code>client.payments.levelsRebate.<a href="/Sources/Resources/Payments/LevelsRebate/LevelsRebateClient.swift">retrieve</a>(paymentId: String, requestOptions: RequestOptions?) -> PaymentLevelsRebate</code></summary>
 <dl>
@@ -50601,7 +50572,7 @@ try await main()
 <dl>
 <dd>
 
-Starts a Log in with PayPal session so PayPal itself can confirm the account holder owns a verified PayPal account. Send the holder to `authorize_url`; after they log in, PayPal returns them to Whop, and Whop redirects the browser to your `return_url` with a `paypal_link_token` query parameter to pass to `POST /payouts/methods`. If the login fails or is canceled, `return_url` receives an `error` query parameter (`paypal_login_canceled` or `paypal_login_failed`) instead. The payout method saved this way pays the email on the PayPal account, and its holder name must match the name on the account's payout setup. PayPal login is rolling out per account: until it is enabled for the account this answers `403 forbidden`, and `supports_paypal_login` on `GET /payouts/supported_methods` is false.
+Starts a Log in with PayPal session so PayPal itself can confirm the account holder owns a verified PayPal account. Send the holder to `authorize_url`. After they log in, PayPal returns them to Whop, and Whop redirects the browser to your `return_url`. The redirect adds a `paypal_link_token` query parameter to pass to `POST /payouts/methods`. If the login fails or is canceled, `return_url` receives an `error` query parameter (`paypal_login_canceled` or `paypal_login_failed`) instead. The payout method saved this way pays the email on the PayPal account. Its holder name must match the name on the account's payout setup.
 </dd>
 </dl>
 </dd>
@@ -50667,7 +50638,7 @@ try await main()
 </details>
 
 ## Payouts SupportedMethods
-<details><summary><code>client.payouts.supportedMethods.<a href="/Sources/Resources/Payouts/SupportedMethods/SupportedMethodsClient.swift">list</a>(accountId: String?, userId: String?, country: String?, amount: Double?, currency: String?, supportedPayoutMethodId: String?, destinationCurrency: String?, partyType: ListSupportedMethodsRequestPartyType?, includeIndividualBanks: Bool?, first: Int?, after: String?, last: Int?, before: String?, requestOptions: RequestOptions?) -> ListSupportedMethodsResponse</code></summary>
+<details><summary><code>client.payouts.supportedMethods.<a href="/Sources/Resources/Payouts/SupportedMethods/SupportedMethodsClient.swift">list</a>(accountId: String?, userId: String?, country: String?, amount: Double?, currency: String?, supportedPayoutMethodId: String?, destinationCurrency: String?, partyType: ListSupportedMethodsRequestPartyType?, includeIndividualBanks: Bool?, genericOnly: Bool?, first: Int?, after: String?, last: Int?, before: String?, requestOptions: RequestOptions?) -> ListSupportedMethodsResponse</code></summary>
 <dl>
 <dd>
 
@@ -50793,6 +50764,14 @@ try await main()
 <dl>
 <dd>
 
+**genericOnly:** `Bool?` — In countries that list methods by payout route, only list one generic method per route and receiving currency. Each is the method that costs least for the amount, and has `category` and `rail` set. Returns an empty list there when no generic method is available. Other countries list as without this parameter.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **first:** `Int?` — Number of results to return from the start of the range.
     
 </dd>
@@ -50818,6 +50797,94 @@ try await main()
 <dd>
 
 **before:** `String?` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## SetupIntents Direct
+<details><summary><code>client.setupIntents.direct.<a href="/Sources/Resources/SetupIntents/Direct/SetupIntentsDirectClient.swift">create</a>(request: Requests.CreateDirectRequestType, requestOptions: RequestOptions?) -> SetupIntent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Saves a card for later charges from card details you hold yourself, for integrators whose own systems are PCI compliant. Send this operation to the vault host, which tokenizes the card before it reaches Whop; the official SDKs route it there, and raw card details sent to the regular host are refused. The setup runs in the background: poll Retrieve setup status for its outcome and for anything the buyer must still do, such as 3D Secure. Once it succeeds, the saved payment method arrives on the `setup_intent.succeeded` webhook and in List payment methods for the member.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.setupIntents.direct.create(request: .init(
+        accountId: "biz_xxxxxxxxxxxxxx",
+        billingDetails: CreateDirectRequestBillingDetailsType(
+            address: CreateDirectRequestBillingDetailsAddressType(
+                country: "US",
+                postalCode: "94105"
+            ),
+            email: "dana@shinetime.example",
+            name: "Dana Whitfield"
+        ),
+        paymentMethod: CreateDirectRequestPaymentMethodModel(
+            type: .card
+        )
+    ))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Requests.CreateDirectRequestType` 
     
 </dd>
 </dl>
@@ -50904,7 +50971,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.stats.reports.<a href="/Sources/Resources/Stats/Reports/ReportsClient.swift">platformTrends</a>(breakdownBy: PlatformTrendsReportsRequestBreakdownBy?, columns: String?, windows: String?, timeZone: String?, order: PlatformTrendsReportsRequestOrder?, direction: PlatformTrendsReportsRequestDirection?, convertTo: String?, businessType: String?, industryType: String?, productCategory: String?, accountCountry: String?, customerCountry: String?, blueprint: String?, first: Int?, after: String?, requestOptions: RequestOptions?) -> PlatformTrendsReportsResponse</code></summary>
+<details><summary><code>client.stats.reports.<a href="/Sources/Resources/Stats/Reports/ReportsClient.swift">partnerRevenueLines</a>(referringAccountId: String, breakdownBy: PartnerRevenueLinesReportsRequestBreakdownBy?, columns: String?, windows: String?, timeZone: String?, revenueLine: String?, incomeSource: String?, order: PartnerRevenueLinesReportsRequestOrder?, direction: PartnerRevenueLinesReportsRequestDirection?, convertTo: String?, first: Int?, after: String?, mode: PartnerRevenueLinesReportsRequestMode?, requestOptions: RequestOptions?) -> PartnerRevenueLinesReportsResponse</code></summary>
 <dl>
 <dd>
 
@@ -50916,7 +50983,177 @@ try await main()
 <dl>
 <dd>
 
-Retrieves payments across all of Whop for up to four windows at once. Pass `breakdown_by` to split them by business type, industry type, product category, account country or customer country. The report covers the whole platform, so it takes no `account_id`. Only users with Trends access can read it, from whop.com, the Whop apps, the Whop CLI or the Whop MCP.
+The revenue lines charged to the businesses that the team of a partner business referred. Each row shows the commission paid to the partner business on that line. Lines that share an income source show the whole commission of that source. A team member who is not an owner sees only the referrals of their own team. While a day of the window is still being read, `commission` and `paid` are `null` on every row. A line may be missing. The days fill within minutes, so read the report again.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.stats.reports.partnerRevenueLines(referringAccountId: "referring_account_id")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**referringAccountId:** `String` — Partner business to report on, prefixed `biz_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**breakdownBy:** `PartnerRevenueLinesReportsRequestBreakdownBy?` — `revenue_line` for one row per revenue line. Omit it for one row per window with the total commission.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**columns:** `String?` — Comma-separated columns to return on each row. Defaults to `commission,paid`. `income_source` is available on `revenue_line` rows.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**windows:** `String?` — Comma-separated windows of at most 366 days, at most four, in the syntax every report accepts. Each window covers whole days, through the end of its last day. A `prev:` window covers as many days and ends where the window it precedes starts. Defaults to `30d`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**timeZone:** `String?` — IANA zone that the days of each window fall in. Defaults to `Etc/UTC`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**revenueLine:** `String?` — Comma-separated revenue lines to keep.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**incomeSource:** `String?` — Comma-separated income sources to keep.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**order:** `PartnerRevenueLinesReportsRequestOrder?` — The requested metric that ranks rows, by its value in the first window. Defaults to the first requested metric.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**direction:** `PartnerRevenueLinesReportsRequestDirection?` — Ranking direction. Defaults to `desc`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**convertTo:** `String?` — Currency code to return money in. Defaults to `usd`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first:** `Int?` — Number of results to return from the start of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**after:** `String?` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mode:** `PartnerRevenueLinesReportsRequestMode?` — Whose figures the report reads, one of the modes the report has. `global` reads all of Whop with nothing left out.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.stats.reports.<a href="/Sources/Resources/Stats/Reports/ReportsClient.swift">platformTrends</a>(breakdownBy: PlatformTrendsReportsRequestBreakdownBy?, columns: String?, windows: String?, timeZone: String?, order: PlatformTrendsReportsRequestOrder?, direction: PlatformTrendsReportsRequestDirection?, convertTo: String?, businessType: String?, industryType: String?, productCategory: String?, accountCountry: String?, customerCountry: String?, blueprint: String?, first: Int?, after: String?, mode: PlatformTrendsReportsRequestMode?, requestOptions: RequestOptions?) -> PlatformTrendsReportsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieves payments across all of Whop for up to four windows at once. Pass `breakdown_by` to split them by business type, industry type, product category, account country, or customer country. The report covers the whole platform, so it takes no `account_id`. Public mode requires no authentication.
 </dd>
 </dl>
 </dd>
@@ -51030,7 +51267,7 @@ try await main()
 <dl>
 <dd>
 
-**productCategory:** `String?` — Only counts payments for products in these comma-separated product categories, such as `algo_trading_course`.
+**productCategory:** `String?` — Only counts payments for products in these comma-separated product categories, such as `algo_trading_program`.
     
 </dd>
 </dl>
@@ -51071,6 +51308,14 @@ try await main()
 <dd>
 
 **after:** `String?` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mode:** `PlatformTrendsReportsRequestMode?` — Whose figures the report reads, one of the modes the report has. `global` reads all of Whop with nothing left out.
     
 </dd>
 </dl>
@@ -51157,7 +51402,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.stats.timeSeries.<a href="/Sources/Resources/Stats/TimeSeries/TimeSeriesClient.swift">retrieve</a>(metric: String, accountId: String?, userId: String?, from: String, to: String, interval: RetrieveTimeSeriesRequestInterval?, breakdownBy: String?, convertTo: String?, currency: String?, timeZone: String?, paymentMethod: String?, cardNetwork: String?, disputeReason: String?, source: String?, hostname: String?, page: String?, deviceType: String?, countryCode: String?, eventName: String?, eventType: RetrieveTimeSeriesRequestEventType?, customName: String?, segment: String?, category: String?, merchant: String?, feeType: String?, product: String?, status: String?, accessLevel: String?, mostRecentAction: String?, referredUserId: String?, adCampaignIds: [String]?, adGroupIds: [String]?, adIds: [String]?, snapshotWindow: RetrieveTimeSeriesRequestSnapshotWindow?, event: String?, businessType: String?, industryType: String?, productCategory: String?, accountCountry: String?, issuer: String?, webhookId: String?, conversionWindow: String?, matureOnly: Bool?, steps: RetrieveTimeSeriesRequestSteps?, compareTo: String?, confidenceLevel: Double?, contactable: Bool?, hasPurchased: Bool?, firstSeenAfter: Date?, firstSeenBefore: Date?, lastSeenAfter: Date?, lastSeenBefore: Date?, firstSeenWithinDays: Int?, lastSeenWithinDays: Int?, known: Bool?, hasEmail: Bool?, hasPhone: Bool?, ltvGt: Double?, ltvGte: Double?, ltvLt: Double?, ltvLte: Double?, aovGt: Double?, aovGte: Double?, aovLt: Double?, aovLte: Double?, purchaseCountGt: Double?, purchaseCountGte: Double?, purchaseCountLt: Double?, purchaseCountLte: Double?, eventCountGt: Double?, eventCountGte: Double?, eventCountLt: Double?, eventCountLte: Double?, referringAccountId: String?, teamLeadId: String?, activity: RetrieveTimeSeriesRequestActivity?, breakdownLimit: Int?, requestOptions: RequestOptions?) -> RetrieveTimeSeriesResponse</code></summary>
+<details><summary><code>client.stats.timeSeries.<a href="/Sources/Resources/Stats/TimeSeries/TimeSeriesClient.swift">retrieve</a>(metric: String, accountId: String?, userId: String?, from: String, to: String, interval: RetrieveTimeSeriesRequestInterval?, breakdownBy: String?, convertTo: String?, currency: String?, timeZone: String?, paymentMethod: String?, cardNetwork: String?, disputeReason: String?, source: String?, hostname: String?, page: String?, deviceType: String?, countryCode: String?, eventName: String?, eventType: RetrieveTimeSeriesRequestEventType?, customName: String?, segment: String?, category: String?, merchant: String?, feeType: String?, product: String?, status: String?, accessLevel: String?, mostRecentAction: String?, referredUserId: String?, adCampaignIds: [String]?, adGroupIds: [String]?, adIds: [String]?, snapshotWindow: RetrieveTimeSeriesRequestSnapshotWindow?, event: String?, businessType: String?, industryType: String?, productCategory: String?, accountCountry: String?, issuer: String?, webhookId: String?, conversionWindow: String?, matureOnly: Bool?, steps: RetrieveTimeSeriesRequestSteps?, compareTo: String?, confidenceLevel: Double?, contactable: Bool?, hasPurchased: Bool?, firstSeenAfter: Date?, firstSeenBefore: Date?, lastSeenAfter: Date?, lastSeenBefore: Date?, firstSeenWithinDays: Int?, lastSeenWithinDays: Int?, known: Bool?, hasEmail: Bool?, hasPhone: Bool?, ltvGt: Double?, ltvGte: Double?, ltvLt: Double?, ltvLte: Double?, aovGt: Double?, aovGte: Double?, aovLt: Double?, aovLte: Double?, purchaseCountGt: Double?, purchaseCountGte: Double?, purchaseCountLt: Double?, purchaseCountLte: Double?, eventCountGt: Double?, eventCountGte: Double?, eventCountLt: Double?, eventCountLte: Double?, referringAccountId: String?, teamLeadId: String?, activity: RetrieveTimeSeriesRequestActivity?, breakdownLimit: Int?, mode: RetrieveTimeSeriesRequestMode?, accountIds: [String]?, runnerIds: [String]?, requestOptions: RequestOptions?) -> RetrieveTimeSeriesResponse</code></summary>
 <dl>
 <dd>
 
@@ -51169,7 +51414,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves a metric as a series of points over a time range for an account or user. For an aggregate that is not bucketed over time, use a report from `GET /stats/reports`. The `market_prices` metric is public and requires no authentication. Each metric takes its own scope: most need `stats:read`, the earnings, markup revenue and `platform_markup_amount` metrics need `company:balance:read`, `markup_earning_estimate` needs `company:update_child_fees`, and `ad_delivery`, `ad_campaign_score`, `people` and `events` also accept `ad_campaign:read`.
+Retrieves a metric as a series of points over a time range for an account or user. For an aggregate that is not bucketed over time, use a report from `GET /stats/reports`. The `market_prices` metric and `mode=public` reads are public and require no authentication. Each metric takes its own scope: most need `stats:read`, the earnings, markup revenue and `platform_markup_amount` metrics need `company:balance:read`, `markup_earning_estimate` needs `company:update_child_fees`, `ad_delivery`, `ad_campaign_score`, `people` and `events` also accept `ad_campaign:read`, and `cashback` and `cashback_qualified_spend` also accept `payout:account:read`.
 </dd>
 </dl>
 </dd>
@@ -51205,6 +51450,12 @@ private func main() async throws {
         ],
         adIds: [
             "ad_xxxxxxxxxxxxxx"
+        ],
+        accountIds: [
+            "biz_xxxxxxxxxxxxxx"
+        ],
+        runnerIds: [
+            "user_xxxxxxxxxxxxxx"
         ]
     )
 }
@@ -51520,7 +51771,7 @@ try await main()
 <dl>
 <dd>
 
-**productCategory:** `String?` — Filter to one product category, for example `algo_trading_course`. Pair with `breakdown_by=product_category` to split by product category. Available on metrics that list `product_category`.
+**productCategory:** `String?` — Filter to one product category, for example `algo_trading_program`. Pair with `breakdown_by=product_category` to split by product category. Available on metrics that list `product_category`.
     
 </dd>
 </dl>
@@ -51576,7 +51827,7 @@ try await main()
 <dl>
 <dd>
 
-**compareTo:** `String?` — Funnel only. The breakdown value to use as baseline for whole-window final conversion. Requires breakdown_by and mature_only=true; defaults confidence_level to 0.95.
+**compareTo:** `String?` — Funnel only. The breakdown value to use as baseline for whole-window final conversion. Requires breakdown_by and mature_only=true. Defaults confidence_level to 0.95. Also returns all_entrant_totals, which include entrants whose conversion window has not elapsed yet. Comparisons are left out until the baseline has mature entrants.
     
 </dd>
 </dl>
@@ -51832,7 +52083,31 @@ try await main()
 <dl>
 <dd>
 
-**breakdownLimit:** `Int?` — With a single breakdown_by, keep the groups with the highest whole-range values, up to this many, and fold every other group into one entry named other. A rate or an average ranks its groups by the deals it divides by. The other entry is measured from the underlying rows, so a distinct count or a rate stays exact rather than being added up from groups. Available on partner metrics only.
+**breakdownLimit:** `Int?` — With a single breakdown_by, keep this many groups with the highest whole-range values. Every other group folds into one entry named other. A rate or an average ranks its groups by the deals it divides by. The other entry is measured from the underlying rows, so a distinct count or a rate stays exact rather than being added up from groups.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mode:** `RetrieveTimeSeriesRequestMode?` — Whose figures the metric reads, one of the modes the metric lists. `global` reads all of Whop and takes no account_id. `public` reads the figures of Whop that are shown in public, and takes no account_id. Without it, the metric reads the account or user named.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**accountIds:** `[String]?` — Business ids (biz_...) to scope the series to. The series sums their figures. On a metric that lists account as a breakdown, it replaces account_id and takes at most 50 ids. On such a metric, breakdown_by=account returns an entry for each id. Available on metrics that list account_ids. With a mode other than `owner`, `global` and `public`, it is used with account_id. It keeps only these accounts inside the mode. An account that is not inside the mode adds nothing. It cannot be combined with `global` or `public`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**runnerIds:** `[String]?` — Runner user ids (user_...) to scope the series to; the series sums the figures of the campaigns they hold. Available on metrics that list runner_ids.
     
 </dd>
 </dl>

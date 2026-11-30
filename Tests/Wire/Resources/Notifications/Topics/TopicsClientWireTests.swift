@@ -13,10 +13,13 @@ import WhopSDK
                     {
                       "default_preference_value": false,
                       "description": "A customer books and pays for a detail",
+                      "email_delivery": "optional",
+                      "every_channel_covers_email": false,
                       "id": "topic_xxxxxxxxxxxxxx",
                       "identifier": "notification_topic1_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                       "is_mention": true,
                       "name": "New sales",
+                      "push_delivery": "optional",
                       "topic_type": "account"
                     }
                   ],
@@ -40,10 +43,13 @@ import WhopSDK
                 NotificationTopic(
                     defaultPreferenceValue: false,
                     description: Nullable<String>.value("A customer books and pays for a detail"),
+                    emailDelivery: NotificationTopicEmailDelivery.optional,
+                    everyChannelCoversEmail: false,
                     id: "topic_xxxxxxxxxxxxxx",
                     identifier: "notification_topic1_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     isMention: true,
                     name: "New sales",
+                    pushDelivery: NotificationTopicPushDelivery.optional,
                     topicType: NotificationTopicTopicType.account
                 )
             ],
@@ -68,19 +74,25 @@ import WhopSDK
                     {
                       "default_preference_value": true,
                       "description": "description",
+                      "email_delivery": "optional",
+                      "every_channel_covers_email": true,
                       "id": "id",
                       "identifier": "identifier",
                       "is_mention": true,
                       "name": "name",
+                      "push_delivery": "optional",
                       "topic_type": "account"
                     },
                     {
                       "default_preference_value": true,
                       "description": "description",
+                      "email_delivery": "optional",
+                      "every_channel_covers_email": true,
                       "id": "id",
                       "identifier": "identifier",
                       "is_mention": true,
                       "name": "name",
+                      "push_delivery": "optional",
                       "topic_type": "account"
                     }
                   ],
@@ -104,19 +116,25 @@ import WhopSDK
                 NotificationTopic(
                     defaultPreferenceValue: true,
                     description: Nullable<String>.value("description"),
+                    emailDelivery: NotificationTopicEmailDelivery.optional,
+                    everyChannelCoversEmail: true,
                     id: "id",
                     identifier: "identifier",
                     isMention: true,
                     name: "name",
+                    pushDelivery: NotificationTopicPushDelivery.optional,
                     topicType: NotificationTopicTopicType.account
                 ),
                 NotificationTopic(
                     defaultPreferenceValue: true,
                     description: Nullable<String>.value("description"),
+                    emailDelivery: NotificationTopicEmailDelivery.optional,
+                    everyChannelCoversEmail: true,
                     id: "id",
                     identifier: "identifier",
                     isMention: true,
                     name: "name",
+                    pushDelivery: NotificationTopicPushDelivery.optional,
                     topicType: NotificationTopicTopicType.account
                 )
             ],

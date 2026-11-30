@@ -1,6 +1,8 @@
 import Foundation
 
 public struct AccountFeeMarkups: Codable, Hashable, Sendable {
+    /// Markups on card payments, keyed by acquiring region (`usa`, `eu`, `uk`, `ca`, or `au`). A region without its own markup uses `payment_methods.card`.
+    public let cardRegions: [String: AccountFeeMarkup]
     /// The markup on card purchases settled by the subaccount.
     public let cardSpend: AccountFeeMarkup
     /// The markup on cryptocurrency token swaps.
@@ -19,6 +21,7 @@ public struct AccountFeeMarkups: Codable, Hashable, Sendable {
     public let additionalProperties: [String: JSONValue]
 
     public init(
+        cardRegions: [String: AccountFeeMarkup],
         cardSpend: AccountFeeMarkup,
         cryptoSwaps: AccountFeeMarkup,
         deposits: [String: AccountFeeMarkup],
@@ -28,6 +31,7 @@ public struct AccountFeeMarkups: Codable, Hashable, Sendable {
         transfers: AccountFeeMarkup,
         additionalProperties: [String: JSONValue] = .init()
     ) {
+        self.cardRegions = cardRegions
         self.cardSpend = cardSpend
         self.cryptoSwaps = cryptoSwaps
         self.deposits = deposits
@@ -40,6 +44,7 @@ public struct AccountFeeMarkups: Codable, Hashable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.cardRegions = try container.decode([String: AccountFeeMarkup].self, forKey: .cardRegions)
         self.cardSpend = try container.decode(AccountFeeMarkup.self, forKey: .cardSpend)
         self.cryptoSwaps = try container.decode(AccountFeeMarkup.self, forKey: .cryptoSwaps)
         self.deposits = try container.decode([String: AccountFeeMarkup].self, forKey: .deposits)
@@ -53,6 +58,7 @@ public struct AccountFeeMarkups: Codable, Hashable, Sendable {
     public func encode(to encoder: Encoder) throws -> Void {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
+        try container.encode(self.cardRegions, forKey: .cardRegions)
         try container.encode(self.cardSpend, forKey: .cardSpend)
         try container.encode(self.cryptoSwaps, forKey: .cryptoSwaps)
         try container.encode(self.deposits, forKey: .deposits)
@@ -64,6 +70,7 @@ public struct AccountFeeMarkups: Codable, Hashable, Sendable {
 
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
+        case cardRegions = "card_regions"
         case cardSpend = "card_spend"
         case cryptoSwaps = "crypto_swaps"
         case deposits

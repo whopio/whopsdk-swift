@@ -280,6 +280,39 @@ public final class AdsClient: Sendable {
         )
     }
 
+    /// Asks Whop to review the ad again. A `website` appeal reviews the ad against its website as it is now. It only applies to an ad held back for something found on its website. An ad can be appealed once an hour.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import WhopSDK
+    ///
+    /// private func main() async throws {
+    ///     let client = Whop(
+    ///         baseURL: "https://api.whop.com/api/v1",
+    ///         token: "<token>"
+    ///     )
+    ///
+    ///     _ = try await client.ads.appeal(
+    ///         id: "id",
+    ///         request: .init(type: .website)
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter id: The ad ID.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func appeal(id: String, request: Requests.AppealAdsRequest, requestOptions: RequestOptions? = nil) async throws -> Ad {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/ads/\(id)/appeal",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: Ad.self
+        )
+    }
+
     /// Copies an ad into its own ad group or into another one. Copies keep the source ad's active or paused state.
     ///
     /// ```swift

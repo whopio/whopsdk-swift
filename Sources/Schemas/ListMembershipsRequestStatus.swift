@@ -3,6 +3,7 @@ import Foundation
 public enum ListMembershipsRequestStatus: String, Codable, Hashable, CaseIterable, Sendable {
     case active
     case trialing
+    case scheduled
     case pastDue = "past_due"
     case completed
     case canceled

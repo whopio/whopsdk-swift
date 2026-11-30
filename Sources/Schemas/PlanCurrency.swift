@@ -92,4 +92,5 @@ public enum PlanCurrency: String, Codable, Hashable, CaseIterable, Sendable {
     case awg
     case whopUsd = "whop_usd"
     case xau
+    case hnl
 }

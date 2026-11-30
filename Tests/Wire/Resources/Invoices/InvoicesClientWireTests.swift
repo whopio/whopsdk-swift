@@ -11,6 +11,10 @@ import WhopSDK
                 {
                   "data": [
                     {
+                      "account": {
+                        "id": "biz_xxxxxxxxxxxxxx",
+                        "title": "Shine Time Auto Detailing"
+                      },
                       "account_id": "biz_xxxxxxxxxxxxxx",
                       "amount_due": {
                         "amount": "-1234.56",
@@ -34,7 +38,8 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "buyer_fee_percentage": 0,
-                      "checkout_link": "pay_xxxxxxxxxxxxxx.eyJfcmFpbHMiOnsiZGF0YSI6WzEsZmFsc2VdLCJwdXIiOiJSZWNlaXB0XG5jaGVja291dF9tb3VudFxuIn19--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                      "charge_at_subscription_start": false,
+                      "checkout_link": "pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx",
                       "created_at": "2026-01-01T12:00:00.000Z",
                       "customer_name": "Dana",
                       "deletable": false,
@@ -42,9 +47,10 @@ import WhopSDK
                       "email_address": "marcus@shinetime.example",
                       "id": "pay_xxxxxxxxxxxxxx",
                       "invoice_prefix": "invoice_prefix",
+                      "issued_at": "2026-01-01T12:00:00.000Z",
                       "line_items": [
                         {
-                          "description": null,
+                          "description": "Deposit toward invoice #xxxxxxxx: $225.00 of $750.00, $525.00 left after this",
                           "discount_amount": {
                             "amount": "-1234.56",
                             "currency": "usd",
@@ -52,7 +58,13 @@ import WhopSDK
                             "display_decimals": 2
                           },
                           "id": "li_xxxxxxxxxxxxxx",
-                          "label": "Ceramic Coating Package",
+                          "initial_price": {
+                            "amount": "-1234.56",
+                            "currency": "usd",
+                            "decimals": 2,
+                            "display_decimals": 2
+                          },
+                          "label": "Deposit (30%)",
                           "product_id": "prod_xxxxxxxxxxxxxx",
                           "quantity": 1,
                           "subtotal": {
@@ -67,6 +79,7 @@ import WhopSDK
                             "decimals": 2,
                             "display_decimals": 2
                           },
+                          "trial_period_days": null,
                           "unit_amount": {
                             "amount": "-1234.56",
                             "currency": "usd",
@@ -97,6 +110,34 @@ import WhopSDK
                         "include_platform_defaults": true
                       },
                       "payment_method_id": "payt_xxxxxxxxxxxxxx",
+                      "quote_accepted_at": "2026-01-01T12:00:00.000Z",
+                      "quote_amount_paid": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "quote_amount_remaining": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "quote_deposit_amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "quote_deposit_percentage": 1.1,
+                      "quote_invoice_ids": [
+                        "quote_invoice_ids"
+                      ],
+                      "quote_payment_url": "quote_payment_url",
+                      "quote_sent_at": "2026-01-01T12:00:00.000Z",
+                      "quote_signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                      "quote_signer_email": "quote_signer_email",
+                      "quote_signer_name": "Dana Whitfield",
                       "recipient_emails": [
                         "marcus@shinetime.example"
                       ],
@@ -105,6 +146,7 @@ import WhopSDK
                       "scheduled_send_at": "scheduled_send_at",
                       "sends_on_due_date": false,
                       "status": "draft",
+                      "subscription_starts_at": "subscription_starts_at",
                       "subtotal": {
                         "amount": "-1234.56",
                         "currency": "usd",
@@ -117,6 +159,7 @@ import WhopSDK
                         "decimals": 2,
                         "display_decimals": 2
                       },
+                      "time_zone": "UTC",
                       "total": {
                         "amount": "-1234.56",
                         "currency": "usd",
@@ -147,6 +190,10 @@ import WhopSDK
         let expectedResponse = ListInvoicesResponse(
             data: [
                 Invoice(
+                    account: AccountSummary(
+                        id: "biz_xxxxxxxxxxxxxx",
+                        title: "Shine Time Auto Detailing"
+                    ),
                     accountId: "biz_xxxxxxxxxxxxxx",
                     amountDue: Money(
                         amount: "-1234.56",
@@ -170,7 +217,8 @@ import WhopSDK
                         displayDecimals: 2
                     ),
                     buyerFeePercentage: 0,
-                    checkoutLink: Nullable<String>.value("pay_xxxxxxxxxxxxxx.eyJfcmFpbHMiOnsiZGF0YSI6WzEsZmFsc2VdLCJwdXIiOiJSZWNlaXB0XG5jaGVja291dF9tb3VudFxuIn19--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+                    chargeAtSubscriptionStart: false,
+                    checkoutLink: Nullable<String>.value("pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx"),
                     createdAt: "2026-01-01T12:00:00.000Z",
                     customerName: Nullable<String>.value("Dana"),
                     deletable: false,
@@ -178,9 +226,10 @@ import WhopSDK
                     emailAddress: Nullable<String>.value("marcus@shinetime.example"),
                     id: "pay_xxxxxxxxxxxxxx",
                     invoicePrefix: Nullable<String>.value("invoice_prefix"),
+                    issuedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                     lineItems: [
                         InvoiceLineItem(
-                            description: .null,
+                            description: Nullable<String>.value("Deposit toward invoice #xxxxxxxx: $225.00 of $750.00, $525.00 left after this"),
                             discountAmount: Nullable<Money>.value(Money(
                                 amount: "-1234.56",
                                 currency: "usd",
@@ -188,7 +237,13 @@ import WhopSDK
                                 displayDecimals: 2
                             )),
                             id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                            label: Nullable<String>.value("Ceramic Coating Package"),
+                            initialPrice: Nullable<Money>.value(Money(
+                                amount: "-1234.56",
+                                currency: "usd",
+                                decimals: 2,
+                                displayDecimals: 2
+                            )),
+                            label: Nullable<String>.value("Deposit (30%)"),
                             productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                             quantity: 1,
                             subtotal: Nullable<Money>.value(Money(
@@ -203,6 +258,7 @@ import WhopSDK
                                 decimals: 2,
                                 displayDecimals: 2
                             )),
+                            trialPeriodDays: .null,
                             unitAmount: Nullable<Money>.value(Money(
                                 amount: "-1234.56",
                                 currency: "usd",
@@ -233,6 +289,34 @@ import WhopSDK
                         includePlatformDefaults: true
                     )),
                     paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
+                    quoteAcceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+                    quoteAmountPaid: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
+                    quoteAmountRemaining: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
+                    quoteDepositAmount: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
+                    quoteDepositPercentage: Nullable<Double>.value(1.1),
+                    quoteInvoiceIds: [
+                        "quote_invoice_ids"
+                    ],
+                    quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
+                    quoteSentAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+                    quoteSignatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+                    quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
+                    quoteSignerName: Nullable<String>.value("Dana Whitfield"),
                     recipientEmails: [
                         "marcus@shinetime.example"
                     ],
@@ -241,6 +325,7 @@ import WhopSDK
                     scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
                     sendsOnDueDate: false,
                     status: InvoiceStatus.draft,
+                    subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
                     subtotal: Money(
                         amount: "-1234.56",
                         currency: "usd",
@@ -253,6 +338,7 @@ import WhopSDK
                         decimals: 2,
                         displayDecimals: 2
                     )),
+                    timeZone: "UTC",
                     total: Money(
                         amount: "-1234.56",
                         currency: "usd",
@@ -284,6 +370,10 @@ import WhopSDK
                 {
                   "data": [
                     {
+                      "account": {
+                        "id": "id",
+                        "title": "title"
+                      },
                       "account_id": "account_id",
                       "amount_due": {
                         "amount": "amount",
@@ -307,6 +397,7 @@ import WhopSDK
                         "display_decimals": 1
                       },
                       "buyer_fee_percentage": 1.1,
+                      "charge_at_subscription_start": true,
                       "checkout_link": "checkout_link",
                       "created_at": "created_at",
                       "customer_name": "customer_name",
@@ -315,6 +406,7 @@ import WhopSDK
                       "email_address": "email_address",
                       "id": "id",
                       "invoice_prefix": "invoice_prefix",
+                      "issued_at": "issued_at",
                       "line_items": [
                         {
                           "description": "description",
@@ -325,6 +417,12 @@ import WhopSDK
                             "display_decimals": 1
                           },
                           "id": "id",
+                          "initial_price": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
                           "label": "label",
                           "product_id": "product_id",
                           "quantity": 1.1,
@@ -340,6 +438,7 @@ import WhopSDK
                             "decimals": 1,
                             "display_decimals": 1
                           },
+                          "trial_period_days": 1,
                           "unit_amount": {
                             "amount": "amount",
                             "currency": "currency",
@@ -357,6 +456,12 @@ import WhopSDK
                             "display_decimals": 1
                           },
                           "id": "id",
+                          "initial_price": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
                           "label": "label",
                           "product_id": "product_id",
                           "quantity": 1.1,
@@ -372,6 +477,7 @@ import WhopSDK
                             "decimals": 1,
                             "display_decimals": 1
                           },
+                          "trial_period_days": 1,
                           "unit_amount": {
                             "amount": "amount",
                             "currency": "currency",
@@ -404,6 +510,35 @@ import WhopSDK
                         "include_platform_defaults": true
                       },
                       "payment_method_id": "payment_method_id",
+                      "quote_accepted_at": "quote_accepted_at",
+                      "quote_amount_paid": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "quote_amount_remaining": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "quote_deposit_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "quote_deposit_percentage": 1.1,
+                      "quote_invoice_ids": [
+                        "quote_invoice_ids",
+                        "quote_invoice_ids"
+                      ],
+                      "quote_payment_url": "quote_payment_url",
+                      "quote_sent_at": "quote_sent_at",
+                      "quote_signature_url": "quote_signature_url",
+                      "quote_signer_email": "quote_signer_email",
+                      "quote_signer_name": "quote_signer_name",
                       "recipient_emails": [
                         "recipient_emails",
                         "recipient_emails"
@@ -413,6 +548,7 @@ import WhopSDK
                       "scheduled_send_at": "scheduled_send_at",
                       "sends_on_due_date": true,
                       "status": "draft",
+                      "subscription_starts_at": "subscription_starts_at",
                       "subtotal": {
                         "amount": "amount",
                         "currency": "currency",
@@ -425,6 +561,7 @@ import WhopSDK
                         "decimals": 1,
                         "display_decimals": 1
                       },
+                      "time_zone": "time_zone",
                       "total": {
                         "amount": "amount",
                         "currency": "currency",
@@ -435,6 +572,10 @@ import WhopSDK
                       "updated_at": "updated_at"
                     },
                     {
+                      "account": {
+                        "id": "id",
+                        "title": "title"
+                      },
                       "account_id": "account_id",
                       "amount_due": {
                         "amount": "amount",
@@ -458,6 +599,7 @@ import WhopSDK
                         "display_decimals": 1
                       },
                       "buyer_fee_percentage": 1.1,
+                      "charge_at_subscription_start": true,
                       "checkout_link": "checkout_link",
                       "created_at": "created_at",
                       "customer_name": "customer_name",
@@ -466,6 +608,7 @@ import WhopSDK
                       "email_address": "email_address",
                       "id": "id",
                       "invoice_prefix": "invoice_prefix",
+                      "issued_at": "issued_at",
                       "line_items": [
                         {
                           "description": "description",
@@ -476,6 +619,12 @@ import WhopSDK
                             "display_decimals": 1
                           },
                           "id": "id",
+                          "initial_price": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
                           "label": "label",
                           "product_id": "product_id",
                           "quantity": 1.1,
@@ -491,6 +640,7 @@ import WhopSDK
                             "decimals": 1,
                             "display_decimals": 1
                           },
+                          "trial_period_days": 1,
                           "unit_amount": {
                             "amount": "amount",
                             "currency": "currency",
@@ -508,6 +658,12 @@ import WhopSDK
                             "display_decimals": 1
                           },
                           "id": "id",
+                          "initial_price": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
                           "label": "label",
                           "product_id": "product_id",
                           "quantity": 1.1,
@@ -523,6 +679,7 @@ import WhopSDK
                             "decimals": 1,
                             "display_decimals": 1
                           },
+                          "trial_period_days": 1,
                           "unit_amount": {
                             "amount": "amount",
                             "currency": "currency",
@@ -555,6 +712,35 @@ import WhopSDK
                         "include_platform_defaults": true
                       },
                       "payment_method_id": "payment_method_id",
+                      "quote_accepted_at": "quote_accepted_at",
+                      "quote_amount_paid": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "quote_amount_remaining": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "quote_deposit_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "quote_deposit_percentage": 1.1,
+                      "quote_invoice_ids": [
+                        "quote_invoice_ids",
+                        "quote_invoice_ids"
+                      ],
+                      "quote_payment_url": "quote_payment_url",
+                      "quote_sent_at": "quote_sent_at",
+                      "quote_signature_url": "quote_signature_url",
+                      "quote_signer_email": "quote_signer_email",
+                      "quote_signer_name": "quote_signer_name",
                       "recipient_emails": [
                         "recipient_emails",
                         "recipient_emails"
@@ -564,6 +750,7 @@ import WhopSDK
                       "scheduled_send_at": "scheduled_send_at",
                       "sends_on_due_date": true,
                       "status": "draft",
+                      "subscription_starts_at": "subscription_starts_at",
                       "subtotal": {
                         "amount": "amount",
                         "currency": "currency",
@@ -576,6 +763,7 @@ import WhopSDK
                         "decimals": 1,
                         "display_decimals": 1
                       },
+                      "time_zone": "time_zone",
                       "total": {
                         "amount": "amount",
                         "currency": "currency",
@@ -606,6 +794,10 @@ import WhopSDK
         let expectedResponse = ListInvoicesResponse(
             data: [
                 Invoice(
+                    account: AccountSummary(
+                        id: "id",
+                        title: "title"
+                    ),
                     accountId: "account_id",
                     amountDue: Money(
                         amount: "amount",
@@ -629,6 +821,7 @@ import WhopSDK
                         displayDecimals: 1
                     ),
                     buyerFeePercentage: 1.1,
+                    chargeAtSubscriptionStart: true,
                     checkoutLink: Nullable<String>.value("checkout_link"),
                     createdAt: "created_at",
                     customerName: Nullable<String>.value("customer_name"),
@@ -637,6 +830,7 @@ import WhopSDK
                     emailAddress: Nullable<String>.value("email_address"),
                     id: "id",
                     invoicePrefix: Nullable<String>.value("invoice_prefix"),
+                    issuedAt: Nullable<String>.value("issued_at"),
                     lineItems: [
                         InvoiceLineItem(
                             description: Nullable<String>.value("description"),
@@ -647,6 +841,12 @@ import WhopSDK
                                 displayDecimals: 1
                             )),
                             id: Nullable<String>.value("id"),
+                            initialPrice: Nullable<Money>.value(Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )),
                             label: Nullable<String>.value("label"),
                             productId: Nullable<String>.value("product_id"),
                             quantity: 1.1,
@@ -662,6 +862,7 @@ import WhopSDK
                                 decimals: 1,
                                 displayDecimals: 1
                             )),
+                            trialPeriodDays: Nullable<Int>.value(1),
                             unitAmount: Nullable<Money>.value(Money(
                                 amount: "amount",
                                 currency: "currency",
@@ -679,6 +880,12 @@ import WhopSDK
                                 displayDecimals: 1
                             )),
                             id: Nullable<String>.value("id"),
+                            initialPrice: Nullable<Money>.value(Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )),
                             label: Nullable<String>.value("label"),
                             productId: Nullable<String>.value("product_id"),
                             quantity: 1.1,
@@ -694,6 +901,7 @@ import WhopSDK
                                 decimals: 1,
                                 displayDecimals: 1
                             )),
+                            trialPeriodDays: Nullable<Int>.value(1),
                             unitAmount: Nullable<Money>.value(Money(
                                 amount: "amount",
                                 currency: "currency",
@@ -726,6 +934,35 @@ import WhopSDK
                         includePlatformDefaults: true
                     )),
                     paymentMethodId: Nullable<String>.value("payment_method_id"),
+                    quoteAcceptedAt: Nullable<String>.value("quote_accepted_at"),
+                    quoteAmountPaid: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
+                    quoteAmountRemaining: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
+                    quoteDepositAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
+                    quoteDepositPercentage: Nullable<Double>.value(1.1),
+                    quoteInvoiceIds: [
+                        "quote_invoice_ids",
+                        "quote_invoice_ids"
+                    ],
+                    quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
+                    quoteSentAt: Nullable<String>.value("quote_sent_at"),
+                    quoteSignatureUrl: Nullable<String>.value("quote_signature_url"),
+                    quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
+                    quoteSignerName: Nullable<String>.value("quote_signer_name"),
                     recipientEmails: [
                         "recipient_emails",
                         "recipient_emails"
@@ -735,6 +972,7 @@ import WhopSDK
                     scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
                     sendsOnDueDate: true,
                     status: InvoiceStatus.draft,
+                    subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
                     subtotal: Money(
                         amount: "amount",
                         currency: "currency",
@@ -747,6 +985,7 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    timeZone: "time_zone",
                     total: Money(
                         amount: "amount",
                         currency: "currency",
@@ -757,6 +996,10 @@ import WhopSDK
                     updatedAt: "updated_at"
                 ),
                 Invoice(
+                    account: AccountSummary(
+                        id: "id",
+                        title: "title"
+                    ),
                     accountId: "account_id",
                     amountDue: Money(
                         amount: "amount",
@@ -780,6 +1023,7 @@ import WhopSDK
                         displayDecimals: 1
                     ),
                     buyerFeePercentage: 1.1,
+                    chargeAtSubscriptionStart: true,
                     checkoutLink: Nullable<String>.value("checkout_link"),
                     createdAt: "created_at",
                     customerName: Nullable<String>.value("customer_name"),
@@ -788,6 +1032,7 @@ import WhopSDK
                     emailAddress: Nullable<String>.value("email_address"),
                     id: "id",
                     invoicePrefix: Nullable<String>.value("invoice_prefix"),
+                    issuedAt: Nullable<String>.value("issued_at"),
                     lineItems: [
                         InvoiceLineItem(
                             description: Nullable<String>.value("description"),
@@ -798,6 +1043,12 @@ import WhopSDK
                                 displayDecimals: 1
                             )),
                             id: Nullable<String>.value("id"),
+                            initialPrice: Nullable<Money>.value(Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )),
                             label: Nullable<String>.value("label"),
                             productId: Nullable<String>.value("product_id"),
                             quantity: 1.1,
@@ -813,6 +1064,7 @@ import WhopSDK
                                 decimals: 1,
                                 displayDecimals: 1
                             )),
+                            trialPeriodDays: Nullable<Int>.value(1),
                             unitAmount: Nullable<Money>.value(Money(
                                 amount: "amount",
                                 currency: "currency",
@@ -830,6 +1082,12 @@ import WhopSDK
                                 displayDecimals: 1
                             )),
                             id: Nullable<String>.value("id"),
+                            initialPrice: Nullable<Money>.value(Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )),
                             label: Nullable<String>.value("label"),
                             productId: Nullable<String>.value("product_id"),
                             quantity: 1.1,
@@ -845,6 +1103,7 @@ import WhopSDK
                                 decimals: 1,
                                 displayDecimals: 1
                             )),
+                            trialPeriodDays: Nullable<Int>.value(1),
                             unitAmount: Nullable<Money>.value(Money(
                                 amount: "amount",
                                 currency: "currency",
@@ -877,6 +1136,35 @@ import WhopSDK
                         includePlatformDefaults: true
                     )),
                     paymentMethodId: Nullable<String>.value("payment_method_id"),
+                    quoteAcceptedAt: Nullable<String>.value("quote_accepted_at"),
+                    quoteAmountPaid: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
+                    quoteAmountRemaining: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
+                    quoteDepositAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
+                    quoteDepositPercentage: Nullable<Double>.value(1.1),
+                    quoteInvoiceIds: [
+                        "quote_invoice_ids",
+                        "quote_invoice_ids"
+                    ],
+                    quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
+                    quoteSentAt: Nullable<String>.value("quote_sent_at"),
+                    quoteSignatureUrl: Nullable<String>.value("quote_signature_url"),
+                    quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
+                    quoteSignerName: Nullable<String>.value("quote_signer_name"),
                     recipientEmails: [
                         "recipient_emails",
                         "recipient_emails"
@@ -886,6 +1174,7 @@ import WhopSDK
                     scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
                     sendsOnDueDate: true,
                     status: InvoiceStatus.draft,
+                    subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
                     subtotal: Money(
                         amount: "amount",
                         currency: "currency",
@@ -898,6 +1187,7 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    timeZone: "time_zone",
                     total: Money(
                         amount: "amount",
                         currency: "currency",
@@ -927,6 +1217,10 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "id": "biz_xxxxxxxxxxxxxx",
+                    "title": "Shine Time Auto Detailing"
+                  },
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_due": {
                     "amount": "-1234.56",
@@ -950,7 +1244,8 @@ import WhopSDK
                     "display_decimals": 2
                   },
                   "buyer_fee_percentage": 0,
-                  "checkout_link": "pay_xxxxxxxxxxxxxx.eyJfcmFpbHMiOnsiZGF0YSI6WzEsZmFsc2VdLCJwdXIiOiJSZWNlaXB0XG5jaGVja291dF9tb3VudFxuIn19--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                  "charge_at_subscription_start": false,
+                  "checkout_link": "pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "customer_name": "Dana",
                   "deletable": false,
@@ -958,9 +1253,10 @@ import WhopSDK
                   "email_address": "marcus@shinetime.example",
                   "id": "pay_xxxxxxxxxxxxxx",
                   "invoice_prefix": "invoice_prefix",
+                  "issued_at": "2026-01-01T12:00:00.000Z",
                   "line_items": [
                     {
-                      "description": "description",
+                      "description": "Deposit toward invoice #xxxxxxxx: $225.00 of $750.00, $525.00 left after this",
                       "discount_amount": {
                         "amount": "-1234.56",
                         "currency": "usd",
@@ -968,7 +1264,13 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "id": "li_xxxxxxxxxxxxxx",
-                      "label": "Ceramic Coating Package",
+                      "initial_price": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "label": "Deposit (30%)",
                       "product_id": "prod_xxxxxxxxxxxxxx",
                       "quantity": 1,
                       "subtotal": {
@@ -983,6 +1285,7 @@ import WhopSDK
                         "decimals": 2,
                         "display_decimals": 2
                       },
+                      "trial_period_days": 1,
                       "unit_amount": {
                         "amount": "-1234.56",
                         "currency": "usd",
@@ -1013,6 +1316,34 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payt_xxxxxxxxxxxxxx",
+                  "quote_accepted_at": "2026-01-01T12:00:00.000Z",
+                  "quote_amount_paid": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "quote_amount_remaining": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "quote_deposit_amount": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "quote_deposit_percentage": 1.1,
+                  "quote_invoice_ids": [
+                    "quote_invoice_ids"
+                  ],
+                  "quote_payment_url": "quote_payment_url",
+                  "quote_sent_at": "2026-01-01T12:00:00.000Z",
+                  "quote_signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                  "quote_signer_email": "quote_signer_email",
+                  "quote_signer_name": "Dana Whitfield",
                   "recipient_emails": [
                     "marcus@shinetime.example"
                   ],
@@ -1021,6 +1352,7 @@ import WhopSDK
                   "scheduled_send_at": "scheduled_send_at",
                   "sends_on_due_date": false,
                   "status": "draft",
+                  "subscription_starts_at": "subscription_starts_at",
                   "subtotal": {
                     "amount": "-1234.56",
                     "currency": "usd",
@@ -1033,6 +1365,7 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
+                  "time_zone": "UTC",
                   "total": {
                     "amount": "-1234.56",
                     "currency": "usd",
@@ -1051,6 +1384,10 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = Invoice(
+            account: AccountSummary(
+                id: "biz_xxxxxxxxxxxxxx",
+                title: "Shine Time Auto Detailing"
+            ),
             accountId: "biz_xxxxxxxxxxxxxx",
             amountDue: Money(
                 amount: "-1234.56",
@@ -1074,7 +1411,8 @@ import WhopSDK
                 displayDecimals: 2
             ),
             buyerFeePercentage: 0,
-            checkoutLink: Nullable<String>.value("pay_xxxxxxxxxxxxxx.eyJfcmFpbHMiOnsiZGF0YSI6WzEsZmFsc2VdLCJwdXIiOiJSZWNlaXB0XG5jaGVja291dF9tb3VudFxuIn19--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+            chargeAtSubscriptionStart: false,
+            checkoutLink: Nullable<String>.value("pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx"),
             createdAt: "2026-01-01T12:00:00.000Z",
             customerName: Nullable<String>.value("Dana"),
             deletable: false,
@@ -1082,9 +1420,10 @@ import WhopSDK
             emailAddress: Nullable<String>.value("marcus@shinetime.example"),
             id: "pay_xxxxxxxxxxxxxx",
             invoicePrefix: Nullable<String>.value("invoice_prefix"),
+            issuedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             lineItems: [
                 InvoiceLineItem(
-                    description: Nullable<String>.value("description"),
+                    description: Nullable<String>.value("Deposit toward invoice #xxxxxxxx: $225.00 of $750.00, $525.00 left after this"),
                     discountAmount: Nullable<Money>.value(Money(
                         amount: "-1234.56",
                         currency: "usd",
@@ -1092,7 +1431,13 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                    label: Nullable<String>.value("Ceramic Coating Package"),
+                    initialPrice: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
+                    label: Nullable<String>.value("Deposit (30%)"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                     quantity: 1,
                     subtotal: Nullable<Money>.value(Money(
@@ -1107,6 +1452,7 @@ import WhopSDK
                         decimals: 2,
                         displayDecimals: 2
                     )),
+                    trialPeriodDays: Nullable<Int>.value(1),
                     unitAmount: Nullable<Money>.value(Money(
                         amount: "-1234.56",
                         currency: "usd",
@@ -1137,6 +1483,34 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
+            quoteAcceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            quoteAmountPaid: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            quoteAmountRemaining: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            quoteDepositAmount: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            quoteDepositPercentage: Nullable<Double>.value(1.1),
+            quoteInvoiceIds: [
+                "quote_invoice_ids"
+            ],
+            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
+            quoteSentAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            quoteSignatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
+            quoteSignerName: Nullable<String>.value("Dana Whitfield"),
             recipientEmails: [
                 "marcus@shinetime.example"
             ],
@@ -1145,6 +1519,7 @@ import WhopSDK
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
             sendsOnDueDate: false,
             status: InvoiceStatus.draft,
+            subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
             subtotal: Money(
                 amount: "-1234.56",
                 currency: "usd",
@@ -1157,6 +1532,7 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             )),
+            timeZone: "UTC",
             total: Money(
                 amount: "-1234.56",
                 currency: "usd",
@@ -1186,6 +1562,10 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "id": "id",
+                    "title": "title"
+                  },
                   "account_id": "account_id",
                   "amount_due": {
                     "amount": "amount",
@@ -1209,6 +1589,7 @@ import WhopSDK
                     "display_decimals": 1
                   },
                   "buyer_fee_percentage": 1.1,
+                  "charge_at_subscription_start": true,
                   "checkout_link": "checkout_link",
                   "created_at": "created_at",
                   "customer_name": "customer_name",
@@ -1217,6 +1598,7 @@ import WhopSDK
                   "email_address": "email_address",
                   "id": "id",
                   "invoice_prefix": "invoice_prefix",
+                  "issued_at": "issued_at",
                   "line_items": [
                     {
                       "description": "description",
@@ -1227,6 +1609,12 @@ import WhopSDK
                         "display_decimals": 1
                       },
                       "id": "id",
+                      "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "label": "label",
                       "product_id": "product_id",
                       "quantity": 1.1,
@@ -1242,6 +1630,7 @@ import WhopSDK
                         "decimals": 1,
                         "display_decimals": 1
                       },
+                      "trial_period_days": 1,
                       "unit_amount": {
                         "amount": "amount",
                         "currency": "currency",
@@ -1259,6 +1648,12 @@ import WhopSDK
                         "display_decimals": 1
                       },
                       "id": "id",
+                      "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "label": "label",
                       "product_id": "product_id",
                       "quantity": 1.1,
@@ -1274,6 +1669,7 @@ import WhopSDK
                         "decimals": 1,
                         "display_decimals": 1
                       },
+                      "trial_period_days": 1,
                       "unit_amount": {
                         "amount": "amount",
                         "currency": "currency",
@@ -1306,6 +1702,35 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payment_method_id",
+                  "quote_accepted_at": "quote_accepted_at",
+                  "quote_amount_paid": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "quote_amount_remaining": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "quote_deposit_amount": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "quote_deposit_percentage": 1.1,
+                  "quote_invoice_ids": [
+                    "quote_invoice_ids",
+                    "quote_invoice_ids"
+                  ],
+                  "quote_payment_url": "quote_payment_url",
+                  "quote_sent_at": "quote_sent_at",
+                  "quote_signature_url": "quote_signature_url",
+                  "quote_signer_email": "quote_signer_email",
+                  "quote_signer_name": "quote_signer_name",
                   "recipient_emails": [
                     "recipient_emails",
                     "recipient_emails"
@@ -1315,6 +1740,7 @@ import WhopSDK
                   "scheduled_send_at": "scheduled_send_at",
                   "sends_on_due_date": true,
                   "status": "draft",
+                  "subscription_starts_at": "subscription_starts_at",
                   "subtotal": {
                     "amount": "amount",
                     "currency": "currency",
@@ -1327,6 +1753,7 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
+                  "time_zone": "time_zone",
                   "total": {
                     "amount": "amount",
                     "currency": "currency",
@@ -1345,6 +1772,10 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = Invoice(
+            account: AccountSummary(
+                id: "id",
+                title: "title"
+            ),
             accountId: "account_id",
             amountDue: Money(
                 amount: "amount",
@@ -1368,6 +1799,7 @@ import WhopSDK
                 displayDecimals: 1
             ),
             buyerFeePercentage: 1.1,
+            chargeAtSubscriptionStart: true,
             checkoutLink: Nullable<String>.value("checkout_link"),
             createdAt: "created_at",
             customerName: Nullable<String>.value("customer_name"),
@@ -1376,6 +1808,7 @@ import WhopSDK
             emailAddress: Nullable<String>.value("email_address"),
             id: "id",
             invoicePrefix: Nullable<String>.value("invoice_prefix"),
+            issuedAt: Nullable<String>.value("issued_at"),
             lineItems: [
                 InvoiceLineItem(
                     description: Nullable<String>.value("description"),
@@ -1386,6 +1819,12 @@ import WhopSDK
                         displayDecimals: 1
                     )),
                     id: Nullable<String>.value("id"),
+                    initialPrice: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -1401,6 +1840,7 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    trialPeriodDays: Nullable<Int>.value(1),
                     unitAmount: Nullable<Money>.value(Money(
                         amount: "amount",
                         currency: "currency",
@@ -1418,6 +1858,12 @@ import WhopSDK
                         displayDecimals: 1
                     )),
                     id: Nullable<String>.value("id"),
+                    initialPrice: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -1433,6 +1879,7 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    trialPeriodDays: Nullable<Int>.value(1),
                     unitAmount: Nullable<Money>.value(Money(
                         amount: "amount",
                         currency: "currency",
@@ -1465,6 +1912,35 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payment_method_id"),
+            quoteAcceptedAt: Nullable<String>.value("quote_accepted_at"),
+            quoteAmountPaid: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            quoteAmountRemaining: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            quoteDepositAmount: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            quoteDepositPercentage: Nullable<Double>.value(1.1),
+            quoteInvoiceIds: [
+                "quote_invoice_ids",
+                "quote_invoice_ids"
+            ],
+            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
+            quoteSentAt: Nullable<String>.value("quote_sent_at"),
+            quoteSignatureUrl: Nullable<String>.value("quote_signature_url"),
+            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
+            quoteSignerName: Nullable<String>.value("quote_signer_name"),
             recipientEmails: [
                 "recipient_emails",
                 "recipient_emails"
@@ -1474,6 +1950,7 @@ import WhopSDK
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
             sendsOnDueDate: true,
             status: InvoiceStatus.draft,
+            subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
             subtotal: Money(
                 amount: "amount",
                 currency: "currency",
@@ -1486,6 +1963,7 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             )),
+            timeZone: "time_zone",
             total: Money(
                 amount: "amount",
                 currency: "currency",
@@ -1518,6 +1996,10 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "id": "biz_xxxxxxxxxxxxxx",
+                    "title": "Shine Time Auto Detailing"
+                  },
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_due": {
                     "amount": "-1234.56",
@@ -1541,7 +2023,8 @@ import WhopSDK
                     "display_decimals": 2
                   },
                   "buyer_fee_percentage": 0,
-                  "checkout_link": "pay_xxxxxxxxxxxxxx.eyJfcmFpbHMiOnsiZGF0YSI6WzEsZmFsc2VdLCJwdXIiOiJSZWNlaXB0XG5jaGVja291dF9tb3VudFxuIn19--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                  "charge_at_subscription_start": false,
+                  "checkout_link": "pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "customer_name": "Dana",
                   "deletable": false,
@@ -1549,9 +2032,10 @@ import WhopSDK
                   "email_address": "marcus@shinetime.example",
                   "id": "pay_xxxxxxxxxxxxxx",
                   "invoice_prefix": "invoice_prefix",
+                  "issued_at": "2026-01-01T12:00:00.000Z",
                   "line_items": [
                     {
-                      "description": "description",
+                      "description": "Deposit toward invoice #xxxxxxxx: $225.00 of $750.00, $525.00 left after this",
                       "discount_amount": {
                         "amount": "-1234.56",
                         "currency": "usd",
@@ -1559,7 +2043,13 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "id": "li_xxxxxxxxxxxxxx",
-                      "label": "Ceramic Coating Package",
+                      "initial_price": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "label": "Deposit (30%)",
                       "product_id": "prod_xxxxxxxxxxxxxx",
                       "quantity": 1,
                       "subtotal": {
@@ -1574,6 +2064,7 @@ import WhopSDK
                         "decimals": 2,
                         "display_decimals": 2
                       },
+                      "trial_period_days": 1,
                       "unit_amount": {
                         "amount": "-1234.56",
                         "currency": "usd",
@@ -1604,6 +2095,34 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payt_xxxxxxxxxxxxxx",
+                  "quote_accepted_at": "2026-01-01T12:00:00.000Z",
+                  "quote_amount_paid": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "quote_amount_remaining": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "quote_deposit_amount": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "quote_deposit_percentage": 1.1,
+                  "quote_invoice_ids": [
+                    "quote_invoice_ids"
+                  ],
+                  "quote_payment_url": "quote_payment_url",
+                  "quote_sent_at": "2026-01-01T12:00:00.000Z",
+                  "quote_signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                  "quote_signer_email": "quote_signer_email",
+                  "quote_signer_name": "Dana Whitfield",
                   "recipient_emails": [
                     "marcus@shinetime.example"
                   ],
@@ -1612,6 +2131,7 @@ import WhopSDK
                   "scheduled_send_at": "scheduled_send_at",
                   "sends_on_due_date": false,
                   "status": "draft",
+                  "subscription_starts_at": "subscription_starts_at",
                   "subtotal": {
                     "amount": "-1234.56",
                     "currency": "usd",
@@ -1624,6 +2144,7 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
+                  "time_zone": "UTC",
                   "total": {
                     "amount": "-1234.56",
                     "currency": "usd",
@@ -1642,6 +2163,10 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = Invoice(
+            account: AccountSummary(
+                id: "biz_xxxxxxxxxxxxxx",
+                title: "Shine Time Auto Detailing"
+            ),
             accountId: "biz_xxxxxxxxxxxxxx",
             amountDue: Money(
                 amount: "-1234.56",
@@ -1665,7 +2190,8 @@ import WhopSDK
                 displayDecimals: 2
             ),
             buyerFeePercentage: 0,
-            checkoutLink: Nullable<String>.value("pay_xxxxxxxxxxxxxx.eyJfcmFpbHMiOnsiZGF0YSI6WzEsZmFsc2VdLCJwdXIiOiJSZWNlaXB0XG5jaGVja291dF9tb3VudFxuIn19--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+            chargeAtSubscriptionStart: false,
+            checkoutLink: Nullable<String>.value("pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx"),
             createdAt: "2026-01-01T12:00:00.000Z",
             customerName: Nullable<String>.value("Dana"),
             deletable: false,
@@ -1673,9 +2199,10 @@ import WhopSDK
             emailAddress: Nullable<String>.value("marcus@shinetime.example"),
             id: "pay_xxxxxxxxxxxxxx",
             invoicePrefix: Nullable<String>.value("invoice_prefix"),
+            issuedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             lineItems: [
                 InvoiceLineItem(
-                    description: Nullable<String>.value("description"),
+                    description: Nullable<String>.value("Deposit toward invoice #xxxxxxxx: $225.00 of $750.00, $525.00 left after this"),
                     discountAmount: Nullable<Money>.value(Money(
                         amount: "-1234.56",
                         currency: "usd",
@@ -1683,7 +2210,13 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                    label: Nullable<String>.value("Ceramic Coating Package"),
+                    initialPrice: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
+                    label: Nullable<String>.value("Deposit (30%)"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                     quantity: 1,
                     subtotal: Nullable<Money>.value(Money(
@@ -1698,6 +2231,7 @@ import WhopSDK
                         decimals: 2,
                         displayDecimals: 2
                     )),
+                    trialPeriodDays: Nullable<Int>.value(1),
                     unitAmount: Nullable<Money>.value(Money(
                         amount: "-1234.56",
                         currency: "usd",
@@ -1728,6 +2262,34 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
+            quoteAcceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            quoteAmountPaid: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            quoteAmountRemaining: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            quoteDepositAmount: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            quoteDepositPercentage: Nullable<Double>.value(1.1),
+            quoteInvoiceIds: [
+                "quote_invoice_ids"
+            ],
+            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
+            quoteSentAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            quoteSignatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
+            quoteSignerName: Nullable<String>.value("Dana Whitfield"),
             recipientEmails: [
                 "marcus@shinetime.example"
             ],
@@ -1736,6 +2298,7 @@ import WhopSDK
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
             sendsOnDueDate: false,
             status: InvoiceStatus.draft,
+            subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
             subtotal: Money(
                 amount: "-1234.56",
                 currency: "usd",
@@ -1748,6 +2311,7 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             )),
+            timeZone: "UTC",
             total: Money(
                 amount: "-1234.56",
                 currency: "usd",
@@ -1770,6 +2334,10 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "id": "id",
+                    "title": "title"
+                  },
                   "account_id": "account_id",
                   "amount_due": {
                     "amount": "amount",
@@ -1793,6 +2361,7 @@ import WhopSDK
                     "display_decimals": 1
                   },
                   "buyer_fee_percentage": 1.1,
+                  "charge_at_subscription_start": true,
                   "checkout_link": "checkout_link",
                   "created_at": "created_at",
                   "customer_name": "customer_name",
@@ -1801,6 +2370,7 @@ import WhopSDK
                   "email_address": "email_address",
                   "id": "id",
                   "invoice_prefix": "invoice_prefix",
+                  "issued_at": "issued_at",
                   "line_items": [
                     {
                       "description": "description",
@@ -1811,6 +2381,12 @@ import WhopSDK
                         "display_decimals": 1
                       },
                       "id": "id",
+                      "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "label": "label",
                       "product_id": "product_id",
                       "quantity": 1.1,
@@ -1826,6 +2402,7 @@ import WhopSDK
                         "decimals": 1,
                         "display_decimals": 1
                       },
+                      "trial_period_days": 1,
                       "unit_amount": {
                         "amount": "amount",
                         "currency": "currency",
@@ -1843,6 +2420,12 @@ import WhopSDK
                         "display_decimals": 1
                       },
                       "id": "id",
+                      "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "label": "label",
                       "product_id": "product_id",
                       "quantity": 1.1,
@@ -1858,6 +2441,7 @@ import WhopSDK
                         "decimals": 1,
                         "display_decimals": 1
                       },
+                      "trial_period_days": 1,
                       "unit_amount": {
                         "amount": "amount",
                         "currency": "currency",
@@ -1890,6 +2474,35 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payment_method_id",
+                  "quote_accepted_at": "quote_accepted_at",
+                  "quote_amount_paid": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "quote_amount_remaining": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "quote_deposit_amount": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "quote_deposit_percentage": 1.1,
+                  "quote_invoice_ids": [
+                    "quote_invoice_ids",
+                    "quote_invoice_ids"
+                  ],
+                  "quote_payment_url": "quote_payment_url",
+                  "quote_sent_at": "quote_sent_at",
+                  "quote_signature_url": "quote_signature_url",
+                  "quote_signer_email": "quote_signer_email",
+                  "quote_signer_name": "quote_signer_name",
                   "recipient_emails": [
                     "recipient_emails",
                     "recipient_emails"
@@ -1899,6 +2512,7 @@ import WhopSDK
                   "scheduled_send_at": "scheduled_send_at",
                   "sends_on_due_date": true,
                   "status": "draft",
+                  "subscription_starts_at": "subscription_starts_at",
                   "subtotal": {
                     "amount": "amount",
                     "currency": "currency",
@@ -1911,6 +2525,7 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
+                  "time_zone": "time_zone",
                   "total": {
                     "amount": "amount",
                     "currency": "currency",
@@ -1929,6 +2544,10 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = Invoice(
+            account: AccountSummary(
+                id: "id",
+                title: "title"
+            ),
             accountId: "account_id",
             amountDue: Money(
                 amount: "amount",
@@ -1952,6 +2571,7 @@ import WhopSDK
                 displayDecimals: 1
             ),
             buyerFeePercentage: 1.1,
+            chargeAtSubscriptionStart: true,
             checkoutLink: Nullable<String>.value("checkout_link"),
             createdAt: "created_at",
             customerName: Nullable<String>.value("customer_name"),
@@ -1960,6 +2580,7 @@ import WhopSDK
             emailAddress: Nullable<String>.value("email_address"),
             id: "id",
             invoicePrefix: Nullable<String>.value("invoice_prefix"),
+            issuedAt: Nullable<String>.value("issued_at"),
             lineItems: [
                 InvoiceLineItem(
                     description: Nullable<String>.value("description"),
@@ -1970,6 +2591,12 @@ import WhopSDK
                         displayDecimals: 1
                     )),
                     id: Nullable<String>.value("id"),
+                    initialPrice: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -1985,6 +2612,7 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    trialPeriodDays: Nullable<Int>.value(1),
                     unitAmount: Nullable<Money>.value(Money(
                         amount: "amount",
                         currency: "currency",
@@ -2002,6 +2630,12 @@ import WhopSDK
                         displayDecimals: 1
                     )),
                     id: Nullable<String>.value("id"),
+                    initialPrice: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -2017,6 +2651,7 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    trialPeriodDays: Nullable<Int>.value(1),
                     unitAmount: Nullable<Money>.value(Money(
                         amount: "amount",
                         currency: "currency",
@@ -2049,6 +2684,35 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payment_method_id"),
+            quoteAcceptedAt: Nullable<String>.value("quote_accepted_at"),
+            quoteAmountPaid: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            quoteAmountRemaining: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            quoteDepositAmount: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            quoteDepositPercentage: Nullable<Double>.value(1.1),
+            quoteInvoiceIds: [
+                "quote_invoice_ids",
+                "quote_invoice_ids"
+            ],
+            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
+            quoteSentAt: Nullable<String>.value("quote_sent_at"),
+            quoteSignatureUrl: Nullable<String>.value("quote_signature_url"),
+            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
+            quoteSignerName: Nullable<String>.value("quote_signer_name"),
             recipientEmails: [
                 "recipient_emails",
                 "recipient_emails"
@@ -2058,6 +2722,7 @@ import WhopSDK
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
             sendsOnDueDate: true,
             status: InvoiceStatus.draft,
+            subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
             subtotal: Money(
                 amount: "amount",
                 currency: "currency",
@@ -2070,6 +2735,7 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             )),
+            timeZone: "time_zone",
             total: Money(
                 amount: "amount",
                 currency: "currency",
@@ -2148,6 +2814,10 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "id": "biz_xxxxxxxxxxxxxx",
+                    "title": "Shine Time Auto Detailing"
+                  },
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_due": {
                     "amount": "-1234.56",
@@ -2171,7 +2841,8 @@ import WhopSDK
                     "display_decimals": 2
                   },
                   "buyer_fee_percentage": 0,
-                  "checkout_link": "pay_xxxxxxxxxxxxxx.eyJfcmFpbHMiOnsiZGF0YSI6WzEsZmFsc2VdLCJwdXIiOiJSZWNlaXB0XG5jaGVja291dF9tb3VudFxuIn19--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                  "charge_at_subscription_start": false,
+                  "checkout_link": "pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "customer_name": "Dana",
                   "deletable": false,
@@ -2179,9 +2850,10 @@ import WhopSDK
                   "email_address": "marcus@shinetime.example",
                   "id": "pay_xxxxxxxxxxxxxx",
                   "invoice_prefix": "invoice_prefix",
+                  "issued_at": "2026-01-01T12:00:00.000Z",
                   "line_items": [
                     {
-                      "description": "description",
+                      "description": "Deposit toward invoice #xxxxxxxx: $225.00 of $750.00, $525.00 left after this",
                       "discount_amount": {
                         "amount": "-1234.56",
                         "currency": "usd",
@@ -2189,7 +2861,13 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "id": "li_xxxxxxxxxxxxxx",
-                      "label": "Ceramic Coating Package",
+                      "initial_price": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "label": "Deposit (30%)",
                       "product_id": "prod_xxxxxxxxxxxxxx",
                       "quantity": 1,
                       "subtotal": {
@@ -2204,6 +2882,7 @@ import WhopSDK
                         "decimals": 2,
                         "display_decimals": 2
                       },
+                      "trial_period_days": 1,
                       "unit_amount": {
                         "amount": "-1234.56",
                         "currency": "usd",
@@ -2234,6 +2913,34 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payt_xxxxxxxxxxxxxx",
+                  "quote_accepted_at": "2026-01-01T12:00:00.000Z",
+                  "quote_amount_paid": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "quote_amount_remaining": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "quote_deposit_amount": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "quote_deposit_percentage": 1.1,
+                  "quote_invoice_ids": [
+                    "quote_invoice_ids"
+                  ],
+                  "quote_payment_url": "quote_payment_url",
+                  "quote_sent_at": "2026-01-01T12:00:00.000Z",
+                  "quote_signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                  "quote_signer_email": "quote_signer_email",
+                  "quote_signer_name": "Dana Whitfield",
                   "recipient_emails": [
                     "marcus@shinetime.example"
                   ],
@@ -2242,6 +2949,7 @@ import WhopSDK
                   "scheduled_send_at": "scheduled_send_at",
                   "sends_on_due_date": false,
                   "status": "draft",
+                  "subscription_starts_at": "subscription_starts_at",
                   "subtotal": {
                     "amount": "-1234.56",
                     "currency": "usd",
@@ -2254,6 +2962,7 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
+                  "time_zone": "UTC",
                   "total": {
                     "amount": "-1234.56",
                     "currency": "usd",
@@ -2272,6 +2981,10 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = Invoice(
+            account: AccountSummary(
+                id: "biz_xxxxxxxxxxxxxx",
+                title: "Shine Time Auto Detailing"
+            ),
             accountId: "biz_xxxxxxxxxxxxxx",
             amountDue: Money(
                 amount: "-1234.56",
@@ -2295,7 +3008,8 @@ import WhopSDK
                 displayDecimals: 2
             ),
             buyerFeePercentage: 0,
-            checkoutLink: Nullable<String>.value("pay_xxxxxxxxxxxxxx.eyJfcmFpbHMiOnsiZGF0YSI6WzEsZmFsc2VdLCJwdXIiOiJSZWNlaXB0XG5jaGVja291dF9tb3VudFxuIn19--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+            chargeAtSubscriptionStart: false,
+            checkoutLink: Nullable<String>.value("pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx"),
             createdAt: "2026-01-01T12:00:00.000Z",
             customerName: Nullable<String>.value("Dana"),
             deletable: false,
@@ -2303,9 +3017,10 @@ import WhopSDK
             emailAddress: Nullable<String>.value("marcus@shinetime.example"),
             id: "pay_xxxxxxxxxxxxxx",
             invoicePrefix: Nullable<String>.value("invoice_prefix"),
+            issuedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             lineItems: [
                 InvoiceLineItem(
-                    description: Nullable<String>.value("description"),
+                    description: Nullable<String>.value("Deposit toward invoice #xxxxxxxx: $225.00 of $750.00, $525.00 left after this"),
                     discountAmount: Nullable<Money>.value(Money(
                         amount: "-1234.56",
                         currency: "usd",
@@ -2313,7 +3028,13 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                    label: Nullable<String>.value("Ceramic Coating Package"),
+                    initialPrice: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
+                    label: Nullable<String>.value("Deposit (30%)"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                     quantity: 1,
                     subtotal: Nullable<Money>.value(Money(
@@ -2328,6 +3049,7 @@ import WhopSDK
                         decimals: 2,
                         displayDecimals: 2
                     )),
+                    trialPeriodDays: Nullable<Int>.value(1),
                     unitAmount: Nullable<Money>.value(Money(
                         amount: "-1234.56",
                         currency: "usd",
@@ -2358,6 +3080,34 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
+            quoteAcceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            quoteAmountPaid: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            quoteAmountRemaining: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            quoteDepositAmount: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            quoteDepositPercentage: Nullable<Double>.value(1.1),
+            quoteInvoiceIds: [
+                "quote_invoice_ids"
+            ],
+            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
+            quoteSentAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            quoteSignatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
+            quoteSignerName: Nullable<String>.value("Dana Whitfield"),
             recipientEmails: [
                 "marcus@shinetime.example"
             ],
@@ -2366,6 +3116,7 @@ import WhopSDK
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
             sendsOnDueDate: false,
             status: InvoiceStatus.draft,
+            subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
             subtotal: Money(
                 amount: "-1234.56",
                 currency: "usd",
@@ -2378,6 +3129,7 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             )),
+            timeZone: "UTC",
             total: Money(
                 amount: "-1234.56",
                 currency: "usd",
@@ -2401,6 +3153,10 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "id": "id",
+                    "title": "title"
+                  },
                   "account_id": "account_id",
                   "amount_due": {
                     "amount": "amount",
@@ -2424,6 +3180,7 @@ import WhopSDK
                     "display_decimals": 1
                   },
                   "buyer_fee_percentage": 1.1,
+                  "charge_at_subscription_start": true,
                   "checkout_link": "checkout_link",
                   "created_at": "created_at",
                   "customer_name": "customer_name",
@@ -2432,6 +3189,7 @@ import WhopSDK
                   "email_address": "email_address",
                   "id": "id",
                   "invoice_prefix": "invoice_prefix",
+                  "issued_at": "issued_at",
                   "line_items": [
                     {
                       "description": "description",
@@ -2442,6 +3200,12 @@ import WhopSDK
                         "display_decimals": 1
                       },
                       "id": "id",
+                      "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "label": "label",
                       "product_id": "product_id",
                       "quantity": 1.1,
@@ -2457,6 +3221,7 @@ import WhopSDK
                         "decimals": 1,
                         "display_decimals": 1
                       },
+                      "trial_period_days": 1,
                       "unit_amount": {
                         "amount": "amount",
                         "currency": "currency",
@@ -2474,6 +3239,12 @@ import WhopSDK
                         "display_decimals": 1
                       },
                       "id": "id",
+                      "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "label": "label",
                       "product_id": "product_id",
                       "quantity": 1.1,
@@ -2489,6 +3260,7 @@ import WhopSDK
                         "decimals": 1,
                         "display_decimals": 1
                       },
+                      "trial_period_days": 1,
                       "unit_amount": {
                         "amount": "amount",
                         "currency": "currency",
@@ -2521,6 +3293,35 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payment_method_id",
+                  "quote_accepted_at": "quote_accepted_at",
+                  "quote_amount_paid": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "quote_amount_remaining": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "quote_deposit_amount": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "quote_deposit_percentage": 1.1,
+                  "quote_invoice_ids": [
+                    "quote_invoice_ids",
+                    "quote_invoice_ids"
+                  ],
+                  "quote_payment_url": "quote_payment_url",
+                  "quote_sent_at": "quote_sent_at",
+                  "quote_signature_url": "quote_signature_url",
+                  "quote_signer_email": "quote_signer_email",
+                  "quote_signer_name": "quote_signer_name",
                   "recipient_emails": [
                     "recipient_emails",
                     "recipient_emails"
@@ -2530,6 +3331,7 @@ import WhopSDK
                   "scheduled_send_at": "scheduled_send_at",
                   "sends_on_due_date": true,
                   "status": "draft",
+                  "subscription_starts_at": "subscription_starts_at",
                   "subtotal": {
                     "amount": "amount",
                     "currency": "currency",
@@ -2542,6 +3344,7 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
+                  "time_zone": "time_zone",
                   "total": {
                     "amount": "amount",
                     "currency": "currency",
@@ -2560,6 +3363,10 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = Invoice(
+            account: AccountSummary(
+                id: "id",
+                title: "title"
+            ),
             accountId: "account_id",
             amountDue: Money(
                 amount: "amount",
@@ -2583,6 +3390,7 @@ import WhopSDK
                 displayDecimals: 1
             ),
             buyerFeePercentage: 1.1,
+            chargeAtSubscriptionStart: true,
             checkoutLink: Nullable<String>.value("checkout_link"),
             createdAt: "created_at",
             customerName: Nullable<String>.value("customer_name"),
@@ -2591,6 +3399,7 @@ import WhopSDK
             emailAddress: Nullable<String>.value("email_address"),
             id: "id",
             invoicePrefix: Nullable<String>.value("invoice_prefix"),
+            issuedAt: Nullable<String>.value("issued_at"),
             lineItems: [
                 InvoiceLineItem(
                     description: Nullable<String>.value("description"),
@@ -2601,6 +3410,12 @@ import WhopSDK
                         displayDecimals: 1
                     )),
                     id: Nullable<String>.value("id"),
+                    initialPrice: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -2616,6 +3431,7 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    trialPeriodDays: Nullable<Int>.value(1),
                     unitAmount: Nullable<Money>.value(Money(
                         amount: "amount",
                         currency: "currency",
@@ -2633,6 +3449,12 @@ import WhopSDK
                         displayDecimals: 1
                     )),
                     id: Nullable<String>.value("id"),
+                    initialPrice: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -2648,6 +3470,7 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    trialPeriodDays: Nullable<Int>.value(1),
                     unitAmount: Nullable<Money>.value(Money(
                         amount: "amount",
                         currency: "currency",
@@ -2680,6 +3503,35 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payment_method_id"),
+            quoteAcceptedAt: Nullable<String>.value("quote_accepted_at"),
+            quoteAmountPaid: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            quoteAmountRemaining: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            quoteDepositAmount: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            quoteDepositPercentage: Nullable<Double>.value(1.1),
+            quoteInvoiceIds: [
+                "quote_invoice_ids",
+                "quote_invoice_ids"
+            ],
+            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
+            quoteSentAt: Nullable<String>.value("quote_sent_at"),
+            quoteSignatureUrl: Nullable<String>.value("quote_signature_url"),
+            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
+            quoteSignerName: Nullable<String>.value("quote_signer_name"),
             recipientEmails: [
                 "recipient_emails",
                 "recipient_emails"
@@ -2689,6 +3541,7 @@ import WhopSDK
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
             sendsOnDueDate: true,
             status: InvoiceStatus.draft,
+            subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
             subtotal: Money(
                 amount: "amount",
                 currency: "currency",
@@ -2701,6 +3554,7 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             )),
+            timeZone: "time_zone",
             total: Money(
                 amount: "amount",
                 currency: "currency",
@@ -2724,6 +3578,10 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "id": "biz_xxxxxxxxxxxxxx",
+                    "title": "Shine Time Auto Detailing"
+                  },
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_due": {
                     "amount": "-1234.56",
@@ -2747,7 +3605,8 @@ import WhopSDK
                     "display_decimals": 2
                   },
                   "buyer_fee_percentage": 0,
-                  "checkout_link": "pay_xxxxxxxxxxxxxx.eyJfcmFpbHMiOnsiZGF0YSI6WzEsZmFsc2VdLCJwdXIiOiJSZWNlaXB0XG5jaGVja291dF9tb3VudFxuIn19--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                  "charge_at_subscription_start": false,
+                  "checkout_link": "pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "customer_name": "Dana",
                   "deletable": false,
@@ -2755,9 +3614,10 @@ import WhopSDK
                   "email_address": "marcus@shinetime.example",
                   "id": "pay_xxxxxxxxxxxxxx",
                   "invoice_prefix": "invoice_prefix",
+                  "issued_at": "2026-01-01T12:00:00.000Z",
                   "line_items": [
                     {
-                      "description": "description",
+                      "description": "Deposit toward invoice #xxxxxxxx: $225.00 of $750.00, $525.00 left after this",
                       "discount_amount": {
                         "amount": "-1234.56",
                         "currency": "usd",
@@ -2765,7 +3625,13 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "id": "li_xxxxxxxxxxxxxx",
-                      "label": "Ceramic Coating Package",
+                      "initial_price": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "label": "Deposit (30%)",
                       "product_id": "prod_xxxxxxxxxxxxxx",
                       "quantity": 1,
                       "subtotal": {
@@ -2780,6 +3646,7 @@ import WhopSDK
                         "decimals": 2,
                         "display_decimals": 2
                       },
+                      "trial_period_days": 1,
                       "unit_amount": {
                         "amount": "-1234.56",
                         "currency": "usd",
@@ -2810,6 +3677,34 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payt_xxxxxxxxxxxxxx",
+                  "quote_accepted_at": "2026-01-01T12:00:00.000Z",
+                  "quote_amount_paid": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "quote_amount_remaining": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "quote_deposit_amount": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "quote_deposit_percentage": 1.1,
+                  "quote_invoice_ids": [
+                    "quote_invoice_ids"
+                  ],
+                  "quote_payment_url": "quote_payment_url",
+                  "quote_sent_at": "2026-01-01T12:00:00.000Z",
+                  "quote_signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                  "quote_signer_email": "quote_signer_email",
+                  "quote_signer_name": "Dana Whitfield",
                   "recipient_emails": [
                     "marcus@shinetime.example"
                   ],
@@ -2818,6 +3713,7 @@ import WhopSDK
                   "scheduled_send_at": "scheduled_send_at",
                   "sends_on_due_date": false,
                   "status": "draft",
+                  "subscription_starts_at": "subscription_starts_at",
                   "subtotal": {
                     "amount": "-1234.56",
                     "currency": "usd",
@@ -2830,6 +3726,7 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
+                  "time_zone": "UTC",
                   "total": {
                     "amount": "-1234.56",
                     "currency": "usd",
@@ -2848,6 +3745,10 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = Invoice(
+            account: AccountSummary(
+                id: "biz_xxxxxxxxxxxxxx",
+                title: "Shine Time Auto Detailing"
+            ),
             accountId: "biz_xxxxxxxxxxxxxx",
             amountDue: Money(
                 amount: "-1234.56",
@@ -2871,7 +3772,8 @@ import WhopSDK
                 displayDecimals: 2
             ),
             buyerFeePercentage: 0,
-            checkoutLink: Nullable<String>.value("pay_xxxxxxxxxxxxxx.eyJfcmFpbHMiOnsiZGF0YSI6WzEsZmFsc2VdLCJwdXIiOiJSZWNlaXB0XG5jaGVja291dF9tb3VudFxuIn19--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+            chargeAtSubscriptionStart: false,
+            checkoutLink: Nullable<String>.value("pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx"),
             createdAt: "2026-01-01T12:00:00.000Z",
             customerName: Nullable<String>.value("Dana"),
             deletable: false,
@@ -2879,9 +3781,10 @@ import WhopSDK
             emailAddress: Nullable<String>.value("marcus@shinetime.example"),
             id: "pay_xxxxxxxxxxxxxx",
             invoicePrefix: Nullable<String>.value("invoice_prefix"),
+            issuedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             lineItems: [
                 InvoiceLineItem(
-                    description: Nullable<String>.value("description"),
+                    description: Nullable<String>.value("Deposit toward invoice #xxxxxxxx: $225.00 of $750.00, $525.00 left after this"),
                     discountAmount: Nullable<Money>.value(Money(
                         amount: "-1234.56",
                         currency: "usd",
@@ -2889,7 +3792,13 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                    label: Nullable<String>.value("Ceramic Coating Package"),
+                    initialPrice: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
+                    label: Nullable<String>.value("Deposit (30%)"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                     quantity: 1,
                     subtotal: Nullable<Money>.value(Money(
@@ -2904,6 +3813,7 @@ import WhopSDK
                         decimals: 2,
                         displayDecimals: 2
                     )),
+                    trialPeriodDays: Nullable<Int>.value(1),
                     unitAmount: Nullable<Money>.value(Money(
                         amount: "-1234.56",
                         currency: "usd",
@@ -2934,6 +3844,34 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
+            quoteAcceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            quoteAmountPaid: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            quoteAmountRemaining: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            quoteDepositAmount: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            quoteDepositPercentage: Nullable<Double>.value(1.1),
+            quoteInvoiceIds: [
+                "quote_invoice_ids"
+            ],
+            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
+            quoteSentAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            quoteSignatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
+            quoteSignerName: Nullable<String>.value("Dana Whitfield"),
             recipientEmails: [
                 "marcus@shinetime.example"
             ],
@@ -2942,6 +3880,7 @@ import WhopSDK
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
             sendsOnDueDate: false,
             status: InvoiceStatus.draft,
+            subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
             subtotal: Money(
                 amount: "-1234.56",
                 currency: "usd",
@@ -2954,6 +3893,7 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             )),
+            timeZone: "UTC",
             total: Money(
                 amount: "-1234.56",
                 currency: "usd",
@@ -2977,6 +3917,10 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "id": "id",
+                    "title": "title"
+                  },
                   "account_id": "account_id",
                   "amount_due": {
                     "amount": "amount",
@@ -3000,6 +3944,7 @@ import WhopSDK
                     "display_decimals": 1
                   },
                   "buyer_fee_percentage": 1.1,
+                  "charge_at_subscription_start": true,
                   "checkout_link": "checkout_link",
                   "created_at": "created_at",
                   "customer_name": "customer_name",
@@ -3008,6 +3953,7 @@ import WhopSDK
                   "email_address": "email_address",
                   "id": "id",
                   "invoice_prefix": "invoice_prefix",
+                  "issued_at": "issued_at",
                   "line_items": [
                     {
                       "description": "description",
@@ -3018,6 +3964,12 @@ import WhopSDK
                         "display_decimals": 1
                       },
                       "id": "id",
+                      "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "label": "label",
                       "product_id": "product_id",
                       "quantity": 1.1,
@@ -3033,6 +3985,7 @@ import WhopSDK
                         "decimals": 1,
                         "display_decimals": 1
                       },
+                      "trial_period_days": 1,
                       "unit_amount": {
                         "amount": "amount",
                         "currency": "currency",
@@ -3050,6 +4003,12 @@ import WhopSDK
                         "display_decimals": 1
                       },
                       "id": "id",
+                      "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "label": "label",
                       "product_id": "product_id",
                       "quantity": 1.1,
@@ -3065,6 +4024,7 @@ import WhopSDK
                         "decimals": 1,
                         "display_decimals": 1
                       },
+                      "trial_period_days": 1,
                       "unit_amount": {
                         "amount": "amount",
                         "currency": "currency",
@@ -3097,6 +4057,35 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payment_method_id",
+                  "quote_accepted_at": "quote_accepted_at",
+                  "quote_amount_paid": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "quote_amount_remaining": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "quote_deposit_amount": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "quote_deposit_percentage": 1.1,
+                  "quote_invoice_ids": [
+                    "quote_invoice_ids",
+                    "quote_invoice_ids"
+                  ],
+                  "quote_payment_url": "quote_payment_url",
+                  "quote_sent_at": "quote_sent_at",
+                  "quote_signature_url": "quote_signature_url",
+                  "quote_signer_email": "quote_signer_email",
+                  "quote_signer_name": "quote_signer_name",
                   "recipient_emails": [
                     "recipient_emails",
                     "recipient_emails"
@@ -3106,6 +4095,7 @@ import WhopSDK
                   "scheduled_send_at": "scheduled_send_at",
                   "sends_on_due_date": true,
                   "status": "draft",
+                  "subscription_starts_at": "subscription_starts_at",
                   "subtotal": {
                     "amount": "amount",
                     "currency": "currency",
@@ -3118,6 +4108,7 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
+                  "time_zone": "time_zone",
                   "total": {
                     "amount": "amount",
                     "currency": "currency",
@@ -3136,6 +4127,10 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = Invoice(
+            account: AccountSummary(
+                id: "id",
+                title: "title"
+            ),
             accountId: "account_id",
             amountDue: Money(
                 amount: "amount",
@@ -3159,6 +4154,7 @@ import WhopSDK
                 displayDecimals: 1
             ),
             buyerFeePercentage: 1.1,
+            chargeAtSubscriptionStart: true,
             checkoutLink: Nullable<String>.value("checkout_link"),
             createdAt: "created_at",
             customerName: Nullable<String>.value("customer_name"),
@@ -3167,6 +4163,7 @@ import WhopSDK
             emailAddress: Nullable<String>.value("email_address"),
             id: "id",
             invoicePrefix: Nullable<String>.value("invoice_prefix"),
+            issuedAt: Nullable<String>.value("issued_at"),
             lineItems: [
                 InvoiceLineItem(
                     description: Nullable<String>.value("description"),
@@ -3177,6 +4174,12 @@ import WhopSDK
                         displayDecimals: 1
                     )),
                     id: Nullable<String>.value("id"),
+                    initialPrice: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -3192,6 +4195,7 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    trialPeriodDays: Nullable<Int>.value(1),
                     unitAmount: Nullable<Money>.value(Money(
                         amount: "amount",
                         currency: "currency",
@@ -3209,6 +4213,12 @@ import WhopSDK
                         displayDecimals: 1
                     )),
                     id: Nullable<String>.value("id"),
+                    initialPrice: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -3224,6 +4234,7 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    trialPeriodDays: Nullable<Int>.value(1),
                     unitAmount: Nullable<Money>.value(Money(
                         amount: "amount",
                         currency: "currency",
@@ -3256,6 +4267,35 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payment_method_id"),
+            quoteAcceptedAt: Nullable<String>.value("quote_accepted_at"),
+            quoteAmountPaid: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            quoteAmountRemaining: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            quoteDepositAmount: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            quoteDepositPercentage: Nullable<Double>.value(1.1),
+            quoteInvoiceIds: [
+                "quote_invoice_ids",
+                "quote_invoice_ids"
+            ],
+            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
+            quoteSentAt: Nullable<String>.value("quote_sent_at"),
+            quoteSignatureUrl: Nullable<String>.value("quote_signature_url"),
+            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
+            quoteSignerName: Nullable<String>.value("quote_signer_name"),
             recipientEmails: [
                 "recipient_emails",
                 "recipient_emails"
@@ -3265,6 +4305,7 @@ import WhopSDK
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
             sendsOnDueDate: true,
             status: InvoiceStatus.draft,
+            subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
             subtotal: Money(
                 amount: "amount",
                 currency: "currency",
@@ -3277,6 +4318,7 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             )),
+            timeZone: "time_zone",
             total: Money(
                 amount: "amount",
                 currency: "currency",
@@ -3358,6 +4400,10 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "id": "biz_xxxxxxxxxxxxxx",
+                    "title": "Shine Time Auto Detailing"
+                  },
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_due": {
                     "amount": "-1234.56",
@@ -3381,7 +4427,8 @@ import WhopSDK
                     "display_decimals": 2
                   },
                   "buyer_fee_percentage": 0,
-                  "checkout_link": "pay_xxxxxxxxxxxxxx.eyJfcmFpbHMiOnsiZGF0YSI6WzEsZmFsc2VdLCJwdXIiOiJSZWNlaXB0XG5jaGVja291dF9tb3VudFxuIn19--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                  "charge_at_subscription_start": false,
+                  "checkout_link": "pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "customer_name": "Dana",
                   "deletable": false,
@@ -3389,9 +4436,10 @@ import WhopSDK
                   "email_address": "marcus@shinetime.example",
                   "id": "pay_xxxxxxxxxxxxxx",
                   "invoice_prefix": "invoice_prefix",
+                  "issued_at": "2026-01-01T12:00:00.000Z",
                   "line_items": [
                     {
-                      "description": "description",
+                      "description": "Deposit toward invoice #xxxxxxxx: $225.00 of $750.00, $525.00 left after this",
                       "discount_amount": {
                         "amount": "-1234.56",
                         "currency": "usd",
@@ -3399,7 +4447,13 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "id": "li_xxxxxxxxxxxxxx",
-                      "label": "Ceramic Coating Package",
+                      "initial_price": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "label": "Deposit (30%)",
                       "product_id": "prod_xxxxxxxxxxxxxx",
                       "quantity": 1,
                       "subtotal": {
@@ -3414,6 +4468,7 @@ import WhopSDK
                         "decimals": 2,
                         "display_decimals": 2
                       },
+                      "trial_period_days": 1,
                       "unit_amount": {
                         "amount": "-1234.56",
                         "currency": "usd",
@@ -3444,6 +4499,34 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payt_xxxxxxxxxxxxxx",
+                  "quote_accepted_at": "2026-01-01T12:00:00.000Z",
+                  "quote_amount_paid": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "quote_amount_remaining": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "quote_deposit_amount": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "quote_deposit_percentage": 1.1,
+                  "quote_invoice_ids": [
+                    "quote_invoice_ids"
+                  ],
+                  "quote_payment_url": "quote_payment_url",
+                  "quote_sent_at": "2026-01-01T12:00:00.000Z",
+                  "quote_signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                  "quote_signer_email": "quote_signer_email",
+                  "quote_signer_name": "Dana Whitfield",
                   "recipient_emails": [
                     "marcus@shinetime.example"
                   ],
@@ -3452,6 +4535,7 @@ import WhopSDK
                   "scheduled_send_at": "scheduled_send_at",
                   "sends_on_due_date": false,
                   "status": "draft",
+                  "subscription_starts_at": "subscription_starts_at",
                   "subtotal": {
                     "amount": "-1234.56",
                     "currency": "usd",
@@ -3464,6 +4548,7 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
+                  "time_zone": "UTC",
                   "total": {
                     "amount": "-1234.56",
                     "currency": "usd",
@@ -3482,6 +4567,10 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = Invoice(
+            account: AccountSummary(
+                id: "biz_xxxxxxxxxxxxxx",
+                title: "Shine Time Auto Detailing"
+            ),
             accountId: "biz_xxxxxxxxxxxxxx",
             amountDue: Money(
                 amount: "-1234.56",
@@ -3505,7 +4594,8 @@ import WhopSDK
                 displayDecimals: 2
             ),
             buyerFeePercentage: 0,
-            checkoutLink: Nullable<String>.value("pay_xxxxxxxxxxxxxx.eyJfcmFpbHMiOnsiZGF0YSI6WzEsZmFsc2VdLCJwdXIiOiJSZWNlaXB0XG5jaGVja291dF9tb3VudFxuIn19--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+            chargeAtSubscriptionStart: false,
+            checkoutLink: Nullable<String>.value("pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx"),
             createdAt: "2026-01-01T12:00:00.000Z",
             customerName: Nullable<String>.value("Dana"),
             deletable: false,
@@ -3513,9 +4603,10 @@ import WhopSDK
             emailAddress: Nullable<String>.value("marcus@shinetime.example"),
             id: "pay_xxxxxxxxxxxxxx",
             invoicePrefix: Nullable<String>.value("invoice_prefix"),
+            issuedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             lineItems: [
                 InvoiceLineItem(
-                    description: Nullable<String>.value("description"),
+                    description: Nullable<String>.value("Deposit toward invoice #xxxxxxxx: $225.00 of $750.00, $525.00 left after this"),
                     discountAmount: Nullable<Money>.value(Money(
                         amount: "-1234.56",
                         currency: "usd",
@@ -3523,7 +4614,13 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                    label: Nullable<String>.value("Ceramic Coating Package"),
+                    initialPrice: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
+                    label: Nullable<String>.value("Deposit (30%)"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                     quantity: 1,
                     subtotal: Nullable<Money>.value(Money(
@@ -3538,6 +4635,7 @@ import WhopSDK
                         decimals: 2,
                         displayDecimals: 2
                     )),
+                    trialPeriodDays: Nullable<Int>.value(1),
                     unitAmount: Nullable<Money>.value(Money(
                         amount: "-1234.56",
                         currency: "usd",
@@ -3568,6 +4666,34 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
+            quoteAcceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            quoteAmountPaid: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            quoteAmountRemaining: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            quoteDepositAmount: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            quoteDepositPercentage: Nullable<Double>.value(1.1),
+            quoteInvoiceIds: [
+                "quote_invoice_ids"
+            ],
+            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
+            quoteSentAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            quoteSignatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
+            quoteSignerName: Nullable<String>.value("Dana Whitfield"),
             recipientEmails: [
                 "marcus@shinetime.example"
             ],
@@ -3576,6 +4702,7 @@ import WhopSDK
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
             sendsOnDueDate: false,
             status: InvoiceStatus.draft,
+            subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
             subtotal: Money(
                 amount: "-1234.56",
                 currency: "usd",
@@ -3588,6 +4715,7 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             )),
+            timeZone: "UTC",
             total: Money(
                 amount: "-1234.56",
                 currency: "usd",
@@ -3611,6 +4739,10 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "id": "id",
+                    "title": "title"
+                  },
                   "account_id": "account_id",
                   "amount_due": {
                     "amount": "amount",
@@ -3634,6 +4766,7 @@ import WhopSDK
                     "display_decimals": 1
                   },
                   "buyer_fee_percentage": 1.1,
+                  "charge_at_subscription_start": true,
                   "checkout_link": "checkout_link",
                   "created_at": "created_at",
                   "customer_name": "customer_name",
@@ -3642,6 +4775,7 @@ import WhopSDK
                   "email_address": "email_address",
                   "id": "id",
                   "invoice_prefix": "invoice_prefix",
+                  "issued_at": "issued_at",
                   "line_items": [
                     {
                       "description": "description",
@@ -3652,6 +4786,12 @@ import WhopSDK
                         "display_decimals": 1
                       },
                       "id": "id",
+                      "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "label": "label",
                       "product_id": "product_id",
                       "quantity": 1.1,
@@ -3667,6 +4807,7 @@ import WhopSDK
                         "decimals": 1,
                         "display_decimals": 1
                       },
+                      "trial_period_days": 1,
                       "unit_amount": {
                         "amount": "amount",
                         "currency": "currency",
@@ -3684,6 +4825,12 @@ import WhopSDK
                         "display_decimals": 1
                       },
                       "id": "id",
+                      "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "label": "label",
                       "product_id": "product_id",
                       "quantity": 1.1,
@@ -3699,6 +4846,7 @@ import WhopSDK
                         "decimals": 1,
                         "display_decimals": 1
                       },
+                      "trial_period_days": 1,
                       "unit_amount": {
                         "amount": "amount",
                         "currency": "currency",
@@ -3731,6 +4879,35 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payment_method_id",
+                  "quote_accepted_at": "quote_accepted_at",
+                  "quote_amount_paid": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "quote_amount_remaining": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "quote_deposit_amount": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "quote_deposit_percentage": 1.1,
+                  "quote_invoice_ids": [
+                    "quote_invoice_ids",
+                    "quote_invoice_ids"
+                  ],
+                  "quote_payment_url": "quote_payment_url",
+                  "quote_sent_at": "quote_sent_at",
+                  "quote_signature_url": "quote_signature_url",
+                  "quote_signer_email": "quote_signer_email",
+                  "quote_signer_name": "quote_signer_name",
                   "recipient_emails": [
                     "recipient_emails",
                     "recipient_emails"
@@ -3740,6 +4917,7 @@ import WhopSDK
                   "scheduled_send_at": "scheduled_send_at",
                   "sends_on_due_date": true,
                   "status": "draft",
+                  "subscription_starts_at": "subscription_starts_at",
                   "subtotal": {
                     "amount": "amount",
                     "currency": "currency",
@@ -3752,6 +4930,7 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
+                  "time_zone": "time_zone",
                   "total": {
                     "amount": "amount",
                     "currency": "currency",
@@ -3770,6 +4949,10 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = Invoice(
+            account: AccountSummary(
+                id: "id",
+                title: "title"
+            ),
             accountId: "account_id",
             amountDue: Money(
                 amount: "amount",
@@ -3793,6 +4976,7 @@ import WhopSDK
                 displayDecimals: 1
             ),
             buyerFeePercentage: 1.1,
+            chargeAtSubscriptionStart: true,
             checkoutLink: Nullable<String>.value("checkout_link"),
             createdAt: "created_at",
             customerName: Nullable<String>.value("customer_name"),
@@ -3801,6 +4985,7 @@ import WhopSDK
             emailAddress: Nullable<String>.value("email_address"),
             id: "id",
             invoicePrefix: Nullable<String>.value("invoice_prefix"),
+            issuedAt: Nullable<String>.value("issued_at"),
             lineItems: [
                 InvoiceLineItem(
                     description: Nullable<String>.value("description"),
@@ -3811,6 +4996,12 @@ import WhopSDK
                         displayDecimals: 1
                     )),
                     id: Nullable<String>.value("id"),
+                    initialPrice: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -3826,6 +5017,7 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    trialPeriodDays: Nullable<Int>.value(1),
                     unitAmount: Nullable<Money>.value(Money(
                         amount: "amount",
                         currency: "currency",
@@ -3843,6 +5035,12 @@ import WhopSDK
                         displayDecimals: 1
                     )),
                     id: Nullable<String>.value("id"),
+                    initialPrice: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -3858,6 +5056,7 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    trialPeriodDays: Nullable<Int>.value(1),
                     unitAmount: Nullable<Money>.value(Money(
                         amount: "amount",
                         currency: "currency",
@@ -3890,6 +5089,35 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payment_method_id"),
+            quoteAcceptedAt: Nullable<String>.value("quote_accepted_at"),
+            quoteAmountPaid: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            quoteAmountRemaining: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            quoteDepositAmount: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            quoteDepositPercentage: Nullable<Double>.value(1.1),
+            quoteInvoiceIds: [
+                "quote_invoice_ids",
+                "quote_invoice_ids"
+            ],
+            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
+            quoteSentAt: Nullable<String>.value("quote_sent_at"),
+            quoteSignatureUrl: Nullable<String>.value("quote_signature_url"),
+            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
+            quoteSignerName: Nullable<String>.value("quote_signer_name"),
             recipientEmails: [
                 "recipient_emails",
                 "recipient_emails"
@@ -3899,6 +5127,7 @@ import WhopSDK
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
             sendsOnDueDate: true,
             status: InvoiceStatus.draft,
+            subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
             subtotal: Money(
                 amount: "amount",
                 currency: "currency",
@@ -3911,6 +5140,7 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             )),
+            timeZone: "time_zone",
             total: Money(
                 amount: "amount",
                 currency: "currency",
@@ -3934,6 +5164,10 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "id": "biz_xxxxxxxxxxxxxx",
+                    "title": "Shine Time Auto Detailing"
+                  },
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_due": {
                     "amount": "-1234.56",
@@ -3957,7 +5191,8 @@ import WhopSDK
                     "display_decimals": 2
                   },
                   "buyer_fee_percentage": 0,
-                  "checkout_link": "pay_xxxxxxxxxxxxxx.eyJfcmFpbHMiOnsiZGF0YSI6WzEsZmFsc2VdLCJwdXIiOiJSZWNlaXB0XG5jaGVja291dF9tb3VudFxuIn19--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                  "charge_at_subscription_start": false,
+                  "checkout_link": "pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "customer_name": "Dana",
                   "deletable": false,
@@ -3965,9 +5200,10 @@ import WhopSDK
                   "email_address": "marcus@shinetime.example",
                   "id": "pay_xxxxxxxxxxxxxx",
                   "invoice_prefix": "invoice_prefix",
+                  "issued_at": "2026-01-01T12:00:00.000Z",
                   "line_items": [
                     {
-                      "description": "description",
+                      "description": "Deposit toward invoice #xxxxxxxx: $225.00 of $750.00, $525.00 left after this",
                       "discount_amount": {
                         "amount": "-1234.56",
                         "currency": "usd",
@@ -3975,7 +5211,13 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "id": "li_xxxxxxxxxxxxxx",
-                      "label": "Ceramic Coating Package",
+                      "initial_price": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "label": "Deposit (30%)",
                       "product_id": "prod_xxxxxxxxxxxxxx",
                       "quantity": 1,
                       "subtotal": {
@@ -3990,6 +5232,7 @@ import WhopSDK
                         "decimals": 2,
                         "display_decimals": 2
                       },
+                      "trial_period_days": 1,
                       "unit_amount": {
                         "amount": "-1234.56",
                         "currency": "usd",
@@ -4020,6 +5263,34 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payt_xxxxxxxxxxxxxx",
+                  "quote_accepted_at": "2026-01-01T12:00:00.000Z",
+                  "quote_amount_paid": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "quote_amount_remaining": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "quote_deposit_amount": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "quote_deposit_percentage": 1.1,
+                  "quote_invoice_ids": [
+                    "quote_invoice_ids"
+                  ],
+                  "quote_payment_url": "quote_payment_url",
+                  "quote_sent_at": "2026-01-01T12:00:00.000Z",
+                  "quote_signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                  "quote_signer_email": "quote_signer_email",
+                  "quote_signer_name": "Dana Whitfield",
                   "recipient_emails": [
                     "marcus@shinetime.example"
                   ],
@@ -4028,6 +5299,7 @@ import WhopSDK
                   "scheduled_send_at": "scheduled_send_at",
                   "sends_on_due_date": false,
                   "status": "draft",
+                  "subscription_starts_at": "subscription_starts_at",
                   "subtotal": {
                     "amount": "-1234.56",
                     "currency": "usd",
@@ -4040,6 +5312,7 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
+                  "time_zone": "UTC",
                   "total": {
                     "amount": "-1234.56",
                     "currency": "usd",
@@ -4058,6 +5331,10 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = Invoice(
+            account: AccountSummary(
+                id: "biz_xxxxxxxxxxxxxx",
+                title: "Shine Time Auto Detailing"
+            ),
             accountId: "biz_xxxxxxxxxxxxxx",
             amountDue: Money(
                 amount: "-1234.56",
@@ -4081,7 +5358,8 @@ import WhopSDK
                 displayDecimals: 2
             ),
             buyerFeePercentage: 0,
-            checkoutLink: Nullable<String>.value("pay_xxxxxxxxxxxxxx.eyJfcmFpbHMiOnsiZGF0YSI6WzEsZmFsc2VdLCJwdXIiOiJSZWNlaXB0XG5jaGVja291dF9tb3VudFxuIn19--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+            chargeAtSubscriptionStart: false,
+            checkoutLink: Nullable<String>.value("pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx"),
             createdAt: "2026-01-01T12:00:00.000Z",
             customerName: Nullable<String>.value("Dana"),
             deletable: false,
@@ -4089,9 +5367,10 @@ import WhopSDK
             emailAddress: Nullable<String>.value("marcus@shinetime.example"),
             id: "pay_xxxxxxxxxxxxxx",
             invoicePrefix: Nullable<String>.value("invoice_prefix"),
+            issuedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             lineItems: [
                 InvoiceLineItem(
-                    description: Nullable<String>.value("description"),
+                    description: Nullable<String>.value("Deposit toward invoice #xxxxxxxx: $225.00 of $750.00, $525.00 left after this"),
                     discountAmount: Nullable<Money>.value(Money(
                         amount: "-1234.56",
                         currency: "usd",
@@ -4099,7 +5378,13 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                    label: Nullable<String>.value("Ceramic Coating Package"),
+                    initialPrice: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
+                    label: Nullable<String>.value("Deposit (30%)"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                     quantity: 1,
                     subtotal: Nullable<Money>.value(Money(
@@ -4114,6 +5399,7 @@ import WhopSDK
                         decimals: 2,
                         displayDecimals: 2
                     )),
+                    trialPeriodDays: Nullable<Int>.value(1),
                     unitAmount: Nullable<Money>.value(Money(
                         amount: "-1234.56",
                         currency: "usd",
@@ -4144,6 +5430,34 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
+            quoteAcceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            quoteAmountPaid: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            quoteAmountRemaining: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            quoteDepositAmount: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            quoteDepositPercentage: Nullable<Double>.value(1.1),
+            quoteInvoiceIds: [
+                "quote_invoice_ids"
+            ],
+            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
+            quoteSentAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            quoteSignatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
+            quoteSignerName: Nullable<String>.value("Dana Whitfield"),
             recipientEmails: [
                 "marcus@shinetime.example"
             ],
@@ -4152,6 +5466,7 @@ import WhopSDK
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
             sendsOnDueDate: false,
             status: InvoiceStatus.draft,
+            subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
             subtotal: Money(
                 amount: "-1234.56",
                 currency: "usd",
@@ -4164,6 +5479,7 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             )),
+            timeZone: "UTC",
             total: Money(
                 amount: "-1234.56",
                 currency: "usd",
@@ -4186,6 +5502,10 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "id": "id",
+                    "title": "title"
+                  },
                   "account_id": "account_id",
                   "amount_due": {
                     "amount": "amount",
@@ -4209,6 +5529,7 @@ import WhopSDK
                     "display_decimals": 1
                   },
                   "buyer_fee_percentage": 1.1,
+                  "charge_at_subscription_start": true,
                   "checkout_link": "checkout_link",
                   "created_at": "created_at",
                   "customer_name": "customer_name",
@@ -4217,6 +5538,7 @@ import WhopSDK
                   "email_address": "email_address",
                   "id": "id",
                   "invoice_prefix": "invoice_prefix",
+                  "issued_at": "issued_at",
                   "line_items": [
                     {
                       "description": "description",
@@ -4227,6 +5549,12 @@ import WhopSDK
                         "display_decimals": 1
                       },
                       "id": "id",
+                      "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "label": "label",
                       "product_id": "product_id",
                       "quantity": 1.1,
@@ -4242,6 +5570,7 @@ import WhopSDK
                         "decimals": 1,
                         "display_decimals": 1
                       },
+                      "trial_period_days": 1,
                       "unit_amount": {
                         "amount": "amount",
                         "currency": "currency",
@@ -4259,6 +5588,12 @@ import WhopSDK
                         "display_decimals": 1
                       },
                       "id": "id",
+                      "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "label": "label",
                       "product_id": "product_id",
                       "quantity": 1.1,
@@ -4274,6 +5609,7 @@ import WhopSDK
                         "decimals": 1,
                         "display_decimals": 1
                       },
+                      "trial_period_days": 1,
                       "unit_amount": {
                         "amount": "amount",
                         "currency": "currency",
@@ -4306,6 +5642,35 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payment_method_id",
+                  "quote_accepted_at": "quote_accepted_at",
+                  "quote_amount_paid": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "quote_amount_remaining": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "quote_deposit_amount": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "quote_deposit_percentage": 1.1,
+                  "quote_invoice_ids": [
+                    "quote_invoice_ids",
+                    "quote_invoice_ids"
+                  ],
+                  "quote_payment_url": "quote_payment_url",
+                  "quote_sent_at": "quote_sent_at",
+                  "quote_signature_url": "quote_signature_url",
+                  "quote_signer_email": "quote_signer_email",
+                  "quote_signer_name": "quote_signer_name",
                   "recipient_emails": [
                     "recipient_emails",
                     "recipient_emails"
@@ -4315,6 +5680,7 @@ import WhopSDK
                   "scheduled_send_at": "scheduled_send_at",
                   "sends_on_due_date": true,
                   "status": "draft",
+                  "subscription_starts_at": "subscription_starts_at",
                   "subtotal": {
                     "amount": "amount",
                     "currency": "currency",
@@ -4327,6 +5693,7 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
+                  "time_zone": "time_zone",
                   "total": {
                     "amount": "amount",
                     "currency": "currency",
@@ -4345,6 +5712,10 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = Invoice(
+            account: AccountSummary(
+                id: "id",
+                title: "title"
+            ),
             accountId: "account_id",
             amountDue: Money(
                 amount: "amount",
@@ -4368,6 +5739,7 @@ import WhopSDK
                 displayDecimals: 1
             ),
             buyerFeePercentage: 1.1,
+            chargeAtSubscriptionStart: true,
             checkoutLink: Nullable<String>.value("checkout_link"),
             createdAt: "created_at",
             customerName: Nullable<String>.value("customer_name"),
@@ -4376,6 +5748,7 @@ import WhopSDK
             emailAddress: Nullable<String>.value("email_address"),
             id: "id",
             invoicePrefix: Nullable<String>.value("invoice_prefix"),
+            issuedAt: Nullable<String>.value("issued_at"),
             lineItems: [
                 InvoiceLineItem(
                     description: Nullable<String>.value("description"),
@@ -4386,6 +5759,12 @@ import WhopSDK
                         displayDecimals: 1
                     )),
                     id: Nullable<String>.value("id"),
+                    initialPrice: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -4401,6 +5780,7 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    trialPeriodDays: Nullable<Int>.value(1),
                     unitAmount: Nullable<Money>.value(Money(
                         amount: "amount",
                         currency: "currency",
@@ -4418,6 +5798,12 @@ import WhopSDK
                         displayDecimals: 1
                     )),
                     id: Nullable<String>.value("id"),
+                    initialPrice: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -4433,6 +5819,7 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    trialPeriodDays: Nullable<Int>.value(1),
                     unitAmount: Nullable<Money>.value(Money(
                         amount: "amount",
                         currency: "currency",
@@ -4465,6 +5852,35 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payment_method_id"),
+            quoteAcceptedAt: Nullable<String>.value("quote_accepted_at"),
+            quoteAmountPaid: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            quoteAmountRemaining: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            quoteDepositAmount: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            quoteDepositPercentage: Nullable<Double>.value(1.1),
+            quoteInvoiceIds: [
+                "quote_invoice_ids",
+                "quote_invoice_ids"
+            ],
+            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
+            quoteSentAt: Nullable<String>.value("quote_sent_at"),
+            quoteSignatureUrl: Nullable<String>.value("quote_signature_url"),
+            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
+            quoteSignerName: Nullable<String>.value("quote_signer_name"),
             recipientEmails: [
                 "recipient_emails",
                 "recipient_emails"
@@ -4474,6 +5890,7 @@ import WhopSDK
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
             sendsOnDueDate: true,
             status: InvoiceStatus.draft,
+            subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
             subtotal: Money(
                 amount: "amount",
                 currency: "currency",
@@ -4486,6 +5903,7 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             )),
+            timeZone: "time_zone",
             total: Money(
                 amount: "amount",
                 currency: "currency",
@@ -4508,6 +5926,10 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "id": "biz_xxxxxxxxxxxxxx",
+                    "title": "Shine Time Auto Detailing"
+                  },
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_due": {
                     "amount": "-1234.56",
@@ -4531,7 +5953,8 @@ import WhopSDK
                     "display_decimals": 2
                   },
                   "buyer_fee_percentage": 0,
-                  "checkout_link": "pay_xxxxxxxxxxxxxx.eyJfcmFpbHMiOnsiZGF0YSI6WzEsZmFsc2VdLCJwdXIiOiJSZWNlaXB0XG5jaGVja291dF9tb3VudFxuIn19--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                  "charge_at_subscription_start": false,
+                  "checkout_link": "pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "customer_name": "Dana",
                   "deletable": false,
@@ -4539,9 +5962,10 @@ import WhopSDK
                   "email_address": "marcus@shinetime.example",
                   "id": "pay_xxxxxxxxxxxxxx",
                   "invoice_prefix": "invoice_prefix",
+                  "issued_at": "2026-01-01T12:00:00.000Z",
                   "line_items": [
                     {
-                      "description": "description",
+                      "description": "Deposit toward invoice #xxxxxxxx: $225.00 of $750.00, $525.00 left after this",
                       "discount_amount": {
                         "amount": "-1234.56",
                         "currency": "usd",
@@ -4549,7 +5973,13 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "id": "li_xxxxxxxxxxxxxx",
-                      "label": "Ceramic Coating Package",
+                      "initial_price": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "label": "Deposit (30%)",
                       "product_id": "prod_xxxxxxxxxxxxxx",
                       "quantity": 1,
                       "subtotal": {
@@ -4564,6 +5994,7 @@ import WhopSDK
                         "decimals": 2,
                         "display_decimals": 2
                       },
+                      "trial_period_days": 1,
                       "unit_amount": {
                         "amount": "-1234.56",
                         "currency": "usd",
@@ -4594,6 +6025,34 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payt_xxxxxxxxxxxxxx",
+                  "quote_accepted_at": "2026-01-01T12:00:00.000Z",
+                  "quote_amount_paid": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "quote_amount_remaining": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "quote_deposit_amount": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "quote_deposit_percentage": 1.1,
+                  "quote_invoice_ids": [
+                    "quote_invoice_ids"
+                  ],
+                  "quote_payment_url": "quote_payment_url",
+                  "quote_sent_at": "2026-01-01T12:00:00.000Z",
+                  "quote_signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                  "quote_signer_email": "quote_signer_email",
+                  "quote_signer_name": "Dana Whitfield",
                   "recipient_emails": [
                     "marcus@shinetime.example"
                   ],
@@ -4602,6 +6061,7 @@ import WhopSDK
                   "scheduled_send_at": "scheduled_send_at",
                   "sends_on_due_date": false,
                   "status": "draft",
+                  "subscription_starts_at": "subscription_starts_at",
                   "subtotal": {
                     "amount": "-1234.56",
                     "currency": "usd",
@@ -4614,6 +6074,7 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
+                  "time_zone": "UTC",
                   "total": {
                     "amount": "-1234.56",
                     "currency": "usd",
@@ -4632,6 +6093,10 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = Invoice(
+            account: AccountSummary(
+                id: "biz_xxxxxxxxxxxxxx",
+                title: "Shine Time Auto Detailing"
+            ),
             accountId: "biz_xxxxxxxxxxxxxx",
             amountDue: Money(
                 amount: "-1234.56",
@@ -4655,7 +6120,8 @@ import WhopSDK
                 displayDecimals: 2
             ),
             buyerFeePercentage: 0,
-            checkoutLink: Nullable<String>.value("pay_xxxxxxxxxxxxxx.eyJfcmFpbHMiOnsiZGF0YSI6WzEsZmFsc2VdLCJwdXIiOiJSZWNlaXB0XG5jaGVja291dF9tb3VudFxuIn19--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+            chargeAtSubscriptionStart: false,
+            checkoutLink: Nullable<String>.value("pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx"),
             createdAt: "2026-01-01T12:00:00.000Z",
             customerName: Nullable<String>.value("Dana"),
             deletable: false,
@@ -4663,9 +6129,10 @@ import WhopSDK
             emailAddress: Nullable<String>.value("marcus@shinetime.example"),
             id: "pay_xxxxxxxxxxxxxx",
             invoicePrefix: Nullable<String>.value("invoice_prefix"),
+            issuedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             lineItems: [
                 InvoiceLineItem(
-                    description: Nullable<String>.value("description"),
+                    description: Nullable<String>.value("Deposit toward invoice #xxxxxxxx: $225.00 of $750.00, $525.00 left after this"),
                     discountAmount: Nullable<Money>.value(Money(
                         amount: "-1234.56",
                         currency: "usd",
@@ -4673,7 +6140,13 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                    label: Nullable<String>.value("Ceramic Coating Package"),
+                    initialPrice: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
+                    label: Nullable<String>.value("Deposit (30%)"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                     quantity: 1,
                     subtotal: Nullable<Money>.value(Money(
@@ -4688,6 +6161,7 @@ import WhopSDK
                         decimals: 2,
                         displayDecimals: 2
                     )),
+                    trialPeriodDays: Nullable<Int>.value(1),
                     unitAmount: Nullable<Money>.value(Money(
                         amount: "-1234.56",
                         currency: "usd",
@@ -4718,6 +6192,34 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
+            quoteAcceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            quoteAmountPaid: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            quoteAmountRemaining: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            quoteDepositAmount: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            quoteDepositPercentage: Nullable<Double>.value(1.1),
+            quoteInvoiceIds: [
+                "quote_invoice_ids"
+            ],
+            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
+            quoteSentAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            quoteSignatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
+            quoteSignerName: Nullable<String>.value("Dana Whitfield"),
             recipientEmails: [
                 "marcus@shinetime.example"
             ],
@@ -4726,6 +6228,7 @@ import WhopSDK
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
             sendsOnDueDate: false,
             status: InvoiceStatus.draft,
+            subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
             subtotal: Money(
                 amount: "-1234.56",
                 currency: "usd",
@@ -4738,6 +6241,7 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             )),
+            timeZone: "UTC",
             total: Money(
                 amount: "-1234.56",
                 currency: "usd",
@@ -4761,6 +6265,10 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "id": "id",
+                    "title": "title"
+                  },
                   "account_id": "account_id",
                   "amount_due": {
                     "amount": "amount",
@@ -4784,6 +6292,7 @@ import WhopSDK
                     "display_decimals": 1
                   },
                   "buyer_fee_percentage": 1.1,
+                  "charge_at_subscription_start": true,
                   "checkout_link": "checkout_link",
                   "created_at": "created_at",
                   "customer_name": "customer_name",
@@ -4792,6 +6301,7 @@ import WhopSDK
                   "email_address": "email_address",
                   "id": "id",
                   "invoice_prefix": "invoice_prefix",
+                  "issued_at": "issued_at",
                   "line_items": [
                     {
                       "description": "description",
@@ -4802,6 +6312,12 @@ import WhopSDK
                         "display_decimals": 1
                       },
                       "id": "id",
+                      "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "label": "label",
                       "product_id": "product_id",
                       "quantity": 1.1,
@@ -4817,6 +6333,7 @@ import WhopSDK
                         "decimals": 1,
                         "display_decimals": 1
                       },
+                      "trial_period_days": 1,
                       "unit_amount": {
                         "amount": "amount",
                         "currency": "currency",
@@ -4834,6 +6351,12 @@ import WhopSDK
                         "display_decimals": 1
                       },
                       "id": "id",
+                      "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "label": "label",
                       "product_id": "product_id",
                       "quantity": 1.1,
@@ -4849,6 +6372,7 @@ import WhopSDK
                         "decimals": 1,
                         "display_decimals": 1
                       },
+                      "trial_period_days": 1,
                       "unit_amount": {
                         "amount": "amount",
                         "currency": "currency",
@@ -4881,6 +6405,35 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payment_method_id",
+                  "quote_accepted_at": "quote_accepted_at",
+                  "quote_amount_paid": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "quote_amount_remaining": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "quote_deposit_amount": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "quote_deposit_percentage": 1.1,
+                  "quote_invoice_ids": [
+                    "quote_invoice_ids",
+                    "quote_invoice_ids"
+                  ],
+                  "quote_payment_url": "quote_payment_url",
+                  "quote_sent_at": "quote_sent_at",
+                  "quote_signature_url": "quote_signature_url",
+                  "quote_signer_email": "quote_signer_email",
+                  "quote_signer_name": "quote_signer_name",
                   "recipient_emails": [
                     "recipient_emails",
                     "recipient_emails"
@@ -4890,6 +6443,7 @@ import WhopSDK
                   "scheduled_send_at": "scheduled_send_at",
                   "sends_on_due_date": true,
                   "status": "draft",
+                  "subscription_starts_at": "subscription_starts_at",
                   "subtotal": {
                     "amount": "amount",
                     "currency": "currency",
@@ -4902,6 +6456,7 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
+                  "time_zone": "time_zone",
                   "total": {
                     "amount": "amount",
                     "currency": "currency",
@@ -4920,6 +6475,10 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = Invoice(
+            account: AccountSummary(
+                id: "id",
+                title: "title"
+            ),
             accountId: "account_id",
             amountDue: Money(
                 amount: "amount",
@@ -4943,6 +6502,7 @@ import WhopSDK
                 displayDecimals: 1
             ),
             buyerFeePercentage: 1.1,
+            chargeAtSubscriptionStart: true,
             checkoutLink: Nullable<String>.value("checkout_link"),
             createdAt: "created_at",
             customerName: Nullable<String>.value("customer_name"),
@@ -4951,6 +6511,7 @@ import WhopSDK
             emailAddress: Nullable<String>.value("email_address"),
             id: "id",
             invoicePrefix: Nullable<String>.value("invoice_prefix"),
+            issuedAt: Nullable<String>.value("issued_at"),
             lineItems: [
                 InvoiceLineItem(
                     description: Nullable<String>.value("description"),
@@ -4961,6 +6522,12 @@ import WhopSDK
                         displayDecimals: 1
                     )),
                     id: Nullable<String>.value("id"),
+                    initialPrice: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -4976,6 +6543,7 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    trialPeriodDays: Nullable<Int>.value(1),
                     unitAmount: Nullable<Money>.value(Money(
                         amount: "amount",
                         currency: "currency",
@@ -4993,6 +6561,12 @@ import WhopSDK
                         displayDecimals: 1
                     )),
                     id: Nullable<String>.value("id"),
+                    initialPrice: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -5008,6 +6582,7 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    trialPeriodDays: Nullable<Int>.value(1),
                     unitAmount: Nullable<Money>.value(Money(
                         amount: "amount",
                         currency: "currency",
@@ -5040,6 +6615,35 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payment_method_id"),
+            quoteAcceptedAt: Nullable<String>.value("quote_accepted_at"),
+            quoteAmountPaid: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            quoteAmountRemaining: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            quoteDepositAmount: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            quoteDepositPercentage: Nullable<Double>.value(1.1),
+            quoteInvoiceIds: [
+                "quote_invoice_ids",
+                "quote_invoice_ids"
+            ],
+            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
+            quoteSentAt: Nullable<String>.value("quote_sent_at"),
+            quoteSignatureUrl: Nullable<String>.value("quote_signature_url"),
+            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
+            quoteSignerName: Nullable<String>.value("quote_signer_name"),
             recipientEmails: [
                 "recipient_emails",
                 "recipient_emails"
@@ -5049,6 +6653,7 @@ import WhopSDK
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
             sendsOnDueDate: true,
             status: InvoiceStatus.draft,
+            subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
             subtotal: Money(
                 amount: "amount",
                 currency: "currency",
@@ -5061,6 +6666,7 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             )),
+            timeZone: "time_zone",
             total: Money(
                 amount: "amount",
                 currency: "currency",
@@ -5084,6 +6690,10 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "id": "biz_xxxxxxxxxxxxxx",
+                    "title": "Shine Time Auto Detailing"
+                  },
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_due": {
                     "amount": "-1234.56",
@@ -5107,7 +6717,8 @@ import WhopSDK
                     "display_decimals": 2
                   },
                   "buyer_fee_percentage": 0,
-                  "checkout_link": "pay_xxxxxxxxxxxxxx.eyJfcmFpbHMiOnsiZGF0YSI6WzEsZmFsc2VdLCJwdXIiOiJSZWNlaXB0XG5jaGVja291dF9tb3VudFxuIn19--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                  "charge_at_subscription_start": false,
+                  "checkout_link": "pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "customer_name": "Dana",
                   "deletable": false,
@@ -5115,9 +6726,10 @@ import WhopSDK
                   "email_address": "marcus@shinetime.example",
                   "id": "pay_xxxxxxxxxxxxxx",
                   "invoice_prefix": "invoice_prefix",
+                  "issued_at": "2026-01-01T12:00:00.000Z",
                   "line_items": [
                     {
-                      "description": "description",
+                      "description": "Deposit toward invoice #xxxxxxxx: $225.00 of $750.00, $525.00 left after this",
                       "discount_amount": {
                         "amount": "-1234.56",
                         "currency": "usd",
@@ -5125,7 +6737,13 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "id": "li_xxxxxxxxxxxxxx",
-                      "label": "Ceramic Coating Package",
+                      "initial_price": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "label": "Deposit (30%)",
                       "product_id": "prod_xxxxxxxxxxxxxx",
                       "quantity": 1,
                       "subtotal": {
@@ -5140,6 +6758,7 @@ import WhopSDK
                         "decimals": 2,
                         "display_decimals": 2
                       },
+                      "trial_period_days": 1,
                       "unit_amount": {
                         "amount": "-1234.56",
                         "currency": "usd",
@@ -5170,6 +6789,34 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payt_xxxxxxxxxxxxxx",
+                  "quote_accepted_at": "2026-01-01T12:00:00.000Z",
+                  "quote_amount_paid": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "quote_amount_remaining": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "quote_deposit_amount": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "quote_deposit_percentage": 1.1,
+                  "quote_invoice_ids": [
+                    "quote_invoice_ids"
+                  ],
+                  "quote_payment_url": "quote_payment_url",
+                  "quote_sent_at": "2026-01-01T12:00:00.000Z",
+                  "quote_signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                  "quote_signer_email": "quote_signer_email",
+                  "quote_signer_name": "Dana Whitfield",
                   "recipient_emails": [
                     "marcus@shinetime.example"
                   ],
@@ -5178,6 +6825,7 @@ import WhopSDK
                   "scheduled_send_at": "scheduled_send_at",
                   "sends_on_due_date": false,
                   "status": "draft",
+                  "subscription_starts_at": "subscription_starts_at",
                   "subtotal": {
                     "amount": "-1234.56",
                     "currency": "usd",
@@ -5190,6 +6838,7 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
+                  "time_zone": "UTC",
                   "total": {
                     "amount": "-1234.56",
                     "currency": "usd",
@@ -5208,6 +6857,10 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = Invoice(
+            account: AccountSummary(
+                id: "biz_xxxxxxxxxxxxxx",
+                title: "Shine Time Auto Detailing"
+            ),
             accountId: "biz_xxxxxxxxxxxxxx",
             amountDue: Money(
                 amount: "-1234.56",
@@ -5231,7 +6884,8 @@ import WhopSDK
                 displayDecimals: 2
             ),
             buyerFeePercentage: 0,
-            checkoutLink: Nullable<String>.value("pay_xxxxxxxxxxxxxx.eyJfcmFpbHMiOnsiZGF0YSI6WzEsZmFsc2VdLCJwdXIiOiJSZWNlaXB0XG5jaGVja291dF9tb3VudFxuIn19--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+            chargeAtSubscriptionStart: false,
+            checkoutLink: Nullable<String>.value("pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx"),
             createdAt: "2026-01-01T12:00:00.000Z",
             customerName: Nullable<String>.value("Dana"),
             deletable: false,
@@ -5239,9 +6893,10 @@ import WhopSDK
             emailAddress: Nullable<String>.value("marcus@shinetime.example"),
             id: "pay_xxxxxxxxxxxxxx",
             invoicePrefix: Nullable<String>.value("invoice_prefix"),
+            issuedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             lineItems: [
                 InvoiceLineItem(
-                    description: Nullable<String>.value("description"),
+                    description: Nullable<String>.value("Deposit toward invoice #xxxxxxxx: $225.00 of $750.00, $525.00 left after this"),
                     discountAmount: Nullable<Money>.value(Money(
                         amount: "-1234.56",
                         currency: "usd",
@@ -5249,7 +6904,13 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                    label: Nullable<String>.value("Ceramic Coating Package"),
+                    initialPrice: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
+                    label: Nullable<String>.value("Deposit (30%)"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                     quantity: 1,
                     subtotal: Nullable<Money>.value(Money(
@@ -5264,6 +6925,7 @@ import WhopSDK
                         decimals: 2,
                         displayDecimals: 2
                     )),
+                    trialPeriodDays: Nullable<Int>.value(1),
                     unitAmount: Nullable<Money>.value(Money(
                         amount: "-1234.56",
                         currency: "usd",
@@ -5294,6 +6956,34 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
+            quoteAcceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            quoteAmountPaid: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            quoteAmountRemaining: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            quoteDepositAmount: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            quoteDepositPercentage: Nullable<Double>.value(1.1),
+            quoteInvoiceIds: [
+                "quote_invoice_ids"
+            ],
+            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
+            quoteSentAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            quoteSignatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
+            quoteSignerName: Nullable<String>.value("Dana Whitfield"),
             recipientEmails: [
                 "marcus@shinetime.example"
             ],
@@ -5302,6 +6992,7 @@ import WhopSDK
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
             sendsOnDueDate: false,
             status: InvoiceStatus.draft,
+            subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
             subtotal: Money(
                 amount: "-1234.56",
                 currency: "usd",
@@ -5314,6 +7005,7 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             )),
+            timeZone: "UTC",
             total: Money(
                 amount: "-1234.56",
                 currency: "usd",
@@ -5336,6 +7028,10 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "id": "id",
+                    "title": "title"
+                  },
                   "account_id": "account_id",
                   "amount_due": {
                     "amount": "amount",
@@ -5359,6 +7055,7 @@ import WhopSDK
                     "display_decimals": 1
                   },
                   "buyer_fee_percentage": 1.1,
+                  "charge_at_subscription_start": true,
                   "checkout_link": "checkout_link",
                   "created_at": "created_at",
                   "customer_name": "customer_name",
@@ -5367,6 +7064,7 @@ import WhopSDK
                   "email_address": "email_address",
                   "id": "id",
                   "invoice_prefix": "invoice_prefix",
+                  "issued_at": "issued_at",
                   "line_items": [
                     {
                       "description": "description",
@@ -5377,6 +7075,12 @@ import WhopSDK
                         "display_decimals": 1
                       },
                       "id": "id",
+                      "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "label": "label",
                       "product_id": "product_id",
                       "quantity": 1.1,
@@ -5392,6 +7096,7 @@ import WhopSDK
                         "decimals": 1,
                         "display_decimals": 1
                       },
+                      "trial_period_days": 1,
                       "unit_amount": {
                         "amount": "amount",
                         "currency": "currency",
@@ -5409,6 +7114,12 @@ import WhopSDK
                         "display_decimals": 1
                       },
                       "id": "id",
+                      "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "label": "label",
                       "product_id": "product_id",
                       "quantity": 1.1,
@@ -5424,6 +7135,7 @@ import WhopSDK
                         "decimals": 1,
                         "display_decimals": 1
                       },
+                      "trial_period_days": 1,
                       "unit_amount": {
                         "amount": "amount",
                         "currency": "currency",
@@ -5456,6 +7168,35 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payment_method_id",
+                  "quote_accepted_at": "quote_accepted_at",
+                  "quote_amount_paid": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "quote_amount_remaining": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "quote_deposit_amount": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "quote_deposit_percentage": 1.1,
+                  "quote_invoice_ids": [
+                    "quote_invoice_ids",
+                    "quote_invoice_ids"
+                  ],
+                  "quote_payment_url": "quote_payment_url",
+                  "quote_sent_at": "quote_sent_at",
+                  "quote_signature_url": "quote_signature_url",
+                  "quote_signer_email": "quote_signer_email",
+                  "quote_signer_name": "quote_signer_name",
                   "recipient_emails": [
                     "recipient_emails",
                     "recipient_emails"
@@ -5465,6 +7206,7 @@ import WhopSDK
                   "scheduled_send_at": "scheduled_send_at",
                   "sends_on_due_date": true,
                   "status": "draft",
+                  "subscription_starts_at": "subscription_starts_at",
                   "subtotal": {
                     "amount": "amount",
                     "currency": "currency",
@@ -5477,6 +7219,7 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
+                  "time_zone": "time_zone",
                   "total": {
                     "amount": "amount",
                     "currency": "currency",
@@ -5495,6 +7238,10 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = Invoice(
+            account: AccountSummary(
+                id: "id",
+                title: "title"
+            ),
             accountId: "account_id",
             amountDue: Money(
                 amount: "amount",
@@ -5518,6 +7265,7 @@ import WhopSDK
                 displayDecimals: 1
             ),
             buyerFeePercentage: 1.1,
+            chargeAtSubscriptionStart: true,
             checkoutLink: Nullable<String>.value("checkout_link"),
             createdAt: "created_at",
             customerName: Nullable<String>.value("customer_name"),
@@ -5526,6 +7274,7 @@ import WhopSDK
             emailAddress: Nullable<String>.value("email_address"),
             id: "id",
             invoicePrefix: Nullable<String>.value("invoice_prefix"),
+            issuedAt: Nullable<String>.value("issued_at"),
             lineItems: [
                 InvoiceLineItem(
                     description: Nullable<String>.value("description"),
@@ -5536,6 +7285,12 @@ import WhopSDK
                         displayDecimals: 1
                     )),
                     id: Nullable<String>.value("id"),
+                    initialPrice: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -5551,6 +7306,7 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    trialPeriodDays: Nullable<Int>.value(1),
                     unitAmount: Nullable<Money>.value(Money(
                         amount: "amount",
                         currency: "currency",
@@ -5568,6 +7324,12 @@ import WhopSDK
                         displayDecimals: 1
                     )),
                     id: Nullable<String>.value("id"),
+                    initialPrice: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -5583,6 +7345,7 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    trialPeriodDays: Nullable<Int>.value(1),
                     unitAmount: Nullable<Money>.value(Money(
                         amount: "amount",
                         currency: "currency",
@@ -5615,6 +7378,35 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payment_method_id"),
+            quoteAcceptedAt: Nullable<String>.value("quote_accepted_at"),
+            quoteAmountPaid: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            quoteAmountRemaining: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            quoteDepositAmount: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            quoteDepositPercentage: Nullable<Double>.value(1.1),
+            quoteInvoiceIds: [
+                "quote_invoice_ids",
+                "quote_invoice_ids"
+            ],
+            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
+            quoteSentAt: Nullable<String>.value("quote_sent_at"),
+            quoteSignatureUrl: Nullable<String>.value("quote_signature_url"),
+            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
+            quoteSignerName: Nullable<String>.value("quote_signer_name"),
             recipientEmails: [
                 "recipient_emails",
                 "recipient_emails"
@@ -5624,6 +7416,7 @@ import WhopSDK
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
             sendsOnDueDate: true,
             status: InvoiceStatus.draft,
+            subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
             subtotal: Money(
                 amount: "amount",
                 currency: "currency",
@@ -5636,6 +7429,7 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             )),
+            timeZone: "time_zone",
             total: Money(
                 amount: "amount",
                 currency: "currency",
@@ -5658,6 +7452,10 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "id": "biz_xxxxxxxxxxxxxx",
+                    "title": "Shine Time Auto Detailing"
+                  },
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_due": {
                     "amount": "-1234.56",
@@ -5681,7 +7479,8 @@ import WhopSDK
                     "display_decimals": 2
                   },
                   "buyer_fee_percentage": 0,
-                  "checkout_link": "pay_xxxxxxxxxxxxxx.eyJfcmFpbHMiOnsiZGF0YSI6WzEsZmFsc2VdLCJwdXIiOiJSZWNlaXB0XG5jaGVja291dF9tb3VudFxuIn19--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                  "charge_at_subscription_start": false,
+                  "checkout_link": "pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "customer_name": "Dana",
                   "deletable": false,
@@ -5689,9 +7488,10 @@ import WhopSDK
                   "email_address": "marcus@shinetime.example",
                   "id": "pay_xxxxxxxxxxxxxx",
                   "invoice_prefix": "invoice_prefix",
+                  "issued_at": "2026-01-01T12:00:00.000Z",
                   "line_items": [
                     {
-                      "description": "description",
+                      "description": "Deposit toward invoice #xxxxxxxx: $225.00 of $750.00, $525.00 left after this",
                       "discount_amount": {
                         "amount": "-1234.56",
                         "currency": "usd",
@@ -5699,7 +7499,13 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "id": "li_xxxxxxxxxxxxxx",
-                      "label": "Ceramic Coating Package",
+                      "initial_price": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "label": "Deposit (30%)",
                       "product_id": "prod_xxxxxxxxxxxxxx",
                       "quantity": 1,
                       "subtotal": {
@@ -5714,6 +7520,7 @@ import WhopSDK
                         "decimals": 2,
                         "display_decimals": 2
                       },
+                      "trial_period_days": 1,
                       "unit_amount": {
                         "amount": "-1234.56",
                         "currency": "usd",
@@ -5744,6 +7551,34 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payt_xxxxxxxxxxxxxx",
+                  "quote_accepted_at": "2026-01-01T12:00:00.000Z",
+                  "quote_amount_paid": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "quote_amount_remaining": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "quote_deposit_amount": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "quote_deposit_percentage": 1.1,
+                  "quote_invoice_ids": [
+                    "quote_invoice_ids"
+                  ],
+                  "quote_payment_url": "quote_payment_url",
+                  "quote_sent_at": "2026-01-01T12:00:00.000Z",
+                  "quote_signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                  "quote_signer_email": "quote_signer_email",
+                  "quote_signer_name": "Dana Whitfield",
                   "recipient_emails": [
                     "marcus@shinetime.example"
                   ],
@@ -5752,6 +7587,7 @@ import WhopSDK
                   "scheduled_send_at": "scheduled_send_at",
                   "sends_on_due_date": false,
                   "status": "draft",
+                  "subscription_starts_at": "subscription_starts_at",
                   "subtotal": {
                     "amount": "-1234.56",
                     "currency": "usd",
@@ -5764,6 +7600,7 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
+                  "time_zone": "UTC",
                   "total": {
                     "amount": "-1234.56",
                     "currency": "usd",
@@ -5782,6 +7619,10 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = Invoice(
+            account: AccountSummary(
+                id: "biz_xxxxxxxxxxxxxx",
+                title: "Shine Time Auto Detailing"
+            ),
             accountId: "biz_xxxxxxxxxxxxxx",
             amountDue: Money(
                 amount: "-1234.56",
@@ -5805,7 +7646,8 @@ import WhopSDK
                 displayDecimals: 2
             ),
             buyerFeePercentage: 0,
-            checkoutLink: Nullable<String>.value("pay_xxxxxxxxxxxxxx.eyJfcmFpbHMiOnsiZGF0YSI6WzEsZmFsc2VdLCJwdXIiOiJSZWNlaXB0XG5jaGVja291dF9tb3VudFxuIn19--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+            chargeAtSubscriptionStart: false,
+            checkoutLink: Nullable<String>.value("pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx"),
             createdAt: "2026-01-01T12:00:00.000Z",
             customerName: Nullable<String>.value("Dana"),
             deletable: false,
@@ -5813,9 +7655,10 @@ import WhopSDK
             emailAddress: Nullable<String>.value("marcus@shinetime.example"),
             id: "pay_xxxxxxxxxxxxxx",
             invoicePrefix: Nullable<String>.value("invoice_prefix"),
+            issuedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             lineItems: [
                 InvoiceLineItem(
-                    description: Nullable<String>.value("description"),
+                    description: Nullable<String>.value("Deposit toward invoice #xxxxxxxx: $225.00 of $750.00, $525.00 left after this"),
                     discountAmount: Nullable<Money>.value(Money(
                         amount: "-1234.56",
                         currency: "usd",
@@ -5823,7 +7666,13 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                    label: Nullable<String>.value("Ceramic Coating Package"),
+                    initialPrice: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
+                    label: Nullable<String>.value("Deposit (30%)"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                     quantity: 1,
                     subtotal: Nullable<Money>.value(Money(
@@ -5838,6 +7687,7 @@ import WhopSDK
                         decimals: 2,
                         displayDecimals: 2
                     )),
+                    trialPeriodDays: Nullable<Int>.value(1),
                     unitAmount: Nullable<Money>.value(Money(
                         amount: "-1234.56",
                         currency: "usd",
@@ -5868,6 +7718,34 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
+            quoteAcceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            quoteAmountPaid: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            quoteAmountRemaining: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            quoteDepositAmount: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
+            quoteDepositPercentage: Nullable<Double>.value(1.1),
+            quoteInvoiceIds: [
+                "quote_invoice_ids"
+            ],
+            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
+            quoteSentAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            quoteSignatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
+            quoteSignerName: Nullable<String>.value("Dana Whitfield"),
             recipientEmails: [
                 "marcus@shinetime.example"
             ],
@@ -5876,6 +7754,7 @@ import WhopSDK
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
             sendsOnDueDate: false,
             status: InvoiceStatus.draft,
+            subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
             subtotal: Money(
                 amount: "-1234.56",
                 currency: "usd",
@@ -5888,6 +7767,7 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             )),
+            timeZone: "UTC",
             total: Money(
                 amount: "-1234.56",
                 currency: "usd",
@@ -5910,6 +7790,10 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "id": "id",
+                    "title": "title"
+                  },
                   "account_id": "account_id",
                   "amount_due": {
                     "amount": "amount",
@@ -5933,6 +7817,7 @@ import WhopSDK
                     "display_decimals": 1
                   },
                   "buyer_fee_percentage": 1.1,
+                  "charge_at_subscription_start": true,
                   "checkout_link": "checkout_link",
                   "created_at": "created_at",
                   "customer_name": "customer_name",
@@ -5941,6 +7826,7 @@ import WhopSDK
                   "email_address": "email_address",
                   "id": "id",
                   "invoice_prefix": "invoice_prefix",
+                  "issued_at": "issued_at",
                   "line_items": [
                     {
                       "description": "description",
@@ -5951,6 +7837,12 @@ import WhopSDK
                         "display_decimals": 1
                       },
                       "id": "id",
+                      "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "label": "label",
                       "product_id": "product_id",
                       "quantity": 1.1,
@@ -5966,6 +7858,7 @@ import WhopSDK
                         "decimals": 1,
                         "display_decimals": 1
                       },
+                      "trial_period_days": 1,
                       "unit_amount": {
                         "amount": "amount",
                         "currency": "currency",
@@ -5983,6 +7876,12 @@ import WhopSDK
                         "display_decimals": 1
                       },
                       "id": "id",
+                      "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "label": "label",
                       "product_id": "product_id",
                       "quantity": 1.1,
@@ -5998,6 +7897,7 @@ import WhopSDK
                         "decimals": 1,
                         "display_decimals": 1
                       },
+                      "trial_period_days": 1,
                       "unit_amount": {
                         "amount": "amount",
                         "currency": "currency",
@@ -6030,6 +7930,35 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payment_method_id",
+                  "quote_accepted_at": "quote_accepted_at",
+                  "quote_amount_paid": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "quote_amount_remaining": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "quote_deposit_amount": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "quote_deposit_percentage": 1.1,
+                  "quote_invoice_ids": [
+                    "quote_invoice_ids",
+                    "quote_invoice_ids"
+                  ],
+                  "quote_payment_url": "quote_payment_url",
+                  "quote_sent_at": "quote_sent_at",
+                  "quote_signature_url": "quote_signature_url",
+                  "quote_signer_email": "quote_signer_email",
+                  "quote_signer_name": "quote_signer_name",
                   "recipient_emails": [
                     "recipient_emails",
                     "recipient_emails"
@@ -6039,6 +7968,7 @@ import WhopSDK
                   "scheduled_send_at": "scheduled_send_at",
                   "sends_on_due_date": true,
                   "status": "draft",
+                  "subscription_starts_at": "subscription_starts_at",
                   "subtotal": {
                     "amount": "amount",
                     "currency": "currency",
@@ -6051,6 +7981,7 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
+                  "time_zone": "time_zone",
                   "total": {
                     "amount": "amount",
                     "currency": "currency",
@@ -6069,6 +8000,10 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = Invoice(
+            account: AccountSummary(
+                id: "id",
+                title: "title"
+            ),
             accountId: "account_id",
             amountDue: Money(
                 amount: "amount",
@@ -6092,6 +8027,7 @@ import WhopSDK
                 displayDecimals: 1
             ),
             buyerFeePercentage: 1.1,
+            chargeAtSubscriptionStart: true,
             checkoutLink: Nullable<String>.value("checkout_link"),
             createdAt: "created_at",
             customerName: Nullable<String>.value("customer_name"),
@@ -6100,6 +8036,7 @@ import WhopSDK
             emailAddress: Nullable<String>.value("email_address"),
             id: "id",
             invoicePrefix: Nullable<String>.value("invoice_prefix"),
+            issuedAt: Nullable<String>.value("issued_at"),
             lineItems: [
                 InvoiceLineItem(
                     description: Nullable<String>.value("description"),
@@ -6110,6 +8047,12 @@ import WhopSDK
                         displayDecimals: 1
                     )),
                     id: Nullable<String>.value("id"),
+                    initialPrice: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -6125,6 +8068,7 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    trialPeriodDays: Nullable<Int>.value(1),
                     unitAmount: Nullable<Money>.value(Money(
                         amount: "amount",
                         currency: "currency",
@@ -6142,6 +8086,12 @@ import WhopSDK
                         displayDecimals: 1
                     )),
                     id: Nullable<String>.value("id"),
+                    initialPrice: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -6157,6 +8107,7 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    trialPeriodDays: Nullable<Int>.value(1),
                     unitAmount: Nullable<Money>.value(Money(
                         amount: "amount",
                         currency: "currency",
@@ -6189,6 +8140,35 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payment_method_id"),
+            quoteAcceptedAt: Nullable<String>.value("quote_accepted_at"),
+            quoteAmountPaid: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            quoteAmountRemaining: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            quoteDepositAmount: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
+            quoteDepositPercentage: Nullable<Double>.value(1.1),
+            quoteInvoiceIds: [
+                "quote_invoice_ids",
+                "quote_invoice_ids"
+            ],
+            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
+            quoteSentAt: Nullable<String>.value("quote_sent_at"),
+            quoteSignatureUrl: Nullable<String>.value("quote_signature_url"),
+            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
+            quoteSignerName: Nullable<String>.value("quote_signer_name"),
             recipientEmails: [
                 "recipient_emails",
                 "recipient_emails"
@@ -6198,6 +8178,7 @@ import WhopSDK
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
             sendsOnDueDate: true,
             status: InvoiceStatus.draft,
+            subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
             subtotal: Money(
                 amount: "amount",
                 currency: "currency",
@@ -6210,6 +8191,7 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             )),
+            timeZone: "time_zone",
             total: Money(
                 amount: "amount",
                 currency: "currency",

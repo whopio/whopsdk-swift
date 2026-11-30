@@ -24,6 +24,8 @@ extension Requests {
         public let sendCustomerEmails: Bool?
         /// The display name of the account. Defaults to `external_id` or the owner's email when omitted.
         public let title: String?
+        /// IDs of `approved` verifications to reuse on the new account, each prefixed `idpf_`. Send at most one `individual` verification and one `business` verification. Each one becomes the account's current verification for its kind, and its payout account carries across. A user token can reuse the verifications that user started. Requires the `identity:write` permission. It cannot be set when creating a subaccount.
+        public let verificationIds: [String]?
         /// The account's business website, as an `http` or `https` URL of at most 255 characters. Also added to the account's `social_links` as a `website` entry.
         public let website: Nullable<String>?
         /// Additional properties that are not explicitly defined in the schema
@@ -41,6 +43,7 @@ extension Requests {
             reassignExternalId: Bool? = nil,
             sendCustomerEmails: Bool? = nil,
             title: String? = nil,
+            verificationIds: [String]? = nil,
             website: Nullable<String>? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
@@ -55,6 +58,7 @@ extension Requests {
             self.reassignExternalId = reassignExternalId
             self.sendCustomerEmails = sendCustomerEmails
             self.title = title
+            self.verificationIds = verificationIds
             self.website = website
             self.additionalProperties = additionalProperties
         }
@@ -72,6 +76,7 @@ extension Requests {
             self.reassignExternalId = try container.decodeIfPresent(Bool.self, forKey: .reassignExternalId)
             self.sendCustomerEmails = try container.decodeIfPresent(Bool.self, forKey: .sendCustomerEmails)
             self.title = try container.decodeIfPresent(String.self, forKey: .title)
+            self.verificationIds = try container.decodeIfPresent([String].self, forKey: .verificationIds)
             self.website = try container.decodeNullableIfPresent(String.self, forKey: .website)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
@@ -90,6 +95,7 @@ extension Requests {
             try container.encodeIfPresent(self.reassignExternalId, forKey: .reassignExternalId)
             try container.encodeIfPresent(self.sendCustomerEmails, forKey: .sendCustomerEmails)
             try container.encodeIfPresent(self.title, forKey: .title)
+            try container.encodeIfPresent(self.verificationIds, forKey: .verificationIds)
             try container.encodeNullableIfPresent(self.website, forKey: .website)
         }
 
@@ -106,6 +112,7 @@ extension Requests {
             case reassignExternalId = "reassign_external_id"
             case sendCustomerEmails = "send_customer_emails"
             case title
+            case verificationIds = "verification_ids"
             case website
         }
     }

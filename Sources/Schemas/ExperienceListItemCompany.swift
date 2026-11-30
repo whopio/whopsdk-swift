@@ -4,7 +4,7 @@ import Foundation
 public struct ExperienceListItemCompany: Codable, Hashable, Sendable {
     /// The unique identifier for the company.
     public let id: String
-    /// URL slug for the account's store page. For example, `pickaxe` in whop.com/pickaxe.
+    /// URL slug for the account's store page. For example, `shine-time-auto-detailing` in whop.com/shine-time-auto-detailing.
     public let route: String
     /// The display name of the company shown to customers.
     public let title: String

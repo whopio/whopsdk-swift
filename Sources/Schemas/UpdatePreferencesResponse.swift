@@ -11,8 +11,14 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
     public let adsSchedulingTimezone: String
     /// The account's Triple Whale integration, which pushes Whop ad spend to Triple Whale's Data-In API so it reports as a `whop` channel. Available to any Triple Whale customer — Shopify, WooCommerce, or a custom checkout — by setting `shop_domain`. Requires the `ad_campaign:create` scope. Once connected, ad click-through URLs Whop serves carry `tw_source=whop` and `tw_adid=<ad id>` query parameters so Triple Whale's pixel attributes conversions back to the originating ad — no destination URL changes are needed.
     public let adsTripleWhaleIntegration: UpdatePreferencesResponseAdsTripleWhaleIntegration
+    /// The account's affiliate program: its instructions, its application and the product it features for affiliates. `GET /accounts/{account_id}/affiliate_program` returns the same object without authentication.
+    public let affiliateProgram: AccountAffiliateProgram
+    /// Who pays Apple's 30% fee on one-time purchases made in the Whop iOS app. `buyer` (the default) adds about 43% to the iOS price, so the buyer pays the fee. `company` keeps the product's own price, and the fee comes out of the sale.
+    public let appleIapFeePayer: UpdatePreferencesResponseAppleIapFeePayer
     /// Whether Whop emails members when their membership is canceled or terminated. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. They also stop while the account's `send_customer_emails` is `false`.
     public let cancellationEmails: Bool
+    /// The card surcharge a point of sale adds to credit card payments. Debit and prepaid cards never pay it.
+    public let cardSurcharge: CardSurchargePreferences
     /// Whether incoming funds are automatically moved to the account's cards balance. `false` when the account has no cards balance.
     public let cardsAutoTopUp: Bool
     /// Whether Whop Card notifications reach this account's team. `true` by default, including when the account has no cards balance. Set it to `false` to stop every card email and push notification for the account — application status, verification and action-required alerts, card-ready alerts, declines, large charges, and cashback summaries. Cardholder onboarding invitations still send, because they carry the only link an invited cardholder can onboard with. Requesting a card is rejected while notifications are off, since the request reaches nobody. Cards on personal accounts are unaffected.
@@ -41,6 +47,10 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
     public let failedPaymentEmails: Bool
     /// The account's own cancel reasons, in the order members see them when they cancel. Each is filed under a standard category, saved as the membership's `cancel_option`, so reports keep grouping cancellations. Empty when the account uses Whop's default reasons.
     public let feedbackOptions: [UpdatePreferencesResponseFeedbackOptionsItem]
+    /// The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `account` means the account is the merchant of record.
+    public let merchantOfRecord: Nullable<UpdatePreferencesResponseMerchantOfRecord>
+    /// Whether all active account payment rules apply to future off-session charges, including renewals. Off by default. Requires the payment:manage scope to change.
+    public let offSessionPaymentRules: Bool
     /// Lowercase ISO currency code every new sale settles into, regardless of the plan's currency or what the buyer paid in. Sales converted this way carry an additional 0.5% FX fee. `null` when the account settles each sale in its plan's currency.
     public let preferredSettlementCurrency: Nullable<UpdatePreferencesResponsePreferredSettlementCurrency>
     /// When `preferred_settlement_currency` may next be changed or turned off, as an ISO 8601 timestamp. It can change at most once a day. `null` when it may change now.
@@ -64,7 +74,10 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
         adsReportingCurrency: String,
         adsSchedulingTimezone: String,
         adsTripleWhaleIntegration: UpdatePreferencesResponseAdsTripleWhaleIntegration,
+        affiliateProgram: AccountAffiliateProgram,
+        appleIapFeePayer: UpdatePreferencesResponseAppleIapFeePayer,
         cancellationEmails: Bool,
+        cardSurcharge: CardSurchargePreferences,
         cardsAutoTopUp: Bool,
         cardsNotifications: Bool,
         coversSubaccountNegativeBalances: Nullable<Bool>,
@@ -79,6 +92,8 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
         economicIntelligencePreviousPeriod: Nullable<UpdatePreferencesResponseEconomicIntelligencePreviousPeriod>,
         failedPaymentEmails: Bool,
         feedbackOptions: [UpdatePreferencesResponseFeedbackOptionsItem],
+        merchantOfRecord: Nullable<UpdatePreferencesResponseMerchantOfRecord>,
+        offSessionPaymentRules: Bool,
         preferredSettlementCurrency: Nullable<UpdatePreferencesResponsePreferredSettlementCurrency>,
         preferredSettlementCurrencyChangeableAt: Nullable<String>,
         renewalReminderEmails: Bool,
@@ -93,7 +108,10 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
         self.adsReportingCurrency = adsReportingCurrency
         self.adsSchedulingTimezone = adsSchedulingTimezone
         self.adsTripleWhaleIntegration = adsTripleWhaleIntegration
+        self.affiliateProgram = affiliateProgram
+        self.appleIapFeePayer = appleIapFeePayer
         self.cancellationEmails = cancellationEmails
+        self.cardSurcharge = cardSurcharge
         self.cardsAutoTopUp = cardsAutoTopUp
         self.cardsNotifications = cardsNotifications
         self.coversSubaccountNegativeBalances = coversSubaccountNegativeBalances
@@ -108,6 +126,8 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
         self.economicIntelligencePreviousPeriod = economicIntelligencePreviousPeriod
         self.failedPaymentEmails = failedPaymentEmails
         self.feedbackOptions = feedbackOptions
+        self.merchantOfRecord = merchantOfRecord
+        self.offSessionPaymentRules = offSessionPaymentRules
         self.preferredSettlementCurrency = preferredSettlementCurrency
         self.preferredSettlementCurrencyChangeableAt = preferredSettlementCurrencyChangeableAt
         self.renewalReminderEmails = renewalReminderEmails
@@ -125,7 +145,10 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
         self.adsReportingCurrency = try container.decode(String.self, forKey: .adsReportingCurrency)
         self.adsSchedulingTimezone = try container.decode(String.self, forKey: .adsSchedulingTimezone)
         self.adsTripleWhaleIntegration = try container.decode(UpdatePreferencesResponseAdsTripleWhaleIntegration.self, forKey: .adsTripleWhaleIntegration)
+        self.affiliateProgram = try container.decode(AccountAffiliateProgram.self, forKey: .affiliateProgram)
+        self.appleIapFeePayer = try container.decode(UpdatePreferencesResponseAppleIapFeePayer.self, forKey: .appleIapFeePayer)
         self.cancellationEmails = try container.decode(Bool.self, forKey: .cancellationEmails)
+        self.cardSurcharge = try container.decode(CardSurchargePreferences.self, forKey: .cardSurcharge)
         self.cardsAutoTopUp = try container.decode(Bool.self, forKey: .cardsAutoTopUp)
         self.cardsNotifications = try container.decode(Bool.self, forKey: .cardsNotifications)
         self.coversSubaccountNegativeBalances = try container.decode(Nullable<Bool>.self, forKey: .coversSubaccountNegativeBalances)
@@ -140,6 +163,8 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
         self.economicIntelligencePreviousPeriod = try container.decode(Nullable<UpdatePreferencesResponseEconomicIntelligencePreviousPeriod>.self, forKey: .economicIntelligencePreviousPeriod)
         self.failedPaymentEmails = try container.decode(Bool.self, forKey: .failedPaymentEmails)
         self.feedbackOptions = try container.decode([UpdatePreferencesResponseFeedbackOptionsItem].self, forKey: .feedbackOptions)
+        self.merchantOfRecord = try container.decode(Nullable<UpdatePreferencesResponseMerchantOfRecord>.self, forKey: .merchantOfRecord)
+        self.offSessionPaymentRules = try container.decode(Bool.self, forKey: .offSessionPaymentRules)
         self.preferredSettlementCurrency = try container.decode(Nullable<UpdatePreferencesResponsePreferredSettlementCurrency>.self, forKey: .preferredSettlementCurrency)
         self.preferredSettlementCurrencyChangeableAt = try container.decode(Nullable<String>.self, forKey: .preferredSettlementCurrencyChangeableAt)
         self.renewalReminderEmails = try container.decode(Bool.self, forKey: .renewalReminderEmails)
@@ -158,7 +183,10 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
         try container.encode(self.adsReportingCurrency, forKey: .adsReportingCurrency)
         try container.encode(self.adsSchedulingTimezone, forKey: .adsSchedulingTimezone)
         try container.encode(self.adsTripleWhaleIntegration, forKey: .adsTripleWhaleIntegration)
+        try container.encode(self.affiliateProgram, forKey: .affiliateProgram)
+        try container.encode(self.appleIapFeePayer, forKey: .appleIapFeePayer)
         try container.encode(self.cancellationEmails, forKey: .cancellationEmails)
+        try container.encode(self.cardSurcharge, forKey: .cardSurcharge)
         try container.encode(self.cardsAutoTopUp, forKey: .cardsAutoTopUp)
         try container.encode(self.cardsNotifications, forKey: .cardsNotifications)
         try container.encode(self.coversSubaccountNegativeBalances, forKey: .coversSubaccountNegativeBalances)
@@ -173,6 +201,8 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
         try container.encode(self.economicIntelligencePreviousPeriod, forKey: .economicIntelligencePreviousPeriod)
         try container.encode(self.failedPaymentEmails, forKey: .failedPaymentEmails)
         try container.encode(self.feedbackOptions, forKey: .feedbackOptions)
+        try container.encode(self.merchantOfRecord, forKey: .merchantOfRecord)
+        try container.encode(self.offSessionPaymentRules, forKey: .offSessionPaymentRules)
         try container.encode(self.preferredSettlementCurrency, forKey: .preferredSettlementCurrency)
         try container.encode(self.preferredSettlementCurrencyChangeableAt, forKey: .preferredSettlementCurrencyChangeableAt)
         try container.encode(self.renewalReminderEmails, forKey: .renewalReminderEmails)
@@ -189,7 +219,10 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
         case adsReportingCurrency = "ads_reporting_currency"
         case adsSchedulingTimezone = "ads_scheduling_timezone"
         case adsTripleWhaleIntegration = "ads_triple_whale_integration"
+        case affiliateProgram = "affiliate_program"
+        case appleIapFeePayer = "apple_iap_fee_payer"
         case cancellationEmails = "cancellation_emails"
+        case cardSurcharge = "card_surcharge"
         case cardsAutoTopUp = "cards_auto_top_up"
         case cardsNotifications = "cards_notifications"
         case coversSubaccountNegativeBalances = "covers_subaccount_negative_balances"
@@ -204,6 +237,8 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
         case economicIntelligencePreviousPeriod = "economic_intelligence_previous_period"
         case failedPaymentEmails = "failed_payment_emails"
         case feedbackOptions = "feedback_options"
+        case merchantOfRecord = "merchant_of_record"
+        case offSessionPaymentRules = "off_session_payment_rules"
         case preferredSettlementCurrency = "preferred_settlement_currency"
         case preferredSettlementCurrencyChangeableAt = "preferred_settlement_currency_changeable_at"
         case renewalReminderEmails = "renewal_reminder_emails"

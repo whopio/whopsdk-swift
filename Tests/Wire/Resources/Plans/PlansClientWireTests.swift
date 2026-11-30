@@ -13,7 +13,7 @@ import WhopSDK
                     {
                       "account": {
                         "id": "biz_xxxxxxxxxxxxxx",
-                        "title": "Acme Bookkeeping"
+                        "title": "Shine Time Auto Detailing"
                       },
                       "adaptive_pricing_enabled": true,
                       "allow_multiple_quantity": false,
@@ -69,6 +69,7 @@ import WhopSDK
                         "title": "Ceramic Coating Package"
                       },
                       "purchase_url": "https://whop.com/checkout/plan_xxxxxxxxxxxxxx",
+                      "redirect_url": "redirect_url",
                       "release_method": "buy_now",
                       "renewal_price": 59,
                       "sku": "sku",
@@ -104,7 +105,7 @@ import WhopSDK
                 PlanListItem(
                     account: Nullable<AccountSummary>.value(AccountSummary(
                         id: "biz_xxxxxxxxxxxxxx",
-                        title: "Acme Bookkeeping"
+                        title: "Shine Time Auto Detailing"
                     )),
                     adaptivePricingEnabled: true,
                     allowMultipleQuantity: false,
@@ -160,6 +161,7 @@ import WhopSDK
                         "title": JSONValue.string("Ceramic Coating Package")
                     ]),
                     purchaseUrl: "https://whop.com/checkout/plan_xxxxxxxxxxxxxx",
+                    redirectUrl: Nullable<String>.value("redirect_url"),
                     releaseMethod: PlanListItemReleaseMethod.buyNow,
                     renewalPrice: 59,
                     sku: Nullable<String>.value("sku"),
@@ -272,6 +274,7 @@ import WhopSDK
                         }
                       },
                       "purchase_url": "purchase_url",
+                      "redirect_url": "redirect_url",
                       "release_method": "buy_now",
                       "renewal_price": 1.1,
                       "sku": "sku",
@@ -365,6 +368,7 @@ import WhopSDK
                         }
                       },
                       "purchase_url": "purchase_url",
+                      "redirect_url": "redirect_url",
                       "release_method": "buy_now",
                       "renewal_price": 1.1,
                       "sku": "sku",
@@ -488,6 +492,7 @@ import WhopSDK
                         )
                     ]),
                     purchaseUrl: "purchase_url",
+                    redirectUrl: Nullable<String>.value("redirect_url"),
                     releaseMethod: PlanListItemReleaseMethod.buyNow,
                     renewalPrice: 1.1,
                     sku: Nullable<String>.value("sku"),
@@ -593,6 +598,7 @@ import WhopSDK
                         )
                     ]),
                     purchaseUrl: "purchase_url",
+                    redirectUrl: Nullable<String>.value("redirect_url"),
                     releaseMethod: PlanListItemReleaseMethod.buyNow,
                     renewalPrice: 1.1,
                     sku: Nullable<String>.value("sku"),
@@ -627,7 +633,7 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "adaptive_pricing_enabled": true,
                   "allow_multiple_quantity": false,
@@ -696,6 +702,7 @@ import WhopSDK
                     "title": "Ceramic Coating Package"
                   },
                   "purchase_url": "https://whop.com/checkout/plan_xxxxxxxxxxxxxx",
+                  "redirect_url": "redirect_url",
                   "release_method": "buy_now",
                   "renewal_price": 59,
                   "sku": "sku",
@@ -708,6 +715,7 @@ import WhopSDK
                   "title": "Deprecated plan update",
                   "trial_period_days": 1.1,
                   "unlimited_stock": false,
+                  "unpaid_invoice_count": 0,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "visibility": "visible"
                 }
@@ -722,7 +730,7 @@ import WhopSDK
         let expectedResponse = Plan(
             account: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             adaptivePricingEnabled: true,
             allowMultipleQuantity: false,
@@ -791,6 +799,7 @@ import WhopSDK
                 "title": JSONValue.string("Ceramic Coating Package")
             ]),
             purchaseUrl: "https://whop.com/checkout/plan_xxxxxxxxxxxxxx",
+            redirectUrl: Nullable<String>.value("redirect_url"),
             releaseMethod: PlanReleaseMethod.buyNow,
             renewalPrice: 59,
             sku: Nullable<String>.value("sku"),
@@ -803,6 +812,7 @@ import WhopSDK
             title: Nullable<String>.value("Deprecated plan update"),
             trialPeriodDays: Nullable<Double>.value(1.1),
             unlimitedStock: false,
+            unpaidInvoiceCount: Nullable<Int>.value(0),
             updatedAt: "2026-01-01T12:00:00.000Z",
             visibility: PlanVisibility.visible
         )
@@ -910,6 +920,7 @@ import WhopSDK
                     }
                   },
                   "purchase_url": "purchase_url",
+                  "redirect_url": "redirect_url",
                   "release_method": "buy_now",
                   "renewal_price": 1.1,
                   "sku": "sku",
@@ -922,6 +933,7 @@ import WhopSDK
                   "title": "title",
                   "trial_period_days": 1.1,
                   "unlimited_stock": true,
+                  "unpaid_invoice_count": 1,
                   "updated_at": "updated_at",
                   "visibility": "visible"
                 }
@@ -1037,6 +1049,7 @@ import WhopSDK
                 )
             ]),
             purchaseUrl: "purchase_url",
+            redirectUrl: Nullable<String>.value("redirect_url"),
             releaseMethod: PlanReleaseMethod.buyNow,
             renewalPrice: 1.1,
             sku: Nullable<String>.value("sku"),
@@ -1049,6 +1062,7 @@ import WhopSDK
             title: Nullable<String>.value("title"),
             trialPeriodDays: Nullable<Double>.value(1.1),
             unlimitedStock: true,
+            unpaidInvoiceCount: Nullable<Int>.value(1),
             updatedAt: "updated_at",
             visibility: PlanVisibility.visible
         )
@@ -1067,7 +1081,7 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "adaptive_pricing_enabled": true,
                   "allow_multiple_quantity": false,
@@ -1136,6 +1150,7 @@ import WhopSDK
                     "title": "Ceramic Coating Package"
                   },
                   "purchase_url": "https://whop.com/checkout/plan_xxxxxxxxxxxxxx",
+                  "redirect_url": "redirect_url",
                   "release_method": "buy_now",
                   "renewal_price": 59,
                   "sku": "sku",
@@ -1148,6 +1163,7 @@ import WhopSDK
                   "title": "Deprecated plan update",
                   "trial_period_days": 1.1,
                   "unlimited_stock": false,
+                  "unpaid_invoice_count": 0,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "visibility": "visible"
                 }
@@ -1162,7 +1178,7 @@ import WhopSDK
         let expectedResponse = Plan(
             account: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             adaptivePricingEnabled: true,
             allowMultipleQuantity: false,
@@ -1231,6 +1247,7 @@ import WhopSDK
                 "title": JSONValue.string("Ceramic Coating Package")
             ]),
             purchaseUrl: "https://whop.com/checkout/plan_xxxxxxxxxxxxxx",
+            redirectUrl: Nullable<String>.value("redirect_url"),
             releaseMethod: PlanReleaseMethod.buyNow,
             renewalPrice: 59,
             sku: Nullable<String>.value("sku"),
@@ -1243,6 +1260,7 @@ import WhopSDK
             title: Nullable<String>.value("Deprecated plan update"),
             trialPeriodDays: Nullable<Double>.value(1.1),
             unlimitedStock: false,
+            unpaidInvoiceCount: Nullable<Int>.value(0),
             updatedAt: "2026-01-01T12:00:00.000Z",
             visibility: PlanVisibility.visible
         )
@@ -1350,6 +1368,7 @@ import WhopSDK
                     }
                   },
                   "purchase_url": "purchase_url",
+                  "redirect_url": "redirect_url",
                   "release_method": "buy_now",
                   "renewal_price": 1.1,
                   "sku": "sku",
@@ -1362,6 +1381,7 @@ import WhopSDK
                   "title": "title",
                   "trial_period_days": 1.1,
                   "unlimited_stock": true,
+                  "unpaid_invoice_count": 1,
                   "updated_at": "updated_at",
                   "visibility": "visible"
                 }
@@ -1477,6 +1497,7 @@ import WhopSDK
                 )
             ]),
             purchaseUrl: "purchase_url",
+            redirectUrl: Nullable<String>.value("redirect_url"),
             releaseMethod: PlanReleaseMethod.buyNow,
             renewalPrice: 1.1,
             sku: Nullable<String>.value("sku"),
@@ -1489,6 +1510,7 @@ import WhopSDK
             title: Nullable<String>.value("title"),
             trialPeriodDays: Nullable<Double>.value(1.1),
             unlimitedStock: true,
+            unpaidInvoiceCount: Nullable<Int>.value(1),
             updatedAt: "updated_at",
             visibility: PlanVisibility.visible
         )
@@ -1563,7 +1585,7 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "adaptive_pricing_enabled": true,
                   "allow_multiple_quantity": false,
@@ -1632,6 +1654,7 @@ import WhopSDK
                     "title": "Ceramic Coating Package"
                   },
                   "purchase_url": "https://whop.com/checkout/plan_xxxxxxxxxxxxxx",
+                  "redirect_url": "redirect_url",
                   "release_method": "buy_now",
                   "renewal_price": 59,
                   "sku": "sku",
@@ -1644,6 +1667,7 @@ import WhopSDK
                   "title": "Deprecated plan update",
                   "trial_period_days": 1.1,
                   "unlimited_stock": false,
+                  "unpaid_invoice_count": 0,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "visibility": "visible"
                 }
@@ -1658,7 +1682,7 @@ import WhopSDK
         let expectedResponse = Plan(
             account: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             adaptivePricingEnabled: true,
             allowMultipleQuantity: false,
@@ -1727,6 +1751,7 @@ import WhopSDK
                 "title": JSONValue.string("Ceramic Coating Package")
             ]),
             purchaseUrl: "https://whop.com/checkout/plan_xxxxxxxxxxxxxx",
+            redirectUrl: Nullable<String>.value("redirect_url"),
             releaseMethod: PlanReleaseMethod.buyNow,
             renewalPrice: 59,
             sku: Nullable<String>.value("sku"),
@@ -1739,6 +1764,7 @@ import WhopSDK
             title: Nullable<String>.value("Deprecated plan update"),
             trialPeriodDays: Nullable<Double>.value(1.1),
             unlimitedStock: false,
+            unpaidInvoiceCount: Nullable<Int>.value(0),
             updatedAt: "2026-01-01T12:00:00.000Z",
             visibility: PlanVisibility.visible
         )
@@ -1847,6 +1873,7 @@ import WhopSDK
                     }
                   },
                   "purchase_url": "purchase_url",
+                  "redirect_url": "redirect_url",
                   "release_method": "buy_now",
                   "renewal_price": 1.1,
                   "sku": "sku",
@@ -1859,6 +1886,7 @@ import WhopSDK
                   "title": "title",
                   "trial_period_days": 1.1,
                   "unlimited_stock": true,
+                  "unpaid_invoice_count": 1,
                   "updated_at": "updated_at",
                   "visibility": "visible"
                 }
@@ -1974,6 +2002,7 @@ import WhopSDK
                 )
             ]),
             purchaseUrl: "purchase_url",
+            redirectUrl: Nullable<String>.value("redirect_url"),
             releaseMethod: PlanReleaseMethod.buyNow,
             renewalPrice: 1.1,
             sku: Nullable<String>.value("sku"),
@@ -1986,6 +2015,7 @@ import WhopSDK
             title: Nullable<String>.value("title"),
             trialPeriodDays: Nullable<Double>.value(1.1),
             unlimitedStock: true,
+            unpaidInvoiceCount: Nullable<Int>.value(1),
             updatedAt: "updated_at",
             visibility: PlanVisibility.visible
         )

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Whether budget_amount is spent per day (`daily`) or over the ad group's full run (`lifetime`).
+/// Deprecated: lifetime budgets have ended. Leave this out, or send `daily`. `lifetime` returns a `400` unless the ad group already has a lifetime budget.
 public enum UpdateAdGroupsRequestBudgetType: String, Codable, Hashable, CaseIterable, Sendable {
     case daily
     case lifetime

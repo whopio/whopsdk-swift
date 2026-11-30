@@ -5,7 +5,7 @@ public struct CreatePartnerReferralRequestsRequestBodyTargetUsername: Codable, H
     public let authorizedUserId: String?
     /// Your member record on the business this referral is made for, prefixed `mber_`, when your role there is held on your member record. Send this or `authorized_user_id`, not both.
     public let memberId: String?
-    /// Username of the user to request attribution for, with or without a leading @.
+    /// Deprecated: requests to a user have ended. The API rejects this field with a `400`.
     public let targetUsername: String
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]

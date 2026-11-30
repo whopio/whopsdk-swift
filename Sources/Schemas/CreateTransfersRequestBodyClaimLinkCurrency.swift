@@ -86,4 +86,5 @@ public enum CreateTransfersRequestBodyClaimLinkCurrency: String, Codable, Hashab
     case cny
     case kzt
     case awg
+    case hnl
 }

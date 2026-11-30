@@ -11,6 +11,7 @@ import WhopSDK
                 {
                   "data": [
                     {
+                      "category": "bank_deposit",
                       "delivery_type": "cash_pickup",
                       "fee_structure": {
                         "fixed": {
@@ -46,6 +47,7 @@ import WhopSDK
                           }
                         }
                       ],
+                      "rail": "rail",
                       "required_fields": [
                         {
                           "id": "fld_bank_account_number",
@@ -85,6 +87,7 @@ import WhopSDK
         let expectedResponse = ListSupportedMethodsResponse(
             data: [
                 ListSupportedMethodsResponseDataItem(
+                    category: Nullable<ListSupportedMethodsResponseDataItemCategory>.value(ListSupportedMethodsResponseDataItemCategory.bankDeposit),
                     deliveryType: ListSupportedMethodsResponseDataItemDeliveryType.cashPickup,
                     feeStructure: ListSupportedMethodsResponseDataItemFeeStructure(
                         fixed: Money(
@@ -120,6 +123,7 @@ import WhopSDK
                             ))
                         )
                     ]),
+                    rail: Nullable<String>.value("rail"),
                     requiredFields: Nullable<[ListSupportedMethodsResponseDataItemRequiredFieldsItem]>.value([
                         ListSupportedMethodsResponseDataItemRequiredFieldsItem(
                             id: "fld_bank_account_number",
@@ -160,6 +164,7 @@ import WhopSDK
                 {
                   "data": [
                     {
+                      "category": "bank_deposit",
                       "delivery_type": "cash_pickup",
                       "fee_structure": {
                         "fixed": {
@@ -213,6 +218,7 @@ import WhopSDK
                           }
                         }
                       ],
+                      "rail": "rail",
                       "required_fields": [
                         {
                           "id": "id",
@@ -250,6 +256,7 @@ import WhopSDK
                       "supports_standard_delivery": true
                     },
                     {
+                      "category": "bank_deposit",
                       "delivery_type": "cash_pickup",
                       "fee_structure": {
                         "fixed": {
@@ -303,6 +310,7 @@ import WhopSDK
                           }
                         }
                       ],
+                      "rail": "rail",
                       "required_fields": [
                         {
                           "id": "id",
@@ -358,6 +366,7 @@ import WhopSDK
         let expectedResponse = ListSupportedMethodsResponse(
             data: [
                 ListSupportedMethodsResponseDataItem(
+                    category: Nullable<ListSupportedMethodsResponseDataItemCategory>.value(ListSupportedMethodsResponseDataItemCategory.bankDeposit),
                     deliveryType: ListSupportedMethodsResponseDataItemDeliveryType.cashPickup,
                     feeStructure: ListSupportedMethodsResponseDataItemFeeStructure(
                         fixed: Money(
@@ -411,6 +420,7 @@ import WhopSDK
                             ))
                         )
                     ]),
+                    rail: Nullable<String>.value("rail"),
                     requiredFields: Nullable<[ListSupportedMethodsResponseDataItemRequiredFieldsItem]>.value([
                         ListSupportedMethodsResponseDataItemRequiredFieldsItem(
                             id: "id",
@@ -448,6 +458,7 @@ import WhopSDK
                     supportsStandardDelivery: true
                 ),
                 ListSupportedMethodsResponseDataItem(
+                    category: Nullable<ListSupportedMethodsResponseDataItemCategory>.value(ListSupportedMethodsResponseDataItemCategory.bankDeposit),
                     deliveryType: ListSupportedMethodsResponseDataItemDeliveryType.cashPickup,
                     feeStructure: ListSupportedMethodsResponseDataItemFeeStructure(
                         fixed: Money(
@@ -501,6 +512,7 @@ import WhopSDK
                             ))
                         )
                     ]),
+                    rail: Nullable<String>.value("rail"),
                     requiredFields: Nullable<[ListSupportedMethodsResponseDataItemRequiredFieldsItem]>.value([
                         ListSupportedMethodsResponseDataItemRequiredFieldsItem(
                             id: "id",

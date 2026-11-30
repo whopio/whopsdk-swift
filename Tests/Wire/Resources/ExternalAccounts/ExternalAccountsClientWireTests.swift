@@ -11,8 +11,8 @@ import WhopSDK
                 {
                   "data": [
                     {
-                      "error": "You don't have permission to share this account with Whop. Contact Whop support for help.",
-                      "external_id": "1234567891",
+                      "connection_status": "active",
+                      "external_id": "creator-id",
                       "id": "sacc_xxxxxxxxxxxxxx",
                       "name": "Shine Time Auto Detailing",
                       "parent_external_account": {
@@ -26,13 +26,13 @@ import WhopSDK
                       },
                       "partnership_status": "partnership_status",
                       "platform": "x",
-                      "profile_picture_url": "https://shinetime.example/logo.png",
+                      "profile_picture_url": "https://shinetime.example/tiktok-profile.png",
                       "scopes": [
                         "advertise"
                       ],
-                      "url": "https://instagram.com/shinetimedetail",
+                      "url": "https://tiktok.com/@shinetimedetail",
                       "username": "shinetimedetail",
-                      "verified": true
+                      "verified": false
                     }
                   ],
                   "page_info": {
@@ -53,8 +53,8 @@ import WhopSDK
         let expectedResponse = ListExternalAccountsResponse(
             data: [
                 ExternalAccount(
-                    error: Nullable<String>.value("You don't have permission to share this account with Whop. Contact Whop support for help."),
-                    externalId: Nullable<String>.value("1234567891"),
+                    connectionStatus: Nullable<ExternalAccountConnectionStatus>.value(ExternalAccountConnectionStatus.active),
+                    externalId: Nullable<String>.value("creator-id"),
                     id: "sacc_xxxxxxxxxxxxxx",
                     name: Nullable<String>.value("Shine Time Auto Detailing"),
                     parentExternalAccount: Nullable<ExternalAccountParent>.value(ExternalAccountParent(
@@ -68,13 +68,13 @@ import WhopSDK
                     )),
                     partnershipStatus: Nullable<String>.value("partnership_status"),
                     platform: ExternalAccountPlatform.x,
-                    profilePictureUrl: Nullable<String>.value("https://shinetime.example/logo.png"),
+                    profilePictureUrl: Nullable<String>.value("https://shinetime.example/tiktok-profile.png"),
                     scopes: [
                         "advertise"
                     ],
-                    url: Nullable<String>.value("https://instagram.com/shinetimedetail"),
+                    url: Nullable<String>.value("https://tiktok.com/@shinetimedetail"),
                     username: Nullable<String>.value("shinetimedetail"),
-                    verified: true
+                    verified: false
                 )
             ],
             pageInfo: ListExternalAccountsResponsePageInfo(
@@ -96,7 +96,7 @@ import WhopSDK
                 {
                   "data": [
                     {
-                      "error": "error",
+                      "connection_status": "active",
                       "external_id": "external_id",
                       "id": "id",
                       "name": "name",
@@ -121,7 +121,7 @@ import WhopSDK
                       "verified": true
                     },
                     {
-                      "error": "error",
+                      "connection_status": "active",
                       "external_id": "external_id",
                       "id": "id",
                       "name": "name",
@@ -164,7 +164,7 @@ import WhopSDK
         let expectedResponse = ListExternalAccountsResponse(
             data: [
                 ExternalAccount(
-                    error: Nullable<String>.value("error"),
+                    connectionStatus: Nullable<ExternalAccountConnectionStatus>.value(ExternalAccountConnectionStatus.active),
                     externalId: Nullable<String>.value("external_id"),
                     id: "id",
                     name: Nullable<String>.value("name"),
@@ -189,7 +189,7 @@ import WhopSDK
                     verified: true
                 ),
                 ExternalAccount(
-                    error: Nullable<String>.value("error"),
+                    connectionStatus: Nullable<ExternalAccountConnectionStatus>.value(ExternalAccountConnectionStatus.active),
                     externalId: Nullable<String>.value("external_id"),
                     id: "id",
                     name: Nullable<String>.value("name"),
@@ -231,8 +231,8 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
-                  "error": "You don't have permission to share this account with Whop. Contact Whop support for help.",
-                  "external_id": "1234567891",
+                  "connection_status": "active",
+                  "external_id": "creator-id",
                   "id": "sacc_xxxxxxxxxxxxxx",
                   "name": "Shine Time Auto Detailing",
                   "parent_external_account": {
@@ -246,13 +246,13 @@ import WhopSDK
                   },
                   "partnership_status": "partnership_status",
                   "platform": "x",
-                  "profile_picture_url": "https://shinetime.example/logo.png",
+                  "profile_picture_url": "https://shinetime.example/tiktok-profile.png",
                   "scopes": [
                     "advertise"
                   ],
-                  "url": "https://instagram.com/shinetimedetail",
+                  "url": "https://tiktok.com/@shinetimedetail",
                   "username": "shinetimedetail",
-                  "verified": true
+                  "verified": false
                 }
                 """#.utf8
             )
@@ -263,8 +263,8 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = ExternalAccount(
-            error: Nullable<String>.value("You don't have permission to share this account with Whop. Contact Whop support for help."),
-            externalId: Nullable<String>.value("1234567891"),
+            connectionStatus: Nullable<ExternalAccountConnectionStatus>.value(ExternalAccountConnectionStatus.active),
+            externalId: Nullable<String>.value("creator-id"),
             id: "sacc_xxxxxxxxxxxxxx",
             name: Nullable<String>.value("Shine Time Auto Detailing"),
             parentExternalAccount: Nullable<ExternalAccountParent>.value(ExternalAccountParent(
@@ -278,18 +278,18 @@ import WhopSDK
             )),
             partnershipStatus: Nullable<String>.value("partnership_status"),
             platform: ExternalAccountPlatform.x,
-            profilePictureUrl: Nullable<String>.value("https://shinetime.example/logo.png"),
+            profilePictureUrl: Nullable<String>.value("https://shinetime.example/tiktok-profile.png"),
             scopes: [
                 "advertise"
             ],
-            url: Nullable<String>.value("https://instagram.com/shinetimedetail"),
+            url: Nullable<String>.value("https://tiktok.com/@shinetimedetail"),
             username: Nullable<String>.value("shinetimedetail"),
-            verified: true
+            verified: false
         )
         let response = try await client.externalAccounts.create(
-            request: CreateExternalAccountsRequestBody.facebook(
-                CreateExternalAccountsRequestBodyFacebook(
-
+            request: CreateExternalAccountsRequestBody.aimerce(
+                CreateAimerceExternalAccount(
+                    apiKey: "api_key"
                 )
             ),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
@@ -303,7 +303,7 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
-                  "error": "error",
+                  "connection_status": "active",
                   "external_id": "external_id",
                   "id": "id",
                   "name": "name",
@@ -336,7 +336,7 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = ExternalAccount(
-            error: Nullable<String>.value("error"),
+            connectionStatus: Nullable<ExternalAccountConnectionStatus>.value(ExternalAccountConnectionStatus.active),
             externalId: Nullable<String>.value("external_id"),
             id: "id",
             name: Nullable<String>.value("name"),
@@ -361,9 +361,9 @@ import WhopSDK
             verified: true
         )
         let response = try await client.externalAccounts.create(
-            request: CreateExternalAccountsRequestBody.facebook(
-                CreateExternalAccountsRequestBodyFacebook(
-
+            request: CreateExternalAccountsRequestBody.aimerce(
+                CreateAimerceExternalAccount(
+                    apiKey: "api_key"
                 )
             ),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
@@ -491,8 +491,8 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
-                  "error": "You don't have permission to share this account with Whop. Contact Whop support for help.",
-                  "external_id": "1234567891",
+                  "connection_status": "active",
+                  "external_id": "creator-id",
                   "id": "sacc_xxxxxxxxxxxxxx",
                   "name": "Shine Time Auto Detailing",
                   "parent_external_account": {
@@ -506,13 +506,13 @@ import WhopSDK
                   },
                   "partnership_status": "partnership_status",
                   "platform": "x",
-                  "profile_picture_url": "https://shinetime.example/logo.png",
+                  "profile_picture_url": "https://shinetime.example/tiktok-profile.png",
                   "scopes": [
                     "advertise"
                   ],
-                  "url": "https://instagram.com/shinetimedetail",
+                  "url": "https://tiktok.com/@shinetimedetail",
                   "username": "shinetimedetail",
-                  "verified": true
+                  "verified": false
                 }
                 """#.utf8
             )
@@ -523,8 +523,8 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = ExternalAccount(
-            error: Nullable<String>.value("You don't have permission to share this account with Whop. Contact Whop support for help."),
-            externalId: Nullable<String>.value("1234567891"),
+            connectionStatus: Nullable<ExternalAccountConnectionStatus>.value(ExternalAccountConnectionStatus.active),
+            externalId: Nullable<String>.value("creator-id"),
             id: "sacc_xxxxxxxxxxxxxx",
             name: Nullable<String>.value("Shine Time Auto Detailing"),
             parentExternalAccount: Nullable<ExternalAccountParent>.value(ExternalAccountParent(
@@ -538,13 +538,13 @@ import WhopSDK
             )),
             partnershipStatus: Nullable<String>.value("partnership_status"),
             platform: ExternalAccountPlatform.x,
-            profilePictureUrl: Nullable<String>.value("https://shinetime.example/logo.png"),
+            profilePictureUrl: Nullable<String>.value("https://shinetime.example/tiktok-profile.png"),
             scopes: [
                 "advertise"
             ],
-            url: Nullable<String>.value("https://instagram.com/shinetimedetail"),
+            url: Nullable<String>.value("https://tiktok.com/@shinetimedetail"),
             username: Nullable<String>.value("shinetimedetail"),
-            verified: true
+            verified: false
         )
         let response = try await client.externalAccounts.refresh(
             id: "id",
@@ -560,7 +560,7 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
-                  "error": "error",
+                  "connection_status": "active",
                   "external_id": "external_id",
                   "id": "id",
                   "name": "name",
@@ -593,7 +593,7 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = ExternalAccount(
-            error: Nullable<String>.value("error"),
+            connectionStatus: Nullable<ExternalAccountConnectionStatus>.value(ExternalAccountConnectionStatus.active),
             externalId: Nullable<String>.value("external_id"),
             id: "id",
             name: Nullable<String>.value("name"),

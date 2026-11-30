@@ -1,6 +1,6 @@
 import Foundation
 
-/// The value to compare against. A whole number from 0 to 100 for `risk_score`, a number of at least 0 for `amount_in_usd`, a string for the other fields, and an array of strings for the `in` and `not_in` operators.
+/// The value to compare against. `risk_score` takes a whole number from 0 to 100, and `amount_in_usd` a number of at least 0. The `in` and `not_in` operators take an array of strings. Other fields take a string. `cvv_check` and `avs_check` take the bank's result for a card the buyer types in. `avs_check` is the address verification result for the billing postal code and street address. `PASS` means the detail matched and `FAIL` means it did not match. `UNAVAILABLE` means the bank could not check it and `UNCHECKED` means the bank did not check it. On `avs_check`, `PASS` means every checked part of the address matched and `FAIL` means none matched. `PARTIAL` means the postal code or the street address matched and the other did not. A condition on `FAIL` does not match the other results, so use `in` to match several results.
 public enum PaymentRuleConditionValue: Codable, Hashable, Sendable {
     case double(Double)
     case string(String)

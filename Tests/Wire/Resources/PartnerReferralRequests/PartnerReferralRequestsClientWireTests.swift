@@ -13,15 +13,52 @@ import WhopSDK
                     {
                       "account": {
                         "id": "biz_xxxxxxxxxxxxxx",
-                        "title": "Acme Bookkeeping"
+                        "title": "Shine Time Auto Detailing"
                       },
                       "authorized_user_id": "authorized_user_id",
                       "code": "code",
                       "created_at": "2026-01-01T12:00:00.000Z",
+                      "expires_at": "expires_at",
                       "id": "prfr_xxxxxxxxxxxxxx",
+                      "lead": {
+                        "business_type": null,
+                        "country": null,
+                        "industry_type": {
+                          "business_type": {
+                            "id": "education",
+                            "name": "Education"
+                          },
+                          "id": "equity_research",
+                          "name": "Equity research"
+                        },
+                        "migrating_from": null,
+                        "owner": {
+                          "badges": [
+                            {
+                              "type": "whop_team"
+                            }
+                          ],
+                          "id": "user_xxxxxxxxxxxxxx",
+                          "name": "Dana Whitfield",
+                          "profile_picture": {
+                            "url": "https://ui-avatars.com/api/"
+                          },
+                          "username": "danawhitfield"
+                        },
+                        "owner_email": null,
+                        "owner_phone": null,
+                        "revenue_band": null,
+                        "signed_up_at": "signed_up_at",
+                        "website": null
+                      },
                       "max_redemptions": 1,
                       "member_id": "member_id",
                       "partner": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "user_xxxxxxxxxxxxxx",
                         "name": "Dana Whitfield",
                         "profile_picture": {
@@ -31,7 +68,7 @@ import WhopSDK
                       },
                       "referring_account": {
                         "id": "biz_xxxxxxxxxxxxxx",
-                        "title": "Acme Bookkeeping"
+                        "title": "Shine Time Auto Detailing"
                       },
                       "request_type": "manual",
                       "rewards": [
@@ -55,8 +92,14 @@ import WhopSDK
                         }
                       ],
                       "status": "pending",
+                      "status_reason": "expired",
                       "updated_at": "2026-01-01T12:00:00.000Z",
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "user_xxxxxxxxxxxxxx",
                         "name": "Dana Whitfield",
                         "profile_picture": {
@@ -86,15 +129,52 @@ import WhopSDK
                 PartnerReferralRequest(
                     account: Nullable<AccountSummary>.value(AccountSummary(
                         id: "biz_xxxxxxxxxxxxxx",
-                        title: "Acme Bookkeeping"
+                        title: "Shine Time Auto Detailing"
                     )),
                     authorizedUserId: Nullable<String>.value("authorized_user_id"),
                     code: Nullable<String>.value("code"),
                     createdAt: "2026-01-01T12:00:00.000Z",
+                    expiresAt: Nullable<String>.value("expires_at"),
                     id: "prfr_xxxxxxxxxxxxxx",
+                    lead: Nullable<PartnerReferralRequestLead>.value(PartnerReferralRequestLead(
+                        businessType: .null,
+                        country: .null,
+                        industryType: Nullable<IndustryTypeReference>.value(IndustryTypeReference(
+                            businessType: BusinessTypeReference(
+                                id: "education",
+                                name: "Education"
+                            ),
+                            id: "equity_research",
+                            name: "Equity research"
+                        )),
+                        migratingFrom: .null,
+                        owner: UserSummary(
+                            badges: [
+                                UserBadge(
+                                    type: UserBadgeType.whopTeam
+                                )
+                            ],
+                            id: "user_xxxxxxxxxxxxxx",
+                            name: Nullable<String>.value("Dana Whitfield"),
+                            profilePicture: UserProfilePicture(
+                                url: "https://ui-avatars.com/api/"
+                            ),
+                            username: "danawhitfield"
+                        ),
+                        ownerEmail: .null,
+                        ownerPhone: .null,
+                        revenueBand: .null,
+                        signedUpAt: "signed_up_at",
+                        website: .null
+                    )),
                     maxRedemptions: Nullable<Int>.value(1),
                     memberId: Nullable<String>.value("member_id"),
                     partner: UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "user_xxxxxxxxxxxxxx",
                         name: Nullable<String>.value("Dana Whitfield"),
                         profilePicture: UserProfilePicture(
@@ -104,7 +184,7 @@ import WhopSDK
                     ),
                     referringAccount: Nullable<AccountSummary>.value(AccountSummary(
                         id: "biz_xxxxxxxxxxxxxx",
-                        title: "Acme Bookkeeping"
+                        title: "Shine Time Auto Detailing"
                     )),
                     requestType: PartnerReferralRequestRequestType.manual,
                     rewards: [
@@ -128,8 +208,14 @@ import WhopSDK
                         )
                     ],
                     status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.pending),
+                    statusReason: Nullable<PartnerReferralRequestStatusReason>.value(PartnerReferralRequestStatusReason.expired),
                     updatedAt: "2026-01-01T12:00:00.000Z",
                     user: Nullable<UserSummary>.value(UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "user_xxxxxxxxxxxxxx",
                         name: Nullable<String>.value("Dana Whitfield"),
                         profilePicture: UserProfilePicture(
@@ -165,10 +251,53 @@ import WhopSDK
                       "authorized_user_id": "authorized_user_id",
                       "code": "code",
                       "created_at": "created_at",
+                      "expires_at": "expires_at",
                       "id": "id",
+                      "lead": {
+                        "business_type": "business_type",
+                        "country": "country",
+                        "industry_type": {
+                          "business_type": {
+                            "id": "id",
+                            "name": "name"
+                          },
+                          "id": "id",
+                          "name": "name"
+                        },
+                        "migrating_from": "migrating_from",
+                        "owner": {
+                          "badges": [
+                            {
+                              "type": "whop_team"
+                            },
+                            {
+                              "type": "whop_team"
+                            }
+                          ],
+                          "id": "id",
+                          "name": "name",
+                          "profile_picture": {
+                            "url": "url"
+                          },
+                          "username": "username"
+                        },
+                        "owner_email": "owner_email",
+                        "owner_phone": "owner_phone",
+                        "revenue_band": "revenue_band",
+                        "signed_up_at": "signed_up_at",
+                        "website": "website"
+                      },
                       "max_redemptions": 1,
                       "member_id": "member_id",
                       "partner": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -220,8 +349,17 @@ import WhopSDK
                         }
                       ],
                       "status": "pending",
+                      "status_reason": "expired",
                       "updated_at": "updated_at",
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -238,10 +376,53 @@ import WhopSDK
                       "authorized_user_id": "authorized_user_id",
                       "code": "code",
                       "created_at": "created_at",
+                      "expires_at": "expires_at",
                       "id": "id",
+                      "lead": {
+                        "business_type": "business_type",
+                        "country": "country",
+                        "industry_type": {
+                          "business_type": {
+                            "id": "id",
+                            "name": "name"
+                          },
+                          "id": "id",
+                          "name": "name"
+                        },
+                        "migrating_from": "migrating_from",
+                        "owner": {
+                          "badges": [
+                            {
+                              "type": "whop_team"
+                            },
+                            {
+                              "type": "whop_team"
+                            }
+                          ],
+                          "id": "id",
+                          "name": "name",
+                          "profile_picture": {
+                            "url": "url"
+                          },
+                          "username": "username"
+                        },
+                        "owner_email": "owner_email",
+                        "owner_phone": "owner_phone",
+                        "revenue_band": "revenue_band",
+                        "signed_up_at": "signed_up_at",
+                        "website": "website"
+                      },
                       "max_redemptions": 1,
                       "member_id": "member_id",
                       "partner": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -293,8 +474,17 @@ import WhopSDK
                         }
                       ],
                       "status": "pending",
+                      "status_reason": "expired",
                       "updated_at": "updated_at",
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -329,10 +519,53 @@ import WhopSDK
                     authorizedUserId: Nullable<String>.value("authorized_user_id"),
                     code: Nullable<String>.value("code"),
                     createdAt: "created_at",
+                    expiresAt: Nullable<String>.value("expires_at"),
                     id: "id",
+                    lead: Nullable<PartnerReferralRequestLead>.value(PartnerReferralRequestLead(
+                        businessType: Nullable<String>.value("business_type"),
+                        country: Nullable<String>.value("country"),
+                        industryType: Nullable<IndustryTypeReference>.value(IndustryTypeReference(
+                            businessType: BusinessTypeReference(
+                                id: "id",
+                                name: "name"
+                            ),
+                            id: "id",
+                            name: "name"
+                        )),
+                        migratingFrom: Nullable<String>.value("migrating_from"),
+                        owner: UserSummary(
+                            badges: [
+                                UserBadge(
+                                    type: UserBadgeType.whopTeam
+                                ),
+                                UserBadge(
+                                    type: UserBadgeType.whopTeam
+                                )
+                            ],
+                            id: "id",
+                            name: Nullable<String>.value("name"),
+                            profilePicture: UserProfilePicture(
+                                url: "url"
+                            ),
+                            username: "username"
+                        ),
+                        ownerEmail: Nullable<String>.value("owner_email"),
+                        ownerPhone: Nullable<String>.value("owner_phone"),
+                        revenueBand: Nullable<String>.value("revenue_band"),
+                        signedUpAt: "signed_up_at",
+                        website: Nullable<String>.value("website")
+                    )),
                     maxRedemptions: Nullable<Int>.value(1),
                     memberId: Nullable<String>.value("member_id"),
                     partner: UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -384,8 +617,17 @@ import WhopSDK
                         )
                     ],
                     status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.pending),
+                    statusReason: Nullable<PartnerReferralRequestStatusReason>.value(PartnerReferralRequestStatusReason.expired),
                     updatedAt: "updated_at",
                     user: Nullable<UserSummary>.value(UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -402,10 +644,53 @@ import WhopSDK
                     authorizedUserId: Nullable<String>.value("authorized_user_id"),
                     code: Nullable<String>.value("code"),
                     createdAt: "created_at",
+                    expiresAt: Nullable<String>.value("expires_at"),
                     id: "id",
+                    lead: Nullable<PartnerReferralRequestLead>.value(PartnerReferralRequestLead(
+                        businessType: Nullable<String>.value("business_type"),
+                        country: Nullable<String>.value("country"),
+                        industryType: Nullable<IndustryTypeReference>.value(IndustryTypeReference(
+                            businessType: BusinessTypeReference(
+                                id: "id",
+                                name: "name"
+                            ),
+                            id: "id",
+                            name: "name"
+                        )),
+                        migratingFrom: Nullable<String>.value("migrating_from"),
+                        owner: UserSummary(
+                            badges: [
+                                UserBadge(
+                                    type: UserBadgeType.whopTeam
+                                ),
+                                UserBadge(
+                                    type: UserBadgeType.whopTeam
+                                )
+                            ],
+                            id: "id",
+                            name: Nullable<String>.value("name"),
+                            profilePicture: UserProfilePicture(
+                                url: "url"
+                            ),
+                            username: "username"
+                        ),
+                        ownerEmail: Nullable<String>.value("owner_email"),
+                        ownerPhone: Nullable<String>.value("owner_phone"),
+                        revenueBand: Nullable<String>.value("revenue_band"),
+                        signedUpAt: "signed_up_at",
+                        website: Nullable<String>.value("website")
+                    )),
                     maxRedemptions: Nullable<Int>.value(1),
                     memberId: Nullable<String>.value("member_id"),
                     partner: UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -457,8 +742,17 @@ import WhopSDK
                         )
                     ],
                     status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.pending),
+                    statusReason: Nullable<PartnerReferralRequestStatusReason>.value(PartnerReferralRequestStatusReason.expired),
                     updatedAt: "updated_at",
                     user: Nullable<UserSummary>.value(UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -487,15 +781,52 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "authorized_user_id": "authorized_user_id",
                   "code": "code",
                   "created_at": "2026-01-01T12:00:00.000Z",
+                  "expires_at": "expires_at",
                   "id": "prfr_xxxxxxxxxxxxxx",
+                  "lead": {
+                    "business_type": "business_type",
+                    "country": "country",
+                    "industry_type": {
+                      "business_type": {
+                        "id": "education",
+                        "name": "Education"
+                      },
+                      "id": "equity_research",
+                      "name": "Equity research"
+                    },
+                    "migrating_from": "migrating_from",
+                    "owner": {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
+                      "id": "user_xxxxxxxxxxxxxx",
+                      "name": "Dana Whitfield",
+                      "profile_picture": {
+                        "url": "https://ui-avatars.com/api/"
+                      },
+                      "username": "danawhitfield"
+                    },
+                    "owner_email": "owner_email",
+                    "owner_phone": "owner_phone",
+                    "revenue_band": "revenue_band",
+                    "signed_up_at": "signed_up_at",
+                    "website": "website"
+                  },
                   "max_redemptions": 1,
                   "member_id": "member_id",
                   "partner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -505,7 +836,7 @@ import WhopSDK
                   },
                   "referring_account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "request_type": "manual",
                   "rewards": [
@@ -529,8 +860,14 @@ import WhopSDK
                     }
                   ],
                   "status": "pending",
+                  "status_reason": "expired",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -550,15 +887,52 @@ import WhopSDK
         let expectedResponse = PartnerReferralRequest(
             account: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             authorizedUserId: Nullable<String>.value("authorized_user_id"),
             code: Nullable<String>.value("code"),
             createdAt: "2026-01-01T12:00:00.000Z",
+            expiresAt: Nullable<String>.value("expires_at"),
             id: "prfr_xxxxxxxxxxxxxx",
+            lead: Nullable<PartnerReferralRequestLead>.value(PartnerReferralRequestLead(
+                businessType: Nullable<String>.value("business_type"),
+                country: Nullable<String>.value("country"),
+                industryType: Nullable<IndustryTypeReference>.value(IndustryTypeReference(
+                    businessType: BusinessTypeReference(
+                        id: "education",
+                        name: "Education"
+                    ),
+                    id: "equity_research",
+                    name: "Equity research"
+                )),
+                migratingFrom: Nullable<String>.value("migrating_from"),
+                owner: UserSummary(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
+                    id: "user_xxxxxxxxxxxxxx",
+                    name: Nullable<String>.value("Dana Whitfield"),
+                    profilePicture: UserProfilePicture(
+                        url: "https://ui-avatars.com/api/"
+                    ),
+                    username: "danawhitfield"
+                ),
+                ownerEmail: Nullable<String>.value("owner_email"),
+                ownerPhone: Nullable<String>.value("owner_phone"),
+                revenueBand: Nullable<String>.value("revenue_band"),
+                signedUpAt: "signed_up_at",
+                website: Nullable<String>.value("website")
+            )),
             maxRedemptions: Nullable<Int>.value(1),
             memberId: Nullable<String>.value("member_id"),
             partner: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -568,7 +942,7 @@ import WhopSDK
             ),
             referringAccount: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             requestType: PartnerReferralRequestRequestType.manual,
             rewards: [
@@ -592,8 +966,14 @@ import WhopSDK
                 )
             ],
             status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.pending),
+            statusReason: Nullable<PartnerReferralRequestStatusReason>.value(PartnerReferralRequestStatusReason.expired),
             updatedAt: "2026-01-01T12:00:00.000Z",
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -626,10 +1006,53 @@ import WhopSDK
                   "authorized_user_id": "authorized_user_id",
                   "code": "code",
                   "created_at": "created_at",
+                  "expires_at": "expires_at",
                   "id": "id",
+                  "lead": {
+                    "business_type": "business_type",
+                    "country": "country",
+                    "industry_type": {
+                      "business_type": {
+                        "id": "id",
+                        "name": "name"
+                      },
+                      "id": "id",
+                      "name": "name"
+                    },
+                    "migrating_from": "migrating_from",
+                    "owner": {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        },
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
+                      "id": "id",
+                      "name": "name",
+                      "profile_picture": {
+                        "url": "url"
+                      },
+                      "username": "username"
+                    },
+                    "owner_email": "owner_email",
+                    "owner_phone": "owner_phone",
+                    "revenue_band": "revenue_band",
+                    "signed_up_at": "signed_up_at",
+                    "website": "website"
+                  },
                   "max_redemptions": 1,
                   "member_id": "member_id",
                   "partner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -681,8 +1104,17 @@ import WhopSDK
                     }
                   ],
                   "status": "pending",
+                  "status_reason": "expired",
                   "updated_at": "updated_at",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -707,10 +1139,53 @@ import WhopSDK
             authorizedUserId: Nullable<String>.value("authorized_user_id"),
             code: Nullable<String>.value("code"),
             createdAt: "created_at",
+            expiresAt: Nullable<String>.value("expires_at"),
             id: "id",
+            lead: Nullable<PartnerReferralRequestLead>.value(PartnerReferralRequestLead(
+                businessType: Nullable<String>.value("business_type"),
+                country: Nullable<String>.value("country"),
+                industryType: Nullable<IndustryTypeReference>.value(IndustryTypeReference(
+                    businessType: BusinessTypeReference(
+                        id: "id",
+                        name: "name"
+                    ),
+                    id: "id",
+                    name: "name"
+                )),
+                migratingFrom: Nullable<String>.value("migrating_from"),
+                owner: UserSummary(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        ),
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
+                    id: "id",
+                    name: Nullable<String>.value("name"),
+                    profilePicture: UserProfilePicture(
+                        url: "url"
+                    ),
+                    username: "username"
+                ),
+                ownerEmail: Nullable<String>.value("owner_email"),
+                ownerPhone: Nullable<String>.value("owner_phone"),
+                revenueBand: Nullable<String>.value("revenue_band"),
+                signedUpAt: "signed_up_at",
+                website: Nullable<String>.value("website")
+            )),
             maxRedemptions: Nullable<Int>.value(1),
             memberId: Nullable<String>.value("member_id"),
             partner: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -762,8 +1237,17 @@ import WhopSDK
                 )
             ],
             status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.pending),
+            statusReason: Nullable<PartnerReferralRequestStatusReason>.value(PartnerReferralRequestStatusReason.expired),
             updatedAt: "updated_at",
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -791,15 +1275,52 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "authorized_user_id": "authorized_user_id",
                   "code": "code",
                   "created_at": "2026-01-01T12:00:00.000Z",
+                  "expires_at": "expires_at",
                   "id": "prfr_xxxxxxxxxxxxxx",
+                  "lead": {
+                    "business_type": "business_type",
+                    "country": "country",
+                    "industry_type": {
+                      "business_type": {
+                        "id": "education",
+                        "name": "Education"
+                      },
+                      "id": "equity_research",
+                      "name": "Equity research"
+                    },
+                    "migrating_from": "migrating_from",
+                    "owner": {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
+                      "id": "user_xxxxxxxxxxxxxx",
+                      "name": "Dana Whitfield",
+                      "profile_picture": {
+                        "url": "https://ui-avatars.com/api/"
+                      },
+                      "username": "danawhitfield"
+                    },
+                    "owner_email": "owner_email",
+                    "owner_phone": "owner_phone",
+                    "revenue_band": "revenue_band",
+                    "signed_up_at": "signed_up_at",
+                    "website": "website"
+                  },
                   "max_redemptions": 1,
                   "member_id": "member_id",
                   "partner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -809,7 +1330,7 @@ import WhopSDK
                   },
                   "referring_account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "request_type": "manual",
                   "rewards": [
@@ -833,8 +1354,14 @@ import WhopSDK
                     }
                   ],
                   "status": "pending",
+                  "status_reason": "expired",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -854,15 +1381,52 @@ import WhopSDK
         let expectedResponse = PartnerReferralRequest(
             account: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             authorizedUserId: Nullable<String>.value("authorized_user_id"),
             code: Nullable<String>.value("code"),
             createdAt: "2026-01-01T12:00:00.000Z",
+            expiresAt: Nullable<String>.value("expires_at"),
             id: "prfr_xxxxxxxxxxxxxx",
+            lead: Nullable<PartnerReferralRequestLead>.value(PartnerReferralRequestLead(
+                businessType: Nullable<String>.value("business_type"),
+                country: Nullable<String>.value("country"),
+                industryType: Nullable<IndustryTypeReference>.value(IndustryTypeReference(
+                    businessType: BusinessTypeReference(
+                        id: "education",
+                        name: "Education"
+                    ),
+                    id: "equity_research",
+                    name: "Equity research"
+                )),
+                migratingFrom: Nullable<String>.value("migrating_from"),
+                owner: UserSummary(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
+                    id: "user_xxxxxxxxxxxxxx",
+                    name: Nullable<String>.value("Dana Whitfield"),
+                    profilePicture: UserProfilePicture(
+                        url: "https://ui-avatars.com/api/"
+                    ),
+                    username: "danawhitfield"
+                ),
+                ownerEmail: Nullable<String>.value("owner_email"),
+                ownerPhone: Nullable<String>.value("owner_phone"),
+                revenueBand: Nullable<String>.value("revenue_band"),
+                signedUpAt: "signed_up_at",
+                website: Nullable<String>.value("website")
+            )),
             maxRedemptions: Nullable<Int>.value(1),
             memberId: Nullable<String>.value("member_id"),
             partner: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -872,7 +1436,7 @@ import WhopSDK
             ),
             referringAccount: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             requestType: PartnerReferralRequestRequestType.manual,
             rewards: [
@@ -896,8 +1460,14 @@ import WhopSDK
                 )
             ],
             status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.pending),
+            statusReason: Nullable<PartnerReferralRequestStatusReason>.value(PartnerReferralRequestStatusReason.expired),
             updatedAt: "2026-01-01T12:00:00.000Z",
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -926,10 +1496,53 @@ import WhopSDK
                   "authorized_user_id": "authorized_user_id",
                   "code": "code",
                   "created_at": "created_at",
+                  "expires_at": "expires_at",
                   "id": "id",
+                  "lead": {
+                    "business_type": "business_type",
+                    "country": "country",
+                    "industry_type": {
+                      "business_type": {
+                        "id": "id",
+                        "name": "name"
+                      },
+                      "id": "id",
+                      "name": "name"
+                    },
+                    "migrating_from": "migrating_from",
+                    "owner": {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        },
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
+                      "id": "id",
+                      "name": "name",
+                      "profile_picture": {
+                        "url": "url"
+                      },
+                      "username": "username"
+                    },
+                    "owner_email": "owner_email",
+                    "owner_phone": "owner_phone",
+                    "revenue_band": "revenue_band",
+                    "signed_up_at": "signed_up_at",
+                    "website": "website"
+                  },
                   "max_redemptions": 1,
                   "member_id": "member_id",
                   "partner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -981,8 +1594,17 @@ import WhopSDK
                     }
                   ],
                   "status": "pending",
+                  "status_reason": "expired",
                   "updated_at": "updated_at",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -1007,10 +1629,53 @@ import WhopSDK
             authorizedUserId: Nullable<String>.value("authorized_user_id"),
             code: Nullable<String>.value("code"),
             createdAt: "created_at",
+            expiresAt: Nullable<String>.value("expires_at"),
             id: "id",
+            lead: Nullable<PartnerReferralRequestLead>.value(PartnerReferralRequestLead(
+                businessType: Nullable<String>.value("business_type"),
+                country: Nullable<String>.value("country"),
+                industryType: Nullable<IndustryTypeReference>.value(IndustryTypeReference(
+                    businessType: BusinessTypeReference(
+                        id: "id",
+                        name: "name"
+                    ),
+                    id: "id",
+                    name: "name"
+                )),
+                migratingFrom: Nullable<String>.value("migrating_from"),
+                owner: UserSummary(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        ),
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
+                    id: "id",
+                    name: Nullable<String>.value("name"),
+                    profilePicture: UserProfilePicture(
+                        url: "url"
+                    ),
+                    username: "username"
+                ),
+                ownerEmail: Nullable<String>.value("owner_email"),
+                ownerPhone: Nullable<String>.value("owner_phone"),
+                revenueBand: Nullable<String>.value("revenue_band"),
+                signedUpAt: "signed_up_at",
+                website: Nullable<String>.value("website")
+            )),
             maxRedemptions: Nullable<Int>.value(1),
             memberId: Nullable<String>.value("member_id"),
             partner: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -1062,8 +1727,17 @@ import WhopSDK
                 )
             ],
             status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.pending),
+            statusReason: Nullable<PartnerReferralRequestStatusReason>.value(PartnerReferralRequestStatusReason.expired),
             updatedAt: "updated_at",
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -1087,15 +1761,52 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "authorized_user_id": "authorized_user_id",
                   "code": "code",
                   "created_at": "2026-01-01T12:00:00.000Z",
+                  "expires_at": "expires_at",
                   "id": "prfr_xxxxxxxxxxxxxx",
+                  "lead": {
+                    "business_type": "business_type",
+                    "country": "country",
+                    "industry_type": {
+                      "business_type": {
+                        "id": "education",
+                        "name": "Education"
+                      },
+                      "id": "equity_research",
+                      "name": "Equity research"
+                    },
+                    "migrating_from": "migrating_from",
+                    "owner": {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
+                      "id": "user_xxxxxxxxxxxxxx",
+                      "name": "Dana Whitfield",
+                      "profile_picture": {
+                        "url": "https://ui-avatars.com/api/"
+                      },
+                      "username": "danawhitfield"
+                    },
+                    "owner_email": "owner_email",
+                    "owner_phone": "owner_phone",
+                    "revenue_band": "revenue_band",
+                    "signed_up_at": "signed_up_at",
+                    "website": "website"
+                  },
                   "max_redemptions": 1,
                   "member_id": "member_id",
                   "partner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -1105,7 +1816,7 @@ import WhopSDK
                   },
                   "referring_account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "request_type": "manual",
                   "rewards": [
@@ -1129,8 +1840,14 @@ import WhopSDK
                     }
                   ],
                   "status": "pending",
+                  "status_reason": "expired",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -1150,15 +1867,52 @@ import WhopSDK
         let expectedResponse = PartnerReferralRequest(
             account: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             authorizedUserId: Nullable<String>.value("authorized_user_id"),
             code: Nullable<String>.value("code"),
             createdAt: "2026-01-01T12:00:00.000Z",
+            expiresAt: Nullable<String>.value("expires_at"),
             id: "prfr_xxxxxxxxxxxxxx",
+            lead: Nullable<PartnerReferralRequestLead>.value(PartnerReferralRequestLead(
+                businessType: Nullable<String>.value("business_type"),
+                country: Nullable<String>.value("country"),
+                industryType: Nullable<IndustryTypeReference>.value(IndustryTypeReference(
+                    businessType: BusinessTypeReference(
+                        id: "education",
+                        name: "Education"
+                    ),
+                    id: "equity_research",
+                    name: "Equity research"
+                )),
+                migratingFrom: Nullable<String>.value("migrating_from"),
+                owner: UserSummary(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
+                    id: "user_xxxxxxxxxxxxxx",
+                    name: Nullable<String>.value("Dana Whitfield"),
+                    profilePicture: UserProfilePicture(
+                        url: "https://ui-avatars.com/api/"
+                    ),
+                    username: "danawhitfield"
+                ),
+                ownerEmail: Nullable<String>.value("owner_email"),
+                ownerPhone: Nullable<String>.value("owner_phone"),
+                revenueBand: Nullable<String>.value("revenue_band"),
+                signedUpAt: "signed_up_at",
+                website: Nullable<String>.value("website")
+            )),
             maxRedemptions: Nullable<Int>.value(1),
             memberId: Nullable<String>.value("member_id"),
             partner: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -1168,7 +1922,7 @@ import WhopSDK
             ),
             referringAccount: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             requestType: PartnerReferralRequestRequestType.manual,
             rewards: [
@@ -1192,8 +1946,14 @@ import WhopSDK
                 )
             ],
             status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.pending),
+            statusReason: Nullable<PartnerReferralRequestStatusReason>.value(PartnerReferralRequestStatusReason.expired),
             updatedAt: "2026-01-01T12:00:00.000Z",
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -1222,10 +1982,53 @@ import WhopSDK
                   "authorized_user_id": "authorized_user_id",
                   "code": "code",
                   "created_at": "created_at",
+                  "expires_at": "expires_at",
                   "id": "id",
+                  "lead": {
+                    "business_type": "business_type",
+                    "country": "country",
+                    "industry_type": {
+                      "business_type": {
+                        "id": "id",
+                        "name": "name"
+                      },
+                      "id": "id",
+                      "name": "name"
+                    },
+                    "migrating_from": "migrating_from",
+                    "owner": {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        },
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
+                      "id": "id",
+                      "name": "name",
+                      "profile_picture": {
+                        "url": "url"
+                      },
+                      "username": "username"
+                    },
+                    "owner_email": "owner_email",
+                    "owner_phone": "owner_phone",
+                    "revenue_band": "revenue_band",
+                    "signed_up_at": "signed_up_at",
+                    "website": "website"
+                  },
                   "max_redemptions": 1,
                   "member_id": "member_id",
                   "partner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -1277,8 +2080,17 @@ import WhopSDK
                     }
                   ],
                   "status": "pending",
+                  "status_reason": "expired",
                   "updated_at": "updated_at",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -1303,10 +2115,53 @@ import WhopSDK
             authorizedUserId: Nullable<String>.value("authorized_user_id"),
             code: Nullable<String>.value("code"),
             createdAt: "created_at",
+            expiresAt: Nullable<String>.value("expires_at"),
             id: "id",
+            lead: Nullable<PartnerReferralRequestLead>.value(PartnerReferralRequestLead(
+                businessType: Nullable<String>.value("business_type"),
+                country: Nullable<String>.value("country"),
+                industryType: Nullable<IndustryTypeReference>.value(IndustryTypeReference(
+                    businessType: BusinessTypeReference(
+                        id: "id",
+                        name: "name"
+                    ),
+                    id: "id",
+                    name: "name"
+                )),
+                migratingFrom: Nullable<String>.value("migrating_from"),
+                owner: UserSummary(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        ),
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
+                    id: "id",
+                    name: Nullable<String>.value("name"),
+                    profilePicture: UserProfilePicture(
+                        url: "url"
+                    ),
+                    username: "username"
+                ),
+                ownerEmail: Nullable<String>.value("owner_email"),
+                ownerPhone: Nullable<String>.value("owner_phone"),
+                revenueBand: Nullable<String>.value("revenue_band"),
+                signedUpAt: "signed_up_at",
+                website: Nullable<String>.value("website")
+            )),
             maxRedemptions: Nullable<Int>.value(1),
             memberId: Nullable<String>.value("member_id"),
             partner: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -1358,8 +2213,17 @@ import WhopSDK
                 )
             ],
             status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.pending),
+            statusReason: Nullable<PartnerReferralRequestStatusReason>.value(PartnerReferralRequestStatusReason.expired),
             updatedAt: "updated_at",
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -1383,15 +2247,52 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "authorized_user_id": "authorized_user_id",
                   "code": "code",
                   "created_at": "2026-01-01T12:00:00.000Z",
+                  "expires_at": "expires_at",
                   "id": "prfr_xxxxxxxxxxxxxx",
+                  "lead": {
+                    "business_type": "business_type",
+                    "country": "country",
+                    "industry_type": {
+                      "business_type": {
+                        "id": "education",
+                        "name": "Education"
+                      },
+                      "id": "equity_research",
+                      "name": "Equity research"
+                    },
+                    "migrating_from": "migrating_from",
+                    "owner": {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
+                      "id": "user_xxxxxxxxxxxxxx",
+                      "name": "Dana Whitfield",
+                      "profile_picture": {
+                        "url": "https://ui-avatars.com/api/"
+                      },
+                      "username": "danawhitfield"
+                    },
+                    "owner_email": "owner_email",
+                    "owner_phone": "owner_phone",
+                    "revenue_band": "revenue_band",
+                    "signed_up_at": "signed_up_at",
+                    "website": "website"
+                  },
                   "max_redemptions": 1,
                   "member_id": "member_id",
                   "partner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -1401,7 +2302,7 @@ import WhopSDK
                   },
                   "referring_account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "request_type": "manual",
                   "rewards": [
@@ -1425,8 +2326,14 @@ import WhopSDK
                     }
                   ],
                   "status": "pending",
+                  "status_reason": "expired",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -1446,15 +2353,52 @@ import WhopSDK
         let expectedResponse = PartnerReferralRequest(
             account: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             authorizedUserId: Nullable<String>.value("authorized_user_id"),
             code: Nullable<String>.value("code"),
             createdAt: "2026-01-01T12:00:00.000Z",
+            expiresAt: Nullable<String>.value("expires_at"),
             id: "prfr_xxxxxxxxxxxxxx",
+            lead: Nullable<PartnerReferralRequestLead>.value(PartnerReferralRequestLead(
+                businessType: Nullable<String>.value("business_type"),
+                country: Nullable<String>.value("country"),
+                industryType: Nullable<IndustryTypeReference>.value(IndustryTypeReference(
+                    businessType: BusinessTypeReference(
+                        id: "education",
+                        name: "Education"
+                    ),
+                    id: "equity_research",
+                    name: "Equity research"
+                )),
+                migratingFrom: Nullable<String>.value("migrating_from"),
+                owner: UserSummary(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
+                    id: "user_xxxxxxxxxxxxxx",
+                    name: Nullable<String>.value("Dana Whitfield"),
+                    profilePicture: UserProfilePicture(
+                        url: "https://ui-avatars.com/api/"
+                    ),
+                    username: "danawhitfield"
+                ),
+                ownerEmail: Nullable<String>.value("owner_email"),
+                ownerPhone: Nullable<String>.value("owner_phone"),
+                revenueBand: Nullable<String>.value("revenue_band"),
+                signedUpAt: "signed_up_at",
+                website: Nullable<String>.value("website")
+            )),
             maxRedemptions: Nullable<Int>.value(1),
             memberId: Nullable<String>.value("member_id"),
             partner: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -1464,7 +2408,7 @@ import WhopSDK
             ),
             referringAccount: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             requestType: PartnerReferralRequestRequestType.manual,
             rewards: [
@@ -1488,8 +2432,14 @@ import WhopSDK
                 )
             ],
             status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.pending),
+            statusReason: Nullable<PartnerReferralRequestStatusReason>.value(PartnerReferralRequestStatusReason.expired),
             updatedAt: "2026-01-01T12:00:00.000Z",
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -1518,10 +2468,53 @@ import WhopSDK
                   "authorized_user_id": "authorized_user_id",
                   "code": "code",
                   "created_at": "created_at",
+                  "expires_at": "expires_at",
                   "id": "id",
+                  "lead": {
+                    "business_type": "business_type",
+                    "country": "country",
+                    "industry_type": {
+                      "business_type": {
+                        "id": "id",
+                        "name": "name"
+                      },
+                      "id": "id",
+                      "name": "name"
+                    },
+                    "migrating_from": "migrating_from",
+                    "owner": {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        },
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
+                      "id": "id",
+                      "name": "name",
+                      "profile_picture": {
+                        "url": "url"
+                      },
+                      "username": "username"
+                    },
+                    "owner_email": "owner_email",
+                    "owner_phone": "owner_phone",
+                    "revenue_band": "revenue_band",
+                    "signed_up_at": "signed_up_at",
+                    "website": "website"
+                  },
                   "max_redemptions": 1,
                   "member_id": "member_id",
                   "partner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -1573,8 +2566,17 @@ import WhopSDK
                     }
                   ],
                   "status": "pending",
+                  "status_reason": "expired",
                   "updated_at": "updated_at",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -1599,10 +2601,53 @@ import WhopSDK
             authorizedUserId: Nullable<String>.value("authorized_user_id"),
             code: Nullable<String>.value("code"),
             createdAt: "created_at",
+            expiresAt: Nullable<String>.value("expires_at"),
             id: "id",
+            lead: Nullable<PartnerReferralRequestLead>.value(PartnerReferralRequestLead(
+                businessType: Nullable<String>.value("business_type"),
+                country: Nullable<String>.value("country"),
+                industryType: Nullable<IndustryTypeReference>.value(IndustryTypeReference(
+                    businessType: BusinessTypeReference(
+                        id: "id",
+                        name: "name"
+                    ),
+                    id: "id",
+                    name: "name"
+                )),
+                migratingFrom: Nullable<String>.value("migrating_from"),
+                owner: UserSummary(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        ),
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
+                    id: "id",
+                    name: Nullable<String>.value("name"),
+                    profilePicture: UserProfilePicture(
+                        url: "url"
+                    ),
+                    username: "username"
+                ),
+                ownerEmail: Nullable<String>.value("owner_email"),
+                ownerPhone: Nullable<String>.value("owner_phone"),
+                revenueBand: Nullable<String>.value("revenue_band"),
+                signedUpAt: "signed_up_at",
+                website: Nullable<String>.value("website")
+            )),
             maxRedemptions: Nullable<Int>.value(1),
             memberId: Nullable<String>.value("member_id"),
             partner: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -1654,8 +2699,17 @@ import WhopSDK
                 )
             ],
             status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.pending),
+            statusReason: Nullable<PartnerReferralRequestStatusReason>.value(PartnerReferralRequestStatusReason.expired),
             updatedAt: "updated_at",
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -1679,15 +2733,52 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "authorized_user_id": "authorized_user_id",
                   "code": "code",
                   "created_at": "2026-01-01T12:00:00.000Z",
+                  "expires_at": "expires_at",
                   "id": "prfr_xxxxxxxxxxxxxx",
+                  "lead": {
+                    "business_type": "business_type",
+                    "country": "country",
+                    "industry_type": {
+                      "business_type": {
+                        "id": "education",
+                        "name": "Education"
+                      },
+                      "id": "equity_research",
+                      "name": "Equity research"
+                    },
+                    "migrating_from": "migrating_from",
+                    "owner": {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
+                      "id": "user_xxxxxxxxxxxxxx",
+                      "name": "Dana Whitfield",
+                      "profile_picture": {
+                        "url": "https://ui-avatars.com/api/"
+                      },
+                      "username": "danawhitfield"
+                    },
+                    "owner_email": "owner_email",
+                    "owner_phone": "owner_phone",
+                    "revenue_band": "revenue_band",
+                    "signed_up_at": "signed_up_at",
+                    "website": "website"
+                  },
                   "max_redemptions": 1,
                   "member_id": "member_id",
                   "partner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -1697,7 +2788,7 @@ import WhopSDK
                   },
                   "referring_account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "request_type": "manual",
                   "rewards": [
@@ -1721,8 +2812,14 @@ import WhopSDK
                     }
                   ],
                   "status": "pending",
+                  "status_reason": "expired",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -1742,15 +2839,52 @@ import WhopSDK
         let expectedResponse = PartnerReferralRequest(
             account: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             authorizedUserId: Nullable<String>.value("authorized_user_id"),
             code: Nullable<String>.value("code"),
             createdAt: "2026-01-01T12:00:00.000Z",
+            expiresAt: Nullable<String>.value("expires_at"),
             id: "prfr_xxxxxxxxxxxxxx",
+            lead: Nullable<PartnerReferralRequestLead>.value(PartnerReferralRequestLead(
+                businessType: Nullable<String>.value("business_type"),
+                country: Nullable<String>.value("country"),
+                industryType: Nullable<IndustryTypeReference>.value(IndustryTypeReference(
+                    businessType: BusinessTypeReference(
+                        id: "education",
+                        name: "Education"
+                    ),
+                    id: "equity_research",
+                    name: "Equity research"
+                )),
+                migratingFrom: Nullable<String>.value("migrating_from"),
+                owner: UserSummary(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
+                    id: "user_xxxxxxxxxxxxxx",
+                    name: Nullable<String>.value("Dana Whitfield"),
+                    profilePicture: UserProfilePicture(
+                        url: "https://ui-avatars.com/api/"
+                    ),
+                    username: "danawhitfield"
+                ),
+                ownerEmail: Nullable<String>.value("owner_email"),
+                ownerPhone: Nullable<String>.value("owner_phone"),
+                revenueBand: Nullable<String>.value("revenue_band"),
+                signedUpAt: "signed_up_at",
+                website: Nullable<String>.value("website")
+            )),
             maxRedemptions: Nullable<Int>.value(1),
             memberId: Nullable<String>.value("member_id"),
             partner: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -1760,7 +2894,7 @@ import WhopSDK
             ),
             referringAccount: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             requestType: PartnerReferralRequestRequestType.manual,
             rewards: [
@@ -1784,8 +2918,14 @@ import WhopSDK
                 )
             ],
             status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.pending),
+            statusReason: Nullable<PartnerReferralRequestStatusReason>.value(PartnerReferralRequestStatusReason.expired),
             updatedAt: "2026-01-01T12:00:00.000Z",
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -1814,10 +2954,53 @@ import WhopSDK
                   "authorized_user_id": "authorized_user_id",
                   "code": "code",
                   "created_at": "created_at",
+                  "expires_at": "expires_at",
                   "id": "id",
+                  "lead": {
+                    "business_type": "business_type",
+                    "country": "country",
+                    "industry_type": {
+                      "business_type": {
+                        "id": "id",
+                        "name": "name"
+                      },
+                      "id": "id",
+                      "name": "name"
+                    },
+                    "migrating_from": "migrating_from",
+                    "owner": {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        },
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
+                      "id": "id",
+                      "name": "name",
+                      "profile_picture": {
+                        "url": "url"
+                      },
+                      "username": "username"
+                    },
+                    "owner_email": "owner_email",
+                    "owner_phone": "owner_phone",
+                    "revenue_band": "revenue_band",
+                    "signed_up_at": "signed_up_at",
+                    "website": "website"
+                  },
                   "max_redemptions": 1,
                   "member_id": "member_id",
                   "partner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -1869,8 +3052,17 @@ import WhopSDK
                     }
                   ],
                   "status": "pending",
+                  "status_reason": "expired",
                   "updated_at": "updated_at",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -1895,10 +3087,53 @@ import WhopSDK
             authorizedUserId: Nullable<String>.value("authorized_user_id"),
             code: Nullable<String>.value("code"),
             createdAt: "created_at",
+            expiresAt: Nullable<String>.value("expires_at"),
             id: "id",
+            lead: Nullable<PartnerReferralRequestLead>.value(PartnerReferralRequestLead(
+                businessType: Nullable<String>.value("business_type"),
+                country: Nullable<String>.value("country"),
+                industryType: Nullable<IndustryTypeReference>.value(IndustryTypeReference(
+                    businessType: BusinessTypeReference(
+                        id: "id",
+                        name: "name"
+                    ),
+                    id: "id",
+                    name: "name"
+                )),
+                migratingFrom: Nullable<String>.value("migrating_from"),
+                owner: UserSummary(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        ),
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
+                    id: "id",
+                    name: Nullable<String>.value("name"),
+                    profilePicture: UserProfilePicture(
+                        url: "url"
+                    ),
+                    username: "username"
+                ),
+                ownerEmail: Nullable<String>.value("owner_email"),
+                ownerPhone: Nullable<String>.value("owner_phone"),
+                revenueBand: Nullable<String>.value("revenue_band"),
+                signedUpAt: "signed_up_at",
+                website: Nullable<String>.value("website")
+            )),
             maxRedemptions: Nullable<Int>.value(1),
             memberId: Nullable<String>.value("member_id"),
             partner: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -1950,8 +3185,17 @@ import WhopSDK
                 )
             ],
             status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.pending),
+            statusReason: Nullable<PartnerReferralRequestStatusReason>.value(PartnerReferralRequestStatusReason.expired),
             updatedAt: "updated_at",
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(

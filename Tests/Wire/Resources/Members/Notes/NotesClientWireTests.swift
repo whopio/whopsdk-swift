@@ -12,6 +12,11 @@ import WhopSDK
                   "data": [
                     {
                       "author": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "user_xxxxxxxxxxxxxx",
                         "name": "Dana Whitfield",
                         "profile_picture": {
@@ -47,6 +52,11 @@ import WhopSDK
             data: [
                 MemberNote(
                     author: Nullable<UserSummary>.value(UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "user_xxxxxxxxxxxxxx",
                         name: Nullable<String>.value("Dana Whitfield"),
                         profilePicture: UserProfilePicture(
@@ -86,6 +96,14 @@ import WhopSDK
                   "data": [
                     {
                       "author": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -101,6 +119,14 @@ import WhopSDK
                     },
                     {
                       "author": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -136,6 +162,14 @@ import WhopSDK
             data: [
                 MemberNote(
                     author: Nullable<UserSummary>.value(UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -151,6 +185,14 @@ import WhopSDK
                 ),
                 MemberNote(
                     author: Nullable<UserSummary>.value(UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -188,6 +230,11 @@ import WhopSDK
                 #"""
                 {
                   "author": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -211,6 +258,11 @@ import WhopSDK
         )
         let expectedResponse = MemberNote(
             author: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -239,6 +291,14 @@ import WhopSDK
                 #"""
                 {
                   "author": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -262,6 +322,14 @@ import WhopSDK
         )
         let expectedResponse = MemberNote(
             author: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -278,6 +346,64 @@ import WhopSDK
         let response = try await client.members.notes.create(
             memberId: "member_id",
             request: .init(content: "content"),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func delete1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "deleted": true,
+                  "id": "note_xxxxxxxxxxxxxx"
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = DeleteNotesResponse(
+            deleted: true,
+            id: "note_xxxxxxxxxxxxxx"
+        )
+        let response = try await client.members.notes.delete(
+            memberId: "member_id",
+            id: "id",
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func delete2() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "deleted": true,
+                  "id": "id"
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = DeleteNotesResponse(
+            deleted: true,
+            id: "id"
+        )
+        let response = try await client.members.notes.delete(
+            memberId: "member_id",
+            id: "id",
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)

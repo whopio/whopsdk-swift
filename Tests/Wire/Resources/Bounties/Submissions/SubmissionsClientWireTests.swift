@@ -22,7 +22,7 @@ import WhopSDK
                         "recording_status": null,
                         "recording_url": "https://whop-assets-example.s3.amazonaws.com/uploads/video/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                         "started_at": "2026-01-01T12:00:00.000Z",
-                        "thumbnail_url": "https://img.whop.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/resize:fit/width:1000/height:500/plain/https://cdn.whop.com/livestreams/paint-correction-proof-cover.jpg",
+                        "thumbnail_url": "https://img.whop.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/resize:fit/width:1000/height:500/plain/https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                         "title": "Untitled Livestream"
                       },
                       "resolved_at": "2026-01-01T12:00:00.000Z",
@@ -30,6 +30,11 @@ import WhopSDK
                       "submitted_at": "2026-01-01T12:00:00.000Z",
                       "updated_at": "2026-01-01T12:00:00.000Z",
                       "worker": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "user_xxxxxxxxxxxxxx",
                         "name": "Dana Whitfield",
                         "profile_picture": {
@@ -68,7 +73,7 @@ import WhopSDK
                         recordingStatus: .null,
                         recordingUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/video/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                         startedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-                        thumbnailUrl: Nullable<String>.value("https://img.whop.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/resize:fit/width:1000/height:500/plain/https://cdn.whop.com/livestreams/paint-correction-proof-cover.jpg"),
+                        thumbnailUrl: Nullable<String>.value("https://img.whop.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/resize:fit/width:1000/height:500/plain/https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                         title: "Untitled Livestream"
                     )),
                     resolvedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -76,6 +81,11 @@ import WhopSDK
                     submittedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                     updatedAt: "2026-01-01T12:00:00.000Z",
                     worker: UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "user_xxxxxxxxxxxxxx",
                         name: Nullable<String>.value("Dana Whitfield"),
                         profilePicture: UserProfilePicture(
@@ -126,6 +136,14 @@ import WhopSDK
                       "submitted_at": "submitted_at",
                       "updated_at": "updated_at",
                       "worker": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -154,6 +172,14 @@ import WhopSDK
                       "submitted_at": "submitted_at",
                       "updated_at": "updated_at",
                       "worker": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -200,6 +226,14 @@ import WhopSDK
                     submittedAt: Nullable<String>.value("submitted_at"),
                     updatedAt: "updated_at",
                     worker: UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -228,6 +262,14 @@ import WhopSDK
                     submittedAt: Nullable<String>.value("submitted_at"),
                     updatedAt: "updated_at",
                     worker: UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -268,7 +310,7 @@ import WhopSDK
                     "recording_status": "recording",
                     "recording_url": "https://whop-assets-example.s3.amazonaws.com/uploads/video/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "started_at": "2026-01-01T12:00:00.000Z",
-                    "thumbnail_url": "https://img.whop.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/resize:fit/width:1000/height:500/plain/https://cdn.whop.com/livestreams/paint-correction-proof-cover.jpg",
+                    "thumbnail_url": "https://img.whop.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/resize:fit/width:1000/height:500/plain/https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "title": "Untitled Livestream"
                   },
                   "resolved_at": "2026-01-01T12:00:00.000Z",
@@ -276,6 +318,11 @@ import WhopSDK
                   "submitted_at": "2026-01-01T12:00:00.000Z",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "worker": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -304,7 +351,7 @@ import WhopSDK
                 recordingStatus: Nullable<BountySubmissionLivestreamFeedRecordingStatus>.value(BountySubmissionLivestreamFeedRecordingStatus.recording),
                 recordingUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/video/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 startedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-                thumbnailUrl: Nullable<String>.value("https://img.whop.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/resize:fit/width:1000/height:500/plain/https://cdn.whop.com/livestreams/paint-correction-proof-cover.jpg"),
+                thumbnailUrl: Nullable<String>.value("https://img.whop.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/resize:fit/width:1000/height:500/plain/https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 title: "Untitled Livestream"
             )),
             resolvedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -312,6 +359,11 @@ import WhopSDK
             submittedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             updatedAt: "2026-01-01T12:00:00.000Z",
             worker: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -353,6 +405,14 @@ import WhopSDK
                   "submitted_at": "submitted_at",
                   "updated_at": "updated_at",
                   "worker": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -389,6 +449,14 @@ import WhopSDK
             submittedAt: Nullable<String>.value("submitted_at"),
             updatedAt: "updated_at",
             worker: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(

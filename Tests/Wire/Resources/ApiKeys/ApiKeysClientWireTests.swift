@@ -31,6 +31,7 @@ import WhopSDK
                         "203.0.113.0/24"
                       ],
                       "is_default_for_resource": false,
+                      "last_used_at": "last_used_at",
                       "name": "Shine Time Booking (admin role)",
                       "obfuscated_secret_key": "apik_xxxx....xxxx",
                       "secret_key": "apik_xxxxxxxxxxxxxx_C0000_C_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
@@ -76,6 +77,7 @@ import WhopSDK
                         "203.0.113.0/24"
                     ]),
                     isDefaultForResource: false,
+                    lastUsedAt: Nullable<String>.value("last_used_at"),
                     name: Nullable<String>.value("Shine Time Booking (admin role)"),
                     obfuscatedSecretKey: "apik_xxxx....xxxx",
                     secretKey: Optional("apik_xxxxxxxxxxxxxx_C0000_C_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
@@ -145,6 +147,7 @@ import WhopSDK
                         "ip_allowlist"
                       ],
                       "is_default_for_resource": true,
+                      "last_used_at": "last_used_at",
                       "name": "name",
                       "obfuscated_secret_key": "obfuscated_secret_key",
                       "secret_key": "secret_key",
@@ -191,6 +194,7 @@ import WhopSDK
                         "ip_allowlist"
                       ],
                       "is_default_for_resource": true,
+                      "last_used_at": "last_used_at",
                       "name": "name",
                       "obfuscated_secret_key": "obfuscated_secret_key",
                       "secret_key": "secret_key",
@@ -255,6 +259,7 @@ import WhopSDK
                         "ip_allowlist"
                     ]),
                     isDefaultForResource: true,
+                    lastUsedAt: Nullable<String>.value("last_used_at"),
                     name: Nullable<String>.value("name"),
                     obfuscatedSecretKey: "obfuscated_secret_key",
                     secretKey: Optional("secret_key"),
@@ -301,6 +306,7 @@ import WhopSDK
                         "ip_allowlist"
                     ]),
                     isDefaultForResource: true,
+                    lastUsedAt: Nullable<String>.value("last_used_at"),
                     name: Nullable<String>.value("name"),
                     obfuscatedSecretKey: "obfuscated_secret_key",
                     secretKey: Optional("secret_key"),
@@ -349,6 +355,7 @@ import WhopSDK
                     "203.0.113.0/24"
                   ],
                   "is_default_for_resource": false,
+                  "last_used_at": "last_used_at",
                   "name": "Shine Time Booking (admin role)",
                   "obfuscated_secret_key": "apik_xxxx....xxxx",
                   "secret_key": "apik_xxxxxxxxxxxxxx_C0000_C_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
@@ -384,6 +391,7 @@ import WhopSDK
                 "203.0.113.0/24"
             ]),
             isDefaultForResource: false,
+            lastUsedAt: Nullable<String>.value("last_used_at"),
             name: Nullable<String>.value("Shine Time Booking (admin role)"),
             obfuscatedSecretKey: "apik_xxxx....xxxx",
             secretKey: Optional("apik_xxxxxxxxxxxxxx_C0000_C_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
@@ -449,6 +457,7 @@ import WhopSDK
                     "ip_allowlist"
                   ],
                   "is_default_for_resource": true,
+                  "last_used_at": "last_used_at",
                   "name": "name",
                   "obfuscated_secret_key": "obfuscated_secret_key",
                   "secret_key": "secret_key",
@@ -503,6 +512,7 @@ import WhopSDK
                 "ip_allowlist"
             ]),
             isDefaultForResource: true,
+            lastUsedAt: Nullable<String>.value("last_used_at"),
             name: Nullable<String>.value("name"),
             obfuscatedSecretKey: "obfuscated_secret_key",
             secretKey: Optional("secret_key"),
@@ -699,6 +709,7 @@ import WhopSDK
                     "203.0.113.0/24"
                   ],
                   "is_default_for_resource": false,
+                  "last_used_at": "last_used_at",
                   "name": "Shine Time Booking (admin role)",
                   "obfuscated_secret_key": "apik_xxxx....xxxx",
                   "secret_key": "apik_xxxxxxxxxxxxxx_C0000_C_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
@@ -734,6 +745,7 @@ import WhopSDK
                 "203.0.113.0/24"
             ]),
             isDefaultForResource: false,
+            lastUsedAt: Nullable<String>.value("last_used_at"),
             name: Nullable<String>.value("Shine Time Booking (admin role)"),
             obfuscatedSecretKey: "apik_xxxx....xxxx",
             secretKey: Optional("apik_xxxxxxxxxxxxxx_C0000_C_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
@@ -792,6 +804,7 @@ import WhopSDK
                     "ip_allowlist"
                   ],
                   "is_default_for_resource": true,
+                  "last_used_at": "last_used_at",
                   "name": "name",
                   "obfuscated_secret_key": "obfuscated_secret_key",
                   "secret_key": "secret_key",
@@ -846,6 +859,7 @@ import WhopSDK
                 "ip_allowlist"
             ]),
             isDefaultForResource: true,
+            lastUsedAt: Nullable<String>.value("last_used_at"),
             name: Nullable<String>.value("name"),
             obfuscatedSecretKey: "obfuscated_secret_key",
             secretKey: Optional("secret_key"),
@@ -941,6 +955,7 @@ import WhopSDK
                     "203.0.113.0/24"
                   ],
                   "is_default_for_resource": false,
+                  "last_used_at": "last_used_at",
                   "name": "Shine Time Booking (admin role)",
                   "obfuscated_secret_key": "apik_xxxx....xxxx",
                   "secret_key": "apik_xxxxxxxxxxxxxx_C0000_C_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
@@ -976,6 +991,7 @@ import WhopSDK
                 "203.0.113.0/24"
             ]),
             isDefaultForResource: false,
+            lastUsedAt: Nullable<String>.value("last_used_at"),
             name: Nullable<String>.value("Shine Time Booking (admin role)"),
             obfuscatedSecretKey: "apik_xxxx....xxxx",
             secretKey: Optional("apik_xxxxxxxxxxxxxx_C0000_C_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
@@ -1035,6 +1051,7 @@ import WhopSDK
                     "ip_allowlist"
                   ],
                   "is_default_for_resource": true,
+                  "last_used_at": "last_used_at",
                   "name": "name",
                   "obfuscated_secret_key": "obfuscated_secret_key",
                   "secret_key": "secret_key",
@@ -1089,6 +1106,7 @@ import WhopSDK
                 "ip_allowlist"
             ]),
             isDefaultForResource: true,
+            lastUsedAt: Nullable<String>.value("last_used_at"),
             name: Nullable<String>.value("name"),
             obfuscatedSecretKey: "obfuscated_secret_key",
             secretKey: Optional("secret_key"),
@@ -1129,6 +1147,7 @@ import WhopSDK
                     "203.0.113.0/24"
                   ],
                   "is_default_for_resource": false,
+                  "last_used_at": "last_used_at",
                   "name": "Shine Time Booking (admin role)",
                   "obfuscated_secret_key": "apik_xxxx....xxxx",
                   "secret_key": "apik_xxxxxxxxxxxxxx_C0000_C_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
@@ -1164,6 +1183,7 @@ import WhopSDK
                 "203.0.113.0/24"
             ]),
             isDefaultForResource: false,
+            lastUsedAt: Nullable<String>.value("last_used_at"),
             name: Nullable<String>.value("Shine Time Booking (admin role)"),
             obfuscatedSecretKey: "apik_xxxx....xxxx",
             secretKey: Optional("apik_xxxxxxxxxxxxxx_C0000_C_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
@@ -1222,6 +1242,7 @@ import WhopSDK
                     "ip_allowlist"
                   ],
                   "is_default_for_resource": true,
+                  "last_used_at": "last_used_at",
                   "name": "name",
                   "obfuscated_secret_key": "obfuscated_secret_key",
                   "secret_key": "secret_key",
@@ -1276,6 +1297,7 @@ import WhopSDK
                 "ip_allowlist"
             ]),
             isDefaultForResource: true,
+            lastUsedAt: Nullable<String>.value("last_used_at"),
             name: Nullable<String>.value("name"),
             obfuscatedSecretKey: "obfuscated_secret_key",
             secretKey: Optional("secret_key"),

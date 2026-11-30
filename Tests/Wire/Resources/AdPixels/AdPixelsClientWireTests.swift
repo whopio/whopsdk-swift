@@ -11,6 +11,13 @@ import WhopSDK
                 {
                   "data": [
                     {
+                      "account": {
+                        "banner_image_url": null,
+                        "id": "biz_xxxxxxxxxxxxxx",
+                        "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                        "route": "shine-time-auto-detailing",
+                        "title": "Shine Time Auto Detailing"
+                      },
                       "account_id": "biz_xxxxxxxxxxxxxx",
                       "created_at": "2026-01-01T12:00:00.000Z",
                       "error_message": "error_message",
@@ -40,6 +47,13 @@ import WhopSDK
         let expectedResponse = ListAdPixelsResponse(
             data: [
                 AdPixel(
+                    account: StorefrontAccount(
+                        bannerImageUrl: .null,
+                        id: "biz_xxxxxxxxxxxxxx",
+                        logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                        route: "shine-time-auto-detailing",
+                        title: "Shine Time Auto Detailing"
+                    ),
                     accountId: "biz_xxxxxxxxxxxxxx",
                     createdAt: "2026-01-01T12:00:00.000Z",
                     errorMessage: Nullable<String>.value("error_message"),
@@ -70,6 +84,13 @@ import WhopSDK
                 {
                   "data": [
                     {
+                      "account": {
+                        "banner_image_url": "banner_image_url",
+                        "id": "id",
+                        "logo_url": "logo_url",
+                        "route": "route",
+                        "title": "title"
+                      },
                       "account_id": "account_id",
                       "created_at": "created_at",
                       "error_message": "error_message",
@@ -81,6 +102,13 @@ import WhopSDK
                       "updated_at": "updated_at"
                     },
                     {
+                      "account": {
+                        "banner_image_url": "banner_image_url",
+                        "id": "id",
+                        "logo_url": "logo_url",
+                        "route": "route",
+                        "title": "title"
+                      },
                       "account_id": "account_id",
                       "created_at": "created_at",
                       "error_message": "error_message",
@@ -110,6 +138,13 @@ import WhopSDK
         let expectedResponse = ListAdPixelsResponse(
             data: [
                 AdPixel(
+                    account: StorefrontAccount(
+                        bannerImageUrl: Nullable<String>.value("banner_image_url"),
+                        id: "id",
+                        logoUrl: Nullable<String>.value("logo_url"),
+                        route: "route",
+                        title: "title"
+                    ),
                     accountId: "account_id",
                     createdAt: "created_at",
                     errorMessage: Nullable<String>.value("error_message"),
@@ -121,6 +156,13 @@ import WhopSDK
                     updatedAt: "updated_at"
                 ),
                 AdPixel(
+                    account: StorefrontAccount(
+                        bannerImageUrl: Nullable<String>.value("banner_image_url"),
+                        id: "id",
+                        logoUrl: Nullable<String>.value("logo_url"),
+                        route: "route",
+                        title: "title"
+                    ),
                     accountId: "account_id",
                     createdAt: "created_at",
                     errorMessage: Nullable<String>.value("error_message"),
@@ -149,6 +191,13 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "banner_image_url": "banner_image_url",
+                    "id": "biz_xxxxxxxxxxxxxx",
+                    "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                    "route": "shine-time-auto-detailing",
+                    "title": "Shine Time Auto Detailing"
+                  },
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "error_message": "error_message",
@@ -168,6 +217,13 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = AdPixel(
+            account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
+                id: "biz_xxxxxxxxxxxxxx",
+                logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                route: "shine-time-auto-detailing",
+                title: "Shine Time Auto Detailing"
+            ),
             accountId: "biz_xxxxxxxxxxxxxx",
             createdAt: "2026-01-01T12:00:00.000Z",
             errorMessage: Nullable<String>.value("error_message"),
@@ -196,6 +252,13 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "banner_image_url": "banner_image_url",
+                    "id": "id",
+                    "logo_url": "logo_url",
+                    "route": "route",
+                    "title": "title"
+                  },
                   "account_id": "account_id",
                   "created_at": "created_at",
                   "error_message": "error_message",
@@ -215,6 +278,13 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = AdPixel(
+            account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
+                id: "id",
+                logoUrl: Nullable<String>.value("logo_url"),
+                route: "route",
+                title: "title"
+            ),
             accountId: "account_id",
             createdAt: "created_at",
             errorMessage: Nullable<String>.value("error_message"),
@@ -243,6 +313,13 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "banner_image_url": "banner_image_url",
+                    "id": "biz_xxxxxxxxxxxxxx",
+                    "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                    "route": "shine-time-auto-detailing",
+                    "title": "Shine Time Auto Detailing"
+                  },
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "error_message": "error_message",
@@ -262,6 +339,13 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = AdPixel(
+            account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
+                id: "biz_xxxxxxxxxxxxxx",
+                logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                route: "shine-time-auto-detailing",
+                title: "Shine Time Auto Detailing"
+            ),
             accountId: "biz_xxxxxxxxxxxxxx",
             createdAt: "2026-01-01T12:00:00.000Z",
             errorMessage: Nullable<String>.value("error_message"),
@@ -285,6 +369,13 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "banner_image_url": "banner_image_url",
+                    "id": "id",
+                    "logo_url": "logo_url",
+                    "route": "route",
+                    "title": "title"
+                  },
                   "account_id": "account_id",
                   "created_at": "created_at",
                   "error_message": "error_message",
@@ -304,6 +395,13 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = AdPixel(
+            account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
+                id: "id",
+                logoUrl: Nullable<String>.value("logo_url"),
+                route: "route",
+                title: "title"
+            ),
             accountId: "account_id",
             createdAt: "created_at",
             errorMessage: Nullable<String>.value("error_message"),
@@ -383,6 +481,13 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "banner_image_url": "banner_image_url",
+                    "id": "biz_xxxxxxxxxxxxxx",
+                    "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                    "route": "shine-time-auto-detailing",
+                    "title": "Shine Time Auto Detailing"
+                  },
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "error_message": "error_message",
@@ -402,6 +507,13 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = AdPixel(
+            account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
+                id: "biz_xxxxxxxxxxxxxx",
+                logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                route: "shine-time-auto-detailing",
+                title: "Shine Time Auto Detailing"
+            ),
             accountId: "biz_xxxxxxxxxxxxxx",
             createdAt: "2026-01-01T12:00:00.000Z",
             errorMessage: Nullable<String>.value("error_message"),
@@ -426,6 +538,13 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "banner_image_url": "banner_image_url",
+                    "id": "id",
+                    "logo_url": "logo_url",
+                    "route": "route",
+                    "title": "title"
+                  },
                   "account_id": "account_id",
                   "created_at": "created_at",
                   "error_message": "error_message",
@@ -445,6 +564,13 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = AdPixel(
+            account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
+                id: "id",
+                logoUrl: Nullable<String>.value("logo_url"),
+                route: "route",
+                title: "title"
+            ),
             accountId: "account_id",
             createdAt: "created_at",
             errorMessage: Nullable<String>.value("error_message"),

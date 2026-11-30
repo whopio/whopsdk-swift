@@ -12,6 +12,7 @@ import WhopSDK
                   "data": [
                     {
                       "account": {
+                        "banner_image_url": null,
                         "id": "biz_xxxxxxxxxxxxxx",
                         "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                         "route": "shine-time-auto-detailing",
@@ -33,7 +34,7 @@ import WhopSDK
                         "user_id": "user_id"
                       },
                       "billing_period_days": 30,
-                      "cancel_at_period_end": true,
+                      "cancel_at_period_end": false,
                       "cancel_option": "too_expensive",
                       "canceled_at": "2026-01-01T12:00:00.000Z",
                       "cancellation_reason": "Too expensive",
@@ -68,7 +69,7 @@ import WhopSDK
                       },
                       "member_id": "mber_xxxxxxxxxxxxxx",
                       "metadata": {
-                        "key": "value"
+                        "seat": "1"
                       },
                       "most_recent_action": "canceled_on",
                       "most_recent_action_at": "2026-01-01T12:00:00.000Z",
@@ -115,6 +116,7 @@ import WhopSDK
             data: [
                 Membership(
                     account: StorefrontAccount(
+                        bannerImageUrl: .null,
                         id: "biz_xxxxxxxxxxxxxx",
                         logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                         route: "shine-time-auto-detailing",
@@ -136,7 +138,7 @@ import WhopSDK
                         userId: "user_id"
                     )),
                     billingPeriodDays: Nullable<Int>.value(30),
-                    cancelAtPeriodEnd: true,
+                    cancelAtPeriodEnd: false,
                     cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
                     canceledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                     cancellationReason: Nullable<String>.value("Too expensive"),
@@ -171,7 +173,7 @@ import WhopSDK
                     )),
                     memberId: Nullable<String>.value("mber_xxxxxxxxxxxxxx"),
                     metadata: [
-                        "key": JSONValue.string("value")
+                        "seat": JSONValue.string("1")
                     ],
                     mostRecentAction: Nullable<MembershipMostRecentAction>.value(MembershipMostRecentAction.canceledOn),
                     mostRecentActionAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -231,6 +233,7 @@ import WhopSDK
                   "data": [
                     {
                       "account": {
+                        "banner_image_url": "banner_image_url",
                         "id": "id",
                         "logo_url": "logo_url",
                         "route": "route",
@@ -321,6 +324,7 @@ import WhopSDK
                     },
                     {
                       "account": {
+                        "banner_image_url": "banner_image_url",
                         "id": "id",
                         "logo_url": "logo_url",
                         "route": "route",
@@ -431,6 +435,7 @@ import WhopSDK
             data: [
                 Membership(
                     account: StorefrontAccount(
+                        bannerImageUrl: Nullable<String>.value("banner_image_url"),
                         id: "id",
                         logoUrl: Nullable<String>.value("logo_url"),
                         route: "route",
@@ -523,6 +528,7 @@ import WhopSDK
                 ),
                 Membership(
                     account: StorefrontAccount(
+                        bannerImageUrl: Nullable<String>.value("banner_image_url"),
                         id: "id",
                         logoUrl: Nullable<String>.value("logo_url"),
                         route: "route",
@@ -686,6 +692,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
                     "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "route": "shine-time-auto-detailing",
@@ -707,7 +714,7 @@ import WhopSDK
                     "user_id": "user_id"
                   },
                   "billing_period_days": 30,
-                  "cancel_at_period_end": true,
+                  "cancel_at_period_end": false,
                   "cancel_option": "too_expensive",
                   "canceled_at": "2026-01-01T12:00:00.000Z",
                   "cancellation_reason": "Too expensive",
@@ -742,7 +749,7 @@ import WhopSDK
                   },
                   "member_id": "mber_xxxxxxxxxxxxxx",
                   "metadata": {
-                    "key": "value"
+                    "seat": "1"
                   },
                   "most_recent_action": "canceled_on",
                   "most_recent_action_at": "2026-01-01T12:00:00.000Z",
@@ -777,6 +784,7 @@ import WhopSDK
         )
         let expectedResponse = Membership(
             account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
                 logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 route: "shine-time-auto-detailing",
@@ -798,7 +806,7 @@ import WhopSDK
                 userId: "user_id"
             )),
             billingPeriodDays: Nullable<Int>.value(30),
-            cancelAtPeriodEnd: true,
+            cancelAtPeriodEnd: false,
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             cancellationReason: Nullable<String>.value("Too expensive"),
@@ -833,7 +841,7 @@ import WhopSDK
             )),
             memberId: Nullable<String>.value("mber_xxxxxxxxxxxxxx"),
             metadata: [
-                "key": JSONValue.string("value")
+                "seat": JSONValue.string("1")
             ],
             mostRecentAction: Nullable<MembershipMostRecentAction>.value(MembershipMostRecentAction.canceledOn),
             mostRecentActionAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -872,6 +880,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
                     "logo_url": "logo_url",
                     "route": "route",
@@ -970,6 +979,7 @@ import WhopSDK
         )
         let expectedResponse = Membership(
             account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
                 logoUrl: Nullable<String>.value("logo_url"),
                 route: "route",
@@ -1074,6 +1084,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
                     "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "route": "shine-time-auto-detailing",
@@ -1095,7 +1106,7 @@ import WhopSDK
                     "user_id": "user_id"
                   },
                   "billing_period_days": 30,
-                  "cancel_at_period_end": true,
+                  "cancel_at_period_end": false,
                   "cancel_option": "too_expensive",
                   "canceled_at": "2026-01-01T12:00:00.000Z",
                   "cancellation_reason": "Too expensive",
@@ -1130,7 +1141,7 @@ import WhopSDK
                   },
                   "member_id": "mber_xxxxxxxxxxxxxx",
                   "metadata": {
-                    "key": "value"
+                    "seat": "1"
                   },
                   "most_recent_action": "canceled_on",
                   "most_recent_action_at": "2026-01-01T12:00:00.000Z",
@@ -1165,6 +1176,7 @@ import WhopSDK
         )
         let expectedResponse = Membership(
             account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
                 logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 route: "shine-time-auto-detailing",
@@ -1186,7 +1198,7 @@ import WhopSDK
                 userId: "user_id"
             )),
             billingPeriodDays: Nullable<Int>.value(30),
-            cancelAtPeriodEnd: true,
+            cancelAtPeriodEnd: false,
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             cancellationReason: Nullable<String>.value("Too expensive"),
@@ -1221,7 +1233,7 @@ import WhopSDK
             )),
             memberId: Nullable<String>.value("mber_xxxxxxxxxxxxxx"),
             metadata: [
-                "key": JSONValue.string("value")
+                "seat": JSONValue.string("1")
             ],
             mostRecentAction: Nullable<MembershipMostRecentAction>.value(MembershipMostRecentAction.canceledOn),
             mostRecentActionAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -1261,6 +1273,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
                     "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "route": "shine-time-auto-detailing",
@@ -1282,7 +1295,7 @@ import WhopSDK
                     "user_id": "user_id"
                   },
                   "billing_period_days": 30,
-                  "cancel_at_period_end": true,
+                  "cancel_at_period_end": false,
                   "cancel_option": "too_expensive",
                   "canceled_at": "2026-01-01T12:00:00.000Z",
                   "cancellation_reason": "Too expensive",
@@ -1317,7 +1330,7 @@ import WhopSDK
                   },
                   "member_id": "mber_xxxxxxxxxxxxxx",
                   "metadata": {
-                    "key": "value"
+                    "seat": "1"
                   },
                   "most_recent_action": "canceled_on",
                   "most_recent_action_at": "2026-01-01T12:00:00.000Z",
@@ -1352,6 +1365,7 @@ import WhopSDK
         )
         let expectedResponse = Membership(
             account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
                 logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 route: "shine-time-auto-detailing",
@@ -1373,7 +1387,7 @@ import WhopSDK
                 userId: "user_id"
             )),
             billingPeriodDays: Nullable<Int>.value(30),
-            cancelAtPeriodEnd: true,
+            cancelAtPeriodEnd: false,
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             cancellationReason: Nullable<String>.value("Too expensive"),
@@ -1408,7 +1422,7 @@ import WhopSDK
             )),
             memberId: Nullable<String>.value("mber_xxxxxxxxxxxxxx"),
             metadata: [
-                "key": JSONValue.string("value")
+                "seat": JSONValue.string("1")
             ],
             mostRecentAction: Nullable<MembershipMostRecentAction>.value(MembershipMostRecentAction.canceledOn),
             mostRecentActionAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -1448,6 +1462,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
                     "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "route": "shine-time-auto-detailing",
@@ -1469,7 +1484,7 @@ import WhopSDK
                     "user_id": "user_id"
                   },
                   "billing_period_days": 30,
-                  "cancel_at_period_end": true,
+                  "cancel_at_period_end": false,
                   "cancel_option": "too_expensive",
                   "canceled_at": "2026-01-01T12:00:00.000Z",
                   "cancellation_reason": "Too expensive",
@@ -1504,7 +1519,7 @@ import WhopSDK
                   },
                   "member_id": "mber_xxxxxxxxxxxxxx",
                   "metadata": {
-                    "key": "value"
+                    "seat": "1"
                   },
                   "most_recent_action": "canceled_on",
                   "most_recent_action_at": "2026-01-01T12:00:00.000Z",
@@ -1539,6 +1554,7 @@ import WhopSDK
         )
         let expectedResponse = Membership(
             account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
                 logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 route: "shine-time-auto-detailing",
@@ -1560,7 +1576,7 @@ import WhopSDK
                 userId: "user_id"
             )),
             billingPeriodDays: Nullable<Int>.value(30),
-            cancelAtPeriodEnd: true,
+            cancelAtPeriodEnd: false,
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             cancellationReason: Nullable<String>.value("Too expensive"),
@@ -1595,7 +1611,7 @@ import WhopSDK
             )),
             memberId: Nullable<String>.value("mber_xxxxxxxxxxxxxx"),
             metadata: [
-                "key": JSONValue.string("value")
+                "seat": JSONValue.string("1")
             ],
             mostRecentAction: Nullable<MembershipMostRecentAction>.value(MembershipMostRecentAction.canceledOn),
             mostRecentActionAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -1635,6 +1651,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
                     "logo_url": "logo_url",
                     "route": "route",
@@ -1733,6 +1750,7 @@ import WhopSDK
         )
         let expectedResponse = Membership(
             account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
                 logoUrl: Nullable<String>.value("logo_url"),
                 route: "route",
@@ -1838,6 +1856,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
                     "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "route": "shine-time-auto-detailing",
@@ -1859,7 +1878,7 @@ import WhopSDK
                     "user_id": "user_id"
                   },
                   "billing_period_days": 30,
-                  "cancel_at_period_end": true,
+                  "cancel_at_period_end": false,
                   "cancel_option": "too_expensive",
                   "canceled_at": "2026-01-01T12:00:00.000Z",
                   "cancellation_reason": "Too expensive",
@@ -1894,7 +1913,7 @@ import WhopSDK
                   },
                   "member_id": "mber_xxxxxxxxxxxxxx",
                   "metadata": {
-                    "key": "value"
+                    "seat": "1"
                   },
                   "most_recent_action": "canceled_on",
                   "most_recent_action_at": "2026-01-01T12:00:00.000Z",
@@ -1929,6 +1948,7 @@ import WhopSDK
         )
         let expectedResponse = Membership(
             account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
                 logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 route: "shine-time-auto-detailing",
@@ -1950,7 +1970,7 @@ import WhopSDK
                 userId: "user_id"
             )),
             billingPeriodDays: Nullable<Int>.value(30),
-            cancelAtPeriodEnd: true,
+            cancelAtPeriodEnd: false,
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             cancellationReason: Nullable<String>.value("Too expensive"),
@@ -1985,7 +2005,7 @@ import WhopSDK
             )),
             memberId: Nullable<String>.value("mber_xxxxxxxxxxxxxx"),
             metadata: [
-                "key": JSONValue.string("value")
+                "seat": JSONValue.string("1")
             ],
             mostRecentAction: Nullable<MembershipMostRecentAction>.value(MembershipMostRecentAction.canceledOn),
             mostRecentActionAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -2025,6 +2045,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
                     "logo_url": "logo_url",
                     "route": "route",
@@ -2123,6 +2144,7 @@ import WhopSDK
         )
         let expectedResponse = Membership(
             account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
                 logoUrl: Nullable<String>.value("logo_url"),
                 route: "route",
@@ -2228,6 +2250,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
                     "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "route": "shine-time-auto-detailing",
@@ -2249,7 +2272,7 @@ import WhopSDK
                     "user_id": "user_id"
                   },
                   "billing_period_days": 30,
-                  "cancel_at_period_end": true,
+                  "cancel_at_period_end": false,
                   "cancel_option": "too_expensive",
                   "canceled_at": "2026-01-01T12:00:00.000Z",
                   "cancellation_reason": "Too expensive",
@@ -2284,7 +2307,7 @@ import WhopSDK
                   },
                   "member_id": "mber_xxxxxxxxxxxxxx",
                   "metadata": {
-                    "key": "value"
+                    "seat": "1"
                   },
                   "most_recent_action": "canceled_on",
                   "most_recent_action_at": "2026-01-01T12:00:00.000Z",
@@ -2319,6 +2342,7 @@ import WhopSDK
         )
         let expectedResponse = Membership(
             account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
                 logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 route: "shine-time-auto-detailing",
@@ -2340,7 +2364,7 @@ import WhopSDK
                 userId: "user_id"
             )),
             billingPeriodDays: Nullable<Int>.value(30),
-            cancelAtPeriodEnd: true,
+            cancelAtPeriodEnd: false,
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             cancellationReason: Nullable<String>.value("Too expensive"),
@@ -2375,7 +2399,7 @@ import WhopSDK
             )),
             memberId: Nullable<String>.value("mber_xxxxxxxxxxxxxx"),
             metadata: [
-                "key": JSONValue.string("value")
+                "seat": JSONValue.string("1")
             ],
             mostRecentAction: Nullable<MembershipMostRecentAction>.value(MembershipMostRecentAction.canceledOn),
             mostRecentActionAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -2419,6 +2443,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
                     "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "route": "shine-time-auto-detailing",
@@ -2440,7 +2465,7 @@ import WhopSDK
                     "user_id": "user_id"
                   },
                   "billing_period_days": 30,
-                  "cancel_at_period_end": true,
+                  "cancel_at_period_end": false,
                   "cancel_option": "too_expensive",
                   "canceled_at": "2026-01-01T12:00:00.000Z",
                   "cancellation_reason": "Too expensive",
@@ -2475,7 +2500,7 @@ import WhopSDK
                   },
                   "member_id": "mber_xxxxxxxxxxxxxx",
                   "metadata": {
-                    "key": "value"
+                    "seat": "1"
                   },
                   "most_recent_action": "canceled_on",
                   "most_recent_action_at": "2026-01-01T12:00:00.000Z",
@@ -2510,6 +2535,7 @@ import WhopSDK
         )
         let expectedResponse = Membership(
             account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
                 logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 route: "shine-time-auto-detailing",
@@ -2531,7 +2557,7 @@ import WhopSDK
                 userId: "user_id"
             )),
             billingPeriodDays: Nullable<Int>.value(30),
-            cancelAtPeriodEnd: true,
+            cancelAtPeriodEnd: false,
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             cancellationReason: Nullable<String>.value("Too expensive"),
@@ -2566,7 +2592,7 @@ import WhopSDK
             )),
             memberId: Nullable<String>.value("mber_xxxxxxxxxxxxxx"),
             metadata: [
-                "key": JSONValue.string("value")
+                "seat": JSONValue.string("1")
             ],
             mostRecentAction: Nullable<MembershipMostRecentAction>.value(MembershipMostRecentAction.canceledOn),
             mostRecentActionAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -2610,6 +2636,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
                     "logo_url": "logo_url",
                     "route": "route",
@@ -2708,6 +2735,7 @@ import WhopSDK
         )
         let expectedResponse = Membership(
             account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
                 logoUrl: Nullable<String>.value("logo_url"),
                 route: "route",
@@ -2816,6 +2844,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
                     "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "route": "shine-time-auto-detailing",
@@ -2837,7 +2866,7 @@ import WhopSDK
                     "user_id": "user_id"
                   },
                   "billing_period_days": 30,
-                  "cancel_at_period_end": true,
+                  "cancel_at_period_end": false,
                   "cancel_option": "too_expensive",
                   "canceled_at": "2026-01-01T12:00:00.000Z",
                   "cancellation_reason": "Too expensive",
@@ -2872,7 +2901,7 @@ import WhopSDK
                   },
                   "member_id": "mber_xxxxxxxxxxxxxx",
                   "metadata": {
-                    "key": "value"
+                    "seat": "1"
                   },
                   "most_recent_action": "canceled_on",
                   "most_recent_action_at": "2026-01-01T12:00:00.000Z",
@@ -2907,6 +2936,7 @@ import WhopSDK
         )
         let expectedResponse = Membership(
             account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
                 logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 route: "shine-time-auto-detailing",
@@ -2928,7 +2958,7 @@ import WhopSDK
                 userId: "user_id"
             )),
             billingPeriodDays: Nullable<Int>.value(30),
-            cancelAtPeriodEnd: true,
+            cancelAtPeriodEnd: false,
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             cancellationReason: Nullable<String>.value("Too expensive"),
@@ -2963,7 +2993,7 @@ import WhopSDK
             )),
             memberId: Nullable<String>.value("mber_xxxxxxxxxxxxxx"),
             metadata: [
-                "key": JSONValue.string("value")
+                "seat": JSONValue.string("1")
             ],
             mostRecentAction: Nullable<MembershipMostRecentAction>.value(MembershipMostRecentAction.canceledOn),
             mostRecentActionAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -3003,6 +3033,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
                     "logo_url": "logo_url",
                     "route": "route",
@@ -3101,6 +3132,7 @@ import WhopSDK
         )
         let expectedResponse = Membership(
             account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
                 logoUrl: Nullable<String>.value("logo_url"),
                 route: "route",
@@ -3206,6 +3238,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
                     "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "route": "shine-time-auto-detailing",
@@ -3227,7 +3260,7 @@ import WhopSDK
                     "user_id": "user_id"
                   },
                   "billing_period_days": 30,
-                  "cancel_at_period_end": true,
+                  "cancel_at_period_end": false,
                   "cancel_option": "too_expensive",
                   "canceled_at": "2026-01-01T12:00:00.000Z",
                   "cancellation_reason": "Too expensive",
@@ -3262,7 +3295,7 @@ import WhopSDK
                   },
                   "member_id": "mber_xxxxxxxxxxxxxx",
                   "metadata": {
-                    "key": "value"
+                    "seat": "1"
                   },
                   "most_recent_action": "canceled_on",
                   "most_recent_action_at": "2026-01-01T12:00:00.000Z",
@@ -3297,6 +3330,7 @@ import WhopSDK
         )
         let expectedResponse = Membership(
             account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
                 logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 route: "shine-time-auto-detailing",
@@ -3318,7 +3352,7 @@ import WhopSDK
                 userId: "user_id"
             )),
             billingPeriodDays: Nullable<Int>.value(30),
-            cancelAtPeriodEnd: true,
+            cancelAtPeriodEnd: false,
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             cancellationReason: Nullable<String>.value("Too expensive"),
@@ -3353,7 +3387,7 @@ import WhopSDK
             )),
             memberId: Nullable<String>.value("mber_xxxxxxxxxxxxxx"),
             metadata: [
-                "key": JSONValue.string("value")
+                "seat": JSONValue.string("1")
             ],
             mostRecentAction: Nullable<MembershipMostRecentAction>.value(MembershipMostRecentAction.canceledOn),
             mostRecentActionAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -3393,6 +3427,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
                     "logo_url": "logo_url",
                     "route": "route",
@@ -3491,6 +3526,7 @@ import WhopSDK
         )
         let expectedResponse = Membership(
             account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
                 logoUrl: Nullable<String>.value("logo_url"),
                 route: "route",
@@ -3596,6 +3632,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
                     "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "route": "shine-time-auto-detailing",
@@ -3617,7 +3654,7 @@ import WhopSDK
                     "user_id": "user_id"
                   },
                   "billing_period_days": 30,
-                  "cancel_at_period_end": true,
+                  "cancel_at_period_end": false,
                   "cancel_option": "too_expensive",
                   "canceled_at": "2026-01-01T12:00:00.000Z",
                   "cancellation_reason": "Too expensive",
@@ -3652,7 +3689,7 @@ import WhopSDK
                   },
                   "member_id": "mber_xxxxxxxxxxxxxx",
                   "metadata": {
-                    "key": "value"
+                    "seat": "1"
                   },
                   "most_recent_action": "canceled_on",
                   "most_recent_action_at": "2026-01-01T12:00:00.000Z",
@@ -3687,6 +3724,7 @@ import WhopSDK
         )
         let expectedResponse = Membership(
             account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
                 logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 route: "shine-time-auto-detailing",
@@ -3708,7 +3746,7 @@ import WhopSDK
                 userId: "user_id"
             )),
             billingPeriodDays: Nullable<Int>.value(30),
-            cancelAtPeriodEnd: true,
+            cancelAtPeriodEnd: false,
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             cancellationReason: Nullable<String>.value("Too expensive"),
@@ -3743,7 +3781,7 @@ import WhopSDK
             )),
             memberId: Nullable<String>.value("mber_xxxxxxxxxxxxxx"),
             metadata: [
-                "key": JSONValue.string("value")
+                "seat": JSONValue.string("1")
             ],
             mostRecentAction: Nullable<MembershipMostRecentAction>.value(MembershipMostRecentAction.canceledOn),
             mostRecentActionAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -3783,6 +3821,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
                     "logo_url": "logo_url",
                     "route": "route",
@@ -3881,6 +3920,7 @@ import WhopSDK
         )
         let expectedResponse = Membership(
             account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
                 logoUrl: Nullable<String>.value("logo_url"),
                 route: "route",
@@ -3986,6 +4026,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
                     "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "route": "shine-time-auto-detailing",
@@ -4007,7 +4048,7 @@ import WhopSDK
                     "user_id": "user_id"
                   },
                   "billing_period_days": 30,
-                  "cancel_at_period_end": true,
+                  "cancel_at_period_end": false,
                   "cancel_option": "too_expensive",
                   "canceled_at": "2026-01-01T12:00:00.000Z",
                   "cancellation_reason": "Too expensive",
@@ -4042,7 +4083,7 @@ import WhopSDK
                   },
                   "member_id": "mber_xxxxxxxxxxxxxx",
                   "metadata": {
-                    "key": "value"
+                    "seat": "1"
                   },
                   "most_recent_action": "canceled_on",
                   "most_recent_action_at": "2026-01-01T12:00:00.000Z",
@@ -4077,6 +4118,7 @@ import WhopSDK
         )
         let expectedResponse = Membership(
             account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
                 logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 route: "shine-time-auto-detailing",
@@ -4098,7 +4140,7 @@ import WhopSDK
                 userId: "user_id"
             )),
             billingPeriodDays: Nullable<Int>.value(30),
-            cancelAtPeriodEnd: true,
+            cancelAtPeriodEnd: false,
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             cancellationReason: Nullable<String>.value("Too expensive"),
@@ -4133,7 +4175,7 @@ import WhopSDK
             )),
             memberId: Nullable<String>.value("mber_xxxxxxxxxxxxxx"),
             metadata: [
-                "key": JSONValue.string("value")
+                "seat": JSONValue.string("1")
             ],
             mostRecentAction: Nullable<MembershipMostRecentAction>.value(MembershipMostRecentAction.canceledOn),
             mostRecentActionAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -4173,6 +4215,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
                     "logo_url": "logo_url",
                     "route": "route",
@@ -4271,6 +4314,7 @@ import WhopSDK
         )
         let expectedResponse = Membership(
             account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
                 logoUrl: Nullable<String>.value("logo_url"),
                 route: "route",
@@ -4376,6 +4420,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
                     "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "route": "shine-time-auto-detailing",
@@ -4397,7 +4442,7 @@ import WhopSDK
                     "user_id": "user_id"
                   },
                   "billing_period_days": 30,
-                  "cancel_at_period_end": true,
+                  "cancel_at_period_end": false,
                   "cancel_option": "too_expensive",
                   "canceled_at": "2026-01-01T12:00:00.000Z",
                   "cancellation_reason": "Too expensive",
@@ -4432,7 +4477,7 @@ import WhopSDK
                   },
                   "member_id": "mber_xxxxxxxxxxxxxx",
                   "metadata": {
-                    "key": "value"
+                    "seat": "1"
                   },
                   "most_recent_action": "canceled_on",
                   "most_recent_action_at": "2026-01-01T12:00:00.000Z",
@@ -4467,6 +4512,7 @@ import WhopSDK
         )
         let expectedResponse = Membership(
             account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
                 logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 route: "shine-time-auto-detailing",
@@ -4488,7 +4534,7 @@ import WhopSDK
                 userId: "user_id"
             )),
             billingPeriodDays: Nullable<Int>.value(30),
-            cancelAtPeriodEnd: true,
+            cancelAtPeriodEnd: false,
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             cancellationReason: Nullable<String>.value("Too expensive"),
@@ -4523,7 +4569,7 @@ import WhopSDK
             )),
             memberId: Nullable<String>.value("mber_xxxxxxxxxxxxxx"),
             metadata: [
-                "key": JSONValue.string("value")
+                "seat": JSONValue.string("1")
             ],
             mostRecentAction: Nullable<MembershipMostRecentAction>.value(MembershipMostRecentAction.canceledOn),
             mostRecentActionAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -4562,6 +4608,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
                     "logo_url": "logo_url",
                     "route": "route",
@@ -4660,6 +4707,7 @@ import WhopSDK
         )
         let expectedResponse = Membership(
             account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
                 logoUrl: Nullable<String>.value("logo_url"),
                 route: "route",
@@ -4764,6 +4812,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
                     "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "route": "shine-time-auto-detailing",
@@ -4785,7 +4834,7 @@ import WhopSDK
                     "user_id": "user_id"
                   },
                   "billing_period_days": 30,
-                  "cancel_at_period_end": true,
+                  "cancel_at_period_end": false,
                   "cancel_option": "too_expensive",
                   "canceled_at": "2026-01-01T12:00:00.000Z",
                   "cancellation_reason": "Too expensive",
@@ -4820,7 +4869,7 @@ import WhopSDK
                   },
                   "member_id": "mber_xxxxxxxxxxxxxx",
                   "metadata": {
-                    "key": "value"
+                    "seat": "1"
                   },
                   "most_recent_action": "canceled_on",
                   "most_recent_action_at": "2026-01-01T12:00:00.000Z",
@@ -4855,6 +4904,7 @@ import WhopSDK
         )
         let expectedResponse = Membership(
             account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
                 logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 route: "shine-time-auto-detailing",
@@ -4876,7 +4926,7 @@ import WhopSDK
                 userId: "user_id"
             )),
             billingPeriodDays: Nullable<Int>.value(30),
-            cancelAtPeriodEnd: true,
+            cancelAtPeriodEnd: false,
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             cancellationReason: Nullable<String>.value("Too expensive"),
@@ -4911,7 +4961,7 @@ import WhopSDK
             )),
             memberId: Nullable<String>.value("mber_xxxxxxxxxxxxxx"),
             metadata: [
-                "key": JSONValue.string("value")
+                "seat": JSONValue.string("1")
             ],
             mostRecentAction: Nullable<MembershipMostRecentAction>.value(MembershipMostRecentAction.canceledOn),
             mostRecentActionAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -4950,6 +5000,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
                     "logo_url": "logo_url",
                     "route": "route",
@@ -5048,6 +5099,7 @@ import WhopSDK
         )
         let expectedResponse = Membership(
             account: StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
                 logoUrl: Nullable<String>.value("logo_url"),
                 route: "route",

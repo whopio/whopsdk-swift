@@ -1,7 +1,7 @@
 import Foundation
 
 public struct AdGroupGeoLocationsBody: Codable, Hashable, Sendable {
-    /// Cities, keyed by the location taxonomy.
+    /// Cities, each keyed by its US state or country and its name.
     public let cities: [AdGroupGeoLocationsBodyCitiesItem]?
     /// Countries, as ISO 3166-1 alpha-2 codes such as `US`.
     public let countries: [String]?

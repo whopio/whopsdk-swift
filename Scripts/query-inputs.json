@@ -70,6 +70,11 @@
     "type": "[RetrieveFinancialReportsRequestLineTypesItem]"
   },
   {
+    "path": "Sources/Resources/Invoices/InvoicesClient.swift",
+    "field": "statuses",
+    "type": "[ListInvoicesRequestStatusesItem]"
+  },
+  {
     "path": "Sources/Resources/Members/MembersClient.swift",
     "field": "most_recent_actions",
     "type": "[ListMembersRequestMostRecentActionsItem]"
@@ -160,6 +165,11 @@
     "type": "[ListProductsRequestBillingTypesItem]"
   },
   {
+    "path": "Sources/Resources/RecommendedActions/RecommendedActionsClient.swift",
+    "field": "statuses",
+    "type": "[ListRecommendedActionsRequestStatusesItem]"
+  },
+  {
     "path": "Sources/Resources/ResolutionCenterCases/ResolutionCenterCasesClient.swift",
     "field": "status",
     "type": "[ListResolutionCenterCasesRequestStatusItem]"
@@ -173,6 +183,11 @@
     "path": "Sources/Resources/ResolutionCenterCases/ResolutionCenterCasesClient.swift",
     "field": "outcome",
     "type": "[ListResolutionCenterCasesRequestOutcomeItem]"
+  },
+  {
+    "path": "Sources/Resources/ResolutionCenterCases/ResolutionCenterCasesClient.swift",
+    "field": "payment_methods",
+    "type": "[ListResolutionCenterCasesRequestPaymentMethodsItem]"
   },
   {
     "path": "Sources/Resources/ResolutionCenterCases/ResolutionCenterCasesClient.swift",
@@ -193,6 +208,11 @@
     "path": "Sources/Resources/ResolutionCenterCases/ResolutionCenterCasesClient.swift",
     "field": "outcome",
     "type": "[SummaryResolutionCenterCasesRequestOutcomeItem]"
+  },
+  {
+    "path": "Sources/Resources/ResolutionCenterCases/ResolutionCenterCasesClient.swift",
+    "field": "payment_methods",
+    "type": "[SummaryResolutionCenterCasesRequestPaymentMethodsItem]"
   },
   {
     "path": "Sources/Resources/Search/SearchClient.swift",

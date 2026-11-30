@@ -13,7 +13,7 @@ import WhopSDK
                     {
                       "account": {
                         "id": "biz_xxxxxxxxxxxxxx",
-                        "title": "Acme Bookkeeping"
+                        "title": "Shine Time Auto Detailing"
                       },
                       "adaptive_pricing_enabled": true,
                       "allow_multiple_quantity": false,
@@ -82,6 +82,7 @@ import WhopSDK
                         "title": "Ceramic Coating Package"
                       },
                       "purchase_url": "https://whop.com/checkout/plan_xxxxxxxxxxxxxx",
+                      "redirect_url": "redirect_url",
                       "release_method": "buy_now",
                       "renewal_price": 59,
                       "sku": "CERAMIC-COATING-S-BLUE",
@@ -117,7 +118,7 @@ import WhopSDK
                 VariantListItem(
                     account: Nullable<AccountSummary>.value(AccountSummary(
                         id: "biz_xxxxxxxxxxxxxx",
-                        title: "Acme Bookkeeping"
+                        title: "Shine Time Auto Detailing"
                     )),
                     adaptivePricingEnabled: true,
                     allowMultipleQuantity: false,
@@ -186,6 +187,7 @@ import WhopSDK
                         "title": JSONValue.string("Ceramic Coating Package")
                     ]),
                     purchaseUrl: "https://whop.com/checkout/plan_xxxxxxxxxxxxxx",
+                    redirectUrl: Nullable<String>.value("redirect_url"),
                     releaseMethod: VariantListItemReleaseMethod.buyNow,
                     renewalPrice: 59,
                     sku: Nullable<String>.value("CERAMIC-COATING-S-BLUE"),
@@ -221,6 +223,7 @@ import WhopSDK
             productIds: [
                 "prod_xxxxxxxxxxxxxx"
             ],
+            sku: "TEE-LARGE-BLUE",
             presentmentCurrency: .value("auto"),
             ipAddress: .value("203.0.113.7"),
             presentmentCountry: .value("JP"),
@@ -315,6 +318,7 @@ import WhopSDK
                         }
                       },
                       "purchase_url": "purchase_url",
+                      "redirect_url": "redirect_url",
                       "release_method": "buy_now",
                       "renewal_price": 1.1,
                       "sku": "sku",
@@ -408,6 +412,7 @@ import WhopSDK
                         }
                       },
                       "purchase_url": "purchase_url",
+                      "redirect_url": "redirect_url",
                       "release_method": "buy_now",
                       "renewal_price": 1.1,
                       "sku": "sku",
@@ -531,6 +536,7 @@ import WhopSDK
                         )
                     ]),
                     purchaseUrl: "purchase_url",
+                    redirectUrl: Nullable<String>.value("redirect_url"),
                     releaseMethod: VariantListItemReleaseMethod.buyNow,
                     renewalPrice: 1.1,
                     sku: Nullable<String>.value("sku"),
@@ -636,6 +642,7 @@ import WhopSDK
                         )
                     ]),
                     purchaseUrl: "purchase_url",
+                    redirectUrl: Nullable<String>.value("redirect_url"),
                     releaseMethod: VariantListItemReleaseMethod.buyNow,
                     renewalPrice: 1.1,
                     sku: Nullable<String>.value("sku"),
@@ -670,7 +677,7 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "adaptive_pricing_enabled": true,
                   "allow_multiple_quantity": false,
@@ -750,6 +757,7 @@ import WhopSDK
                     "title": "Ceramic Coating Package"
                   },
                   "purchase_url": "https://whop.com/checkout/plan_xxxxxxxxxxxxxx",
+                  "redirect_url": "redirect_url",
                   "release_method": "buy_now",
                   "renewal_price": 59,
                   "sku": "WASH-CLUB-TEE-LARGE-BLUE",
@@ -762,6 +770,7 @@ import WhopSDK
                   "title": "Unlimited Wash Club",
                   "trial_period_days": 7,
                   "unlimited_stock": false,
+                  "unpaid_invoice_count": 0,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "visibility": "visible"
                 }
@@ -776,7 +785,7 @@ import WhopSDK
         let expectedResponse = Variant(
             account: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             adaptivePricingEnabled: true,
             allowMultipleQuantity: false,
@@ -856,6 +865,7 @@ import WhopSDK
                 "title": JSONValue.string("Ceramic Coating Package")
             ]),
             purchaseUrl: "https://whop.com/checkout/plan_xxxxxxxxxxxxxx",
+            redirectUrl: Nullable<String>.value("redirect_url"),
             releaseMethod: VariantReleaseMethod.buyNow,
             renewalPrice: 59,
             sku: Nullable<String>.value("WASH-CLUB-TEE-LARGE-BLUE"),
@@ -868,6 +878,7 @@ import WhopSDK
             title: Nullable<String>.value("Unlimited Wash Club"),
             trialPeriodDays: Nullable<Double>.value(7),
             unlimitedStock: false,
+            unpaidInvoiceCount: Nullable<Int>.value(0),
             updatedAt: "2026-01-01T12:00:00.000Z",
             visibility: VariantVisibility.visible
         )
@@ -975,6 +986,7 @@ import WhopSDK
                     }
                   },
                   "purchase_url": "purchase_url",
+                  "redirect_url": "redirect_url",
                   "release_method": "buy_now",
                   "renewal_price": 1.1,
                   "sku": "sku",
@@ -987,6 +999,7 @@ import WhopSDK
                   "title": "title",
                   "trial_period_days": 1.1,
                   "unlimited_stock": true,
+                  "unpaid_invoice_count": 1,
                   "updated_at": "updated_at",
                   "visibility": "visible"
                 }
@@ -1102,6 +1115,7 @@ import WhopSDK
                 )
             ]),
             purchaseUrl: "purchase_url",
+            redirectUrl: Nullable<String>.value("redirect_url"),
             releaseMethod: VariantReleaseMethod.buyNow,
             renewalPrice: 1.1,
             sku: Nullable<String>.value("sku"),
@@ -1114,6 +1128,7 @@ import WhopSDK
             title: Nullable<String>.value("title"),
             trialPeriodDays: Nullable<Double>.value(1.1),
             unlimitedStock: true,
+            unpaidInvoiceCount: Nullable<Int>.value(1),
             updatedAt: "updated_at",
             visibility: VariantVisibility.visible
         )
@@ -1132,7 +1147,7 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "adaptive_pricing_enabled": true,
                   "allow_multiple_quantity": false,
@@ -1212,6 +1227,7 @@ import WhopSDK
                     "title": "Ceramic Coating Package"
                   },
                   "purchase_url": "https://whop.com/checkout/plan_xxxxxxxxxxxxxx",
+                  "redirect_url": "redirect_url",
                   "release_method": "buy_now",
                   "renewal_price": 59,
                   "sku": "WASH-CLUB-TEE-LARGE-BLUE",
@@ -1224,6 +1240,7 @@ import WhopSDK
                   "title": "Unlimited Wash Club",
                   "trial_period_days": 7,
                   "unlimited_stock": false,
+                  "unpaid_invoice_count": 0,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "visibility": "visible"
                 }
@@ -1238,7 +1255,7 @@ import WhopSDK
         let expectedResponse = Variant(
             account: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             adaptivePricingEnabled: true,
             allowMultipleQuantity: false,
@@ -1318,6 +1335,7 @@ import WhopSDK
                 "title": JSONValue.string("Ceramic Coating Package")
             ]),
             purchaseUrl: "https://whop.com/checkout/plan_xxxxxxxxxxxxxx",
+            redirectUrl: Nullable<String>.value("redirect_url"),
             releaseMethod: VariantReleaseMethod.buyNow,
             renewalPrice: 59,
             sku: Nullable<String>.value("WASH-CLUB-TEE-LARGE-BLUE"),
@@ -1330,6 +1348,7 @@ import WhopSDK
             title: Nullable<String>.value("Unlimited Wash Club"),
             trialPeriodDays: Nullable<Double>.value(7),
             unlimitedStock: false,
+            unpaidInvoiceCount: Nullable<Int>.value(0),
             updatedAt: "2026-01-01T12:00:00.000Z",
             visibility: VariantVisibility.visible
         )
@@ -1440,6 +1459,7 @@ import WhopSDK
                     }
                   },
                   "purchase_url": "purchase_url",
+                  "redirect_url": "redirect_url",
                   "release_method": "buy_now",
                   "renewal_price": 1.1,
                   "sku": "sku",
@@ -1452,6 +1472,7 @@ import WhopSDK
                   "title": "title",
                   "trial_period_days": 1.1,
                   "unlimited_stock": true,
+                  "unpaid_invoice_count": 1,
                   "updated_at": "updated_at",
                   "visibility": "visible"
                 }
@@ -1567,6 +1588,7 @@ import WhopSDK
                 )
             ]),
             purchaseUrl: "purchase_url",
+            redirectUrl: Nullable<String>.value("redirect_url"),
             releaseMethod: VariantReleaseMethod.buyNow,
             renewalPrice: 1.1,
             sku: Nullable<String>.value("sku"),
@@ -1579,6 +1601,7 @@ import WhopSDK
             title: Nullable<String>.value("title"),
             trialPeriodDays: Nullable<Double>.value(1.1),
             unlimitedStock: true,
+            unpaidInvoiceCount: Nullable<Int>.value(1),
             updatedAt: "updated_at",
             visibility: VariantVisibility.visible
         )
@@ -1653,7 +1676,7 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "adaptive_pricing_enabled": true,
                   "allow_multiple_quantity": false,
@@ -1733,6 +1756,7 @@ import WhopSDK
                     "title": "Ceramic Coating Package"
                   },
                   "purchase_url": "https://whop.com/checkout/plan_xxxxxxxxxxxxxx",
+                  "redirect_url": "redirect_url",
                   "release_method": "buy_now",
                   "renewal_price": 59,
                   "sku": "WASH-CLUB-TEE-LARGE-BLUE",
@@ -1745,6 +1769,7 @@ import WhopSDK
                   "title": "Unlimited Wash Club",
                   "trial_period_days": 7,
                   "unlimited_stock": false,
+                  "unpaid_invoice_count": 0,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "visibility": "visible"
                 }
@@ -1759,7 +1784,7 @@ import WhopSDK
         let expectedResponse = Variant(
             account: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             adaptivePricingEnabled: true,
             allowMultipleQuantity: false,
@@ -1839,6 +1864,7 @@ import WhopSDK
                 "title": JSONValue.string("Ceramic Coating Package")
             ]),
             purchaseUrl: "https://whop.com/checkout/plan_xxxxxxxxxxxxxx",
+            redirectUrl: Nullable<String>.value("redirect_url"),
             releaseMethod: VariantReleaseMethod.buyNow,
             renewalPrice: 59,
             sku: Nullable<String>.value("WASH-CLUB-TEE-LARGE-BLUE"),
@@ -1851,6 +1877,7 @@ import WhopSDK
             title: Nullable<String>.value("Unlimited Wash Club"),
             trialPeriodDays: Nullable<Double>.value(7),
             unlimitedStock: false,
+            unpaidInvoiceCount: Nullable<Int>.value(0),
             updatedAt: "2026-01-01T12:00:00.000Z",
             visibility: VariantVisibility.visible
         )
@@ -1959,6 +1986,7 @@ import WhopSDK
                     }
                   },
                   "purchase_url": "purchase_url",
+                  "redirect_url": "redirect_url",
                   "release_method": "buy_now",
                   "renewal_price": 1.1,
                   "sku": "sku",
@@ -1971,6 +1999,7 @@ import WhopSDK
                   "title": "title",
                   "trial_period_days": 1.1,
                   "unlimited_stock": true,
+                  "unpaid_invoice_count": 1,
                   "updated_at": "updated_at",
                   "visibility": "visible"
                 }
@@ -2086,6 +2115,7 @@ import WhopSDK
                 )
             ]),
             purchaseUrl: "purchase_url",
+            redirectUrl: Nullable<String>.value("redirect_url"),
             releaseMethod: VariantReleaseMethod.buyNow,
             renewalPrice: 1.1,
             sku: Nullable<String>.value("sku"),
@@ -2098,6 +2128,7 @@ import WhopSDK
             title: Nullable<String>.value("title"),
             trialPeriodDays: Nullable<Double>.value(1.1),
             unlimitedStock: true,
+            unpaidInvoiceCount: Nullable<Int>.value(1),
             updatedAt: "updated_at",
             visibility: VariantVisibility.visible
         )

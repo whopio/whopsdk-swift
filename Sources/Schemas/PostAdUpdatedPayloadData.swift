@@ -5,9 +5,11 @@ public struct PostAdUpdatedPayloadData: Codable, Hashable, Sendable {
     public let adCampaign: AdEntityReference
     /// The ad group this ad belongs to.
     public let adGroup: AdEntityReference
+    /// When the ad can next be appealed, as an ISO 8601 timestamp. `null` when it can be appealed now.
+    public let appealAvailableAt: Nullable<String>
     /// The call-to-action button shown on the ad.
     public let callToAction: Nullable<PostAdUpdatedPayloadDataCallToAction>
-    /// Whop's content review of this ad: whether it has finished, which ad networks it is recommended for, and the content rules it breaks.
+    /// Whop's content review of this ad: whether it has finished and the content rules it breaks.
     public let contentReview: AdContentReview
     /// When the ad was created, as an ISO 8601 timestamp.
     public let createdAt: String
@@ -36,6 +38,7 @@ public struct PostAdUpdatedPayloadData: Codable, Hashable, Sendable {
     public init(
         adCampaign: AdEntityReference,
         adGroup: AdEntityReference,
+        appealAvailableAt: Nullable<String>,
         callToAction: Nullable<PostAdUpdatedPayloadDataCallToAction>,
         contentReview: AdContentReview,
         createdAt: String,
@@ -55,6 +58,7 @@ public struct PostAdUpdatedPayloadData: Codable, Hashable, Sendable {
     ) {
         self.adCampaign = adCampaign
         self.adGroup = adGroup
+        self.appealAvailableAt = appealAvailableAt
         self.callToAction = callToAction
         self.contentReview = contentReview
         self.createdAt = createdAt
@@ -77,6 +81,7 @@ public struct PostAdUpdatedPayloadData: Codable, Hashable, Sendable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.adCampaign = try container.decode(AdEntityReference.self, forKey: .adCampaign)
         self.adGroup = try container.decode(AdEntityReference.self, forKey: .adGroup)
+        self.appealAvailableAt = try container.decode(Nullable<String>.self, forKey: .appealAvailableAt)
         self.callToAction = try container.decode(Nullable<PostAdUpdatedPayloadDataCallToAction>.self, forKey: .callToAction)
         self.contentReview = try container.decode(AdContentReview.self, forKey: .contentReview)
         self.createdAt = try container.decode(String.self, forKey: .createdAt)
@@ -100,6 +105,7 @@ public struct PostAdUpdatedPayloadData: Codable, Hashable, Sendable {
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.adCampaign, forKey: .adCampaign)
         try container.encode(self.adGroup, forKey: .adGroup)
+        try container.encode(self.appealAvailableAt, forKey: .appealAvailableAt)
         try container.encode(self.callToAction, forKey: .callToAction)
         try container.encode(self.contentReview, forKey: .contentReview)
         try container.encode(self.createdAt, forKey: .createdAt)
@@ -121,6 +127,7 @@ public struct PostAdUpdatedPayloadData: Codable, Hashable, Sendable {
     enum CodingKeys: String, CodingKey, CaseIterable {
         case adCampaign = "ad_campaign"
         case adGroup = "ad_group"
+        case appealAvailableAt = "appeal_available_at"
         case callToAction = "call_to_action"
         case contentReview = "content_review"
         case createdAt = "created_at"

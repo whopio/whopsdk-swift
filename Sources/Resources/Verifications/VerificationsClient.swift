@@ -123,7 +123,7 @@ public final class VerificationsClient: Sendable {
         )
     }
 
-    /// Updates editable profile details or submits answers for items returned in `requested_information`. On a business verification still collecting details, company details, `documents`, and `owners` also go to the verification provider; call Create Verification again to send the business for review once everything is in. Under review, `registration_number`, `incorporation_date`, `place_of_incorporation`, and `documents` are refused. While the review waits on owners, owners can still be added, changed, or removed with `remove`; otherwise only an owner's missing documents can still be sent. Once a verification is `approved` its profile details are locked and can no longer be edited.
+    /// Updates profile details or submits answers for items returned in `requested_information`. Approved verifications from a supported provider can update names, birth date, phone, country, address, business name, business structure, and tax IDs. The verification returns to review without creating a new verification. Owners, documents, and registration details remain locked after approval. Business verifications can update details, `documents`, and `owners` while still collecting information. Call Create Verification again after completing the details to send the business for review. During review, `registration_number`, `incorporation_date`, `place_of_incorporation`, and `documents` are refused. Owners can still be added, changed, or removed while the review waits on them. Otherwise, only missing owner documents can be sent.
     ///
     /// ```swift
     /// import Foundation
@@ -157,6 +157,39 @@ public final class VerificationsClient: Sendable {
             body: request,
             requestOptions: requestOptions,
             responseType: UpdateVerificationsResponse.self
+        )
+    }
+
+    /// Generates a short-lived link to download one image that a person sent for an individual verification. Ask for `front`, `back`, or `selfie`. The link always downloads the document that passed the check, whatever its type.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import WhopSDK
+    ///
+    /// private func main() async throws {
+    ///     let client = Whop(
+    ///         baseURL: "https://api.whop.com/api/v1",
+    ///         token: "<token>"
+    ///     )
+    ///
+    ///     _ = try await client.verifications.generateDocumentUrl(
+    ///         id: "id",
+    ///         request: .init(document: .front)
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter id: Verification profile ID, prefixed `idpf_`.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func generateDocumentUrl(id: String, request: Requests.GenerateDocumentUrlVerificationsRequest, requestOptions: RequestOptions? = nil) async throws -> GenerateDocumentUrlVerificationsResponse {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/verifications/\(id)/generate_document_url",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: GenerateDocumentUrlVerificationsResponse.self
         )
     }
 }

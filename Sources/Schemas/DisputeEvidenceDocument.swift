@@ -24,6 +24,8 @@ public struct DisputeEvidenceDocument: Codable, Hashable, Sendable {
     public let multipartUploadUrls: Nullable<[FileMultipartUrl]>?
     /// The type of this object, always `file`.
     public let object: String
+    /// URL to the optimized file. `null` when no optimized version is available.
+    public let optimizedUrl: Nullable<String>
     /// Whether moderation removed the file. When `true`, `url` serves a replacement image. `filename`, `size` and `content_type` still describe the original file.
     public let removedByModeration: Bool
     /// The file size in bytes. `null` until the upload has finished.
@@ -58,6 +60,7 @@ public struct DisputeEvidenceDocument: Codable, Hashable, Sendable {
         multipartUploadId: Nullable<String>? = nil,
         multipartUploadUrls: Nullable<[FileMultipartUrl]>? = nil,
         object: String,
+        optimizedUrl: Nullable<String>,
         removedByModeration: Bool,
         size: Nullable<Int>,
         uploadHeaders: [String: JSONValue]? = nil,
@@ -81,6 +84,7 @@ public struct DisputeEvidenceDocument: Codable, Hashable, Sendable {
         self.multipartUploadId = multipartUploadId
         self.multipartUploadUrls = multipartUploadUrls
         self.object = object
+        self.optimizedUrl = optimizedUrl
         self.removedByModeration = removedByModeration
         self.size = size
         self.uploadHeaders = uploadHeaders
@@ -107,6 +111,7 @@ public struct DisputeEvidenceDocument: Codable, Hashable, Sendable {
         self.multipartUploadId = try container.decodeNullableIfPresent(String.self, forKey: .multipartUploadId)
         self.multipartUploadUrls = try container.decodeNullableIfPresent([FileMultipartUrl].self, forKey: .multipartUploadUrls)
         self.object = try container.decode(String.self, forKey: .object)
+        self.optimizedUrl = try container.decode(Nullable<String>.self, forKey: .optimizedUrl)
         self.removedByModeration = try container.decode(Bool.self, forKey: .removedByModeration)
         self.size = try container.decode(Nullable<Int>.self, forKey: .size)
         self.uploadHeaders = try container.decodeIfPresent([String: JSONValue].self, forKey: .uploadHeaders)
@@ -134,6 +139,7 @@ public struct DisputeEvidenceDocument: Codable, Hashable, Sendable {
         try container.encodeNullableIfPresent(self.multipartUploadId, forKey: .multipartUploadId)
         try container.encodeNullableIfPresent(self.multipartUploadUrls, forKey: .multipartUploadUrls)
         try container.encode(self.object, forKey: .object)
+        try container.encode(self.optimizedUrl, forKey: .optimizedUrl)
         try container.encode(self.removedByModeration, forKey: .removedByModeration)
         try container.encode(self.size, forKey: .size)
         try container.encodeIfPresent(self.uploadHeaders, forKey: .uploadHeaders)
@@ -159,6 +165,7 @@ public struct DisputeEvidenceDocument: Codable, Hashable, Sendable {
         case multipartUploadId = "multipart_upload_id"
         case multipartUploadUrls = "multipart_upload_urls"
         case object
+        case optimizedUrl = "optimized_url"
         case removedByModeration = "removed_by_moderation"
         case size
         case uploadHeaders = "upload_headers"

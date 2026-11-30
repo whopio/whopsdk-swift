@@ -19,7 +19,9 @@ public final class WaitlistEntriesClient: Sendable {
     ///         token: "<token>"
     ///     )
     ///
-    ///     _ = try await client.waitlistEntries.list()
+    ///     _ = try await client.waitlistEntries.list(productIds: [
+    ///         "prod_xxxxxxxxxxxxx"
+    ///     ])
     /// }
     ///
     /// try await main()
@@ -29,9 +31,11 @@ public final class WaitlistEntriesClient: Sendable {
     /// - Parameter after: Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     /// - Parameter last: Number of results to return from the end of the range.
     /// - Parameter before: Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    /// - Parameter includeTotalCount: Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
     /// - Parameter variantId: Only return signups for this variant, prefixed `plan_`.
     /// - Parameter accountId: Only return signups submitted to this seller account, prefixed `biz_`.
     /// - Parameter productId: Only return signups for variants on this product, prefixed `prod_`.
+    /// - Parameter productIds: Only return signups for variants on any of these products, prefixed `prod_`. Unknown IDs match nothing.
     /// - Parameter buyerAccountId: List the signups submitted on behalf of this account, prefixed `biz_`, instead of your own and seller signups. Requires `waitlist_entry:read` on the account. The other filters still apply.
     /// - Parameter status: Only return signups in this state. Canceled signups are returned only when `status` is `canceled`.
     /// - Parameter query: Search signups by the user's name or username, or the name of the account they were submitted on behalf of. An account ID, prefixed `biz_`, matches signups submitted on behalf of that account, and a user ID, prefixed `user_`, or an exact email address matches that user's signups.
@@ -40,7 +44,7 @@ public final class WaitlistEntriesClient: Sendable {
     /// - Parameter order: The field to sort results by. Defaults to `created_at`.
     /// - Parameter direction: The sort direction for results. Defaults to descending.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func list(first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, variantId: String? = nil, accountId: String? = nil, productId: String? = nil, buyerAccountId: String? = nil, status: ListWaitlistEntriesRequestStatus? = nil, query: String? = nil, createdBefore: String? = nil, createdAfter: String? = nil, order: ListWaitlistEntriesRequestOrder? = nil, direction: ListWaitlistEntriesRequestDirection? = nil, requestOptions: RequestOptions? = nil) async throws -> ListWaitlistEntriesResponse {
+    public func list(first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, includeTotalCount: Bool? = nil, variantId: String? = nil, accountId: String? = nil, productId: String? = nil, productIds: [String]? = nil, buyerAccountId: String? = nil, status: ListWaitlistEntriesRequestStatus? = nil, query: String? = nil, createdBefore: Date? = nil, createdAfter: Date? = nil, order: ListWaitlistEntriesRequestOrder? = nil, direction: ListWaitlistEntriesRequestDirection? = nil, requestOptions: RequestOptions? = nil) async throws -> ListWaitlistEntriesResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/waitlist_entries",
@@ -49,14 +53,16 @@ public final class WaitlistEntriesClient: Sendable {
                 "after": after.map { .string($0) }, 
                 "last": last.map { .int($0) }, 
                 "before": before.map { .string($0) }, 
+                "include_total_count": includeTotalCount.map { .bool($0) }, 
                 "variant_id": variantId.map { .string($0) }, 
                 "account_id": accountId.map { .string($0) }, 
                 "product_id": productId.map { .string($0) }, 
+                "product_ids": productIds.map { .stringArray($0) }, 
                 "buyer_account_id": buyerAccountId.map { .string($0) }, 
                 "status": status.map { .string($0.rawValue) }, 
                 "query": query.map { .string($0) }, 
-                "created_before": createdBefore.map { .string($0) }, 
-                "created_after": createdAfter.map { .string($0) }, 
+                "created_before": createdBefore.map { .date($0) }, 
+                "created_after": createdAfter.map { .date($0) }, 
                 "order": order.map { .string($0.rawValue) }, 
                 "direction": direction.map { .string($0.rawValue) }
             ],

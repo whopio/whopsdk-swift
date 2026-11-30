@@ -82,7 +82,7 @@ public final class AdCampaignsClient: Sendable {
     ///     )
     ///
     ///     _ = try await client.adCampaigns.create(request: .init(
-    ///         objective: .traffic,
+    ///         objective: .awareness,
     ///         title: "Now hiring mobile detailers — Austin"
     ///     ))
     /// }
@@ -202,7 +202,7 @@ public final class AdCampaignsClient: Sendable {
         )
     }
 
-    /// Attributes the whole campaign and its daily budget to the calling user as its runner. One runner holds a campaign at a time. Takes the runner's Whop session, or a user API key with `ad_campaign:update`. The caller also needs active advertiser-supplier program access. Everyone else gets a 404. Returns 403 until the caller has verified their identity and added a phone number and a social account. Returns 403 when the claim would take the daily budget the caller holds past the limit for their score. Returns 409 when another user holds the campaign. Changes nothing when the caller already holds it.
+    /// Attributes the whole campaign and its daily budget to the calling user as its runner. One runner holds a campaign at a time. Takes the runner's Whop session, or a user API key with `ad_campaign:update`. The caller also needs active advertiser-supplier program access. Everyone else gets a 404. Returns 403 until the caller has verified their identity and added a phone number and a social account. Returns 409 when another user holds the campaign. Changes nothing when the caller already holds it. Returns 429 when the caller already claimed the campaign in the last hour: a runner can claim each campaign once an hour.
     ///
     /// ```swift
     /// import Foundation
@@ -231,7 +231,7 @@ public final class AdCampaignsClient: Sendable {
         )
     }
 
-    /// Creates copies of the campaign in `duplicating` status and returns them; each copy transitions to `draft` once duplication completes. Poll each returned campaign until it leaves `duplicating` — a copy that could not be completed is deleted and returns 404.
+    /// Creates copies of the campaign in `duplicating` status and returns them. Each copy moves to `draft` when duplication completes. Poll each returned campaign until it leaves `duplicating`. A copy that could not be completed is deleted and returns 404. A campaign with a lifetime budget, or with an ad group on one, can't be duplicated.
     ///
     /// ```swift
     /// import Foundation

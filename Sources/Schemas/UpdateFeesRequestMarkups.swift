@@ -2,6 +2,8 @@ import Foundation
 
 /// Markups on this subaccount, set by the platform it is connected to.
 public struct UpdateFeesRequestMarkups: Codable, Hashable, Sendable {
+    /// Markups on card payments, keyed by acquiring region: `usa`, `eu`, `uk`, `ca`, or `au`. `null` clears a region's markup so it uses `payment_methods.card`.
+    public let cardRegions: [String: Nullable<UpdateFeesRequestMarkupsCardRegionsValue>]?
     /// The markup on card purchases settled by the subaccount. `null` clears the custom markup.
     public let cardSpend: Nullable<UpdateFeesRequestMarkupsCardSpend>?
     /// The new markup. Fields left out keep their current value. `null` clears the row so the markup returns to its default.
@@ -20,6 +22,7 @@ public struct UpdateFeesRequestMarkups: Codable, Hashable, Sendable {
     public let additionalProperties: [String: JSONValue]
 
     public init(
+        cardRegions: [String: Nullable<UpdateFeesRequestMarkupsCardRegionsValue>]? = nil,
         cardSpend: Nullable<UpdateFeesRequestMarkupsCardSpend>? = nil,
         cryptoSwaps: Nullable<UpdateFeesRequestMarkupsCryptoSwaps>? = nil,
         deposits: [String: Nullable<UpdateFeesRequestMarkupsDepositsValue>]? = nil,
@@ -29,6 +32,7 @@ public struct UpdateFeesRequestMarkups: Codable, Hashable, Sendable {
         transfers: Nullable<UpdateFeesRequestMarkupsTransfers>? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
+        self.cardRegions = cardRegions
         self.cardSpend = cardSpend
         self.cryptoSwaps = cryptoSwaps
         self.deposits = deposits
@@ -41,6 +45,7 @@ public struct UpdateFeesRequestMarkups: Codable, Hashable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.cardRegions = try container.decodeIfPresent([String: Nullable<UpdateFeesRequestMarkupsCardRegionsValue>].self, forKey: .cardRegions)
         self.cardSpend = try container.decodeNullableIfPresent(UpdateFeesRequestMarkupsCardSpend.self, forKey: .cardSpend)
         self.cryptoSwaps = try container.decodeNullableIfPresent(UpdateFeesRequestMarkupsCryptoSwaps.self, forKey: .cryptoSwaps)
         self.deposits = try container.decodeIfPresent([String: Nullable<UpdateFeesRequestMarkupsDepositsValue>].self, forKey: .deposits)
@@ -54,6 +59,7 @@ public struct UpdateFeesRequestMarkups: Codable, Hashable, Sendable {
     public func encode(to encoder: Encoder) throws -> Void {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
+        try container.encodeIfPresent(self.cardRegions, forKey: .cardRegions)
         try container.encodeNullableIfPresent(self.cardSpend, forKey: .cardSpend)
         try container.encodeNullableIfPresent(self.cryptoSwaps, forKey: .cryptoSwaps)
         try container.encodeIfPresent(self.deposits, forKey: .deposits)
@@ -65,6 +71,7 @@ public struct UpdateFeesRequestMarkups: Codable, Hashable, Sendable {
 
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
+        case cardRegions = "card_regions"
         case cardSpend = "card_spend"
         case cryptoSwaps = "crypto_swaps"
         case deposits

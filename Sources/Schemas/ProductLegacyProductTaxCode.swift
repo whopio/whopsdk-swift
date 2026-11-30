@@ -4,7 +4,7 @@ import Foundation
 public struct ProductLegacyProductTaxCode: Codable, Hashable, Sendable {
     /// The unique identifier for the product tax code.
     public let id: String
-    /// Human-readable name of this tax classification, such as 'Digital - SaaS'.
+    /// Human-readable name of this tax classification, such as 'Services'.
     public let name: String
     /// Broad product category this tax code covers, such as physical goods or digital services.
     public let productType: ProductTaxCodeProductTypes

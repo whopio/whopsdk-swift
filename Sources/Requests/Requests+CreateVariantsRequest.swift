@@ -22,7 +22,7 @@ extension Requests {
         public let checkoutStyling: Nullable<[String: JSONValue]>?
         /// The three-letter ISO currency code for the variant's pricing. Defaults to USD.
         public let currency: String?
-        /// An array of custom field definitions to collect from customers at checkout. Omitting this field clears existing custom fields.
+        /// An array of custom field definitions to collect from customers at checkout. On update, omitting this field leaves existing custom fields unchanged. Send an empty array to clear them.
         public let customFields: Nullable<[CreateVariantsRequestCustomFieldsItem]>?
         /// A text description of the variant displayed to customers on the product page.
         public let description: Nullable<String>?

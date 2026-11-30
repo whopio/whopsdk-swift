@@ -62,6 +62,8 @@ extension Requests {
         public let sepaDispute: UpdateFeesRequestSepaDispute?
         /// The fields of a fee the caller may change. Only the keys sent are replaced.
         public let sepaReturn: UpdateFeesRequestSepaReturn?
+        /// Changes how this account charges its subaccounts. Only an account without a parent account can set it. An account can change `inherit` to either other mode. It can change `subaccount_rates_collect_difference` to `subaccount_rates`. Whop must make other changes.
+        public let subaccountFeeMode: UpdateFeesRequestSubaccountFeeMode?
         /// The fields of a fee the caller may change. Only the keys sent are replaced.
         public let taxCalculation: UpdateFeesRequestTaxCalculation?
         /// The fields of a fee the caller may change. Only the keys sent are replaced.
@@ -104,6 +106,7 @@ extension Requests {
             revshare: UpdateFeesRequestRevshare? = nil,
             sepaDispute: UpdateFeesRequestSepaDispute? = nil,
             sepaReturn: UpdateFeesRequestSepaReturn? = nil,
+            subaccountFeeMode: UpdateFeesRequestSubaccountFeeMode? = nil,
             taxCalculation: UpdateFeesRequestTaxCalculation? = nil,
             taxService: UpdateFeesRequestTaxService? = nil,
             threeDs: UpdateFeesRequestThreeDs? = nil,
@@ -140,6 +143,7 @@ extension Requests {
             self.revshare = revshare
             self.sepaDispute = sepaDispute
             self.sepaReturn = sepaReturn
+            self.subaccountFeeMode = subaccountFeeMode
             self.taxCalculation = taxCalculation
             self.taxService = taxService
             self.threeDs = threeDs
@@ -179,6 +183,7 @@ extension Requests {
             self.revshare = try container.decodeIfPresent(UpdateFeesRequestRevshare.self, forKey: .revshare)
             self.sepaDispute = try container.decodeIfPresent(UpdateFeesRequestSepaDispute.self, forKey: .sepaDispute)
             self.sepaReturn = try container.decodeIfPresent(UpdateFeesRequestSepaReturn.self, forKey: .sepaReturn)
+            self.subaccountFeeMode = try container.decodeIfPresent(UpdateFeesRequestSubaccountFeeMode.self, forKey: .subaccountFeeMode)
             self.taxCalculation = try container.decodeIfPresent(UpdateFeesRequestTaxCalculation.self, forKey: .taxCalculation)
             self.taxService = try container.decodeIfPresent(UpdateFeesRequestTaxService.self, forKey: .taxService)
             self.threeDs = try container.decodeIfPresent(UpdateFeesRequestThreeDs.self, forKey: .threeDs)
@@ -219,6 +224,7 @@ extension Requests {
             try container.encodeIfPresent(self.revshare, forKey: .revshare)
             try container.encodeIfPresent(self.sepaDispute, forKey: .sepaDispute)
             try container.encodeIfPresent(self.sepaReturn, forKey: .sepaReturn)
+            try container.encodeIfPresent(self.subaccountFeeMode, forKey: .subaccountFeeMode)
             try container.encodeIfPresent(self.taxCalculation, forKey: .taxCalculation)
             try container.encodeIfPresent(self.taxService, forKey: .taxService)
             try container.encodeIfPresent(self.threeDs, forKey: .threeDs)
@@ -257,6 +263,7 @@ extension Requests {
             case revshare
             case sepaDispute = "sepa_dispute"
             case sepaReturn = "sepa_return"
+            case subaccountFeeMode = "subaccount_fee_mode"
             case taxCalculation = "tax_calculation"
             case taxService = "tax_service"
             case threeDs = "three_ds"

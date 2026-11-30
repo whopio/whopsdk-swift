@@ -1,8 +1,10 @@
 import Foundation
 
 public struct PaymentInstrument: Codable, Hashable, Sendable {
-    /// Card payments only: the card's network, last four, issuer identification number, expiry, and network transaction id.
+    /// Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, expiry, and network transaction id.
     public let card: Nullable<PaymentInstrumentCard>
+    /// Crypto payments only: the on-chain transaction that the buyer sent.
+    public let crypto: Nullable<PaymentInstrumentCrypto>
     /// Buyer-facing instrument name — "Visa •••• 4242" when the card surfaced, else the method's own name ("Klarna").
     public let displayName: String
     /// The standard icon set: square and card shapes, each in light and dark colorways.
@@ -16,6 +18,7 @@ public struct PaymentInstrument: Codable, Hashable, Sendable {
 
     public init(
         card: Nullable<PaymentInstrumentCard>,
+        crypto: Nullable<PaymentInstrumentCrypto>,
         displayName: String,
         icons: PaymentMethodIcons,
         installmentCount: Nullable<Double>,
@@ -23,6 +26,7 @@ public struct PaymentInstrument: Codable, Hashable, Sendable {
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.card = card
+        self.crypto = crypto
         self.displayName = displayName
         self.icons = icons
         self.installmentCount = installmentCount
@@ -33,6 +37,7 @@ public struct PaymentInstrument: Codable, Hashable, Sendable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.card = try container.decode(Nullable<PaymentInstrumentCard>.self, forKey: .card)
+        self.crypto = try container.decode(Nullable<PaymentInstrumentCrypto>.self, forKey: .crypto)
         self.displayName = try container.decode(String.self, forKey: .displayName)
         self.icons = try container.decode(PaymentMethodIcons.self, forKey: .icons)
         self.installmentCount = try container.decode(Nullable<Double>.self, forKey: .installmentCount)
@@ -44,6 +49,7 @@ public struct PaymentInstrument: Codable, Hashable, Sendable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.card, forKey: .card)
+        try container.encode(self.crypto, forKey: .crypto)
         try container.encode(self.displayName, forKey: .displayName)
         try container.encode(self.icons, forKey: .icons)
         try container.encode(self.installmentCount, forKey: .installmentCount)
@@ -53,6 +59,7 @@ public struct PaymentInstrument: Codable, Hashable, Sendable {
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
         case card
+        case crypto
         case displayName = "display_name"
         case icons
         case installmentCount = "installment_count"

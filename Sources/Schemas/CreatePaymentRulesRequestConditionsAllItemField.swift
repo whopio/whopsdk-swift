@@ -15,4 +15,6 @@ public enum CreatePaymentRulesRequestConditionsAllItemField: String, Codable, Ha
     case emailDomain = "email_domain"
     case ipAddress = "ip_address"
     case ipCountry = "ip_country"
+    case avsCheck = "avs_check"
+    case cvvCheck = "cvv_check"
 }

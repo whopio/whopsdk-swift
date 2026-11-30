@@ -26,7 +26,7 @@ import WhopSDK
         )
         let expectedResponse = ListPermissionsResponse(
             data: [
-                ListPermissionsResponseDataItem(
+                PermissionGrant(
                     action: PermissionAction.accessPassBasicExport,
                     granted: false
                 )
@@ -66,11 +66,11 @@ import WhopSDK
         )
         let expectedResponse = ListPermissionsResponse(
             data: [
-                ListPermissionsResponseDataItem(
+                PermissionGrant(
                     action: PermissionAction.accessPassBasicExport,
                     granted: true
                 ),
-                ListPermissionsResponseDataItem(
+                PermissionGrant(
                     action: PermissionAction.accessPassBasicExport,
                     granted: true
                 )

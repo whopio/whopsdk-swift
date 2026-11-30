@@ -11,7 +11,7 @@ import WhopSDK
                 {
                   "data": [
                     {
-                      "content": "In this lesson, we will cover the basics of technical analysis...",
+                      "content": "In this lesson, we will cover washing, decontamination, and paint preparation before ceramic coating.",
                       "created_at": "2023-12-01T05:00:00Z",
                       "days_from_course_start_until_unlock": 42,
                       "embed_id": "dQw4w9WgXcQ",
@@ -22,7 +22,7 @@ import WhopSDK
                       "thumbnail": {
                         "url": "https://media.whop.com/abc123/optimized.jpg"
                       },
-                      "title": "Understanding Candlestick Patterns",
+                      "title": "Preparing Paint for Ceramic Coating",
                       "visibility": "visible"
                     }
                   ],
@@ -44,7 +44,7 @@ import WhopSDK
         let expectedResponse = ListCourseLessonsResponse(
             data: [
                 CourseLessonListItem(
-                    content: Nullable<String>.value("In this lesson, we will cover the basics of technical analysis..."),
+                    content: Nullable<String>.value("In this lesson, we will cover washing, decontamination, and paint preparation before ceramic coating."),
                     createdAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
                     daysFromCourseStartUntilUnlock: Nullable<Int>.value(42),
                     embedId: Nullable<String>.value("dQw4w9WgXcQ"),
@@ -55,7 +55,7 @@ import WhopSDK
                     thumbnail: Nullable<CourseLessonListItemThumbnail>.value(CourseLessonListItemThumbnail(
                         url: Nullable<String>.value("https://media.whop.com/abc123/optimized.jpg")
                     )),
-                    title: "Understanding Candlestick Patterns",
+                    title: "Preparing Paint for Ceramic Coating",
                     visibility: LessonVisibilities.visible
                 )
             ],
@@ -211,7 +211,7 @@ import WhopSDK
                       "url": "https://media.whop.com/abc123/optimized.jpg"
                     }
                   ],
-                  "content": "In this lesson, we will cover the basics of technical analysis...",
+                  "content": "In this lesson, we will cover washing, decontamination, and paint preparation before ceramic coating.",
                   "created_at": "2023-12-01T05:00:00Z",
                   "days_from_course_start_until_unlock": 42,
                   "embed_id": "dQw4w9WgXcQ",
@@ -228,7 +228,7 @@ import WhopSDK
                   "thumbnail": {
                     "url": "https://media.whop.com/abc123/optimized.jpg"
                   },
-                  "title": "Understanding Candlestick Patterns",
+                  "title": "Preparing Paint for Ceramic Coating",
                   "video_asset": {
                     "asset_id": "asset_id",
                     "audio_only": true,
@@ -287,7 +287,7 @@ import WhopSDK
                     url: Nullable<String>.value("https://media.whop.com/abc123/optimized.jpg")
                 )
             ],
-            content: Nullable<String>.value("In this lesson, we will cover the basics of technical analysis..."),
+            content: Nullable<String>.value("In this lesson, we will cover washing, decontamination, and paint preparation before ceramic coating."),
             createdAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
             daysFromCourseStartUntilUnlock: Nullable<Int>.value(42),
             embedId: Nullable<String>.value("dQw4w9WgXcQ"),
@@ -304,7 +304,7 @@ import WhopSDK
             thumbnail: Nullable<CourseLessonThumbnail>.value(CourseLessonThumbnail(
                 url: Nullable<String>.value("https://media.whop.com/abc123/optimized.jpg")
             )),
-            title: "Understanding Candlestick Patterns",
+            title: "Preparing Paint for Ceramic Coating",
             videoAsset: Nullable<CourseLessonVideoAsset>.value(CourseLessonVideoAsset(
                 assetId: Nullable<String>.value("asset_id"),
                 audioOnly: true,
@@ -609,7 +609,7 @@ import WhopSDK
                       "url": "https://media.whop.com/abc123/optimized.jpg"
                     }
                   ],
-                  "content": "In this lesson, we will cover the basics of technical analysis...",
+                  "content": "In this lesson, we will cover washing, decontamination, and paint preparation before ceramic coating.",
                   "created_at": "2023-12-01T05:00:00Z",
                   "days_from_course_start_until_unlock": 42,
                   "embed_id": "dQw4w9WgXcQ",
@@ -626,7 +626,7 @@ import WhopSDK
                   "thumbnail": {
                     "url": "https://media.whop.com/abc123/optimized.jpg"
                   },
-                  "title": "Understanding Candlestick Patterns",
+                  "title": "Preparing Paint for Ceramic Coating",
                   "video_asset": {
                     "asset_id": "asset_id",
                     "audio_only": true,
@@ -685,7 +685,7 @@ import WhopSDK
                     url: Nullable<String>.value("https://media.whop.com/abc123/optimized.jpg")
                 )
             ],
-            content: Nullable<String>.value("In this lesson, we will cover the basics of technical analysis..."),
+            content: Nullable<String>.value("In this lesson, we will cover washing, decontamination, and paint preparation before ceramic coating."),
             createdAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
             daysFromCourseStartUntilUnlock: Nullable<Int>.value(42),
             embedId: Nullable<String>.value("dQw4w9WgXcQ"),
@@ -702,7 +702,7 @@ import WhopSDK
             thumbnail: Nullable<CourseLessonThumbnail>.value(CourseLessonThumbnail(
                 url: Nullable<String>.value("https://media.whop.com/abc123/optimized.jpg")
             )),
-            title: "Understanding Candlestick Patterns",
+            title: "Preparing Paint for Ceramic Coating",
             videoAsset: Nullable<CourseLessonVideoAsset>.value(CourseLessonVideoAsset(
                 assetId: Nullable<String>.value("asset_id"),
                 audioOnly: true,
@@ -1045,7 +1045,7 @@ import WhopSDK
                       "url": "https://media.whop.com/abc123/optimized.jpg"
                     }
                   ],
-                  "content": "In this lesson, we will cover the basics of technical analysis...",
+                  "content": "In this lesson, we will cover washing, decontamination, and paint preparation before ceramic coating.",
                   "created_at": "2023-12-01T05:00:00Z",
                   "days_from_course_start_until_unlock": 42,
                   "embed_id": "dQw4w9WgXcQ",
@@ -1062,7 +1062,7 @@ import WhopSDK
                   "thumbnail": {
                     "url": "https://media.whop.com/abc123/optimized.jpg"
                   },
-                  "title": "Understanding Candlestick Patterns",
+                  "title": "Preparing Paint for Ceramic Coating",
                   "video_asset": {
                     "asset_id": "asset_id",
                     "audio_only": true,
@@ -1121,7 +1121,7 @@ import WhopSDK
                     url: Nullable<String>.value("https://media.whop.com/abc123/optimized.jpg")
                 )
             ],
-            content: Nullable<String>.value("In this lesson, we will cover the basics of technical analysis..."),
+            content: Nullable<String>.value("In this lesson, we will cover washing, decontamination, and paint preparation before ceramic coating."),
             createdAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
             daysFromCourseStartUntilUnlock: Nullable<Int>.value(42),
             embedId: Nullable<String>.value("dQw4w9WgXcQ"),
@@ -1138,7 +1138,7 @@ import WhopSDK
             thumbnail: Nullable<CourseLessonThumbnail>.value(CourseLessonThumbnail(
                 url: Nullable<String>.value("https://media.whop.com/abc123/optimized.jpg")
             )),
-            title: "Understanding Candlestick Patterns",
+            title: "Preparing Paint for Ceramic Coating",
             videoAsset: Nullable<CourseLessonVideoAsset>.value(CourseLessonVideoAsset(
                 assetId: Nullable<String>.value("asset_id"),
                 audioOnly: true,
@@ -1499,7 +1499,7 @@ import WhopSDK
                   "id": "crsar_xxxxxxxxxxxx",
                   "lesson": {
                     "id": "lesn_xxxxxxxxxxxxx",
-                    "title": "Understanding Candlestick Patterns"
+                    "title": "Preparing Paint for Ceramic Coating"
                   },
                   "result_correct": 42,
                   "result_grade": 6.9,
@@ -1512,8 +1512,8 @@ import WhopSDK
                   "updated_at": "2023-12-01T05:00:00Z",
                   "user": {
                     "id": "user_xxxxxxxxxxxxx",
-                    "name": "John Doe",
-                    "username": "johndoe42"
+                    "name": "Marcus Webb",
+                    "username": "marcuswebb"
                   }
                 }
                 """#.utf8
@@ -1529,7 +1529,7 @@ import WhopSDK
             id: "crsar_xxxxxxxxxxxx",
             lesson: SubmitAssessmentCourseLessonsResponseLesson(
                 id: "lesn_xxxxxxxxxxxxx",
-                title: "Understanding Candlestick Patterns"
+                title: "Preparing Paint for Ceramic Coating"
             ),
             resultCorrect: 42,
             resultGrade: 6.9,
@@ -1542,8 +1542,8 @@ import WhopSDK
             updatedAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
             user: SubmitAssessmentCourseLessonsResponseUser(
                 id: "user_xxxxxxxxxxxxx",
-                name: Nullable<String>.value("John Doe"),
-                username: "johndoe42"
+                name: Nullable<String>.value("Marcus Webb"),
+                username: "marcuswebb"
             )
         )
         let response = try await client.courseLessons.submitAssessment(

@@ -2,6 +2,8 @@ import Foundation
 
 extension Requests {
     public struct CreateAdsRequest: Codable, Hashable, Sendable {
+        /// The account to create an inline `ad_group.ad_campaign` under. Defaults to the account-scoped key's own account.
+        public let accountId: String?
         /// An inline ad group to create (same shape as POST /ad_groups, including ad_campaign_id). Creates the ad group and the ad together. Provide this OR ad_group_id.
         public let adGroup: [String: JSONValue]?
         /// The existing ad group to create the ad in. Provide this OR ad_group, not both.
@@ -26,6 +28,7 @@ extension Requests {
         public let additionalProperties: [String: JSONValue]
 
         public init(
+            accountId: String? = nil,
             adGroup: [String: JSONValue]? = nil,
             adGroupId: String? = nil,
             callToAction: CreateAdsRequestCallToAction? = nil,
@@ -38,6 +41,7 @@ extension Requests {
             urlParameters: [String: JSONValue]? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
+            self.accountId = accountId
             self.adGroup = adGroup
             self.adGroupId = adGroupId
             self.callToAction = callToAction
@@ -53,6 +57,7 @@ extension Requests {
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.accountId = try container.decodeIfPresent(String.self, forKey: .accountId)
             self.adGroup = try container.decodeIfPresent([String: JSONValue].self, forKey: .adGroup)
             self.adGroupId = try container.decodeIfPresent(String.self, forKey: .adGroupId)
             self.callToAction = try container.decodeIfPresent(CreateAdsRequestCallToAction.self, forKey: .callToAction)
@@ -69,6 +74,7 @@ extension Requests {
         public func encode(to encoder: Encoder) throws -> Void {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try encoder.encodeAdditionalProperties(self.additionalProperties)
+            try container.encodeIfPresent(self.accountId, forKey: .accountId)
             try container.encodeIfPresent(self.adGroup, forKey: .adGroup)
             try container.encodeIfPresent(self.adGroupId, forKey: .adGroupId)
             try container.encodeIfPresent(self.callToAction, forKey: .callToAction)
@@ -83,6 +89,7 @@ extension Requests {
 
         /// Keys for encoding/decoding struct properties.
         enum CodingKeys: String, CodingKey, CaseIterable {
+            case accountId = "account_id"
             case adGroup = "ad_group"
             case adGroupId = "ad_group_id"
             case callToAction = "call_to_action"

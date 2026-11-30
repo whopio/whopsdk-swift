@@ -12,19 +12,23 @@ import WhopSDK
                   "data": [
                     {
                       "breakdowns": [
-                        "breakdowns"
+                        "revenue_line"
                       ],
                       "columns": [
                         {
-                          "key": "key",
-                          "name": "name",
+                          "available_on": [
+                            "industry_type"
+                          ],
+                          "default": true,
+                          "key": "revenue_line",
+                          "name": "Revenue line",
                           "type": "property"
                         }
                       ],
-                      "description": "description",
-                      "key": "key",
-                      "path": "path",
-                      "window_field": "window_field",
+                      "description": "Payments across all of Whop, by business type, industry type, product category, account country or customer country.",
+                      "key": "platform_trends",
+                      "path": "/api/v1/stats/reports/platform_trends",
+                      "window_field": "paid_at",
                       "window_kind": "range"
                     }
                   ]
@@ -41,19 +45,23 @@ import WhopSDK
             data: [
                 ListReportsResponseDataItem(
                     breakdowns: [
-                        "breakdowns"
+                        "revenue_line"
                     ],
                     columns: [
                         ListReportsResponseDataItemColumnsItem(
-                            key: "key",
-                            name: "name",
+                            availableOn: Optional([
+                                "industry_type"
+                            ]),
+                            default: Optional(true),
+                            key: "revenue_line",
+                            name: "Revenue line",
                             type: ListReportsResponseDataItemColumnsItemType.property
                         )
                     ],
-                    description: "description",
-                    key: "key",
-                    path: "path",
-                    windowField: Nullable<String>.value("window_field"),
+                    description: "Payments across all of Whop, by business type, industry type, product category, account country or customer country.",
+                    key: "platform_trends",
+                    path: "/api/v1/stats/reports/platform_trends",
+                    windowField: Nullable<String>.value("paid_at"),
                     windowKind: ListReportsResponseDataItemWindowKind.range
                 )
             ]
@@ -315,6 +323,382 @@ import WhopSDK
         try #require(response == expectedResponse)
     }
 
+    @Test func partnerRevenueLines1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "data": {
+                    "breakdown_by": "revenue_line",
+                    "columns": [
+                      {
+                        "key": "revenue_line",
+                        "name": "Revenue line",
+                        "type": "property"
+                      }
+                    ],
+                    "data_as_of": "2026-01-01T12:00:00.000Z",
+                    "report": "partner_revenue_lines",
+                    "reports": [
+                      {
+                        "rows": [
+                          {
+                            "commission": {
+                              "amount": "-1234.56",
+                              "currency": "usd",
+                              "decimals": 2,
+                              "display_decimals": 2
+                            },
+                            "income_source": {
+                              "id": "sales",
+                              "name": "Sales"
+                            },
+                            "paid": 1,
+                            "revenue_line": {
+                              "id": "payment_processing_percentage_fee",
+                              "name": "Payment processing percentage fee"
+                            }
+                          }
+                        ],
+                        "window": {
+                          "as_of": null,
+                          "from": "2026-01-01T12:00:00.000Z",
+                          "key": "2026-06-01..2026-06-30",
+                          "kind": "range",
+                          "time_zone": "Etc/UTC",
+                          "to": "2026-01-01T12:00:00.000Z"
+                        }
+                      }
+                    ]
+                  },
+                  "page_info": {
+                    "end_cursor": "end_cursor",
+                    "has_next_page": false,
+                    "has_previous_page": false,
+                    "start_cursor": "MQ"
+                  }
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = PartnerRevenueLinesReportsResponse(
+            data: PartnerRevenueLinesReportsResponseData(
+                breakdownBy: Nullable<String>.value("revenue_line"),
+                columns: [
+                    [
+                        "key": JSONValue.string("revenue_line"), 
+                        "name": JSONValue.string("Revenue line"), 
+                        "type": JSONValue.string("property")
+                    ]
+                ],
+                dataAsOf: "2026-01-01T12:00:00.000Z",
+                report: "partner_revenue_lines",
+                reports: [
+                    PartnerRevenueLinesReportsResponseDataReportsItem(
+                        rows: [
+                            PartnerRevenueLinesReportsResponseDataReportsItemRowsItem(
+                                commission: Optional(Nullable<Money>.value(Money(
+                                    amount: "-1234.56",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    displayDecimals: 2
+                                ))),
+                                incomeSource: Optional(Nullable<PartnerRevenueLinesReportsResponseDataReportsItemRowsItemIncomeSource>.value(PartnerRevenueLinesReportsResponseDataReportsItemRowsItemIncomeSource(
+                                    id: "sales",
+                                    name: "Sales"
+                                ))),
+                                paid: Optional(Nullable<Int>.value(1)),
+                                revenueLine: Optional(Nullable<PartnerRevenueLinesReportsResponseDataReportsItemRowsItemRevenueLine>.value(PartnerRevenueLinesReportsResponseDataReportsItemRowsItemRevenueLine(
+                                    id: "payment_processing_percentage_fee",
+                                    name: "Payment processing percentage fee"
+                                )))
+                            )
+                        ],
+                        window: [
+                            "as_of": JSONValue.value, 
+                            "from": JSONValue.string("2026-01-01T12:00:00.000Z"), 
+                            "key": JSONValue.string("2026-06-01..2026-06-30"), 
+                            "kind": JSONValue.string("range"), 
+                            "time_zone": JSONValue.string("Etc/UTC"), 
+                            "to": JSONValue.string("2026-01-01T12:00:00.000Z")
+                        ]
+                    )
+                ]
+            ),
+            pageInfo: PartnerRevenueLinesReportsResponsePageInfo(
+                endCursor: Nullable<String>.value("end_cursor"),
+                hasNextPage: false,
+                hasPreviousPage: false,
+                startCursor: Nullable<String>.value("MQ")
+            )
+        )
+        let response = try await client.stats.reports.partnerRevenueLines(
+            referringAccountId: "referring_account_id",
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func partnerRevenueLines2() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "data": {
+                    "breakdown_by": "breakdown_by",
+                    "columns": [
+                      {
+                        "columns": {
+                          "key": "value"
+                        }
+                      },
+                      {
+                        "columns": {
+                          "key": "value"
+                        }
+                      }
+                    ],
+                    "data_as_of": "data_as_of",
+                    "report": "report",
+                    "reports": [
+                      {
+                        "rows": [
+                          {
+                            "commission": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            },
+                            "income_source": {
+                              "id": "id",
+                              "name": "name"
+                            },
+                            "paid": 1,
+                            "revenue_line": {
+                              "id": "id",
+                              "name": "name"
+                            }
+                          },
+                          {
+                            "commission": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            },
+                            "income_source": {
+                              "id": "id",
+                              "name": "name"
+                            },
+                            "paid": 1,
+                            "revenue_line": {
+                              "id": "id",
+                              "name": "name"
+                            }
+                          }
+                        ],
+                        "window": {
+                          "window": {
+                            "key": "value"
+                          }
+                        }
+                      },
+                      {
+                        "rows": [
+                          {
+                            "commission": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            },
+                            "income_source": {
+                              "id": "id",
+                              "name": "name"
+                            },
+                            "paid": 1,
+                            "revenue_line": {
+                              "id": "id",
+                              "name": "name"
+                            }
+                          },
+                          {
+                            "commission": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            },
+                            "income_source": {
+                              "id": "id",
+                              "name": "name"
+                            },
+                            "paid": 1,
+                            "revenue_line": {
+                              "id": "id",
+                              "name": "name"
+                            }
+                          }
+                        ],
+                        "window": {
+                          "window": {
+                            "key": "value"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "page_info": {
+                    "end_cursor": "end_cursor",
+                    "has_next_page": true,
+                    "has_previous_page": true,
+                    "start_cursor": "start_cursor"
+                  }
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = PartnerRevenueLinesReportsResponse(
+            data: PartnerRevenueLinesReportsResponseData(
+                breakdownBy: Nullable<String>.value("breakdown_by"),
+                columns: [
+                    [
+                        "columns": JSONValue.object(
+                            [
+                                "key": JSONValue.string("value")
+                            ]
+                        )
+                    ],
+                    [
+                        "columns": JSONValue.object(
+                            [
+                                "key": JSONValue.string("value")
+                            ]
+                        )
+                    ]
+                ],
+                dataAsOf: "data_as_of",
+                report: "report",
+                reports: [
+                    PartnerRevenueLinesReportsResponseDataReportsItem(
+                        rows: [
+                            PartnerRevenueLinesReportsResponseDataReportsItemRowsItem(
+                                commission: Optional(Nullable<Money>.value(Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                ))),
+                                incomeSource: Optional(Nullable<PartnerRevenueLinesReportsResponseDataReportsItemRowsItemIncomeSource>.value(PartnerRevenueLinesReportsResponseDataReportsItemRowsItemIncomeSource(
+                                    id: "id",
+                                    name: "name"
+                                ))),
+                                paid: Optional(Nullable<Int>.value(1)),
+                                revenueLine: Optional(Nullable<PartnerRevenueLinesReportsResponseDataReportsItemRowsItemRevenueLine>.value(PartnerRevenueLinesReportsResponseDataReportsItemRowsItemRevenueLine(
+                                    id: "id",
+                                    name: "name"
+                                )))
+                            ),
+                            PartnerRevenueLinesReportsResponseDataReportsItemRowsItem(
+                                commission: Optional(Nullable<Money>.value(Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                ))),
+                                incomeSource: Optional(Nullable<PartnerRevenueLinesReportsResponseDataReportsItemRowsItemIncomeSource>.value(PartnerRevenueLinesReportsResponseDataReportsItemRowsItemIncomeSource(
+                                    id: "id",
+                                    name: "name"
+                                ))),
+                                paid: Optional(Nullable<Int>.value(1)),
+                                revenueLine: Optional(Nullable<PartnerRevenueLinesReportsResponseDataReportsItemRowsItemRevenueLine>.value(PartnerRevenueLinesReportsResponseDataReportsItemRowsItemRevenueLine(
+                                    id: "id",
+                                    name: "name"
+                                )))
+                            )
+                        ],
+                        window: [
+                            "window": JSONValue.object(
+                                [
+                                    "key": JSONValue.string("value")
+                                ]
+                            )
+                        ]
+                    ),
+                    PartnerRevenueLinesReportsResponseDataReportsItem(
+                        rows: [
+                            PartnerRevenueLinesReportsResponseDataReportsItemRowsItem(
+                                commission: Optional(Nullable<Money>.value(Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                ))),
+                                incomeSource: Optional(Nullable<PartnerRevenueLinesReportsResponseDataReportsItemRowsItemIncomeSource>.value(PartnerRevenueLinesReportsResponseDataReportsItemRowsItemIncomeSource(
+                                    id: "id",
+                                    name: "name"
+                                ))),
+                                paid: Optional(Nullable<Int>.value(1)),
+                                revenueLine: Optional(Nullable<PartnerRevenueLinesReportsResponseDataReportsItemRowsItemRevenueLine>.value(PartnerRevenueLinesReportsResponseDataReportsItemRowsItemRevenueLine(
+                                    id: "id",
+                                    name: "name"
+                                )))
+                            ),
+                            PartnerRevenueLinesReportsResponseDataReportsItemRowsItem(
+                                commission: Optional(Nullable<Money>.value(Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                ))),
+                                incomeSource: Optional(Nullable<PartnerRevenueLinesReportsResponseDataReportsItemRowsItemIncomeSource>.value(PartnerRevenueLinesReportsResponseDataReportsItemRowsItemIncomeSource(
+                                    id: "id",
+                                    name: "name"
+                                ))),
+                                paid: Optional(Nullable<Int>.value(1)),
+                                revenueLine: Optional(Nullable<PartnerRevenueLinesReportsResponseDataReportsItemRowsItemRevenueLine>.value(PartnerRevenueLinesReportsResponseDataReportsItemRowsItemRevenueLine(
+                                    id: "id",
+                                    name: "name"
+                                )))
+                            )
+                        ],
+                        window: [
+                            "window": JSONValue.object(
+                                [
+                                    "key": JSONValue.string("value")
+                                ]
+                            )
+                        ]
+                    )
+                ]
+            ),
+            pageInfo: PartnerRevenueLinesReportsResponsePageInfo(
+                endCursor: Nullable<String>.value("end_cursor"),
+                hasNextPage: true,
+                hasPreviousPage: true,
+                startCursor: Nullable<String>.value("start_cursor")
+            )
+        )
+        let response = try await client.stats.reports.partnerRevenueLines(
+            referringAccountId: "referring_account_id",
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
     @Test func platformTrends1() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(
@@ -365,11 +749,19 @@ import WhopSDK
                               "decimals": 2,
                               "display_decimals": 2
                             },
+                            "business_age_band": {
+                              "id": "education",
+                              "name": "Education"
+                            },
                             "business_type": {
                               "id": "services",
                               "name": "Services"
                             },
                             "businesses": 828,
+                            "customer_age_band": {
+                              "id": "education",
+                              "name": "Education"
+                            },
                             "customer_country": {
                               "id": "education",
                               "name": "Education"
@@ -384,13 +776,57 @@ import WhopSDK
                               "id": "marketing_agency",
                               "name": "Marketing Agency"
                             },
+                            "industry_type_group": {
+                              "id": "education",
+                              "name": "Education"
+                            },
                             "median_gross_revenue": {
                               "amount": "-1234.56",
                               "currency": "usd",
                               "decimals": 2,
                               "display_decimals": 2
                             },
+                            "order_value_band": {
+                              "id": "education",
+                              "name": "Education"
+                            },
+                            "owner_age_band": {
+                              "id": "education",
+                              "name": "Education"
+                            },
+                            "p10_gross_revenue": {
+                              "amount": "-1234.56",
+                              "currency": "usd",
+                              "decimals": 2,
+                              "display_decimals": 2
+                            },
+                            "p25_gross_revenue": {
+                              "amount": "-1234.56",
+                              "currency": "usd",
+                              "decimals": 2,
+                              "display_decimals": 2
+                            },
+                            "p75_gross_revenue": {
+                              "amount": "-1234.56",
+                              "currency": "usd",
+                              "decimals": 2,
+                              "display_decimals": 2
+                            },
+                            "p90_gross_revenue": {
+                              "amount": "-1234.56",
+                              "currency": "usd",
+                              "decimals": 2,
+                              "display_decimals": 2
+                            },
+                            "payments_per_customer_band": {
+                              "id": "education",
+                              "name": "Education"
+                            },
                             "product_category": {
+                              "id": "education",
+                              "name": "Education"
+                            },
+                            "products_per_business_band": {
                               "id": "education",
                               "name": "Education"
                             }
@@ -418,11 +854,19 @@ import WhopSDK
                               "decimals": 2,
                               "display_decimals": 2
                             },
+                            "business_age_band": {
+                              "id": "education",
+                              "name": "Education"
+                            },
                             "business_type": {
                               "id": "services",
                               "name": "Services"
                             },
                             "businesses": 796,
+                            "customer_age_band": {
+                              "id": "education",
+                              "name": "Education"
+                            },
                             "customer_country": {
                               "id": "education",
                               "name": "Education"
@@ -437,13 +881,57 @@ import WhopSDK
                               "id": "marketing_agency",
                               "name": "Marketing Agency"
                             },
+                            "industry_type_group": {
+                              "id": "education",
+                              "name": "Education"
+                            },
                             "median_gross_revenue": {
                               "amount": "-1234.56",
                               "currency": "usd",
                               "decimals": 2,
                               "display_decimals": 2
                             },
+                            "order_value_band": {
+                              "id": "education",
+                              "name": "Education"
+                            },
+                            "owner_age_band": {
+                              "id": "education",
+                              "name": "Education"
+                            },
+                            "p10_gross_revenue": {
+                              "amount": "-1234.56",
+                              "currency": "usd",
+                              "decimals": 2,
+                              "display_decimals": 2
+                            },
+                            "p25_gross_revenue": {
+                              "amount": "-1234.56",
+                              "currency": "usd",
+                              "decimals": 2,
+                              "display_decimals": 2
+                            },
+                            "p75_gross_revenue": {
+                              "amount": "-1234.56",
+                              "currency": "usd",
+                              "decimals": 2,
+                              "display_decimals": 2
+                            },
+                            "p90_gross_revenue": {
+                              "amount": "-1234.56",
+                              "currency": "usd",
+                              "decimals": 2,
+                              "display_decimals": 2
+                            },
+                            "payments_per_customer_band": {
+                              "id": "education",
+                              "name": "Education"
+                            },
                             "product_category": {
+                              "id": "education",
+                              "name": "Education"
+                            },
+                            "products_per_business_band": {
                               "id": "education",
                               "name": "Education"
                             }
@@ -520,11 +1008,19 @@ import WhopSDK
                                     decimals: 2,
                                     displayDecimals: 2
                                 ))),
+                                businessAgeBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand(
+                                    id: "education",
+                                    name: "Education"
+                                ))),
                                 businessType: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType(
                                     id: "services",
                                     name: "Services"
                                 ))),
                                 businesses: Optional(Nullable<Int>.value(828)),
+                                customerAgeBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand(
+                                    id: "education",
+                                    name: "Education"
+                                ))),
                                 customerCountry: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerCountry>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerCountry(
                                     id: "education",
                                     name: "Education"
@@ -539,13 +1035,57 @@ import WhopSDK
                                     id: "marketing_agency",
                                     name: "Marketing Agency"
                                 ))),
+                                industryTypeGroup: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup(
+                                    id: "education",
+                                    name: "Education"
+                                ))),
                                 medianGrossRevenue: Optional(Nullable<Money>.value(Money(
                                     amount: "-1234.56",
                                     currency: "usd",
                                     decimals: 2,
                                     displayDecimals: 2
                                 ))),
+                                orderValueBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand(
+                                    id: "education",
+                                    name: "Education"
+                                ))),
+                                ownerAgeBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand(
+                                    id: "education",
+                                    name: "Education"
+                                ))),
+                                p10GrossRevenue: Optional(Nullable<Money>.value(Money(
+                                    amount: "-1234.56",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    displayDecimals: 2
+                                ))),
+                                p25GrossRevenue: Optional(Nullable<Money>.value(Money(
+                                    amount: "-1234.56",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    displayDecimals: 2
+                                ))),
+                                p75GrossRevenue: Optional(Nullable<Money>.value(Money(
+                                    amount: "-1234.56",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    displayDecimals: 2
+                                ))),
+                                p90GrossRevenue: Optional(Nullable<Money>.value(Money(
+                                    amount: "-1234.56",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    displayDecimals: 2
+                                ))),
+                                paymentsPerCustomerBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand(
+                                    id: "education",
+                                    name: "Education"
+                                ))),
                                 productCategory: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemProductCategory>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemProductCategory(
+                                    id: "education",
+                                    name: "Education"
+                                ))),
+                                productsPerBusinessBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand(
                                     id: "education",
                                     name: "Education"
                                 )))
@@ -573,11 +1113,19 @@ import WhopSDK
                                     decimals: 2,
                                     displayDecimals: 2
                                 ))),
+                                businessAgeBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand(
+                                    id: "education",
+                                    name: "Education"
+                                ))),
                                 businessType: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType(
                                     id: "services",
                                     name: "Services"
                                 ))),
                                 businesses: Optional(Nullable<Int>.value(796)),
+                                customerAgeBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand(
+                                    id: "education",
+                                    name: "Education"
+                                ))),
                                 customerCountry: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerCountry>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerCountry(
                                     id: "education",
                                     name: "Education"
@@ -592,13 +1140,57 @@ import WhopSDK
                                     id: "marketing_agency",
                                     name: "Marketing Agency"
                                 ))),
+                                industryTypeGroup: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup(
+                                    id: "education",
+                                    name: "Education"
+                                ))),
                                 medianGrossRevenue: Optional(Nullable<Money>.value(Money(
                                     amount: "-1234.56",
                                     currency: "usd",
                                     decimals: 2,
                                     displayDecimals: 2
                                 ))),
+                                orderValueBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand(
+                                    id: "education",
+                                    name: "Education"
+                                ))),
+                                ownerAgeBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand(
+                                    id: "education",
+                                    name: "Education"
+                                ))),
+                                p10GrossRevenue: Optional(Nullable<Money>.value(Money(
+                                    amount: "-1234.56",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    displayDecimals: 2
+                                ))),
+                                p25GrossRevenue: Optional(Nullable<Money>.value(Money(
+                                    amount: "-1234.56",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    displayDecimals: 2
+                                ))),
+                                p75GrossRevenue: Optional(Nullable<Money>.value(Money(
+                                    amount: "-1234.56",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    displayDecimals: 2
+                                ))),
+                                p90GrossRevenue: Optional(Nullable<Money>.value(Money(
+                                    amount: "-1234.56",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    displayDecimals: 2
+                                ))),
+                                paymentsPerCustomerBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand(
+                                    id: "education",
+                                    name: "Education"
+                                ))),
                                 productCategory: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemProductCategory>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemProductCategory(
+                                    id: "education",
+                                    name: "Education"
+                                ))),
+                                productsPerBusinessBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand(
                                     id: "education",
                                     name: "Education"
                                 )))
@@ -671,11 +1263,22 @@ import WhopSDK
                             "avg_business_age": 1.1,
                             "avg_customer_age": 1.1,
                             "avg_owner_age": 1.1,
+                            "business_age_band": {
+                              "id": "id",
+                              "name": "name"
+                            },
                             "business_type": {
                               "id": "id",
                               "name": "name"
                             },
                             "businesses": 1,
+                            "checkout_conversion": 1.1,
+                            "checkouts": 1,
+                            "completed_checkouts": 1,
+                            "customer_age_band": {
+                              "id": "id",
+                              "name": "name"
+                            },
                             "customer_country": {
                               "id": "id",
                               "name": "name"
@@ -691,6 +1294,10 @@ import WhopSDK
                               "id": "id",
                               "name": "name"
                             },
+                            "industry_type_group": {
+                              "id": "id",
+                              "name": "name"
+                            },
                             "median_gross_revenue": {
                               "amount": "amount",
                               "currency": "currency",
@@ -699,13 +1306,55 @@ import WhopSDK
                             },
                             "new_businesses": 1,
                             "new_customers": 1,
+                            "order_value_band": {
+                              "id": "id",
+                              "name": "name"
+                            },
+                            "owner_age_band": {
+                              "id": "id",
+                              "name": "name"
+                            },
+                            "p10_gross_revenue": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            },
+                            "p25_gross_revenue": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            },
+                            "p75_gross_revenue": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            },
+                            "p90_gross_revenue": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            },
+                            "payment_started": 1,
                             "payments": 1,
+                            "payments_per_customer_band": {
+                              "id": "id",
+                              "name": "name"
+                            },
                             "product_category": {
                               "id": "id",
                               "name": "name"
                             },
                             "products": 1,
-                            "repeat_rate": 1.1
+                            "products_per_business_band": {
+                              "id": "id",
+                              "name": "name"
+                            },
+                            "repeat_rate": 1.1,
+                            "whop_index": 1
                           },
                           {
                             "account_country": {
@@ -721,11 +1370,22 @@ import WhopSDK
                             "avg_business_age": 1.1,
                             "avg_customer_age": 1.1,
                             "avg_owner_age": 1.1,
+                            "business_age_band": {
+                              "id": "id",
+                              "name": "name"
+                            },
                             "business_type": {
                               "id": "id",
                               "name": "name"
                             },
                             "businesses": 1,
+                            "checkout_conversion": 1.1,
+                            "checkouts": 1,
+                            "completed_checkouts": 1,
+                            "customer_age_band": {
+                              "id": "id",
+                              "name": "name"
+                            },
                             "customer_country": {
                               "id": "id",
                               "name": "name"
@@ -741,6 +1401,10 @@ import WhopSDK
                               "id": "id",
                               "name": "name"
                             },
+                            "industry_type_group": {
+                              "id": "id",
+                              "name": "name"
+                            },
                             "median_gross_revenue": {
                               "amount": "amount",
                               "currency": "currency",
@@ -749,13 +1413,55 @@ import WhopSDK
                             },
                             "new_businesses": 1,
                             "new_customers": 1,
+                            "order_value_band": {
+                              "id": "id",
+                              "name": "name"
+                            },
+                            "owner_age_band": {
+                              "id": "id",
+                              "name": "name"
+                            },
+                            "p10_gross_revenue": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            },
+                            "p25_gross_revenue": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            },
+                            "p75_gross_revenue": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            },
+                            "p90_gross_revenue": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            },
+                            "payment_started": 1,
                             "payments": 1,
+                            "payments_per_customer_band": {
+                              "id": "id",
+                              "name": "name"
+                            },
                             "product_category": {
                               "id": "id",
                               "name": "name"
                             },
                             "products": 1,
-                            "repeat_rate": 1.1
+                            "products_per_business_band": {
+                              "id": "id",
+                              "name": "name"
+                            },
+                            "repeat_rate": 1.1,
+                            "whop_index": 1
                           }
                         ],
                         "window": {
@@ -783,11 +1489,22 @@ import WhopSDK
                             "avg_business_age": 1.1,
                             "avg_customer_age": 1.1,
                             "avg_owner_age": 1.1,
+                            "business_age_band": {
+                              "id": "id",
+                              "name": "name"
+                            },
                             "business_type": {
                               "id": "id",
                               "name": "name"
                             },
                             "businesses": 1,
+                            "checkout_conversion": 1.1,
+                            "checkouts": 1,
+                            "completed_checkouts": 1,
+                            "customer_age_band": {
+                              "id": "id",
+                              "name": "name"
+                            },
                             "customer_country": {
                               "id": "id",
                               "name": "name"
@@ -803,6 +1520,10 @@ import WhopSDK
                               "id": "id",
                               "name": "name"
                             },
+                            "industry_type_group": {
+                              "id": "id",
+                              "name": "name"
+                            },
                             "median_gross_revenue": {
                               "amount": "amount",
                               "currency": "currency",
@@ -811,13 +1532,55 @@ import WhopSDK
                             },
                             "new_businesses": 1,
                             "new_customers": 1,
+                            "order_value_band": {
+                              "id": "id",
+                              "name": "name"
+                            },
+                            "owner_age_band": {
+                              "id": "id",
+                              "name": "name"
+                            },
+                            "p10_gross_revenue": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            },
+                            "p25_gross_revenue": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            },
+                            "p75_gross_revenue": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            },
+                            "p90_gross_revenue": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            },
+                            "payment_started": 1,
                             "payments": 1,
+                            "payments_per_customer_band": {
+                              "id": "id",
+                              "name": "name"
+                            },
                             "product_category": {
                               "id": "id",
                               "name": "name"
                             },
                             "products": 1,
-                            "repeat_rate": 1.1
+                            "products_per_business_band": {
+                              "id": "id",
+                              "name": "name"
+                            },
+                            "repeat_rate": 1.1,
+                            "whop_index": 1
                           },
                           {
                             "account_country": {
@@ -833,11 +1596,22 @@ import WhopSDK
                             "avg_business_age": 1.1,
                             "avg_customer_age": 1.1,
                             "avg_owner_age": 1.1,
+                            "business_age_band": {
+                              "id": "id",
+                              "name": "name"
+                            },
                             "business_type": {
                               "id": "id",
                               "name": "name"
                             },
                             "businesses": 1,
+                            "checkout_conversion": 1.1,
+                            "checkouts": 1,
+                            "completed_checkouts": 1,
+                            "customer_age_band": {
+                              "id": "id",
+                              "name": "name"
+                            },
                             "customer_country": {
                               "id": "id",
                               "name": "name"
@@ -853,6 +1627,10 @@ import WhopSDK
                               "id": "id",
                               "name": "name"
                             },
+                            "industry_type_group": {
+                              "id": "id",
+                              "name": "name"
+                            },
                             "median_gross_revenue": {
                               "amount": "amount",
                               "currency": "currency",
@@ -861,13 +1639,55 @@ import WhopSDK
                             },
                             "new_businesses": 1,
                             "new_customers": 1,
+                            "order_value_band": {
+                              "id": "id",
+                              "name": "name"
+                            },
+                            "owner_age_band": {
+                              "id": "id",
+                              "name": "name"
+                            },
+                            "p10_gross_revenue": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            },
+                            "p25_gross_revenue": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            },
+                            "p75_gross_revenue": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            },
+                            "p90_gross_revenue": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            },
+                            "payment_started": 1,
                             "payments": 1,
+                            "payments_per_customer_band": {
+                              "id": "id",
+                              "name": "name"
+                            },
                             "product_category": {
                               "id": "id",
                               "name": "name"
                             },
                             "products": 1,
-                            "repeat_rate": 1.1
+                            "products_per_business_band": {
+                              "id": "id",
+                              "name": "name"
+                            },
+                            "repeat_rate": 1.1,
+                            "whop_index": 1
                           }
                         ],
                         "window": {
@@ -936,11 +1756,22 @@ import WhopSDK
                                 avgBusinessAge: Optional(Nullable<Double>.value(1.1)),
                                 avgCustomerAge: Optional(Nullable<Double>.value(1.1)),
                                 avgOwnerAge: Optional(Nullable<Double>.value(1.1)),
+                                businessAgeBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand(
+                                    id: "id",
+                                    name: "name"
+                                ))),
                                 businessType: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType(
                                     id: "id",
                                     name: "name"
                                 ))),
                                 businesses: Optional(Nullable<Int>.value(1)),
+                                checkoutConversion: Optional(Nullable<Double>.value(1.1)),
+                                checkouts: Optional(Nullable<Int>.value(1)),
+                                completedCheckouts: Optional(Nullable<Int>.value(1)),
+                                customerAgeBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand(
+                                    id: "id",
+                                    name: "name"
+                                ))),
                                 customerCountry: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerCountry>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerCountry(
                                     id: "id",
                                     name: "name"
@@ -956,6 +1787,10 @@ import WhopSDK
                                     id: "id",
                                     name: "name"
                                 ))),
+                                industryTypeGroup: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup(
+                                    id: "id",
+                                    name: "name"
+                                ))),
                                 medianGrossRevenue: Optional(Nullable<Money>.value(Money(
                                     amount: "amount",
                                     currency: "currency",
@@ -964,13 +1799,55 @@ import WhopSDK
                                 ))),
                                 newBusinesses: Optional(Nullable<Int>.value(1)),
                                 newCustomers: Optional(Nullable<Int>.value(1)),
+                                orderValueBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand(
+                                    id: "id",
+                                    name: "name"
+                                ))),
+                                ownerAgeBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand(
+                                    id: "id",
+                                    name: "name"
+                                ))),
+                                p10GrossRevenue: Optional(Nullable<Money>.value(Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                ))),
+                                p25GrossRevenue: Optional(Nullable<Money>.value(Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                ))),
+                                p75GrossRevenue: Optional(Nullable<Money>.value(Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                ))),
+                                p90GrossRevenue: Optional(Nullable<Money>.value(Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                ))),
+                                paymentStarted: Optional(Nullable<Int>.value(1)),
                                 payments: Optional(Nullable<Int>.value(1)),
+                                paymentsPerCustomerBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand(
+                                    id: "id",
+                                    name: "name"
+                                ))),
                                 productCategory: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemProductCategory>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemProductCategory(
                                     id: "id",
                                     name: "name"
                                 ))),
                                 products: Optional(Nullable<Int>.value(1)),
-                                repeatRate: Optional(Nullable<Double>.value(1.1))
+                                productsPerBusinessBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand(
+                                    id: "id",
+                                    name: "name"
+                                ))),
+                                repeatRate: Optional(Nullable<Double>.value(1.1)),
+                                whopIndex: Optional(Nullable<Int>.value(1))
                             ),
                             PlatformTrendsReportsResponseDataReportsItemRowsItem(
                                 accountCountry: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemAccountCountry>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemAccountCountry(
@@ -986,11 +1863,22 @@ import WhopSDK
                                 avgBusinessAge: Optional(Nullable<Double>.value(1.1)),
                                 avgCustomerAge: Optional(Nullable<Double>.value(1.1)),
                                 avgOwnerAge: Optional(Nullable<Double>.value(1.1)),
+                                businessAgeBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand(
+                                    id: "id",
+                                    name: "name"
+                                ))),
                                 businessType: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType(
                                     id: "id",
                                     name: "name"
                                 ))),
                                 businesses: Optional(Nullable<Int>.value(1)),
+                                checkoutConversion: Optional(Nullable<Double>.value(1.1)),
+                                checkouts: Optional(Nullable<Int>.value(1)),
+                                completedCheckouts: Optional(Nullable<Int>.value(1)),
+                                customerAgeBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand(
+                                    id: "id",
+                                    name: "name"
+                                ))),
                                 customerCountry: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerCountry>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerCountry(
                                     id: "id",
                                     name: "name"
@@ -1006,6 +1894,10 @@ import WhopSDK
                                     id: "id",
                                     name: "name"
                                 ))),
+                                industryTypeGroup: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup(
+                                    id: "id",
+                                    name: "name"
+                                ))),
                                 medianGrossRevenue: Optional(Nullable<Money>.value(Money(
                                     amount: "amount",
                                     currency: "currency",
@@ -1014,13 +1906,55 @@ import WhopSDK
                                 ))),
                                 newBusinesses: Optional(Nullable<Int>.value(1)),
                                 newCustomers: Optional(Nullable<Int>.value(1)),
+                                orderValueBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand(
+                                    id: "id",
+                                    name: "name"
+                                ))),
+                                ownerAgeBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand(
+                                    id: "id",
+                                    name: "name"
+                                ))),
+                                p10GrossRevenue: Optional(Nullable<Money>.value(Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                ))),
+                                p25GrossRevenue: Optional(Nullable<Money>.value(Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                ))),
+                                p75GrossRevenue: Optional(Nullable<Money>.value(Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                ))),
+                                p90GrossRevenue: Optional(Nullable<Money>.value(Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                ))),
+                                paymentStarted: Optional(Nullable<Int>.value(1)),
                                 payments: Optional(Nullable<Int>.value(1)),
+                                paymentsPerCustomerBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand(
+                                    id: "id",
+                                    name: "name"
+                                ))),
                                 productCategory: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemProductCategory>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemProductCategory(
                                     id: "id",
                                     name: "name"
                                 ))),
                                 products: Optional(Nullable<Int>.value(1)),
-                                repeatRate: Optional(Nullable<Double>.value(1.1))
+                                productsPerBusinessBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand(
+                                    id: "id",
+                                    name: "name"
+                                ))),
+                                repeatRate: Optional(Nullable<Double>.value(1.1)),
+                                whopIndex: Optional(Nullable<Int>.value(1))
                             )
                         ],
                         window: PlatformTrendsReportsResponseDataReportsItemWindow(
@@ -1048,11 +1982,22 @@ import WhopSDK
                                 avgBusinessAge: Optional(Nullable<Double>.value(1.1)),
                                 avgCustomerAge: Optional(Nullable<Double>.value(1.1)),
                                 avgOwnerAge: Optional(Nullable<Double>.value(1.1)),
+                                businessAgeBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand(
+                                    id: "id",
+                                    name: "name"
+                                ))),
                                 businessType: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType(
                                     id: "id",
                                     name: "name"
                                 ))),
                                 businesses: Optional(Nullable<Int>.value(1)),
+                                checkoutConversion: Optional(Nullable<Double>.value(1.1)),
+                                checkouts: Optional(Nullable<Int>.value(1)),
+                                completedCheckouts: Optional(Nullable<Int>.value(1)),
+                                customerAgeBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand(
+                                    id: "id",
+                                    name: "name"
+                                ))),
                                 customerCountry: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerCountry>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerCountry(
                                     id: "id",
                                     name: "name"
@@ -1068,6 +2013,10 @@ import WhopSDK
                                     id: "id",
                                     name: "name"
                                 ))),
+                                industryTypeGroup: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup(
+                                    id: "id",
+                                    name: "name"
+                                ))),
                                 medianGrossRevenue: Optional(Nullable<Money>.value(Money(
                                     amount: "amount",
                                     currency: "currency",
@@ -1076,13 +2025,55 @@ import WhopSDK
                                 ))),
                                 newBusinesses: Optional(Nullable<Int>.value(1)),
                                 newCustomers: Optional(Nullable<Int>.value(1)),
+                                orderValueBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand(
+                                    id: "id",
+                                    name: "name"
+                                ))),
+                                ownerAgeBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand(
+                                    id: "id",
+                                    name: "name"
+                                ))),
+                                p10GrossRevenue: Optional(Nullable<Money>.value(Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                ))),
+                                p25GrossRevenue: Optional(Nullable<Money>.value(Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                ))),
+                                p75GrossRevenue: Optional(Nullable<Money>.value(Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                ))),
+                                p90GrossRevenue: Optional(Nullable<Money>.value(Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                ))),
+                                paymentStarted: Optional(Nullable<Int>.value(1)),
                                 payments: Optional(Nullable<Int>.value(1)),
+                                paymentsPerCustomerBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand(
+                                    id: "id",
+                                    name: "name"
+                                ))),
                                 productCategory: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemProductCategory>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemProductCategory(
                                     id: "id",
                                     name: "name"
                                 ))),
                                 products: Optional(Nullable<Int>.value(1)),
-                                repeatRate: Optional(Nullable<Double>.value(1.1))
+                                productsPerBusinessBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand(
+                                    id: "id",
+                                    name: "name"
+                                ))),
+                                repeatRate: Optional(Nullable<Double>.value(1.1)),
+                                whopIndex: Optional(Nullable<Int>.value(1))
                             ),
                             PlatformTrendsReportsResponseDataReportsItemRowsItem(
                                 accountCountry: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemAccountCountry>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemAccountCountry(
@@ -1098,11 +2089,22 @@ import WhopSDK
                                 avgBusinessAge: Optional(Nullable<Double>.value(1.1)),
                                 avgCustomerAge: Optional(Nullable<Double>.value(1.1)),
                                 avgOwnerAge: Optional(Nullable<Double>.value(1.1)),
+                                businessAgeBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessAgeBand(
+                                    id: "id",
+                                    name: "name"
+                                ))),
                                 businessType: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemBusinessType(
                                     id: "id",
                                     name: "name"
                                 ))),
                                 businesses: Optional(Nullable<Int>.value(1)),
+                                checkoutConversion: Optional(Nullable<Double>.value(1.1)),
+                                checkouts: Optional(Nullable<Int>.value(1)),
+                                completedCheckouts: Optional(Nullable<Int>.value(1)),
+                                customerAgeBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerAgeBand(
+                                    id: "id",
+                                    name: "name"
+                                ))),
                                 customerCountry: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerCountry>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemCustomerCountry(
                                     id: "id",
                                     name: "name"
@@ -1118,6 +2120,10 @@ import WhopSDK
                                     id: "id",
                                     name: "name"
                                 ))),
+                                industryTypeGroup: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemIndustryTypeGroup(
+                                    id: "id",
+                                    name: "name"
+                                ))),
                                 medianGrossRevenue: Optional(Nullable<Money>.value(Money(
                                     amount: "amount",
                                     currency: "currency",
@@ -1126,13 +2132,55 @@ import WhopSDK
                                 ))),
                                 newBusinesses: Optional(Nullable<Int>.value(1)),
                                 newCustomers: Optional(Nullable<Int>.value(1)),
+                                orderValueBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemOrderValueBand(
+                                    id: "id",
+                                    name: "name"
+                                ))),
+                                ownerAgeBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemOwnerAgeBand(
+                                    id: "id",
+                                    name: "name"
+                                ))),
+                                p10GrossRevenue: Optional(Nullable<Money>.value(Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                ))),
+                                p25GrossRevenue: Optional(Nullable<Money>.value(Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                ))),
+                                p75GrossRevenue: Optional(Nullable<Money>.value(Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                ))),
+                                p90GrossRevenue: Optional(Nullable<Money>.value(Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                ))),
+                                paymentStarted: Optional(Nullable<Int>.value(1)),
                                 payments: Optional(Nullable<Int>.value(1)),
+                                paymentsPerCustomerBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemPaymentsPerCustomerBand(
+                                    id: "id",
+                                    name: "name"
+                                ))),
                                 productCategory: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemProductCategory>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemProductCategory(
                                     id: "id",
                                     name: "name"
                                 ))),
                                 products: Optional(Nullable<Int>.value(1)),
-                                repeatRate: Optional(Nullable<Double>.value(1.1))
+                                productsPerBusinessBand: Optional(Nullable<PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand>.value(PlatformTrendsReportsResponseDataReportsItemRowsItemProductsPerBusinessBand(
+                                    id: "id",
+                                    name: "name"
+                                ))),
+                                repeatRate: Optional(Nullable<Double>.value(1.1)),
+                                whopIndex: Optional(Nullable<Int>.value(1))
                             )
                         ],
                         window: PlatformTrendsReportsResponseDataReportsItemWindow(

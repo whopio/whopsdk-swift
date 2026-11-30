@@ -19,12 +19,12 @@ import WhopSDK
                           "id": "chap_xxxxxxxxxxxxx"
                         },
                         "id": "lesn_xxxxxxxxxxxxx",
-                        "title": "Understanding Candlestick Patterns"
+                        "title": "Preparing Paint for Ceramic Coating"
                       },
                       "user": {
                         "id": "user_xxxxxxxxxxxxx",
-                        "name": "John Doe",
-                        "username": "johndoe42"
+                        "name": "Marcus Webb",
+                        "username": "marcuswebb"
                       }
                     }
                   ],
@@ -54,12 +54,12 @@ import WhopSDK
                             id: "chap_xxxxxxxxxxxxx"
                         ),
                         id: "lesn_xxxxxxxxxxxxx",
-                        title: "Understanding Candlestick Patterns"
+                        title: "Preparing Paint for Ceramic Coating"
                     ),
                     user: CourseLessonInteractionListItemUser(
                         id: "user_xxxxxxxxxxxxx",
-                        name: Nullable<String>.value("John Doe"),
-                        username: "johndoe42"
+                        name: Nullable<String>.value("Marcus Webb"),
+                        username: "marcuswebb"
                     )
                 )
             ],
@@ -198,7 +198,7 @@ import WhopSDK
                       "id": "exp_xxxxxxxxxxxxxx"
                     },
                     "id": "cors_xxxxxxxxxxxxx",
-                    "title": "Introduction to Technical Analysis"
+                    "title": "Introduction to Ceramic Coating"
                   },
                   "created_at": "2023-12-01T05:00:00Z",
                   "id": "crsli_xxxxxxxxxxxx",
@@ -207,12 +207,12 @@ import WhopSDK
                       "id": "chap_xxxxxxxxxxxxx"
                     },
                     "id": "lesn_xxxxxxxxxxxxx",
-                    "title": "Understanding Candlestick Patterns"
+                    "title": "Preparing Paint for Ceramic Coating"
                   },
                   "user": {
                     "id": "user_xxxxxxxxxxxxx",
-                    "name": "John Doe",
-                    "username": "johndoe42"
+                    "name": "Marcus Webb",
+                    "username": "marcuswebb"
                   }
                 }
                 """#.utf8
@@ -230,7 +230,7 @@ import WhopSDK
                     id: "exp_xxxxxxxxxxxxxx"
                 ),
                 id: "cors_xxxxxxxxxxxxx",
-                title: Nullable<String>.value("Introduction to Technical Analysis")
+                title: Nullable<String>.value("Introduction to Ceramic Coating")
             ),
             createdAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
             id: "crsli_xxxxxxxxxxxx",
@@ -239,12 +239,12 @@ import WhopSDK
                     id: "chap_xxxxxxxxxxxxx"
                 ),
                 id: "lesn_xxxxxxxxxxxxx",
-                title: "Understanding Candlestick Patterns"
+                title: "Preparing Paint for Ceramic Coating"
             ),
             user: CourseLessonInteractionUser(
                 id: "user_xxxxxxxxxxxxx",
-                name: Nullable<String>.value("John Doe"),
-                username: "johndoe42"
+                name: Nullable<String>.value("Marcus Webb"),
+                username: "marcuswebb"
             )
         )
         let response = try await client.courseLessonInteractions.retrieve(

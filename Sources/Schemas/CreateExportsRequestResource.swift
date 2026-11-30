@@ -35,7 +35,6 @@ public enum CreateExportsRequestResource: String, Codable, Hashable, CaseIterabl
     case promoCodes = "promo_codes"
     case resolutions
     case entries
-    case leads
     case invoices
     case cancelationReasons = "cancelation_reasons"
     case childCompanies = "child_companies"

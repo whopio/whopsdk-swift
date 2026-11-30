@@ -92,4 +92,5 @@ public enum CheckoutConfigurationCurrency: String, Codable, Hashable, CaseIterab
     case awg
     case whopUsd = "whop_usd"
     case xau
+    case hnl
 }

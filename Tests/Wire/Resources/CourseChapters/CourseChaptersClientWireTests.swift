@@ -126,7 +126,7 @@ import WhopSDK
                     {
                       "id": "lesn_xxxxxxxxxxxxx",
                       "order": 42,
-                      "title": "Understanding Candlestick Patterns"
+                      "title": "Preparing Paint for Ceramic Coating"
                     }
                   ],
                   "order": 42,
@@ -146,7 +146,7 @@ import WhopSDK
                 CourseChapterLessonsItem(
                     id: "lesn_xxxxxxxxxxxxx",
                     order: 42,
-                    title: "Understanding Candlestick Patterns"
+                    title: "Preparing Paint for Ceramic Coating"
                 )
             ],
             order: 42,
@@ -224,7 +224,7 @@ import WhopSDK
                     {
                       "id": "lesn_xxxxxxxxxxxxx",
                       "order": 42,
-                      "title": "Understanding Candlestick Patterns"
+                      "title": "Preparing Paint for Ceramic Coating"
                     }
                   ],
                   "order": 42,
@@ -244,7 +244,7 @@ import WhopSDK
                 CourseChapterLessonsItem(
                     id: "lesn_xxxxxxxxxxxxx",
                     order: 42,
-                    title: "Understanding Candlestick Patterns"
+                    title: "Preparing Paint for Ceramic Coating"
                 )
             ],
             order: 42,
@@ -366,7 +366,7 @@ import WhopSDK
                     {
                       "id": "lesn_xxxxxxxxxxxxx",
                       "order": 42,
-                      "title": "Understanding Candlestick Patterns"
+                      "title": "Preparing Paint for Ceramic Coating"
                     }
                   ],
                   "order": 42,
@@ -386,7 +386,7 @@ import WhopSDK
                 CourseChapterLessonsItem(
                     id: "lesn_xxxxxxxxxxxxx",
                     order: 42,
-                    title: "Understanding Candlestick Patterns"
+                    title: "Preparing Paint for Ceramic Coating"
                 )
             ],
             order: 42,

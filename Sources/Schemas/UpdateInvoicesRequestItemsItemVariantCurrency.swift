@@ -92,4 +92,5 @@ public enum UpdateInvoicesRequestItemsItemVariantCurrency: String, Codable, Hash
     case awg
     case whopUsd = "whop_usd"
     case xau
+    case hnl
 }

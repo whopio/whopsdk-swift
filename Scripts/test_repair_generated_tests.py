@@ -45,6 +45,37 @@ class RepairGeneratedTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unexpected JSONValue.value"):
             repair.repair_text('let unrelated = JSONValue.value')
 
+    def window(self, as_of="null", placeholders=1):
+        entries = ",\n".join(['"as_of": JSONValue.value'] * placeholders)
+        return '''@Test func sample() {
+        let body = Foundation.Data(#"""{"reports":[{"window":{"as_of":''' + as_of + ''',"kind":"range"}}]}"""#.utf8)
+        let expected = Report(window: [
+            ''' + entries + ''',
+            "kind": JSONValue.string("range")
+        ])
+        }
+        '''
+
+    def test_repairs_a_proven_null_entry_in_any_free_form_map(self):
+        original = self.window()
+        result, count = repair.repair_text(original)
+        self.assertEqual(count, 1)
+        self.assertEqual(result, original.replace('"as_of": JSONValue.value', '"as_of": JSONValue.null'))
+        self.assertEqual(repair.repair_text(result), (result, 0))
+
+    def test_rejects_a_map_entry_whose_fixture_is_not_null(self):
+        with self.assertRaisesRegex(ValueError, "Cannot prove"):
+            repair.repair_text(self.window(as_of='"2026-06-30T00:00:00.000Z"'))
+
+    def test_rejects_more_placeholders_than_fixture_nulls(self):
+        with self.assertRaisesRegex(ValueError, "Cannot prove"):
+            repair.repair_text(self.window(placeholders=2))
+
+    def test_rejects_a_placeholder_outside_a_map_entry_even_beside_a_proven_one(self):
+        original = self.window().replace('"kind": JSONValue.string("range")', '"kind": JSONValue.string("range"), JSONValue.value')
+        with self.assertRaisesRegex(ValueError, "Unexpected JSONValue.value"):
+            repair.repair_text(original)
+
     def test_preserves_valid_expected_values(self):
         original = 'let value = JSONValue.string("value")'
         result, count = repair.repair_text(original)

@@ -29,8 +29,8 @@ import WhopSDK
                       "updated_at": "2023-12-01T05:00:00Z",
                       "user": {
                         "id": "user_xxxxxxxxxxxxx",
-                        "name": "Jane Smith",
-                        "username": "janesmith"
+                        "name": "Dana Whitfield",
+                        "username": "danawhitfield"
                       }
                     }
                   ],
@@ -70,8 +70,8 @@ import WhopSDK
                     updatedAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
                     user: AffiliateListItemUser(
                         id: "user_xxxxxxxxxxxxx",
-                        name: Nullable<String>.value("Jane Smith"),
-                        username: Nullable<String>.value("janesmith")
+                        name: Nullable<String>.value("Dana Whitfield"),
+                        username: Nullable<String>.value("danawhitfield")
                     )
                 )
             ],
@@ -247,8 +247,8 @@ import WhopSDK
                   "updated_at": "2023-12-01T05:00:00Z",
                   "user": {
                     "id": "user_xxxxxxxxxxxxx",
-                    "name": "Jane Smith",
-                    "username": "janesmith"
+                    "name": "Dana Whitfield",
+                    "username": "danawhitfield"
                   }
                 }
                 """#.utf8
@@ -278,8 +278,8 @@ import WhopSDK
             updatedAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
             user: AffiliateUser(
                 id: "user_xxxxxxxxxxxxx",
-                name: Nullable<String>.value("Jane Smith"),
-                username: Nullable<String>.value("janesmith")
+                name: Nullable<String>.value("Dana Whitfield"),
+                username: Nullable<String>.value("danawhitfield")
             )
         )
         let response = try await client.affiliates.create(
@@ -385,8 +385,8 @@ import WhopSDK
                   "updated_at": "2023-12-01T05:00:00Z",
                   "user": {
                     "id": "user_xxxxxxxxxxxxx",
-                    "name": "Jane Smith",
-                    "username": "janesmith"
+                    "name": "Dana Whitfield",
+                    "username": "danawhitfield"
                   }
                 }
                 """#.utf8
@@ -416,8 +416,8 @@ import WhopSDK
             updatedAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
             user: AffiliateUser(
                 id: "user_xxxxxxxxxxxxx",
-                name: Nullable<String>.value("Jane Smith"),
-                username: Nullable<String>.value("janesmith")
+                name: Nullable<String>.value("Dana Whitfield"),
+                username: Nullable<String>.value("danawhitfield")
             )
         )
         let response = try await client.affiliates.retrieve(

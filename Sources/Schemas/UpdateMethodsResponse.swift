@@ -13,6 +13,8 @@ public struct UpdateMethodsResponse: Codable, Hashable, Sendable {
     public let feeStructure: Nullable<[String: JSONValue]>
     /// Payout method ID, prefixed `potk_`.
     public let id: String
+    /// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
+    public let instantUnavailableReason: Nullable<UpdateMethodsResponseInstantUnavailableReason>
     public let institutionName: Nullable<String>
     /// Whether this method is a copy of one saved on another of the payer's accounts.
     public let isClone: Bool
@@ -51,6 +53,7 @@ public struct UpdateMethodsResponse: Codable, Hashable, Sendable {
         estimatedArrival: Nullable<[String: JSONValue]>,
         feeStructure: Nullable<[String: JSONValue]>,
         id: String,
+        instantUnavailableReason: Nullable<UpdateMethodsResponseInstantUnavailableReason>,
         institutionName: Nullable<String>,
         isClone: Bool,
         isDefault: Bool,
@@ -76,6 +79,7 @@ public struct UpdateMethodsResponse: Codable, Hashable, Sendable {
         self.estimatedArrival = estimatedArrival
         self.feeStructure = feeStructure
         self.id = id
+        self.instantUnavailableReason = instantUnavailableReason
         self.institutionName = institutionName
         self.isClone = isClone
         self.isDefault = isDefault
@@ -104,6 +108,7 @@ public struct UpdateMethodsResponse: Codable, Hashable, Sendable {
         self.estimatedArrival = try container.decode(Nullable<[String: JSONValue]>.self, forKey: .estimatedArrival)
         self.feeStructure = try container.decode(Nullable<[String: JSONValue]>.self, forKey: .feeStructure)
         self.id = try container.decode(String.self, forKey: .id)
+        self.instantUnavailableReason = try container.decode(Nullable<UpdateMethodsResponseInstantUnavailableReason>.self, forKey: .instantUnavailableReason)
         self.institutionName = try container.decode(Nullable<String>.self, forKey: .institutionName)
         self.isClone = try container.decode(Bool.self, forKey: .isClone)
         self.isDefault = try container.decode(Bool.self, forKey: .isDefault)
@@ -133,6 +138,7 @@ public struct UpdateMethodsResponse: Codable, Hashable, Sendable {
         try container.encode(self.estimatedArrival, forKey: .estimatedArrival)
         try container.encode(self.feeStructure, forKey: .feeStructure)
         try container.encode(self.id, forKey: .id)
+        try container.encode(self.instantUnavailableReason, forKey: .instantUnavailableReason)
         try container.encode(self.institutionName, forKey: .institutionName)
         try container.encode(self.isClone, forKey: .isClone)
         try container.encode(self.isDefault, forKey: .isDefault)
@@ -160,6 +166,7 @@ public struct UpdateMethodsResponse: Codable, Hashable, Sendable {
         case estimatedArrival = "estimated_arrival"
         case feeStructure = "fee_structure"
         case id
+        case instantUnavailableReason = "instant_unavailable_reason"
         case institutionName = "institution_name"
         case isClone = "is_clone"
         case isDefault = "is_default"

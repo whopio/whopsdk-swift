@@ -7,4 +7,5 @@ public enum ResolutionCenterCaseIssueTypes: String, Codable, Hashable, CaseItera
     case significantlyNotAsDescribed = "significantly_not_as_described"
     case unauthorizedTransaction = "unauthorized_transaction"
     case productUnacceptable = "product_unacceptable"
+    case creditNotProcessed = "credit_not_processed"
 }

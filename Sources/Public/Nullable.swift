@@ -1,7 +1,10 @@
 import Foundation
 
+// Indirect so a schema that refers to itself through a nullable field (ChatMessage.replyingToMessage)
+// has a finite size: fern-swift-sdk 0.37.3 through 0.37.7 write the field as a plain value and the
+// module does not compile.
 /// Represents a value that can be either a concrete value or explicit `null`, distinguishing between null and missing fields in JSON.
-public enum Nullable<Wrapped>: Swift.Codable, Swift.Hashable, Swift.Sendable
+public indirect enum Nullable<Wrapped>: Swift.Codable, Swift.Hashable, Swift.Sendable
 where Wrapped: Swift.Codable & Swift.Hashable & Swift.Sendable {
     case value(Wrapped)
     case null

@@ -9,4 +9,5 @@ public enum SearchRecordMembershipStatus: String, Codable, Hashable, CaseIterabl
     case canceled
     case expired
     case unresolved
+    case scheduled
 }

@@ -14,6 +14,7 @@ import WhopSDK
                       "account_id": "biz_xxxxxxxxxxxxxx",
                       "approval_failure_reason": "plan_unavailable",
                       "buyer_account": {
+                        "banner_image_url": null,
                         "id": "biz_xxxxxxxxxxxxxx",
                         "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                         "route": "shine-time-auto-detailing",
@@ -35,12 +36,17 @@ import WhopSDK
                       },
                       "product": {
                         "id": "prod_xxxxxxxxxxxxxx",
-                        "title": "Persevering actuating local..."
+                        "title": "Ceramic Coating Package"
                       },
                       "product_id": "prod_xxxxxxxxxxxxxx",
                       "status": "pending",
                       "updated_at": "2026-01-01T12:00:00.000Z",
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "user_xxxxxxxxxxxxxx",
                         "name": "Dana Whitfield",
                         "profile_picture": {
@@ -66,7 +72,7 @@ import WhopSDK
                           "decimals": 2,
                           "display_decimals": 2
                         },
-                        "title": null,
+                        "title": "Unlimited Wash Club",
                         "trial_period_days": null
                       },
                       "variant_id": "plan_xxxxxxxxxxxxxx"
@@ -76,7 +82,9 @@ import WhopSDK
                     "end_cursor": "end_cursor",
                     "has_next_page": false,
                     "has_previous_page": false,
-                    "start_cursor": "WyJjdXJzb3IiLDFd"
+                    "start_cursor": "WyJjdXJzb3IiLDFd",
+                    "total_count": 1,
+                    "total_count_capped": true
                   }
                 }
                 """#.utf8
@@ -93,6 +101,7 @@ import WhopSDK
                     accountId: "biz_xxxxxxxxxxxxxx",
                     approvalFailureReason: Nullable<WaitlistEntryApprovalFailureReason>.value(WaitlistEntryApprovalFailureReason.planUnavailable),
                     buyerAccount: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                        bannerImageUrl: .null,
                         id: "biz_xxxxxxxxxxxxxx",
                         logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                         route: "shine-time-auto-detailing",
@@ -114,12 +123,17 @@ import WhopSDK
                     ],
                     product: Nullable<WaitlistEntryProduct>.value(WaitlistEntryProduct(
                         id: "prod_xxxxxxxxxxxxxx",
-                        title: "Persevering actuating local..."
+                        title: "Ceramic Coating Package"
                     )),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                     status: WaitlistEntryStatus.pending,
                     updatedAt: "2026-01-01T12:00:00.000Z",
                     user: UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "user_xxxxxxxxxxxxxx",
                         name: Nullable<String>.value("Dana Whitfield"),
                         profilePicture: UserProfilePicture(
@@ -145,7 +159,7 @@ import WhopSDK
                             decimals: 2,
                             displayDecimals: 2
                         ),
-                        title: .null,
+                        title: Nullable<String>.value("Unlimited Wash Club"),
                         trialPeriodDays: .null
                     ),
                     variantId: "plan_xxxxxxxxxxxxxx"
@@ -155,10 +169,17 @@ import WhopSDK
                 endCursor: Nullable<String>.value("end_cursor"),
                 hasNextPage: false,
                 hasPreviousPage: false,
-                startCursor: Nullable<String>.value("WyJjdXJzb3IiLDFd")
+                startCursor: Nullable<String>.value("WyJjdXJzb3IiLDFd"),
+                totalCount: Nullable<Int>.value(1),
+                totalCountCapped: true
             )
         )
-        let response = try await client.waitlistEntries.list(requestOptions: RequestOptions(additionalHeaders: stub.headers))
+        let response = try await client.waitlistEntries.list(
+            productIds: [
+                "prod_xxxxxxxxxxxxx"
+            ],
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
         try #require(response == expectedResponse)
     }
 
@@ -173,6 +194,7 @@ import WhopSDK
                       "account_id": "account_id",
                       "approval_failure_reason": "plan_unavailable",
                       "buyer_account": {
+                        "banner_image_url": "banner_image_url",
                         "id": "id",
                         "logo_url": "logo_url",
                         "route": "route",
@@ -207,6 +229,14 @@ import WhopSDK
                       "status": "pending",
                       "updated_at": "updated_at",
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -241,6 +271,7 @@ import WhopSDK
                       "account_id": "account_id",
                       "approval_failure_reason": "plan_unavailable",
                       "buyer_account": {
+                        "banner_image_url": "banner_image_url",
                         "id": "id",
                         "logo_url": "logo_url",
                         "route": "route",
@@ -275,6 +306,14 @@ import WhopSDK
                       "status": "pending",
                       "updated_at": "updated_at",
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -310,7 +349,9 @@ import WhopSDK
                     "end_cursor": "end_cursor",
                     "has_next_page": true,
                     "has_previous_page": true,
-                    "start_cursor": "start_cursor"
+                    "start_cursor": "start_cursor",
+                    "total_count": 1,
+                    "total_count_capped": true
                   }
                 }
                 """#.utf8
@@ -327,6 +368,7 @@ import WhopSDK
                     accountId: "account_id",
                     approvalFailureReason: Nullable<WaitlistEntryApprovalFailureReason>.value(WaitlistEntryApprovalFailureReason.planUnavailable),
                     buyerAccount: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                        bannerImageUrl: Nullable<String>.value("banner_image_url"),
                         id: "id",
                         logoUrl: Nullable<String>.value("logo_url"),
                         route: "route",
@@ -363,6 +405,14 @@ import WhopSDK
                     status: WaitlistEntryStatus.pending,
                     updatedAt: "updated_at",
                     user: UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -397,6 +447,7 @@ import WhopSDK
                     accountId: "account_id",
                     approvalFailureReason: Nullable<WaitlistEntryApprovalFailureReason>.value(WaitlistEntryApprovalFailureReason.planUnavailable),
                     buyerAccount: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                        bannerImageUrl: Nullable<String>.value("banner_image_url"),
                         id: "id",
                         logoUrl: Nullable<String>.value("logo_url"),
                         route: "route",
@@ -433,6 +484,14 @@ import WhopSDK
                     status: WaitlistEntryStatus.pending,
                     updatedAt: "updated_at",
                     user: UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -468,7 +527,9 @@ import WhopSDK
                 endCursor: Nullable<String>.value("end_cursor"),
                 hasNextPage: true,
                 hasPreviousPage: true,
-                startCursor: Nullable<String>.value("start_cursor")
+                startCursor: Nullable<String>.value("start_cursor"),
+                totalCount: Nullable<Int>.value(1),
+                totalCountCapped: true
             )
         )
         let response = try await client.waitlistEntries.list(requestOptions: RequestOptions(additionalHeaders: stub.headers))
@@ -484,6 +545,7 @@ import WhopSDK
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "approval_failure_reason": "plan_unavailable",
                   "buyer_account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
                     "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "route": "shine-time-auto-detailing",
@@ -505,12 +567,17 @@ import WhopSDK
                   },
                   "product": {
                     "id": "prod_xxxxxxxxxxxxxx",
-                    "title": "Persevering actuating local..."
+                    "title": "Ceramic Coating Package"
                   },
                   "product_id": "prod_xxxxxxxxxxxxxx",
                   "status": "pending",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -536,7 +603,7 @@ import WhopSDK
                       "decimals": 2,
                       "display_decimals": 2
                     },
-                    "title": "title",
+                    "title": "Unlimited Wash Club",
                     "trial_period_days": 1.1
                   },
                   "variant_id": "plan_xxxxxxxxxxxxxx"
@@ -553,6 +620,7 @@ import WhopSDK
             accountId: "biz_xxxxxxxxxxxxxx",
             approvalFailureReason: Nullable<WaitlistEntryApprovalFailureReason>.value(WaitlistEntryApprovalFailureReason.planUnavailable),
             buyerAccount: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
                 logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 route: "shine-time-auto-detailing",
@@ -574,12 +642,17 @@ import WhopSDK
             ],
             product: Nullable<WaitlistEntryProduct>.value(WaitlistEntryProduct(
                 id: "prod_xxxxxxxxxxxxxx",
-                title: "Persevering actuating local..."
+                title: "Ceramic Coating Package"
             )),
             productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
             status: WaitlistEntryStatus.pending,
             updatedAt: "2026-01-01T12:00:00.000Z",
             user: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -605,7 +678,7 @@ import WhopSDK
                     decimals: 2,
                     displayDecimals: 2
                 ),
-                title: Nullable<String>.value("title"),
+                title: Nullable<String>.value("Unlimited Wash Club"),
                 trialPeriodDays: Nullable<Double>.value(1.1)
             ),
             variantId: "plan_xxxxxxxxxxxxxx"
@@ -626,6 +699,7 @@ import WhopSDK
                   "account_id": "account_id",
                   "approval_failure_reason": "plan_unavailable",
                   "buyer_account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
                     "logo_url": "logo_url",
                     "route": "route",
@@ -660,6 +734,14 @@ import WhopSDK
                   "status": "pending",
                   "updated_at": "updated_at",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -702,6 +784,7 @@ import WhopSDK
             accountId: "account_id",
             approvalFailureReason: Nullable<WaitlistEntryApprovalFailureReason>.value(WaitlistEntryApprovalFailureReason.planUnavailable),
             buyerAccount: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
                 logoUrl: Nullable<String>.value("logo_url"),
                 route: "route",
@@ -738,6 +821,14 @@ import WhopSDK
             status: WaitlistEntryStatus.pending,
             updatedAt: "updated_at",
             user: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -844,6 +935,7 @@ import WhopSDK
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "approval_failure_reason": "plan_unavailable",
                   "buyer_account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
                     "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "route": "shine-time-auto-detailing",
@@ -865,12 +957,17 @@ import WhopSDK
                   },
                   "product": {
                     "id": "prod_xxxxxxxxxxxxxx",
-                    "title": "Persevering actuating local..."
+                    "title": "Ceramic Coating Package"
                   },
                   "product_id": "prod_xxxxxxxxxxxxxx",
                   "status": "pending",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -896,7 +993,7 @@ import WhopSDK
                       "decimals": 2,
                       "display_decimals": 2
                     },
-                    "title": "title",
+                    "title": "Unlimited Wash Club",
                     "trial_period_days": 1.1
                   },
                   "variant_id": "plan_xxxxxxxxxxxxxx"
@@ -913,6 +1010,7 @@ import WhopSDK
             accountId: "biz_xxxxxxxxxxxxxx",
             approvalFailureReason: Nullable<WaitlistEntryApprovalFailureReason>.value(WaitlistEntryApprovalFailureReason.planUnavailable),
             buyerAccount: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
                 logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 route: "shine-time-auto-detailing",
@@ -934,12 +1032,17 @@ import WhopSDK
             ],
             product: Nullable<WaitlistEntryProduct>.value(WaitlistEntryProduct(
                 id: "prod_xxxxxxxxxxxxxx",
-                title: "Persevering actuating local..."
+                title: "Ceramic Coating Package"
             )),
             productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
             status: WaitlistEntryStatus.pending,
             updatedAt: "2026-01-01T12:00:00.000Z",
             user: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -965,7 +1068,7 @@ import WhopSDK
                     decimals: 2,
                     displayDecimals: 2
                 ),
-                title: Nullable<String>.value("title"),
+                title: Nullable<String>.value("Unlimited Wash Club"),
                 trialPeriodDays: Nullable<Double>.value(1.1)
             ),
             variantId: "plan_xxxxxxxxxxxxxx"
@@ -986,6 +1089,7 @@ import WhopSDK
                   "account_id": "account_id",
                   "approval_failure_reason": "plan_unavailable",
                   "buyer_account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
                     "logo_url": "logo_url",
                     "route": "route",
@@ -1020,6 +1124,14 @@ import WhopSDK
                   "status": "pending",
                   "updated_at": "updated_at",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -1062,6 +1174,7 @@ import WhopSDK
             accountId: "account_id",
             approvalFailureReason: Nullable<WaitlistEntryApprovalFailureReason>.value(WaitlistEntryApprovalFailureReason.planUnavailable),
             buyerAccount: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
                 logoUrl: Nullable<String>.value("logo_url"),
                 route: "route",
@@ -1098,6 +1211,14 @@ import WhopSDK
             status: WaitlistEntryStatus.pending,
             updatedAt: "updated_at",
             user: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -1144,6 +1265,7 @@ import WhopSDK
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "approval_failure_reason": "plan_unavailable",
                   "buyer_account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
                     "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "route": "shine-time-auto-detailing",
@@ -1165,12 +1287,17 @@ import WhopSDK
                   },
                   "product": {
                     "id": "prod_xxxxxxxxxxxxxx",
-                    "title": "Persevering actuating local..."
+                    "title": "Ceramic Coating Package"
                   },
                   "product_id": "prod_xxxxxxxxxxxxxx",
                   "status": "pending",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -1196,7 +1323,7 @@ import WhopSDK
                       "decimals": 2,
                       "display_decimals": 2
                     },
-                    "title": "title",
+                    "title": "Unlimited Wash Club",
                     "trial_period_days": 1.1
                   },
                   "variant_id": "plan_xxxxxxxxxxxxxx"
@@ -1213,6 +1340,7 @@ import WhopSDK
             accountId: "biz_xxxxxxxxxxxxxx",
             approvalFailureReason: Nullable<WaitlistEntryApprovalFailureReason>.value(WaitlistEntryApprovalFailureReason.planUnavailable),
             buyerAccount: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
                 logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 route: "shine-time-auto-detailing",
@@ -1234,12 +1362,17 @@ import WhopSDK
             ],
             product: Nullable<WaitlistEntryProduct>.value(WaitlistEntryProduct(
                 id: "prod_xxxxxxxxxxxxxx",
-                title: "Persevering actuating local..."
+                title: "Ceramic Coating Package"
             )),
             productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
             status: WaitlistEntryStatus.pending,
             updatedAt: "2026-01-01T12:00:00.000Z",
             user: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -1265,7 +1398,7 @@ import WhopSDK
                     decimals: 2,
                     displayDecimals: 2
                 ),
-                title: Nullable<String>.value("title"),
+                title: Nullable<String>.value("Unlimited Wash Club"),
                 trialPeriodDays: Nullable<Double>.value(1.1)
             ),
             variantId: "plan_xxxxxxxxxxxxxx"
@@ -1286,6 +1419,7 @@ import WhopSDK
                   "account_id": "account_id",
                   "approval_failure_reason": "plan_unavailable",
                   "buyer_account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
                     "logo_url": "logo_url",
                     "route": "route",
@@ -1320,6 +1454,14 @@ import WhopSDK
                   "status": "pending",
                   "updated_at": "updated_at",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -1362,6 +1504,7 @@ import WhopSDK
             accountId: "account_id",
             approvalFailureReason: Nullable<WaitlistEntryApprovalFailureReason>.value(WaitlistEntryApprovalFailureReason.planUnavailable),
             buyerAccount: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
                 logoUrl: Nullable<String>.value("logo_url"),
                 route: "route",
@@ -1398,6 +1541,14 @@ import WhopSDK
             status: WaitlistEntryStatus.pending,
             updatedAt: "updated_at",
             user: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -1444,6 +1595,7 @@ import WhopSDK
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "approval_failure_reason": "plan_unavailable",
                   "buyer_account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
                     "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "route": "shine-time-auto-detailing",
@@ -1465,12 +1617,17 @@ import WhopSDK
                   },
                   "product": {
                     "id": "prod_xxxxxxxxxxxxxx",
-                    "title": "Persevering actuating local..."
+                    "title": "Ceramic Coating Package"
                   },
                   "product_id": "prod_xxxxxxxxxxxxxx",
                   "status": "pending",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -1496,7 +1653,7 @@ import WhopSDK
                       "decimals": 2,
                       "display_decimals": 2
                     },
-                    "title": "title",
+                    "title": "Unlimited Wash Club",
                     "trial_period_days": 1.1
                   },
                   "variant_id": "plan_xxxxxxxxxxxxxx"
@@ -1513,6 +1670,7 @@ import WhopSDK
             accountId: "biz_xxxxxxxxxxxxxx",
             approvalFailureReason: Nullable<WaitlistEntryApprovalFailureReason>.value(WaitlistEntryApprovalFailureReason.planUnavailable),
             buyerAccount: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
                 logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 route: "shine-time-auto-detailing",
@@ -1534,12 +1692,17 @@ import WhopSDK
             ],
             product: Nullable<WaitlistEntryProduct>.value(WaitlistEntryProduct(
                 id: "prod_xxxxxxxxxxxxxx",
-                title: "Persevering actuating local..."
+                title: "Ceramic Coating Package"
             )),
             productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
             status: WaitlistEntryStatus.pending,
             updatedAt: "2026-01-01T12:00:00.000Z",
             user: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -1565,7 +1728,7 @@ import WhopSDK
                     decimals: 2,
                     displayDecimals: 2
                 ),
-                title: Nullable<String>.value("title"),
+                title: Nullable<String>.value("Unlimited Wash Club"),
                 trialPeriodDays: Nullable<Double>.value(1.1)
             ),
             variantId: "plan_xxxxxxxxxxxxxx"
@@ -1586,6 +1749,7 @@ import WhopSDK
                   "account_id": "account_id",
                   "approval_failure_reason": "plan_unavailable",
                   "buyer_account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
                     "logo_url": "logo_url",
                     "route": "route",
@@ -1620,6 +1784,14 @@ import WhopSDK
                   "status": "pending",
                   "updated_at": "updated_at",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -1662,6 +1834,7 @@ import WhopSDK
             accountId: "account_id",
             approvalFailureReason: Nullable<WaitlistEntryApprovalFailureReason>.value(WaitlistEntryApprovalFailureReason.planUnavailable),
             buyerAccount: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
                 logoUrl: Nullable<String>.value("logo_url"),
                 route: "route",
@@ -1698,6 +1871,14 @@ import WhopSDK
             status: WaitlistEntryStatus.pending,
             updatedAt: "updated_at",
             user: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -1744,6 +1925,7 @@ import WhopSDK
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "approval_failure_reason": "plan_unavailable",
                   "buyer_account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
                     "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "route": "shine-time-auto-detailing",
@@ -1765,12 +1947,17 @@ import WhopSDK
                   },
                   "product": {
                     "id": "prod_xxxxxxxxxxxxxx",
-                    "title": "Persevering actuating local..."
+                    "title": "Ceramic Coating Package"
                   },
                   "product_id": "prod_xxxxxxxxxxxxxx",
                   "status": "pending",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -1796,7 +1983,7 @@ import WhopSDK
                       "decimals": 2,
                       "display_decimals": 2
                     },
-                    "title": "title",
+                    "title": "Unlimited Wash Club",
                     "trial_period_days": 1.1
                   },
                   "variant_id": "plan_xxxxxxxxxxxxxx"
@@ -1813,6 +2000,7 @@ import WhopSDK
             accountId: "biz_xxxxxxxxxxxxxx",
             approvalFailureReason: Nullable<WaitlistEntryApprovalFailureReason>.value(WaitlistEntryApprovalFailureReason.planUnavailable),
             buyerAccount: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
                 logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 route: "shine-time-auto-detailing",
@@ -1834,12 +2022,17 @@ import WhopSDK
             ],
             product: Nullable<WaitlistEntryProduct>.value(WaitlistEntryProduct(
                 id: "prod_xxxxxxxxxxxxxx",
-                title: "Persevering actuating local..."
+                title: "Ceramic Coating Package"
             )),
             productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
             status: WaitlistEntryStatus.pending,
             updatedAt: "2026-01-01T12:00:00.000Z",
             user: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -1865,7 +2058,7 @@ import WhopSDK
                     decimals: 2,
                     displayDecimals: 2
                 ),
-                title: Nullable<String>.value("title"),
+                title: Nullable<String>.value("Unlimited Wash Club"),
                 trialPeriodDays: Nullable<Double>.value(1.1)
             ),
             variantId: "plan_xxxxxxxxxxxxxx"
@@ -1886,6 +2079,7 @@ import WhopSDK
                   "account_id": "account_id",
                   "approval_failure_reason": "plan_unavailable",
                   "buyer_account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
                     "logo_url": "logo_url",
                     "route": "route",
@@ -1920,6 +2114,14 @@ import WhopSDK
                   "status": "pending",
                   "updated_at": "updated_at",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -1962,6 +2164,7 @@ import WhopSDK
             accountId: "account_id",
             approvalFailureReason: Nullable<WaitlistEntryApprovalFailureReason>.value(WaitlistEntryApprovalFailureReason.planUnavailable),
             buyerAccount: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
                 logoUrl: Nullable<String>.value("logo_url"),
                 route: "route",
@@ -1998,6 +2201,14 @@ import WhopSDK
             status: WaitlistEntryStatus.pending,
             updatedAt: "updated_at",
             user: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(

@@ -43,7 +43,7 @@ public final class ChannelsClient: Sendable {
     /// - Parameter viewed: `true` returns community channels you have opened; `false` returns those you never have. Requires authenticating as a user.
     /// - Parameter requested: `true` returns your pending direct-message requests; `false` returns your accepted private channels. Requires `private` in `kind` and authenticating as a user. With `support` also in `kind`, `false` keeps support channels and `true` returns only pending requests.
     /// - Parameter order: The field to sort by. Defaults to `last_viewed_at` for community channels and `last_message_at` for private and support channels. Ties sort in a stable order. Cannot be supplied with updated_after.
-    /// - Parameter includeMembers: Include the current members of private and support channels, including you, with their public profiles.
+    /// - Parameter includeMembers: Members to include for private and support channels, with their public profiles. `current` includes current members. `current_and_deleted` also includes former members, marked with `deleted_at`. Omit or pass `null` to leave out members.
     /// - Parameter includeLastMessage: Include the most recent message you can see, with its author.
     /// - Parameter direction: The sort direction. Defaults to `desc`. Cannot be supplied with updated_after.
     /// - Parameter includeDeleted: Include redacted entries for deleted channels and your removed memberships. Use deleted_at to remove these channels from your cache.
@@ -51,7 +51,7 @@ public final class ChannelsClient: Sendable {
     /// - Parameter createdBefore: Return only channels created before this ISO 8601 timestamp.
     /// - Parameter createdAfter: Return only channels created after this ISO 8601 timestamp.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func list(first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, includeTotalCount: Bool? = nil, kind: [ListChannelsRequestKindItem]? = nil, supportRole: ListChannelsRequestSupportRole? = nil, accountId: String? = nil, query: String? = nil, status: ListChannelsRequestStatus? = nil, awaitingReply: Bool? = nil, unread: Bool? = nil, pinned: Bool? = nil, viewed: Bool? = nil, requested: Bool? = nil, order: ListChannelsRequestOrder? = nil, includeMembers: Bool? = nil, includeLastMessage: Bool? = nil, direction: ListChannelsRequestDirection? = nil, includeDeleted: Bool? = nil, updatedAfter: String? = nil, createdBefore: String? = nil, createdAfter: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListChannelsResponse {
+    public func list(first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, includeTotalCount: Bool? = nil, kind: [ListChannelsRequestKindItem]? = nil, supportRole: ListChannelsRequestSupportRole? = nil, accountId: String? = nil, query: String? = nil, status: ListChannelsRequestStatus? = nil, awaitingReply: Bool? = nil, unread: Bool? = nil, pinned: Bool? = nil, viewed: Bool? = nil, requested: Bool? = nil, order: ListChannelsRequestOrder? = nil, includeMembers: Nullable<ListChannelsRequestIncludeMembers>? = nil, includeLastMessage: Bool? = nil, direction: ListChannelsRequestDirection? = nil, includeDeleted: Bool? = nil, updatedAfter: String? = nil, createdBefore: String? = nil, createdAfter: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListChannelsResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/channels",
@@ -72,7 +72,7 @@ public final class ChannelsClient: Sendable {
                 "viewed": viewed.map { .bool($0) }, 
                 "requested": requested.map { .bool($0) }, 
                 "order": order.map { .string($0.rawValue) }, 
-                "include_members": includeMembers.map { .bool($0) }, 
+                "include_members": includeMembers?.wrappedValue.map { .string($0.rawValue) }, 
                 "include_last_message": includeLastMessage.map { .bool($0) }, 
                 "direction": direction.map { .string($0.rawValue) }, 
                 "include_deleted": includeDeleted.map { .bool($0) }, 
@@ -204,7 +204,7 @@ public final class ChannelsClient: Sendable {
         )
     }
 
-    /// Accept a direct-message request.
+    /// Accept a direct-message request or restore a hidden conversation. Your membership must not have been removed.
     ///
     /// ```swift
     /// import Foundation

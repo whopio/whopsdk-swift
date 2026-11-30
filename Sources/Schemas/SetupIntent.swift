@@ -33,7 +33,7 @@ public struct SetupIntent: Codable, Hashable, Sendable {
     public let threeDsVerified: Bool
     /// When the setup intent was last updated, as an ISO 8601 timestamp.
     public let updatedAt: String
-    /// The user saving the payment method. Null when the buyer is a company rather than a user.
+    /// The user saving the payment method. Null when the buyer is an account rather than a user.
     public let user: Nullable<UserSummary>
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]

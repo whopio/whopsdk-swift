@@ -14,4 +14,13 @@ public enum PlatformTrendsReportsRequestOrder: String, Codable, Hashable, CaseIt
     case avgBusinessAge = "avg_business_age"
     case avgOwnerAge = "avg_owner_age"
     case avgCustomerAge = "avg_customer_age"
+    case p10GrossRevenue = "p10_gross_revenue"
+    case p25GrossRevenue = "p25_gross_revenue"
+    case p75GrossRevenue = "p75_gross_revenue"
+    case p90GrossRevenue = "p90_gross_revenue"
+    case whopIndex = "whop_index"
+    case checkouts
+    case paymentStarted = "payment_started"
+    case completedCheckouts = "completed_checkouts"
+    case checkoutConversion = "checkout_conversion"
 }

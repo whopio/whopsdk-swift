@@ -20,7 +20,7 @@ import WhopSDK
                         }
                       ],
                       "comment_count": 42,
-                      "content": "## My Strategy\n\nHere are the key steps...",
+                      "content": "## Ceramic Coating Care\n\nHere are the key steps...",
                       "created_at": "2023-12-01T05:00:00Z",
                       "id": "id",
                       "is_edited": true,
@@ -28,12 +28,12 @@ import WhopSDK
                       "is_poster_admin": true,
                       "like_count": 42,
                       "parent_id": "parent_id",
-                      "title": "Weekly Market Analysis - February 2025",
+                      "title": "Ceramic Coating Care - February 2025",
                       "updated_at": "2023-12-01T05:00:00Z",
                       "user": {
                         "id": "user_xxxxxxxxxxxxx",
-                        "name": "John Doe",
-                        "username": "johndoe42"
+                        "name": "Marcus Webb",
+                        "username": "marcuswebb"
                       },
                       "view_count": 42
                     }
@@ -65,7 +65,7 @@ import WhopSDK
                         )
                     ],
                     commentCount: 42,
-                    content: Nullable<String>.value("## My Strategy\n\nHere are the key steps..."),
+                    content: Nullable<String>.value("## Ceramic Coating Care\n\nHere are the key steps..."),
                     createdAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
                     id: "id",
                     isEdited: true,
@@ -73,12 +73,12 @@ import WhopSDK
                     isPosterAdmin: true,
                     likeCount: Nullable<Int>.value(42),
                     parentId: Nullable<String>.value("parent_id"),
-                    title: Nullable<String>.value("Weekly Market Analysis - February 2025"),
+                    title: Nullable<String>.value("Ceramic Coating Care - February 2025"),
                     updatedAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
                     user: ForumPostListItemUser(
                         id: "user_xxxxxxxxxxxxx",
-                        name: Nullable<String>.value("John Doe"),
-                        username: "johndoe42"
+                        name: Nullable<String>.value("Marcus Webb"),
+                        username: "marcuswebb"
                     ),
                     viewCount: Nullable<Int>.value(42)
                 )
@@ -286,7 +286,7 @@ import WhopSDK
                     }
                   ],
                   "comment_count": 42,
-                  "content": "## My Strategy\n\nHere are the key steps...",
+                  "content": "## Ceramic Coating Care\n\nHere are the key steps...",
                   "created_at": "2023-12-01T05:00:00Z",
                   "id": "id",
                   "is_edited": true,
@@ -294,12 +294,12 @@ import WhopSDK
                   "is_poster_admin": true,
                   "like_count": 42,
                   "parent_id": "parent_id",
-                  "title": "Weekly Market Analysis - February 2025",
+                  "title": "Ceramic Coating Care - February 2025",
                   "updated_at": "2023-12-01T05:00:00Z",
                   "user": {
                     "id": "user_xxxxxxxxxxxxx",
-                    "name": "John Doe",
-                    "username": "johndoe42"
+                    "name": "Marcus Webb",
+                    "username": "marcuswebb"
                   },
                   "view_count": 42
                 }
@@ -321,7 +321,7 @@ import WhopSDK
                 )
             ],
             commentCount: 42,
-            content: Nullable<String>.value("## My Strategy\n\nHere are the key steps..."),
+            content: Nullable<String>.value("## Ceramic Coating Care\n\nHere are the key steps..."),
             createdAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
             id: "id",
             isEdited: true,
@@ -329,12 +329,12 @@ import WhopSDK
             isPosterAdmin: true,
             likeCount: Nullable<Int>.value(42),
             parentId: Nullable<String>.value("parent_id"),
-            title: Nullable<String>.value("Weekly Market Analysis - February 2025"),
+            title: Nullable<String>.value("Ceramic Coating Care - February 2025"),
             updatedAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
             user: ForumPostUser(
                 id: "user_xxxxxxxxxxxxx",
-                name: Nullable<String>.value("John Doe"),
-                username: "johndoe42"
+                name: Nullable<String>.value("Marcus Webb"),
+                username: "marcuswebb"
             ),
             viewCount: Nullable<Int>.value(42)
         )
@@ -446,7 +446,7 @@ import WhopSDK
                     }
                   ],
                   "comment_count": 42,
-                  "content": "## My Strategy\n\nHere are the key steps...",
+                  "content": "## Ceramic Coating Care\n\nHere are the key steps...",
                   "created_at": "2023-12-01T05:00:00Z",
                   "id": "id",
                   "is_edited": true,
@@ -454,12 +454,12 @@ import WhopSDK
                   "is_poster_admin": true,
                   "like_count": 42,
                   "parent_id": "parent_id",
-                  "title": "Weekly Market Analysis - February 2025",
+                  "title": "Ceramic Coating Care - February 2025",
                   "updated_at": "2023-12-01T05:00:00Z",
                   "user": {
                     "id": "user_xxxxxxxxxxxxx",
-                    "name": "John Doe",
-                    "username": "johndoe42"
+                    "name": "Marcus Webb",
+                    "username": "marcuswebb"
                   },
                   "view_count": 42
                 }
@@ -481,7 +481,7 @@ import WhopSDK
                 )
             ],
             commentCount: 42,
-            content: Nullable<String>.value("## My Strategy\n\nHere are the key steps..."),
+            content: Nullable<String>.value("## Ceramic Coating Care\n\nHere are the key steps..."),
             createdAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
             id: "id",
             isEdited: true,
@@ -489,12 +489,12 @@ import WhopSDK
             isPosterAdmin: true,
             likeCount: Nullable<Int>.value(42),
             parentId: Nullable<String>.value("parent_id"),
-            title: Nullable<String>.value("Weekly Market Analysis - February 2025"),
+            title: Nullable<String>.value("Ceramic Coating Care - February 2025"),
             updatedAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
             user: ForumPostUser(
                 id: "user_xxxxxxxxxxxxx",
-                name: Nullable<String>.value("John Doe"),
-                username: "johndoe42"
+                name: Nullable<String>.value("Marcus Webb"),
+                username: "marcuswebb"
             ),
             viewCount: Nullable<Int>.value(42)
         )
@@ -606,7 +606,7 @@ import WhopSDK
                     }
                   ],
                   "comment_count": 42,
-                  "content": "## My Strategy\n\nHere are the key steps...",
+                  "content": "## Ceramic Coating Care\n\nHere are the key steps...",
                   "created_at": "2023-12-01T05:00:00Z",
                   "id": "id",
                   "is_edited": true,
@@ -614,12 +614,12 @@ import WhopSDK
                   "is_poster_admin": true,
                   "like_count": 42,
                   "parent_id": "parent_id",
-                  "title": "Weekly Market Analysis - February 2025",
+                  "title": "Ceramic Coating Care - February 2025",
                   "updated_at": "2023-12-01T05:00:00Z",
                   "user": {
                     "id": "user_xxxxxxxxxxxxx",
-                    "name": "John Doe",
-                    "username": "johndoe42"
+                    "name": "Marcus Webb",
+                    "username": "marcuswebb"
                   },
                   "view_count": 42
                 }
@@ -641,7 +641,7 @@ import WhopSDK
                 )
             ],
             commentCount: 42,
-            content: Nullable<String>.value("## My Strategy\n\nHere are the key steps..."),
+            content: Nullable<String>.value("## Ceramic Coating Care\n\nHere are the key steps..."),
             createdAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
             id: "id",
             isEdited: true,
@@ -649,12 +649,12 @@ import WhopSDK
             isPosterAdmin: true,
             likeCount: Nullable<Int>.value(42),
             parentId: Nullable<String>.value("parent_id"),
-            title: Nullable<String>.value("Weekly Market Analysis - February 2025"),
+            title: Nullable<String>.value("Ceramic Coating Care - February 2025"),
             updatedAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
             user: ForumPostUser(
                 id: "user_xxxxxxxxxxxxx",
-                name: Nullable<String>.value("John Doe"),
-                username: "johndoe42"
+                name: Nullable<String>.value("Marcus Webb"),
+                username: "marcuswebb"
             ),
             viewCount: Nullable<Int>.value(42)
         )

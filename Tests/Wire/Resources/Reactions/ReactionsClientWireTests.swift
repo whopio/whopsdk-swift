@@ -16,8 +16,8 @@ import WhopSDK
                       "resource_id": "resource_id",
                       "user": {
                         "id": "user_xxxxxxxxxxxxx",
-                        "name": "John Doe",
-                        "username": "johndoe42"
+                        "name": "Marcus Webb",
+                        "username": "marcuswebb"
                       }
                     }
                   ],
@@ -44,8 +44,8 @@ import WhopSDK
                     resourceId: "resource_id",
                     user: ReactionListItemUser(
                         id: "user_xxxxxxxxxxxxx",
-                        name: Nullable<String>.value("John Doe"),
-                        username: "johndoe42"
+                        name: Nullable<String>.value("Marcus Webb"),
+                        username: "marcuswebb"
                     )
                 )
             ],
@@ -156,8 +156,8 @@ import WhopSDK
                   "resource_id": "resource_id",
                   "user": {
                     "id": "user_xxxxxxxxxxxxx",
-                    "name": "John Doe",
-                    "username": "johndoe42"
+                    "name": "Marcus Webb",
+                    "username": "marcuswebb"
                   }
                 }
                 """#.utf8
@@ -174,8 +174,8 @@ import WhopSDK
             resourceId: "resource_id",
             user: ReactionUser(
                 id: "user_xxxxxxxxxxxxx",
-                name: Nullable<String>.value("John Doe"),
-                username: "johndoe42"
+                name: Nullable<String>.value("Marcus Webb"),
+                username: "marcuswebb"
             )
         )
         let response = try await client.reactions.create(
@@ -236,8 +236,8 @@ import WhopSDK
                   "resource_id": "resource_id",
                   "user": {
                     "id": "user_xxxxxxxxxxxxx",
-                    "name": "John Doe",
-                    "username": "johndoe42"
+                    "name": "Marcus Webb",
+                    "username": "marcuswebb"
                   }
                 }
                 """#.utf8
@@ -254,8 +254,8 @@ import WhopSDK
             resourceId: "resource_id",
             user: ReactionUser(
                 id: "user_xxxxxxxxxxxxx",
-                name: Nullable<String>.value("John Doe"),
-                username: "johndoe42"
+                name: Nullable<String>.value("Marcus Webb"),
+                username: "marcuswebb"
             )
         )
         let response = try await client.reactions.retrieve(

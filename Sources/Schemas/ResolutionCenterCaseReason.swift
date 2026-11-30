@@ -7,4 +7,5 @@ public enum ResolutionCenterCaseReason: String, Codable, Hashable, CaseIterable,
     case notAsDescribed = "not_as_described"
     case productUnacceptable = "product_unacceptable"
     case subscriptionCanceled = "subscription_canceled"
+    case creditNotProcessed = "credit_not_processed"
 }

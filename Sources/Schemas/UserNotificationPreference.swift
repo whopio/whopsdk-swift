@@ -7,10 +7,10 @@ public struct UserNotificationPreference: Codable, Hashable, Sendable {
     public let id: String
     /// What the user is notified about in this scope: `all` or `nothing`.
     public let level: UserNotificationPreferenceLevel
-    /// The type of object. Always `notification_preference`.
-    public let object: UserNotificationPreferenceObject
     /// What the preference applies to. Echo it back to `PATCH /users/me/preferences/notifications` to change this preference.
     public let scope: NotificationPreferenceScope
+    /// Always `notification_preference`.
+    public let type: UserNotificationPreferenceType
     /// When the preference was last changed, as an ISO 8601 timestamp.
     public let updatedAt: String
     /// Additional properties that are not explicitly defined in the schema
@@ -20,16 +20,16 @@ public struct UserNotificationPreference: Codable, Hashable, Sendable {
         createdAt: String,
         id: String,
         level: UserNotificationPreferenceLevel,
-        object: UserNotificationPreferenceObject,
         scope: NotificationPreferenceScope,
+        type: UserNotificationPreferenceType,
         updatedAt: String,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.createdAt = createdAt
         self.id = id
         self.level = level
-        self.object = object
         self.scope = scope
+        self.type = type
         self.updatedAt = updatedAt
         self.additionalProperties = additionalProperties
     }
@@ -39,8 +39,8 @@ public struct UserNotificationPreference: Codable, Hashable, Sendable {
         self.createdAt = try container.decode(String.self, forKey: .createdAt)
         self.id = try container.decode(String.self, forKey: .id)
         self.level = try container.decode(UserNotificationPreferenceLevel.self, forKey: .level)
-        self.object = try container.decode(UserNotificationPreferenceObject.self, forKey: .object)
         self.scope = try container.decode(NotificationPreferenceScope.self, forKey: .scope)
+        self.type = try container.decode(UserNotificationPreferenceType.self, forKey: .type)
         self.updatedAt = try container.decode(String.self, forKey: .updatedAt)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
@@ -51,8 +51,8 @@ public struct UserNotificationPreference: Codable, Hashable, Sendable {
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.id, forKey: .id)
         try container.encode(self.level, forKey: .level)
-        try container.encode(self.object, forKey: .object)
         try container.encode(self.scope, forKey: .scope)
+        try container.encode(self.type, forKey: .type)
         try container.encode(self.updatedAt, forKey: .updatedAt)
     }
 
@@ -61,8 +61,8 @@ public struct UserNotificationPreference: Codable, Hashable, Sendable {
         case createdAt = "created_at"
         case id
         case level
-        case object
         case scope
+        case type
         case updatedAt = "updated_at"
     }
 }

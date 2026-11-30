@@ -46,7 +46,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
     public let costPerMille: Double
     /// Spend divided by attributed purchases; null when purchases are not a goal and none are attributed.
     public let costPerPurchase: Nullable<Double>
-    /// Spend divided by Whop pixel-attributed results; null when nothing Whop-attributable is being optimized for.
+    /// Spend divided by Whop pixel-attributed results. For `impressions`, it's the spend per 1,000 impressions. `null` when nothing Whop-attributable is being optimized for.
     public let costPerResult: Nullable<Double>
     /// Spend divided by attributed schedule events; null when schedules are not the goal and none are attributed.
     public let costPerSchedule: Nullable<Double>
@@ -64,13 +64,13 @@ public struct AdGroup: Codable, Hashable, Sendable {
     public let customEventCounts: [String: JSONValue]
     /// Conversion value attributed to each custom event, keyed by event name like custom_event_counts. Sums the value passed to whop.track, normalized to USD; events fired without a value contribute 0.
     public let customEventValues: [String: JSONValue]
-    /// Hours the ad group delivers in each week, keyed by day. Days it doesn't deliver are omitted. `null` when it delivers at every hour. Some platforms need a lifetime `budget_type` for a schedule, on the ad group or on its campaign when the campaign holds the budget.
+    /// Hours the ad group delivers in each week, keyed by day. Days it doesn't deliver are omitted. `null` when it delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.
     public let deliverySchedule: Nullable<AdGroupDeliverySchedule>
     /// Whether ads in this ad group are delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned.
     public let deliveryStatus: AdGroupDeliveryStatus
     /// Age, gender, and automatic-audience targeting.
     public let demographics: AdGroupDemographics
-    /// Cost per result to aim for (`average_target`) or never exceed (`maximum_target`). `null` for `minimum_cost` bidding.
+    /// The cost per result the advertiser wants for this ad group, in USD. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when the ad group uses its campaign's `desired_cost_per_result`.
     public let desiredCostPerResult: Nullable<Double>
     /// Device platforms and operating systems targeted.
     public let devices: AdGroupDevices
@@ -101,7 +101,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
     public let reach: Double
     /// Locations targeted and excluded.
     public let regions: AdGroupRegions
-    /// The Whop pixel conversion event whose attributed count represents results — the optimization goal, or the highest-volume attributed event for campaigns that budget per ad group. Null when the goal isn't a Whop-attributed event.
+    /// The Whop pixel event whose attributed count represents results. It's the optimization goal, or the highest-volume attributed event for a campaign that budgets per ad group. `impressions` counts reported impressions. `null` when the goal isn't a Whop-attributed event.
     public let resultEvent: Nullable<AdGroupResultEvent>
     /// The merchant-defined event name when result_event is custom; null for the standard events.
     public let resultEventName: Nullable<String>

@@ -26,6 +26,8 @@ public enum DomainIssueCode: String, Codable, Hashable, CaseIterable, Sendable {
     case transferRejected = "transfer_rejected"
     case transferNotCancellable = "transfer_not_cancellable"
     case domainTransferFailed = "domain_transfer_failed"
+    case transferOutLocked = "transfer_out_locked"
+    case registrarUnavailable = "registrar_unavailable"
     case applePayUnverified = "apple_pay_unverified"
     case pixelNotSeen = "pixel_not_seen"
     case pixelNotInstalled = "pixel_not_installed"

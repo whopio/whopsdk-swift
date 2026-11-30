@@ -63,6 +63,8 @@ public struct AccountFees: Codable, Hashable, Sendable {
     public let sepaDispute: AccountFee
     /// A flat fee in euros (EUR), charged when the buyer's bank returns a SEPA Direct Debit payment unpaid.
     public let sepaReturn: AccountFee
+    /// How this account charges its subaccounts, and whether the caller can change it. `null` for a subaccount.
+    public let subaccountFeeMode: Nullable<AccountSubaccountFeeMode>
     /// Charged when Whop calculates tax on a payment and the account remits the tax itself. An account whose `tax_remitted_by` is `null` pays it on every taxed payment.
     public let taxCalculation: AccountFee
     /// Charged when Whop collects and remits tax on the account's behalf.
@@ -106,6 +108,7 @@ public struct AccountFees: Codable, Hashable, Sendable {
         revshare: AccountFee,
         sepaDispute: AccountFee,
         sepaReturn: AccountFee,
+        subaccountFeeMode: Nullable<AccountSubaccountFeeMode>,
         taxCalculation: AccountFee,
         taxService: AccountFee,
         threeDs: AccountFee,
@@ -143,6 +146,7 @@ public struct AccountFees: Codable, Hashable, Sendable {
         self.revshare = revshare
         self.sepaDispute = sepaDispute
         self.sepaReturn = sepaReturn
+        self.subaccountFeeMode = subaccountFeeMode
         self.taxCalculation = taxCalculation
         self.taxService = taxService
         self.threeDs = threeDs
@@ -183,6 +187,7 @@ public struct AccountFees: Codable, Hashable, Sendable {
         self.revshare = try container.decode(AccountFee.self, forKey: .revshare)
         self.sepaDispute = try container.decode(AccountFee.self, forKey: .sepaDispute)
         self.sepaReturn = try container.decode(AccountFee.self, forKey: .sepaReturn)
+        self.subaccountFeeMode = try container.decode(Nullable<AccountSubaccountFeeMode>.self, forKey: .subaccountFeeMode)
         self.taxCalculation = try container.decode(AccountFee.self, forKey: .taxCalculation)
         self.taxService = try container.decode(AccountFee.self, forKey: .taxService)
         self.threeDs = try container.decode(AccountFee.self, forKey: .threeDs)
@@ -224,6 +229,7 @@ public struct AccountFees: Codable, Hashable, Sendable {
         try container.encode(self.revshare, forKey: .revshare)
         try container.encode(self.sepaDispute, forKey: .sepaDispute)
         try container.encode(self.sepaReturn, forKey: .sepaReturn)
+        try container.encode(self.subaccountFeeMode, forKey: .subaccountFeeMode)
         try container.encode(self.taxCalculation, forKey: .taxCalculation)
         try container.encode(self.taxService, forKey: .taxService)
         try container.encode(self.threeDs, forKey: .threeDs)
@@ -263,6 +269,7 @@ public struct AccountFees: Codable, Hashable, Sendable {
         case revshare
         case sepaDispute = "sepa_dispute"
         case sepaReturn = "sepa_return"
+        case subaccountFeeMode = "subaccount_fee_mode"
         case taxCalculation = "tax_calculation"
         case taxService = "tax_service"
         case threeDs = "three_ds"

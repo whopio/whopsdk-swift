@@ -19,6 +19,8 @@ public struct CreateQuoteSwapsResponse: Codable, Hashable, Sendable {
     public let fromToken: [String: JSONValue]
     /// Metadata from the request.
     public let metadata: [String: JSONValue]
+    /// Mid-market exchange rate for a fiat pair, before the FX charge, as a decimal string. `rate` is after the FX charge. `null` for a crypto pair.
+    public let midMarketRate: Nullable<String>
     public let object: CreateQuoteSwapsResponseObject
     /// Quoted exchange rate.
     public let rate: String
@@ -41,6 +43,7 @@ public struct CreateQuoteSwapsResponse: Codable, Hashable, Sendable {
         fromAddress: Nullable<String>? = nil,
         fromToken: [String: JSONValue],
         metadata: [String: JSONValue],
+        midMarketRate: Nullable<String>,
         object: CreateQuoteSwapsResponseObject,
         rate: String,
         requiresTokenApproval: Nullable<Bool>? = nil,
@@ -57,6 +60,7 @@ public struct CreateQuoteSwapsResponse: Codable, Hashable, Sendable {
         self.fromAddress = fromAddress
         self.fromToken = fromToken
         self.metadata = metadata
+        self.midMarketRate = midMarketRate
         self.object = object
         self.rate = rate
         self.requiresTokenApproval = requiresTokenApproval
@@ -76,6 +80,7 @@ public struct CreateQuoteSwapsResponse: Codable, Hashable, Sendable {
         self.fromAddress = try container.decodeNullableIfPresent(String.self, forKey: .fromAddress)
         self.fromToken = try container.decode([String: JSONValue].self, forKey: .fromToken)
         self.metadata = try container.decode([String: JSONValue].self, forKey: .metadata)
+        self.midMarketRate = try container.decode(Nullable<String>.self, forKey: .midMarketRate)
         self.object = try container.decode(CreateQuoteSwapsResponseObject.self, forKey: .object)
         self.rate = try container.decode(String.self, forKey: .rate)
         self.requiresTokenApproval = try container.decodeNullableIfPresent(Bool.self, forKey: .requiresTokenApproval)
@@ -96,6 +101,7 @@ public struct CreateQuoteSwapsResponse: Codable, Hashable, Sendable {
         try container.encodeNullableIfPresent(self.fromAddress, forKey: .fromAddress)
         try container.encode(self.fromToken, forKey: .fromToken)
         try container.encode(self.metadata, forKey: .metadata)
+        try container.encode(self.midMarketRate, forKey: .midMarketRate)
         try container.encode(self.object, forKey: .object)
         try container.encode(self.rate, forKey: .rate)
         try container.encodeNullableIfPresent(self.requiresTokenApproval, forKey: .requiresTokenApproval)
@@ -114,6 +120,7 @@ public struct CreateQuoteSwapsResponse: Codable, Hashable, Sendable {
         case fromAddress = "from_address"
         case fromToken = "from_token"
         case metadata
+        case midMarketRate = "mid_market_rate"
         case object
         case rate
         case requiresTokenApproval = "requires_token_approval"

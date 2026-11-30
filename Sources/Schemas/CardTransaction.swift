@@ -17,7 +17,7 @@ public struct CardTransaction: Codable, Hashable, Sendable {
     public let id: String
     /// True when the merchant is outside the card's home country.
     public let international: Bool
-    /// Whop Levels points this transaction earned for the business. Negative for a refund that takes them back. Null when it earns none: a transaction that hasn't settled or was declined.
+    /// Whop Levels points this transaction earned for the business. Negative for a refund that takes them back. For a pending transaction, the points it will earn once it settles. Null when it earns none, such as a declined transaction.
     public let levelsPoints: Nullable<Double>
     /// Amount the merchant charged in their own currency. Pair with `currency`.
     public let localAmount: Nullable<Double>

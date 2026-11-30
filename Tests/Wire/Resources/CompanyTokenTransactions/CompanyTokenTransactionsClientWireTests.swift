@@ -28,8 +28,8 @@ import WhopSDK
                       "transaction_type": "add",
                       "user": {
                         "id": "user_xxxxxxxxxxxxx",
-                        "name": "John Doe",
-                        "username": "johndoe42"
+                        "name": "Marcus Webb",
+                        "username": "marcuswebb"
                       }
                     }
                   ],
@@ -68,8 +68,8 @@ import WhopSDK
                     transactionType: CompanyTokenTransactionTypes.add,
                     user: CompanyTokenTransactionListItemUser(
                         id: "user_xxxxxxxxxxxxx",
-                        name: Nullable<String>.value("John Doe"),
-                        username: "johndoe42"
+                        name: Nullable<String>.value("Marcus Webb"),
+                        username: "marcuswebb"
                     )
                 )
             ],
@@ -241,8 +241,8 @@ import WhopSDK
                   "transaction_type": "add",
                   "user": {
                     "id": "user_xxxxxxxxxxxxx",
-                    "name": "John Doe",
-                    "username": "johndoe42"
+                    "name": "Marcus Webb",
+                    "username": "marcuswebb"
                   }
                 }
                 """#.utf8
@@ -271,8 +271,8 @@ import WhopSDK
             transactionType: CompanyTokenTransactionTypes.add,
             user: CompanyTokenTransactionUser(
                 id: "user_xxxxxxxxxxxxx",
-                name: Nullable<String>.value("John Doe"),
-                username: "johndoe42"
+                name: Nullable<String>.value("Marcus Webb"),
+                username: "marcuswebb"
             )
         )
         let response = try await client.companyTokenTransactions.create(
@@ -383,8 +383,8 @@ import WhopSDK
                   "transaction_type": "add",
                   "user": {
                     "id": "user_xxxxxxxxxxxxx",
-                    "name": "John Doe",
-                    "username": "johndoe42"
+                    "name": "Marcus Webb",
+                    "username": "marcuswebb"
                   }
                 }
                 """#.utf8
@@ -413,8 +413,8 @@ import WhopSDK
             transactionType: CompanyTokenTransactionTypes.add,
             user: CompanyTokenTransactionUser(
                 id: "user_xxxxxxxxxxxxx",
-                name: Nullable<String>.value("John Doe"),
-                username: "johndoe42"
+                name: Nullable<String>.value("Marcus Webb"),
+                username: "marcuswebb"
             )
         )
         let response = try await client.companyTokenTransactions.retrieve(

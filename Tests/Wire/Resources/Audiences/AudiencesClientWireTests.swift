@@ -23,19 +23,8 @@ import WhopSDK
                       "last_refreshed_at": "2026-01-01T12:00:00.000Z",
                       "lookalike_ratio": 0.04,
                       "lookalike_starting_ratio": 0.02,
-                      "match_rates": [
-                        {
-                          "lower_bound": null,
-                          "platform": "meta",
-                          "status": null,
-                          "upper_bound": null
-                        }
-                      ],
                       "matched_rows": 0,
                       "name": "Past purchasers Lookalike 2–4%",
-                      "platform_audience_ids": [
-                        "120246230799130687"
-                      ],
                       "processed_rows": 0,
                       "progress_percent": 0,
                       "source_audience_id": "adaud_xxxxxxxxxxxxxx",
@@ -75,19 +64,8 @@ import WhopSDK
                     lastRefreshedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                     lookalikeRatio: Nullable<Double>.value(0.04),
                     lookalikeStartingRatio: Nullable<Double>.value(0.02),
-                    matchRates: [
-                        AudienceMatchRate(
-                            lowerBound: .null,
-                            platform: AudienceMatchRatePlatform.meta,
-                            status: .null,
-                            upperBound: .null
-                        )
-                    ],
                     matchedRows: 0,
                     name: "Past purchasers Lookalike 2–4%",
-                    platformAudienceIds: [
-                        "120246230799130687"
-                    ],
                     processedRows: 0,
                     progressPercent: 0,
                     sourceAudienceId: Nullable<String>.value("adaud_xxxxxxxxxxxxxx"),
@@ -132,26 +110,8 @@ import WhopSDK
                       "last_refreshed_at": "last_refreshed_at",
                       "lookalike_ratio": 1.1,
                       "lookalike_starting_ratio": 1.1,
-                      "match_rates": [
-                        {
-                          "lower_bound": 1.1,
-                          "platform": "meta",
-                          "status": "calculating",
-                          "upper_bound": 1.1
-                        },
-                        {
-                          "lower_bound": 1.1,
-                          "platform": "meta",
-                          "status": "calculating",
-                          "upper_bound": 1.1
-                        }
-                      ],
                       "matched_rows": 1.1,
                       "name": "name",
-                      "platform_audience_ids": [
-                        "platform_audience_ids",
-                        "platform_audience_ids"
-                      ],
                       "processed_rows": 1.1,
                       "progress_percent": 1.1,
                       "source_audience_id": "source_audience_id",
@@ -174,26 +134,8 @@ import WhopSDK
                       "last_refreshed_at": "last_refreshed_at",
                       "lookalike_ratio": 1.1,
                       "lookalike_starting_ratio": 1.1,
-                      "match_rates": [
-                        {
-                          "lower_bound": 1.1,
-                          "platform": "meta",
-                          "status": "calculating",
-                          "upper_bound": 1.1
-                        },
-                        {
-                          "lower_bound": 1.1,
-                          "platform": "meta",
-                          "status": "calculating",
-                          "upper_bound": 1.1
-                        }
-                      ],
                       "matched_rows": 1.1,
                       "name": "name",
-                      "platform_audience_ids": [
-                        "platform_audience_ids",
-                        "platform_audience_ids"
-                      ],
                       "processed_rows": 1.1,
                       "progress_percent": 1.1,
                       "source_audience_id": "source_audience_id",
@@ -236,26 +178,8 @@ import WhopSDK
                     lastRefreshedAt: Nullable<String>.value("last_refreshed_at"),
                     lookalikeRatio: Nullable<Double>.value(1.1),
                     lookalikeStartingRatio: Nullable<Double>.value(1.1),
-                    matchRates: [
-                        AudienceMatchRate(
-                            lowerBound: Nullable<Double>.value(1.1),
-                            platform: AudienceMatchRatePlatform.meta,
-                            status: Nullable<AudienceMatchRateStatus>.value(AudienceMatchRateStatus.calculating),
-                            upperBound: Nullable<Double>.value(1.1)
-                        ),
-                        AudienceMatchRate(
-                            lowerBound: Nullable<Double>.value(1.1),
-                            platform: AudienceMatchRatePlatform.meta,
-                            status: Nullable<AudienceMatchRateStatus>.value(AudienceMatchRateStatus.calculating),
-                            upperBound: Nullable<Double>.value(1.1)
-                        )
-                    ],
                     matchedRows: 1.1,
                     name: "name",
-                    platformAudienceIds: [
-                        "platform_audience_ids",
-                        "platform_audience_ids"
-                    ],
                     processedRows: 1.1,
                     progressPercent: 1.1,
                     sourceAudienceId: Nullable<String>.value("source_audience_id"),
@@ -280,26 +204,8 @@ import WhopSDK
                     lastRefreshedAt: Nullable<String>.value("last_refreshed_at"),
                     lookalikeRatio: Nullable<Double>.value(1.1),
                     lookalikeStartingRatio: Nullable<Double>.value(1.1),
-                    matchRates: [
-                        AudienceMatchRate(
-                            lowerBound: Nullable<Double>.value(1.1),
-                            platform: AudienceMatchRatePlatform.meta,
-                            status: Nullable<AudienceMatchRateStatus>.value(AudienceMatchRateStatus.calculating),
-                            upperBound: Nullable<Double>.value(1.1)
-                        ),
-                        AudienceMatchRate(
-                            lowerBound: Nullable<Double>.value(1.1),
-                            platform: AudienceMatchRatePlatform.meta,
-                            status: Nullable<AudienceMatchRateStatus>.value(AudienceMatchRateStatus.calculating),
-                            upperBound: Nullable<Double>.value(1.1)
-                        )
-                    ],
                     matchedRows: 1.1,
                     name: "name",
-                    platformAudienceIds: [
-                        "platform_audience_ids",
-                        "platform_audience_ids"
-                    ],
                     processedRows: 1.1,
                     progressPercent: 1.1,
                     sourceAudienceId: Nullable<String>.value("source_audience_id"),
@@ -341,19 +247,8 @@ import WhopSDK
                   "last_refreshed_at": "2026-01-01T12:00:00.000Z",
                   "lookalike_ratio": 0.04,
                   "lookalike_starting_ratio": 0.02,
-                  "match_rates": [
-                    {
-                      "lower_bound": 1.1,
-                      "platform": "meta",
-                      "status": "calculating",
-                      "upper_bound": 1.1
-                    }
-                  ],
                   "matched_rows": 0,
                   "name": "Past purchasers Lookalike 2–4%",
-                  "platform_audience_ids": [
-                    "120246230799130687"
-                  ],
                   "processed_rows": 0,
                   "progress_percent": 0,
                   "source_audience_id": "adaud_xxxxxxxxxxxxxx",
@@ -384,19 +279,8 @@ import WhopSDK
                 lastRefreshedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                 lookalikeRatio: Nullable<Double>.value(0.04),
                 lookalikeStartingRatio: Nullable<Double>.value(0.02),
-                matchRates: [
-                    AudienceMatchRate(
-                        lowerBound: Nullable<Double>.value(1.1),
-                        platform: AudienceMatchRatePlatform.meta,
-                        status: Nullable<AudienceMatchRateStatus>.value(AudienceMatchRateStatus.calculating),
-                        upperBound: Nullable<Double>.value(1.1)
-                    )
-                ],
                 matchedRows: 0,
                 name: "Past purchasers Lookalike 2–4%",
-                platformAudienceIds: [
-                    "120246230799130687"
-                ],
                 processedRows: 0,
                 progressPercent: 0,
                 sourceAudienceId: Nullable<String>.value("adaud_xxxxxxxxxxxxxx"),
@@ -432,26 +316,8 @@ import WhopSDK
                   "last_refreshed_at": "last_refreshed_at",
                   "lookalike_ratio": 1.1,
                   "lookalike_starting_ratio": 1.1,
-                  "match_rates": [
-                    {
-                      "lower_bound": 1.1,
-                      "platform": "meta",
-                      "status": "calculating",
-                      "upper_bound": 1.1
-                    },
-                    {
-                      "lower_bound": 1.1,
-                      "platform": "meta",
-                      "status": "calculating",
-                      "upper_bound": 1.1
-                    }
-                  ],
                   "matched_rows": 1.1,
                   "name": "name",
-                  "platform_audience_ids": [
-                    "platform_audience_ids",
-                    "platform_audience_ids"
-                  ],
                   "processed_rows": 1.1,
                   "progress_percent": 1.1,
                   "source_audience_id": "source_audience_id",
@@ -485,26 +351,8 @@ import WhopSDK
                 lastRefreshedAt: Nullable<String>.value("last_refreshed_at"),
                 lookalikeRatio: Nullable<Double>.value(1.1),
                 lookalikeStartingRatio: Nullable<Double>.value(1.1),
-                matchRates: [
-                    AudienceMatchRate(
-                        lowerBound: Nullable<Double>.value(1.1),
-                        platform: AudienceMatchRatePlatform.meta,
-                        status: Nullable<AudienceMatchRateStatus>.value(AudienceMatchRateStatus.calculating),
-                        upperBound: Nullable<Double>.value(1.1)
-                    ),
-                    AudienceMatchRate(
-                        lowerBound: Nullable<Double>.value(1.1),
-                        platform: AudienceMatchRatePlatform.meta,
-                        status: Nullable<AudienceMatchRateStatus>.value(AudienceMatchRateStatus.calculating),
-                        upperBound: Nullable<Double>.value(1.1)
-                    )
-                ],
                 matchedRows: 1.1,
                 name: "name",
-                platformAudienceIds: [
-                    "platform_audience_ids",
-                    "platform_audience_ids"
-                ],
                 processedRows: 1.1,
                 progressPercent: 1.1,
                 sourceAudienceId: Nullable<String>.value("source_audience_id"),
@@ -591,19 +439,8 @@ import WhopSDK
                   "last_refreshed_at": "2026-01-01T12:00:00.000Z",
                   "lookalike_ratio": 0.04,
                   "lookalike_starting_ratio": 0.02,
-                  "match_rates": [
-                    {
-                      "lower_bound": 1.1,
-                      "platform": "meta",
-                      "status": "calculating",
-                      "upper_bound": 1.1
-                    }
-                  ],
                   "matched_rows": 0,
                   "name": "Past purchasers Lookalike 2–4%",
-                  "platform_audience_ids": [
-                    "120246230799130687"
-                  ],
                   "processed_rows": 0,
                   "progress_percent": 0,
                   "source_audience_id": "adaud_xxxxxxxxxxxxxx",
@@ -633,19 +470,8 @@ import WhopSDK
             lastRefreshedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             lookalikeRatio: Nullable<Double>.value(0.04),
             lookalikeStartingRatio: Nullable<Double>.value(0.02),
-            matchRates: [
-                AudienceMatchRate(
-                    lowerBound: Nullable<Double>.value(1.1),
-                    platform: AudienceMatchRatePlatform.meta,
-                    status: Nullable<AudienceMatchRateStatus>.value(AudienceMatchRateStatus.calculating),
-                    upperBound: Nullable<Double>.value(1.1)
-                )
-            ],
             matchedRows: 0,
             name: "Past purchasers Lookalike 2–4%",
-            platformAudienceIds: [
-                "120246230799130687"
-            ],
             processedRows: 0,
             progressPercent: 0,
             sourceAudienceId: Nullable<String>.value("adaud_xxxxxxxxxxxxxx"),
@@ -681,26 +507,8 @@ import WhopSDK
                   "last_refreshed_at": "last_refreshed_at",
                   "lookalike_ratio": 1.1,
                   "lookalike_starting_ratio": 1.1,
-                  "match_rates": [
-                    {
-                      "lower_bound": 1.1,
-                      "platform": "meta",
-                      "status": "calculating",
-                      "upper_bound": 1.1
-                    },
-                    {
-                      "lower_bound": 1.1,
-                      "platform": "meta",
-                      "status": "calculating",
-                      "upper_bound": 1.1
-                    }
-                  ],
                   "matched_rows": 1.1,
                   "name": "name",
-                  "platform_audience_ids": [
-                    "platform_audience_ids",
-                    "platform_audience_ids"
-                  ],
                   "processed_rows": 1.1,
                   "progress_percent": 1.1,
                   "source_audience_id": "source_audience_id",
@@ -733,26 +541,8 @@ import WhopSDK
             lastRefreshedAt: Nullable<String>.value("last_refreshed_at"),
             lookalikeRatio: Nullable<Double>.value(1.1),
             lookalikeStartingRatio: Nullable<Double>.value(1.1),
-            matchRates: [
-                AudienceMatchRate(
-                    lowerBound: Nullable<Double>.value(1.1),
-                    platform: AudienceMatchRatePlatform.meta,
-                    status: Nullable<AudienceMatchRateStatus>.value(AudienceMatchRateStatus.calculating),
-                    upperBound: Nullable<Double>.value(1.1)
-                ),
-                AudienceMatchRate(
-                    lowerBound: Nullable<Double>.value(1.1),
-                    platform: AudienceMatchRatePlatform.meta,
-                    status: Nullable<AudienceMatchRateStatus>.value(AudienceMatchRateStatus.calculating),
-                    upperBound: Nullable<Double>.value(1.1)
-                )
-            ],
             matchedRows: 1.1,
             name: "name",
-            platformAudienceIds: [
-                "platform_audience_ids",
-                "platform_audience_ids"
-            ],
             processedRows: 1.1,
             progressPercent: 1.1,
             sourceAudienceId: Nullable<String>.value("source_audience_id"),
@@ -787,19 +577,8 @@ import WhopSDK
                   "last_refreshed_at": "2026-01-01T12:00:00.000Z",
                   "lookalike_ratio": 0.04,
                   "lookalike_starting_ratio": 0.02,
-                  "match_rates": [
-                    {
-                      "lower_bound": 1.1,
-                      "platform": "meta",
-                      "status": "calculating",
-                      "upper_bound": 1.1
-                    }
-                  ],
                   "matched_rows": 0,
                   "name": "Past purchasers Lookalike 2–4%",
-                  "platform_audience_ids": [
-                    "120246230799130687"
-                  ],
                   "processed_rows": 0,
                   "progress_percent": 0,
                   "source_audience_id": "adaud_xxxxxxxxxxxxxx",
@@ -829,19 +608,8 @@ import WhopSDK
             lastRefreshedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             lookalikeRatio: Nullable<Double>.value(0.04),
             lookalikeStartingRatio: Nullable<Double>.value(0.02),
-            matchRates: [
-                AudienceMatchRate(
-                    lowerBound: Nullable<Double>.value(1.1),
-                    platform: AudienceMatchRatePlatform.meta,
-                    status: Nullable<AudienceMatchRateStatus>.value(AudienceMatchRateStatus.calculating),
-                    upperBound: Nullable<Double>.value(1.1)
-                )
-            ],
             matchedRows: 0,
             name: "Past purchasers Lookalike 2–4%",
-            platformAudienceIds: [
-                "120246230799130687"
-            ],
             processedRows: 0,
             progressPercent: 0,
             sourceAudienceId: Nullable<String>.value("adaud_xxxxxxxxxxxxxx"),
@@ -877,26 +645,8 @@ import WhopSDK
                   "last_refreshed_at": "last_refreshed_at",
                   "lookalike_ratio": 1.1,
                   "lookalike_starting_ratio": 1.1,
-                  "match_rates": [
-                    {
-                      "lower_bound": 1.1,
-                      "platform": "meta",
-                      "status": "calculating",
-                      "upper_bound": 1.1
-                    },
-                    {
-                      "lower_bound": 1.1,
-                      "platform": "meta",
-                      "status": "calculating",
-                      "upper_bound": 1.1
-                    }
-                  ],
                   "matched_rows": 1.1,
                   "name": "name",
-                  "platform_audience_ids": [
-                    "platform_audience_ids",
-                    "platform_audience_ids"
-                  ],
                   "processed_rows": 1.1,
                   "progress_percent": 1.1,
                   "source_audience_id": "source_audience_id",
@@ -929,26 +679,8 @@ import WhopSDK
             lastRefreshedAt: Nullable<String>.value("last_refreshed_at"),
             lookalikeRatio: Nullable<Double>.value(1.1),
             lookalikeStartingRatio: Nullable<Double>.value(1.1),
-            matchRates: [
-                AudienceMatchRate(
-                    lowerBound: Nullable<Double>.value(1.1),
-                    platform: AudienceMatchRatePlatform.meta,
-                    status: Nullable<AudienceMatchRateStatus>.value(AudienceMatchRateStatus.calculating),
-                    upperBound: Nullable<Double>.value(1.1)
-                ),
-                AudienceMatchRate(
-                    lowerBound: Nullable<Double>.value(1.1),
-                    platform: AudienceMatchRatePlatform.meta,
-                    status: Nullable<AudienceMatchRateStatus>.value(AudienceMatchRateStatus.calculating),
-                    upperBound: Nullable<Double>.value(1.1)
-                )
-            ],
             matchedRows: 1.1,
             name: "name",
-            platformAudienceIds: [
-                "platform_audience_ids",
-                "platform_audience_ids"
-            ],
             processedRows: 1.1,
             progressPercent: 1.1,
             sourceAudienceId: Nullable<String>.value("source_audience_id"),

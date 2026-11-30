@@ -145,7 +145,7 @@ public final class CourseLessonsClient: Sendable {
     /// try await main()
     /// ```
     ///
-    /// - Parameter id: The unique identifier of the lesson to delete (e.g., "les_XXXXX").
+    /// - Parameter id: The unique identifier of the lesson to delete (for example, "lesn_XXXXX").
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
     public func delete(id: String, requestOptions: RequestOptions? = nil) async throws -> Bool {
         return try await httpClient.performRequest(
@@ -180,7 +180,7 @@ public final class CourseLessonsClient: Sendable {
     /// try await main()
     /// ```
     ///
-    /// - Parameter id: The unique identifier of the lesson to update (e.g., "les_XXXXX").
+    /// - Parameter id: The unique identifier of the lesson to update (for example, "lesn_XXXXX").
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
     public func update(id: String, request: Requests.UpdateCourseLessonsRequest, requestOptions: RequestOptions? = nil) async throws -> CourseLesson {
         return try await httpClient.performRequest(
@@ -210,7 +210,7 @@ public final class CourseLessonsClient: Sendable {
     /// try await main()
     /// ```
     ///
-    /// - Parameter lessonId: The unique identifier of the lesson to mark as completed (e.g., "les_XXXXX").
+    /// - Parameter lessonId: The unique identifier of the lesson to mark as completed (for example, "lesn_XXXXX").
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
     public func markAsCompleted(lessonId: String, requestOptions: RequestOptions? = nil) async throws -> Bool {
         return try await httpClient.performRequest(
@@ -239,7 +239,7 @@ public final class CourseLessonsClient: Sendable {
     /// try await main()
     /// ```
     ///
-    /// - Parameter lessonId: The unique identifier of the lesson the user is starting (e.g., "les_XXXXX").
+    /// - Parameter lessonId: The unique identifier of the lesson the user is starting (for example, "lesn_XXXXX").
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
     public func start(lessonId: String, requestOptions: RequestOptions? = nil) async throws -> Bool {
         return try await httpClient.performRequest(
@@ -275,7 +275,7 @@ public final class CourseLessonsClient: Sendable {
     /// try await main()
     /// ```
     ///
-    /// - Parameter lessonId: The unique identifier of the quiz or knowledge check lesson to submit answers for (e.g., "les_XXXXX").
+    /// - Parameter lessonId: The unique identifier of the quiz or knowledge check lesson to submit answers for (for example, "lesn_XXXXX").
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
     public func submitAssessment(lessonId: String, request: Requests.SubmitAssessmentCourseLessonsRequest, requestOptions: RequestOptions? = nil) async throws -> SubmitAssessmentCourseLessonsResponse {
         return try await httpClient.performRequest(

@@ -11,7 +11,6 @@ import WhopSDK
                 {
                   "data": [
                     {
-                      "error": "error",
                       "external_id": "17841479809129315",
                       "id": "sacc_xxxxxxxxxxxxxx",
                       "name": "Shine Time Detail",
@@ -53,7 +52,6 @@ import WhopSDK
         let expectedResponse = ListSocialAccountsResponse(
             data: [
                 SocialAccount(
-                    error: Nullable<String>.value("error"),
                     externalId: Nullable<String>.value("17841479809129315"),
                     id: "sacc_xxxxxxxxxxxxxx",
                     name: Nullable<String>.value("Shine Time Detail"),
@@ -96,7 +94,6 @@ import WhopSDK
                 {
                   "data": [
                     {
-                      "error": "error",
                       "external_id": "external_id",
                       "id": "id",
                       "name": "name",
@@ -121,7 +118,6 @@ import WhopSDK
                       "verified": true
                     },
                     {
-                      "error": "error",
                       "external_id": "external_id",
                       "id": "id",
                       "name": "name",
@@ -164,7 +160,6 @@ import WhopSDK
         let expectedResponse = ListSocialAccountsResponse(
             data: [
                 SocialAccount(
-                    error: Nullable<String>.value("error"),
                     externalId: Nullable<String>.value("external_id"),
                     id: "id",
                     name: Nullable<String>.value("name"),
@@ -189,7 +184,6 @@ import WhopSDK
                     verified: true
                 ),
                 SocialAccount(
-                    error: Nullable<String>.value("error"),
                     externalId: Nullable<String>.value("external_id"),
                     id: "id",
                     name: Nullable<String>.value("name"),
@@ -231,7 +225,6 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
-                  "error": "error",
                   "external_id": "17841479809129315",
                   "id": "sacc_xxxxxxxxxxxxxx",
                   "name": "Shine Time Detail",
@@ -263,7 +256,6 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = SocialAccount(
-            error: Nullable<String>.value("error"),
             externalId: Nullable<String>.value("17841479809129315"),
             id: "sacc_xxxxxxxxxxxxxx",
             name: Nullable<String>.value("Shine Time Detail"),
@@ -287,9 +279,9 @@ import WhopSDK
             verified: true
         )
         let response = try await client.socialAccounts.create(
-            request: CreateSocialAccountsRequestBody.facebook(
-                CreateSocialAccountsRequestBodyFacebook(
-
+            request: CreateSocialAccountsRequestBody.aimerce(
+                CreateAimerceExternalAccount(
+                    apiKey: "api_key"
                 )
             ),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
@@ -303,7 +295,6 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
-                  "error": "error",
                   "external_id": "external_id",
                   "id": "id",
                   "name": "name",
@@ -336,7 +327,6 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = SocialAccount(
-            error: Nullable<String>.value("error"),
             externalId: Nullable<String>.value("external_id"),
             id: "id",
             name: Nullable<String>.value("name"),
@@ -361,9 +351,9 @@ import WhopSDK
             verified: true
         )
         let response = try await client.socialAccounts.create(
-            request: CreateSocialAccountsRequestBody.facebook(
-                CreateSocialAccountsRequestBodyFacebook(
-
+            request: CreateSocialAccountsRequestBody.aimerce(
+                CreateAimerceExternalAccount(
+                    apiKey: "api_key"
                 )
             ),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
@@ -491,7 +481,6 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
-                  "error": "error",
                   "external_id": "17841479809129315",
                   "id": "sacc_xxxxxxxxxxxxxx",
                   "name": "Shine Time Detail",
@@ -523,7 +512,6 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = SocialAccount(
-            error: Nullable<String>.value("error"),
             externalId: Nullable<String>.value("17841479809129315"),
             id: "sacc_xxxxxxxxxxxxxx",
             name: Nullable<String>.value("Shine Time Detail"),
@@ -560,7 +548,6 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
-                  "error": "error",
                   "external_id": "external_id",
                   "id": "id",
                   "name": "name",
@@ -593,7 +580,6 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = SocialAccount(
-            error: Nullable<String>.value("error"),
             externalId: Nullable<String>.value("external_id"),
             id: "id",
             name: Nullable<String>.value("name"),

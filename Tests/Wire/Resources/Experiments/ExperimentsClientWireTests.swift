@@ -18,28 +18,34 @@ import WhopSDK
                       "control": {},
                       "created_at": "2026-01-01T12:00:00.000Z",
                       "created_by": "user_xxxxxxxxxxxxxx",
+                      "decision_mode": "autopilot",
                       "ended_at": "2026-01-01T12:00:00.000Z",
-                      "feature_flag_only": false,
                       "findings": "Treatment lifted conversion 8%",
                       "flag_key": "checkout_redesign_v2",
-                      "hypothesis": "Users will convert more",
+                      "hypothesis": "Showing ceramic coating photos will increase detailing bookings",
                       "id": "expt_xxxxxxxxxxxxxx",
+                      "kind": "boolean",
                       "metadata": {
                         "key": "value"
                       },
-                      "name": "Checkout Redesign V2",
+                      "name": "Ceramic Coating Photo Test",
                       "related_resource": {
                         "id": "id",
                         "object": "app"
                       },
                       "started_at": "2026-01-01T12:00:00.000Z",
                       "status": "draft",
-                      "targeting_rules": [
+                      "target_stats": [
                         {
-                          "conditions": []
+                          "direction": "up",
+                          "estimate": null,
+                          "metric": "metric",
+                          "params": {
+                            "key": "value"
+                          }
                         }
                       ],
-                      "updated_at": "2026-01-01T12:00:00.000Z",
+                      "updated_at": "2026-01-01T12:00:00Z",
                       "variants": [
                         {
                           "name": "treatment",
@@ -76,28 +82,34 @@ import WhopSDK
                     ),
                     createdAt: Optional(Nullable<String>.value("2026-01-01T12:00:00.000Z")),
                     createdBy: Optional(Nullable<String>.value("user_xxxxxxxxxxxxxx")),
+                    decisionMode: Optional(Nullable<ExperimentDecisionMode>.value(ExperimentDecisionMode.autopilot)),
                     endedAt: Optional(Nullable<String>.value("2026-01-01T12:00:00.000Z")),
-                    featureFlagOnly: Optional(Nullable<Bool>.value(false)),
                     findings: Optional(Nullable<String>.value("Treatment lifted conversion 8%")),
                     flagKey: "checkout_redesign_v2",
-                    hypothesis: Optional(Nullable<String>.value("Users will convert more")),
+                    hypothesis: Optional(Nullable<String>.value("Showing ceramic coating photos will increase detailing bookings")),
                     id: "expt_xxxxxxxxxxxxxx",
+                    kind: Optional(ExperimentKind.boolean),
                     metadata: Optional([
                         "key": "value"
                     ]),
-                    name: "Checkout Redesign V2",
+                    name: "Ceramic Coating Photo Test",
                     relatedResource: ExperimentResourceReference(
                         id: "id",
                         object: ExperimentResourceReferenceObject.app
                     ),
                     startedAt: Optional(Nullable<String>.value("2026-01-01T12:00:00.000Z")),
                     status: ExperimentStatus.draft,
-                    targetingRules: [
-                        ExperimentTargetingRulesItem(
-                            conditions: []
+                    targetStats: Optional(Nullable<[ExperimentStat]>.value([
+                        ExperimentStat(
+                            direction: ExperimentStatDirection.up,
+                            estimate: .null,
+                            metric: "metric",
+                            params: [
+                                "key": "value"
+                            ]
                         )
-                    ],
-                    updatedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+                    ])),
+                    updatedAt: Nullable<Date>.value(try! Date("2026-01-01T12:00:00Z", strategy: .iso8601)),
                     variants: [
                         ExperimentVariantsItem(
                             name: "treatment",
@@ -138,12 +150,13 @@ import WhopSDK
                       },
                       "created_at": "created_at",
                       "created_by": "created_by",
+                      "decision_mode": "autopilot",
                       "ended_at": "ended_at",
-                      "feature_flag_only": true,
                       "findings": "findings",
                       "flag_key": "flag_key",
                       "hypothesis": "hypothesis",
                       "id": "id",
+                      "kind": "boolean",
                       "metadata": {
                         "metadata": "metadata"
                       },
@@ -154,53 +167,25 @@ import WhopSDK
                       },
                       "started_at": "started_at",
                       "status": "draft",
-                      "targeting_rules": [
+                      "target_stats": [
                         {
-                          "conditions": [
-                            {
-                              "field": "field",
-                              "operator": "any",
-                              "type": "user_id",
-                              "value": {
-                                "key": "value"
-                              }
-                            },
-                            {
-                              "field": "field",
-                              "operator": "any",
-                              "type": "user_id",
-                              "value": {
-                                "key": "value"
-                              }
-                            }
-                          ],
-                          "pass_percentage": 100,
-                          "type": "include"
+                          "direction": "up",
+                          "estimate": 1.1,
+                          "metric": "metric",
+                          "params": {
+                            "params": "params"
+                          }
                         },
                         {
-                          "conditions": [
-                            {
-                              "field": "field",
-                              "operator": "any",
-                              "type": "user_id",
-                              "value": {
-                                "key": "value"
-                              }
-                            },
-                            {
-                              "field": "field",
-                              "operator": "any",
-                              "type": "user_id",
-                              "value": {
-                                "key": "value"
-                              }
-                            }
-                          ],
-                          "pass_percentage": 100,
-                          "type": "include"
+                          "direction": "up",
+                          "estimate": 1.1,
+                          "metric": "metric",
+                          "params": {
+                            "params": "params"
+                          }
                         }
                       ],
-                      "updated_at": "updated_at",
+                      "updated_at": "2024-01-15T09:30:00Z",
                       "variants": [
                         {
                           "name": "name",
@@ -254,12 +239,13 @@ import WhopSDK
                       },
                       "created_at": "created_at",
                       "created_by": "created_by",
+                      "decision_mode": "autopilot",
                       "ended_at": "ended_at",
-                      "feature_flag_only": true,
                       "findings": "findings",
                       "flag_key": "flag_key",
                       "hypothesis": "hypothesis",
                       "id": "id",
+                      "kind": "boolean",
                       "metadata": {
                         "metadata": "metadata"
                       },
@@ -270,53 +256,25 @@ import WhopSDK
                       },
                       "started_at": "started_at",
                       "status": "draft",
-                      "targeting_rules": [
+                      "target_stats": [
                         {
-                          "conditions": [
-                            {
-                              "field": "field",
-                              "operator": "any",
-                              "type": "user_id",
-                              "value": {
-                                "key": "value"
-                              }
-                            },
-                            {
-                              "field": "field",
-                              "operator": "any",
-                              "type": "user_id",
-                              "value": {
-                                "key": "value"
-                              }
-                            }
-                          ],
-                          "pass_percentage": 100,
-                          "type": "include"
+                          "direction": "up",
+                          "estimate": 1.1,
+                          "metric": "metric",
+                          "params": {
+                            "params": "params"
+                          }
                         },
                         {
-                          "conditions": [
-                            {
-                              "field": "field",
-                              "operator": "any",
-                              "type": "user_id",
-                              "value": {
-                                "key": "value"
-                              }
-                            },
-                            {
-                              "field": "field",
-                              "operator": "any",
-                              "type": "user_id",
-                              "value": {
-                                "key": "value"
-                              }
-                            }
-                          ],
-                          "pass_percentage": 100,
-                          "type": "include"
+                          "direction": "up",
+                          "estimate": 1.1,
+                          "metric": "metric",
+                          "params": {
+                            "params": "params"
+                          }
                         }
                       ],
-                      "updated_at": "updated_at",
+                      "updated_at": "2024-01-15T09:30:00Z",
                       "variants": [
                         {
                           "name": "name",
@@ -388,12 +346,13 @@ import WhopSDK
                     ),
                     createdAt: Optional(Nullable<String>.value("created_at")),
                     createdBy: Optional(Nullable<String>.value("created_by")),
+                    decisionMode: Optional(Nullable<ExperimentDecisionMode>.value(ExperimentDecisionMode.autopilot)),
                     endedAt: Optional(Nullable<String>.value("ended_at")),
-                    featureFlagOnly: Optional(Nullable<Bool>.value(true)),
                     findings: Optional(Nullable<String>.value("findings")),
                     flagKey: "flag_key",
                     hypothesis: Optional(Nullable<String>.value("hypothesis")),
                     id: "id",
+                    kind: Optional(ExperimentKind.boolean),
                     metadata: Optional([
                         "metadata": "metadata"
                     ]),
@@ -404,61 +363,25 @@ import WhopSDK
                     ),
                     startedAt: Optional(Nullable<String>.value("started_at")),
                     status: ExperimentStatus.draft,
-                    targetingRules: [
-                        ExperimentTargetingRulesItem(
-                            conditions: [
-                                ExperimentTargetingRulesItemConditionsItem(
-                                    field: Optional(Nullable<String>.value("field")),
-                                    operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                                    type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                                    value: JSONValue.object(
-                                        [
-                                            "key": JSONValue.string("value")
-                                        ]
-                                    )
-                                ),
-                                ExperimentTargetingRulesItemConditionsItem(
-                                    field: Optional(Nullable<String>.value("field")),
-                                    operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                                    type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                                    value: JSONValue.object(
-                                        [
-                                            "key": JSONValue.string("value")
-                                        ]
-                                    )
-                                )
-                            ],
-                            passPercentage: Optional(100),
-                            type: Optional(ExperimentTargetingRulesItemType.include)
+                    targetStats: Optional(Nullable<[ExperimentStat]>.value([
+                        ExperimentStat(
+                            direction: ExperimentStatDirection.up,
+                            estimate: Nullable<Double>.value(1.1),
+                            metric: "metric",
+                            params: [
+                                "params": "params"
+                            ]
                         ),
-                        ExperimentTargetingRulesItem(
-                            conditions: [
-                                ExperimentTargetingRulesItemConditionsItem(
-                                    field: Optional(Nullable<String>.value("field")),
-                                    operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                                    type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                                    value: JSONValue.object(
-                                        [
-                                            "key": JSONValue.string("value")
-                                        ]
-                                    )
-                                ),
-                                ExperimentTargetingRulesItemConditionsItem(
-                                    field: Optional(Nullable<String>.value("field")),
-                                    operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                                    type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                                    value: JSONValue.object(
-                                        [
-                                            "key": JSONValue.string("value")
-                                        ]
-                                    )
-                                )
-                            ],
-                            passPercentage: Optional(100),
-                            type: Optional(ExperimentTargetingRulesItemType.include)
+                        ExperimentStat(
+                            direction: ExperimentStatDirection.up,
+                            estimate: Nullable<Double>.value(1.1),
+                            metric: "metric",
+                            params: [
+                                "params": "params"
+                            ]
                         )
-                    ],
-                    updatedAt: Nullable<String>.value("updated_at"),
+                    ])),
+                    updatedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
                     variants: [
                         ExperimentVariantsItem(
                             name: "name",
@@ -512,12 +435,13 @@ import WhopSDK
                     ),
                     createdAt: Optional(Nullable<String>.value("created_at")),
                     createdBy: Optional(Nullable<String>.value("created_by")),
+                    decisionMode: Optional(Nullable<ExperimentDecisionMode>.value(ExperimentDecisionMode.autopilot)),
                     endedAt: Optional(Nullable<String>.value("ended_at")),
-                    featureFlagOnly: Optional(Nullable<Bool>.value(true)),
                     findings: Optional(Nullable<String>.value("findings")),
                     flagKey: "flag_key",
                     hypothesis: Optional(Nullable<String>.value("hypothesis")),
                     id: "id",
+                    kind: Optional(ExperimentKind.boolean),
                     metadata: Optional([
                         "metadata": "metadata"
                     ]),
@@ -528,61 +452,25 @@ import WhopSDK
                     ),
                     startedAt: Optional(Nullable<String>.value("started_at")),
                     status: ExperimentStatus.draft,
-                    targetingRules: [
-                        ExperimentTargetingRulesItem(
-                            conditions: [
-                                ExperimentTargetingRulesItemConditionsItem(
-                                    field: Optional(Nullable<String>.value("field")),
-                                    operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                                    type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                                    value: JSONValue.object(
-                                        [
-                                            "key": JSONValue.string("value")
-                                        ]
-                                    )
-                                ),
-                                ExperimentTargetingRulesItemConditionsItem(
-                                    field: Optional(Nullable<String>.value("field")),
-                                    operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                                    type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                                    value: JSONValue.object(
-                                        [
-                                            "key": JSONValue.string("value")
-                                        ]
-                                    )
-                                )
-                            ],
-                            passPercentage: Optional(100),
-                            type: Optional(ExperimentTargetingRulesItemType.include)
+                    targetStats: Optional(Nullable<[ExperimentStat]>.value([
+                        ExperimentStat(
+                            direction: ExperimentStatDirection.up,
+                            estimate: Nullable<Double>.value(1.1),
+                            metric: "metric",
+                            params: [
+                                "params": "params"
+                            ]
                         ),
-                        ExperimentTargetingRulesItem(
-                            conditions: [
-                                ExperimentTargetingRulesItemConditionsItem(
-                                    field: Optional(Nullable<String>.value("field")),
-                                    operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                                    type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                                    value: JSONValue.object(
-                                        [
-                                            "key": JSONValue.string("value")
-                                        ]
-                                    )
-                                ),
-                                ExperimentTargetingRulesItemConditionsItem(
-                                    field: Optional(Nullable<String>.value("field")),
-                                    operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                                    type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                                    value: JSONValue.object(
-                                        [
-                                            "key": JSONValue.string("value")
-                                        ]
-                                    )
-                                )
-                            ],
-                            passPercentage: Optional(100),
-                            type: Optional(ExperimentTargetingRulesItemType.include)
+                        ExperimentStat(
+                            direction: ExperimentStatDirection.up,
+                            estimate: Nullable<Double>.value(1.1),
+                            metric: "metric",
+                            params: [
+                                "params": "params"
+                            ]
                         )
-                    ],
-                    updatedAt: Nullable<String>.value("updated_at"),
+                    ])),
+                    updatedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
                     variants: [
                         ExperimentVariantsItem(
                             name: "name",
@@ -653,30 +541,34 @@ import WhopSDK
                   },
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "created_by": "user_xxxxxxxxxxxxxx",
+                  "decision_mode": "autopilot",
                   "ended_at": "2026-01-01T12:00:00.000Z",
-                  "feature_flag_only": false,
                   "findings": "Treatment lifted conversion 8%",
                   "flag_key": "checkout_redesign_v2",
-                  "hypothesis": "Users will convert more",
+                  "hypothesis": "Showing ceramic coating photos will increase detailing bookings",
                   "id": "expt_xxxxxxxxxxxxxx",
+                  "kind": "boolean",
                   "metadata": {
                     "key": "value"
                   },
-                  "name": "Checkout Redesign V2",
+                  "name": "Ceramic Coating Photo Test",
                   "related_resource": {
                     "id": "id",
                     "object": "app"
                   },
                   "started_at": "2026-01-01T12:00:00.000Z",
                   "status": "draft",
-                  "targeting_rules": [
+                  "target_stats": [
                     {
-                      "conditions": [],
-                      "pass_percentage": 1.1,
-                      "type": "include"
+                      "direction": "up",
+                      "estimate": 1.1,
+                      "metric": "metric",
+                      "params": {
+                        "key": "value"
+                      }
                     }
                   ],
-                  "updated_at": "2026-01-01T12:00:00.000Z",
+                  "updated_at": "2026-01-01T12:00:00Z",
                   "variants": [
                     {
                       "name": "treatment",
@@ -716,30 +608,34 @@ import WhopSDK
             ),
             createdAt: Optional(Nullable<String>.value("2026-01-01T12:00:00.000Z")),
             createdBy: Optional(Nullable<String>.value("user_xxxxxxxxxxxxxx")),
+            decisionMode: Optional(Nullable<ExperimentDecisionMode>.value(ExperimentDecisionMode.autopilot)),
             endedAt: Optional(Nullable<String>.value("2026-01-01T12:00:00.000Z")),
-            featureFlagOnly: Optional(Nullable<Bool>.value(false)),
             findings: Optional(Nullable<String>.value("Treatment lifted conversion 8%")),
             flagKey: "checkout_redesign_v2",
-            hypothesis: Optional(Nullable<String>.value("Users will convert more")),
+            hypothesis: Optional(Nullable<String>.value("Showing ceramic coating photos will increase detailing bookings")),
             id: "expt_xxxxxxxxxxxxxx",
+            kind: Optional(ExperimentKind.boolean),
             metadata: Optional([
                 "key": "value"
             ]),
-            name: "Checkout Redesign V2",
+            name: "Ceramic Coating Photo Test",
             relatedResource: ExperimentResourceReference(
                 id: "id",
                 object: ExperimentResourceReferenceObject.app
             ),
             startedAt: Optional(Nullable<String>.value("2026-01-01T12:00:00.000Z")),
             status: ExperimentStatus.draft,
-            targetingRules: [
-                ExperimentTargetingRulesItem(
-                    conditions: [],
-                    passPercentage: Optional(1.1),
-                    type: Optional(ExperimentTargetingRulesItemType.include)
+            targetStats: Optional(Nullable<[ExperimentStat]>.value([
+                ExperimentStat(
+                    direction: ExperimentStatDirection.up,
+                    estimate: Nullable<Double>.value(1.1),
+                    metric: "metric",
+                    params: [
+                        "key": "value"
+                    ]
                 )
-            ],
-            updatedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            ])),
+            updatedAt: Nullable<Date>.value(try! Date("2026-01-01T12:00:00Z", strategy: .iso8601)),
             variants: [
                 ExperimentVariantsItem(
                     name: "treatment",
@@ -786,12 +682,13 @@ import WhopSDK
                   },
                   "created_at": "created_at",
                   "created_by": "created_by",
+                  "decision_mode": "autopilot",
                   "ended_at": "ended_at",
-                  "feature_flag_only": true,
                   "findings": "findings",
                   "flag_key": "flag_key",
                   "hypothesis": "hypothesis",
                   "id": "id",
+                  "kind": "boolean",
                   "metadata": {
                     "metadata": "metadata"
                   },
@@ -802,53 +699,25 @@ import WhopSDK
                   },
                   "started_at": "started_at",
                   "status": "draft",
-                  "targeting_rules": [
+                  "target_stats": [
                     {
-                      "conditions": [
-                        {
-                          "field": "field",
-                          "operator": "any",
-                          "type": "user_id",
-                          "value": {
-                            "key": "value"
-                          }
-                        },
-                        {
-                          "field": "field",
-                          "operator": "any",
-                          "type": "user_id",
-                          "value": {
-                            "key": "value"
-                          }
-                        }
-                      ],
-                      "pass_percentage": 100,
-                      "type": "include"
+                      "direction": "up",
+                      "estimate": 1.1,
+                      "metric": "metric",
+                      "params": {
+                        "params": "params"
+                      }
                     },
                     {
-                      "conditions": [
-                        {
-                          "field": "field",
-                          "operator": "any",
-                          "type": "user_id",
-                          "value": {
-                            "key": "value"
-                          }
-                        },
-                        {
-                          "field": "field",
-                          "operator": "any",
-                          "type": "user_id",
-                          "value": {
-                            "key": "value"
-                          }
-                        }
-                      ],
-                      "pass_percentage": 100,
-                      "type": "include"
+                      "direction": "up",
+                      "estimate": 1.1,
+                      "metric": "metric",
+                      "params": {
+                        "params": "params"
+                      }
                     }
                   ],
-                  "updated_at": "updated_at",
+                  "updated_at": "2024-01-15T09:30:00Z",
                   "variants": [
                     {
                       "name": "name",
@@ -910,12 +779,13 @@ import WhopSDK
             ),
             createdAt: Optional(Nullable<String>.value("created_at")),
             createdBy: Optional(Nullable<String>.value("created_by")),
+            decisionMode: Optional(Nullable<ExperimentDecisionMode>.value(ExperimentDecisionMode.autopilot)),
             endedAt: Optional(Nullable<String>.value("ended_at")),
-            featureFlagOnly: Optional(Nullable<Bool>.value(true)),
             findings: Optional(Nullable<String>.value("findings")),
             flagKey: "flag_key",
             hypothesis: Optional(Nullable<String>.value("hypothesis")),
             id: "id",
+            kind: Optional(ExperimentKind.boolean),
             metadata: Optional([
                 "metadata": "metadata"
             ]),
@@ -926,61 +796,25 @@ import WhopSDK
             ),
             startedAt: Optional(Nullable<String>.value("started_at")),
             status: ExperimentStatus.draft,
-            targetingRules: [
-                ExperimentTargetingRulesItem(
-                    conditions: [
-                        ExperimentTargetingRulesItemConditionsItem(
-                            field: Optional(Nullable<String>.value("field")),
-                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                            value: JSONValue.object(
-                                [
-                                    "key": JSONValue.string("value")
-                                ]
-                            )
-                        ),
-                        ExperimentTargetingRulesItemConditionsItem(
-                            field: Optional(Nullable<String>.value("field")),
-                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                            value: JSONValue.object(
-                                [
-                                    "key": JSONValue.string("value")
-                                ]
-                            )
-                        )
-                    ],
-                    passPercentage: Optional(100),
-                    type: Optional(ExperimentTargetingRulesItemType.include)
+            targetStats: Optional(Nullable<[ExperimentStat]>.value([
+                ExperimentStat(
+                    direction: ExperimentStatDirection.up,
+                    estimate: Nullable<Double>.value(1.1),
+                    metric: "metric",
+                    params: [
+                        "params": "params"
+                    ]
                 ),
-                ExperimentTargetingRulesItem(
-                    conditions: [
-                        ExperimentTargetingRulesItemConditionsItem(
-                            field: Optional(Nullable<String>.value("field")),
-                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                            value: JSONValue.object(
-                                [
-                                    "key": JSONValue.string("value")
-                                ]
-                            )
-                        ),
-                        ExperimentTargetingRulesItemConditionsItem(
-                            field: Optional(Nullable<String>.value("field")),
-                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                            value: JSONValue.object(
-                                [
-                                    "key": JSONValue.string("value")
-                                ]
-                            )
-                        )
-                    ],
-                    passPercentage: Optional(100),
-                    type: Optional(ExperimentTargetingRulesItemType.include)
+                ExperimentStat(
+                    direction: ExperimentStatDirection.up,
+                    estimate: Nullable<Double>.value(1.1),
+                    metric: "metric",
+                    params: [
+                        "params": "params"
+                    ]
                 )
-            ],
-            updatedAt: Nullable<String>.value("updated_at"),
+            ])),
+            updatedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
             variants: [
                 ExperimentVariantsItem(
                     name: "name",
@@ -1131,30 +965,34 @@ import WhopSDK
                   },
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "created_by": "user_xxxxxxxxxxxxxx",
+                  "decision_mode": "autopilot",
                   "ended_at": "2026-01-01T12:00:00.000Z",
-                  "feature_flag_only": false,
                   "findings": "Treatment lifted conversion 8%",
                   "flag_key": "checkout_redesign_v2",
-                  "hypothesis": "Users will convert more",
+                  "hypothesis": "Showing ceramic coating photos will increase detailing bookings",
                   "id": "expt_xxxxxxxxxxxxxx",
+                  "kind": "boolean",
                   "metadata": {
                     "key": "value"
                   },
-                  "name": "Checkout Redesign V2",
+                  "name": "Ceramic Coating Photo Test",
                   "related_resource": {
                     "id": "id",
                     "object": "app"
                   },
                   "started_at": "2026-01-01T12:00:00.000Z",
                   "status": "draft",
-                  "targeting_rules": [
+                  "target_stats": [
                     {
-                      "conditions": [],
-                      "pass_percentage": 1.1,
-                      "type": "include"
+                      "direction": "up",
+                      "estimate": 1.1,
+                      "metric": "metric",
+                      "params": {
+                        "key": "value"
+                      }
                     }
                   ],
-                  "updated_at": "2026-01-01T12:00:00.000Z",
+                  "updated_at": "2026-01-01T12:00:00Z",
                   "variants": [
                     {
                       "name": "treatment",
@@ -1194,30 +1032,34 @@ import WhopSDK
             ),
             createdAt: Optional(Nullable<String>.value("2026-01-01T12:00:00.000Z")),
             createdBy: Optional(Nullable<String>.value("user_xxxxxxxxxxxxxx")),
+            decisionMode: Optional(Nullable<ExperimentDecisionMode>.value(ExperimentDecisionMode.autopilot)),
             endedAt: Optional(Nullable<String>.value("2026-01-01T12:00:00.000Z")),
-            featureFlagOnly: Optional(Nullable<Bool>.value(false)),
             findings: Optional(Nullable<String>.value("Treatment lifted conversion 8%")),
             flagKey: "checkout_redesign_v2",
-            hypothesis: Optional(Nullable<String>.value("Users will convert more")),
+            hypothesis: Optional(Nullable<String>.value("Showing ceramic coating photos will increase detailing bookings")),
             id: "expt_xxxxxxxxxxxxxx",
+            kind: Optional(ExperimentKind.boolean),
             metadata: Optional([
                 "key": "value"
             ]),
-            name: "Checkout Redesign V2",
+            name: "Ceramic Coating Photo Test",
             relatedResource: ExperimentResourceReference(
                 id: "id",
                 object: ExperimentResourceReferenceObject.app
             ),
             startedAt: Optional(Nullable<String>.value("2026-01-01T12:00:00.000Z")),
             status: ExperimentStatus.draft,
-            targetingRules: [
-                ExperimentTargetingRulesItem(
-                    conditions: [],
-                    passPercentage: Optional(1.1),
-                    type: Optional(ExperimentTargetingRulesItemType.include)
+            targetStats: Optional(Nullable<[ExperimentStat]>.value([
+                ExperimentStat(
+                    direction: ExperimentStatDirection.up,
+                    estimate: Nullable<Double>.value(1.1),
+                    metric: "metric",
+                    params: [
+                        "key": "value"
+                    ]
                 )
-            ],
-            updatedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            ])),
+            updatedAt: Nullable<Date>.value(try! Date("2026-01-01T12:00:00Z", strategy: .iso8601)),
             variants: [
                 ExperimentVariantsItem(
                     name: "treatment",
@@ -1261,12 +1103,13 @@ import WhopSDK
                   },
                   "created_at": "created_at",
                   "created_by": "created_by",
+                  "decision_mode": "autopilot",
                   "ended_at": "ended_at",
-                  "feature_flag_only": true,
                   "findings": "findings",
                   "flag_key": "flag_key",
                   "hypothesis": "hypothesis",
                   "id": "id",
+                  "kind": "boolean",
                   "metadata": {
                     "metadata": "metadata"
                   },
@@ -1277,53 +1120,25 @@ import WhopSDK
                   },
                   "started_at": "started_at",
                   "status": "draft",
-                  "targeting_rules": [
+                  "target_stats": [
                     {
-                      "conditions": [
-                        {
-                          "field": "field",
-                          "operator": "any",
-                          "type": "user_id",
-                          "value": {
-                            "key": "value"
-                          }
-                        },
-                        {
-                          "field": "field",
-                          "operator": "any",
-                          "type": "user_id",
-                          "value": {
-                            "key": "value"
-                          }
-                        }
-                      ],
-                      "pass_percentage": 100,
-                      "type": "include"
+                      "direction": "up",
+                      "estimate": 1.1,
+                      "metric": "metric",
+                      "params": {
+                        "params": "params"
+                      }
                     },
                     {
-                      "conditions": [
-                        {
-                          "field": "field",
-                          "operator": "any",
-                          "type": "user_id",
-                          "value": {
-                            "key": "value"
-                          }
-                        },
-                        {
-                          "field": "field",
-                          "operator": "any",
-                          "type": "user_id",
-                          "value": {
-                            "key": "value"
-                          }
-                        }
-                      ],
-                      "pass_percentage": 100,
-                      "type": "include"
+                      "direction": "up",
+                      "estimate": 1.1,
+                      "metric": "metric",
+                      "params": {
+                        "params": "params"
+                      }
                     }
                   ],
-                  "updated_at": "updated_at",
+                  "updated_at": "2024-01-15T09:30:00Z",
                   "variants": [
                     {
                       "name": "name",
@@ -1385,12 +1200,13 @@ import WhopSDK
             ),
             createdAt: Optional(Nullable<String>.value("created_at")),
             createdBy: Optional(Nullable<String>.value("created_by")),
+            decisionMode: Optional(Nullable<ExperimentDecisionMode>.value(ExperimentDecisionMode.autopilot)),
             endedAt: Optional(Nullable<String>.value("ended_at")),
-            featureFlagOnly: Optional(Nullable<Bool>.value(true)),
             findings: Optional(Nullable<String>.value("findings")),
             flagKey: "flag_key",
             hypothesis: Optional(Nullable<String>.value("hypothesis")),
             id: "id",
+            kind: Optional(ExperimentKind.boolean),
             metadata: Optional([
                 "metadata": "metadata"
             ]),
@@ -1401,61 +1217,25 @@ import WhopSDK
             ),
             startedAt: Optional(Nullable<String>.value("started_at")),
             status: ExperimentStatus.draft,
-            targetingRules: [
-                ExperimentTargetingRulesItem(
-                    conditions: [
-                        ExperimentTargetingRulesItemConditionsItem(
-                            field: Optional(Nullable<String>.value("field")),
-                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                            value: JSONValue.object(
-                                [
-                                    "key": JSONValue.string("value")
-                                ]
-                            )
-                        ),
-                        ExperimentTargetingRulesItemConditionsItem(
-                            field: Optional(Nullable<String>.value("field")),
-                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                            value: JSONValue.object(
-                                [
-                                    "key": JSONValue.string("value")
-                                ]
-                            )
-                        )
-                    ],
-                    passPercentage: Optional(100),
-                    type: Optional(ExperimentTargetingRulesItemType.include)
+            targetStats: Optional(Nullable<[ExperimentStat]>.value([
+                ExperimentStat(
+                    direction: ExperimentStatDirection.up,
+                    estimate: Nullable<Double>.value(1.1),
+                    metric: "metric",
+                    params: [
+                        "params": "params"
+                    ]
                 ),
-                ExperimentTargetingRulesItem(
-                    conditions: [
-                        ExperimentTargetingRulesItemConditionsItem(
-                            field: Optional(Nullable<String>.value("field")),
-                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                            value: JSONValue.object(
-                                [
-                                    "key": JSONValue.string("value")
-                                ]
-                            )
-                        ),
-                        ExperimentTargetingRulesItemConditionsItem(
-                            field: Optional(Nullable<String>.value("field")),
-                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                            value: JSONValue.object(
-                                [
-                                    "key": JSONValue.string("value")
-                                ]
-                            )
-                        )
-                    ],
-                    passPercentage: Optional(100),
-                    type: Optional(ExperimentTargetingRulesItemType.include)
+                ExperimentStat(
+                    direction: ExperimentStatDirection.up,
+                    estimate: Nullable<Double>.value(1.1),
+                    metric: "metric",
+                    params: [
+                        "params": "params"
+                    ]
                 )
-            ],
-            updatedAt: Nullable<String>.value("updated_at"),
+            ])),
+            updatedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
             variants: [
                 ExperimentVariantsItem(
                     name: "name",
@@ -1521,30 +1301,34 @@ import WhopSDK
                   },
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "created_by": "user_xxxxxxxxxxxxxx",
+                  "decision_mode": "autopilot",
                   "ended_at": "2026-01-01T12:00:00.000Z",
-                  "feature_flag_only": false,
                   "findings": "Treatment lifted conversion 8%",
                   "flag_key": "checkout_redesign_v2",
-                  "hypothesis": "Users will convert more",
+                  "hypothesis": "Showing ceramic coating photos will increase detailing bookings",
                   "id": "expt_xxxxxxxxxxxxxx",
+                  "kind": "boolean",
                   "metadata": {
                     "key": "value"
                   },
-                  "name": "Checkout Redesign V2",
+                  "name": "Ceramic Coating Photo Test",
                   "related_resource": {
                     "id": "id",
                     "object": "app"
                   },
                   "started_at": "2026-01-01T12:00:00.000Z",
                   "status": "draft",
-                  "targeting_rules": [
+                  "target_stats": [
                     {
-                      "conditions": [],
-                      "pass_percentage": 1.1,
-                      "type": "include"
+                      "direction": "up",
+                      "estimate": 1.1,
+                      "metric": "metric",
+                      "params": {
+                        "key": "value"
+                      }
                     }
                   ],
-                  "updated_at": "2026-01-01T12:00:00.000Z",
+                  "updated_at": "2026-01-01T12:00:00Z",
                   "variants": [
                     {
                       "name": "treatment",
@@ -1584,30 +1368,34 @@ import WhopSDK
             ),
             createdAt: Optional(Nullable<String>.value("2026-01-01T12:00:00.000Z")),
             createdBy: Optional(Nullable<String>.value("user_xxxxxxxxxxxxxx")),
+            decisionMode: Optional(Nullable<ExperimentDecisionMode>.value(ExperimentDecisionMode.autopilot)),
             endedAt: Optional(Nullable<String>.value("2026-01-01T12:00:00.000Z")),
-            featureFlagOnly: Optional(Nullable<Bool>.value(false)),
             findings: Optional(Nullable<String>.value("Treatment lifted conversion 8%")),
             flagKey: "checkout_redesign_v2",
-            hypothesis: Optional(Nullable<String>.value("Users will convert more")),
+            hypothesis: Optional(Nullable<String>.value("Showing ceramic coating photos will increase detailing bookings")),
             id: "expt_xxxxxxxxxxxxxx",
+            kind: Optional(ExperimentKind.boolean),
             metadata: Optional([
                 "key": "value"
             ]),
-            name: "Checkout Redesign V2",
+            name: "Ceramic Coating Photo Test",
             relatedResource: ExperimentResourceReference(
                 id: "id",
                 object: ExperimentResourceReferenceObject.app
             ),
             startedAt: Optional(Nullable<String>.value("2026-01-01T12:00:00.000Z")),
             status: ExperimentStatus.draft,
-            targetingRules: [
-                ExperimentTargetingRulesItem(
-                    conditions: [],
-                    passPercentage: Optional(1.1),
-                    type: Optional(ExperimentTargetingRulesItemType.include)
+            targetStats: Optional(Nullable<[ExperimentStat]>.value([
+                ExperimentStat(
+                    direction: ExperimentStatDirection.up,
+                    estimate: Nullable<Double>.value(1.1),
+                    metric: "metric",
+                    params: [
+                        "key": "value"
+                    ]
                 )
-            ],
-            updatedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            ])),
+            updatedAt: Nullable<Date>.value(try! Date("2026-01-01T12:00:00Z", strategy: .iso8601)),
             variants: [
                 ExperimentVariantsItem(
                     name: "treatment",
@@ -1652,12 +1440,13 @@ import WhopSDK
                   },
                   "created_at": "created_at",
                   "created_by": "created_by",
+                  "decision_mode": "autopilot",
                   "ended_at": "ended_at",
-                  "feature_flag_only": true,
                   "findings": "findings",
                   "flag_key": "flag_key",
                   "hypothesis": "hypothesis",
                   "id": "id",
+                  "kind": "boolean",
                   "metadata": {
                     "metadata": "metadata"
                   },
@@ -1668,53 +1457,25 @@ import WhopSDK
                   },
                   "started_at": "started_at",
                   "status": "draft",
-                  "targeting_rules": [
+                  "target_stats": [
                     {
-                      "conditions": [
-                        {
-                          "field": "field",
-                          "operator": "any",
-                          "type": "user_id",
-                          "value": {
-                            "key": "value"
-                          }
-                        },
-                        {
-                          "field": "field",
-                          "operator": "any",
-                          "type": "user_id",
-                          "value": {
-                            "key": "value"
-                          }
-                        }
-                      ],
-                      "pass_percentage": 100,
-                      "type": "include"
+                      "direction": "up",
+                      "estimate": 1.1,
+                      "metric": "metric",
+                      "params": {
+                        "params": "params"
+                      }
                     },
                     {
-                      "conditions": [
-                        {
-                          "field": "field",
-                          "operator": "any",
-                          "type": "user_id",
-                          "value": {
-                            "key": "value"
-                          }
-                        },
-                        {
-                          "field": "field",
-                          "operator": "any",
-                          "type": "user_id",
-                          "value": {
-                            "key": "value"
-                          }
-                        }
-                      ],
-                      "pass_percentage": 100,
-                      "type": "include"
+                      "direction": "up",
+                      "estimate": 1.1,
+                      "metric": "metric",
+                      "params": {
+                        "params": "params"
+                      }
                     }
                   ],
-                  "updated_at": "updated_at",
+                  "updated_at": "2024-01-15T09:30:00Z",
                   "variants": [
                     {
                       "name": "name",
@@ -1776,12 +1537,13 @@ import WhopSDK
             ),
             createdAt: Optional(Nullable<String>.value("created_at")),
             createdBy: Optional(Nullable<String>.value("created_by")),
+            decisionMode: Optional(Nullable<ExperimentDecisionMode>.value(ExperimentDecisionMode.autopilot)),
             endedAt: Optional(Nullable<String>.value("ended_at")),
-            featureFlagOnly: Optional(Nullable<Bool>.value(true)),
             findings: Optional(Nullable<String>.value("findings")),
             flagKey: "flag_key",
             hypothesis: Optional(Nullable<String>.value("hypothesis")),
             id: "id",
+            kind: Optional(ExperimentKind.boolean),
             metadata: Optional([
                 "metadata": "metadata"
             ]),
@@ -1792,61 +1554,25 @@ import WhopSDK
             ),
             startedAt: Optional(Nullable<String>.value("started_at")),
             status: ExperimentStatus.draft,
-            targetingRules: [
-                ExperimentTargetingRulesItem(
-                    conditions: [
-                        ExperimentTargetingRulesItemConditionsItem(
-                            field: Optional(Nullable<String>.value("field")),
-                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                            value: JSONValue.object(
-                                [
-                                    "key": JSONValue.string("value")
-                                ]
-                            )
-                        ),
-                        ExperimentTargetingRulesItemConditionsItem(
-                            field: Optional(Nullable<String>.value("field")),
-                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                            value: JSONValue.object(
-                                [
-                                    "key": JSONValue.string("value")
-                                ]
-                            )
-                        )
-                    ],
-                    passPercentage: Optional(100),
-                    type: Optional(ExperimentTargetingRulesItemType.include)
+            targetStats: Optional(Nullable<[ExperimentStat]>.value([
+                ExperimentStat(
+                    direction: ExperimentStatDirection.up,
+                    estimate: Nullable<Double>.value(1.1),
+                    metric: "metric",
+                    params: [
+                        "params": "params"
+                    ]
                 ),
-                ExperimentTargetingRulesItem(
-                    conditions: [
-                        ExperimentTargetingRulesItemConditionsItem(
-                            field: Optional(Nullable<String>.value("field")),
-                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                            value: JSONValue.object(
-                                [
-                                    "key": JSONValue.string("value")
-                                ]
-                            )
-                        ),
-                        ExperimentTargetingRulesItemConditionsItem(
-                            field: Optional(Nullable<String>.value("field")),
-                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                            value: JSONValue.object(
-                                [
-                                    "key": JSONValue.string("value")
-                                ]
-                            )
-                        )
-                    ],
-                    passPercentage: Optional(100),
-                    type: Optional(ExperimentTargetingRulesItemType.include)
+                ExperimentStat(
+                    direction: ExperimentStatDirection.up,
+                    estimate: Nullable<Double>.value(1.1),
+                    metric: "metric",
+                    params: [
+                        "params": "params"
+                    ]
                 )
-            ],
-            updatedAt: Nullable<String>.value("updated_at"),
+            ])),
+            updatedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
             variants: [
                 ExperimentVariantsItem(
                     name: "name",
@@ -1913,30 +1639,34 @@ import WhopSDK
                   },
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "created_by": "user_xxxxxxxxxxxxxx",
+                  "decision_mode": "autopilot",
                   "ended_at": "2026-01-01T12:00:00.000Z",
-                  "feature_flag_only": false,
                   "findings": "Treatment lifted conversion 8%",
                   "flag_key": "checkout_redesign_v2",
-                  "hypothesis": "Users will convert more",
+                  "hypothesis": "Showing ceramic coating photos will increase detailing bookings",
                   "id": "expt_xxxxxxxxxxxxxx",
+                  "kind": "boolean",
                   "metadata": {
                     "key": "value"
                   },
-                  "name": "Checkout Redesign V2",
+                  "name": "Ceramic Coating Photo Test",
                   "related_resource": {
                     "id": "id",
                     "object": "app"
                   },
                   "started_at": "2026-01-01T12:00:00.000Z",
                   "status": "draft",
-                  "targeting_rules": [
+                  "target_stats": [
                     {
-                      "conditions": [],
-                      "pass_percentage": 1.1,
-                      "type": "include"
+                      "direction": "up",
+                      "estimate": 1.1,
+                      "metric": "metric",
+                      "params": {
+                        "key": "value"
+                      }
                     }
                   ],
-                  "updated_at": "2026-01-01T12:00:00.000Z",
+                  "updated_at": "2026-01-01T12:00:00Z",
                   "variants": [
                     {
                       "name": "treatment",
@@ -1976,30 +1706,34 @@ import WhopSDK
             ),
             createdAt: Optional(Nullable<String>.value("2026-01-01T12:00:00.000Z")),
             createdBy: Optional(Nullable<String>.value("user_xxxxxxxxxxxxxx")),
+            decisionMode: Optional(Nullable<ExperimentDecisionMode>.value(ExperimentDecisionMode.autopilot)),
             endedAt: Optional(Nullable<String>.value("2026-01-01T12:00:00.000Z")),
-            featureFlagOnly: Optional(Nullable<Bool>.value(false)),
             findings: Optional(Nullable<String>.value("Treatment lifted conversion 8%")),
             flagKey: "checkout_redesign_v2",
-            hypothesis: Optional(Nullable<String>.value("Users will convert more")),
+            hypothesis: Optional(Nullable<String>.value("Showing ceramic coating photos will increase detailing bookings")),
             id: "expt_xxxxxxxxxxxxxx",
+            kind: Optional(ExperimentKind.boolean),
             metadata: Optional([
                 "key": "value"
             ]),
-            name: "Checkout Redesign V2",
+            name: "Ceramic Coating Photo Test",
             relatedResource: ExperimentResourceReference(
                 id: "id",
                 object: ExperimentResourceReferenceObject.app
             ),
             startedAt: Optional(Nullable<String>.value("2026-01-01T12:00:00.000Z")),
             status: ExperimentStatus.draft,
-            targetingRules: [
-                ExperimentTargetingRulesItem(
-                    conditions: [],
-                    passPercentage: Optional(1.1),
-                    type: Optional(ExperimentTargetingRulesItemType.include)
+            targetStats: Optional(Nullable<[ExperimentStat]>.value([
+                ExperimentStat(
+                    direction: ExperimentStatDirection.up,
+                    estimate: Nullable<Double>.value(1.1),
+                    metric: "metric",
+                    params: [
+                        "key": "value"
+                    ]
                 )
-            ],
-            updatedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            ])),
+            updatedAt: Nullable<Date>.value(try! Date("2026-01-01T12:00:00Z", strategy: .iso8601)),
             variants: [
                 ExperimentVariantsItem(
                     name: "treatment",
@@ -2044,12 +1778,13 @@ import WhopSDK
                   },
                   "created_at": "created_at",
                   "created_by": "created_by",
+                  "decision_mode": "autopilot",
                   "ended_at": "ended_at",
-                  "feature_flag_only": true,
                   "findings": "findings",
                   "flag_key": "flag_key",
                   "hypothesis": "hypothesis",
                   "id": "id",
+                  "kind": "boolean",
                   "metadata": {
                     "metadata": "metadata"
                   },
@@ -2060,53 +1795,25 @@ import WhopSDK
                   },
                   "started_at": "started_at",
                   "status": "draft",
-                  "targeting_rules": [
+                  "target_stats": [
                     {
-                      "conditions": [
-                        {
-                          "field": "field",
-                          "operator": "any",
-                          "type": "user_id",
-                          "value": {
-                            "key": "value"
-                          }
-                        },
-                        {
-                          "field": "field",
-                          "operator": "any",
-                          "type": "user_id",
-                          "value": {
-                            "key": "value"
-                          }
-                        }
-                      ],
-                      "pass_percentage": 100,
-                      "type": "include"
+                      "direction": "up",
+                      "estimate": 1.1,
+                      "metric": "metric",
+                      "params": {
+                        "params": "params"
+                      }
                     },
                     {
-                      "conditions": [
-                        {
-                          "field": "field",
-                          "operator": "any",
-                          "type": "user_id",
-                          "value": {
-                            "key": "value"
-                          }
-                        },
-                        {
-                          "field": "field",
-                          "operator": "any",
-                          "type": "user_id",
-                          "value": {
-                            "key": "value"
-                          }
-                        }
-                      ],
-                      "pass_percentage": 100,
-                      "type": "include"
+                      "direction": "up",
+                      "estimate": 1.1,
+                      "metric": "metric",
+                      "params": {
+                        "params": "params"
+                      }
                     }
                   ],
-                  "updated_at": "updated_at",
+                  "updated_at": "2024-01-15T09:30:00Z",
                   "variants": [
                     {
                       "name": "name",
@@ -2168,12 +1875,13 @@ import WhopSDK
             ),
             createdAt: Optional(Nullable<String>.value("created_at")),
             createdBy: Optional(Nullable<String>.value("created_by")),
+            decisionMode: Optional(Nullable<ExperimentDecisionMode>.value(ExperimentDecisionMode.autopilot)),
             endedAt: Optional(Nullable<String>.value("ended_at")),
-            featureFlagOnly: Optional(Nullable<Bool>.value(true)),
             findings: Optional(Nullable<String>.value("findings")),
             flagKey: "flag_key",
             hypothesis: Optional(Nullable<String>.value("hypothesis")),
             id: "id",
+            kind: Optional(ExperimentKind.boolean),
             metadata: Optional([
                 "metadata": "metadata"
             ]),
@@ -2184,61 +1892,25 @@ import WhopSDK
             ),
             startedAt: Optional(Nullable<String>.value("started_at")),
             status: ExperimentStatus.draft,
-            targetingRules: [
-                ExperimentTargetingRulesItem(
-                    conditions: [
-                        ExperimentTargetingRulesItemConditionsItem(
-                            field: Optional(Nullable<String>.value("field")),
-                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                            value: JSONValue.object(
-                                [
-                                    "key": JSONValue.string("value")
-                                ]
-                            )
-                        ),
-                        ExperimentTargetingRulesItemConditionsItem(
-                            field: Optional(Nullable<String>.value("field")),
-                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                            value: JSONValue.object(
-                                [
-                                    "key": JSONValue.string("value")
-                                ]
-                            )
-                        )
-                    ],
-                    passPercentage: Optional(100),
-                    type: Optional(ExperimentTargetingRulesItemType.include)
+            targetStats: Optional(Nullable<[ExperimentStat]>.value([
+                ExperimentStat(
+                    direction: ExperimentStatDirection.up,
+                    estimate: Nullable<Double>.value(1.1),
+                    metric: "metric",
+                    params: [
+                        "params": "params"
+                    ]
                 ),
-                ExperimentTargetingRulesItem(
-                    conditions: [
-                        ExperimentTargetingRulesItemConditionsItem(
-                            field: Optional(Nullable<String>.value("field")),
-                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                            value: JSONValue.object(
-                                [
-                                    "key": JSONValue.string("value")
-                                ]
-                            )
-                        ),
-                        ExperimentTargetingRulesItemConditionsItem(
-                            field: Optional(Nullable<String>.value("field")),
-                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                            value: JSONValue.object(
-                                [
-                                    "key": JSONValue.string("value")
-                                ]
-                            )
-                        )
-                    ],
-                    passPercentage: Optional(100),
-                    type: Optional(ExperimentTargetingRulesItemType.include)
+                ExperimentStat(
+                    direction: ExperimentStatDirection.up,
+                    estimate: Nullable<Double>.value(1.1),
+                    metric: "metric",
+                    params: [
+                        "params": "params"
+                    ]
                 )
-            ],
-            updatedAt: Nullable<String>.value("updated_at"),
+            ])),
+            updatedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
             variants: [
                 ExperimentVariantsItem(
                     name: "name",
@@ -2305,30 +1977,34 @@ import WhopSDK
                   },
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "created_by": "user_xxxxxxxxxxxxxx",
+                  "decision_mode": "autopilot",
                   "ended_at": "2026-01-01T12:00:00.000Z",
-                  "feature_flag_only": false,
                   "findings": "Treatment lifted conversion 8%",
                   "flag_key": "checkout_redesign_v2",
-                  "hypothesis": "Users will convert more",
+                  "hypothesis": "Showing ceramic coating photos will increase detailing bookings",
                   "id": "expt_xxxxxxxxxxxxxx",
+                  "kind": "boolean",
                   "metadata": {
                     "key": "value"
                   },
-                  "name": "Checkout Redesign V2",
+                  "name": "Ceramic Coating Photo Test",
                   "related_resource": {
                     "id": "id",
                     "object": "app"
                   },
                   "started_at": "2026-01-01T12:00:00.000Z",
                   "status": "draft",
-                  "targeting_rules": [
+                  "target_stats": [
                     {
-                      "conditions": [],
-                      "pass_percentage": 1.1,
-                      "type": "include"
+                      "direction": "up",
+                      "estimate": 1.1,
+                      "metric": "metric",
+                      "params": {
+                        "key": "value"
+                      }
                     }
                   ],
-                  "updated_at": "2026-01-01T12:00:00.000Z",
+                  "updated_at": "2026-01-01T12:00:00Z",
                   "variants": [
                     {
                       "name": "treatment",
@@ -2368,30 +2044,34 @@ import WhopSDK
             ),
             createdAt: Optional(Nullable<String>.value("2026-01-01T12:00:00.000Z")),
             createdBy: Optional(Nullable<String>.value("user_xxxxxxxxxxxxxx")),
+            decisionMode: Optional(Nullable<ExperimentDecisionMode>.value(ExperimentDecisionMode.autopilot)),
             endedAt: Optional(Nullable<String>.value("2026-01-01T12:00:00.000Z")),
-            featureFlagOnly: Optional(Nullable<Bool>.value(false)),
             findings: Optional(Nullable<String>.value("Treatment lifted conversion 8%")),
             flagKey: "checkout_redesign_v2",
-            hypothesis: Optional(Nullable<String>.value("Users will convert more")),
+            hypothesis: Optional(Nullable<String>.value("Showing ceramic coating photos will increase detailing bookings")),
             id: "expt_xxxxxxxxxxxxxx",
+            kind: Optional(ExperimentKind.boolean),
             metadata: Optional([
                 "key": "value"
             ]),
-            name: "Checkout Redesign V2",
+            name: "Ceramic Coating Photo Test",
             relatedResource: ExperimentResourceReference(
                 id: "id",
                 object: ExperimentResourceReferenceObject.app
             ),
             startedAt: Optional(Nullable<String>.value("2026-01-01T12:00:00.000Z")),
             status: ExperimentStatus.draft,
-            targetingRules: [
-                ExperimentTargetingRulesItem(
-                    conditions: [],
-                    passPercentage: Optional(1.1),
-                    type: Optional(ExperimentTargetingRulesItemType.include)
+            targetStats: Optional(Nullable<[ExperimentStat]>.value([
+                ExperimentStat(
+                    direction: ExperimentStatDirection.up,
+                    estimate: Nullable<Double>.value(1.1),
+                    metric: "metric",
+                    params: [
+                        "key": "value"
+                    ]
                 )
-            ],
-            updatedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            ])),
+            updatedAt: Nullable<Date>.value(try! Date("2026-01-01T12:00:00Z", strategy: .iso8601)),
             variants: [
                 ExperimentVariantsItem(
                     name: "treatment",
@@ -2436,12 +2116,13 @@ import WhopSDK
                   },
                   "created_at": "created_at",
                   "created_by": "created_by",
+                  "decision_mode": "autopilot",
                   "ended_at": "ended_at",
-                  "feature_flag_only": true,
                   "findings": "findings",
                   "flag_key": "flag_key",
                   "hypothesis": "hypothesis",
                   "id": "id",
+                  "kind": "boolean",
                   "metadata": {
                     "metadata": "metadata"
                   },
@@ -2452,53 +2133,25 @@ import WhopSDK
                   },
                   "started_at": "started_at",
                   "status": "draft",
-                  "targeting_rules": [
+                  "target_stats": [
                     {
-                      "conditions": [
-                        {
-                          "field": "field",
-                          "operator": "any",
-                          "type": "user_id",
-                          "value": {
-                            "key": "value"
-                          }
-                        },
-                        {
-                          "field": "field",
-                          "operator": "any",
-                          "type": "user_id",
-                          "value": {
-                            "key": "value"
-                          }
-                        }
-                      ],
-                      "pass_percentage": 100,
-                      "type": "include"
+                      "direction": "up",
+                      "estimate": 1.1,
+                      "metric": "metric",
+                      "params": {
+                        "params": "params"
+                      }
                     },
                     {
-                      "conditions": [
-                        {
-                          "field": "field",
-                          "operator": "any",
-                          "type": "user_id",
-                          "value": {
-                            "key": "value"
-                          }
-                        },
-                        {
-                          "field": "field",
-                          "operator": "any",
-                          "type": "user_id",
-                          "value": {
-                            "key": "value"
-                          }
-                        }
-                      ],
-                      "pass_percentage": 100,
-                      "type": "include"
+                      "direction": "up",
+                      "estimate": 1.1,
+                      "metric": "metric",
+                      "params": {
+                        "params": "params"
+                      }
                     }
                   ],
-                  "updated_at": "updated_at",
+                  "updated_at": "2024-01-15T09:30:00Z",
                   "variants": [
                     {
                       "name": "name",
@@ -2560,12 +2213,13 @@ import WhopSDK
             ),
             createdAt: Optional(Nullable<String>.value("created_at")),
             createdBy: Optional(Nullable<String>.value("created_by")),
+            decisionMode: Optional(Nullable<ExperimentDecisionMode>.value(ExperimentDecisionMode.autopilot)),
             endedAt: Optional(Nullable<String>.value("ended_at")),
-            featureFlagOnly: Optional(Nullable<Bool>.value(true)),
             findings: Optional(Nullable<String>.value("findings")),
             flagKey: "flag_key",
             hypothesis: Optional(Nullable<String>.value("hypothesis")),
             id: "id",
+            kind: Optional(ExperimentKind.boolean),
             metadata: Optional([
                 "metadata": "metadata"
             ]),
@@ -2576,61 +2230,25 @@ import WhopSDK
             ),
             startedAt: Optional(Nullable<String>.value("started_at")),
             status: ExperimentStatus.draft,
-            targetingRules: [
-                ExperimentTargetingRulesItem(
-                    conditions: [
-                        ExperimentTargetingRulesItemConditionsItem(
-                            field: Optional(Nullable<String>.value("field")),
-                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                            value: JSONValue.object(
-                                [
-                                    "key": JSONValue.string("value")
-                                ]
-                            )
-                        ),
-                        ExperimentTargetingRulesItemConditionsItem(
-                            field: Optional(Nullable<String>.value("field")),
-                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                            value: JSONValue.object(
-                                [
-                                    "key": JSONValue.string("value")
-                                ]
-                            )
-                        )
-                    ],
-                    passPercentage: Optional(100),
-                    type: Optional(ExperimentTargetingRulesItemType.include)
+            targetStats: Optional(Nullable<[ExperimentStat]>.value([
+                ExperimentStat(
+                    direction: ExperimentStatDirection.up,
+                    estimate: Nullable<Double>.value(1.1),
+                    metric: "metric",
+                    params: [
+                        "params": "params"
+                    ]
                 ),
-                ExperimentTargetingRulesItem(
-                    conditions: [
-                        ExperimentTargetingRulesItemConditionsItem(
-                            field: Optional(Nullable<String>.value("field")),
-                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                            value: JSONValue.object(
-                                [
-                                    "key": JSONValue.string("value")
-                                ]
-                            )
-                        ),
-                        ExperimentTargetingRulesItemConditionsItem(
-                            field: Optional(Nullable<String>.value("field")),
-                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                            value: JSONValue.object(
-                                [
-                                    "key": JSONValue.string("value")
-                                ]
-                            )
-                        )
-                    ],
-                    passPercentage: Optional(100),
-                    type: Optional(ExperimentTargetingRulesItemType.include)
+                ExperimentStat(
+                    direction: ExperimentStatDirection.up,
+                    estimate: Nullable<Double>.value(1.1),
+                    metric: "metric",
+                    params: [
+                        "params": "params"
+                    ]
                 )
-            ],
-            updatedAt: Nullable<String>.value("updated_at"),
+            ])),
+            updatedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
             variants: [
                 ExperimentVariantsItem(
                     name: "name",
@@ -2697,30 +2315,34 @@ import WhopSDK
                   },
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "created_by": "user_xxxxxxxxxxxxxx",
+                  "decision_mode": "autopilot",
                   "ended_at": "2026-01-01T12:00:00.000Z",
-                  "feature_flag_only": false,
                   "findings": "Treatment lifted conversion 8%",
                   "flag_key": "checkout_redesign_v2",
-                  "hypothesis": "Users will convert more",
+                  "hypothesis": "Showing ceramic coating photos will increase detailing bookings",
                   "id": "expt_xxxxxxxxxxxxxx",
+                  "kind": "boolean",
                   "metadata": {
                     "key": "value"
                   },
-                  "name": "Checkout Redesign V2",
+                  "name": "Ceramic Coating Photo Test",
                   "related_resource": {
                     "id": "id",
                     "object": "app"
                   },
                   "started_at": "2026-01-01T12:00:00.000Z",
                   "status": "draft",
-                  "targeting_rules": [
+                  "target_stats": [
                     {
-                      "conditions": [],
-                      "pass_percentage": 1.1,
-                      "type": "include"
+                      "direction": "up",
+                      "estimate": 1.1,
+                      "metric": "metric",
+                      "params": {
+                        "key": "value"
+                      }
                     }
                   ],
-                  "updated_at": "2026-01-01T12:00:00.000Z",
+                  "updated_at": "2026-01-01T12:00:00Z",
                   "variants": [
                     {
                       "name": "treatment",
@@ -2760,30 +2382,34 @@ import WhopSDK
             ),
             createdAt: Optional(Nullable<String>.value("2026-01-01T12:00:00.000Z")),
             createdBy: Optional(Nullable<String>.value("user_xxxxxxxxxxxxxx")),
+            decisionMode: Optional(Nullable<ExperimentDecisionMode>.value(ExperimentDecisionMode.autopilot)),
             endedAt: Optional(Nullable<String>.value("2026-01-01T12:00:00.000Z")),
-            featureFlagOnly: Optional(Nullable<Bool>.value(false)),
             findings: Optional(Nullable<String>.value("Treatment lifted conversion 8%")),
             flagKey: "checkout_redesign_v2",
-            hypothesis: Optional(Nullable<String>.value("Users will convert more")),
+            hypothesis: Optional(Nullable<String>.value("Showing ceramic coating photos will increase detailing bookings")),
             id: "expt_xxxxxxxxxxxxxx",
+            kind: Optional(ExperimentKind.boolean),
             metadata: Optional([
                 "key": "value"
             ]),
-            name: "Checkout Redesign V2",
+            name: "Ceramic Coating Photo Test",
             relatedResource: ExperimentResourceReference(
                 id: "id",
                 object: ExperimentResourceReferenceObject.app
             ),
             startedAt: Optional(Nullable<String>.value("2026-01-01T12:00:00.000Z")),
             status: ExperimentStatus.draft,
-            targetingRules: [
-                ExperimentTargetingRulesItem(
-                    conditions: [],
-                    passPercentage: Optional(1.1),
-                    type: Optional(ExperimentTargetingRulesItemType.include)
+            targetStats: Optional(Nullable<[ExperimentStat]>.value([
+                ExperimentStat(
+                    direction: ExperimentStatDirection.up,
+                    estimate: Nullable<Double>.value(1.1),
+                    metric: "metric",
+                    params: [
+                        "key": "value"
+                    ]
                 )
-            ],
-            updatedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            ])),
+            updatedAt: Nullable<Date>.value(try! Date("2026-01-01T12:00:00Z", strategy: .iso8601)),
             variants: [
                 ExperimentVariantsItem(
                     name: "treatment",
@@ -2827,12 +2453,13 @@ import WhopSDK
                   },
                   "created_at": "created_at",
                   "created_by": "created_by",
+                  "decision_mode": "autopilot",
                   "ended_at": "ended_at",
-                  "feature_flag_only": true,
                   "findings": "findings",
                   "flag_key": "flag_key",
                   "hypothesis": "hypothesis",
                   "id": "id",
+                  "kind": "boolean",
                   "metadata": {
                     "metadata": "metadata"
                   },
@@ -2843,53 +2470,25 @@ import WhopSDK
                   },
                   "started_at": "started_at",
                   "status": "draft",
-                  "targeting_rules": [
+                  "target_stats": [
                     {
-                      "conditions": [
-                        {
-                          "field": "field",
-                          "operator": "any",
-                          "type": "user_id",
-                          "value": {
-                            "key": "value"
-                          }
-                        },
-                        {
-                          "field": "field",
-                          "operator": "any",
-                          "type": "user_id",
-                          "value": {
-                            "key": "value"
-                          }
-                        }
-                      ],
-                      "pass_percentage": 100,
-                      "type": "include"
+                      "direction": "up",
+                      "estimate": 1.1,
+                      "metric": "metric",
+                      "params": {
+                        "params": "params"
+                      }
                     },
                     {
-                      "conditions": [
-                        {
-                          "field": "field",
-                          "operator": "any",
-                          "type": "user_id",
-                          "value": {
-                            "key": "value"
-                          }
-                        },
-                        {
-                          "field": "field",
-                          "operator": "any",
-                          "type": "user_id",
-                          "value": {
-                            "key": "value"
-                          }
-                        }
-                      ],
-                      "pass_percentage": 100,
-                      "type": "include"
+                      "direction": "up",
+                      "estimate": 1.1,
+                      "metric": "metric",
+                      "params": {
+                        "params": "params"
+                      }
                     }
                   ],
-                  "updated_at": "updated_at",
+                  "updated_at": "2024-01-15T09:30:00Z",
                   "variants": [
                     {
                       "name": "name",
@@ -2951,12 +2550,13 @@ import WhopSDK
             ),
             createdAt: Optional(Nullable<String>.value("created_at")),
             createdBy: Optional(Nullable<String>.value("created_by")),
+            decisionMode: Optional(Nullable<ExperimentDecisionMode>.value(ExperimentDecisionMode.autopilot)),
             endedAt: Optional(Nullable<String>.value("ended_at")),
-            featureFlagOnly: Optional(Nullable<Bool>.value(true)),
             findings: Optional(Nullable<String>.value("findings")),
             flagKey: "flag_key",
             hypothesis: Optional(Nullable<String>.value("hypothesis")),
             id: "id",
+            kind: Optional(ExperimentKind.boolean),
             metadata: Optional([
                 "metadata": "metadata"
             ]),
@@ -2967,61 +2567,25 @@ import WhopSDK
             ),
             startedAt: Optional(Nullable<String>.value("started_at")),
             status: ExperimentStatus.draft,
-            targetingRules: [
-                ExperimentTargetingRulesItem(
-                    conditions: [
-                        ExperimentTargetingRulesItemConditionsItem(
-                            field: Optional(Nullable<String>.value("field")),
-                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                            value: JSONValue.object(
-                                [
-                                    "key": JSONValue.string("value")
-                                ]
-                            )
-                        ),
-                        ExperimentTargetingRulesItemConditionsItem(
-                            field: Optional(Nullable<String>.value("field")),
-                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                            value: JSONValue.object(
-                                [
-                                    "key": JSONValue.string("value")
-                                ]
-                            )
-                        )
-                    ],
-                    passPercentage: Optional(100),
-                    type: Optional(ExperimentTargetingRulesItemType.include)
+            targetStats: Optional(Nullable<[ExperimentStat]>.value([
+                ExperimentStat(
+                    direction: ExperimentStatDirection.up,
+                    estimate: Nullable<Double>.value(1.1),
+                    metric: "metric",
+                    params: [
+                        "params": "params"
+                    ]
                 ),
-                ExperimentTargetingRulesItem(
-                    conditions: [
-                        ExperimentTargetingRulesItemConditionsItem(
-                            field: Optional(Nullable<String>.value("field")),
-                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                            value: JSONValue.object(
-                                [
-                                    "key": JSONValue.string("value")
-                                ]
-                            )
-                        ),
-                        ExperimentTargetingRulesItemConditionsItem(
-                            field: Optional(Nullable<String>.value("field")),
-                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
-                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
-                            value: JSONValue.object(
-                                [
-                                    "key": JSONValue.string("value")
-                                ]
-                            )
-                        )
-                    ],
-                    passPercentage: Optional(100),
-                    type: Optional(ExperimentTargetingRulesItemType.include)
+                ExperimentStat(
+                    direction: ExperimentStatDirection.up,
+                    estimate: Nullable<Double>.value(1.1),
+                    metric: "metric",
+                    params: [
+                        "params": "params"
+                    ]
                 )
-            ],
-            updatedAt: Nullable<String>.value("updated_at"),
+            ])),
+            updatedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
             variants: [
                 ExperimentVariantsItem(
                     name: "name",
@@ -3063,6 +2627,242 @@ import WhopSDK
             winningArm: Optional(Nullable<String>.value("winning_arm"))
         )
         let response = try await client.experiments.pause(
+            id: "id",
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func results1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "conclusion": "Gross revenue rose 55.98% against the period before, outside the margin of error.",
+                  "ended_at": "2026-01-01T12:00:00.000Z",
+                  "flag_key": "pricing_page_change",
+                  "from": "from",
+                  "name": "Pricing page change",
+                  "primary_stat": "gross_revenue",
+                  "started_at": "2026-01-01T12:00:00.000Z",
+                  "stats": [
+                    {
+                      "control": {
+                        "confidence_interval": [
+                          790.5
+                        ],
+                        "params": {
+                          "from": "2026-01-01T12:00:00.000Z",
+                          "to": "2026-01-01T12:00:00.000Z"
+                        },
+                        "value": 840
+                      },
+                      "direction": "up",
+                      "estimate": 900,
+                      "metric": "gross_revenue",
+                      "params": {
+                        "from": "2026-01-01",
+                        "to": "2026-01-01"
+                      },
+                      "unit": "currency"
+                    }
+                  ],
+                  "status": "draft",
+                  "to": "to"
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = ResultsExperimentsResponse(
+            conclusion: Optional(Nullable<String>.value("Gross revenue rose 55.98% against the period before, outside the margin of error.")),
+            endedAt: Optional(Nullable<String>.value("2026-01-01T12:00:00.000Z")),
+            flagKey: "pricing_page_change",
+            from: Optional(Nullable<String>.value("from")),
+            name: "Pricing page change",
+            primaryStat: Optional(Nullable<String>.value("gross_revenue")),
+            startedAt: Optional(Nullable<String>.value("2026-01-01T12:00:00.000Z")),
+            stats: Optional(Nullable<[ExperimentReading]>.value([
+                ExperimentReading(
+                    control: ExperimentArmResults(
+                        confidenceInterval: Nullable<[Double]>.value([
+                            790.5
+                        ]),
+                        params: Optional(Nullable<[String: Nullable<String>]>.value([
+                            "from": Nullable<String>.value("2026-01-01T12:00:00.000Z"), 
+                            "to": Nullable<String>.value("2026-01-01T12:00:00.000Z")
+                        ])),
+                        value: Nullable<Double>.value(840)
+                    ),
+                    direction: Optional(ExperimentReadingDirection.up),
+                    estimate: Optional(Nullable<Double>.value(900)),
+                    metric: "gross_revenue",
+                    params: [
+                        "from": "2026-01-01", 
+                        "to": "2026-01-01"
+                    ],
+                    unit: "currency"
+                )
+            ])),
+            status: ResultsExperimentsResponseStatus.draft,
+            to: Optional(Nullable<String>.value("to"))
+        )
+        let response = try await client.experiments.results(
+            id: "id",
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func results2() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "conclusion": "conclusion",
+                  "ended_at": "ended_at",
+                  "flag_key": "flag_key",
+                  "from": "from",
+                  "name": "name",
+                  "primary_stat": "primary_stat",
+                  "started_at": "started_at",
+                  "stats": [
+                    {
+                      "control": {
+                        "confidence_interval": [
+                          1.1,
+                          1.1
+                        ],
+                        "lift_confidence_interval": [
+                          1.1,
+                          1.1
+                        ],
+                        "lift_percentage": 1.1,
+                        "lift_unit": 1.1,
+                        "params": {
+                          "params": "params"
+                        },
+                        "statistically_significant": true,
+                        "value": 1.1
+                      },
+                      "direction": "up",
+                      "estimate": 1.1,
+                      "metric": "metric",
+                      "params": {
+                        "params": "params"
+                      },
+                      "unit": "unit"
+                    },
+                    {
+                      "control": {
+                        "confidence_interval": [
+                          1.1,
+                          1.1
+                        ],
+                        "lift_confidence_interval": [
+                          1.1,
+                          1.1
+                        ],
+                        "lift_percentage": 1.1,
+                        "lift_unit": 1.1,
+                        "params": {
+                          "params": "params"
+                        },
+                        "statistically_significant": true,
+                        "value": 1.1
+                      },
+                      "direction": "up",
+                      "estimate": 1.1,
+                      "metric": "metric",
+                      "params": {
+                        "params": "params"
+                      },
+                      "unit": "unit"
+                    }
+                  ],
+                  "status": "draft",
+                  "to": "to"
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = ResultsExperimentsResponse(
+            conclusion: Optional(Nullable<String>.value("conclusion")),
+            endedAt: Optional(Nullable<String>.value("ended_at")),
+            flagKey: "flag_key",
+            from: Optional(Nullable<String>.value("from")),
+            name: "name",
+            primaryStat: Optional(Nullable<String>.value("primary_stat")),
+            startedAt: Optional(Nullable<String>.value("started_at")),
+            stats: Optional(Nullable<[ExperimentReading]>.value([
+                ExperimentReading(
+                    control: ExperimentArmResults(
+                        confidenceInterval: Nullable<[Double]>.value([
+                            1.1,
+                            1.1
+                        ]),
+                        liftConfidenceInterval: Optional(Nullable<[Double]>.value([
+                            1.1,
+                            1.1
+                        ])),
+                        liftPercentage: Optional(Nullable<Double>.value(1.1)),
+                        liftUnit: Optional(Nullable<Double>.value(1.1)),
+                        params: Optional(Nullable<[String: Nullable<String>]>.value([
+                            "params": Nullable<String>.value("params")
+                        ])),
+                        statisticallySignificant: Optional(Nullable<Bool>.value(true)),
+                        value: Nullable<Double>.value(1.1)
+                    ),
+                    direction: Optional(ExperimentReadingDirection.up),
+                    estimate: Optional(Nullable<Double>.value(1.1)),
+                    metric: "metric",
+                    params: [
+                        "params": "params"
+                    ],
+                    unit: "unit"
+                ),
+                ExperimentReading(
+                    control: ExperimentArmResults(
+                        confidenceInterval: Nullable<[Double]>.value([
+                            1.1,
+                            1.1
+                        ]),
+                        liftConfidenceInterval: Optional(Nullable<[Double]>.value([
+                            1.1,
+                            1.1
+                        ])),
+                        liftPercentage: Optional(Nullable<Double>.value(1.1)),
+                        liftUnit: Optional(Nullable<Double>.value(1.1)),
+                        params: Optional(Nullable<[String: Nullable<String>]>.value([
+                            "params": Nullable<String>.value("params")
+                        ])),
+                        statisticallySignificant: Optional(Nullable<Bool>.value(true)),
+                        value: Nullable<Double>.value(1.1)
+                    ),
+                    direction: Optional(ExperimentReadingDirection.up),
+                    estimate: Optional(Nullable<Double>.value(1.1)),
+                    metric: "metric",
+                    params: [
+                        "params": "params"
+                    ],
+                    unit: "unit"
+                )
+            ])),
+            status: ResultsExperimentsResponseStatus.draft,
+            to: Optional(Nullable<String>.value("to"))
+        )
+        let response = try await client.experiments.results(
             id: "id",
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )

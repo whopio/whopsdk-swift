@@ -7,7 +7,7 @@ public struct RetrieveFinancialReportsResponseRowsItem: Codable, Hashable, Senda
     public let amount: Double
     /// The family the row's `line_category` rolls up into. Balance summary rows are always `balance`.
     public let grouping: RetrieveFinancialReportsResponseRowsItemGrouping
-    /// The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead.
+    /// The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each.
     public let lineCategory: RetrieveFinancialReportsResponseRowsItemLineCategory
     public let lineCount: Nullable<Int>?
     /// Start of the time bucket this row covers, truncated to `group_by`.

@@ -60,6 +60,7 @@ import WhopSDK
                               }
                             ],
                             "object": "file",
+                            "optimized_url": null,
                             "removed_by_moderation": false,
                             "size": 1024,
                             "upload_status": "pending",
@@ -110,10 +111,16 @@ import WhopSDK
                       ],
                       "line_items": [
                         {
+                          "discount_amount": {
+                            "amount": "-1234.56",
+                            "currency": "usd",
+                            "decimals": 2,
+                            "display_decimals": 2
+                          },
                           "id": "li_xxxxxxxxxxxxxx",
-                          "label": "Ceramic Coating Package",
+                          "label": "Credit card surcharge",
                           "product_id": "prod_xxxxxxxxxxxxxx",
-                          "product_title": "Ceramic Coating Package",
+                          "product_title": "Credit card surcharge",
                           "quantity": 1,
                           "sku": null,
                           "subtotal": {
@@ -123,7 +130,7 @@ import WhopSDK
                             "display_decimals": 2
                           },
                           "variant_id": "plan_xxxxxxxxxxxxxx",
-                          "variant_title": "Ceramic Coating — Full Vehicle"
+                          "variant_title": "Credit card surcharge"
                         }
                       ],
                       "payment": {
@@ -142,6 +149,7 @@ import WhopSDK
                             "last4": "4242",
                             "network_transaction_id": "016153570198200"
                           },
+                          "crypto": null,
                           "display_name": "Visa •••• 4242",
                           "icons": {
                             "card": {
@@ -255,6 +263,7 @@ import WhopSDK
                                     )
                                 ])),
                                 object: "file",
+                                optimizedUrl: .null,
                                 removedByModeration: false,
                                 size: Nullable<Int>.value(1024),
                                 uploadStatus: DisputeEvidenceDocumentUploadStatus.pending,
@@ -305,10 +314,16 @@ import WhopSDK
                     ],
                     lineItems: [
                         ReceiptLineItem(
+                            discountAmount: Nullable<Money>.value(Money(
+                                amount: "-1234.56",
+                                currency: "usd",
+                                decimals: 2,
+                                displayDecimals: 2
+                            )),
                             id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                            label: Nullable<String>.value("Ceramic Coating Package"),
+                            label: Nullable<String>.value("Credit card surcharge"),
                             productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
-                            productTitle: Nullable<String>.value("Ceramic Coating Package"),
+                            productTitle: Nullable<String>.value("Credit card surcharge"),
                             quantity: 1,
                             sku: .null,
                             subtotal: Nullable<Money>.value(Money(
@@ -318,7 +333,7 @@ import WhopSDK
                                 displayDecimals: 2
                             )),
                             variantId: Nullable<String>.value("plan_xxxxxxxxxxxxxx"),
-                            variantTitle: Nullable<String>.value("Ceramic Coating — Full Vehicle")
+                            variantTitle: Nullable<String>.value("Credit card surcharge")
                         )
                     ],
                     payment: DisputePayment(
@@ -337,6 +352,7 @@ import WhopSDK
                                 last4: Nullable<String>.value("4242"),
                                 networkTransactionId: Nullable<String>.value("016153570198200")
                             )),
+                            crypto: .null,
                             displayName: "Visa •••• 4242",
                             icons: PaymentMethodIcons(
                                 card: PaymentMethodIconVariants(
@@ -457,6 +473,7 @@ import WhopSDK
                               }
                             ],
                             "object": "object",
+                            "optimized_url": "optimized_url",
                             "removed_by_moderation": true,
                             "size": 1,
                             "upload_headers": {
@@ -493,6 +510,7 @@ import WhopSDK
                               }
                             ],
                             "object": "object",
+                            "optimized_url": "optimized_url",
                             "removed_by_moderation": true,
                             "size": 1,
                             "upload_headers": {
@@ -553,6 +571,12 @@ import WhopSDK
                       ],
                       "line_items": [
                         {
+                          "discount_amount": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
                           "id": "id",
                           "label": "label",
                           "product_id": "product_id",
@@ -569,6 +593,12 @@ import WhopSDK
                           "variant_title": "variant_title"
                         },
                         {
+                          "discount_amount": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
                           "id": "id",
                           "label": "label",
                           "product_id": "product_id",
@@ -600,6 +630,9 @@ import WhopSDK
                             "issuer_identification_number": "issuer_identification_number",
                             "last4": "last4",
                             "network_transaction_id": "network_transaction_id"
+                          },
+                          "crypto": {
+                            "transaction_hash": "transaction_hash"
                           },
                           "display_name": "display_name",
                           "icons": {
@@ -702,6 +735,7 @@ import WhopSDK
                               }
                             ],
                             "object": "object",
+                            "optimized_url": "optimized_url",
                             "removed_by_moderation": true,
                             "size": 1,
                             "upload_headers": {
@@ -738,6 +772,7 @@ import WhopSDK
                               }
                             ],
                             "object": "object",
+                            "optimized_url": "optimized_url",
                             "removed_by_moderation": true,
                             "size": 1,
                             "upload_headers": {
@@ -798,6 +833,12 @@ import WhopSDK
                       ],
                       "line_items": [
                         {
+                          "discount_amount": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
                           "id": "id",
                           "label": "label",
                           "product_id": "product_id",
@@ -814,6 +855,12 @@ import WhopSDK
                           "variant_title": "variant_title"
                         },
                         {
+                          "discount_amount": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
                           "id": "id",
                           "label": "label",
                           "product_id": "product_id",
@@ -845,6 +892,9 @@ import WhopSDK
                             "issuer_identification_number": "issuer_identification_number",
                             "last4": "last4",
                             "network_transaction_id": "network_transaction_id"
+                          },
+                          "crypto": {
+                            "transaction_hash": "transaction_hash"
                           },
                           "display_name": "display_name",
                           "icons": {
@@ -965,6 +1015,7 @@ import WhopSDK
                                     )
                                 ])),
                                 object: "object",
+                                optimizedUrl: Nullable<String>.value("optimized_url"),
                                 removedByModeration: true,
                                 size: Nullable<Int>.value(1),
                                 uploadHeaders: Optional([
@@ -1003,6 +1054,7 @@ import WhopSDK
                                     )
                                 ])),
                                 object: "object",
+                                optimizedUrl: Nullable<String>.value("optimized_url"),
                                 removedByModeration: true,
                                 size: Nullable<Int>.value(1),
                                 uploadHeaders: Optional([
@@ -1065,6 +1117,12 @@ import WhopSDK
                     ],
                     lineItems: [
                         ReceiptLineItem(
+                            discountAmount: Nullable<Money>.value(Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )),
                             id: Nullable<String>.value("id"),
                             label: Nullable<String>.value("label"),
                             productId: Nullable<String>.value("product_id"),
@@ -1081,6 +1139,12 @@ import WhopSDK
                             variantTitle: Nullable<String>.value("variant_title")
                         ),
                         ReceiptLineItem(
+                            discountAmount: Nullable<Money>.value(Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )),
                             id: Nullable<String>.value("id"),
                             label: Nullable<String>.value("label"),
                             productId: Nullable<String>.value("product_id"),
@@ -1112,6 +1176,9 @@ import WhopSDK
                                 issuerIdentificationNumber: Nullable<String>.value("issuer_identification_number"),
                                 last4: Nullable<String>.value("last4"),
                                 networkTransactionId: Nullable<String>.value("network_transaction_id")
+                            )),
+                            crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                                transactionHash: Nullable<String>.value("transaction_hash")
                             )),
                             displayName: "display_name",
                             icons: PaymentMethodIcons(
@@ -1214,6 +1281,7 @@ import WhopSDK
                                     )
                                 ])),
                                 object: "object",
+                                optimizedUrl: Nullable<String>.value("optimized_url"),
                                 removedByModeration: true,
                                 size: Nullable<Int>.value(1),
                                 uploadHeaders: Optional([
@@ -1252,6 +1320,7 @@ import WhopSDK
                                     )
                                 ])),
                                 object: "object",
+                                optimizedUrl: Nullable<String>.value("optimized_url"),
                                 removedByModeration: true,
                                 size: Nullable<Int>.value(1),
                                 uploadHeaders: Optional([
@@ -1314,6 +1383,12 @@ import WhopSDK
                     ],
                     lineItems: [
                         ReceiptLineItem(
+                            discountAmount: Nullable<Money>.value(Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )),
                             id: Nullable<String>.value("id"),
                             label: Nullable<String>.value("label"),
                             productId: Nullable<String>.value("product_id"),
@@ -1330,6 +1405,12 @@ import WhopSDK
                             variantTitle: Nullable<String>.value("variant_title")
                         ),
                         ReceiptLineItem(
+                            discountAmount: Nullable<Money>.value(Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )),
                             id: Nullable<String>.value("id"),
                             label: Nullable<String>.value("label"),
                             productId: Nullable<String>.value("product_id"),
@@ -1361,6 +1442,9 @@ import WhopSDK
                                 issuerIdentificationNumber: Nullable<String>.value("issuer_identification_number"),
                                 last4: Nullable<String>.value("last4"),
                                 networkTransactionId: Nullable<String>.value("network_transaction_id")
+                            )),
+                            crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                                transactionHash: Nullable<String>.value("transaction_hash")
                             )),
                             displayName: "display_name",
                             icons: PaymentMethodIcons(
@@ -1584,6 +1668,7 @@ import WhopSDK
                           }
                         ],
                         "object": "file",
+                        "optimized_url": null,
                         "removed_by_moderation": false,
                         "size": 1024,
                         "upload_status": "pending",
@@ -1634,10 +1719,16 @@ import WhopSDK
                   ],
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
                       "id": "li_xxxxxxxxxxxxxx",
-                      "label": "Ceramic Coating Package",
+                      "label": "Credit card surcharge",
                       "product_id": "prod_xxxxxxxxxxxxxx",
-                      "product_title": "Ceramic Coating Package",
+                      "product_title": "Credit card surcharge",
                       "quantity": 1,
                       "sku": "sku",
                       "subtotal": {
@@ -1647,7 +1738,7 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "variant_id": "plan_xxxxxxxxxxxxxx",
-                      "variant_title": "Ceramic Coating — Full Vehicle"
+                      "variant_title": "Credit card surcharge"
                     }
                   ],
                   "payment": {
@@ -1665,6 +1756,9 @@ import WhopSDK
                         "issuer_identification_number": "41111111",
                         "last4": "4242",
                         "network_transaction_id": "016153570198200"
+                      },
+                      "crypto": {
+                        "transaction_hash": null
                       },
                       "display_name": "Visa •••• 4242",
                       "icons": {
@@ -1769,6 +1863,7 @@ import WhopSDK
                             )
                         ])),
                         object: "file",
+                        optimizedUrl: .null,
                         removedByModeration: false,
                         size: Nullable<Int>.value(1024),
                         uploadStatus: DisputeEvidenceDocumentUploadStatus.pending,
@@ -1819,10 +1914,16 @@ import WhopSDK
             ],
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                    label: Nullable<String>.value("Ceramic Coating Package"),
+                    label: Nullable<String>.value("Credit card surcharge"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
-                    productTitle: Nullable<String>.value("Ceramic Coating Package"),
+                    productTitle: Nullable<String>.value("Credit card surcharge"),
                     quantity: 1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
@@ -1832,7 +1933,7 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     variantId: Nullable<String>.value("plan_xxxxxxxxxxxxxx"),
-                    variantTitle: Nullable<String>.value("Ceramic Coating — Full Vehicle")
+                    variantTitle: Nullable<String>.value("Credit card surcharge")
                 )
             ],
             payment: DisputePayment(
@@ -1850,6 +1951,9 @@ import WhopSDK
                         issuerIdentificationNumber: Nullable<String>.value("41111111"),
                         last4: Nullable<String>.value("4242"),
                         networkTransactionId: Nullable<String>.value("016153570198200")
+                    )),
+                    crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                        transactionHash: .null
                     )),
                     displayName: "Visa •••• 4242",
                     icons: PaymentMethodIcons(
@@ -1964,6 +2068,7 @@ import WhopSDK
                           }
                         ],
                         "object": "object",
+                        "optimized_url": "optimized_url",
                         "removed_by_moderation": true,
                         "size": 1,
                         "upload_headers": {
@@ -2000,6 +2105,7 @@ import WhopSDK
                           }
                         ],
                         "object": "object",
+                        "optimized_url": "optimized_url",
                         "removed_by_moderation": true,
                         "size": 1,
                         "upload_headers": {
@@ -2060,6 +2166,12 @@ import WhopSDK
                   ],
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -2076,6 +2188,12 @@ import WhopSDK
                       "variant_title": "variant_title"
                     },
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -2107,6 +2225,9 @@ import WhopSDK
                         "issuer_identification_number": "issuer_identification_number",
                         "last4": "last4",
                         "network_transaction_id": "network_transaction_id"
+                      },
+                      "crypto": {
+                        "transaction_hash": "transaction_hash"
                       },
                       "display_name": "display_name",
                       "icons": {
@@ -2217,6 +2338,7 @@ import WhopSDK
                             )
                         ])),
                         object: "object",
+                        optimizedUrl: Nullable<String>.value("optimized_url"),
                         removedByModeration: true,
                         size: Nullable<Int>.value(1),
                         uploadHeaders: Optional([
@@ -2255,6 +2377,7 @@ import WhopSDK
                             )
                         ])),
                         object: "object",
+                        optimizedUrl: Nullable<String>.value("optimized_url"),
                         removedByModeration: true,
                         size: Nullable<Int>.value(1),
                         uploadHeaders: Optional([
@@ -2317,6 +2440,12 @@ import WhopSDK
             ],
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -2333,6 +2462,12 @@ import WhopSDK
                     variantTitle: Nullable<String>.value("variant_title")
                 ),
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -2364,6 +2499,9 @@ import WhopSDK
                         issuerIdentificationNumber: Nullable<String>.value("issuer_identification_number"),
                         last4: Nullable<String>.value("last4"),
                         networkTransactionId: Nullable<String>.value("network_transaction_id")
+                    )),
+                    crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                        transactionHash: Nullable<String>.value("transaction_hash")
                     )),
                     displayName: "display_name",
                     icons: PaymentMethodIcons(
@@ -2472,6 +2610,7 @@ import WhopSDK
                           }
                         ],
                         "object": "file",
+                        "optimized_url": null,
                         "removed_by_moderation": false,
                         "size": 1024,
                         "upload_status": "pending",
@@ -2522,10 +2661,16 @@ import WhopSDK
                   ],
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
                       "id": "li_xxxxxxxxxxxxxx",
-                      "label": "Ceramic Coating Package",
+                      "label": "Credit card surcharge",
                       "product_id": "prod_xxxxxxxxxxxxxx",
-                      "product_title": "Ceramic Coating Package",
+                      "product_title": "Credit card surcharge",
                       "quantity": 1,
                       "sku": "sku",
                       "subtotal": {
@@ -2535,7 +2680,7 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "variant_id": "plan_xxxxxxxxxxxxxx",
-                      "variant_title": "Ceramic Coating — Full Vehicle"
+                      "variant_title": "Credit card surcharge"
                     }
                   ],
                   "payment": {
@@ -2553,6 +2698,9 @@ import WhopSDK
                         "issuer_identification_number": "41111111",
                         "last4": "4242",
                         "network_transaction_id": "016153570198200"
+                      },
+                      "crypto": {
+                        "transaction_hash": null
                       },
                       "display_name": "Visa •••• 4242",
                       "icons": {
@@ -2657,6 +2805,7 @@ import WhopSDK
                             )
                         ])),
                         object: "file",
+                        optimizedUrl: .null,
                         removedByModeration: false,
                         size: Nullable<Int>.value(1024),
                         uploadStatus: DisputeEvidenceDocumentUploadStatus.pending,
@@ -2707,10 +2856,16 @@ import WhopSDK
             ],
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                    label: Nullable<String>.value("Ceramic Coating Package"),
+                    label: Nullable<String>.value("Credit card surcharge"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
-                    productTitle: Nullable<String>.value("Ceramic Coating Package"),
+                    productTitle: Nullable<String>.value("Credit card surcharge"),
                     quantity: 1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
@@ -2720,7 +2875,7 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     variantId: Nullable<String>.value("plan_xxxxxxxxxxxxxx"),
-                    variantTitle: Nullable<String>.value("Ceramic Coating — Full Vehicle")
+                    variantTitle: Nullable<String>.value("Credit card surcharge")
                 )
             ],
             payment: DisputePayment(
@@ -2738,6 +2893,9 @@ import WhopSDK
                         issuerIdentificationNumber: Nullable<String>.value("41111111"),
                         last4: Nullable<String>.value("4242"),
                         networkTransactionId: Nullable<String>.value("016153570198200")
+                    )),
+                    crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                        transactionHash: .null
                     )),
                     displayName: "Visa •••• 4242",
                     icons: PaymentMethodIcons(
@@ -2853,6 +3011,7 @@ import WhopSDK
                           }
                         ],
                         "object": "object",
+                        "optimized_url": "optimized_url",
                         "removed_by_moderation": true,
                         "size": 1,
                         "upload_headers": {
@@ -2889,6 +3048,7 @@ import WhopSDK
                           }
                         ],
                         "object": "object",
+                        "optimized_url": "optimized_url",
                         "removed_by_moderation": true,
                         "size": 1,
                         "upload_headers": {
@@ -2949,6 +3109,12 @@ import WhopSDK
                   ],
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -2965,6 +3131,12 @@ import WhopSDK
                       "variant_title": "variant_title"
                     },
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -2996,6 +3168,9 @@ import WhopSDK
                         "issuer_identification_number": "issuer_identification_number",
                         "last4": "last4",
                         "network_transaction_id": "network_transaction_id"
+                      },
+                      "crypto": {
+                        "transaction_hash": "transaction_hash"
                       },
                       "display_name": "display_name",
                       "icons": {
@@ -3106,6 +3281,7 @@ import WhopSDK
                             )
                         ])),
                         object: "object",
+                        optimizedUrl: Nullable<String>.value("optimized_url"),
                         removedByModeration: true,
                         size: Nullable<Int>.value(1),
                         uploadHeaders: Optional([
@@ -3144,6 +3320,7 @@ import WhopSDK
                             )
                         ])),
                         object: "object",
+                        optimizedUrl: Nullable<String>.value("optimized_url"),
                         removedByModeration: true,
                         size: Nullable<Int>.value(1),
                         uploadHeaders: Optional([
@@ -3206,6 +3383,12 @@ import WhopSDK
             ],
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -3222,6 +3405,12 @@ import WhopSDK
                     variantTitle: Nullable<String>.value("variant_title")
                 ),
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -3253,6 +3442,9 @@ import WhopSDK
                         issuerIdentificationNumber: Nullable<String>.value("issuer_identification_number"),
                         last4: Nullable<String>.value("last4"),
                         networkTransactionId: Nullable<String>.value("network_transaction_id")
+                    )),
+                    crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                        transactionHash: Nullable<String>.value("transaction_hash")
                     )),
                     displayName: "display_name",
                     icons: PaymentMethodIcons(
@@ -3362,6 +3554,7 @@ import WhopSDK
                           }
                         ],
                         "object": "file",
+                        "optimized_url": null,
                         "removed_by_moderation": false,
                         "size": 1024,
                         "upload_status": "pending",
@@ -3412,10 +3605,16 @@ import WhopSDK
                   ],
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
                       "id": "li_xxxxxxxxxxxxxx",
-                      "label": "Ceramic Coating Package",
+                      "label": "Credit card surcharge",
                       "product_id": "prod_xxxxxxxxxxxxxx",
-                      "product_title": "Ceramic Coating Package",
+                      "product_title": "Credit card surcharge",
                       "quantity": 1,
                       "sku": "sku",
                       "subtotal": {
@@ -3425,7 +3624,7 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "variant_id": "plan_xxxxxxxxxxxxxx",
-                      "variant_title": "Ceramic Coating — Full Vehicle"
+                      "variant_title": "Credit card surcharge"
                     }
                   ],
                   "payment": {
@@ -3443,6 +3642,9 @@ import WhopSDK
                         "issuer_identification_number": "41111111",
                         "last4": "4242",
                         "network_transaction_id": "016153570198200"
+                      },
+                      "crypto": {
+                        "transaction_hash": null
                       },
                       "display_name": "Visa •••• 4242",
                       "icons": {
@@ -3547,6 +3749,7 @@ import WhopSDK
                             )
                         ])),
                         object: "file",
+                        optimizedUrl: .null,
                         removedByModeration: false,
                         size: Nullable<Int>.value(1024),
                         uploadStatus: DisputeEvidenceDocumentUploadStatus.pending,
@@ -3597,10 +3800,16 @@ import WhopSDK
             ],
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                    label: Nullable<String>.value("Ceramic Coating Package"),
+                    label: Nullable<String>.value("Credit card surcharge"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
-                    productTitle: Nullable<String>.value("Ceramic Coating Package"),
+                    productTitle: Nullable<String>.value("Credit card surcharge"),
                     quantity: 1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
@@ -3610,7 +3819,7 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     variantId: Nullable<String>.value("plan_xxxxxxxxxxxxxx"),
-                    variantTitle: Nullable<String>.value("Ceramic Coating — Full Vehicle")
+                    variantTitle: Nullable<String>.value("Credit card surcharge")
                 )
             ],
             payment: DisputePayment(
@@ -3628,6 +3837,9 @@ import WhopSDK
                         issuerIdentificationNumber: Nullable<String>.value("41111111"),
                         last4: Nullable<String>.value("4242"),
                         networkTransactionId: Nullable<String>.value("016153570198200")
+                    )),
+                    crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                        transactionHash: .null
                     )),
                     displayName: "Visa •••• 4242",
                     icons: PaymentMethodIcons(
@@ -3742,6 +3954,7 @@ import WhopSDK
                           }
                         ],
                         "object": "object",
+                        "optimized_url": "optimized_url",
                         "removed_by_moderation": true,
                         "size": 1,
                         "upload_headers": {
@@ -3778,6 +3991,7 @@ import WhopSDK
                           }
                         ],
                         "object": "object",
+                        "optimized_url": "optimized_url",
                         "removed_by_moderation": true,
                         "size": 1,
                         "upload_headers": {
@@ -3838,6 +4052,12 @@ import WhopSDK
                   ],
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -3854,6 +4074,12 @@ import WhopSDK
                       "variant_title": "variant_title"
                     },
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -3885,6 +4111,9 @@ import WhopSDK
                         "issuer_identification_number": "issuer_identification_number",
                         "last4": "last4",
                         "network_transaction_id": "network_transaction_id"
+                      },
+                      "crypto": {
+                        "transaction_hash": "transaction_hash"
                       },
                       "display_name": "display_name",
                       "icons": {
@@ -3995,6 +4224,7 @@ import WhopSDK
                             )
                         ])),
                         object: "object",
+                        optimizedUrl: Nullable<String>.value("optimized_url"),
                         removedByModeration: true,
                         size: Nullable<Int>.value(1),
                         uploadHeaders: Optional([
@@ -4033,6 +4263,7 @@ import WhopSDK
                             )
                         ])),
                         object: "object",
+                        optimizedUrl: Nullable<String>.value("optimized_url"),
                         removedByModeration: true,
                         size: Nullable<Int>.value(1),
                         uploadHeaders: Optional([
@@ -4095,6 +4326,12 @@ import WhopSDK
             ],
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -4111,6 +4348,12 @@ import WhopSDK
                     variantTitle: Nullable<String>.value("variant_title")
                 ),
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -4142,6 +4385,9 @@ import WhopSDK
                         issuerIdentificationNumber: Nullable<String>.value("issuer_identification_number"),
                         last4: Nullable<String>.value("last4"),
                         networkTransactionId: Nullable<String>.value("network_transaction_id")
+                    )),
+                    crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                        transactionHash: Nullable<String>.value("transaction_hash")
                     )),
                     displayName: "display_name",
                     icons: PaymentMethodIcons(
@@ -4250,6 +4496,7 @@ import WhopSDK
                           }
                         ],
                         "object": "file",
+                        "optimized_url": null,
                         "removed_by_moderation": false,
                         "size": 1024,
                         "upload_status": "pending",
@@ -4300,10 +4547,16 @@ import WhopSDK
                   ],
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
                       "id": "li_xxxxxxxxxxxxxx",
-                      "label": "Ceramic Coating Package",
+                      "label": "Credit card surcharge",
                       "product_id": "prod_xxxxxxxxxxxxxx",
-                      "product_title": "Ceramic Coating Package",
+                      "product_title": "Credit card surcharge",
                       "quantity": 1,
                       "sku": "sku",
                       "subtotal": {
@@ -4313,7 +4566,7 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "variant_id": "plan_xxxxxxxxxxxxxx",
-                      "variant_title": "Ceramic Coating — Full Vehicle"
+                      "variant_title": "Credit card surcharge"
                     }
                   ],
                   "payment": {
@@ -4331,6 +4584,9 @@ import WhopSDK
                         "issuer_identification_number": "41111111",
                         "last4": "4242",
                         "network_transaction_id": "016153570198200"
+                      },
+                      "crypto": {
+                        "transaction_hash": null
                       },
                       "display_name": "Visa •••• 4242",
                       "icons": {
@@ -4435,6 +4691,7 @@ import WhopSDK
                             )
                         ])),
                         object: "file",
+                        optimizedUrl: .null,
                         removedByModeration: false,
                         size: Nullable<Int>.value(1024),
                         uploadStatus: DisputeEvidenceDocumentUploadStatus.pending,
@@ -4485,10 +4742,16 @@ import WhopSDK
             ],
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                    label: Nullable<String>.value("Ceramic Coating Package"),
+                    label: Nullable<String>.value("Credit card surcharge"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
-                    productTitle: Nullable<String>.value("Ceramic Coating Package"),
+                    productTitle: Nullable<String>.value("Credit card surcharge"),
                     quantity: 1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
@@ -4498,7 +4761,7 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     variantId: Nullable<String>.value("plan_xxxxxxxxxxxxxx"),
-                    variantTitle: Nullable<String>.value("Ceramic Coating — Full Vehicle")
+                    variantTitle: Nullable<String>.value("Credit card surcharge")
                 )
             ],
             payment: DisputePayment(
@@ -4516,6 +4779,9 @@ import WhopSDK
                         issuerIdentificationNumber: Nullable<String>.value("41111111"),
                         last4: Nullable<String>.value("4242"),
                         networkTransactionId: Nullable<String>.value("016153570198200")
+                    )),
+                    crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                        transactionHash: .null
                     )),
                     displayName: "Visa •••• 4242",
                     icons: PaymentMethodIcons(
@@ -4630,6 +4896,7 @@ import WhopSDK
                           }
                         ],
                         "object": "object",
+                        "optimized_url": "optimized_url",
                         "removed_by_moderation": true,
                         "size": 1,
                         "upload_headers": {
@@ -4666,6 +4933,7 @@ import WhopSDK
                           }
                         ],
                         "object": "object",
+                        "optimized_url": "optimized_url",
                         "removed_by_moderation": true,
                         "size": 1,
                         "upload_headers": {
@@ -4726,6 +4994,12 @@ import WhopSDK
                   ],
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -4742,6 +5016,12 @@ import WhopSDK
                       "variant_title": "variant_title"
                     },
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -4773,6 +5053,9 @@ import WhopSDK
                         "issuer_identification_number": "issuer_identification_number",
                         "last4": "last4",
                         "network_transaction_id": "network_transaction_id"
+                      },
+                      "crypto": {
+                        "transaction_hash": "transaction_hash"
                       },
                       "display_name": "display_name",
                       "icons": {
@@ -4883,6 +5166,7 @@ import WhopSDK
                             )
                         ])),
                         object: "object",
+                        optimizedUrl: Nullable<String>.value("optimized_url"),
                         removedByModeration: true,
                         size: Nullable<Int>.value(1),
                         uploadHeaders: Optional([
@@ -4921,6 +5205,7 @@ import WhopSDK
                             )
                         ])),
                         object: "object",
+                        optimizedUrl: Nullable<String>.value("optimized_url"),
                         removedByModeration: true,
                         size: Nullable<Int>.value(1),
                         uploadHeaders: Optional([
@@ -4983,6 +5268,12 @@ import WhopSDK
             ],
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -4999,6 +5290,12 @@ import WhopSDK
                     variantTitle: Nullable<String>.value("variant_title")
                 ),
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -5030,6 +5327,9 @@ import WhopSDK
                         issuerIdentificationNumber: Nullable<String>.value("issuer_identification_number"),
                         last4: Nullable<String>.value("last4"),
                         networkTransactionId: Nullable<String>.value("network_transaction_id")
+                    )),
+                    crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                        transactionHash: Nullable<String>.value("transaction_hash")
                     )),
                     displayName: "display_name",
                     icons: PaymentMethodIcons(
@@ -5138,6 +5438,7 @@ import WhopSDK
                           }
                         ],
                         "object": "file",
+                        "optimized_url": null,
                         "removed_by_moderation": false,
                         "size": 1024,
                         "upload_status": "pending",
@@ -5188,10 +5489,16 @@ import WhopSDK
                   ],
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
                       "id": "li_xxxxxxxxxxxxxx",
-                      "label": "Ceramic Coating Package",
+                      "label": "Credit card surcharge",
                       "product_id": "prod_xxxxxxxxxxxxxx",
-                      "product_title": "Ceramic Coating Package",
+                      "product_title": "Credit card surcharge",
                       "quantity": 1,
                       "sku": "sku",
                       "subtotal": {
@@ -5201,7 +5508,7 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "variant_id": "plan_xxxxxxxxxxxxxx",
-                      "variant_title": "Ceramic Coating — Full Vehicle"
+                      "variant_title": "Credit card surcharge"
                     }
                   ],
                   "payment": {
@@ -5219,6 +5526,9 @@ import WhopSDK
                         "issuer_identification_number": "41111111",
                         "last4": "4242",
                         "network_transaction_id": "016153570198200"
+                      },
+                      "crypto": {
+                        "transaction_hash": null
                       },
                       "display_name": "Visa •••• 4242",
                       "icons": {
@@ -5323,6 +5633,7 @@ import WhopSDK
                             )
                         ])),
                         object: "file",
+                        optimizedUrl: .null,
                         removedByModeration: false,
                         size: Nullable<Int>.value(1024),
                         uploadStatus: DisputeEvidenceDocumentUploadStatus.pending,
@@ -5373,10 +5684,16 @@ import WhopSDK
             ],
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
                     id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
-                    label: Nullable<String>.value("Ceramic Coating Package"),
+                    label: Nullable<String>.value("Credit card surcharge"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
-                    productTitle: Nullable<String>.value("Ceramic Coating Package"),
+                    productTitle: Nullable<String>.value("Credit card surcharge"),
                     quantity: 1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
@@ -5386,7 +5703,7 @@ import WhopSDK
                         displayDecimals: 2
                     )),
                     variantId: Nullable<String>.value("plan_xxxxxxxxxxxxxx"),
-                    variantTitle: Nullable<String>.value("Ceramic Coating — Full Vehicle")
+                    variantTitle: Nullable<String>.value("Credit card surcharge")
                 )
             ],
             payment: DisputePayment(
@@ -5404,6 +5721,9 @@ import WhopSDK
                         issuerIdentificationNumber: Nullable<String>.value("41111111"),
                         last4: Nullable<String>.value("4242"),
                         networkTransactionId: Nullable<String>.value("016153570198200")
+                    )),
+                    crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                        transactionHash: .null
                     )),
                     displayName: "Visa •••• 4242",
                     icons: PaymentMethodIcons(
@@ -5523,6 +5843,7 @@ import WhopSDK
                           }
                         ],
                         "object": "object",
+                        "optimized_url": "optimized_url",
                         "removed_by_moderation": true,
                         "size": 1,
                         "upload_headers": {
@@ -5559,6 +5880,7 @@ import WhopSDK
                           }
                         ],
                         "object": "object",
+                        "optimized_url": "optimized_url",
                         "removed_by_moderation": true,
                         "size": 1,
                         "upload_headers": {
@@ -5619,6 +5941,12 @@ import WhopSDK
                   ],
                   "line_items": [
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -5635,6 +5963,12 @@ import WhopSDK
                       "variant_title": "variant_title"
                     },
                     {
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "id": "id",
                       "label": "label",
                       "product_id": "product_id",
@@ -5666,6 +6000,9 @@ import WhopSDK
                         "issuer_identification_number": "issuer_identification_number",
                         "last4": "last4",
                         "network_transaction_id": "network_transaction_id"
+                      },
+                      "crypto": {
+                        "transaction_hash": "transaction_hash"
                       },
                       "display_name": "display_name",
                       "icons": {
@@ -5776,6 +6113,7 @@ import WhopSDK
                             )
                         ])),
                         object: "object",
+                        optimizedUrl: Nullable<String>.value("optimized_url"),
                         removedByModeration: true,
                         size: Nullable<Int>.value(1),
                         uploadHeaders: Optional([
@@ -5814,6 +6152,7 @@ import WhopSDK
                             )
                         ])),
                         object: "object",
+                        optimizedUrl: Nullable<String>.value("optimized_url"),
                         removedByModeration: true,
                         size: Nullable<Int>.value(1),
                         uploadHeaders: Optional([
@@ -5876,6 +6215,12 @@ import WhopSDK
             ],
             lineItems: [
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -5892,6 +6237,12 @@ import WhopSDK
                     variantTitle: Nullable<String>.value("variant_title")
                 ),
                 ReceiptLineItem(
+                    discountAmount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     id: Nullable<String>.value("id"),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
@@ -5923,6 +6274,9 @@ import WhopSDK
                         issuerIdentificationNumber: Nullable<String>.value("issuer_identification_number"),
                         last4: Nullable<String>.value("last4"),
                         networkTransactionId: Nullable<String>.value("network_transaction_id")
+                    )),
+                    crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                        transactionHash: Nullable<String>.value("transaction_hash")
                     )),
                     displayName: "display_name",
                     icons: PaymentMethodIcons(

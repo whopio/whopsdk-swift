@@ -16,7 +16,10 @@ import WhopSDK
                       "completed_lessons_count": 42,
                       "cover_image": "https://assets.whop.com/images/course-cover.jpg",
                       "created_at": "2023-12-01T05:00:00Z",
-                      "description": "Learn advanced trading strategies from industry experts.",
+                      "description": "Learn paint correction and ceramic coating techniques from experienced detailers.",
+                      "experience": {
+                        "id": "exp_xxxxxxxxxxxxxx"
+                      },
                       "id": "cors_xxxxxxxxxxxxx",
                       "language": "en",
                       "latest_lesson_created_at": "2023-12-01T05:00:00Z",
@@ -29,7 +32,7 @@ import WhopSDK
                         "id": "lesn_xxxxxxxxxxxxx"
                       },
                       "started_at": "2023-12-01T05:00:00Z",
-                      "tagline": "Master the fundamentals in 30 days",
+                      "tagline": "Learn to protect a showroom finish",
                       "thumbnail": {
                         "content_type": "image/jpeg",
                         "filename": "document.pdf",
@@ -37,7 +40,7 @@ import WhopSDK
                         "optimized_url": "https://media.whop.com/abc123/optimized.jpg",
                         "source_url": "https://media.whop.com/abc123/original.jpg"
                       },
-                      "title": "Introduction to Technical Analysis",
+                      "title": "Introduction to Ceramic Coating",
                       "total_duration_seconds": 42,
                       "total_lessons_count": 42,
                       "updated_at": "2023-12-01T05:00:00Z",
@@ -67,7 +70,10 @@ import WhopSDK
                     completedLessonsCount: 42,
                     coverImage: Nullable<String>.value("https://assets.whop.com/images/course-cover.jpg"),
                     createdAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
-                    description: Nullable<String>.value("Learn advanced trading strategies from industry experts."),
+                    description: Nullable<String>.value("Learn paint correction and ceramic coating techniques from experienced detailers."),
+                    experience: CourseListItemExperience(
+                        id: "exp_xxxxxxxxxxxxxx"
+                    ),
                     id: "cors_xxxxxxxxxxxxx",
                     language: Languages.en,
                     latestLessonCreatedAt: Nullable<Date>.value(try! Date("2023-12-01T05:00:00Z", strategy: .iso8601)),
@@ -80,7 +86,7 @@ import WhopSDK
                         id: "lesn_xxxxxxxxxxxxx"
                     )),
                     startedAt: Nullable<Date>.value(try! Date("2023-12-01T05:00:00Z", strategy: .iso8601)),
-                    tagline: Nullable<String>.value("Master the fundamentals in 30 days"),
+                    tagline: Nullable<String>.value("Learn to protect a showroom finish"),
                     thumbnail: Nullable<CourseListItemThumbnail>.value(CourseListItemThumbnail(
                         contentType: Nullable<String>.value("image/jpeg"),
                         filename: Nullable<String>.value("document.pdf"),
@@ -88,7 +94,7 @@ import WhopSDK
                         optimizedUrl: Nullable<String>.value("https://media.whop.com/abc123/optimized.jpg"),
                         sourceUrl: Nullable<String>.value("https://media.whop.com/abc123/original.jpg")
                     )),
-                    title: Nullable<String>.value("Introduction to Technical Analysis"),
+                    title: Nullable<String>.value("Introduction to Ceramic Coating"),
                     totalDurationSeconds: 42,
                     totalLessonsCount: 42,
                     updatedAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
@@ -126,6 +132,9 @@ import WhopSDK
                       "cover_image": "cover_image",
                       "created_at": "2024-01-15T09:30:00Z",
                       "description": "description",
+                      "experience": {
+                        "id": "id"
+                      },
                       "id": "id",
                       "language": "en",
                       "latest_lesson_created_at": "2024-01-15T09:30:00Z",
@@ -160,6 +169,9 @@ import WhopSDK
                       "cover_image": "cover_image",
                       "created_at": "2024-01-15T09:30:00Z",
                       "description": "description",
+                      "experience": {
+                        "id": "id"
+                      },
                       "id": "id",
                       "language": "en",
                       "latest_lesson_created_at": "2024-01-15T09:30:00Z",
@@ -212,6 +224,9 @@ import WhopSDK
                     coverImage: Nullable<String>.value("cover_image"),
                     createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
                     description: Nullable<String>.value("description"),
+                    experience: CourseListItemExperience(
+                        id: "id"
+                    ),
                     id: "id",
                     language: Languages.en,
                     latestLessonCreatedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
@@ -246,6 +261,9 @@ import WhopSDK
                     coverImage: Nullable<String>.value("cover_image"),
                     createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
                     description: Nullable<String>.value("description"),
+                    experience: CourseListItemExperience(
+                        id: "id"
+                    ),
                     id: "id",
                     language: Languages.en,
                     latestLessonCreatedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
@@ -303,7 +321,7 @@ import WhopSDK
                           "thumbnail": {
                             "url": "https://media.whop.com/abc123/optimized.jpg"
                           },
-                          "title": "Understanding Candlestick Patterns",
+                          "title": "Preparing Paint for Ceramic Coating",
                           "video_asset": {
                             "duration_seconds": 42,
                             "signed_playback_id": null,
@@ -319,7 +337,10 @@ import WhopSDK
                   "completed_lessons_count": 42,
                   "cover_image": "https://assets.whop.com/images/course-cover.jpg",
                   "created_at": "2023-12-01T05:00:00Z",
-                  "description": "Learn advanced trading strategies from industry experts.",
+                  "description": "Learn paint correction and ceramic coating techniques from experienced detailers.",
+                  "experience": {
+                    "id": "exp_xxxxxxxxxxxxxx"
+                  },
                   "id": "cors_xxxxxxxxxxxxx",
                   "language": "en",
                   "latest_lesson_created_at": "2023-12-01T05:00:00Z",
@@ -332,7 +353,7 @@ import WhopSDK
                     "id": "lesn_xxxxxxxxxxxxx"
                   },
                   "started_at": "2023-12-01T05:00:00Z",
-                  "tagline": "Master the fundamentals in 30 days",
+                  "tagline": "Learn to protect a showroom finish",
                   "thumbnail": {
                     "content_type": "image/jpeg",
                     "filename": "document.pdf",
@@ -340,7 +361,7 @@ import WhopSDK
                     "optimized_url": "https://media.whop.com/abc123/optimized.jpg",
                     "source_url": "https://media.whop.com/abc123/original.jpg"
                   },
-                  "title": "Introduction to Technical Analysis",
+                  "title": "Introduction to Ceramic Coating",
                   "total_duration_seconds": 42,
                   "total_lessons_count": 42,
                   "updated_at": "2023-12-01T05:00:00Z",
@@ -367,7 +388,7 @@ import WhopSDK
                             thumbnail: Nullable<CourseChaptersItemLessonsItemThumbnail>.value(CourseChaptersItemLessonsItemThumbnail(
                                 url: Nullable<String>.value("https://media.whop.com/abc123/optimized.jpg")
                             )),
-                            title: "Understanding Candlestick Patterns",
+                            title: "Preparing Paint for Ceramic Coating",
                             videoAsset: Nullable<CourseChaptersItemLessonsItemVideoAsset>.value(CourseChaptersItemLessonsItemVideoAsset(
                                 durationSeconds: Nullable<Int>.value(42),
                                 signedPlaybackId: .null,
@@ -383,7 +404,10 @@ import WhopSDK
             completedLessonsCount: 42,
             coverImage: Nullable<String>.value("https://assets.whop.com/images/course-cover.jpg"),
             createdAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
-            description: Nullable<String>.value("Learn advanced trading strategies from industry experts."),
+            description: Nullable<String>.value("Learn paint correction and ceramic coating techniques from experienced detailers."),
+            experience: CourseExperience(
+                id: "exp_xxxxxxxxxxxxxx"
+            ),
             id: "cors_xxxxxxxxxxxxx",
             language: Languages.en,
             latestLessonCreatedAt: Nullable<Date>.value(try! Date("2023-12-01T05:00:00Z", strategy: .iso8601)),
@@ -396,7 +420,7 @@ import WhopSDK
                 id: "lesn_xxxxxxxxxxxxx"
             )),
             startedAt: Nullable<Date>.value(try! Date("2023-12-01T05:00:00Z", strategy: .iso8601)),
-            tagline: Nullable<String>.value("Master the fundamentals in 30 days"),
+            tagline: Nullable<String>.value("Learn to protect a showroom finish"),
             thumbnail: Nullable<CourseThumbnail>.value(CourseThumbnail(
                 contentType: Nullable<String>.value("image/jpeg"),
                 filename: Nullable<String>.value("document.pdf"),
@@ -404,7 +428,7 @@ import WhopSDK
                 optimizedUrl: Nullable<String>.value("https://media.whop.com/abc123/optimized.jpg"),
                 sourceUrl: Nullable<String>.value("https://media.whop.com/abc123/original.jpg")
             )),
-            title: Nullable<String>.value("Introduction to Technical Analysis"),
+            title: Nullable<String>.value("Introduction to Ceramic Coating"),
             totalDurationSeconds: 42,
             totalLessonsCount: 42,
             updatedAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
@@ -504,6 +528,9 @@ import WhopSDK
                   "cover_image": "cover_image",
                   "created_at": "2024-01-15T09:30:00Z",
                   "description": "description",
+                  "experience": {
+                    "id": "id"
+                  },
                   "id": "id",
                   "language": "en",
                   "latest_lesson_created_at": "2024-01-15T09:30:00Z",
@@ -618,6 +645,9 @@ import WhopSDK
             coverImage: Nullable<String>.value("cover_image"),
             createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             description: Nullable<String>.value("description"),
+            experience: CourseExperience(
+                id: "id"
+            ),
             id: "id",
             language: Languages.en,
             latestLessonCreatedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
@@ -673,7 +703,7 @@ import WhopSDK
                           "thumbnail": {
                             "url": "https://media.whop.com/abc123/optimized.jpg"
                           },
-                          "title": "Understanding Candlestick Patterns",
+                          "title": "Preparing Paint for Ceramic Coating",
                           "video_asset": {
                             "duration_seconds": 42,
                             "signed_playback_id": null,
@@ -689,7 +719,10 @@ import WhopSDK
                   "completed_lessons_count": 42,
                   "cover_image": "https://assets.whop.com/images/course-cover.jpg",
                   "created_at": "2023-12-01T05:00:00Z",
-                  "description": "Learn advanced trading strategies from industry experts.",
+                  "description": "Learn paint correction and ceramic coating techniques from experienced detailers.",
+                  "experience": {
+                    "id": "exp_xxxxxxxxxxxxxx"
+                  },
                   "id": "cors_xxxxxxxxxxxxx",
                   "language": "en",
                   "latest_lesson_created_at": "2023-12-01T05:00:00Z",
@@ -702,7 +735,7 @@ import WhopSDK
                     "id": "lesn_xxxxxxxxxxxxx"
                   },
                   "started_at": "2023-12-01T05:00:00Z",
-                  "tagline": "Master the fundamentals in 30 days",
+                  "tagline": "Learn to protect a showroom finish",
                   "thumbnail": {
                     "content_type": "image/jpeg",
                     "filename": "document.pdf",
@@ -710,7 +743,7 @@ import WhopSDK
                     "optimized_url": "https://media.whop.com/abc123/optimized.jpg",
                     "source_url": "https://media.whop.com/abc123/original.jpg"
                   },
-                  "title": "Introduction to Technical Analysis",
+                  "title": "Introduction to Ceramic Coating",
                   "total_duration_seconds": 42,
                   "total_lessons_count": 42,
                   "updated_at": "2023-12-01T05:00:00Z",
@@ -737,7 +770,7 @@ import WhopSDK
                             thumbnail: Nullable<CourseChaptersItemLessonsItemThumbnail>.value(CourseChaptersItemLessonsItemThumbnail(
                                 url: Nullable<String>.value("https://media.whop.com/abc123/optimized.jpg")
                             )),
-                            title: "Understanding Candlestick Patterns",
+                            title: "Preparing Paint for Ceramic Coating",
                             videoAsset: Nullable<CourseChaptersItemLessonsItemVideoAsset>.value(CourseChaptersItemLessonsItemVideoAsset(
                                 durationSeconds: Nullable<Int>.value(42),
                                 signedPlaybackId: .null,
@@ -753,7 +786,10 @@ import WhopSDK
             completedLessonsCount: 42,
             coverImage: Nullable<String>.value("https://assets.whop.com/images/course-cover.jpg"),
             createdAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
-            description: Nullable<String>.value("Learn advanced trading strategies from industry experts."),
+            description: Nullable<String>.value("Learn paint correction and ceramic coating techniques from experienced detailers."),
+            experience: CourseExperience(
+                id: "exp_xxxxxxxxxxxxxx"
+            ),
             id: "cors_xxxxxxxxxxxxx",
             language: Languages.en,
             latestLessonCreatedAt: Nullable<Date>.value(try! Date("2023-12-01T05:00:00Z", strategy: .iso8601)),
@@ -766,7 +802,7 @@ import WhopSDK
                 id: "lesn_xxxxxxxxxxxxx"
             )),
             startedAt: Nullable<Date>.value(try! Date("2023-12-01T05:00:00Z", strategy: .iso8601)),
-            tagline: Nullable<String>.value("Master the fundamentals in 30 days"),
+            tagline: Nullable<String>.value("Learn to protect a showroom finish"),
             thumbnail: Nullable<CourseThumbnail>.value(CourseThumbnail(
                 contentType: Nullable<String>.value("image/jpeg"),
                 filename: Nullable<String>.value("document.pdf"),
@@ -774,7 +810,7 @@ import WhopSDK
                 optimizedUrl: Nullable<String>.value("https://media.whop.com/abc123/optimized.jpg"),
                 sourceUrl: Nullable<String>.value("https://media.whop.com/abc123/original.jpg")
             )),
-            title: Nullable<String>.value("Introduction to Technical Analysis"),
+            title: Nullable<String>.value("Introduction to Ceramic Coating"),
             totalDurationSeconds: 42,
             totalLessonsCount: 42,
             updatedAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
@@ -871,6 +907,9 @@ import WhopSDK
                   "cover_image": "cover_image",
                   "created_at": "2024-01-15T09:30:00Z",
                   "description": "description",
+                  "experience": {
+                    "id": "id"
+                  },
                   "id": "id",
                   "language": "en",
                   "latest_lesson_created_at": "2024-01-15T09:30:00Z",
@@ -985,6 +1024,9 @@ import WhopSDK
             coverImage: Nullable<String>.value("cover_image"),
             createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             description: Nullable<String>.value("description"),
+            experience: CourseExperience(
+                id: "id"
+            ),
             id: "id",
             language: Languages.en,
             latestLessonCreatedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
@@ -1081,7 +1123,7 @@ import WhopSDK
                           "thumbnail": {
                             "url": "https://media.whop.com/abc123/optimized.jpg"
                           },
-                          "title": "Understanding Candlestick Patterns",
+                          "title": "Preparing Paint for Ceramic Coating",
                           "video_asset": {
                             "duration_seconds": 42,
                             "signed_playback_id": null,
@@ -1097,7 +1139,10 @@ import WhopSDK
                   "completed_lessons_count": 42,
                   "cover_image": "https://assets.whop.com/images/course-cover.jpg",
                   "created_at": "2023-12-01T05:00:00Z",
-                  "description": "Learn advanced trading strategies from industry experts.",
+                  "description": "Learn paint correction and ceramic coating techniques from experienced detailers.",
+                  "experience": {
+                    "id": "exp_xxxxxxxxxxxxxx"
+                  },
                   "id": "cors_xxxxxxxxxxxxx",
                   "language": "en",
                   "latest_lesson_created_at": "2023-12-01T05:00:00Z",
@@ -1110,7 +1155,7 @@ import WhopSDK
                     "id": "lesn_xxxxxxxxxxxxx"
                   },
                   "started_at": "2023-12-01T05:00:00Z",
-                  "tagline": "Master the fundamentals in 30 days",
+                  "tagline": "Learn to protect a showroom finish",
                   "thumbnail": {
                     "content_type": "image/jpeg",
                     "filename": "document.pdf",
@@ -1118,7 +1163,7 @@ import WhopSDK
                     "optimized_url": "https://media.whop.com/abc123/optimized.jpg",
                     "source_url": "https://media.whop.com/abc123/original.jpg"
                   },
-                  "title": "Introduction to Technical Analysis",
+                  "title": "Introduction to Ceramic Coating",
                   "total_duration_seconds": 42,
                   "total_lessons_count": 42,
                   "updated_at": "2023-12-01T05:00:00Z",
@@ -1145,7 +1190,7 @@ import WhopSDK
                             thumbnail: Nullable<CourseChaptersItemLessonsItemThumbnail>.value(CourseChaptersItemLessonsItemThumbnail(
                                 url: Nullable<String>.value("https://media.whop.com/abc123/optimized.jpg")
                             )),
-                            title: "Understanding Candlestick Patterns",
+                            title: "Preparing Paint for Ceramic Coating",
                             videoAsset: Nullable<CourseChaptersItemLessonsItemVideoAsset>.value(CourseChaptersItemLessonsItemVideoAsset(
                                 durationSeconds: Nullable<Int>.value(42),
                                 signedPlaybackId: .null,
@@ -1161,7 +1206,10 @@ import WhopSDK
             completedLessonsCount: 42,
             coverImage: Nullable<String>.value("https://assets.whop.com/images/course-cover.jpg"),
             createdAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
-            description: Nullable<String>.value("Learn advanced trading strategies from industry experts."),
+            description: Nullable<String>.value("Learn paint correction and ceramic coating techniques from experienced detailers."),
+            experience: CourseExperience(
+                id: "exp_xxxxxxxxxxxxxx"
+            ),
             id: "cors_xxxxxxxxxxxxx",
             language: Languages.en,
             latestLessonCreatedAt: Nullable<Date>.value(try! Date("2023-12-01T05:00:00Z", strategy: .iso8601)),
@@ -1174,7 +1222,7 @@ import WhopSDK
                 id: "lesn_xxxxxxxxxxxxx"
             )),
             startedAt: Nullable<Date>.value(try! Date("2023-12-01T05:00:00Z", strategy: .iso8601)),
-            tagline: Nullable<String>.value("Master the fundamentals in 30 days"),
+            tagline: Nullable<String>.value("Learn to protect a showroom finish"),
             thumbnail: Nullable<CourseThumbnail>.value(CourseThumbnail(
                 contentType: Nullable<String>.value("image/jpeg"),
                 filename: Nullable<String>.value("document.pdf"),
@@ -1182,7 +1230,7 @@ import WhopSDK
                 optimizedUrl: Nullable<String>.value("https://media.whop.com/abc123/optimized.jpg"),
                 sourceUrl: Nullable<String>.value("https://media.whop.com/abc123/original.jpg")
             )),
-            title: Nullable<String>.value("Introduction to Technical Analysis"),
+            title: Nullable<String>.value("Introduction to Ceramic Coating"),
             totalDurationSeconds: 42,
             totalLessonsCount: 42,
             updatedAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
@@ -1280,6 +1328,9 @@ import WhopSDK
                   "cover_image": "cover_image",
                   "created_at": "2024-01-15T09:30:00Z",
                   "description": "description",
+                  "experience": {
+                    "id": "id"
+                  },
                   "id": "id",
                   "language": "en",
                   "latest_lesson_created_at": "2024-01-15T09:30:00Z",
@@ -1394,6 +1445,9 @@ import WhopSDK
             coverImage: Nullable<String>.value("cover_image"),
             createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             description: Nullable<String>.value("description"),
+            experience: CourseExperience(
+                id: "id"
+            ),
             id: "id",
             language: Languages.en,
             latestLessonCreatedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),

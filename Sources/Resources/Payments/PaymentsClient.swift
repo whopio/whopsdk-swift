@@ -1,15 +1,17 @@
 import Foundation
 
 public final class PaymentsClient: Sendable {
+    public let direct: DirectClient
     public let levelsRebate: LevelsRebateClient
     private let httpClient: HTTPClient
 
     init(config: ClientConfig) {
+        self.direct = DirectClient(config: config)
         self.levelsRebate = LevelsRebateClient(config: config)
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Lists payments, newest first. By default, returns sales for the accounts your credential can read: an account credential's own account, or every account a user can read payments for. Set `mode` to `user_sales` to list the sales the signed-in user received personally, outside any account.
+    /// Lists payments, newest first. By default, returns sales for the accounts your credential can read: an account credential's own account, or every account a user can read payments for. Set `mode` to `user_sales` to list the sales the signed-in user received personally, outside any account. With a user credential, set `user_id` to `me` to list the user's own payments, including their purchases from any account; a purchase leaves out the account's side of the payment, such as `amount_after_fees`, `metadata` and the risk fields.
     ///
     /// ```swift
     /// import Foundation
@@ -39,13 +41,13 @@ public final class PaymentsClient: Sendable {
     /// try await main()
     /// ```
     ///
-    /// - Parameter mode: Which sales to list. `account_sales` returns sales for the accounts the caller can read. `user_sales` returns only sales the signed-in user received personally, outside any account; it requires the user's own Whop login session and cannot be combined with `account_id`.
-    /// - Parameter accountId: Only payments charged by this account, prefixed `biz_`.
+    /// - Parameter mode: Which sales to list. `account_sales` returns sales for the accounts the caller can read, and with `user_id=me` the user's own purchases too. `user_sales` returns only sales the signed-in user received personally, outside any account; it requires the user's own Whop login session and cannot be combined with `account_id`.
+    /// - Parameter accountId: Only payments charged by this account, prefixed `biz_`. With `user_id=me`, an account whose payments you cannot read lists only your own purchases from it.
     /// - Parameter status: Only payments in this lifecycle state.
-    /// - Parameter trackingStatus: Only payments whose most recently attached kept shipment is in this tracking state. `missing_tracking` selects paid payments with a captured shipping address and no kept shipment, excluding fully refunded payments. `needs_tracking` selects payments with an open pre-shipment funds hold and no kept shipment. Shipment states do not imply a payment or refund state. Requires `shipment:basic:read` as well as `payment:basic:read`; user-wide lists include only accounts readable under both scopes. Only supported with `mode=account_sales`.
+    /// - Parameter trackingStatus: Only payments whose most recently attached kept shipment is in this tracking state. `missing_tracking` selects paid payments with a captured shipping address and no kept shipment, excluding fully refunded payments. `needs_tracking` selects payments with an open pre-shipment funds hold and no kept shipment. Shipment states do not imply a payment or refund state. Requires `shipment:basic:read` as well as `payment:basic:read`; user-wide lists include only accounts readable under both scopes, and none of the user's purchases. Only supported with `mode=account_sales`.
     /// - Parameter billingReason: Only payments charged for this reason. `subscription_cycle` also matches renewals recorded as `subscription_update`.
     /// - Parameter currency: Only payments presented in this three-letter currency, such as `usd`.
-    /// - Parameter userId: Only payments made by this buyer, prefixed `user_`. This filters sales the caller can read, so `me` is not accepted; list the caller's own purchases with `GET /memberships?user_id=me`.
+    /// - Parameter userId: Only payments made by this buyer, prefixed `user_`. `me` is the signed-in user and needs a user credential: a whop.com session, an OAuth token or a user-scoped token. It lists the user's own payments: their purchases from any account, and their payments on accounts they read as the seller.
     /// - Parameter query: Search payments by payment ID, dispute ID, user ID, membership ID, user email, name, or username. Email filtering requires the member:email:read permission.
     /// - Parameter includeSubaccounts: Also cover the account's subaccounts. Requires `account_id`, and is a 400 without it. Without `query`, lists the payments of the account and every subaccount, newest first by `created_at` only; another `order` is a 400. The listing is cut off after 10 seconds, which a rare filter on an account with little recent activity can reach; add a `query` to narrow it. With `query`, matches on payment, dispute, user or membership ID, buyer email, or a card's first 6 or 8 digits and last 4 separated by a space or dash (`424242 4242`); free-text queries such as a name search only the named account. Subaccounts' payments are returned only for subaccounts you can read payments on.
     /// - Parameter memberId: Only payments made by this member, prefixed `mber_`.
@@ -55,7 +57,7 @@ public final class PaymentsClient: Sendable {
     /// - Parameter createdBefore: Only payments created before this ISO 8601 timestamp.
     /// - Parameter createdAfter: Only payments created after this ISO 8601 timestamp.
     /// - Parameter statuses: Only payments in any of these lifecycle states, with the same meanings as `status`. Repeat the parameter to pass several. Combined with `status` when both are sent.
-    /// - Parameter substatuses: Only payments whose `substatus` is any of these. Repeat the parameter to pass several. `incomplete` also matches payments that report `incomplete` because no finer status was recorded.
+    /// - Parameter substatuses: Only payments whose `substatus` is any of these. Repeat the parameter to pass several. `incomplete` also matches payments that report `incomplete` because no finer status was recorded. A purchase Whop's risk checks blocked reports `failed`, so `failed` matches it and `blocked` does not.
     /// - Parameter billingReasons: Only payments charged for any of these reasons, with the same meanings as `billing_reason`. Repeat the parameter to pass several. Combined with `billing_reason` when both are sent.
     /// - Parameter currencies: Only payments presented in any of these three-letter currencies. Repeat the parameter to pass several. Combined with `currency` when both are sent.
     /// - Parameter minAmount: Only payments charged at least this amount: what the buyer was charged after discounts and including tax, in the currency each payment was presented in, the same amount `order=amount` sorts by. Where tax is added on top of the price (`tax_behavior` is `exclusive`), that is the price plus the tax, so a 995 price with tax added does not match `995`: match a range instead. A failed payment that charged nothing matches 0, not its price. Inclusive and compared to the cent. Pair it with `currencies` when the account sells in several. Send the same value as `max_amount` to match one exact amount.
@@ -70,7 +72,7 @@ public final class PaymentsClient: Sendable {
     /// - Parameter disputeAlertedBefore: Only payments with a dispute alert before this ISO 8601 timestamp.
     /// - Parameter disputeCreatedAfter: Only payments with a dispute opened after this ISO 8601 timestamp.
     /// - Parameter disputeCreatedBefore: Only payments with a dispute opened before this ISO 8601 timestamp.
-    /// - Parameter order: The field to sort by. `amount` sorts by the amount charged, in the currency it was charged in.
+    /// - Parameter order: The field to sort by. `amount` sorts by the amount charged, in the currency it was charged in. `status`, `product`, `plan` (initial price, no currency) and `method` are a 400 unless the list is filtered to 50,000 payments or fewer.
     /// - Parameter direction: The sort direction.
     /// - Parameter first: Number of results to return from the start of the range.
     /// - Parameter after: Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
@@ -242,7 +244,7 @@ public final class PaymentsClient: Sendable {
         )
     }
 
-    /// Returns one payment, including every purchased line item with its quantity and subtotal. Related records are ids — resolve a variant, membership, member or shipment on its own endpoint, and list this payment's refunds, disputes or Resolution Center cases with `?payment_id=`.
+    /// Returns one payment, including every purchased line item with its quantity and subtotal. Related records are ids — resolve a variant, membership, member or shipment on its own endpoint, and list this payment's refunds, disputes or Resolution Center cases with `?payment_id=`. A buyer can retrieve their own payment with a user credential; it leaves out the account's side of the payment, as the list does.
     ///
     /// ```swift
     /// import Foundation
@@ -304,7 +306,7 @@ public final class PaymentsClient: Sendable {
         )
     }
 
-    /// Captures the full amount of a card payment created with `capture: false`. The payment must still be in `requires_capture` before `capture_expires_at`. Partial capture, multiple captures, capturing more than the authorized amount, and tips are not supported.
+    /// Captures a card payment created with `capture: false` for its `total`. The payment must still be in `requires_capture` before `capture_expires_at`. An in-person payment's total can move away from its authorized amount when its line items change after the card was authorized. Above it, Whop captures the difference where Stripe allows it for the merchant's category, and otherwise raises the authorization first, which the card can decline. Capturing more or less than the authorized amount is off by default. Contact Whop support to turn it on for your account. Multiple captures are not supported.
     ///
     /// ```swift
     /// import Foundation
@@ -316,7 +318,10 @@ public final class PaymentsClient: Sendable {
     ///         token: "<token>"
     ///     )
     ///
-    ///     _ = try await client.payments.capture(id: "id")
+    ///     _ = try await client.payments.capture(
+    ///         id: "id",
+    ///         request: .init()
+    ///     )
     /// }
     ///
     /// try await main()
@@ -324,10 +329,11 @@ public final class PaymentsClient: Sendable {
     ///
     /// - Parameter id: The unique identifier of the payment.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func capture(id: String, requestOptions: RequestOptions? = nil) async throws -> PaymentStatus {
+    public func capture(id: String, request: Requests.CapturePaymentsRequest, requestOptions: RequestOptions? = nil) async throws -> PaymentStatus {
         return try await httpClient.performRequest(
             method: .post,
             path: "/payments/\(id)/capture",
+            body: request,
             requestOptions: requestOptions,
             responseType: PaymentStatus.self
         )

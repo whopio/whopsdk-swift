@@ -92,4 +92,5 @@ public enum CreatePaymentsRequestLineItemsItemVariantCurrency: String, Codable, 
     case awg
     case whopUsd = "whop_usd"
     case xau
+    case hnl
 }

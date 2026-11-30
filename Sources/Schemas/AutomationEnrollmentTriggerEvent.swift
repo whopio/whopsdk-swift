@@ -6,6 +6,7 @@ public enum AutomationEnrollmentTriggerEvent: String, Codable, Hashable, CaseIte
     case paymentFailed = "payment.failed"
     case membershipActivated = "membership.activated"
     case membershipTrialEndingSoon = "membership.trial_ending_soon"
+    case membershipCancelAtPeriodEndChanged = "membership.cancel_at_period_end_changed"
     case memberCreated = "member.created"
     case invoiceCreated = "invoice.created"
     case invoicePaid = "invoice.paid"

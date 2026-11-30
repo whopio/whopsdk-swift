@@ -14,14 +14,18 @@ extension Requests {
         public let variantId: String?
         /// The code an affiliate link carries, which is the affiliate's username. The affiliate is credited for this payment as on a checkout session. A code naming no one eligible to earn on the product is ignored, and the payment goes ahead. A promo code with its own affiliate takes precedence. No affiliate is credited on a variant without a product or on a purchase of several variants. At most 255 characters. Not supported with a `card_present` `payment_method`.
         public let affiliateCode: Nullable<String>?
-        /// Minutes after authorization at which Whop captures the hold automatically unless it has been voided. Requires `capture: false`. Between 5 and 5760 (4 days).
+        /// Adds the account's card surcharge, set in `card_surcharge` on the account's preferences, when the card is a credit card. Send it only after you have shown the buyer the surcharge. Whop calculates the amount. You cannot send an amount. With a `confirmation_token`, the surcharge is a line of its own, calculated on the purchase after discounts and before tax. With a `card_present` `payment_method`, the surcharge is added after the reader reads the card, with `POST /payments/{id}/apply_surcharge`. A debit or prepaid card, or an account that cannot surcharge, pays no surcharge. The payment still goes ahead. Only for a one-time purchase, and not with `quote_id`. Defaults to false.
+        public let applySurcharge: Nullable<Bool>?
+        /// Minutes after authorization at which Whop captures the hold automatically unless it has been voided. Requires `capture: false`. Between 5 and 5760 (4 days), or 5 and 1440 (1 day) for `card_present`.
         public let autoCaptureAfterMinutes: Nullable<Int>?
         /// The buyer's billing address, returned on the payment as `billing_address` and used to calculate tax when Whop calculates it for the account. Only with a `paypal` `payment_method`. Only the keys you supply are kept.
         public let billingAddress: Nullable<CreatePaymentsRequestBillingAddress>?
-        /// Whether to capture a card payment immediately. Defaults to true. Pass false to place an authorization hold that must be captured in full within five days via the capture endpoint, or automatically after `auto_capture_after_minutes`.
+        /// Whether to capture a card payment immediately. Defaults to true. Pass false to place an authorization hold that must be captured in full within five days via the capture endpoint, or automatically after `auto_capture_after_minutes`. With a `card_present` `payment_method`, false holds the sale so its line items can change after the tap with `PATCH /payments/{id}`. Capture it for its total, or Whop captures it after `auto_capture_after_minutes` (10 by default).
         public let capture: Nullable<Bool>?
         /// A confirmation token describing a payment method the buyer just supplied. Provide this instead of `member_id` and `payment_method_id`; the buyer is resolved from the token's billing email, or from `email`. The buyer may still have a step to complete — poll the payment's status for what to do next.
         public let confirmationToken: Nullable<String>?
+        /// A discount typed at the register for the whole payment. It comes off what the payment costs after line discounts and the promo code, and can't be more than that amount. Discounts can't bring the payment to zero. Only with a `card_present` `payment_method`, and requires `payment:manage` on the account. Whop takes each line's discount off the line, then the promo code, then the payment's `discount`. Tax is calculated on the discounted amounts.
+        public let discount: Nullable<PaymentRegisterDiscount>?
         /// The buyer's email, resolving or creating the user the payment belongs to. With `confirmation_token` it overrides the email the token carries, and is ignored when the token was created by a signed-in buyer; with a `card_present` `payment_method` it names a buyer the point of sale already knows, otherwise the sale belongs to a guest until a buyer is attached; with a `paypal` `payment_method` it names the buyer, and when it and `member_id` are both omitted the buyer is the PayPal account that approves the payment. Ignored with `member_id`.
         public let email: Nullable<String>?
         /// The buyer's IPv4 or IPv6 address, used to assess the charge's risk and passed to the processor. Ignored unless a saved payment method is charged with `off_session` set to false.
@@ -36,17 +40,17 @@ extension Requests {
         public let offSession: Nullable<Bool>?
         /// A payment method named on this call rather than described by a confirmation token. `type` names it and the member named after it carries its details. Nothing is collected on this call: the payment is created first and the buyer or device then acts on the `next_action` the status endpoint serves. `card_present` (Tap to Pay): the reader collects against the payment with the client secret in `next_action`. `paypal`: the buyer approves on PayPal's page, reached through a `redirect` `next_action`, then returns to `return_url`; `member_id` or `email` names the buyer. Mutually exclusive with `confirmation_token` and `payment_method_id`, and with `member_id` except for `paypal`.
         public let paymentMethod: Nullable<CreatePaymentsRequestPaymentMethod>?
-        /// The stored payment method to charge, prefixed `payt_`. It must belong to the member. Required unless `confirmation_token` is provided.
+        /// The stored payment method to charge, prefixed `payt_`. It must belong to the member. Required unless `confirmation_token` is provided. With a card saved from a tap, Whop treats an inline `variant` as the sale's tip. It files the tip as a one-time Tip under a hidden Tip product, from the variant's `currency` and `initial_price` alone. Charging it needs only `payment:charge`.
         public let paymentMethodId: Nullable<String>?
         /// A payment quote from `POST /payment_quotes`, prefixed `pq_`. The payment charges exactly the quote: its purchase (its variants and quantities, or the `variant` it priced), which this body may then omit, its promo code, and its tax, the quote's `tax_amount` rather than a figure calculated now. Omit it, or send null, to have tax calculated when the payment is charged. The quote must belong to `account_id`. A purchase field you omit or send as null takes the quote's value; the buyer's email, the addresses and the payment method are this request's own, never the quote's. Whatever you do send must describe the quoted purchase: the same variants, quantities and promo code. A quote that priced `variant` takes only the same `variant` you sent to `POST /payment_quotes` (or omit the purchase to take the quoted one), never `variant_id` or `line_items`, and a quote that priced variants by id never takes `variant`. Unless the quote located no buyer (`located_by` is null), the address the payment carries (its shipping address, else its billing address) must put the buyer where the quote priced tax, by country, state and postal code; otherwise the payment is refused with 400 before the payment method is used. A quote located by IP address or by the country the buyer chose (`located_by` is `ip_address` or `presentment_country`) is a preview and cannot be paid. A quote is consumed by one payment: a declined payment keeps it and can be retried; a new payment needs a new quote. A quote cannot be charged by a processor that doesn't take quotes, such as a seller's own connected PayPal account; such a payment is refused before the payment method is used. A quote priced in a `presentment_currency` is charged in that currency at the quote's `exchange_rate`. A payment refused over its quote carries an error `code`. `quote_expired`: the quote has expired; quote again. `quote_tax_unavailable`: the quote could not price tax; quote again, or omit `quote_id`. `quote_preview_only`: the quote was located by IP address or by the country the buyer chose; quote again with the buyer's address. `quote_in_use` (409): another payment holds the quote. `quote_mismatch`: the purchase or the buyer's address is not the one quoted. `quote_rate_expired`: the exchange rate the quote was priced at has moved too far to charge; quote again. `payment_method_currency_unsupported`: the payment method cannot pay in the quote's currency; use another method, or quote again in another currency. `quote_processor_unsupported`: the payment would be processed by a processor that doesn't take quotes, such as a seller's own connected PayPal account; use another method, or omit `quote_id` to have tax calculated when the payment is charged.
         public let quoteId: Nullable<String>?
         /// Where the buyer continues after completing an off-site step such as 3D Secure. An absolute https URL without credentials, at most 2,048 characters. Required when a saved payment method is charged with `off_session` false; otherwise ignored unless `confirmation_token` or a `paypal` `payment_method` is provided.
         public let returnUrl: Nullable<String>?
-        /// Attests that the buyer was told the payment method will be saved for later charges, and saves it once they approve, so it can be charged with `member_id` and `payment_method_id`. PayPal shows the buyer the agreement to future charges on its approval page. Omit it for a one-time payment that saves nothing. Ignored unless a `paypal` `payment_method` is provided.
+        /// Attests that the buyer was told the payment method will be saved for later charges. A `paypal` method is saved once the buyer approves on PayPal's page, and can then be charged with `member_id` and `payment_method_id`. A `card_present` method saves the tapped card when the reader collects it. The payment's `payment_method_id` then names the saved card. The point of sale must also pass the buyer's consent to the Terminal SDK as `allow_redisplay`. Omit it for a one-time payment that saves nothing. Other payment methods ignore it.
         public let setupFutureUsage: Nullable<CreatePaymentsRequestSetupFutureUsage>?
         /// Where physical goods ship, returned on the payment as `shipping_address`. Only the keys you supply are kept; omit it for digital goods.
         public let shippingAddress: Nullable<CreatePaymentsRequestShippingAddress>?
-        /// Overrides the text on the buyer's card statement for this payment only. Takes precedence over the product's and account's custom descriptors, and changes neither. Must start with `WHOP*` unless the business processes as the merchant of record. For businesses processing as the merchant of record, omit the `WHOP*` prefix; the descriptor appears as provided. Must be 5-22 characters, contain at least one letter, and use only Latin letters, numbers, spaces, underscores, hyphens, or asterisks.
+        /// Overrides the text on the buyer's card statement for this payment only. Takes precedence over the product's and account's custom descriptors, and changes neither. Must start with `WHOP*` unless the business processes as the merchant of record. For a business processing as the merchant of record, Whop removes a `WHOP*` prefix when at least 5 characters, including a letter, remain. Must be 5-22 characters, contain at least one letter, and use only Latin letters, numbers, spaces, underscores, hyphens, or asterisks.
         public let statementDescriptor: Nullable<String>?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
@@ -58,10 +62,12 @@ extension Requests {
             variant: PaymentInputVariant? = nil,
             variantId: String? = nil,
             affiliateCode: Nullable<String>? = nil,
+            applySurcharge: Nullable<Bool>? = nil,
             autoCaptureAfterMinutes: Nullable<Int>? = nil,
             billingAddress: Nullable<CreatePaymentsRequestBillingAddress>? = nil,
             capture: Nullable<Bool>? = nil,
             confirmationToken: Nullable<String>? = nil,
+            discount: Nullable<PaymentRegisterDiscount>? = nil,
             email: Nullable<String>? = nil,
             ipAddress: Nullable<String>? = nil,
             lineItems: [CreatePaymentsRequestLineItemsItem]? = nil,
@@ -83,10 +89,12 @@ extension Requests {
             self.variant = variant
             self.variantId = variantId
             self.affiliateCode = affiliateCode
+            self.applySurcharge = applySurcharge
             self.autoCaptureAfterMinutes = autoCaptureAfterMinutes
             self.billingAddress = billingAddress
             self.capture = capture
             self.confirmationToken = confirmationToken
+            self.discount = discount
             self.email = email
             self.ipAddress = ipAddress
             self.lineItems = lineItems
@@ -111,10 +119,12 @@ extension Requests {
             self.variant = try container.decodeIfPresent(PaymentInputVariant.self, forKey: .variant)
             self.variantId = try container.decodeIfPresent(String.self, forKey: .variantId)
             self.affiliateCode = try container.decodeNullableIfPresent(String.self, forKey: .affiliateCode)
+            self.applySurcharge = try container.decodeNullableIfPresent(Bool.self, forKey: .applySurcharge)
             self.autoCaptureAfterMinutes = try container.decodeNullableIfPresent(Int.self, forKey: .autoCaptureAfterMinutes)
             self.billingAddress = try container.decodeNullableIfPresent(CreatePaymentsRequestBillingAddress.self, forKey: .billingAddress)
             self.capture = try container.decodeNullableIfPresent(Bool.self, forKey: .capture)
             self.confirmationToken = try container.decodeNullableIfPresent(String.self, forKey: .confirmationToken)
+            self.discount = try container.decodeNullableIfPresent(PaymentRegisterDiscount.self, forKey: .discount)
             self.email = try container.decodeNullableIfPresent(String.self, forKey: .email)
             self.ipAddress = try container.decodeNullableIfPresent(String.self, forKey: .ipAddress)
             self.lineItems = try container.decodeIfPresent([CreatePaymentsRequestLineItemsItem].self, forKey: .lineItems)
@@ -140,10 +150,12 @@ extension Requests {
             try container.encodeIfPresent(self.variant, forKey: .variant)
             try container.encodeIfPresent(self.variantId, forKey: .variantId)
             try container.encodeNullableIfPresent(self.affiliateCode, forKey: .affiliateCode)
+            try container.encodeNullableIfPresent(self.applySurcharge, forKey: .applySurcharge)
             try container.encodeNullableIfPresent(self.autoCaptureAfterMinutes, forKey: .autoCaptureAfterMinutes)
             try container.encodeNullableIfPresent(self.billingAddress, forKey: .billingAddress)
             try container.encodeNullableIfPresent(self.capture, forKey: .capture)
             try container.encodeNullableIfPresent(self.confirmationToken, forKey: .confirmationToken)
+            try container.encodeNullableIfPresent(self.discount, forKey: .discount)
             try container.encodeNullableIfPresent(self.email, forKey: .email)
             try container.encodeNullableIfPresent(self.ipAddress, forKey: .ipAddress)
             try container.encodeIfPresent(self.lineItems, forKey: .lineItems)
@@ -167,10 +179,12 @@ extension Requests {
             case variant
             case variantId = "variant_id"
             case affiliateCode = "affiliate_code"
+            case applySurcharge = "apply_surcharge"
             case autoCaptureAfterMinutes = "auto_capture_after_minutes"
             case billingAddress = "billing_address"
             case capture
             case confirmationToken = "confirmation_token"
+            case discount
             case email
             case ipAddress = "ip_address"
             case lineItems = "line_items"

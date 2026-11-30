@@ -27,6 +27,7 @@ import WhopSDK
                         }
                       ],
                       "object": "file",
+                      "optimized_url": "optimized_url",
                       "removed_by_moderation": false,
                       "size": 9670,
                       "upload_headers": {
@@ -74,6 +75,7 @@ import WhopSDK
                         )
                     ])),
                     object: "file",
+                    optimizedUrl: Nullable<String>.value("optimized_url"),
                     removedByModeration: false,
                     size: Nullable<Int>.value(9670),
                     uploadHeaders: Optional([
@@ -131,6 +133,7 @@ import WhopSDK
                         }
                       ],
                       "object": "object",
+                      "optimized_url": "optimized_url",
                       "removed_by_moderation": true,
                       "size": 1,
                       "upload_headers": {
@@ -166,6 +169,7 @@ import WhopSDK
                         }
                       ],
                       "object": "object",
+                      "optimized_url": "optimized_url",
                       "removed_by_moderation": true,
                       "size": 1,
                       "upload_headers": {
@@ -219,6 +223,7 @@ import WhopSDK
                         )
                     ])),
                     object: "object",
+                    optimizedUrl: Nullable<String>.value("optimized_url"),
                     removedByModeration: true,
                     size: Nullable<Int>.value(1),
                     uploadHeaders: Optional([
@@ -256,6 +261,7 @@ import WhopSDK
                         )
                     ])),
                     object: "object",
+                    optimizedUrl: Nullable<String>.value("optimized_url"),
                     removedByModeration: true,
                     size: Nullable<Int>.value(1),
                     uploadHeaders: Optional([
@@ -306,6 +312,7 @@ import WhopSDK
                     }
                   ],
                   "object": "file",
+                  "optimized_url": "optimized_url",
                   "removed_by_moderation": false,
                   "size": 9670,
                   "upload_headers": {
@@ -343,6 +350,7 @@ import WhopSDK
                 )
             ])),
             object: "file",
+            optimizedUrl: Nullable<String>.value("optimized_url"),
             removedByModeration: false,
             size: Nullable<Int>.value(9670),
             uploadHeaders: Optional([
@@ -388,6 +396,7 @@ import WhopSDK
                     }
                   ],
                   "object": "object",
+                  "optimized_url": "optimized_url",
                   "removed_by_moderation": true,
                   "size": 1,
                   "upload_headers": {
@@ -431,6 +440,7 @@ import WhopSDK
                 )
             ])),
             object: "object",
+            optimizedUrl: Nullable<String>.value("optimized_url"),
             removedByModeration: true,
             size: Nullable<Int>.value(1),
             uploadHeaders: Optional([
@@ -476,6 +486,7 @@ import WhopSDK
                     }
                   ],
                   "object": "file",
+                  "optimized_url": "optimized_url",
                   "removed_by_moderation": false,
                   "size": 9670,
                   "upload_headers": {
@@ -513,6 +524,7 @@ import WhopSDK
                 )
             ])),
             object: "file",
+            optimizedUrl: Nullable<String>.value("optimized_url"),
             removedByModeration: false,
             size: Nullable<Int>.value(9670),
             uploadHeaders: Optional([
@@ -558,6 +570,7 @@ import WhopSDK
                     }
                   ],
                   "object": "object",
+                  "optimized_url": "optimized_url",
                   "removed_by_moderation": true,
                   "size": 1,
                   "upload_headers": {
@@ -601,6 +614,7 @@ import WhopSDK
                 )
             ])),
             object: "object",
+            optimizedUrl: Nullable<String>.value("optimized_url"),
             removedByModeration: true,
             size: Nullable<Int>.value(1),
             uploadHeaders: Optional([
@@ -646,6 +660,7 @@ import WhopSDK
                     }
                   ],
                   "object": "file",
+                  "optimized_url": "optimized_url",
                   "removed_by_moderation": false,
                   "size": 9670,
                   "upload_headers": {
@@ -683,6 +698,7 @@ import WhopSDK
                 )
             ])),
             object: "file",
+            optimizedUrl: Nullable<String>.value("optimized_url"),
             removedByModeration: false,
             size: Nullable<Int>.value(9670),
             uploadHeaders: Optional([
@@ -737,6 +753,7 @@ import WhopSDK
                     }
                   ],
                   "object": "object",
+                  "optimized_url": "optimized_url",
                   "removed_by_moderation": true,
                   "size": 1,
                   "upload_headers": {
@@ -780,6 +797,7 @@ import WhopSDK
                 )
             ])),
             object: "object",
+            optimizedUrl: Nullable<String>.value("optimized_url"),
             removedByModeration: true,
             size: Nullable<Int>.value(1),
             uploadHeaders: Optional([

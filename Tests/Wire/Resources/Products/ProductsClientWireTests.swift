@@ -40,7 +40,7 @@ import WhopSDK
                         "unlimited_stock": true,
                         "visibility": "visible"
                       },
-                      "description": "empower rich infrastructures",
+                      "description": "A cotton tee for Unlimited Wash Club members.",
                       "experiences": [
                         {
                           "app": {
@@ -52,7 +52,7 @@ import WhopSDK
                           },
                           "id": "exp_xxxxxxxxxxxxxx",
                           "logo_url": null,
-                          "name": "Name1"
+                          "name": "Ceramic Coating Care"
                         }
                       ],
                       "external_identifier": "SHINE-CERAMIC-01",
@@ -63,7 +63,7 @@ import WhopSDK
                           "url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
                         }
                       ],
-                      "headline": "thought leadership",
+                      "headline": "Wear your Unlimited Wash Club colors",
                       "id": "prod_xxxxxxxxxxxxxx",
                       "labels": [
                         "courses"
@@ -140,7 +140,7 @@ import WhopSDK
                         unlimitedStock: true,
                         visibility: ProductPublicVariantVisibility.visible
                     )),
-                    description: Nullable<String>.value("empower rich infrastructures"),
+                    description: Nullable<String>.value("A cotton tee for Unlimited Wash Club members."),
                     experiences: [
                         ProductExperience(
                             app: ProductExperienceApp(
@@ -152,7 +152,7 @@ import WhopSDK
                             ),
                             id: "exp_xxxxxxxxxxxxxx",
                             logoUrl: .null,
-                            name: "Name1"
+                            name: "Ceramic Coating Care"
                         )
                     ],
                     externalIdentifier: Nullable<String>.value("SHINE-CERAMIC-01"),
@@ -163,7 +163,7 @@ import WhopSDK
                             url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx")
                         )
                     ],
-                    headline: Nullable<String>.value("thought leadership"),
+                    headline: Nullable<String>.value("Wear your Unlimited Wash Club colors"),
                     id: "prod_xxxxxxxxxxxxxx",
                     labels: [
                         "courses"
@@ -695,7 +695,7 @@ import WhopSDK
                       },
                       "id": "exp_xxxxxxxxxxxxxx",
                       "logo_url": "logo_url",
-                      "name": "Name1"
+                      "name": "Ceramic Coating Care"
                     }
                   ],
                   "external_identifier": "SHINE-CERAMIC-01",
@@ -729,8 +729,8 @@ import WhopSDK
                   },
                   "product_tax_code": {
                     "id": "ptc_xxxxxxxxxxxxxx",
-                    "name": "General - Digital Goods",
-                    "product_type": "digital"
+                    "name": "Services",
+                    "product_type": "services"
                   },
                   "published_reviews_count": 0,
                   "route": "interior-deep-clean",
@@ -750,7 +750,7 @@ import WhopSDK
                     {
                       "account": {
                         "id": "biz_xxxxxxxxxxxxxx",
-                        "title": "Acme Bookkeeping"
+                        "title": "Shine Time Auto Detailing"
                       },
                       "adaptive_pricing_enabled": true,
                       "allow_multiple_quantity": false,
@@ -819,6 +819,7 @@ import WhopSDK
                         "title": "Ceramic Coating Package"
                       },
                       "purchase_url": "https://whop.com/checkout/plan_xxxxxxxxxxxxxx",
+                      "redirect_url": "redirect_url",
                       "release_method": "buy_now",
                       "renewal_price": 59,
                       "sku": "CERAMIC-COATING-S-BLUE",
@@ -890,7 +891,7 @@ import WhopSDK
                     ),
                     id: "exp_xxxxxxxxxxxxxx",
                     logoUrl: Nullable<String>.value("logo_url"),
-                    name: "Name1"
+                    name: "Ceramic Coating Care"
                 )
             ],
             externalIdentifier: Nullable<String>.value("SHINE-CERAMIC-01"),
@@ -924,8 +925,8 @@ import WhopSDK
             ]),
             productTaxCode: Nullable<[String: JSONValue]>.value([
                 "id": JSONValue.string("ptc_xxxxxxxxxxxxxx"), 
-                "name": JSONValue.string("General - Digital Goods"), 
-                "product_type": JSONValue.string("digital")
+                "name": JSONValue.string("Services"), 
+                "product_type": JSONValue.string("services")
             ]),
             publishedReviewsCount: 0,
             route: "interior-deep-clean",
@@ -945,7 +946,7 @@ import WhopSDK
                 VariantListItem(
                     account: Nullable<AccountSummary>.value(AccountSummary(
                         id: "biz_xxxxxxxxxxxxxx",
-                        title: "Acme Bookkeeping"
+                        title: "Shine Time Auto Detailing"
                     )),
                     adaptivePricingEnabled: true,
                     allowMultipleQuantity: false,
@@ -1014,6 +1015,7 @@ import WhopSDK
                         "title": JSONValue.string("Ceramic Coating Package")
                     ]),
                     purchaseUrl: "https://whop.com/checkout/plan_xxxxxxxxxxxxxx",
+                    redirectUrl: Nullable<String>.value("redirect_url"),
                     releaseMethod: VariantListItemReleaseMethod.buyNow,
                     renewalPrice: 59,
                     sku: Nullable<String>.value("CERAMIC-COATING-S-BLUE"),
@@ -1234,6 +1236,7 @@ import WhopSDK
                         }
                       },
                       "purchase_url": "purchase_url",
+                      "redirect_url": "redirect_url",
                       "release_method": "buy_now",
                       "renewal_price": 1.1,
                       "sku": "sku",
@@ -1327,6 +1330,7 @@ import WhopSDK
                         }
                       },
                       "purchase_url": "purchase_url",
+                      "redirect_url": "redirect_url",
                       "release_method": "buy_now",
                       "renewal_price": 1.1,
                       "sku": "sku",
@@ -1565,6 +1569,7 @@ import WhopSDK
                         )
                     ]),
                     purchaseUrl: "purchase_url",
+                    redirectUrl: Nullable<String>.value("redirect_url"),
                     releaseMethod: VariantListItemReleaseMethod.buyNow,
                     renewalPrice: 1.1,
                     sku: Nullable<String>.value("sku"),
@@ -1670,6 +1675,7 @@ import WhopSDK
                         )
                     ]),
                     purchaseUrl: "purchase_url",
+                    redirectUrl: Nullable<String>.value("redirect_url"),
                     releaseMethod: VariantListItemReleaseMethod.buyNow,
                     renewalPrice: 1.1,
                     sku: Nullable<String>.value("sku"),
@@ -1745,7 +1751,7 @@ import WhopSDK
                       },
                       "id": "exp_xxxxxxxxxxxxxx",
                       "logo_url": "logo_url",
-                      "name": "Name1"
+                      "name": "Ceramic Coating Care"
                     }
                   ],
                   "external_identifier": "SHINE-CERAMIC-01",
@@ -1779,8 +1785,8 @@ import WhopSDK
                   },
                   "product_tax_code": {
                     "id": "ptc_xxxxxxxxxxxxxx",
-                    "name": "General - Digital Goods",
-                    "product_type": "digital"
+                    "name": "Services",
+                    "product_type": "services"
                   },
                   "published_reviews_count": 0,
                   "route": "interior-deep-clean",
@@ -1800,7 +1806,7 @@ import WhopSDK
                     {
                       "account": {
                         "id": "biz_xxxxxxxxxxxxxx",
-                        "title": "Acme Bookkeeping"
+                        "title": "Shine Time Auto Detailing"
                       },
                       "adaptive_pricing_enabled": true,
                       "allow_multiple_quantity": false,
@@ -1869,6 +1875,7 @@ import WhopSDK
                         "title": "Ceramic Coating Package"
                       },
                       "purchase_url": "https://whop.com/checkout/plan_xxxxxxxxxxxxxx",
+                      "redirect_url": "redirect_url",
                       "release_method": "buy_now",
                       "renewal_price": 59,
                       "sku": "CERAMIC-COATING-S-BLUE",
@@ -1940,7 +1947,7 @@ import WhopSDK
                     ),
                     id: "exp_xxxxxxxxxxxxxx",
                     logoUrl: Nullable<String>.value("logo_url"),
-                    name: "Name1"
+                    name: "Ceramic Coating Care"
                 )
             ],
             externalIdentifier: Nullable<String>.value("SHINE-CERAMIC-01"),
@@ -1974,8 +1981,8 @@ import WhopSDK
             ]),
             productTaxCode: Nullable<[String: JSONValue]>.value([
                 "id": JSONValue.string("ptc_xxxxxxxxxxxxxx"), 
-                "name": JSONValue.string("General - Digital Goods"), 
-                "product_type": JSONValue.string("digital")
+                "name": JSONValue.string("Services"), 
+                "product_type": JSONValue.string("services")
             ]),
             publishedReviewsCount: 0,
             route: "interior-deep-clean",
@@ -1995,7 +2002,7 @@ import WhopSDK
                 VariantListItem(
                     account: Nullable<AccountSummary>.value(AccountSummary(
                         id: "biz_xxxxxxxxxxxxxx",
-                        title: "Acme Bookkeeping"
+                        title: "Shine Time Auto Detailing"
                     )),
                     adaptivePricingEnabled: true,
                     allowMultipleQuantity: false,
@@ -2064,6 +2071,7 @@ import WhopSDK
                         "title": JSONValue.string("Ceramic Coating Package")
                     ]),
                     purchaseUrl: "https://whop.com/checkout/plan_xxxxxxxxxxxxxx",
+                    redirectUrl: Nullable<String>.value("redirect_url"),
                     releaseMethod: VariantListItemReleaseMethod.buyNow,
                     renewalPrice: 59,
                     sku: Nullable<String>.value("CERAMIC-COATING-S-BLUE"),
@@ -2284,6 +2292,7 @@ import WhopSDK
                         }
                       },
                       "purchase_url": "purchase_url",
+                      "redirect_url": "redirect_url",
                       "release_method": "buy_now",
                       "renewal_price": 1.1,
                       "sku": "sku",
@@ -2377,6 +2386,7 @@ import WhopSDK
                         }
                       },
                       "purchase_url": "purchase_url",
+                      "redirect_url": "redirect_url",
                       "release_method": "buy_now",
                       "renewal_price": 1.1,
                       "sku": "sku",
@@ -2615,6 +2625,7 @@ import WhopSDK
                         )
                     ]),
                     purchaseUrl: "purchase_url",
+                    redirectUrl: Nullable<String>.value("redirect_url"),
                     releaseMethod: VariantListItemReleaseMethod.buyNow,
                     renewalPrice: 1.1,
                     sku: Nullable<String>.value("sku"),
@@ -2720,6 +2731,7 @@ import WhopSDK
                         )
                     ]),
                     purchaseUrl: "purchase_url",
+                    redirectUrl: Nullable<String>.value("redirect_url"),
                     releaseMethod: VariantListItemReleaseMethod.buyNow,
                     renewalPrice: 1.1,
                     sku: Nullable<String>.value("sku"),
@@ -2851,7 +2863,7 @@ import WhopSDK
                       },
                       "id": "exp_xxxxxxxxxxxxxx",
                       "logo_url": "logo_url",
-                      "name": "Name1"
+                      "name": "Ceramic Coating Care"
                     }
                   ],
                   "external_identifier": "SHINE-CERAMIC-01",
@@ -2885,8 +2897,8 @@ import WhopSDK
                   },
                   "product_tax_code": {
                     "id": "ptc_xxxxxxxxxxxxxx",
-                    "name": "General - Digital Goods",
-                    "product_type": "digital"
+                    "name": "Services",
+                    "product_type": "services"
                   },
                   "published_reviews_count": 0,
                   "route": "interior-deep-clean",
@@ -2906,7 +2918,7 @@ import WhopSDK
                     {
                       "account": {
                         "id": "biz_xxxxxxxxxxxxxx",
-                        "title": "Acme Bookkeeping"
+                        "title": "Shine Time Auto Detailing"
                       },
                       "adaptive_pricing_enabled": true,
                       "allow_multiple_quantity": false,
@@ -2975,6 +2987,7 @@ import WhopSDK
                         "title": "Ceramic Coating Package"
                       },
                       "purchase_url": "https://whop.com/checkout/plan_xxxxxxxxxxxxxx",
+                      "redirect_url": "redirect_url",
                       "release_method": "buy_now",
                       "renewal_price": 59,
                       "sku": "CERAMIC-COATING-S-BLUE",
@@ -3046,7 +3059,7 @@ import WhopSDK
                     ),
                     id: "exp_xxxxxxxxxxxxxx",
                     logoUrl: Nullable<String>.value("logo_url"),
-                    name: "Name1"
+                    name: "Ceramic Coating Care"
                 )
             ],
             externalIdentifier: Nullable<String>.value("SHINE-CERAMIC-01"),
@@ -3080,8 +3093,8 @@ import WhopSDK
             ]),
             productTaxCode: Nullable<[String: JSONValue]>.value([
                 "id": JSONValue.string("ptc_xxxxxxxxxxxxxx"), 
-                "name": JSONValue.string("General - Digital Goods"), 
-                "product_type": JSONValue.string("digital")
+                "name": JSONValue.string("Services"), 
+                "product_type": JSONValue.string("services")
             ]),
             publishedReviewsCount: 0,
             route: "interior-deep-clean",
@@ -3101,7 +3114,7 @@ import WhopSDK
                 VariantListItem(
                     account: Nullable<AccountSummary>.value(AccountSummary(
                         id: "biz_xxxxxxxxxxxxxx",
-                        title: "Acme Bookkeeping"
+                        title: "Shine Time Auto Detailing"
                     )),
                     adaptivePricingEnabled: true,
                     allowMultipleQuantity: false,
@@ -3170,6 +3183,7 @@ import WhopSDK
                         "title": JSONValue.string("Ceramic Coating Package")
                     ]),
                     purchaseUrl: "https://whop.com/checkout/plan_xxxxxxxxxxxxxx",
+                    redirectUrl: Nullable<String>.value("redirect_url"),
                     releaseMethod: VariantListItemReleaseMethod.buyNow,
                     renewalPrice: 59,
                     sku: Nullable<String>.value("CERAMIC-COATING-S-BLUE"),
@@ -3391,6 +3405,7 @@ import WhopSDK
                         }
                       },
                       "purchase_url": "purchase_url",
+                      "redirect_url": "redirect_url",
                       "release_method": "buy_now",
                       "renewal_price": 1.1,
                       "sku": "sku",
@@ -3484,6 +3499,7 @@ import WhopSDK
                         }
                       },
                       "purchase_url": "purchase_url",
+                      "redirect_url": "redirect_url",
                       "release_method": "buy_now",
                       "renewal_price": 1.1,
                       "sku": "sku",
@@ -3722,6 +3738,7 @@ import WhopSDK
                         )
                     ]),
                     purchaseUrl: "purchase_url",
+                    redirectUrl: Nullable<String>.value("redirect_url"),
                     releaseMethod: VariantListItemReleaseMethod.buyNow,
                     renewalPrice: 1.1,
                     sku: Nullable<String>.value("sku"),
@@ -3827,6 +3844,7 @@ import WhopSDK
                         )
                     ]),
                     purchaseUrl: "purchase_url",
+                    redirectUrl: Nullable<String>.value("redirect_url"),
                     releaseMethod: VariantListItemReleaseMethod.buyNow,
                     renewalPrice: 1.1,
                     sku: Nullable<String>.value("sku"),
@@ -3903,7 +3921,7 @@ import WhopSDK
                       },
                       "id": "exp_xxxxxxxxxxxxxx",
                       "logo_url": "logo_url",
-                      "name": "Name1"
+                      "name": "Ceramic Coating Care"
                     }
                   ],
                   "external_identifier": "SHINE-CERAMIC-01",
@@ -3937,8 +3955,8 @@ import WhopSDK
                   },
                   "product_tax_code": {
                     "id": "ptc_xxxxxxxxxxxxxx",
-                    "name": "General - Digital Goods",
-                    "product_type": "digital"
+                    "name": "Services",
+                    "product_type": "services"
                   },
                   "published_reviews_count": 0,
                   "route": "interior-deep-clean",
@@ -3958,7 +3976,7 @@ import WhopSDK
                     {
                       "account": {
                         "id": "biz_xxxxxxxxxxxxxx",
-                        "title": "Acme Bookkeeping"
+                        "title": "Shine Time Auto Detailing"
                       },
                       "adaptive_pricing_enabled": true,
                       "allow_multiple_quantity": false,
@@ -4027,6 +4045,7 @@ import WhopSDK
                         "title": "Ceramic Coating Package"
                       },
                       "purchase_url": "https://whop.com/checkout/plan_xxxxxxxxxxxxxx",
+                      "redirect_url": "redirect_url",
                       "release_method": "buy_now",
                       "renewal_price": 59,
                       "sku": "CERAMIC-COATING-S-BLUE",
@@ -4098,7 +4117,7 @@ import WhopSDK
                     ),
                     id: "exp_xxxxxxxxxxxxxx",
                     logoUrl: Nullable<String>.value("logo_url"),
-                    name: "Name1"
+                    name: "Ceramic Coating Care"
                 )
             ],
             externalIdentifier: Nullable<String>.value("SHINE-CERAMIC-01"),
@@ -4132,8 +4151,8 @@ import WhopSDK
             ]),
             productTaxCode: Nullable<[String: JSONValue]>.value([
                 "id": JSONValue.string("ptc_xxxxxxxxxxxxxx"), 
-                "name": JSONValue.string("General - Digital Goods"), 
-                "product_type": JSONValue.string("digital")
+                "name": JSONValue.string("Services"), 
+                "product_type": JSONValue.string("services")
             ]),
             publishedReviewsCount: 0,
             route: "interior-deep-clean",
@@ -4153,7 +4172,7 @@ import WhopSDK
                 VariantListItem(
                     account: Nullable<AccountSummary>.value(AccountSummary(
                         id: "biz_xxxxxxxxxxxxxx",
-                        title: "Acme Bookkeeping"
+                        title: "Shine Time Auto Detailing"
                     )),
                     adaptivePricingEnabled: true,
                     allowMultipleQuantity: false,
@@ -4222,6 +4241,7 @@ import WhopSDK
                         "title": JSONValue.string("Ceramic Coating Package")
                     ]),
                     purchaseUrl: "https://whop.com/checkout/plan_xxxxxxxxxxxxxx",
+                    redirectUrl: Nullable<String>.value("redirect_url"),
                     releaseMethod: VariantListItemReleaseMethod.buyNow,
                     renewalPrice: 59,
                     sku: Nullable<String>.value("CERAMIC-COATING-S-BLUE"),
@@ -4442,6 +4462,7 @@ import WhopSDK
                         }
                       },
                       "purchase_url": "purchase_url",
+                      "redirect_url": "redirect_url",
                       "release_method": "buy_now",
                       "renewal_price": 1.1,
                       "sku": "sku",
@@ -4535,6 +4556,7 @@ import WhopSDK
                         }
                       },
                       "purchase_url": "purchase_url",
+                      "redirect_url": "redirect_url",
                       "release_method": "buy_now",
                       "renewal_price": 1.1,
                       "sku": "sku",
@@ -4773,6 +4795,7 @@ import WhopSDK
                         )
                     ]),
                     purchaseUrl: "purchase_url",
+                    redirectUrl: Nullable<String>.value("redirect_url"),
                     releaseMethod: VariantListItemReleaseMethod.buyNow,
                     renewalPrice: 1.1,
                     sku: Nullable<String>.value("sku"),
@@ -4878,6 +4901,7 @@ import WhopSDK
                         )
                     ]),
                     purchaseUrl: "purchase_url",
+                    redirectUrl: Nullable<String>.value("redirect_url"),
                     releaseMethod: VariantListItemReleaseMethod.buyNow,
                     renewalPrice: 1.1,
                     sku: Nullable<String>.value("sku"),
@@ -4953,7 +4977,7 @@ import WhopSDK
                       },
                       "id": "exp_xxxxxxxxxxxxxx",
                       "logo_url": "logo_url",
-                      "name": "Name1"
+                      "name": "Ceramic Coating Care"
                     }
                   ],
                   "external_identifier": "SHINE-CERAMIC-01",
@@ -4987,8 +5011,8 @@ import WhopSDK
                   },
                   "product_tax_code": {
                     "id": "ptc_xxxxxxxxxxxxxx",
-                    "name": "General - Digital Goods",
-                    "product_type": "digital"
+                    "name": "Services",
+                    "product_type": "services"
                   },
                   "published_reviews_count": 0,
                   "route": "interior-deep-clean",
@@ -5008,7 +5032,7 @@ import WhopSDK
                     {
                       "account": {
                         "id": "biz_xxxxxxxxxxxxxx",
-                        "title": "Acme Bookkeeping"
+                        "title": "Shine Time Auto Detailing"
                       },
                       "adaptive_pricing_enabled": true,
                       "allow_multiple_quantity": false,
@@ -5077,6 +5101,7 @@ import WhopSDK
                         "title": "Ceramic Coating Package"
                       },
                       "purchase_url": "https://whop.com/checkout/plan_xxxxxxxxxxxxxx",
+                      "redirect_url": "redirect_url",
                       "release_method": "buy_now",
                       "renewal_price": 59,
                       "sku": "CERAMIC-COATING-S-BLUE",
@@ -5148,7 +5173,7 @@ import WhopSDK
                     ),
                     id: "exp_xxxxxxxxxxxxxx",
                     logoUrl: Nullable<String>.value("logo_url"),
-                    name: "Name1"
+                    name: "Ceramic Coating Care"
                 )
             ],
             externalIdentifier: Nullable<String>.value("SHINE-CERAMIC-01"),
@@ -5182,8 +5207,8 @@ import WhopSDK
             ]),
             productTaxCode: Nullable<[String: JSONValue]>.value([
                 "id": JSONValue.string("ptc_xxxxxxxxxxxxxx"), 
-                "name": JSONValue.string("General - Digital Goods"), 
-                "product_type": JSONValue.string("digital")
+                "name": JSONValue.string("Services"), 
+                "product_type": JSONValue.string("services")
             ]),
             publishedReviewsCount: 0,
             route: "interior-deep-clean",
@@ -5203,7 +5228,7 @@ import WhopSDK
                 VariantListItem(
                     account: Nullable<AccountSummary>.value(AccountSummary(
                         id: "biz_xxxxxxxxxxxxxx",
-                        title: "Acme Bookkeeping"
+                        title: "Shine Time Auto Detailing"
                     )),
                     adaptivePricingEnabled: true,
                     allowMultipleQuantity: false,
@@ -5272,6 +5297,7 @@ import WhopSDK
                         "title": JSONValue.string("Ceramic Coating Package")
                     ]),
                     purchaseUrl: "https://whop.com/checkout/plan_xxxxxxxxxxxxxx",
+                    redirectUrl: Nullable<String>.value("redirect_url"),
                     releaseMethod: VariantListItemReleaseMethod.buyNow,
                     renewalPrice: 59,
                     sku: Nullable<String>.value("CERAMIC-COATING-S-BLUE"),
@@ -5492,6 +5518,7 @@ import WhopSDK
                         }
                       },
                       "purchase_url": "purchase_url",
+                      "redirect_url": "redirect_url",
                       "release_method": "buy_now",
                       "renewal_price": 1.1,
                       "sku": "sku",
@@ -5585,6 +5612,7 @@ import WhopSDK
                         }
                       },
                       "purchase_url": "purchase_url",
+                      "redirect_url": "redirect_url",
                       "release_method": "buy_now",
                       "renewal_price": 1.1,
                       "sku": "sku",
@@ -5823,6 +5851,7 @@ import WhopSDK
                         )
                     ]),
                     purchaseUrl: "purchase_url",
+                    redirectUrl: Nullable<String>.value("redirect_url"),
                     releaseMethod: VariantListItemReleaseMethod.buyNow,
                     renewalPrice: 1.1,
                     sku: Nullable<String>.value("sku"),
@@ -5928,6 +5957,7 @@ import WhopSDK
                         )
                     ]),
                     purchaseUrl: "purchase_url",
+                    redirectUrl: Nullable<String>.value("redirect_url"),
                     releaseMethod: VariantListItemReleaseMethod.buyNow,
                     renewalPrice: 1.1,
                     sku: Nullable<String>.value("sku"),

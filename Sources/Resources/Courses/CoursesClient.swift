@@ -145,7 +145,7 @@ public final class CoursesClient: Sendable {
     /// try await main()
     /// ```
     ///
-    /// - Parameter id: The unique identifier of the course to delete (e.g., "course_XXXXX").
+    /// - Parameter id: The unique identifier of the course to delete (for example, "cors_XXXXX").
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
     public func delete(id: String, requestOptions: RequestOptions? = nil) async throws -> Bool {
         return try await httpClient.performRequest(
@@ -180,7 +180,7 @@ public final class CoursesClient: Sendable {
     /// try await main()
     /// ```
     ///
-    /// - Parameter id: The unique identifier of the course to update (e.g., "course_XXXXX").
+    /// - Parameter id: The unique identifier of the course to update (for example, "cors_XXXXX").
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
     public func update(id: String, request: Requests.UpdateCoursesRequest, requestOptions: RequestOptions? = nil) async throws -> Course {
         return try await httpClient.performRequest(

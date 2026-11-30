@@ -3,7 +3,7 @@ import Foundation
 public struct NotificationPreferenceScope: Codable, Hashable, Sendable {
     /// Account the preference is scoped to (member notifications), prefixed `biz_`.
     public let accountId: Nullable<String>
-    /// Delivery channel the preference applies to. `null` applies to every channel.
+    /// Delivery channel the preference applies to. `null` applies to every channel. Email is the exception when the topic's `every_channel_covers_email` is `false`.
     public let channel: Nullable<NotificationPreferenceScopeChannel>
     /// Experience the preference is scoped to, prefixed `exp_`.
     public let experienceId: Nullable<String>

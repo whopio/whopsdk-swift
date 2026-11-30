@@ -1,8 +1,8 @@
 import Foundation
 
 public struct ExternalAccount: Codable, Hashable, Sendable {
-    /// Why this external account currently can't be used for advertising — a failed share or a Meta-side restriction. Null when the account is healthy.
-    public let error: Nullable<String>
+    /// Connection health of the external account. `reconnect_required` means the platform refused Whop's access, and the owner must connect the account again. `active` means Whop has not seen a refusal. Whop checks only Stripe connections for a refusal. `null` when Whop holds no access for the account, for example a claimed profile.
+    public let connectionStatus: Nullable<ExternalAccountConnectionStatus>
     /// The platform-specific ID for this external account.
     public let externalId: Nullable<String>
     /// Unique identifier for the external account.
@@ -28,7 +28,7 @@ public struct ExternalAccount: Codable, Hashable, Sendable {
     public let additionalProperties: [String: JSONValue]
 
     public init(
-        error: Nullable<String>,
+        connectionStatus: Nullable<ExternalAccountConnectionStatus>,
         externalId: Nullable<String>,
         id: String,
         name: Nullable<String>,
@@ -42,7 +42,7 @@ public struct ExternalAccount: Codable, Hashable, Sendable {
         verified: Bool,
         additionalProperties: [String: JSONValue] = .init()
     ) {
-        self.error = error
+        self.connectionStatus = connectionStatus
         self.externalId = externalId
         self.id = id
         self.name = name
@@ -59,7 +59,7 @@ public struct ExternalAccount: Codable, Hashable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.error = try container.decode(Nullable<String>.self, forKey: .error)
+        self.connectionStatus = try container.decode(Nullable<ExternalAccountConnectionStatus>.self, forKey: .connectionStatus)
         self.externalId = try container.decode(Nullable<String>.self, forKey: .externalId)
         self.id = try container.decode(String.self, forKey: .id)
         self.name = try container.decode(Nullable<String>.self, forKey: .name)
@@ -77,7 +77,7 @@ public struct ExternalAccount: Codable, Hashable, Sendable {
     public func encode(to encoder: Encoder) throws -> Void {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
-        try container.encode(self.error, forKey: .error)
+        try container.encode(self.connectionStatus, forKey: .connectionStatus)
         try container.encode(self.externalId, forKey: .externalId)
         try container.encode(self.id, forKey: .id)
         try container.encode(self.name, forKey: .name)
@@ -93,7 +93,7 @@ public struct ExternalAccount: Codable, Hashable, Sendable {
 
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
-        case error
+        case connectionStatus = "connection_status"
         case externalId = "external_id"
         case id
         case name

@@ -10,11 +10,11 @@ extension Requests {
         public let budgetAmountLocal: Double?
         /// Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). Defaults to `ad_group`.
         public let budgetOptimization: CreateAdCampaignsRequestBudgetOptimization?
-        /// Whether the budget is spent per day (`daily`) or over the campaign's full run (`lifetime`). Defaults to `daily`.
+        /// Deprecated: lifetime budgets have ended. Every new campaign has a daily budget. `lifetime` returns a `400`.
         public let budgetType: CreateAdCampaignsRequestBudgetType?
         /// The kind of campaign to create. `standard` runs image and video ads; `search` shows text ads on search results for the ad groups' keywords. Defaults to `standard`. Can't be changed after creation.
         public let campaignType: CreateAdCampaignsRequestCampaignType?
-        /// The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. Ad groups set cost and bid caps with their own `desired_cost_per_result`. Omit or send `null` for no target.
+        /// The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. Omit or send `null` for no target.
         public let desiredCostPerResult: Nullable<Double>?
         /// When the campaign stops delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget.
         public let endsAt: String?

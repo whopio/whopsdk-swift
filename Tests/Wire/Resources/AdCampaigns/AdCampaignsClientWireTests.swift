@@ -12,6 +12,7 @@ import WhopSDK
                   "data": [
                     {
                       "account": {
+                        "banner_image_url": null,
                         "id": "biz_xxxxxxxxxxxxxx",
                         "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                         "route": "shine-time-auto-detailing",
@@ -25,14 +26,14 @@ import WhopSDK
                       "budget_optimization": "ad_campaign",
                       "budget_type": "daily",
                       "campaign_type": "standard",
-                      "click_through_rate": 0.025,
+                      "click_through_rate": 0.02,
                       "clicks": 5500,
                       "completed_registration_value": 1650,
                       "completed_registrations": 55,
                       "contact_value": 2640,
                       "contacts": 88,
                       "cost_per_added_to_cart": 8,
-                      "cost_per_click": 0.24,
+                      "cost_per_click": 0.3,
                       "cost_per_completed_registration": 24,
                       "cost_per_contact": 15,
                       "cost_per_lead": 10,
@@ -93,7 +94,7 @@ import WhopSDK
                       "submitted_applications": 11,
                       "target_cost_per_result": 1.1,
                       "target_result_event": "target_result_event",
-                      "title": "Ceramic coating — Austin leads",
+                      "title": "Spring launch",
                       "unique_click_through_rate": 1.1,
                       "unique_clicks": 3300,
                       "updated_at": "2026-01-01T12:00:00.000Z",
@@ -120,6 +121,7 @@ import WhopSDK
             data: [
                 AdCampaign(
                     account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                        bannerImageUrl: .null,
                         id: "biz_xxxxxxxxxxxxxx",
                         logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                         route: "shine-time-auto-detailing",
@@ -133,14 +135,14 @@ import WhopSDK
                     budgetOptimization: Nullable<AdCampaignBudgetOptimization>.value(AdCampaignBudgetOptimization.adCampaign),
                     budgetType: Nullable<AdCampaignBudgetType>.value(AdCampaignBudgetType.daily),
                     campaignType: AdCampaignCampaignType.standard,
-                    clickThroughRate: 0.025,
+                    clickThroughRate: 0.02,
                     clicks: 5500,
                     completedRegistrationValue: 1650,
                     completedRegistrations: 55,
                     contactValue: 2640,
                     contacts: 88,
                     costPerAddedToCart: Nullable<Double>.value(8),
-                    costPerClick: 0.24,
+                    costPerClick: 0.3,
                     costPerCompletedRegistration: Nullable<Double>.value(24),
                     costPerContact: Nullable<Double>.value(15),
                     costPerLead: Nullable<Double>.value(10),
@@ -201,7 +203,7 @@ import WhopSDK
                     submittedApplications: 11,
                     targetCostPerResult: Nullable<Double>.value(1.1),
                     targetResultEvent: Nullable<String>.value("target_result_event"),
-                    title: "Ceramic coating — Austin leads",
+                    title: "Spring launch",
                     uniqueClickThroughRate: Nullable<Double>.value(1.1),
                     uniqueClicks: 3300,
                     updatedAt: "2026-01-01T12:00:00.000Z",
@@ -229,6 +231,7 @@ import WhopSDK
                   "data": [
                     {
                       "account": {
+                        "banner_image_url": "banner_image_url",
                         "id": "id",
                         "logo_url": "logo_url",
                         "route": "route",
@@ -330,6 +333,7 @@ import WhopSDK
                     },
                     {
                       "account": {
+                        "banner_image_url": "banner_image_url",
                         "id": "id",
                         "logo_url": "logo_url",
                         "route": "route",
@@ -449,6 +453,7 @@ import WhopSDK
             data: [
                 AdCampaign(
                     account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                        bannerImageUrl: Nullable<String>.value("banner_image_url"),
                         id: "id",
                         logoUrl: Nullable<String>.value("logo_url"),
                         route: "route",
@@ -554,6 +559,7 @@ import WhopSDK
                 ),
                 AdCampaign(
                     account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                        bannerImageUrl: Nullable<String>.value("banner_image_url"),
                         id: "id",
                         logoUrl: Nullable<String>.value("logo_url"),
                         route: "route",
@@ -676,6 +682,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
                     "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "route": "shine-time-auto-detailing",
@@ -689,14 +696,14 @@ import WhopSDK
                   "budget_optimization": "ad_campaign",
                   "budget_type": "daily",
                   "campaign_type": "standard",
-                  "click_through_rate": 0.025,
+                  "click_through_rate": 0.02,
                   "clicks": 5500,
                   "completed_registration_value": 1650,
                   "completed_registrations": 55,
                   "contact_value": 2640,
                   "contacts": 88,
                   "cost_per_added_to_cart": 8,
-                  "cost_per_click": 0.24,
+                  "cost_per_click": 0.3,
                   "cost_per_completed_registration": 24,
                   "cost_per_contact": 15,
                   "cost_per_lead": 10,
@@ -757,7 +764,7 @@ import WhopSDK
                   "submitted_applications": 11,
                   "target_cost_per_result": 1.1,
                   "target_result_event": "target_result_event",
-                  "title": "Ceramic coating — Austin leads",
+                  "title": "Spring launch",
                   "unique_click_through_rate": 1.1,
                   "unique_clicks": 3300,
                   "updated_at": "2026-01-01T12:00:00.000Z",
@@ -774,6 +781,7 @@ import WhopSDK
         )
         let expectedResponse = AdCampaign(
             account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
                 logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 route: "shine-time-auto-detailing",
@@ -787,14 +795,14 @@ import WhopSDK
             budgetOptimization: Nullable<AdCampaignBudgetOptimization>.value(AdCampaignBudgetOptimization.adCampaign),
             budgetType: Nullable<AdCampaignBudgetType>.value(AdCampaignBudgetType.daily),
             campaignType: AdCampaignCampaignType.standard,
-            clickThroughRate: 0.025,
+            clickThroughRate: 0.02,
             clicks: 5500,
             completedRegistrationValue: 1650,
             completedRegistrations: 55,
             contactValue: 2640,
             contacts: 88,
             costPerAddedToCart: Nullable<Double>.value(8),
-            costPerClick: 0.24,
+            costPerClick: 0.3,
             costPerCompletedRegistration: Nullable<Double>.value(24),
             costPerContact: Nullable<Double>.value(15),
             costPerLead: Nullable<Double>.value(10),
@@ -855,7 +863,7 @@ import WhopSDK
             submittedApplications: 11,
             targetCostPerResult: Nullable<Double>.value(1.1),
             targetResultEvent: Nullable<String>.value("target_result_event"),
-            title: "Ceramic coating — Austin leads",
+            title: "Spring launch",
             uniqueClickThroughRate: Nullable<Double>.value(1.1),
             uniqueClicks: 3300,
             updatedAt: "2026-01-01T12:00:00.000Z",
@@ -864,7 +872,7 @@ import WhopSDK
         )
         let response = try await client.adCampaigns.create(
             request: .init(
-                objective: .traffic,
+                objective: .awareness,
                 title: "Now hiring mobile detailers — Austin"
             ),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
@@ -879,6 +887,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
                     "logo_url": "logo_url",
                     "route": "route",
@@ -988,6 +997,7 @@ import WhopSDK
         )
         let expectedResponse = AdCampaign(
             account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
                 logoUrl: Nullable<String>.value("logo_url"),
                 route: "route",
@@ -1093,7 +1103,7 @@ import WhopSDK
         )
         let response = try await client.adCampaigns.create(
             request: .init(
-                objective: .traffic,
+                objective: .awareness,
                 title: "title"
             ),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
@@ -1108,6 +1118,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
                     "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "route": "shine-time-auto-detailing",
@@ -1121,14 +1132,14 @@ import WhopSDK
                   "budget_optimization": "ad_campaign",
                   "budget_type": "daily",
                   "campaign_type": "standard",
-                  "click_through_rate": 0.025,
+                  "click_through_rate": 0.02,
                   "clicks": 5500,
                   "completed_registration_value": 1650,
                   "completed_registrations": 55,
                   "contact_value": 2640,
                   "contacts": 88,
                   "cost_per_added_to_cart": 8,
-                  "cost_per_click": 0.24,
+                  "cost_per_click": 0.3,
                   "cost_per_completed_registration": 24,
                   "cost_per_contact": 15,
                   "cost_per_lead": 10,
@@ -1189,7 +1200,7 @@ import WhopSDK
                   "submitted_applications": 11,
                   "target_cost_per_result": 1.1,
                   "target_result_event": "target_result_event",
-                  "title": "Ceramic coating — Austin leads",
+                  "title": "Spring launch",
                   "unique_click_through_rate": 1.1,
                   "unique_clicks": 3300,
                   "updated_at": "2026-01-01T12:00:00.000Z",
@@ -1206,6 +1217,7 @@ import WhopSDK
         )
         let expectedResponse = AdCampaign(
             account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
                 logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 route: "shine-time-auto-detailing",
@@ -1219,14 +1231,14 @@ import WhopSDK
             budgetOptimization: Nullable<AdCampaignBudgetOptimization>.value(AdCampaignBudgetOptimization.adCampaign),
             budgetType: Nullable<AdCampaignBudgetType>.value(AdCampaignBudgetType.daily),
             campaignType: AdCampaignCampaignType.standard,
-            clickThroughRate: 0.025,
+            clickThroughRate: 0.02,
             clicks: 5500,
             completedRegistrationValue: 1650,
             completedRegistrations: 55,
             contactValue: 2640,
             contacts: 88,
             costPerAddedToCart: Nullable<Double>.value(8),
-            costPerClick: 0.24,
+            costPerClick: 0.3,
             costPerCompletedRegistration: Nullable<Double>.value(24),
             costPerContact: Nullable<Double>.value(15),
             costPerLead: Nullable<Double>.value(10),
@@ -1287,7 +1299,7 @@ import WhopSDK
             submittedApplications: 11,
             targetCostPerResult: Nullable<Double>.value(1.1),
             targetResultEvent: Nullable<String>.value("target_result_event"),
-            title: "Ceramic coating — Austin leads",
+            title: "Spring launch",
             uniqueClickThroughRate: Nullable<Double>.value(1.1),
             uniqueClicks: 3300,
             updatedAt: "2026-01-01T12:00:00.000Z",
@@ -1308,6 +1320,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
                     "logo_url": "logo_url",
                     "route": "route",
@@ -1417,6 +1430,7 @@ import WhopSDK
         )
         let expectedResponse = AdCampaign(
             account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
                 logoUrl: Nullable<String>.value("logo_url"),
                 route: "route",
@@ -1590,6 +1604,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
                     "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "route": "shine-time-auto-detailing",
@@ -1603,14 +1618,14 @@ import WhopSDK
                   "budget_optimization": "ad_campaign",
                   "budget_type": "daily",
                   "campaign_type": "standard",
-                  "click_through_rate": 0.025,
+                  "click_through_rate": 0.02,
                   "clicks": 5500,
                   "completed_registration_value": 1650,
                   "completed_registrations": 55,
                   "contact_value": 2640,
                   "contacts": 88,
                   "cost_per_added_to_cart": 8,
-                  "cost_per_click": 0.24,
+                  "cost_per_click": 0.3,
                   "cost_per_completed_registration": 24,
                   "cost_per_contact": 15,
                   "cost_per_lead": 10,
@@ -1671,7 +1686,7 @@ import WhopSDK
                   "submitted_applications": 11,
                   "target_cost_per_result": 1.1,
                   "target_result_event": "target_result_event",
-                  "title": "Ceramic coating — Austin leads",
+                  "title": "Spring launch",
                   "unique_click_through_rate": 1.1,
                   "unique_clicks": 3300,
                   "updated_at": "2026-01-01T12:00:00.000Z",
@@ -1688,6 +1703,7 @@ import WhopSDK
         )
         let expectedResponse = AdCampaign(
             account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
                 logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 route: "shine-time-auto-detailing",
@@ -1701,14 +1717,14 @@ import WhopSDK
             budgetOptimization: Nullable<AdCampaignBudgetOptimization>.value(AdCampaignBudgetOptimization.adCampaign),
             budgetType: Nullable<AdCampaignBudgetType>.value(AdCampaignBudgetType.daily),
             campaignType: AdCampaignCampaignType.standard,
-            clickThroughRate: 0.025,
+            clickThroughRate: 0.02,
             clicks: 5500,
             completedRegistrationValue: 1650,
             completedRegistrations: 55,
             contactValue: 2640,
             contacts: 88,
             costPerAddedToCart: Nullable<Double>.value(8),
-            costPerClick: 0.24,
+            costPerClick: 0.3,
             costPerCompletedRegistration: Nullable<Double>.value(24),
             costPerContact: Nullable<Double>.value(15),
             costPerLead: Nullable<Double>.value(10),
@@ -1769,7 +1785,7 @@ import WhopSDK
             submittedApplications: 11,
             targetCostPerResult: Nullable<Double>.value(1.1),
             targetResultEvent: Nullable<String>.value("target_result_event"),
-            title: "Ceramic coating — Austin leads",
+            title: "Spring launch",
             uniqueClickThroughRate: Nullable<Double>.value(1.1),
             uniqueClicks: 3300,
             updatedAt: "2026-01-01T12:00:00.000Z",
@@ -1791,6 +1807,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
                     "logo_url": "logo_url",
                     "route": "route",
@@ -1900,6 +1917,7 @@ import WhopSDK
         )
         let expectedResponse = AdCampaign(
             account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
                 logoUrl: Nullable<String>.value("logo_url"),
                 route: "route",
@@ -2018,6 +2036,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
                     "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "route": "shine-time-auto-detailing",
@@ -2031,14 +2050,14 @@ import WhopSDK
                   "budget_optimization": "ad_campaign",
                   "budget_type": "daily",
                   "campaign_type": "standard",
-                  "click_through_rate": 0.025,
+                  "click_through_rate": 0.02,
                   "clicks": 5500,
                   "completed_registration_value": 1650,
                   "completed_registrations": 55,
                   "contact_value": 2640,
                   "contacts": 88,
                   "cost_per_added_to_cart": 8,
-                  "cost_per_click": 0.24,
+                  "cost_per_click": 0.3,
                   "cost_per_completed_registration": 24,
                   "cost_per_contact": 15,
                   "cost_per_lead": 10,
@@ -2099,7 +2118,7 @@ import WhopSDK
                   "submitted_applications": 11,
                   "target_cost_per_result": 1.1,
                   "target_result_event": "target_result_event",
-                  "title": "Ceramic coating — Austin leads",
+                  "title": "Spring launch",
                   "unique_click_through_rate": 1.1,
                   "unique_clicks": 3300,
                   "updated_at": "2026-01-01T12:00:00.000Z",
@@ -2116,6 +2135,7 @@ import WhopSDK
         )
         let expectedResponse = AdCampaign(
             account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
                 logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 route: "shine-time-auto-detailing",
@@ -2129,14 +2149,14 @@ import WhopSDK
             budgetOptimization: Nullable<AdCampaignBudgetOptimization>.value(AdCampaignBudgetOptimization.adCampaign),
             budgetType: Nullable<AdCampaignBudgetType>.value(AdCampaignBudgetType.daily),
             campaignType: AdCampaignCampaignType.standard,
-            clickThroughRate: 0.025,
+            clickThroughRate: 0.02,
             clicks: 5500,
             completedRegistrationValue: 1650,
             completedRegistrations: 55,
             contactValue: 2640,
             contacts: 88,
             costPerAddedToCart: Nullable<Double>.value(8),
-            costPerClick: 0.24,
+            costPerClick: 0.3,
             costPerCompletedRegistration: Nullable<Double>.value(24),
             costPerContact: Nullable<Double>.value(15),
             costPerLead: Nullable<Double>.value(10),
@@ -2197,7 +2217,7 @@ import WhopSDK
             submittedApplications: 11,
             targetCostPerResult: Nullable<Double>.value(1.1),
             targetResultEvent: Nullable<String>.value("target_result_event"),
-            title: "Ceramic coating — Austin leads",
+            title: "Spring launch",
             uniqueClickThroughRate: Nullable<Double>.value(1.1),
             uniqueClicks: 3300,
             updatedAt: "2026-01-01T12:00:00.000Z",
@@ -2218,6 +2238,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
                     "logo_url": "logo_url",
                     "route": "route",
@@ -2327,6 +2348,7 @@ import WhopSDK
         )
         let expectedResponse = AdCampaign(
             account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
                 logoUrl: Nullable<String>.value("logo_url"),
                 route: "route",
@@ -2446,6 +2468,7 @@ import WhopSDK
                   "data": [
                     {
                       "account": {
+                        "banner_image_url": null,
                         "id": "biz_xxxxxxxxxxxxxx",
                         "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                         "route": "shine-time-auto-detailing",
@@ -2459,14 +2482,14 @@ import WhopSDK
                       "budget_optimization": "ad_campaign",
                       "budget_type": "daily",
                       "campaign_type": "standard",
-                      "click_through_rate": 0.025,
+                      "click_through_rate": 0.02,
                       "clicks": 5500,
                       "completed_registration_value": 1650,
                       "completed_registrations": 55,
                       "contact_value": 2640,
                       "contacts": 88,
                       "cost_per_added_to_cart": 8,
-                      "cost_per_click": 0.24,
+                      "cost_per_click": 0.3,
                       "cost_per_completed_registration": 24,
                       "cost_per_contact": 15,
                       "cost_per_lead": 10,
@@ -2527,7 +2550,7 @@ import WhopSDK
                       "submitted_applications": 11,
                       "target_cost_per_result": 1.1,
                       "target_result_event": "target_result_event",
-                      "title": "Ceramic coating — Austin leads",
+                      "title": "Spring launch",
                       "unique_click_through_rate": 1.1,
                       "unique_clicks": 3300,
                       "updated_at": "2026-01-01T12:00:00.000Z",
@@ -2548,6 +2571,7 @@ import WhopSDK
             data: [
                 AdCampaign(
                     account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                        bannerImageUrl: .null,
                         id: "biz_xxxxxxxxxxxxxx",
                         logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                         route: "shine-time-auto-detailing",
@@ -2561,14 +2585,14 @@ import WhopSDK
                     budgetOptimization: Nullable<AdCampaignBudgetOptimization>.value(AdCampaignBudgetOptimization.adCampaign),
                     budgetType: Nullable<AdCampaignBudgetType>.value(AdCampaignBudgetType.daily),
                     campaignType: AdCampaignCampaignType.standard,
-                    clickThroughRate: 0.025,
+                    clickThroughRate: 0.02,
                     clicks: 5500,
                     completedRegistrationValue: 1650,
                     completedRegistrations: 55,
                     contactValue: 2640,
                     contacts: 88,
                     costPerAddedToCart: Nullable<Double>.value(8),
-                    costPerClick: 0.24,
+                    costPerClick: 0.3,
                     costPerCompletedRegistration: Nullable<Double>.value(24),
                     costPerContact: Nullable<Double>.value(15),
                     costPerLead: Nullable<Double>.value(10),
@@ -2629,7 +2653,7 @@ import WhopSDK
                     submittedApplications: 11,
                     targetCostPerResult: Nullable<Double>.value(1.1),
                     targetResultEvent: Nullable<String>.value("target_result_event"),
-                    title: "Ceramic coating — Austin leads",
+                    title: "Spring launch",
                     uniqueClickThroughRate: Nullable<Double>.value(1.1),
                     uniqueClicks: 3300,
                     updatedAt: "2026-01-01T12:00:00.000Z",
@@ -2655,6 +2679,7 @@ import WhopSDK
                   "data": [
                     {
                       "account": {
+                        "banner_image_url": "banner_image_url",
                         "id": "id",
                         "logo_url": "logo_url",
                         "route": "route",
@@ -2756,6 +2781,7 @@ import WhopSDK
                     },
                     {
                       "account": {
+                        "banner_image_url": "banner_image_url",
                         "id": "id",
                         "logo_url": "logo_url",
                         "route": "route",
@@ -2869,6 +2895,7 @@ import WhopSDK
             data: [
                 AdCampaign(
                     account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                        bannerImageUrl: Nullable<String>.value("banner_image_url"),
                         id: "id",
                         logoUrl: Nullable<String>.value("logo_url"),
                         route: "route",
@@ -2974,6 +3001,7 @@ import WhopSDK
                 ),
                 AdCampaign(
                     account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                        bannerImageUrl: Nullable<String>.value("banner_image_url"),
                         id: "id",
                         logoUrl: Nullable<String>.value("logo_url"),
                         route: "route",
@@ -3094,6 +3122,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
                     "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "route": "shine-time-auto-detailing",
@@ -3107,14 +3136,14 @@ import WhopSDK
                   "budget_optimization": "ad_campaign",
                   "budget_type": "daily",
                   "campaign_type": "standard",
-                  "click_through_rate": 0.025,
+                  "click_through_rate": 0.02,
                   "clicks": 5500,
                   "completed_registration_value": 1650,
                   "completed_registrations": 55,
                   "contact_value": 2640,
                   "contacts": 88,
                   "cost_per_added_to_cart": 8,
-                  "cost_per_click": 0.24,
+                  "cost_per_click": 0.3,
                   "cost_per_completed_registration": 24,
                   "cost_per_contact": 15,
                   "cost_per_lead": 10,
@@ -3175,7 +3204,7 @@ import WhopSDK
                   "submitted_applications": 11,
                   "target_cost_per_result": 1.1,
                   "target_result_event": "target_result_event",
-                  "title": "Ceramic coating — Austin leads",
+                  "title": "Spring launch",
                   "unique_click_through_rate": 1.1,
                   "unique_clicks": 3300,
                   "updated_at": "2026-01-01T12:00:00.000Z",
@@ -3192,6 +3221,7 @@ import WhopSDK
         )
         let expectedResponse = AdCampaign(
             account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
                 logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 route: "shine-time-auto-detailing",
@@ -3205,14 +3235,14 @@ import WhopSDK
             budgetOptimization: Nullable<AdCampaignBudgetOptimization>.value(AdCampaignBudgetOptimization.adCampaign),
             budgetType: Nullable<AdCampaignBudgetType>.value(AdCampaignBudgetType.daily),
             campaignType: AdCampaignCampaignType.standard,
-            clickThroughRate: 0.025,
+            clickThroughRate: 0.02,
             clicks: 5500,
             completedRegistrationValue: 1650,
             completedRegistrations: 55,
             contactValue: 2640,
             contacts: 88,
             costPerAddedToCart: Nullable<Double>.value(8),
-            costPerClick: 0.24,
+            costPerClick: 0.3,
             costPerCompletedRegistration: Nullable<Double>.value(24),
             costPerContact: Nullable<Double>.value(15),
             costPerLead: Nullable<Double>.value(10),
@@ -3273,7 +3303,7 @@ import WhopSDK
             submittedApplications: 11,
             targetCostPerResult: Nullable<Double>.value(1.1),
             targetResultEvent: Nullable<String>.value("target_result_event"),
-            title: "Ceramic coating — Austin leads",
+            title: "Spring launch",
             uniqueClickThroughRate: Nullable<Double>.value(1.1),
             uniqueClicks: 3300,
             updatedAt: "2026-01-01T12:00:00.000Z",
@@ -3294,6 +3324,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
                     "logo_url": "logo_url",
                     "route": "route",
@@ -3403,6 +3434,7 @@ import WhopSDK
         )
         let expectedResponse = AdCampaign(
             account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
                 logoUrl: Nullable<String>.value("logo_url"),
                 route: "route",
@@ -3520,6 +3552,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
                     "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "route": "shine-time-auto-detailing",
@@ -3533,14 +3566,14 @@ import WhopSDK
                   "budget_optimization": "ad_campaign",
                   "budget_type": "daily",
                   "campaign_type": "standard",
-                  "click_through_rate": 0.025,
+                  "click_through_rate": 0.02,
                   "clicks": 5500,
                   "completed_registration_value": 1650,
                   "completed_registrations": 55,
                   "contact_value": 2640,
                   "contacts": 88,
                   "cost_per_added_to_cart": 8,
-                  "cost_per_click": 0.24,
+                  "cost_per_click": 0.3,
                   "cost_per_completed_registration": 24,
                   "cost_per_contact": 15,
                   "cost_per_lead": 10,
@@ -3601,7 +3634,7 @@ import WhopSDK
                   "submitted_applications": 11,
                   "target_cost_per_result": 1.1,
                   "target_result_event": "target_result_event",
-                  "title": "Ceramic coating — Austin leads",
+                  "title": "Spring launch",
                   "unique_click_through_rate": 1.1,
                   "unique_clicks": 3300,
                   "updated_at": "2026-01-01T12:00:00.000Z",
@@ -3618,6 +3651,7 @@ import WhopSDK
         )
         let expectedResponse = AdCampaign(
             account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
                 logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 route: "shine-time-auto-detailing",
@@ -3631,14 +3665,14 @@ import WhopSDK
             budgetOptimization: Nullable<AdCampaignBudgetOptimization>.value(AdCampaignBudgetOptimization.adCampaign),
             budgetType: Nullable<AdCampaignBudgetType>.value(AdCampaignBudgetType.daily),
             campaignType: AdCampaignCampaignType.standard,
-            clickThroughRate: 0.025,
+            clickThroughRate: 0.02,
             clicks: 5500,
             completedRegistrationValue: 1650,
             completedRegistrations: 55,
             contactValue: 2640,
             contacts: 88,
             costPerAddedToCart: Nullable<Double>.value(8),
-            costPerClick: 0.24,
+            costPerClick: 0.3,
             costPerCompletedRegistration: Nullable<Double>.value(24),
             costPerContact: Nullable<Double>.value(15),
             costPerLead: Nullable<Double>.value(10),
@@ -3699,7 +3733,7 @@ import WhopSDK
             submittedApplications: 11,
             targetCostPerResult: Nullable<Double>.value(1.1),
             targetResultEvent: Nullable<String>.value("target_result_event"),
-            title: "Ceramic coating — Austin leads",
+            title: "Spring launch",
             uniqueClickThroughRate: Nullable<Double>.value(1.1),
             uniqueClicks: 3300,
             updatedAt: "2026-01-01T12:00:00.000Z",
@@ -3720,6 +3754,7 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
                     "logo_url": "logo_url",
                     "route": "route",
@@ -3829,6 +3864,7 @@ import WhopSDK
         )
         let expectedResponse = AdCampaign(
             account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
                 logoUrl: Nullable<String>.value("logo_url"),
                 route: "route",

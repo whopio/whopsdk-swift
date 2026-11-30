@@ -4,7 +4,7 @@ public struct AccountCompanyFormation: Codable, Hashable, Sendable {
     public let documents: [AccountCompanyFormationDocument]?
     /// Whether the company's EIN has been issued by the IRS. Present once `status` leaves `draft`.
     public let einRegistered: Bool?
-    /// Registered company name including the entity ending, for example `Acme, LLC`. Present once `status` leaves `draft`.
+    /// Registered company name including the entity ending, for example `Shine Time Auto Detailing, LLC`. Present once `status` leaves `draft`.
     public let legalName: Nullable<String>?
     /// IRS forms still awaiting a founder's signature, each with a hosted signing URL. Present once `status` leaves `draft`; empty when nothing needs signing.
     public let signatures: AccountCompanyFormationSignatures?

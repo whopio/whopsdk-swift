@@ -28,6 +28,8 @@ public struct PaymentInputVariant: Codable, Hashable, Sendable {
     public let product: Nullable<PaymentInputVariantProduct>?
     /// Existing product ID belonging to the account, prefixed `prod_`. Mutually exclusive with `product`.
     public let productId: Nullable<String>?
+    /// Where the customer is sent after paying for this variant. Must be a valid URL that is not another Whop checkout link.
+    public let redirectUrl: Nullable<String>?
     /// Recurring price in the variant currency.
     public let renewalPrice: Nullable<Double>?
     /// How many payments a recurring variant collects before it stops billing, from 2 to 115. Only valid for `renewal` variants. `null` bills until the subscription is canceled.
@@ -55,6 +57,7 @@ public struct PaymentInputVariant: Codable, Hashable, Sendable {
         overrideTaxType: Nullable<PaymentInputVariantOverrideTaxType>? = nil,
         product: Nullable<PaymentInputVariantProduct>? = nil,
         productId: Nullable<String>? = nil,
+        redirectUrl: Nullable<String>? = nil,
         renewalPrice: Nullable<Double>? = nil,
         splitPayRequiredPayments: Nullable<Int>? = nil,
         title: Nullable<String>? = nil,
@@ -75,6 +78,7 @@ public struct PaymentInputVariant: Codable, Hashable, Sendable {
         self.overrideTaxType = overrideTaxType
         self.product = product
         self.productId = productId
+        self.redirectUrl = redirectUrl
         self.renewalPrice = renewalPrice
         self.splitPayRequiredPayments = splitPayRequiredPayments
         self.title = title
@@ -98,6 +102,7 @@ public struct PaymentInputVariant: Codable, Hashable, Sendable {
         self.overrideTaxType = try container.decodeNullableIfPresent(PaymentInputVariantOverrideTaxType.self, forKey: .overrideTaxType)
         self.product = try container.decodeNullableIfPresent(PaymentInputVariantProduct.self, forKey: .product)
         self.productId = try container.decodeNullableIfPresent(String.self, forKey: .productId)
+        self.redirectUrl = try container.decodeNullableIfPresent(String.self, forKey: .redirectUrl)
         self.renewalPrice = try container.decodeNullableIfPresent(Double.self, forKey: .renewalPrice)
         self.splitPayRequiredPayments = try container.decodeNullableIfPresent(Int.self, forKey: .splitPayRequiredPayments)
         self.title = try container.decodeNullableIfPresent(String.self, forKey: .title)
@@ -122,6 +127,7 @@ public struct PaymentInputVariant: Codable, Hashable, Sendable {
         try container.encodeNullableIfPresent(self.overrideTaxType, forKey: .overrideTaxType)
         try container.encodeNullableIfPresent(self.product, forKey: .product)
         try container.encodeNullableIfPresent(self.productId, forKey: .productId)
+        try container.encodeNullableIfPresent(self.redirectUrl, forKey: .redirectUrl)
         try container.encodeNullableIfPresent(self.renewalPrice, forKey: .renewalPrice)
         try container.encodeNullableIfPresent(self.splitPayRequiredPayments, forKey: .splitPayRequiredPayments)
         try container.encodeNullableIfPresent(self.title, forKey: .title)
@@ -144,6 +150,7 @@ public struct PaymentInputVariant: Codable, Hashable, Sendable {
         case overrideTaxType = "override_tax_type"
         case product
         case productId = "product_id"
+        case redirectUrl = "redirect_url"
         case renewalPrice = "renewal_price"
         case splitPayRequiredPayments = "split_pay_required_payments"
         case title

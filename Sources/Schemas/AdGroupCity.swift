@@ -1,9 +1,9 @@
 import Foundation
 
 public struct AdGroupCity: Codable, Hashable, Sendable {
-    /// The city's key in the location taxonomy.
+    /// The city's key: its US state or country, then its name, such as `US-TX:Austin`. An older ad group can hold a numeric key, which stays valid.
     public let key: String
-    /// City name, such as `Austin`. Absent when the location taxonomy has none.
+    /// City name, such as `Austin`. Absent when the ad group stores none.
     public let name: String?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]

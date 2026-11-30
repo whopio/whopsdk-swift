@@ -6,6 +6,8 @@ public struct CreateAdsRequestCreativesItem: Codable, Hashable, Sendable {
     public let format: CreateAdsRequestCreativesItemFormat?
     /// Uploaded file ID, prefixed `file_`.
     public let id: String?
+    /// The uploaded file to cut this format out of, prefixed `file_`. Whop cuts the `crop` window out of it, in that file's pixels, and makes the slot's file. Omit it to use `id` as uploaded.
+    public let sourceId: String?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -13,11 +15,13 @@ public struct CreateAdsRequestCreativesItem: Codable, Hashable, Sendable {
         crop: CreateAdsRequestCreativesItemCrop? = nil,
         format: CreateAdsRequestCreativesItemFormat? = nil,
         id: String? = nil,
+        sourceId: String? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.crop = crop
         self.format = format
         self.id = id
+        self.sourceId = sourceId
         self.additionalProperties = additionalProperties
     }
 
@@ -26,6 +30,7 @@ public struct CreateAdsRequestCreativesItem: Codable, Hashable, Sendable {
         self.crop = try container.decodeIfPresent(CreateAdsRequestCreativesItemCrop.self, forKey: .crop)
         self.format = try container.decodeIfPresent(CreateAdsRequestCreativesItemFormat.self, forKey: .format)
         self.id = try container.decodeIfPresent(String.self, forKey: .id)
+        self.sourceId = try container.decodeIfPresent(String.self, forKey: .sourceId)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -35,6 +40,7 @@ public struct CreateAdsRequestCreativesItem: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.crop, forKey: .crop)
         try container.encodeIfPresent(self.format, forKey: .format)
         try container.encodeIfPresent(self.id, forKey: .id)
+        try container.encodeIfPresent(self.sourceId, forKey: .sourceId)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -42,5 +48,6 @@ public struct CreateAdsRequestCreativesItem: Codable, Hashable, Sendable {
         case crop
         case format
         case id
+        case sourceId = "source_id"
     }
 }

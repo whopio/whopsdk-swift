@@ -42,7 +42,7 @@ public struct Variant: Codable, Hashable, Sendable {
     public let image: Nullable<[String: JSONValue]>
     /// Initial purchase price, in `currency`.
     public let initialPrice: Double
-    /// Total charged at checkout for one unit, before promo codes and tax: `initial_price` plus the first `renewal_price` for recurring variants, or `initial_price` alone while a free trial applies. The trial does not apply when the viewing user has already used one for this variant. Stated in `currency`.
+    /// Total charged at checkout for one unit, before promo codes and tax. For recurring variants it is `initial_price` plus the first `renewal_price`. It is `initial_price` alone while a free trial applies or the `subscription_starts_at` metadata key is in the future. The trial does not apply when the viewing user has already used one for this variant. Stated in `currency`.
     public let initialPriceDue: Money
     /// Private notes not shown to customers. `null` unless the actor has the `plan:basic:read` scope on the variant's account.
     public let internalNotes: Nullable<String>
@@ -50,7 +50,7 @@ public struct Variant: Codable, Hashable, Sendable {
     public let invoice: Nullable<[String: JSONValue]>
     /// Active memberships through this variant. `null` unless the actor has the `plan:basic:read` scope on the variant's account.
     public let memberCount: Nullable<Double>
-    /// Custom key-value pairs stored on the variant. Included in webhook payloads for payment and membership events. Maximum 50 keys, 100 characters per key, 500 characters per value. The reserved keys `custom_cta` and `custom_cta_url`, when set, override the product's checkout call to action for this variant.
+    /// Custom key-value pairs stored on the variant. Included in webhook payloads for payment and membership events. Maximum 50 keys, 100 characters per key, 500 characters per value. The reserved keys `custom_cta` and `custom_cta_url`, when set, override the product's checkout call to action for this variant. The reserved key `subscription_starts_at` takes an ISO 8601 timestamp on a recurring variant. Until then, checkout saves the payment method without charging it. The membership is `scheduled` with no access until the first charge runs at that time.
     public let metadata: Nullable<[String: JSONValue]>
     /// Whether a cancellation discount is offered. `null` unless the actor has the `plan:basic:read` scope on the variant's account.
     public let offerCancelDiscount: Nullable<Bool>
@@ -60,6 +60,8 @@ public struct Variant: Codable, Hashable, Sendable {
     public let product: Nullable<[String: JSONValue]>
     /// URL where customers can purchase this variant directly.
     public let purchaseUrl: String
+    /// Where the customer is sent after paying for this variant. `null` when none is set, or unless the actor has the `plan:basic:read` scope on the variant's account.
+    public let redirectUrl: Nullable<String>
     /// Sales method for this variant.
     public let releaseMethod: VariantReleaseMethod
     /// Recurring price charged every billing period, in `currency`.
@@ -84,6 +86,8 @@ public struct Variant: Codable, Hashable, Sendable {
     public let trialPeriodDays: Nullable<Double>
     /// Whether the variant has unlimited stock. When `true`, the `stock` field is ignored; waitlist variants always report `true`.
     public let unlimitedStock: Bool
+    /// Number of issued invoices for this variant that are not paid or void. While it is above `0`, you can't change the variant's prices, billing period, trial, number of payments, currency or billing type. `null` unless the actor has the `plan:basic:read` scope on the variant's account.
+    public let unpaidInvoiceCount: Nullable<Int>
     /// When the variant was last updated, as an ISO 8601 timestamp.
     public let updatedAt: String
     /// Controls where this variant can be seen. When `hidden`, the variant is reachable only by its direct link.
@@ -122,6 +126,7 @@ public struct Variant: Codable, Hashable, Sendable {
         paymentMethodConfiguration: Nullable<[String: JSONValue]>,
         product: Nullable<[String: JSONValue]>,
         purchaseUrl: String,
+        redirectUrl: Nullable<String>,
         releaseMethod: VariantReleaseMethod,
         renewalPrice: Double,
         sku: Nullable<String>,
@@ -134,6 +139,7 @@ public struct Variant: Codable, Hashable, Sendable {
         title: Nullable<String>,
         trialPeriodDays: Nullable<Double>,
         unlimitedStock: Bool,
+        unpaidInvoiceCount: Nullable<Int>,
         updatedAt: String,
         visibility: VariantVisibility,
         additionalProperties: [String: JSONValue] = .init()
@@ -168,6 +174,7 @@ public struct Variant: Codable, Hashable, Sendable {
         self.paymentMethodConfiguration = paymentMethodConfiguration
         self.product = product
         self.purchaseUrl = purchaseUrl
+        self.redirectUrl = redirectUrl
         self.releaseMethod = releaseMethod
         self.renewalPrice = renewalPrice
         self.sku = sku
@@ -180,6 +187,7 @@ public struct Variant: Codable, Hashable, Sendable {
         self.title = title
         self.trialPeriodDays = trialPeriodDays
         self.unlimitedStock = unlimitedStock
+        self.unpaidInvoiceCount = unpaidInvoiceCount
         self.updatedAt = updatedAt
         self.visibility = visibility
         self.additionalProperties = additionalProperties
@@ -217,6 +225,7 @@ public struct Variant: Codable, Hashable, Sendable {
         self.paymentMethodConfiguration = try container.decode(Nullable<[String: JSONValue]>.self, forKey: .paymentMethodConfiguration)
         self.product = try container.decode(Nullable<[String: JSONValue]>.self, forKey: .product)
         self.purchaseUrl = try container.decode(String.self, forKey: .purchaseUrl)
+        self.redirectUrl = try container.decode(Nullable<String>.self, forKey: .redirectUrl)
         self.releaseMethod = try container.decode(VariantReleaseMethod.self, forKey: .releaseMethod)
         self.renewalPrice = try container.decode(Double.self, forKey: .renewalPrice)
         self.sku = try container.decode(Nullable<String>.self, forKey: .sku)
@@ -229,6 +238,7 @@ public struct Variant: Codable, Hashable, Sendable {
         self.title = try container.decode(Nullable<String>.self, forKey: .title)
         self.trialPeriodDays = try container.decode(Nullable<Double>.self, forKey: .trialPeriodDays)
         self.unlimitedStock = try container.decode(Bool.self, forKey: .unlimitedStock)
+        self.unpaidInvoiceCount = try container.decode(Nullable<Int>.self, forKey: .unpaidInvoiceCount)
         self.updatedAt = try container.decode(String.self, forKey: .updatedAt)
         self.visibility = try container.decode(VariantVisibility.self, forKey: .visibility)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -267,6 +277,7 @@ public struct Variant: Codable, Hashable, Sendable {
         try container.encode(self.paymentMethodConfiguration, forKey: .paymentMethodConfiguration)
         try container.encode(self.product, forKey: .product)
         try container.encode(self.purchaseUrl, forKey: .purchaseUrl)
+        try container.encode(self.redirectUrl, forKey: .redirectUrl)
         try container.encode(self.releaseMethod, forKey: .releaseMethod)
         try container.encode(self.renewalPrice, forKey: .renewalPrice)
         try container.encode(self.sku, forKey: .sku)
@@ -279,6 +290,7 @@ public struct Variant: Codable, Hashable, Sendable {
         try container.encode(self.title, forKey: .title)
         try container.encode(self.trialPeriodDays, forKey: .trialPeriodDays)
         try container.encode(self.unlimitedStock, forKey: .unlimitedStock)
+        try container.encode(self.unpaidInvoiceCount, forKey: .unpaidInvoiceCount)
         try container.encode(self.updatedAt, forKey: .updatedAt)
         try container.encode(self.visibility, forKey: .visibility)
     }
@@ -315,6 +327,7 @@ public struct Variant: Codable, Hashable, Sendable {
         case paymentMethodConfiguration = "payment_method_configuration"
         case product
         case purchaseUrl = "purchase_url"
+        case redirectUrl = "redirect_url"
         case releaseMethod = "release_method"
         case renewalPrice = "renewal_price"
         case sku
@@ -327,6 +340,7 @@ public struct Variant: Codable, Hashable, Sendable {
         case title
         case trialPeriodDays = "trial_period_days"
         case unlimitedStock = "unlimited_stock"
+        case unpaidInvoiceCount = "unpaid_invoice_count"
         case updatedAt = "updated_at"
         case visibility
     }

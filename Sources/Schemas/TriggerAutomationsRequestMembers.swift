@@ -4,7 +4,7 @@ import Foundation
 public enum TriggerAutomationsRequestMembers: Codable, Hashable, Sendable {
     /// Member IDs, prefixed `mber_`.
     case stringArray([String])
-    /// Filters with the names and meaning of `GET /members` query parameters: `access_level`, `status`, `most_recent_actions`, `membership_status`, `product_ids`, `variant_ids`, `promo_code_ids`, `user_ids`, `query`, `created_before`, and `created_after`.
+    /// Filters with the names and meaning of `GET /members` query parameters: `access_level`, `status`, `most_recent_actions`, `membership_status`, `product_ids`, `variant_ids`, `promo_code_ids`, `user_ids`, `query`, `metadata`, `created_before`, and `created_after`.
     case stringToJsonValueDictionary([String: JSONValue])
 
     public init(from decoder: Decoder) throws {

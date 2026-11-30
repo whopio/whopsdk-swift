@@ -105,14 +105,16 @@ public final class NotificationsClient: Sendable {
     ///
     /// - Parameter experienceIds: Only return badges for these experiences (`exp_` tags).
     /// - Parameter lastFetchedAt: The client's last fetched-at ISO 8601 timestamp, used to partially refresh badges after a websocket message.
+    /// - Parameter unread: Only return badges for experiences with unread notifications.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func badges(experienceIds: [String]? = nil, lastFetchedAt: String? = nil, requestOptions: RequestOptions? = nil) async throws -> BadgesNotificationsResponse {
+    public func badges(experienceIds: [String]? = nil, lastFetchedAt: String? = nil, unread: Bool? = nil, requestOptions: RequestOptions? = nil) async throws -> BadgesNotificationsResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/notifications/badges",
             queryParams: [
                 "experience_ids": experienceIds.map { .stringArray($0) }, 
-                "last_fetched_at": lastFetchedAt.map { .string($0) }
+                "last_fetched_at": lastFetchedAt.map { .string($0) }, 
+                "unread": unread.map { .bool($0) }
             ],
             requestOptions: requestOptions,
             responseType: BadgesNotificationsResponse.self

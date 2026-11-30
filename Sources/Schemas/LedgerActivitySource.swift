@@ -1,14 +1,18 @@
 import Foundation
 
-/// Source of this ledger activity. Platform markup fees use object platform_fee and the ledger activity ID.
+/// Source of this ledger activity. Platform markup fees use object platform_fee and the ledger activity ID. Treasury pay-ins use object `crypto_offramp` and an ID prefixed `cofr_`. With `include_resource=false`, a treasury pay-in's source and a deposit's `bank_deposit_id` can be null.
 public struct LedgerActivitySource: Codable, Hashable, Sendable {
-    /// Payout amount as a decimal number in the destination currency (payout sources only; requires payout:withdrawal:read).
+    /// ID of the account that runs the ad campaign (ad_campaign sources only).
+    public let accountId: Nullable<String>?
+    /// Payout amount as a decimal number in the destination currency. Present only on `withdrawal` sources. Requires `payout:withdrawal:read`.
     public let amountFloat: Nullable<Double>?
+    /// ID of the bank deposit that this on-chain deposit delivered, prefixed `vbt_`. Present only on onchain_transaction sources for bank deposits.
+    public let bankDepositId: String?
     /// Card brand used by the payment source.
     public let cardBrand: Nullable<String>?
     /// Chain the deposit landed on, for example plasma (onchain_transaction sources only).
     public let chain: Nullable<String>?
-    /// The airdrop's claim URL. Null unless the caller can manage claim links on the funding company or withdraw from the funding personal balance.
+    /// The airdrop's claim URL. Null unless the caller can manage claim links on the funding account or withdraw from the funding personal balance.
     public let claimUrl: Nullable<String>?
     /// Payout creation time as an ISO 8601 timestamp (payout sources only; requires payout:withdrawal:read).
     public let createdAt: Nullable<Date>?
@@ -52,19 +56,23 @@ public struct LedgerActivitySource: Codable, Hashable, Sendable {
     public let senderAddress: Nullable<String>?
     /// Lifecycle status. On payout sources this is the payout status (requires payout:withdrawal:read); on airdrop_link sources it is the claim-link status (ungated); on payment and top-up sources it is the friendly payment status such as succeeded/pending/failed (ungated); on bank_deposit sources it is succeeded, reversal_in_progress or reversed (ungated).
     public let status: Nullable<String>?
+    /// Name of the ad campaign the spend, payout, or funding belongs to (ad_campaign sources only).
+    public let title: Nullable<String>?
     /// Amount received in to_currency as a decimal string (swap sources only).
     public let toAmount: Nullable<String>?
     /// Lowercase currency code converted to (swap sources only).
     public let toCurrency: Nullable<String>?
     /// Bank trace reference for the withdrawal. Requires payout:withdrawal:read.
     public let traceCode: Nullable<String>?
-    /// On-chain transaction hash (onchain_transaction and swap sources only).
+    /// On-chain transaction hash (onchain_transaction, swap, and crypto_offramp sources only). On crypto_offramp sources, this is the wallet send that funded the pay-in.
     public let txHash: Nullable<String>?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
     public init(
+        accountId: Nullable<String>? = nil,
         amountFloat: Nullable<Double>? = nil,
+        bankDepositId: String? = nil,
         cardBrand: Nullable<String>? = nil,
         chain: Nullable<String>? = nil,
         claimUrl: Nullable<String>? = nil,
@@ -90,13 +98,16 @@ public struct LedgerActivitySource: Codable, Hashable, Sendable {
         riskReviewHold: Nullable<Bool>? = nil,
         senderAddress: Nullable<String>? = nil,
         status: Nullable<String>? = nil,
+        title: Nullable<String>? = nil,
         toAmount: Nullable<String>? = nil,
         toCurrency: Nullable<String>? = nil,
         traceCode: Nullable<String>? = nil,
         txHash: Nullable<String>? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
+        self.accountId = accountId
         self.amountFloat = amountFloat
+        self.bankDepositId = bankDepositId
         self.cardBrand = cardBrand
         self.chain = chain
         self.claimUrl = claimUrl
@@ -122,6 +133,7 @@ public struct LedgerActivitySource: Codable, Hashable, Sendable {
         self.riskReviewHold = riskReviewHold
         self.senderAddress = senderAddress
         self.status = status
+        self.title = title
         self.toAmount = toAmount
         self.toCurrency = toCurrency
         self.traceCode = traceCode
@@ -131,7 +143,9 @@ public struct LedgerActivitySource: Codable, Hashable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.accountId = try container.decodeNullableIfPresent(String.self, forKey: .accountId)
         self.amountFloat = try container.decodeNullableIfPresent(Double.self, forKey: .amountFloat)
+        self.bankDepositId = try container.decodeIfPresent(String.self, forKey: .bankDepositId)
         self.cardBrand = try container.decodeNullableIfPresent(String.self, forKey: .cardBrand)
         self.chain = try container.decodeNullableIfPresent(String.self, forKey: .chain)
         self.claimUrl = try container.decodeNullableIfPresent(String.self, forKey: .claimUrl)
@@ -157,6 +171,7 @@ public struct LedgerActivitySource: Codable, Hashable, Sendable {
         self.riskReviewHold = try container.decodeNullableIfPresent(Bool.self, forKey: .riskReviewHold)
         self.senderAddress = try container.decodeNullableIfPresent(String.self, forKey: .senderAddress)
         self.status = try container.decodeNullableIfPresent(String.self, forKey: .status)
+        self.title = try container.decodeNullableIfPresent(String.self, forKey: .title)
         self.toAmount = try container.decodeNullableIfPresent(String.self, forKey: .toAmount)
         self.toCurrency = try container.decodeNullableIfPresent(String.self, forKey: .toCurrency)
         self.traceCode = try container.decodeNullableIfPresent(String.self, forKey: .traceCode)
@@ -167,7 +182,9 @@ public struct LedgerActivitySource: Codable, Hashable, Sendable {
     public func encode(to encoder: Encoder) throws -> Void {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
+        try container.encodeNullableIfPresent(self.accountId, forKey: .accountId)
         try container.encodeNullableIfPresent(self.amountFloat, forKey: .amountFloat)
+        try container.encodeIfPresent(self.bankDepositId, forKey: .bankDepositId)
         try container.encodeNullableIfPresent(self.cardBrand, forKey: .cardBrand)
         try container.encodeNullableIfPresent(self.chain, forKey: .chain)
         try container.encodeNullableIfPresent(self.claimUrl, forKey: .claimUrl)
@@ -193,6 +210,7 @@ public struct LedgerActivitySource: Codable, Hashable, Sendable {
         try container.encodeNullableIfPresent(self.riskReviewHold, forKey: .riskReviewHold)
         try container.encodeNullableIfPresent(self.senderAddress, forKey: .senderAddress)
         try container.encodeNullableIfPresent(self.status, forKey: .status)
+        try container.encodeNullableIfPresent(self.title, forKey: .title)
         try container.encodeNullableIfPresent(self.toAmount, forKey: .toAmount)
         try container.encodeNullableIfPresent(self.toCurrency, forKey: .toCurrency)
         try container.encodeNullableIfPresent(self.traceCode, forKey: .traceCode)
@@ -201,7 +219,9 @@ public struct LedgerActivitySource: Codable, Hashable, Sendable {
 
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
+        case accountId = "account_id"
         case amountFloat = "amount_float"
+        case bankDepositId = "bank_deposit_id"
         case cardBrand = "card_brand"
         case chain
         case claimUrl = "claim_url"
@@ -227,6 +247,7 @@ public struct LedgerActivitySource: Codable, Hashable, Sendable {
         case riskReviewHold = "risk_review_hold"
         case senderAddress = "sender_address"
         case status
+        case title
         case toAmount = "to_amount"
         case toCurrency = "to_currency"
         case traceCode = "trace_code"

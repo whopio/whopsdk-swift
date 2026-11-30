@@ -10,7 +10,7 @@ public struct ListMethodsResponseDataItemQuote: Codable, Hashable, Sendable {
     public let exchangeRate: Float
     /// Instant-delivery estimate. Null if the method does not support instant delivery, instant delivery is unavailable for the account, or the amount does not cover the fee.
     public let instant: Nullable<ListMethodsResponseDataItemQuoteInstant>
-    /// Why instant delivery is unavailable for this method. `minimum_crypto_sales_not_met` means the account has not reached the total sales required for instant cryptocurrency payouts. `null` when this restriction does not apply.
+    /// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
     public let instantUnavailableReason: Nullable<ListMethodsResponseDataItemQuoteInstantUnavailableReason>
     /// Maximum payout amount for this method, in the payout currency.
     public let maxLimit: Nullable<Float>

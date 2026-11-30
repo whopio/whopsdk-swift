@@ -6,7 +6,7 @@ public struct UpdateVerificationsRequestBodyPersonalAddress: Codable, Hashable, 
     public let businessName: String?
     /// Entity type for sole proprietors, such as `single_member_llc`. Supported values vary by country of incorporation — see [Business structures](/developer/verification/business-structures).
     public let businessStructure: String?
-    /// The business ID number of the company, as appropriate for the company's country. Examples are an Employer Identification Number (EIN) in the US, a Business Number in Canada, or a Company Number in the UK.
+    /// The business ID number, as appropriate for the business's country. Examples are an Employer Identification Number (EIN) in the US, a Business Number in Canada, or a Company Number in the UK.
     public let businessTaxIdentificationNumber: String?
     /// Two-letter ISO 3166-1 country code, for example `US`, `DE`, or `GB`.
     public let country: String?
@@ -16,6 +16,8 @@ public struct UpdateVerificationsRequestBodyPersonalAddress: Codable, Hashable, 
     public let lastName: String?
     /// Personal address for the individual.
     public let personalAddress: UpdateVerificationsRequestBodyPersonalAddressPersonalAddress?
+    /// Phone number of the person, with country code.
+    public let phone: String?
     /// Answers to items in `requested_information`. Each entry pairs the item `id` with one answer payload matching its `type`.
     public let requestedInformation: [UpdateVerificationsRequestBodyPersonalAddressRequestedInformationItem]?
     /// The government-issued ID number of the person being verified — the individual for a KYC verification, or the business representative for a KYB verification — as appropriate for their country. Examples are a Social Security Number (SSN) in the US, or a Social Insurance Number in Canada.
@@ -32,6 +34,7 @@ public struct UpdateVerificationsRequestBodyPersonalAddress: Codable, Hashable, 
         firstName: String? = nil,
         lastName: String? = nil,
         personalAddress: UpdateVerificationsRequestBodyPersonalAddressPersonalAddress? = nil,
+        phone: String? = nil,
         requestedInformation: [UpdateVerificationsRequestBodyPersonalAddressRequestedInformationItem]? = nil,
         taxIdentificationNumber: String? = nil,
         additionalProperties: [String: JSONValue] = .init()
@@ -44,6 +47,7 @@ public struct UpdateVerificationsRequestBodyPersonalAddress: Codable, Hashable, 
         self.firstName = firstName
         self.lastName = lastName
         self.personalAddress = personalAddress
+        self.phone = phone
         self.requestedInformation = requestedInformation
         self.taxIdentificationNumber = taxIdentificationNumber
         self.additionalProperties = additionalProperties
@@ -59,6 +63,7 @@ public struct UpdateVerificationsRequestBodyPersonalAddress: Codable, Hashable, 
         self.firstName = try container.decodeIfPresent(String.self, forKey: .firstName)
         self.lastName = try container.decodeIfPresent(String.self, forKey: .lastName)
         self.personalAddress = try container.decodeIfPresent(UpdateVerificationsRequestBodyPersonalAddressPersonalAddress.self, forKey: .personalAddress)
+        self.phone = try container.decodeIfPresent(String.self, forKey: .phone)
         self.requestedInformation = try container.decodeIfPresent([UpdateVerificationsRequestBodyPersonalAddressRequestedInformationItem].self, forKey: .requestedInformation)
         self.taxIdentificationNumber = try container.decodeIfPresent(String.self, forKey: .taxIdentificationNumber)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -75,6 +80,7 @@ public struct UpdateVerificationsRequestBodyPersonalAddress: Codable, Hashable, 
         try container.encodeIfPresent(self.firstName, forKey: .firstName)
         try container.encodeIfPresent(self.lastName, forKey: .lastName)
         try container.encodeIfPresent(self.personalAddress, forKey: .personalAddress)
+        try container.encodeIfPresent(self.phone, forKey: .phone)
         try container.encodeIfPresent(self.requestedInformation, forKey: .requestedInformation)
         try container.encodeIfPresent(self.taxIdentificationNumber, forKey: .taxIdentificationNumber)
     }
@@ -89,6 +95,7 @@ public struct UpdateVerificationsRequestBodyPersonalAddress: Codable, Hashable, 
         case firstName = "first_name"
         case lastName = "last_name"
         case personalAddress = "personal_address"
+        case phone
         case requestedInformation = "requested_information"
         case taxIdentificationNumber = "tax_identification_number"
     }

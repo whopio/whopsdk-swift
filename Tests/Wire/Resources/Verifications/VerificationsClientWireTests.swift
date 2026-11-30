@@ -30,15 +30,20 @@ import WhopSDK
                       "email": "marcus@shinetime.example",
                       "first_name": "Marcus",
                       "id": "idpf_xxxxxxxxxxxx",
+                      "identity_document": {
+                        "country": "US",
+                        "status": "pending",
+                        "type": "id_card"
+                      },
                       "incorporation_date": "2021-03-15",
                       "kind": "individual",
                       "last_name": "Webb",
                       "owners": [
                         {
                           "date_of_birth": "1985-06-01",
-                          "first_name": "Riley",
+                          "first_name": "Marcus",
                           "id": "own_xxxxxxxxxxxxxx",
-                          "last_name": "Owner",
+                          "last_name": "Webb",
                           "ownership_percentage": 60,
                           "rejected_checks": [
                             "details"
@@ -52,6 +57,7 @@ import WhopSDK
                           "roles": [
                             "ubo"
                           ],
+                          "session_url": null,
                           "status": "not_started"
                         }
                       ],
@@ -92,6 +98,7 @@ import WhopSDK
                                 }
                               ],
                               "object": "file",
+                              "optimized_url": null,
                               "removed_by_moderation": false,
                               "size": 9670,
                               "upload_headers": {
@@ -114,6 +121,10 @@ import WhopSDK
                           "rejection_reason": "Document image was too blurry to read."
                         }
                       ],
+                      "selfie": {
+                        "capture": "upload",
+                        "status": "pending"
+                      },
                       "session_url": "https://sumsub.com/session/abc",
                       "status": "not_started",
                       "updated_at": "2026-06-02T12:00:00.000Z"
@@ -156,15 +167,20 @@ import WhopSDK
                     email: Optional(Nullable<String>.value("marcus@shinetime.example")),
                     firstName: Optional(Nullable<String>.value("Marcus")),
                     id: Optional("idpf_xxxxxxxxxxxx"),
+                    identityDocument: Optional(Nullable<ListVerificationsResponseDataItemIdentityDocument>.value(ListVerificationsResponseDataItemIdentityDocument(
+                        country: Nullable<String>.value("US"),
+                        status: ListVerificationsResponseDataItemIdentityDocumentStatus.pending,
+                        type: ListVerificationsResponseDataItemIdentityDocumentType.idCard
+                    ))),
                     incorporationDate: Optional(Nullable<String>.value("2021-03-15")),
                     kind: Optional(ListVerificationsResponseDataItemKind.individual),
                     lastName: Optional(Nullable<String>.value("Webb")),
                     owners: [
                         ListVerificationsResponseDataItemOwnersItem(
                             dateOfBirth: Nullable<String>.value("1985-06-01"),
-                            firstName: Nullable<String>.value("Riley"),
+                            firstName: Nullable<String>.value("Marcus"),
                             id: "own_xxxxxxxxxxxxxx",
-                            lastName: Nullable<String>.value("Owner"),
+                            lastName: Nullable<String>.value("Webb"),
                             ownershipPercentage: Nullable<Double>.value(60),
                             rejectedChecks: [
                                 ListVerificationsResponseDataItemOwnersItemRejectedChecksItem.details
@@ -178,6 +194,7 @@ import WhopSDK
                             roles: [
                                 ListVerificationsResponseDataItemOwnersItemRolesItem.ubo
                             ],
+                            sessionUrl: .null,
                             status: ListVerificationsResponseDataItemOwnersItemStatus.notStarted
                         )
                     ],
@@ -218,6 +235,7 @@ import WhopSDK
                                         )
                                     ])),
                                     object: "file",
+                                    optimizedUrl: .null,
                                     removedByModeration: false,
                                     size: Nullable<Int>.value(9670),
                                     uploadHeaders: Optional([
@@ -240,6 +258,10 @@ import WhopSDK
                             rejectionReason: Optional(Nullable<String>.value("Document image was too blurry to read."))
                         )
                     ]),
+                    selfie: Optional(Nullable<ListVerificationsResponseDataItemSelfie>.value(ListVerificationsResponseDataItemSelfie(
+                        capture: ListVerificationsResponseDataItemSelfieCapture.upload,
+                        status: ListVerificationsResponseDataItemSelfieStatus.pending
+                    ))),
                     sessionUrl: Optional(Nullable<String>.value("https://sumsub.com/session/abc")),
                     status: Optional(ListVerificationsResponseDataItemStatus.notStarted),
                     updatedAt: Optional("2026-06-02T12:00:00.000Z")
@@ -284,6 +306,11 @@ import WhopSDK
                       "email": "email",
                       "first_name": "first_name",
                       "id": "id",
+                      "identity_document": {
+                        "country": "country",
+                        "status": "pending",
+                        "type": "id_card"
+                      },
                       "incorporation_date": "incorporation_date",
                       "kind": "individual",
                       "last_name": "last_name",
@@ -314,6 +341,7 @@ import WhopSDK
                             "ubo",
                             "ubo"
                           ],
+                          "session_url": "session_url",
                           "status": "not_started"
                         },
                         {
@@ -342,6 +370,7 @@ import WhopSDK
                             "ubo",
                             "ubo"
                           ],
+                          "session_url": "session_url",
                           "status": "not_started"
                         }
                       ],
@@ -391,6 +420,7 @@ import WhopSDK
                               "multipart_upload_id": null,
                               "multipart_upload_urls": null,
                               "object": "object",
+                              "optimized_url": "optimized_url",
                               "removed_by_moderation": true,
                               "size": 1,
                               "upload_headers": {},
@@ -413,6 +443,7 @@ import WhopSDK
                               "multipart_upload_id": null,
                               "multipart_upload_urls": null,
                               "object": "object",
+                              "optimized_url": "optimized_url",
                               "removed_by_moderation": true,
                               "size": 1,
                               "upload_headers": {},
@@ -474,6 +505,7 @@ import WhopSDK
                               "multipart_upload_id": null,
                               "multipart_upload_urls": null,
                               "object": "object",
+                              "optimized_url": "optimized_url",
                               "removed_by_moderation": true,
                               "size": 1,
                               "upload_headers": {},
@@ -496,6 +528,7 @@ import WhopSDK
                               "multipart_upload_id": null,
                               "multipart_upload_urls": null,
                               "object": "object",
+                              "optimized_url": "optimized_url",
                               "removed_by_moderation": true,
                               "size": 1,
                               "upload_headers": {},
@@ -528,6 +561,10 @@ import WhopSDK
                           "status": "pending_upload"
                         }
                       ],
+                      "selfie": {
+                        "capture": "upload",
+                        "status": "pending"
+                      },
                       "session_url": "session_url",
                       "status": "not_started",
                       "updated_at": "updated_at"
@@ -553,6 +590,11 @@ import WhopSDK
                       "email": "email",
                       "first_name": "first_name",
                       "id": "id",
+                      "identity_document": {
+                        "country": "country",
+                        "status": "pending",
+                        "type": "id_card"
+                      },
                       "incorporation_date": "incorporation_date",
                       "kind": "individual",
                       "last_name": "last_name",
@@ -583,6 +625,7 @@ import WhopSDK
                             "ubo",
                             "ubo"
                           ],
+                          "session_url": "session_url",
                           "status": "not_started"
                         },
                         {
@@ -611,6 +654,7 @@ import WhopSDK
                             "ubo",
                             "ubo"
                           ],
+                          "session_url": "session_url",
                           "status": "not_started"
                         }
                       ],
@@ -660,6 +704,7 @@ import WhopSDK
                               "multipart_upload_id": null,
                               "multipart_upload_urls": null,
                               "object": "object",
+                              "optimized_url": "optimized_url",
                               "removed_by_moderation": true,
                               "size": 1,
                               "upload_headers": {},
@@ -682,6 +727,7 @@ import WhopSDK
                               "multipart_upload_id": null,
                               "multipart_upload_urls": null,
                               "object": "object",
+                              "optimized_url": "optimized_url",
                               "removed_by_moderation": true,
                               "size": 1,
                               "upload_headers": {},
@@ -743,6 +789,7 @@ import WhopSDK
                               "multipart_upload_id": null,
                               "multipart_upload_urls": null,
                               "object": "object",
+                              "optimized_url": "optimized_url",
                               "removed_by_moderation": true,
                               "size": 1,
                               "upload_headers": {},
@@ -765,6 +812,7 @@ import WhopSDK
                               "multipart_upload_id": null,
                               "multipart_upload_urls": null,
                               "object": "object",
+                              "optimized_url": "optimized_url",
                               "removed_by_moderation": true,
                               "size": 1,
                               "upload_headers": {},
@@ -797,6 +845,10 @@ import WhopSDK
                           "status": "pending_upload"
                         }
                       ],
+                      "selfie": {
+                        "capture": "upload",
+                        "status": "pending"
+                      },
                       "session_url": "session_url",
                       "status": "not_started",
                       "updated_at": "updated_at"
@@ -840,6 +892,11 @@ import WhopSDK
                     email: Optional(Nullable<String>.value("email")),
                     firstName: Optional(Nullable<String>.value("first_name")),
                     id: Optional("id"),
+                    identityDocument: Optional(Nullable<ListVerificationsResponseDataItemIdentityDocument>.value(ListVerificationsResponseDataItemIdentityDocument(
+                        country: Nullable<String>.value("country"),
+                        status: ListVerificationsResponseDataItemIdentityDocumentStatus.pending,
+                        type: ListVerificationsResponseDataItemIdentityDocumentType.idCard
+                    ))),
                     incorporationDate: Optional(Nullable<String>.value("incorporation_date")),
                     kind: Optional(ListVerificationsResponseDataItemKind.individual),
                     lastName: Optional(Nullable<String>.value("last_name")),
@@ -870,6 +927,7 @@ import WhopSDK
                                 ListVerificationsResponseDataItemOwnersItemRolesItem.ubo,
                                 ListVerificationsResponseDataItemOwnersItemRolesItem.ubo
                             ],
+                            sessionUrl: Nullable<String>.value("session_url"),
                             status: ListVerificationsResponseDataItemOwnersItemStatus.notStarted
                         ),
                         ListVerificationsResponseDataItemOwnersItem(
@@ -898,6 +956,7 @@ import WhopSDK
                                 ListVerificationsResponseDataItemOwnersItemRolesItem.ubo,
                                 ListVerificationsResponseDataItemOwnersItemRolesItem.ubo
                             ],
+                            sessionUrl: Nullable<String>.value("session_url"),
                             status: ListVerificationsResponseDataItemOwnersItemStatus.notStarted
                         )
                     ],
@@ -947,6 +1006,7 @@ import WhopSDK
                                     multipartUploadId: Optional(.null),
                                     multipartUploadUrls: Optional(.null),
                                     object: "object",
+                                    optimizedUrl: Nullable<String>.value("optimized_url"),
                                     removedByModeration: true,
                                     size: Nullable<Int>.value(1),
                                     uploadHeaders: Optional([:]),
@@ -969,6 +1029,7 @@ import WhopSDK
                                     multipartUploadId: Optional(.null),
                                     multipartUploadUrls: Optional(.null),
                                     object: "object",
+                                    optimizedUrl: Nullable<String>.value("optimized_url"),
                                     removedByModeration: true,
                                     size: Nullable<Int>.value(1),
                                     uploadHeaders: Optional([:]),
@@ -1030,6 +1091,7 @@ import WhopSDK
                                     multipartUploadId: Optional(.null),
                                     multipartUploadUrls: Optional(.null),
                                     object: "object",
+                                    optimizedUrl: Nullable<String>.value("optimized_url"),
                                     removedByModeration: true,
                                     size: Nullable<Int>.value(1),
                                     uploadHeaders: Optional([:]),
@@ -1052,6 +1114,7 @@ import WhopSDK
                                     multipartUploadId: Optional(.null),
                                     multipartUploadUrls: Optional(.null),
                                     object: "object",
+                                    optimizedUrl: Nullable<String>.value("optimized_url"),
                                     removedByModeration: true,
                                     size: Nullable<Int>.value(1),
                                     uploadHeaders: Optional([:]),
@@ -1084,6 +1147,10 @@ import WhopSDK
                             status: Optional(ListVerificationsResponseDataItemRequiredDocumentsItemStatus.pendingUpload)
                         )
                     ]),
+                    selfie: Optional(Nullable<ListVerificationsResponseDataItemSelfie>.value(ListVerificationsResponseDataItemSelfie(
+                        capture: ListVerificationsResponseDataItemSelfieCapture.upload,
+                        status: ListVerificationsResponseDataItemSelfieStatus.pending
+                    ))),
                     sessionUrl: Optional(Nullable<String>.value("session_url")),
                     status: Optional(ListVerificationsResponseDataItemStatus.notStarted),
                     updatedAt: Optional("updated_at")
@@ -1109,6 +1176,11 @@ import WhopSDK
                     email: Optional(Nullable<String>.value("email")),
                     firstName: Optional(Nullable<String>.value("first_name")),
                     id: Optional("id"),
+                    identityDocument: Optional(Nullable<ListVerificationsResponseDataItemIdentityDocument>.value(ListVerificationsResponseDataItemIdentityDocument(
+                        country: Nullable<String>.value("country"),
+                        status: ListVerificationsResponseDataItemIdentityDocumentStatus.pending,
+                        type: ListVerificationsResponseDataItemIdentityDocumentType.idCard
+                    ))),
                     incorporationDate: Optional(Nullable<String>.value("incorporation_date")),
                     kind: Optional(ListVerificationsResponseDataItemKind.individual),
                     lastName: Optional(Nullable<String>.value("last_name")),
@@ -1139,6 +1211,7 @@ import WhopSDK
                                 ListVerificationsResponseDataItemOwnersItemRolesItem.ubo,
                                 ListVerificationsResponseDataItemOwnersItemRolesItem.ubo
                             ],
+                            sessionUrl: Nullable<String>.value("session_url"),
                             status: ListVerificationsResponseDataItemOwnersItemStatus.notStarted
                         ),
                         ListVerificationsResponseDataItemOwnersItem(
@@ -1167,6 +1240,7 @@ import WhopSDK
                                 ListVerificationsResponseDataItemOwnersItemRolesItem.ubo,
                                 ListVerificationsResponseDataItemOwnersItemRolesItem.ubo
                             ],
+                            sessionUrl: Nullable<String>.value("session_url"),
                             status: ListVerificationsResponseDataItemOwnersItemStatus.notStarted
                         )
                     ],
@@ -1216,6 +1290,7 @@ import WhopSDK
                                     multipartUploadId: Optional(.null),
                                     multipartUploadUrls: Optional(.null),
                                     object: "object",
+                                    optimizedUrl: Nullable<String>.value("optimized_url"),
                                     removedByModeration: true,
                                     size: Nullable<Int>.value(1),
                                     uploadHeaders: Optional([:]),
@@ -1238,6 +1313,7 @@ import WhopSDK
                                     multipartUploadId: Optional(.null),
                                     multipartUploadUrls: Optional(.null),
                                     object: "object",
+                                    optimizedUrl: Nullable<String>.value("optimized_url"),
                                     removedByModeration: true,
                                     size: Nullable<Int>.value(1),
                                     uploadHeaders: Optional([:]),
@@ -1299,6 +1375,7 @@ import WhopSDK
                                     multipartUploadId: Optional(.null),
                                     multipartUploadUrls: Optional(.null),
                                     object: "object",
+                                    optimizedUrl: Nullable<String>.value("optimized_url"),
                                     removedByModeration: true,
                                     size: Nullable<Int>.value(1),
                                     uploadHeaders: Optional([:]),
@@ -1321,6 +1398,7 @@ import WhopSDK
                                     multipartUploadId: Optional(.null),
                                     multipartUploadUrls: Optional(.null),
                                     object: "object",
+                                    optimizedUrl: Nullable<String>.value("optimized_url"),
                                     removedByModeration: true,
                                     size: Nullable<Int>.value(1),
                                     uploadHeaders: Optional([:]),
@@ -1353,6 +1431,10 @@ import WhopSDK
                             status: Optional(ListVerificationsResponseDataItemRequiredDocumentsItemStatus.pendingUpload)
                         )
                     ]),
+                    selfie: Optional(Nullable<ListVerificationsResponseDataItemSelfie>.value(ListVerificationsResponseDataItemSelfie(
+                        capture: ListVerificationsResponseDataItemSelfieCapture.upload,
+                        status: ListVerificationsResponseDataItemSelfieStatus.pending
+                    ))),
                     sessionUrl: Optional(Nullable<String>.value("session_url")),
                     status: Optional(ListVerificationsResponseDataItemStatus.notStarted),
                     updatedAt: Optional("updated_at")
@@ -1394,15 +1476,20 @@ import WhopSDK
                   "email": "marcus@shinetime.example",
                   "first_name": "Marcus",
                   "id": "idpf_xxxxxxxxxxxx",
+                  "identity_document": {
+                    "country": "US",
+                    "status": "pending",
+                    "type": "id_card"
+                  },
                   "incorporation_date": "2021-03-15",
                   "kind": "individual",
                   "last_name": "Webb",
                   "owners": [
                     {
                       "date_of_birth": "1985-06-01",
-                      "first_name": "Riley",
+                      "first_name": "Marcus",
                       "id": "own_xxxxxxxxxxxxxx",
-                      "last_name": "Owner",
+                      "last_name": "Webb",
                       "ownership_percentage": 60,
                       "rejected_checks": [
                         "details"
@@ -1416,6 +1503,7 @@ import WhopSDK
                       "roles": [
                         "ubo"
                       ],
+                      "session_url": "session_url",
                       "status": "not_started"
                     }
                   ],
@@ -1464,6 +1552,7 @@ import WhopSDK
                             }
                           ],
                           "object": "file",
+                          "optimized_url": null,
                           "removed_by_moderation": false,
                           "size": 9670,
                           "upload_headers": {
@@ -1492,6 +1581,10 @@ import WhopSDK
                       "status": "pending_upload"
                     }
                   ],
+                  "selfie": {
+                    "capture": "upload",
+                    "status": "pending"
+                  },
                   "session_url": "https://sumsub.com/session/abc",
                   "status": "not_started",
                   "updated_at": "2026-06-02T12:00:00.000Z"
@@ -1524,15 +1617,20 @@ import WhopSDK
             email: Optional(Nullable<String>.value("marcus@shinetime.example")),
             firstName: Optional(Nullable<String>.value("Marcus")),
             id: Optional("idpf_xxxxxxxxxxxx"),
+            identityDocument: Optional(Nullable<CreateVerificationsResponseIdentityDocument>.value(CreateVerificationsResponseIdentityDocument(
+                country: Nullable<String>.value("US"),
+                status: CreateVerificationsResponseIdentityDocumentStatus.pending,
+                type: CreateVerificationsResponseIdentityDocumentType.idCard
+            ))),
             incorporationDate: Optional(Nullable<String>.value("2021-03-15")),
             kind: Optional(CreateVerificationsResponseKind.individual),
             lastName: Optional(Nullable<String>.value("Webb")),
             owners: [
                 CreateVerificationsResponseOwnersItem(
                     dateOfBirth: Nullable<String>.value("1985-06-01"),
-                    firstName: Nullable<String>.value("Riley"),
+                    firstName: Nullable<String>.value("Marcus"),
                     id: "own_xxxxxxxxxxxxxx",
-                    lastName: Nullable<String>.value("Owner"),
+                    lastName: Nullable<String>.value("Webb"),
                     ownershipPercentage: Nullable<Double>.value(60),
                     rejectedChecks: [
                         CreateVerificationsResponseOwnersItemRejectedChecksItem.details
@@ -1546,6 +1644,7 @@ import WhopSDK
                     roles: [
                         CreateVerificationsResponseOwnersItemRolesItem.ubo
                     ],
+                    sessionUrl: Nullable<String>.value("session_url"),
                     status: CreateVerificationsResponseOwnersItemStatus.notStarted
                 )
             ],
@@ -1594,6 +1693,7 @@ import WhopSDK
                                 )
                             ])),
                             object: "file",
+                            optimizedUrl: .null,
                             removedByModeration: false,
                             size: Nullable<Int>.value(9670),
                             uploadHeaders: Optional([
@@ -1622,6 +1722,10 @@ import WhopSDK
                     status: Optional(CreateVerificationsResponseRequiredDocumentsItemStatus.pendingUpload)
                 )
             ]),
+            selfie: Optional(Nullable<CreateVerificationsResponseSelfie>.value(CreateVerificationsResponseSelfie(
+                capture: CreateVerificationsResponseSelfieCapture.upload,
+                status: CreateVerificationsResponseSelfieStatus.pending
+            ))),
             sessionUrl: Optional(Nullable<String>.value("https://sumsub.com/session/abc")),
             status: Optional(CreateVerificationsResponseStatus.notStarted),
             updatedAt: Optional("2026-06-02T12:00:00.000Z")
@@ -1663,6 +1767,11 @@ import WhopSDK
                   "email": "email",
                   "first_name": "first_name",
                   "id": "id",
+                  "identity_document": {
+                    "country": "country",
+                    "status": "pending",
+                    "type": "id_card"
+                  },
                   "incorporation_date": "incorporation_date",
                   "kind": "individual",
                   "last_name": "last_name",
@@ -1693,6 +1802,7 @@ import WhopSDK
                         "ubo",
                         "ubo"
                       ],
+                      "session_url": "session_url",
                       "status": "not_started"
                     },
                     {
@@ -1721,6 +1831,7 @@ import WhopSDK
                         "ubo",
                         "ubo"
                       ],
+                      "session_url": "session_url",
                       "status": "not_started"
                     }
                   ],
@@ -1770,6 +1881,7 @@ import WhopSDK
                           "multipart_upload_id": "multipart_upload_id",
                           "multipart_upload_urls": [],
                           "object": "object",
+                          "optimized_url": "optimized_url",
                           "removed_by_moderation": true,
                           "size": 1,
                           "upload_headers": {
@@ -1796,6 +1908,7 @@ import WhopSDK
                           "multipart_upload_id": "multipart_upload_id",
                           "multipart_upload_urls": [],
                           "object": "object",
+                          "optimized_url": "optimized_url",
                           "removed_by_moderation": true,
                           "size": 1,
                           "upload_headers": {
@@ -1861,6 +1974,7 @@ import WhopSDK
                           "multipart_upload_id": "multipart_upload_id",
                           "multipart_upload_urls": [],
                           "object": "object",
+                          "optimized_url": "optimized_url",
                           "removed_by_moderation": true,
                           "size": 1,
                           "upload_headers": {
@@ -1887,6 +2001,7 @@ import WhopSDK
                           "multipart_upload_id": "multipart_upload_id",
                           "multipart_upload_urls": [],
                           "object": "object",
+                          "optimized_url": "optimized_url",
                           "removed_by_moderation": true,
                           "size": 1,
                           "upload_headers": {
@@ -1923,6 +2038,10 @@ import WhopSDK
                       "status": "pending_upload"
                     }
                   ],
+                  "selfie": {
+                    "capture": "upload",
+                    "status": "pending"
+                  },
                   "session_url": "session_url",
                   "status": "not_started",
                   "updated_at": "updated_at"
@@ -1956,6 +2075,11 @@ import WhopSDK
             email: Optional(Nullable<String>.value("email")),
             firstName: Optional(Nullable<String>.value("first_name")),
             id: Optional("id"),
+            identityDocument: Optional(Nullable<CreateVerificationsResponseIdentityDocument>.value(CreateVerificationsResponseIdentityDocument(
+                country: Nullable<String>.value("country"),
+                status: CreateVerificationsResponseIdentityDocumentStatus.pending,
+                type: CreateVerificationsResponseIdentityDocumentType.idCard
+            ))),
             incorporationDate: Optional(Nullable<String>.value("incorporation_date")),
             kind: Optional(CreateVerificationsResponseKind.individual),
             lastName: Optional(Nullable<String>.value("last_name")),
@@ -1986,6 +2110,7 @@ import WhopSDK
                         CreateVerificationsResponseOwnersItemRolesItem.ubo,
                         CreateVerificationsResponseOwnersItemRolesItem.ubo
                     ],
+                    sessionUrl: Nullable<String>.value("session_url"),
                     status: CreateVerificationsResponseOwnersItemStatus.notStarted
                 ),
                 CreateVerificationsResponseOwnersItem(
@@ -2014,6 +2139,7 @@ import WhopSDK
                         CreateVerificationsResponseOwnersItemRolesItem.ubo,
                         CreateVerificationsResponseOwnersItemRolesItem.ubo
                     ],
+                    sessionUrl: Nullable<String>.value("session_url"),
                     status: CreateVerificationsResponseOwnersItemStatus.notStarted
                 )
             ],
@@ -2063,6 +2189,7 @@ import WhopSDK
                             multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
                             multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([])),
                             object: "object",
+                            optimizedUrl: Nullable<String>.value("optimized_url"),
                             removedByModeration: true,
                             size: Nullable<Int>.value(1),
                             uploadHeaders: Optional([
@@ -2091,6 +2218,7 @@ import WhopSDK
                             multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
                             multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([])),
                             object: "object",
+                            optimizedUrl: Nullable<String>.value("optimized_url"),
                             removedByModeration: true,
                             size: Nullable<Int>.value(1),
                             uploadHeaders: Optional([
@@ -2158,6 +2286,7 @@ import WhopSDK
                             multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
                             multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([])),
                             object: "object",
+                            optimizedUrl: Nullable<String>.value("optimized_url"),
                             removedByModeration: true,
                             size: Nullable<Int>.value(1),
                             uploadHeaders: Optional([
@@ -2186,6 +2315,7 @@ import WhopSDK
                             multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
                             multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([])),
                             object: "object",
+                            optimizedUrl: Nullable<String>.value("optimized_url"),
                             removedByModeration: true,
                             size: Nullable<Int>.value(1),
                             uploadHeaders: Optional([
@@ -2224,6 +2354,10 @@ import WhopSDK
                     status: Optional(CreateVerificationsResponseRequiredDocumentsItemStatus.pendingUpload)
                 )
             ]),
+            selfie: Optional(Nullable<CreateVerificationsResponseSelfie>.value(CreateVerificationsResponseSelfie(
+                capture: CreateVerificationsResponseSelfieCapture.upload,
+                status: CreateVerificationsResponseSelfieStatus.pending
+            ))),
             sessionUrl: Optional(Nullable<String>.value("session_url")),
             status: Optional(CreateVerificationsResponseStatus.notStarted),
             updatedAt: Optional("updated_at")
@@ -2264,15 +2398,20 @@ import WhopSDK
                   "email": "marcus@shinetime.example",
                   "first_name": "Marcus",
                   "id": "idpf_xxxxxxxxxxxx",
+                  "identity_document": {
+                    "country": "US",
+                    "status": "pending",
+                    "type": "id_card"
+                  },
                   "incorporation_date": "2021-03-15",
                   "kind": "individual",
                   "last_name": "Webb",
                   "owners": [
                     {
                       "date_of_birth": "1985-06-01",
-                      "first_name": "Riley",
+                      "first_name": "Marcus",
                       "id": "own_xxxxxxxxxxxxxx",
-                      "last_name": "Owner",
+                      "last_name": "Webb",
                       "ownership_percentage": 60,
                       "rejected_checks": [
                         "details"
@@ -2286,6 +2425,7 @@ import WhopSDK
                       "roles": [
                         "ubo"
                       ],
+                      "session_url": "session_url",
                       "status": "not_started"
                     }
                   ],
@@ -2334,6 +2474,7 @@ import WhopSDK
                             }
                           ],
                           "object": "file",
+                          "optimized_url": null,
                           "removed_by_moderation": false,
                           "size": 9670,
                           "upload_headers": {
@@ -2362,6 +2503,10 @@ import WhopSDK
                       "status": "pending_upload"
                     }
                   ],
+                  "selfie": {
+                    "capture": "upload",
+                    "status": "pending"
+                  },
                   "session_url": "https://sumsub.com/session/abc",
                   "status": "not_started",
                   "updated_at": "2026-06-02T12:00:00.000Z"
@@ -2394,15 +2539,20 @@ import WhopSDK
             email: Optional(Nullable<String>.value("marcus@shinetime.example")),
             firstName: Optional(Nullable<String>.value("Marcus")),
             id: Optional("idpf_xxxxxxxxxxxx"),
+            identityDocument: Optional(Nullable<RetrieveVerificationsResponseIdentityDocument>.value(RetrieveVerificationsResponseIdentityDocument(
+                country: Nullable<String>.value("US"),
+                status: RetrieveVerificationsResponseIdentityDocumentStatus.pending,
+                type: RetrieveVerificationsResponseIdentityDocumentType.idCard
+            ))),
             incorporationDate: Optional(Nullable<String>.value("2021-03-15")),
             kind: Optional(RetrieveVerificationsResponseKind.individual),
             lastName: Optional(Nullable<String>.value("Webb")),
             owners: [
                 RetrieveVerificationsResponseOwnersItem(
                     dateOfBirth: Nullable<String>.value("1985-06-01"),
-                    firstName: Nullable<String>.value("Riley"),
+                    firstName: Nullable<String>.value("Marcus"),
                     id: "own_xxxxxxxxxxxxxx",
-                    lastName: Nullable<String>.value("Owner"),
+                    lastName: Nullable<String>.value("Webb"),
                     ownershipPercentage: Nullable<Double>.value(60),
                     rejectedChecks: [
                         RetrieveVerificationsResponseOwnersItemRejectedChecksItem.details
@@ -2416,6 +2566,7 @@ import WhopSDK
                     roles: [
                         RetrieveVerificationsResponseOwnersItemRolesItem.ubo
                     ],
+                    sessionUrl: Nullable<String>.value("session_url"),
                     status: RetrieveVerificationsResponseOwnersItemStatus.notStarted
                 )
             ],
@@ -2464,6 +2615,7 @@ import WhopSDK
                                 )
                             ])),
                             object: "file",
+                            optimizedUrl: .null,
                             removedByModeration: false,
                             size: Nullable<Int>.value(9670),
                             uploadHeaders: Optional([
@@ -2492,6 +2644,10 @@ import WhopSDK
                     status: Optional(RetrieveVerificationsResponseRequiredDocumentsItemStatus.pendingUpload)
                 )
             ]),
+            selfie: Optional(Nullable<RetrieveVerificationsResponseSelfie>.value(RetrieveVerificationsResponseSelfie(
+                capture: RetrieveVerificationsResponseSelfieCapture.upload,
+                status: RetrieveVerificationsResponseSelfieStatus.pending
+            ))),
             sessionUrl: Optional(Nullable<String>.value("https://sumsub.com/session/abc")),
             status: Optional(RetrieveVerificationsResponseStatus.notStarted),
             updatedAt: Optional("2026-06-02T12:00:00.000Z")
@@ -2529,6 +2685,11 @@ import WhopSDK
                   "email": "email",
                   "first_name": "first_name",
                   "id": "id",
+                  "identity_document": {
+                    "country": "country",
+                    "status": "pending",
+                    "type": "id_card"
+                  },
                   "incorporation_date": "incorporation_date",
                   "kind": "individual",
                   "last_name": "last_name",
@@ -2559,6 +2720,7 @@ import WhopSDK
                         "ubo",
                         "ubo"
                       ],
+                      "session_url": "session_url",
                       "status": "not_started"
                     },
                     {
@@ -2587,6 +2749,7 @@ import WhopSDK
                         "ubo",
                         "ubo"
                       ],
+                      "session_url": "session_url",
                       "status": "not_started"
                     }
                   ],
@@ -2636,6 +2799,7 @@ import WhopSDK
                           "multipart_upload_id": "multipart_upload_id",
                           "multipart_upload_urls": [],
                           "object": "object",
+                          "optimized_url": "optimized_url",
                           "removed_by_moderation": true,
                           "size": 1,
                           "upload_headers": {
@@ -2662,6 +2826,7 @@ import WhopSDK
                           "multipart_upload_id": "multipart_upload_id",
                           "multipart_upload_urls": [],
                           "object": "object",
+                          "optimized_url": "optimized_url",
                           "removed_by_moderation": true,
                           "size": 1,
                           "upload_headers": {
@@ -2727,6 +2892,7 @@ import WhopSDK
                           "multipart_upload_id": "multipart_upload_id",
                           "multipart_upload_urls": [],
                           "object": "object",
+                          "optimized_url": "optimized_url",
                           "removed_by_moderation": true,
                           "size": 1,
                           "upload_headers": {
@@ -2753,6 +2919,7 @@ import WhopSDK
                           "multipart_upload_id": "multipart_upload_id",
                           "multipart_upload_urls": [],
                           "object": "object",
+                          "optimized_url": "optimized_url",
                           "removed_by_moderation": true,
                           "size": 1,
                           "upload_headers": {
@@ -2789,6 +2956,10 @@ import WhopSDK
                       "status": "pending_upload"
                     }
                   ],
+                  "selfie": {
+                    "capture": "upload",
+                    "status": "pending"
+                  },
                   "session_url": "session_url",
                   "status": "not_started",
                   "updated_at": "updated_at"
@@ -2822,6 +2993,11 @@ import WhopSDK
             email: Optional(Nullable<String>.value("email")),
             firstName: Optional(Nullable<String>.value("first_name")),
             id: Optional("id"),
+            identityDocument: Optional(Nullable<RetrieveVerificationsResponseIdentityDocument>.value(RetrieveVerificationsResponseIdentityDocument(
+                country: Nullable<String>.value("country"),
+                status: RetrieveVerificationsResponseIdentityDocumentStatus.pending,
+                type: RetrieveVerificationsResponseIdentityDocumentType.idCard
+            ))),
             incorporationDate: Optional(Nullable<String>.value("incorporation_date")),
             kind: Optional(RetrieveVerificationsResponseKind.individual),
             lastName: Optional(Nullable<String>.value("last_name")),
@@ -2852,6 +3028,7 @@ import WhopSDK
                         RetrieveVerificationsResponseOwnersItemRolesItem.ubo,
                         RetrieveVerificationsResponseOwnersItemRolesItem.ubo
                     ],
+                    sessionUrl: Nullable<String>.value("session_url"),
                     status: RetrieveVerificationsResponseOwnersItemStatus.notStarted
                 ),
                 RetrieveVerificationsResponseOwnersItem(
@@ -2880,6 +3057,7 @@ import WhopSDK
                         RetrieveVerificationsResponseOwnersItemRolesItem.ubo,
                         RetrieveVerificationsResponseOwnersItemRolesItem.ubo
                     ],
+                    sessionUrl: Nullable<String>.value("session_url"),
                     status: RetrieveVerificationsResponseOwnersItemStatus.notStarted
                 )
             ],
@@ -2929,6 +3107,7 @@ import WhopSDK
                             multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
                             multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([])),
                             object: "object",
+                            optimizedUrl: Nullable<String>.value("optimized_url"),
                             removedByModeration: true,
                             size: Nullable<Int>.value(1),
                             uploadHeaders: Optional([
@@ -2957,6 +3136,7 @@ import WhopSDK
                             multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
                             multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([])),
                             object: "object",
+                            optimizedUrl: Nullable<String>.value("optimized_url"),
                             removedByModeration: true,
                             size: Nullable<Int>.value(1),
                             uploadHeaders: Optional([
@@ -3024,6 +3204,7 @@ import WhopSDK
                             multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
                             multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([])),
                             object: "object",
+                            optimizedUrl: Nullable<String>.value("optimized_url"),
                             removedByModeration: true,
                             size: Nullable<Int>.value(1),
                             uploadHeaders: Optional([
@@ -3052,6 +3233,7 @@ import WhopSDK
                             multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
                             multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([])),
                             object: "object",
+                            optimizedUrl: Nullable<String>.value("optimized_url"),
                             removedByModeration: true,
                             size: Nullable<Int>.value(1),
                             uploadHeaders: Optional([
@@ -3090,6 +3272,10 @@ import WhopSDK
                     status: Optional(RetrieveVerificationsResponseRequiredDocumentsItemStatus.pendingUpload)
                 )
             ]),
+            selfie: Optional(Nullable<RetrieveVerificationsResponseSelfie>.value(RetrieveVerificationsResponseSelfie(
+                capture: RetrieveVerificationsResponseSelfieCapture.upload,
+                status: RetrieveVerificationsResponseSelfieStatus.pending
+            ))),
             sessionUrl: Optional(Nullable<String>.value("session_url")),
             status: Optional(RetrieveVerificationsResponseStatus.notStarted),
             updatedAt: Optional("updated_at")
@@ -3126,15 +3312,20 @@ import WhopSDK
                   "email": "marcus@shinetime.example",
                   "first_name": "Marcus",
                   "id": "idpf_xxxxxxxxxxxx",
+                  "identity_document": {
+                    "country": "US",
+                    "status": "pending",
+                    "type": "id_card"
+                  },
                   "incorporation_date": "2021-03-15",
                   "kind": "individual",
                   "last_name": "Webb",
                   "owners": [
                     {
                       "date_of_birth": "1985-06-01",
-                      "first_name": "Riley",
+                      "first_name": "Marcus",
                       "id": "own_xxxxxxxxxxxxxx",
-                      "last_name": "Owner",
+                      "last_name": "Webb",
                       "ownership_percentage": 60,
                       "rejected_checks": [
                         "details"
@@ -3148,6 +3339,7 @@ import WhopSDK
                       "roles": [
                         "ubo"
                       ],
+                      "session_url": "session_url",
                       "status": "not_started"
                     }
                   ],
@@ -3196,6 +3388,7 @@ import WhopSDK
                             }
                           ],
                           "object": "file",
+                          "optimized_url": null,
                           "removed_by_moderation": false,
                           "size": 9670,
                           "upload_headers": {
@@ -3224,6 +3417,10 @@ import WhopSDK
                       "status": "pending_upload"
                     }
                   ],
+                  "selfie": {
+                    "capture": "upload",
+                    "status": "pending"
+                  },
                   "session_url": "https://sumsub.com/session/abc",
                   "status": "not_started",
                   "updated_at": "2026-06-02T12:00:00.000Z"
@@ -3256,15 +3453,20 @@ import WhopSDK
             email: Optional(Nullable<String>.value("marcus@shinetime.example")),
             firstName: Optional(Nullable<String>.value("Marcus")),
             id: Optional("idpf_xxxxxxxxxxxx"),
+            identityDocument: Optional(Nullable<UpdateVerificationsResponseIdentityDocument>.value(UpdateVerificationsResponseIdentityDocument(
+                country: Nullable<String>.value("US"),
+                status: UpdateVerificationsResponseIdentityDocumentStatus.pending,
+                type: UpdateVerificationsResponseIdentityDocumentType.idCard
+            ))),
             incorporationDate: Optional(Nullable<String>.value("2021-03-15")),
             kind: Optional(UpdateVerificationsResponseKind.individual),
             lastName: Optional(Nullable<String>.value("Webb")),
             owners: [
                 UpdateVerificationsResponseOwnersItem(
                     dateOfBirth: Nullable<String>.value("1985-06-01"),
-                    firstName: Nullable<String>.value("Riley"),
+                    firstName: Nullable<String>.value("Marcus"),
                     id: "own_xxxxxxxxxxxxxx",
-                    lastName: Nullable<String>.value("Owner"),
+                    lastName: Nullable<String>.value("Webb"),
                     ownershipPercentage: Nullable<Double>.value(60),
                     rejectedChecks: [
                         UpdateVerificationsResponseOwnersItemRejectedChecksItem.details
@@ -3278,6 +3480,7 @@ import WhopSDK
                     roles: [
                         UpdateVerificationsResponseOwnersItemRolesItem.ubo
                     ],
+                    sessionUrl: Nullable<String>.value("session_url"),
                     status: UpdateVerificationsResponseOwnersItemStatus.notStarted
                 )
             ],
@@ -3326,6 +3529,7 @@ import WhopSDK
                                 )
                             ])),
                             object: "file",
+                            optimizedUrl: .null,
                             removedByModeration: false,
                             size: Nullable<Int>.value(9670),
                             uploadHeaders: Optional([
@@ -3354,6 +3558,10 @@ import WhopSDK
                     status: Optional(UpdateVerificationsResponseRequiredDocumentsItemStatus.pendingUpload)
                 )
             ]),
+            selfie: Optional(Nullable<UpdateVerificationsResponseSelfie>.value(UpdateVerificationsResponseSelfie(
+                capture: UpdateVerificationsResponseSelfieCapture.upload,
+                status: UpdateVerificationsResponseSelfieStatus.pending
+            ))),
             sessionUrl: Optional(Nullable<String>.value("https://sumsub.com/session/abc")),
             status: Optional(UpdateVerificationsResponseStatus.notStarted),
             updatedAt: Optional("2026-06-02T12:00:00.000Z")
@@ -3396,6 +3604,11 @@ import WhopSDK
                   "email": "email",
                   "first_name": "first_name",
                   "id": "id",
+                  "identity_document": {
+                    "country": "country",
+                    "status": "pending",
+                    "type": "id_card"
+                  },
                   "incorporation_date": "incorporation_date",
                   "kind": "individual",
                   "last_name": "last_name",
@@ -3426,6 +3639,7 @@ import WhopSDK
                         "ubo",
                         "ubo"
                       ],
+                      "session_url": "session_url",
                       "status": "not_started"
                     },
                     {
@@ -3454,6 +3668,7 @@ import WhopSDK
                         "ubo",
                         "ubo"
                       ],
+                      "session_url": "session_url",
                       "status": "not_started"
                     }
                   ],
@@ -3503,6 +3718,7 @@ import WhopSDK
                           "multipart_upload_id": "multipart_upload_id",
                           "multipart_upload_urls": [],
                           "object": "object",
+                          "optimized_url": "optimized_url",
                           "removed_by_moderation": true,
                           "size": 1,
                           "upload_headers": {
@@ -3529,6 +3745,7 @@ import WhopSDK
                           "multipart_upload_id": "multipart_upload_id",
                           "multipart_upload_urls": [],
                           "object": "object",
+                          "optimized_url": "optimized_url",
                           "removed_by_moderation": true,
                           "size": 1,
                           "upload_headers": {
@@ -3594,6 +3811,7 @@ import WhopSDK
                           "multipart_upload_id": "multipart_upload_id",
                           "multipart_upload_urls": [],
                           "object": "object",
+                          "optimized_url": "optimized_url",
                           "removed_by_moderation": true,
                           "size": 1,
                           "upload_headers": {
@@ -3620,6 +3838,7 @@ import WhopSDK
                           "multipart_upload_id": "multipart_upload_id",
                           "multipart_upload_urls": [],
                           "object": "object",
+                          "optimized_url": "optimized_url",
                           "removed_by_moderation": true,
                           "size": 1,
                           "upload_headers": {
@@ -3656,6 +3875,10 @@ import WhopSDK
                       "status": "pending_upload"
                     }
                   ],
+                  "selfie": {
+                    "capture": "upload",
+                    "status": "pending"
+                  },
                   "session_url": "session_url",
                   "status": "not_started",
                   "updated_at": "updated_at"
@@ -3689,6 +3912,11 @@ import WhopSDK
             email: Optional(Nullable<String>.value("email")),
             firstName: Optional(Nullable<String>.value("first_name")),
             id: Optional("id"),
+            identityDocument: Optional(Nullable<UpdateVerificationsResponseIdentityDocument>.value(UpdateVerificationsResponseIdentityDocument(
+                country: Nullable<String>.value("country"),
+                status: UpdateVerificationsResponseIdentityDocumentStatus.pending,
+                type: UpdateVerificationsResponseIdentityDocumentType.idCard
+            ))),
             incorporationDate: Optional(Nullable<String>.value("incorporation_date")),
             kind: Optional(UpdateVerificationsResponseKind.individual),
             lastName: Optional(Nullable<String>.value("last_name")),
@@ -3719,6 +3947,7 @@ import WhopSDK
                         UpdateVerificationsResponseOwnersItemRolesItem.ubo,
                         UpdateVerificationsResponseOwnersItemRolesItem.ubo
                     ],
+                    sessionUrl: Nullable<String>.value("session_url"),
                     status: UpdateVerificationsResponseOwnersItemStatus.notStarted
                 ),
                 UpdateVerificationsResponseOwnersItem(
@@ -3747,6 +3976,7 @@ import WhopSDK
                         UpdateVerificationsResponseOwnersItemRolesItem.ubo,
                         UpdateVerificationsResponseOwnersItemRolesItem.ubo
                     ],
+                    sessionUrl: Nullable<String>.value("session_url"),
                     status: UpdateVerificationsResponseOwnersItemStatus.notStarted
                 )
             ],
@@ -3796,6 +4026,7 @@ import WhopSDK
                             multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
                             multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([])),
                             object: "object",
+                            optimizedUrl: Nullable<String>.value("optimized_url"),
                             removedByModeration: true,
                             size: Nullable<Int>.value(1),
                             uploadHeaders: Optional([
@@ -3824,6 +4055,7 @@ import WhopSDK
                             multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
                             multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([])),
                             object: "object",
+                            optimizedUrl: Nullable<String>.value("optimized_url"),
                             removedByModeration: true,
                             size: Nullable<Int>.value(1),
                             uploadHeaders: Optional([
@@ -3891,6 +4123,7 @@ import WhopSDK
                             multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
                             multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([])),
                             object: "object",
+                            optimizedUrl: Nullable<String>.value("optimized_url"),
                             removedByModeration: true,
                             size: Nullable<Int>.value(1),
                             uploadHeaders: Optional([
@@ -3919,6 +4152,7 @@ import WhopSDK
                             multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
                             multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([])),
                             object: "object",
+                            optimizedUrl: Nullable<String>.value("optimized_url"),
                             removedByModeration: true,
                             size: Nullable<Int>.value(1),
                             uploadHeaders: Optional([
@@ -3957,6 +4191,10 @@ import WhopSDK
                     status: Optional(UpdateVerificationsResponseRequiredDocumentsItemStatus.pendingUpload)
                 )
             ]),
+            selfie: Optional(Nullable<UpdateVerificationsResponseSelfie>.value(UpdateVerificationsResponseSelfie(
+                capture: UpdateVerificationsResponseSelfieCapture.upload,
+                status: UpdateVerificationsResponseSelfieStatus.pending
+            ))),
             sessionUrl: Optional(Nullable<String>.value("session_url")),
             status: Optional(UpdateVerificationsResponseStatus.notStarted),
             updatedAt: Optional("updated_at")
@@ -3968,6 +4206,68 @@ import WhopSDK
 
                 )
             ),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func generateDocumentUrl1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "document": "front",
+                  "expires_at": "2026-06-01T12:01:00.000Z",
+                  "url": "https://content.whop.com/document"
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = GenerateDocumentUrlVerificationsResponse(
+            document: GenerateDocumentUrlVerificationsResponseDocument.front,
+            expiresAt: "2026-06-01T12:01:00.000Z",
+            url: "https://content.whop.com/document"
+        )
+        let response = try await client.verifications.generateDocumentUrl(
+            id: "id",
+            request: .init(document: .front),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func generateDocumentUrl2() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "document": "front",
+                  "expires_at": "expires_at",
+                  "url": "url"
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = GenerateDocumentUrlVerificationsResponse(
+            document: GenerateDocumentUrlVerificationsResponseDocument.front,
+            expiresAt: "expires_at",
+            url: "url"
+        )
+        let response = try await client.verifications.generateDocumentUrl(
+            id: "id",
+            request: .init(document: .front),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)

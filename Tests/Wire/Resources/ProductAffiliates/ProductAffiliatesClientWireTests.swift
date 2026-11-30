@@ -15,7 +15,7 @@ import WhopSDK
                       "id": "apaf_xxxxxxxxxxxxxx",
                       "product": {
                         "id": "prod_xxxxxxxxxxxxxx",
-                        "title": "Ceramic Coating Package"
+                        "title": "Ceramic Coating Masterclass"
                       },
                       "referred_users_count": 3,
                       "status": "active",
@@ -26,13 +26,18 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "email": "marcus@shinetime.example",
                         "id": "user_xxxxxxxxxxxxxx",
-                        "name": "Jack Sharkey the 2nd",
+                        "name": "Dana Whitfield",
                         "profile_picture": {
                           "url": "https://ui-avatars.com/api/"
                         },
-                        "username": "random-username-2-xxxxxxxx"
+                        "username": "danawhitfield"
                       }
                     }
                   ],
@@ -59,7 +64,7 @@ import WhopSDK
                     id: "apaf_xxxxxxxxxxxxxx",
                     product: PromoCodeProduct(
                         id: "prod_xxxxxxxxxxxxxx",
-                        title: "Ceramic Coating Package"
+                        title: "Ceramic Coating Masterclass"
                     ),
                     referredUsersCount: 3,
                     status: ProductAffiliateStatus.active,
@@ -70,13 +75,18 @@ import WhopSDK
                         displayDecimals: 2
                     ),
                     user: ProductAffiliateUser(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         email: Nullable<String>.value("marcus@shinetime.example"),
                         id: "user_xxxxxxxxxxxxxx",
-                        name: Nullable<String>.value("Jack Sharkey the 2nd"),
+                        name: Nullable<String>.value("Dana Whitfield"),
                         profilePicture: UserProfilePicture(
                             url: "https://ui-avatars.com/api/"
                         ),
-                        username: "random-username-2-xxxxxxxx"
+                        username: "danawhitfield"
                     )
                 )
             ],
@@ -121,6 +131,14 @@ import WhopSDK
                         "display_decimals": 1
                       },
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "email": "email",
                         "id": "id",
                         "name": "name",
@@ -146,6 +164,14 @@ import WhopSDK
                         "display_decimals": 1
                       },
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "email": "email",
                         "id": "id",
                         "name": "name",
@@ -190,6 +216,14 @@ import WhopSDK
                         displayDecimals: 1
                     ),
                     user: ProductAffiliateUser(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         email: Nullable<String>.value("email"),
                         id: "id",
                         name: Nullable<String>.value("name"),
@@ -215,6 +249,14 @@ import WhopSDK
                         displayDecimals: 1
                     ),
                     user: ProductAffiliateUser(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         email: Nullable<String>.value("email"),
                         id: "id",
                         name: Nullable<String>.value("name"),

@@ -33,11 +33,12 @@ import WhopSDK
                       "experience_id": "exp_xxxxxxxxxxxxxx",
                       "funding_account": {
                         "id": "biz_xxxxxxxxxxxxxx",
-                        "title": "Acme Bookkeeping"
+                        "title": "Shine Time Auto Detailing"
                       },
                       "gross_paid_out_amount": 0,
                       "gross_reward_amount": 15,
                       "hosting_account": {
+                        "banner_image_url": null,
                         "id": "biz_xxxxxxxxxxxxxx",
                         "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                         "route": "shine-time-auto-detailing",
@@ -47,6 +48,11 @@ import WhopSDK
                       "min_total_verified_duration_seconds": 1,
                       "net_reward_amount": 10.5,
                       "poster": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "user_xxxxxxxxxxxxxx",
                         "name": "Dana Whitfield",
                         "profile_picture": {
@@ -105,11 +111,12 @@ import WhopSDK
                     experienceId: Nullable<String>.value("exp_xxxxxxxxxxxxxx"),
                     fundingAccount: Nullable<AccountSummary>.value(AccountSummary(
                         id: "biz_xxxxxxxxxxxxxx",
-                        title: "Acme Bookkeeping"
+                        title: "Shine Time Auto Detailing"
                     )),
                     grossPaidOutAmount: 0,
                     grossRewardAmount: 15,
                     hostingAccount: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                        bannerImageUrl: .null,
                         id: "biz_xxxxxxxxxxxxxx",
                         logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                         route: "shine-time-auto-detailing",
@@ -119,6 +126,11 @@ import WhopSDK
                     minTotalVerifiedDurationSeconds: Nullable<Int>.value(1),
                     netRewardAmount: 10.5,
                     poster: UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "user_xxxxxxxxxxxxxx",
                         name: Nullable<String>.value("Dana Whitfield"),
                         profilePicture: UserProfilePicture(
@@ -185,6 +197,7 @@ import WhopSDK
                       "gross_paid_out_amount": 1.1,
                       "gross_reward_amount": 1.1,
                       "hosting_account": {
+                        "banner_image_url": "banner_image_url",
                         "id": "id",
                         "logo_url": "logo_url",
                         "route": "route",
@@ -194,6 +207,14 @@ import WhopSDK
                       "min_total_verified_duration_seconds": 1,
                       "net_reward_amount": 1.1,
                       "poster": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -241,6 +262,7 @@ import WhopSDK
                       "gross_paid_out_amount": 1.1,
                       "gross_reward_amount": 1.1,
                       "hosting_account": {
+                        "banner_image_url": "banner_image_url",
                         "id": "id",
                         "logo_url": "logo_url",
                         "route": "route",
@@ -250,6 +272,14 @@ import WhopSDK
                       "min_total_verified_duration_seconds": 1,
                       "net_reward_amount": 1.1,
                       "poster": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -315,6 +345,7 @@ import WhopSDK
                     grossPaidOutAmount: 1.1,
                     grossRewardAmount: 1.1,
                     hostingAccount: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                        bannerImageUrl: Nullable<String>.value("banner_image_url"),
                         id: "id",
                         logoUrl: Nullable<String>.value("logo_url"),
                         route: "route",
@@ -324,6 +355,14 @@ import WhopSDK
                     minTotalVerifiedDurationSeconds: Nullable<Int>.value(1),
                     netRewardAmount: 1.1,
                     poster: UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -371,6 +410,7 @@ import WhopSDK
                     grossPaidOutAmount: 1.1,
                     grossRewardAmount: 1.1,
                     hostingAccount: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                        bannerImageUrl: Nullable<String>.value("banner_image_url"),
                         id: "id",
                         logoUrl: Nullable<String>.value("logo_url"),
                         route: "route",
@@ -380,6 +420,14 @@ import WhopSDK
                     minTotalVerifiedDurationSeconds: Nullable<Int>.value(1),
                     netRewardAmount: 1.1,
                     poster: UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -424,6 +472,11 @@ import WhopSDK
                   "active_proof_livestream_feeds": [
                     {
                       "host": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "user_xxxxxxxxxxxxxx",
                         "name": "Dana Whitfield",
                         "profile_picture": {
@@ -490,11 +543,12 @@ import WhopSDK
                   "experience_id": "exp_xxxxxxxxxxxxxx",
                   "funding_account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "gross_paid_out_amount": 0,
                   "gross_reward_amount": 40,
                   "hosting_account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
                     "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "route": "shine-time-auto-detailing",
@@ -504,6 +558,11 @@ import WhopSDK
                   "min_total_verified_duration_seconds": 14400,
                   "net_reward_amount": 28,
                   "poster": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -539,6 +598,11 @@ import WhopSDK
             activeProofLivestreamFeeds: [
                 BountyActiveLivestreamFeed(
                     host: Nullable<UserSummary>.value(UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "user_xxxxxxxxxxxxxx",
                         name: Nullable<String>.value("Dana Whitfield"),
                         profilePicture: UserProfilePicture(
@@ -605,11 +669,12 @@ import WhopSDK
             experienceId: Nullable<String>.value("exp_xxxxxxxxxxxxxx"),
             fundingAccount: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             grossPaidOutAmount: 0,
             grossRewardAmount: 40,
             hostingAccount: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
                 logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 route: "shine-time-auto-detailing",
@@ -619,6 +684,11 @@ import WhopSDK
             minTotalVerifiedDurationSeconds: Nullable<Int>.value(14400),
             netRewardAmount: 28,
             poster: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -663,6 +733,14 @@ import WhopSDK
                   "active_proof_livestream_feeds": [
                     {
                       "host": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -675,6 +753,14 @@ import WhopSDK
                     },
                     {
                       "host": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -749,6 +835,7 @@ import WhopSDK
                   "gross_paid_out_amount": 1.1,
                   "gross_reward_amount": 1.1,
                   "hosting_account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
                     "logo_url": "logo_url",
                     "route": "route",
@@ -758,6 +845,14 @@ import WhopSDK
                   "min_total_verified_duration_seconds": 1,
                   "net_reward_amount": 1.1,
                   "poster": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -794,6 +889,14 @@ import WhopSDK
             activeProofLivestreamFeeds: [
                 BountyActiveLivestreamFeed(
                     host: Nullable<UserSummary>.value(UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -806,6 +909,14 @@ import WhopSDK
                 ),
                 BountyActiveLivestreamFeed(
                     host: Nullable<UserSummary>.value(UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -880,6 +991,7 @@ import WhopSDK
             grossPaidOutAmount: 1.1,
             grossRewardAmount: 1.1,
             hostingAccount: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
                 logoUrl: Nullable<String>.value("logo_url"),
                 route: "route",
@@ -889,6 +1001,14 @@ import WhopSDK
             minTotalVerifiedDurationSeconds: Nullable<Int>.value(1),
             netRewardAmount: 1.1,
             poster: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -932,6 +1052,11 @@ import WhopSDK
                   "active_proof_livestream_feeds": [
                     {
                       "host": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "user_xxxxxxxxxxxxxx",
                         "name": "Dana Whitfield",
                         "profile_picture": {
@@ -998,11 +1123,12 @@ import WhopSDK
                   "experience_id": "exp_xxxxxxxxxxxxxx",
                   "funding_account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "gross_paid_out_amount": 0,
                   "gross_reward_amount": 40,
                   "hosting_account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
                     "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "route": "shine-time-auto-detailing",
@@ -1012,6 +1138,11 @@ import WhopSDK
                   "min_total_verified_duration_seconds": 14400,
                   "net_reward_amount": 28,
                   "poster": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -1047,6 +1178,11 @@ import WhopSDK
             activeProofLivestreamFeeds: [
                 BountyActiveLivestreamFeed(
                     host: Nullable<UserSummary>.value(UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "user_xxxxxxxxxxxxxx",
                         name: Nullable<String>.value("Dana Whitfield"),
                         profilePicture: UserProfilePicture(
@@ -1113,11 +1249,12 @@ import WhopSDK
             experienceId: Nullable<String>.value("exp_xxxxxxxxxxxxxx"),
             fundingAccount: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             grossPaidOutAmount: 0,
             grossRewardAmount: 40,
             hostingAccount: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
                 logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 route: "shine-time-auto-detailing",
@@ -1127,6 +1264,11 @@ import WhopSDK
             minTotalVerifiedDurationSeconds: Nullable<Int>.value(14400),
             netRewardAmount: 28,
             poster: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -1167,6 +1309,14 @@ import WhopSDK
                   "active_proof_livestream_feeds": [
                     {
                       "host": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -1179,6 +1329,14 @@ import WhopSDK
                     },
                     {
                       "host": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -1253,6 +1411,7 @@ import WhopSDK
                   "gross_paid_out_amount": 1.1,
                   "gross_reward_amount": 1.1,
                   "hosting_account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
                     "logo_url": "logo_url",
                     "route": "route",
@@ -1262,6 +1421,14 @@ import WhopSDK
                   "min_total_verified_duration_seconds": 1,
                   "net_reward_amount": 1.1,
                   "poster": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -1298,6 +1465,14 @@ import WhopSDK
             activeProofLivestreamFeeds: [
                 BountyActiveLivestreamFeed(
                     host: Nullable<UserSummary>.value(UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -1310,6 +1485,14 @@ import WhopSDK
                 ),
                 BountyActiveLivestreamFeed(
                     host: Nullable<UserSummary>.value(UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -1384,6 +1567,7 @@ import WhopSDK
             grossPaidOutAmount: 1.1,
             grossRewardAmount: 1.1,
             hostingAccount: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
                 logoUrl: Nullable<String>.value("logo_url"),
                 route: "route",
@@ -1393,6 +1577,14 @@ import WhopSDK
             minTotalVerifiedDurationSeconds: Nullable<Int>.value(1),
             netRewardAmount: 1.1,
             poster: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -1432,6 +1624,11 @@ import WhopSDK
                   "active_proof_livestream_feeds": [
                     {
                       "host": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "user_xxxxxxxxxxxxxx",
                         "name": "Dana Whitfield",
                         "profile_picture": {
@@ -1498,11 +1695,12 @@ import WhopSDK
                   "experience_id": "exp_xxxxxxxxxxxxxx",
                   "funding_account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "gross_paid_out_amount": 0,
                   "gross_reward_amount": 40,
                   "hosting_account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
                     "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "route": "shine-time-auto-detailing",
@@ -1512,6 +1710,11 @@ import WhopSDK
                   "min_total_verified_duration_seconds": 14400,
                   "net_reward_amount": 28,
                   "poster": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -1547,6 +1750,11 @@ import WhopSDK
             activeProofLivestreamFeeds: [
                 BountyActiveLivestreamFeed(
                     host: Nullable<UserSummary>.value(UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "user_xxxxxxxxxxxxxx",
                         name: Nullable<String>.value("Dana Whitfield"),
                         profilePicture: UserProfilePicture(
@@ -1613,11 +1821,12 @@ import WhopSDK
             experienceId: Nullable<String>.value("exp_xxxxxxxxxxxxxx"),
             fundingAccount: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             grossPaidOutAmount: 0,
             grossRewardAmount: 40,
             hostingAccount: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
                 logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 route: "shine-time-auto-detailing",
@@ -1627,6 +1836,11 @@ import WhopSDK
             minTotalVerifiedDurationSeconds: Nullable<Int>.value(14400),
             netRewardAmount: 28,
             poster: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -1668,6 +1882,14 @@ import WhopSDK
                   "active_proof_livestream_feeds": [
                     {
                       "host": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -1680,6 +1902,14 @@ import WhopSDK
                     },
                     {
                       "host": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -1754,6 +1984,7 @@ import WhopSDK
                   "gross_paid_out_amount": 1.1,
                   "gross_reward_amount": 1.1,
                   "hosting_account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
                     "logo_url": "logo_url",
                     "route": "route",
@@ -1763,6 +1994,14 @@ import WhopSDK
                   "min_total_verified_duration_seconds": 1,
                   "net_reward_amount": 1.1,
                   "poster": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -1799,6 +2038,14 @@ import WhopSDK
             activeProofLivestreamFeeds: [
                 BountyActiveLivestreamFeed(
                     host: Nullable<UserSummary>.value(UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -1811,6 +2058,14 @@ import WhopSDK
                 ),
                 BountyActiveLivestreamFeed(
                     host: Nullable<UserSummary>.value(UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -1885,6 +2140,7 @@ import WhopSDK
             grossPaidOutAmount: 1.1,
             grossRewardAmount: 1.1,
             hostingAccount: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
                 logoUrl: Nullable<String>.value("logo_url"),
                 route: "route",
@@ -1894,6 +2150,14 @@ import WhopSDK
             minTotalVerifiedDurationSeconds: Nullable<Int>.value(1),
             netRewardAmount: 1.1,
             poster: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -1934,6 +2198,11 @@ import WhopSDK
                   "active_proof_livestream_feeds": [
                     {
                       "host": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "user_xxxxxxxxxxxxxx",
                         "name": "Dana Whitfield",
                         "profile_picture": {
@@ -2000,11 +2269,12 @@ import WhopSDK
                   "experience_id": "exp_xxxxxxxxxxxxxx",
                   "funding_account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "gross_paid_out_amount": 0,
                   "gross_reward_amount": 40,
                   "hosting_account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
                     "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "route": "shine-time-auto-detailing",
@@ -2014,6 +2284,11 @@ import WhopSDK
                   "min_total_verified_duration_seconds": 14400,
                   "net_reward_amount": 28,
                   "poster": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -2049,6 +2324,11 @@ import WhopSDK
             activeProofLivestreamFeeds: [
                 BountyActiveLivestreamFeed(
                     host: Nullable<UserSummary>.value(UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "user_xxxxxxxxxxxxxx",
                         name: Nullable<String>.value("Dana Whitfield"),
                         profilePicture: UserProfilePicture(
@@ -2115,11 +2395,12 @@ import WhopSDK
             experienceId: Nullable<String>.value("exp_xxxxxxxxxxxxxx"),
             fundingAccount: Nullable<AccountSummary>.value(AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             )),
             grossPaidOutAmount: 0,
             grossRewardAmount: 40,
             hostingAccount: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
                 logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 route: "shine-time-auto-detailing",
@@ -2129,6 +2410,11 @@ import WhopSDK
             minTotalVerifiedDurationSeconds: Nullable<Int>.value(14400),
             netRewardAmount: 28,
             poster: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -2169,6 +2455,14 @@ import WhopSDK
                   "active_proof_livestream_feeds": [
                     {
                       "host": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -2181,6 +2475,14 @@ import WhopSDK
                     },
                     {
                       "host": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -2255,6 +2557,7 @@ import WhopSDK
                   "gross_paid_out_amount": 1.1,
                   "gross_reward_amount": 1.1,
                   "hosting_account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
                     "logo_url": "logo_url",
                     "route": "route",
@@ -2264,6 +2567,14 @@ import WhopSDK
                   "min_total_verified_duration_seconds": 1,
                   "net_reward_amount": 1.1,
                   "poster": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -2300,6 +2611,14 @@ import WhopSDK
             activeProofLivestreamFeeds: [
                 BountyActiveLivestreamFeed(
                     host: Nullable<UserSummary>.value(UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -2312,6 +2631,14 @@ import WhopSDK
                 ),
                 BountyActiveLivestreamFeed(
                     host: Nullable<UserSummary>.value(UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -2386,6 +2713,7 @@ import WhopSDK
             grossPaidOutAmount: 1.1,
             grossRewardAmount: 1.1,
             hostingAccount: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
                 logoUrl: Nullable<String>.value("logo_url"),
                 route: "route",
@@ -2395,6 +2723,14 @@ import WhopSDK
             minTotalVerifiedDurationSeconds: Nullable<Int>.value(1),
             netRewardAmount: 1.1,
             poster: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(

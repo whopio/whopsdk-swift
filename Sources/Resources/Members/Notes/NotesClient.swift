@@ -80,4 +80,37 @@ public final class NotesClient: Sendable {
             responseType: MemberNote.self
         )
     }
+
+    /// Deletes a note from a member, whoever wrote it. A deleted note's ID returns a `404`. Deleting can't be undone.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import WhopSDK
+    ///
+    /// private func main() async throws {
+    ///     let client = Whop(
+    ///         baseURL: "https://api.whop.com/api/v1",
+    ///         token: "<token>"
+    ///     )
+    ///
+    ///     _ = try await client.members.notes.delete(
+    ///         memberId: "member_id",
+    ///         id: "id"
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter memberId: The member the note is about, prefixed `mber_`.
+    /// - Parameter id: The ID of the note to delete, prefixed `note_`.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func delete(memberId: String, id: String, requestOptions: RequestOptions? = nil) async throws -> DeleteNotesResponse {
+        return try await httpClient.performRequest(
+            method: .delete,
+            path: "/members/\(memberId)/notes/\(id)",
+            requestOptions: requestOptions,
+            responseType: DeleteNotesResponse.self
+        )
+    }
 }

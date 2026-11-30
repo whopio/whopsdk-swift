@@ -33,6 +33,7 @@ import WhopSDK
                           "last4": "4242",
                           "network_transaction_id": "016153570198200"
                         },
+                        "crypto": null,
                         "display_name": "Visa •••• 4242",
                         "icons": {
                           "card": {
@@ -75,6 +76,11 @@ import WhopSDK
                       "three_ds_verified": false,
                       "updated_at": "2026-01-01T12:00:00.000Z",
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "user_xxxxxxxxxxxxxx",
                         "name": "Dana Whitfield",
                         "profile_picture": {
@@ -124,6 +130,7 @@ import WhopSDK
                             last4: Nullable<String>.value("4242"),
                             networkTransactionId: Nullable<String>.value("016153570198200")
                         )),
+                        crypto: .null,
                         displayName: "Visa •••• 4242",
                         icons: PaymentMethodIcons(
                             card: PaymentMethodIconVariants(
@@ -166,6 +173,11 @@ import WhopSDK
                     threeDsVerified: false,
                     updatedAt: "2026-01-01T12:00:00.000Z",
                     user: Nullable<UserSummary>.value(UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "user_xxxxxxxxxxxxxx",
                         name: Nullable<String>.value("Dana Whitfield"),
                         profilePicture: UserProfilePicture(
@@ -218,6 +230,9 @@ import WhopSDK
                           "last4": "last4",
                           "network_transaction_id": "network_transaction_id"
                         },
+                        "crypto": {
+                          "transaction_hash": "transaction_hash"
+                        },
                         "display_name": "display_name",
                         "icons": {
                           "card": {
@@ -260,6 +275,14 @@ import WhopSDK
                       "three_ds_verified": true,
                       "updated_at": "updated_at",
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -293,6 +316,9 @@ import WhopSDK
                           "last4": "last4",
                           "network_transaction_id": "network_transaction_id"
                         },
+                        "crypto": {
+                          "transaction_hash": "transaction_hash"
+                        },
                         "display_name": "display_name",
                         "icons": {
                           "card": {
@@ -335,6 +361,14 @@ import WhopSDK
                       "three_ds_verified": true,
                       "updated_at": "updated_at",
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -388,82 +422,8 @@ import WhopSDK
                             last4: Nullable<String>.value("last4"),
                             networkTransactionId: Nullable<String>.value("network_transaction_id")
                         )),
-                        displayName: "display_name",
-                        icons: PaymentMethodIcons(
-                            card: PaymentMethodIconVariants(
-                                dark: PaymentMethodIconFiles(
-                                    png1X: "png_1x",
-                                    png2X: "png_2x",
-                                    png4X: "png_4x",
-                                    svg: "svg"
-                                ),
-                                light: PaymentMethodIconFiles(
-                                    png1X: "png_1x",
-                                    png2X: "png_2x",
-                                    png4X: "png_4x",
-                                    svg: "svg"
-                                )
-                            ),
-                            square: PaymentMethodIconVariants(
-                                dark: PaymentMethodIconFiles(
-                                    png1X: "png_1x",
-                                    png2X: "png_2x",
-                                    png4X: "png_4x",
-                                    svg: "svg"
-                                ),
-                                light: PaymentMethodIconFiles(
-                                    png1X: "png_1x",
-                                    png2X: "png_2x",
-                                    png4X: "png_4x",
-                                    svg: "svg"
-                                )
-                            )
-                        ),
-                        installmentCount: Nullable<Double>.value(1.1),
-                        paymentMethodType: "payment_method_type"
-                    )),
-                    paymentMethodId: Nullable<String>.value("payment_method_id"),
-                    paymentMethodType: Nullable<PaymentMethodTypes>.value(PaymentMethodTypes.acssDebit),
-                    returnUrl: Nullable<String>.value("return_url"),
-                    status: SetupIntentStatus.processing,
-                    threeDsLevel: Nullable<SetupIntentThreeDsLevel>.value(SetupIntentThreeDsLevel.mandateChallenge),
-                    threeDsVerified: true,
-                    updatedAt: "updated_at",
-                    user: Nullable<UserSummary>.value(UserSummary(
-                        id: "id",
-                        name: Nullable<String>.value("name"),
-                        profilePicture: UserProfilePicture(
-                            url: "url"
-                        ),
-                        username: "username"
-                    ))
-                ),
-                SetupIntent(
-                    accountId: Nullable<String>.value("account_id"),
-                    checkoutConfigurationId: Nullable<String>.value("checkout_configuration_id"),
-                    clientSecret: Nullable<String>.value("client_secret"),
-                    createdAt: "created_at",
-                    id: "id",
-                    lastSetupError: Nullable<SetupLastSetupError>.value(SetupLastSetupError(
-                        code: Nullable<String>.value("code"),
-                        message: Nullable<String>.value("message")
-                    )),
-                    memberId: Nullable<String>.value("member_id"),
-                    metadata: Nullable<[String: JSONValue]>.value([
-                        "metadata": JSONValue.object(
-                            [
-                                "key": JSONValue.string("value")
-                            ]
-                        )
-                    ]),
-                    paymentInstrument: Nullable<PaymentInstrument>.value(PaymentInstrument(
-                        card: Nullable<PaymentInstrumentCard>.value(PaymentInstrumentCard(
-                            brand: Nullable<String>.value("brand"),
-                            expMonth: Nullable<Double>.value(1.1),
-                            expYear: Nullable<Double>.value(1.1),
-                            issuerIdentificationNumber: Nullable<String>.value("issuer_identification_number"),
-                            last4: Nullable<String>.value("last4"),
-                            networkTransactionId: Nullable<String>.value("network_transaction_id")
+                        crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                            transactionHash: Nullable<String>.value("transaction_hash")
                         )),
                         displayName: "display_name",
                         icons: PaymentMethodIcons(
@@ -507,6 +467,102 @@ import WhopSDK
                     threeDsVerified: true,
                     updatedAt: "updated_at",
                     user: Nullable<UserSummary>.value(UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
+                        id: "id",
+                        name: Nullable<String>.value("name"),
+                        profilePicture: UserProfilePicture(
+                            url: "url"
+                        ),
+                        username: "username"
+                    ))
+                ),
+                SetupIntent(
+                    accountId: Nullable<String>.value("account_id"),
+                    checkoutConfigurationId: Nullable<String>.value("checkout_configuration_id"),
+                    clientSecret: Nullable<String>.value("client_secret"),
+                    createdAt: "created_at",
+                    id: "id",
+                    lastSetupError: Nullable<SetupLastSetupError>.value(SetupLastSetupError(
+                        code: Nullable<String>.value("code"),
+                        message: Nullable<String>.value("message")
+                    )),
+                    memberId: Nullable<String>.value("member_id"),
+                    metadata: Nullable<[String: JSONValue]>.value([
+                        "metadata": JSONValue.object(
+                            [
+                                "key": JSONValue.string("value")
+                            ]
+                        )
+                    ]),
+                    paymentInstrument: Nullable<PaymentInstrument>.value(PaymentInstrument(
+                        card: Nullable<PaymentInstrumentCard>.value(PaymentInstrumentCard(
+                            brand: Nullable<String>.value("brand"),
+                            expMonth: Nullable<Double>.value(1.1),
+                            expYear: Nullable<Double>.value(1.1),
+                            issuerIdentificationNumber: Nullable<String>.value("issuer_identification_number"),
+                            last4: Nullable<String>.value("last4"),
+                            networkTransactionId: Nullable<String>.value("network_transaction_id")
+                        )),
+                        crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                            transactionHash: Nullable<String>.value("transaction_hash")
+                        )),
+                        displayName: "display_name",
+                        icons: PaymentMethodIcons(
+                            card: PaymentMethodIconVariants(
+                                dark: PaymentMethodIconFiles(
+                                    png1X: "png_1x",
+                                    png2X: "png_2x",
+                                    png4X: "png_4x",
+                                    svg: "svg"
+                                ),
+                                light: PaymentMethodIconFiles(
+                                    png1X: "png_1x",
+                                    png2X: "png_2x",
+                                    png4X: "png_4x",
+                                    svg: "svg"
+                                )
+                            ),
+                            square: PaymentMethodIconVariants(
+                                dark: PaymentMethodIconFiles(
+                                    png1X: "png_1x",
+                                    png2X: "png_2x",
+                                    png4X: "png_4x",
+                                    svg: "svg"
+                                ),
+                                light: PaymentMethodIconFiles(
+                                    png1X: "png_1x",
+                                    png2X: "png_2x",
+                                    png4X: "png_4x",
+                                    svg: "svg"
+                                )
+                            )
+                        ),
+                        installmentCount: Nullable<Double>.value(1.1),
+                        paymentMethodType: "payment_method_type"
+                    )),
+                    paymentMethodId: Nullable<String>.value("payment_method_id"),
+                    paymentMethodType: Nullable<PaymentMethodTypes>.value(PaymentMethodTypes.acssDebit),
+                    returnUrl: Nullable<String>.value("return_url"),
+                    status: SetupIntentStatus.processing,
+                    threeDsLevel: Nullable<SetupIntentThreeDsLevel>.value(SetupIntentThreeDsLevel.mandateChallenge),
+                    threeDsVerified: true,
+                    updatedAt: "updated_at",
+                    user: Nullable<UserSummary>.value(UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -555,6 +611,9 @@ import WhopSDK
                       "last4": "4242",
                       "network_transaction_id": "016153570198200"
                     },
+                    "crypto": {
+                      "transaction_hash": "transaction_hash"
+                    },
                     "display_name": "Visa •••• 4242",
                     "icons": {
                       "card": {
@@ -597,6 +656,11 @@ import WhopSDK
                   "three_ds_verified": false,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -635,6 +699,9 @@ import WhopSDK
                     issuerIdentificationNumber: Nullable<String>.value("41111111"),
                     last4: Nullable<String>.value("4242"),
                     networkTransactionId: Nullable<String>.value("016153570198200")
+                )),
+                crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                    transactionHash: Nullable<String>.value("transaction_hash")
                 )),
                 displayName: "Visa •••• 4242",
                 icons: PaymentMethodIcons(
@@ -678,6 +745,11 @@ import WhopSDK
             threeDsVerified: false,
             updatedAt: "2026-01-01T12:00:00.000Z",
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -723,6 +795,9 @@ import WhopSDK
                       "last4": "last4",
                       "network_transaction_id": "network_transaction_id"
                     },
+                    "crypto": {
+                      "transaction_hash": "transaction_hash"
+                    },
                     "display_name": "display_name",
                     "icons": {
                       "card": {
@@ -765,6 +840,14 @@ import WhopSDK
                   "three_ds_verified": true,
                   "updated_at": "updated_at",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -808,6 +891,9 @@ import WhopSDK
                     last4: Nullable<String>.value("last4"),
                     networkTransactionId: Nullable<String>.value("network_transaction_id")
                 )),
+                crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                    transactionHash: Nullable<String>.value("transaction_hash")
+                )),
                 displayName: "display_name",
                 icons: PaymentMethodIcons(
                     card: PaymentMethodIconVariants(
@@ -850,6 +936,14 @@ import WhopSDK
             threeDsVerified: true,
             updatedAt: "updated_at",
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -893,6 +987,9 @@ import WhopSDK
                       "last4": "4242",
                       "network_transaction_id": "016153570198200"
                     },
+                    "crypto": {
+                      "transaction_hash": "transaction_hash"
+                    },
                     "display_name": "Visa •••• 4242",
                     "icons": {
                       "card": {
@@ -935,6 +1032,11 @@ import WhopSDK
                   "three_ds_verified": false,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -973,6 +1075,9 @@ import WhopSDK
                     issuerIdentificationNumber: Nullable<String>.value("41111111"),
                     last4: Nullable<String>.value("4242"),
                     networkTransactionId: Nullable<String>.value("016153570198200")
+                )),
+                crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                    transactionHash: Nullable<String>.value("transaction_hash")
                 )),
                 displayName: "Visa •••• 4242",
                 icons: PaymentMethodIcons(
@@ -1016,6 +1121,11 @@ import WhopSDK
             threeDsVerified: false,
             updatedAt: "2026-01-01T12:00:00.000Z",
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -1061,6 +1171,9 @@ import WhopSDK
                       "last4": "last4",
                       "network_transaction_id": "network_transaction_id"
                     },
+                    "crypto": {
+                      "transaction_hash": "transaction_hash"
+                    },
                     "display_name": "display_name",
                     "icons": {
                       "card": {
@@ -1103,6 +1216,14 @@ import WhopSDK
                   "three_ds_verified": true,
                   "updated_at": "updated_at",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -1146,6 +1267,9 @@ import WhopSDK
                     last4: Nullable<String>.value("last4"),
                     networkTransactionId: Nullable<String>.value("network_transaction_id")
                 )),
+                crypto: Nullable<PaymentInstrumentCrypto>.value(PaymentInstrumentCrypto(
+                    transactionHash: Nullable<String>.value("transaction_hash")
+                )),
                 displayName: "display_name",
                 icons: PaymentMethodIcons(
                     card: PaymentMethodIconVariants(
@@ -1188,6 +1312,14 @@ import WhopSDK
             threeDsVerified: true,
             updatedAt: "updated_at",
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(

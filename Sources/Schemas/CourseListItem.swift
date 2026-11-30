@@ -14,6 +14,8 @@ public struct CourseListItem: Codable, Hashable, Sendable {
     public let createdAt: Date
     /// A brief summary of the course content and objectives. Null if no description has been set.
     public let description: Nullable<String>
+    /// The parent experience that this course belongs to.
+    public let experience: CourseListItemExperience
     /// The unique identifier for the course.
     public let id: String
     /// The spoken language of the video content, used to generate accurate closed captions. One of: en, es, it, pt, de, fr, pl, ru, nl, ca, tr, sv, uk, no, fi, sk, el, cs, hr, da, ro, bg.
@@ -54,6 +56,7 @@ public struct CourseListItem: Codable, Hashable, Sendable {
         coverImage: Nullable<String>,
         createdAt: Date,
         description: Nullable<String>,
+        experience: CourseListItemExperience,
         id: String,
         language: Languages,
         latestLessonCreatedAt: Nullable<Date>,
@@ -77,6 +80,7 @@ public struct CourseListItem: Codable, Hashable, Sendable {
         self.coverImage = coverImage
         self.createdAt = createdAt
         self.description = description
+        self.experience = experience
         self.id = id
         self.language = language
         self.latestLessonCreatedAt = latestLessonCreatedAt
@@ -103,6 +107,7 @@ public struct CourseListItem: Codable, Hashable, Sendable {
         self.coverImage = try container.decode(Nullable<String>.self, forKey: .coverImage)
         self.createdAt = try container.decode(Date.self, forKey: .createdAt)
         self.description = try container.decode(Nullable<String>.self, forKey: .description)
+        self.experience = try container.decode(CourseListItemExperience.self, forKey: .experience)
         self.id = try container.decode(String.self, forKey: .id)
         self.language = try container.decode(Languages.self, forKey: .language)
         self.latestLessonCreatedAt = try container.decode(Nullable<Date>.self, forKey: .latestLessonCreatedAt)
@@ -130,6 +135,7 @@ public struct CourseListItem: Codable, Hashable, Sendable {
         try container.encode(self.coverImage, forKey: .coverImage)
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.description, forKey: .description)
+        try container.encode(self.experience, forKey: .experience)
         try container.encode(self.id, forKey: .id)
         try container.encode(self.language, forKey: .language)
         try container.encode(self.latestLessonCreatedAt, forKey: .latestLessonCreatedAt)
@@ -155,6 +161,7 @@ public struct CourseListItem: Codable, Hashable, Sendable {
         case coverImage = "cover_image"
         case createdAt = "created_at"
         case description
+        case experience
         case id
         case language
         case latestLessonCreatedAt = "latest_lesson_created_at"

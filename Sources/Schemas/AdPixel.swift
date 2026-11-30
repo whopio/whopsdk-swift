@@ -1,6 +1,8 @@
 import Foundation
 
 public struct AdPixel: Codable, Hashable, Sendable {
+    /// The business whose claimed campaigns send conversions to this pixel, with its name and logo.
+    public let account: StorefrontAccount
     /// The business whose claimed campaigns send conversions to this pixel, prefixed `biz_`.
     public let accountId: String
     /// When the pixel was added, as an ISO 8601 timestamp.
@@ -23,6 +25,7 @@ public struct AdPixel: Codable, Hashable, Sendable {
     public let additionalProperties: [String: JSONValue]
 
     public init(
+        account: StorefrontAccount,
         accountId: String,
         createdAt: String,
         errorMessage: Nullable<String>,
@@ -34,6 +37,7 @@ public struct AdPixel: Codable, Hashable, Sendable {
         updatedAt: String,
         additionalProperties: [String: JSONValue] = .init()
     ) {
+        self.account = account
         self.accountId = accountId
         self.createdAt = createdAt
         self.errorMessage = errorMessage
@@ -48,6 +52,7 @@ public struct AdPixel: Codable, Hashable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.account = try container.decode(StorefrontAccount.self, forKey: .account)
         self.accountId = try container.decode(String.self, forKey: .accountId)
         self.createdAt = try container.decode(String.self, forKey: .createdAt)
         self.errorMessage = try container.decode(Nullable<String>.self, forKey: .errorMessage)
@@ -63,6 +68,7 @@ public struct AdPixel: Codable, Hashable, Sendable {
     public func encode(to encoder: Encoder) throws -> Void {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
+        try container.encode(self.account, forKey: .account)
         try container.encode(self.accountId, forKey: .accountId)
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.errorMessage, forKey: .errorMessage)
@@ -76,6 +82,7 @@ public struct AdPixel: Codable, Hashable, Sendable {
 
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
+        case account
         case accountId = "account_id"
         case createdAt = "created_at"
         case errorMessage = "error_message"

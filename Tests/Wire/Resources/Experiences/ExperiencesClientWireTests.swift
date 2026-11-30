@@ -20,8 +20,8 @@ import WhopSDK
                       },
                       "company": {
                         "id": "biz_xxxxxxxxxxxxxx",
-                        "route": "pickaxe",
-                        "title": "Pickaxe"
+                        "route": "shine-time-auto-detailing",
+                        "title": "Shine Time Auto Detailing"
                       },
                       "created_at": "2023-12-01T05:00:00Z",
                       "id": "exp_xxxxxxxxxxxxxx",
@@ -29,7 +29,7 @@ import WhopSDK
                         "url": "https://media.whop.com/abc123/optimized.jpg"
                       },
                       "is_public": true,
-                      "name": "Trading Signals Chat",
+                      "name": "Detailing Tips Chat",
                       "order": "123.45"
                     }
                   ],
@@ -60,8 +60,8 @@ import WhopSDK
                     ),
                     company: ExperienceListItemCompany(
                         id: "biz_xxxxxxxxxxxxxx",
-                        route: "pickaxe",
-                        title: "Pickaxe"
+                        route: "shine-time-auto-detailing",
+                        title: "Shine Time Auto Detailing"
                     ),
                     createdAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
                     id: "exp_xxxxxxxxxxxxxx",
@@ -69,7 +69,7 @@ import WhopSDK
                         url: Nullable<String>.value("https://media.whop.com/abc123/optimized.jpg")
                     )),
                     isPublic: true,
-                    name: "Trading Signals Chat",
+                    name: "Detailing Tips Chat",
                     order: Nullable<String>.value("123.45")
                 )
             ],
@@ -236,8 +236,8 @@ import WhopSDK
                   },
                   "company": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "route": "pickaxe",
-                    "title": "Pickaxe"
+                    "route": "shine-time-auto-detailing",
+                    "title": "Shine Time Auto Detailing"
                   },
                   "created_at": "2023-12-01T05:00:00Z",
                   "id": "exp_xxxxxxxxxxxxxx",
@@ -245,13 +245,13 @@ import WhopSDK
                     "url": "https://media.whop.com/abc123/optimized.jpg"
                   },
                   "is_public": true,
-                  "name": "Trading Signals Chat",
+                  "name": "Detailing Tips Chat",
                   "order": "123.45",
                   "products": [
                     {
                       "id": "prod_xxxxxxxxxxxxx",
-                      "route": "pickaxe-analytics",
-                      "title": "Pickaxe Analytics"
+                      "route": "ceramic-coating-package",
+                      "title": "Ceramic Coating Package"
                     }
                   ]
                 }
@@ -273,8 +273,8 @@ import WhopSDK
             ),
             company: ExperienceCompany(
                 id: "biz_xxxxxxxxxxxxxx",
-                route: "pickaxe",
-                title: "Pickaxe"
+                route: "shine-time-auto-detailing",
+                title: "Shine Time Auto Detailing"
             ),
             createdAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
             id: "exp_xxxxxxxxxxxxxx",
@@ -282,13 +282,13 @@ import WhopSDK
                 url: Nullable<String>.value("https://media.whop.com/abc123/optimized.jpg")
             )),
             isPublic: true,
-            name: "Trading Signals Chat",
+            name: "Detailing Tips Chat",
             order: Nullable<String>.value("123.45"),
             products: [
                 ExperienceProductsItem(
                     id: "prod_xxxxxxxxxxxxx",
-                    route: "pickaxe-analytics",
-                    title: "Pickaxe Analytics"
+                    route: "ceramic-coating-package",
+                    title: "Ceramic Coating Package"
                 )
             ]
         )
@@ -408,8 +408,8 @@ import WhopSDK
                   },
                   "company": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "route": "pickaxe",
-                    "title": "Pickaxe"
+                    "route": "shine-time-auto-detailing",
+                    "title": "Shine Time Auto Detailing"
                   },
                   "created_at": "2023-12-01T05:00:00Z",
                   "id": "exp_xxxxxxxxxxxxxx",
@@ -417,13 +417,13 @@ import WhopSDK
                     "url": "https://media.whop.com/abc123/optimized.jpg"
                   },
                   "is_public": true,
-                  "name": "Trading Signals Chat",
+                  "name": "Detailing Tips Chat",
                   "order": "123.45",
                   "products": [
                     {
                       "id": "prod_xxxxxxxxxxxxx",
-                      "route": "pickaxe-analytics",
-                      "title": "Pickaxe Analytics"
+                      "route": "ceramic-coating-package",
+                      "title": "Ceramic Coating Package"
                     }
                   ]
                 }
@@ -445,8 +445,8 @@ import WhopSDK
             ),
             company: ExperienceCompany(
                 id: "biz_xxxxxxxxxxxxxx",
-                route: "pickaxe",
-                title: "Pickaxe"
+                route: "shine-time-auto-detailing",
+                title: "Shine Time Auto Detailing"
             ),
             createdAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
             id: "exp_xxxxxxxxxxxxxx",
@@ -454,13 +454,13 @@ import WhopSDK
                 url: Nullable<String>.value("https://media.whop.com/abc123/optimized.jpg")
             )),
             isPublic: true,
-            name: "Trading Signals Chat",
+            name: "Detailing Tips Chat",
             order: Nullable<String>.value("123.45"),
             products: [
                 ExperienceProductsItem(
                     id: "prod_xxxxxxxxxxxxx",
-                    route: "pickaxe-analytics",
-                    title: "Pickaxe Analytics"
+                    route: "ceramic-coating-package",
+                    title: "Ceramic Coating Package"
                 )
             ]
         )
@@ -618,8 +618,8 @@ import WhopSDK
                   },
                   "company": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "route": "pickaxe",
-                    "title": "Pickaxe"
+                    "route": "shine-time-auto-detailing",
+                    "title": "Shine Time Auto Detailing"
                   },
                   "created_at": "2023-12-01T05:00:00Z",
                   "id": "exp_xxxxxxxxxxxxxx",
@@ -627,13 +627,13 @@ import WhopSDK
                     "url": "https://media.whop.com/abc123/optimized.jpg"
                   },
                   "is_public": true,
-                  "name": "Trading Signals Chat",
+                  "name": "Detailing Tips Chat",
                   "order": "123.45",
                   "products": [
                     {
                       "id": "prod_xxxxxxxxxxxxx",
-                      "route": "pickaxe-analytics",
-                      "title": "Pickaxe Analytics"
+                      "route": "ceramic-coating-package",
+                      "title": "Ceramic Coating Package"
                     }
                   ]
                 }
@@ -655,8 +655,8 @@ import WhopSDK
             ),
             company: ExperienceCompany(
                 id: "biz_xxxxxxxxxxxxxx",
-                route: "pickaxe",
-                title: "Pickaxe"
+                route: "shine-time-auto-detailing",
+                title: "Shine Time Auto Detailing"
             ),
             createdAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
             id: "exp_xxxxxxxxxxxxxx",
@@ -664,13 +664,13 @@ import WhopSDK
                 url: Nullable<String>.value("https://media.whop.com/abc123/optimized.jpg")
             )),
             isPublic: true,
-            name: "Trading Signals Chat",
+            name: "Detailing Tips Chat",
             order: Nullable<String>.value("123.45"),
             products: [
                 ExperienceProductsItem(
                     id: "prod_xxxxxxxxxxxxx",
-                    route: "pickaxe-analytics",
-                    title: "Pickaxe Analytics"
+                    route: "ceramic-coating-package",
+                    title: "Ceramic Coating Package"
                 )
             ]
         )
@@ -786,8 +786,8 @@ import WhopSDK
                   },
                   "company": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "route": "pickaxe",
-                    "title": "Pickaxe"
+                    "route": "shine-time-auto-detailing",
+                    "title": "Shine Time Auto Detailing"
                   },
                   "created_at": "2023-12-01T05:00:00Z",
                   "id": "exp_xxxxxxxxxxxxxx",
@@ -795,13 +795,13 @@ import WhopSDK
                     "url": "https://media.whop.com/abc123/optimized.jpg"
                   },
                   "is_public": true,
-                  "name": "Trading Signals Chat",
+                  "name": "Detailing Tips Chat",
                   "order": "123.45",
                   "products": [
                     {
                       "id": "prod_xxxxxxxxxxxxx",
-                      "route": "pickaxe-analytics",
-                      "title": "Pickaxe Analytics"
+                      "route": "ceramic-coating-package",
+                      "title": "Ceramic Coating Package"
                     }
                   ]
                 }
@@ -823,8 +823,8 @@ import WhopSDK
             ),
             company: ExperienceCompany(
                 id: "biz_xxxxxxxxxxxxxx",
-                route: "pickaxe",
-                title: "Pickaxe"
+                route: "shine-time-auto-detailing",
+                title: "Shine Time Auto Detailing"
             ),
             createdAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
             id: "exp_xxxxxxxxxxxxxx",
@@ -832,13 +832,13 @@ import WhopSDK
                 url: Nullable<String>.value("https://media.whop.com/abc123/optimized.jpg")
             )),
             isPublic: true,
-            name: "Trading Signals Chat",
+            name: "Detailing Tips Chat",
             order: Nullable<String>.value("123.45"),
             products: [
                 ExperienceProductsItem(
                     id: "prod_xxxxxxxxxxxxx",
-                    route: "pickaxe-analytics",
-                    title: "Pickaxe Analytics"
+                    route: "ceramic-coating-package",
+                    title: "Ceramic Coating Package"
                 )
             ]
         )
@@ -954,8 +954,8 @@ import WhopSDK
                   },
                   "company": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "route": "pickaxe",
-                    "title": "Pickaxe"
+                    "route": "shine-time-auto-detailing",
+                    "title": "Shine Time Auto Detailing"
                   },
                   "created_at": "2023-12-01T05:00:00Z",
                   "id": "exp_xxxxxxxxxxxxxx",
@@ -963,13 +963,13 @@ import WhopSDK
                     "url": "https://media.whop.com/abc123/optimized.jpg"
                   },
                   "is_public": true,
-                  "name": "Trading Signals Chat",
+                  "name": "Detailing Tips Chat",
                   "order": "123.45",
                   "products": [
                     {
                       "id": "prod_xxxxxxxxxxxxx",
-                      "route": "pickaxe-analytics",
-                      "title": "Pickaxe Analytics"
+                      "route": "ceramic-coating-package",
+                      "title": "Ceramic Coating Package"
                     }
                   ]
                 }
@@ -991,8 +991,8 @@ import WhopSDK
             ),
             company: ExperienceCompany(
                 id: "biz_xxxxxxxxxxxxxx",
-                route: "pickaxe",
-                title: "Pickaxe"
+                route: "shine-time-auto-detailing",
+                title: "Shine Time Auto Detailing"
             ),
             createdAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
             id: "exp_xxxxxxxxxxxxxx",
@@ -1000,13 +1000,13 @@ import WhopSDK
                 url: Nullable<String>.value("https://media.whop.com/abc123/optimized.jpg")
             )),
             isPublic: true,
-            name: "Trading Signals Chat",
+            name: "Detailing Tips Chat",
             order: Nullable<String>.value("123.45"),
             products: [
                 ExperienceProductsItem(
                     id: "prod_xxxxxxxxxxxxx",
-                    route: "pickaxe-analytics",
-                    title: "Pickaxe Analytics"
+                    route: "ceramic-coating-package",
+                    title: "Ceramic Coating Package"
                 )
             ]
         )
@@ -1122,8 +1122,8 @@ import WhopSDK
                   },
                   "company": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "route": "pickaxe",
-                    "title": "Pickaxe"
+                    "route": "shine-time-auto-detailing",
+                    "title": "Shine Time Auto Detailing"
                   },
                   "created_at": "2023-12-01T05:00:00Z",
                   "id": "exp_xxxxxxxxxxxxxx",
@@ -1131,13 +1131,13 @@ import WhopSDK
                     "url": "https://media.whop.com/abc123/optimized.jpg"
                   },
                   "is_public": true,
-                  "name": "Trading Signals Chat",
+                  "name": "Detailing Tips Chat",
                   "order": "123.45",
                   "products": [
                     {
                       "id": "prod_xxxxxxxxxxxxx",
-                      "route": "pickaxe-analytics",
-                      "title": "Pickaxe Analytics"
+                      "route": "ceramic-coating-package",
+                      "title": "Ceramic Coating Package"
                     }
                   ]
                 }
@@ -1159,8 +1159,8 @@ import WhopSDK
             ),
             company: ExperienceCompany(
                 id: "biz_xxxxxxxxxxxxxx",
-                route: "pickaxe",
-                title: "Pickaxe"
+                route: "shine-time-auto-detailing",
+                title: "Shine Time Auto Detailing"
             ),
             createdAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
             id: "exp_xxxxxxxxxxxxxx",
@@ -1168,13 +1168,13 @@ import WhopSDK
                 url: Nullable<String>.value("https://media.whop.com/abc123/optimized.jpg")
             )),
             isPublic: true,
-            name: "Trading Signals Chat",
+            name: "Detailing Tips Chat",
             order: Nullable<String>.value("123.45"),
             products: [
                 ExperienceProductsItem(
                     id: "prod_xxxxxxxxxxxxx",
-                    route: "pickaxe-analytics",
-                    title: "Pickaxe Analytics"
+                    route: "ceramic-coating-package",
+                    title: "Ceramic Coating Package"
                 )
             ]
         )

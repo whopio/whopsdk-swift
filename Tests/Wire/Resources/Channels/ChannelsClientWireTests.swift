@@ -32,6 +32,7 @@ import WhopSDK
                           }
                         ],
                         "object": "file",
+                        "optimized_url": null,
                         "removed_by_moderation": false,
                         "size": 9670,
                         "upload_headers": {
@@ -65,6 +66,7 @@ import WhopSDK
                               }
                             ],
                             "object": "file",
+                            "optimized_url": null,
                             "removed_by_moderation": false,
                             "size": 9670,
                             "upload_headers": {
@@ -79,6 +81,11 @@ import WhopSDK
                           }
                         ],
                         "author": {
+                          "badges": [
+                            {
+                              "type": "whop_team"
+                            }
+                          ],
                           "id": "user_xxxxxxxxxxxxxx",
                           "name": "Dana Whitfield",
                           "profile_picture": {
@@ -88,8 +95,9 @@ import WhopSDK
                         },
                         "author_is_team_member": false,
                         "author_user_id": "user_xxxxxxxxxxxxxx",
+                        "automation": null,
                         "channel_id": "feed_xxxxxxxxxxxxxxxxxxxxxx",
-                        "content": "Content 1",
+                        "content": "Which detailing service should we demonstrate next?",
                         "created_at": "2026-01-01T12:00:00.000Z",
                         "custom_author": {
                           "display_name": null,
@@ -110,6 +118,7 @@ import WhopSDK
                               }
                             ],
                             "object": "file",
+                            "optimized_url": null,
                             "removed_by_moderation": false,
                             "size": 9670,
                             "upload_headers": {
@@ -144,6 +153,7 @@ import WhopSDK
                             "url": null
                           }
                         ],
+                        "external_message": null,
                         "gifs": [
                           {
                             "height": 1,
@@ -172,12 +182,12 @@ import WhopSDK
                         ],
                         "message_type": "regular",
                         "pinned": false,
-                        "plain_content": "Content 1",
+                        "plain_content": "Which detailing service should we demonstrate next?",
                         "poll": {
                           "options": [
                             {
                               "id": "1",
-                              "text": "A",
+                              "text": "Ceramic coating",
                               "vote_count": 0,
                               "voted": false
                             }
@@ -203,6 +213,7 @@ import WhopSDK
                         {
                           "channel_id": "feed_xxxxxxxxxxxxxxxxxxxxxx",
                           "created_at": "2026-01-01T12:00:00.000Z",
+                          "deleted_at": null,
                           "id": "memb_1_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                           "inbox_status": null,
                           "last_viewed_at": "2026-01-01T12:00:00.000Z",
@@ -211,6 +222,11 @@ import WhopSDK
                           "unread": false,
                           "updated_at": "2026-01-01T12:00:00.000Z",
                           "user": {
+                            "badges": [
+                              {
+                                "type": "whop_team"
+                              }
+                            ],
                             "id": "user_xxxxxxxxxxxxxx",
                             "name": "Dana Whitfield",
                             "profile_picture": {
@@ -224,6 +240,7 @@ import WhopSDK
                       "membership": {
                         "channel_id": "feed_xxxxxxxxxxxxxxxxxxxxxx",
                         "created_at": "2026-01-01T12:00:00.000Z",
+                        "deleted_at": null,
                         "id": "memb_1_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                         "inbox_status": null,
                         "last_viewed_at": "2026-01-01T12:00:00.000Z",
@@ -232,6 +249,11 @@ import WhopSDK
                         "unread": false,
                         "updated_at": "2026-01-01T12:00:00.000Z",
                         "user": {
+                          "badges": [
+                            {
+                              "type": "whop_team"
+                            }
+                          ],
                           "id": "user_xxxxxxxxxxxxxx",
                           "name": "Dana Whitfield",
                           "profile_picture": {
@@ -303,6 +325,7 @@ import WhopSDK
                             )
                         ])),
                         object: "file",
+                        optimizedUrl: .null,
                         removedByModeration: false,
                         size: Nullable<Int>.value(9670),
                         uploadHeaders: Optional([
@@ -336,6 +359,7 @@ import WhopSDK
                                     )
                                 ])),
                                 object: "file",
+                                optimizedUrl: .null,
                                 removedByModeration: false,
                                 size: Nullable<Int>.value(9670),
                                 uploadHeaders: Optional([
@@ -350,6 +374,11 @@ import WhopSDK
                             )
                         ],
                         author: Nullable<UserSummary>.value(UserSummary(
+                            badges: [
+                                UserBadge(
+                                    type: UserBadgeType.whopTeam
+                                )
+                            ],
                             id: "user_xxxxxxxxxxxxxx",
                             name: Nullable<String>.value("Dana Whitfield"),
                             profilePicture: UserProfilePicture(
@@ -359,8 +388,9 @@ import WhopSDK
                         )),
                         authorIsTeamMember: false,
                         authorUserId: Nullable<String>.value("user_xxxxxxxxxxxxxx"),
+                        automation: .null,
                         channelId: "feed_xxxxxxxxxxxxxxxxxxxxxx",
-                        content: Nullable<String>.value("Content 1"),
+                        content: Nullable<String>.value("Which detailing service should we demonstrate next?"),
                         createdAt: "2026-01-01T12:00:00.000Z",
                         customAuthor: Nullable<MessageCustomAuthor>.value(MessageCustomAuthor(
                             displayName: .null,
@@ -381,6 +411,7 @@ import WhopSDK
                                     )
                                 ])),
                                 object: "file",
+                                optimizedUrl: .null,
                                 removedByModeration: false,
                                 size: Nullable<Int>.value(9670),
                                 uploadHeaders: Optional([
@@ -415,6 +446,7 @@ import WhopSDK
                                 url: .null
                             )
                         ],
+                        externalMessage: .null,
                         gifs: [
                             Gif(
                                 height: 1,
@@ -443,12 +475,12 @@ import WhopSDK
                         ],
                         messageType: ChatMessageMessageType.regular,
                         pinned: false,
-                        plainContent: Nullable<String>.value("Content 1"),
+                        plainContent: Nullable<String>.value("Which detailing service should we demonstrate next?"),
                         poll: Nullable<ChatMessagePoll>.value(ChatMessagePoll(
                             options: [
                                 ChatMessagePollOption(
                                     id: "1",
-                                    text: "A",
+                                    text: "Ceramic coating",
                                     voteCount: 0,
                                     voted: false
                                 )
@@ -474,6 +506,7 @@ import WhopSDK
                         ChannelMember(
                             channelId: "feed_xxxxxxxxxxxxxxxxxxxxxx",
                             createdAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+                            deletedAt: .null,
                             id: Nullable<String>.value("memb_1_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                             inboxStatus: .null,
                             lastViewedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -482,6 +515,11 @@ import WhopSDK
                             unread: Nullable<Bool>.value(false),
                             updatedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                             user: UserSummary(
+                                badges: [
+                                    UserBadge(
+                                        type: UserBadgeType.whopTeam
+                                    )
+                                ],
                                 id: "user_xxxxxxxxxxxxxx",
                                 name: Nullable<String>.value("Dana Whitfield"),
                                 profilePicture: UserProfilePicture(
@@ -495,6 +533,7 @@ import WhopSDK
                     membership: Nullable<ChannelMember>.value(ChannelMember(
                         channelId: "feed_xxxxxxxxxxxxxxxxxxxxxx",
                         createdAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+                        deletedAt: .null,
                         id: Nullable<String>.value("memb_1_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                         inboxStatus: .null,
                         lastViewedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -503,6 +542,11 @@ import WhopSDK
                         unread: Nullable<Bool>.value(false),
                         updatedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                         user: UserSummary(
+                            badges: [
+                                UserBadge(
+                                    type: UserBadgeType.whopTeam
+                                )
+                            ],
                             id: "user_xxxxxxxxxxxxxx",
                             name: Nullable<String>.value("Dana Whitfield"),
                             profilePicture: UserProfilePicture(
@@ -584,6 +628,7 @@ import WhopSDK
                           }
                         ],
                         "object": "object",
+                        "optimized_url": "optimized_url",
                         "removed_by_moderation": true,
                         "size": 1,
                         "upload_headers": {
@@ -614,6 +659,7 @@ import WhopSDK
                             "multipart_upload_id": "multipart_upload_id",
                             "multipart_upload_urls": [],
                             "object": "object",
+                            "optimized_url": "optimized_url",
                             "removed_by_moderation": true,
                             "size": 1,
                             "upload_headers": {
@@ -640,6 +686,7 @@ import WhopSDK
                             "multipart_upload_id": "multipart_upload_id",
                             "multipart_upload_urls": [],
                             "object": "object",
+                            "optimized_url": "optimized_url",
                             "removed_by_moderation": true,
                             "size": 1,
                             "upload_headers": {
@@ -656,6 +703,14 @@ import WhopSDK
                           }
                         ],
                         "author": {
+                          "badges": [
+                            {
+                              "type": "whop_team"
+                            },
+                            {
+                              "type": "whop_team"
+                            }
+                          ],
                           "id": "id",
                           "name": "name",
                           "profile_picture": {
@@ -665,6 +720,10 @@ import WhopSDK
                         },
                         "author_is_team_member": true,
                         "author_user_id": "author_user_id",
+                        "automation": {
+                          "id": "id",
+                          "name": "name"
+                        },
                         "channel_id": "channel_id",
                         "content": "content",
                         "created_at": "created_at",
@@ -679,6 +738,7 @@ import WhopSDK
                             "height": null,
                             "id": "id",
                             "object": "object",
+                            "optimized_url": null,
                             "removed_by_moderation": true,
                             "size": null,
                             "upload_status": "pending",
@@ -762,6 +822,14 @@ import WhopSDK
                             "url": "url"
                           }
                         ],
+                        "external_message": {
+                          "from_address": "from_address",
+                          "id": "id",
+                          "object": "email_message",
+                          "status": "received",
+                          "subject": "subject",
+                          "to_address": "to_address"
+                        },
                         "gifs": [
                           {
                             "height": 1,
@@ -850,6 +918,38 @@ import WhopSDK
                             "value": "value"
                           }
                         ],
+                        "replying_to_message": {
+                          "attachments": [],
+                          "author": null,
+                          "author_is_team_member": true,
+                          "author_user_id": "author_user_id",
+                          "automation": null,
+                          "channel_id": "channel_id",
+                          "content": "content",
+                          "created_at": "created_at",
+                          "custom_author": null,
+                          "deleted_at": "deleted_at",
+                          "edited": true,
+                          "embeds": [],
+                          "external_message": null,
+                          "gifs": [],
+                          "id": "id",
+                          "link_previews": [],
+                          "mentioned_user_ids": [
+                            "mentioned_user_ids",
+                            "mentioned_user_ids"
+                          ],
+                          "message_type": "regular",
+                          "pinned": true,
+                          "plain_content": "plain_content",
+                          "poll": null,
+                          "reaction_counts": [],
+                          "replying_to_message": null,
+                          "replying_to_message_id": "replying_to_message_id",
+                          "replying_to_user_id": "replying_to_user_id",
+                          "updated_at": "updated_at",
+                          "view_count": 1
+                        },
                         "replying_to_message_id": "replying_to_message_id",
                         "replying_to_user_id": "replying_to_user_id",
                         "updated_at": "updated_at",
@@ -861,6 +961,7 @@ import WhopSDK
                         {
                           "channel_id": "channel_id",
                           "created_at": "created_at",
+                          "deleted_at": "deleted_at",
                           "id": "id",
                           "inbox_status": "requested",
                           "last_viewed_at": "last_viewed_at",
@@ -869,6 +970,14 @@ import WhopSDK
                           "unread": true,
                           "updated_at": "updated_at",
                           "user": {
+                            "badges": [
+                              {
+                                "type": "whop_team"
+                              },
+                              {
+                                "type": "whop_team"
+                              }
+                            ],
                             "id": "id",
                             "name": "name",
                             "profile_picture": {
@@ -881,6 +990,7 @@ import WhopSDK
                         {
                           "channel_id": "channel_id",
                           "created_at": "created_at",
+                          "deleted_at": "deleted_at",
                           "id": "id",
                           "inbox_status": "requested",
                           "last_viewed_at": "last_viewed_at",
@@ -889,6 +999,14 @@ import WhopSDK
                           "unread": true,
                           "updated_at": "updated_at",
                           "user": {
+                            "badges": [
+                              {
+                                "type": "whop_team"
+                              },
+                              {
+                                "type": "whop_team"
+                              }
+                            ],
                             "id": "id",
                             "name": "name",
                             "profile_picture": {
@@ -902,6 +1020,7 @@ import WhopSDK
                       "membership": {
                         "channel_id": "channel_id",
                         "created_at": "created_at",
+                        "deleted_at": "deleted_at",
                         "id": "id",
                         "inbox_status": "requested",
                         "last_viewed_at": "last_viewed_at",
@@ -910,6 +1029,14 @@ import WhopSDK
                         "unread": true,
                         "updated_at": "updated_at",
                         "user": {
+                          "badges": [
+                            {
+                              "type": "whop_team"
+                            },
+                            {
+                              "type": "whop_team"
+                            }
+                          ],
                           "id": "id",
                           "name": "name",
                           "profile_picture": {
@@ -968,6 +1095,7 @@ import WhopSDK
                           }
                         ],
                         "object": "object",
+                        "optimized_url": "optimized_url",
                         "removed_by_moderation": true,
                         "size": 1,
                         "upload_headers": {
@@ -998,6 +1126,7 @@ import WhopSDK
                             "multipart_upload_id": "multipart_upload_id",
                             "multipart_upload_urls": [],
                             "object": "object",
+                            "optimized_url": "optimized_url",
                             "removed_by_moderation": true,
                             "size": 1,
                             "upload_headers": {
@@ -1024,6 +1153,7 @@ import WhopSDK
                             "multipart_upload_id": "multipart_upload_id",
                             "multipart_upload_urls": [],
                             "object": "object",
+                            "optimized_url": "optimized_url",
                             "removed_by_moderation": true,
                             "size": 1,
                             "upload_headers": {
@@ -1040,6 +1170,14 @@ import WhopSDK
                           }
                         ],
                         "author": {
+                          "badges": [
+                            {
+                              "type": "whop_team"
+                            },
+                            {
+                              "type": "whop_team"
+                            }
+                          ],
                           "id": "id",
                           "name": "name",
                           "profile_picture": {
@@ -1049,6 +1187,10 @@ import WhopSDK
                         },
                         "author_is_team_member": true,
                         "author_user_id": "author_user_id",
+                        "automation": {
+                          "id": "id",
+                          "name": "name"
+                        },
                         "channel_id": "channel_id",
                         "content": "content",
                         "created_at": "created_at",
@@ -1063,6 +1205,7 @@ import WhopSDK
                             "height": null,
                             "id": "id",
                             "object": "object",
+                            "optimized_url": null,
                             "removed_by_moderation": true,
                             "size": null,
                             "upload_status": "pending",
@@ -1146,6 +1289,14 @@ import WhopSDK
                             "url": "url"
                           }
                         ],
+                        "external_message": {
+                          "from_address": "from_address",
+                          "id": "id",
+                          "object": "email_message",
+                          "status": "received",
+                          "subject": "subject",
+                          "to_address": "to_address"
+                        },
                         "gifs": [
                           {
                             "height": 1,
@@ -1234,6 +1385,38 @@ import WhopSDK
                             "value": "value"
                           }
                         ],
+                        "replying_to_message": {
+                          "attachments": [],
+                          "author": null,
+                          "author_is_team_member": true,
+                          "author_user_id": "author_user_id",
+                          "automation": null,
+                          "channel_id": "channel_id",
+                          "content": "content",
+                          "created_at": "created_at",
+                          "custom_author": null,
+                          "deleted_at": "deleted_at",
+                          "edited": true,
+                          "embeds": [],
+                          "external_message": null,
+                          "gifs": [],
+                          "id": "id",
+                          "link_previews": [],
+                          "mentioned_user_ids": [
+                            "mentioned_user_ids",
+                            "mentioned_user_ids"
+                          ],
+                          "message_type": "regular",
+                          "pinned": true,
+                          "plain_content": "plain_content",
+                          "poll": null,
+                          "reaction_counts": [],
+                          "replying_to_message": null,
+                          "replying_to_message_id": "replying_to_message_id",
+                          "replying_to_user_id": "replying_to_user_id",
+                          "updated_at": "updated_at",
+                          "view_count": 1
+                        },
                         "replying_to_message_id": "replying_to_message_id",
                         "replying_to_user_id": "replying_to_user_id",
                         "updated_at": "updated_at",
@@ -1245,6 +1428,7 @@ import WhopSDK
                         {
                           "channel_id": "channel_id",
                           "created_at": "created_at",
+                          "deleted_at": "deleted_at",
                           "id": "id",
                           "inbox_status": "requested",
                           "last_viewed_at": "last_viewed_at",
@@ -1253,6 +1437,14 @@ import WhopSDK
                           "unread": true,
                           "updated_at": "updated_at",
                           "user": {
+                            "badges": [
+                              {
+                                "type": "whop_team"
+                              },
+                              {
+                                "type": "whop_team"
+                              }
+                            ],
                             "id": "id",
                             "name": "name",
                             "profile_picture": {
@@ -1265,6 +1457,7 @@ import WhopSDK
                         {
                           "channel_id": "channel_id",
                           "created_at": "created_at",
+                          "deleted_at": "deleted_at",
                           "id": "id",
                           "inbox_status": "requested",
                           "last_viewed_at": "last_viewed_at",
@@ -1273,6 +1466,14 @@ import WhopSDK
                           "unread": true,
                           "updated_at": "updated_at",
                           "user": {
+                            "badges": [
+                              {
+                                "type": "whop_team"
+                              },
+                              {
+                                "type": "whop_team"
+                              }
+                            ],
                             "id": "id",
                             "name": "name",
                             "profile_picture": {
@@ -1286,6 +1487,7 @@ import WhopSDK
                       "membership": {
                         "channel_id": "channel_id",
                         "created_at": "created_at",
+                        "deleted_at": "deleted_at",
                         "id": "id",
                         "inbox_status": "requested",
                         "last_viewed_at": "last_viewed_at",
@@ -1294,6 +1496,14 @@ import WhopSDK
                         "unread": true,
                         "updated_at": "updated_at",
                         "user": {
+                          "badges": [
+                            {
+                              "type": "whop_team"
+                            },
+                            {
+                              "type": "whop_team"
+                            }
+                          ],
                           "id": "id",
                           "name": "name",
                           "profile_picture": {
@@ -1372,6 +1582,7 @@ import WhopSDK
                             )
                         ])),
                         object: "object",
+                        optimizedUrl: Nullable<String>.value("optimized_url"),
                         removedByModeration: true,
                         size: Nullable<Int>.value(1),
                         uploadHeaders: Optional([
@@ -1404,6 +1615,7 @@ import WhopSDK
                                 multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
                                 multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([])),
                                 object: "object",
+                                optimizedUrl: Nullable<String>.value("optimized_url"),
                                 removedByModeration: true,
                                 size: Nullable<Int>.value(1),
                                 uploadHeaders: Optional([
@@ -1432,6 +1644,7 @@ import WhopSDK
                                 multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
                                 multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([])),
                                 object: "object",
+                                optimizedUrl: Nullable<String>.value("optimized_url"),
                                 removedByModeration: true,
                                 size: Nullable<Int>.value(1),
                                 uploadHeaders: Optional([
@@ -1450,6 +1663,14 @@ import WhopSDK
                             )
                         ],
                         author: Nullable<UserSummary>.value(UserSummary(
+                            badges: [
+                                UserBadge(
+                                    type: UserBadgeType.whopTeam
+                                ),
+                                UserBadge(
+                                    type: UserBadgeType.whopTeam
+                                )
+                            ],
                             id: "id",
                             name: Nullable<String>.value("name"),
                             profilePicture: UserProfilePicture(
@@ -1459,6 +1680,10 @@ import WhopSDK
                         )),
                         authorIsTeamMember: true,
                         authorUserId: Nullable<String>.value("author_user_id"),
+                        automation: Nullable<MessageAutomation>.value(MessageAutomation(
+                            id: "id",
+                            name: "name"
+                        )),
                         channelId: "channel_id",
                         content: Nullable<String>.value("content"),
                         createdAt: "created_at",
@@ -1473,6 +1698,7 @@ import WhopSDK
                                 height: .null,
                                 id: "id",
                                 object: "object",
+                                optimizedUrl: .null,
                                 removedByModeration: true,
                                 size: .null,
                                 uploadStatus: FileUploadStatus.pending,
@@ -1556,6 +1782,14 @@ import WhopSDK
                                 url: Nullable<String>.value("url")
                             )
                         ],
+                        externalMessage: Nullable<ExternalMessageEmail>.value(ExternalMessageEmail(
+                            fromAddress: Nullable<String>.value("from_address"),
+                            id: "id",
+                            object: ExternalMessageEmailObject.emailMessage,
+                            status: ExternalMessageEmailStatus.received,
+                            subject: Nullable<String>.value("subject"),
+                            toAddress: Nullable<String>.value("to_address")
+                        )),
                         gifs: [
                             Gif(
                                 height: 1,
@@ -1644,6 +1878,38 @@ import WhopSDK
                                 value: Nullable<String>.value("value")
                             )
                         ],
+                        replyingToMessage: Optional(Nullable<ChatMessage>.value(ChatMessage(
+                            attachments: [],
+                            author: .null,
+                            authorIsTeamMember: true,
+                            authorUserId: Nullable<String>.value("author_user_id"),
+                            automation: .null,
+                            channelId: "channel_id",
+                            content: Nullable<String>.value("content"),
+                            createdAt: "created_at",
+                            customAuthor: .null,
+                            deletedAt: Nullable<String>.value("deleted_at"),
+                            edited: true,
+                            embeds: [],
+                            externalMessage: .null,
+                            gifs: [],
+                            id: "id",
+                            linkPreviews: [],
+                            mentionedUserIds: [
+                                "mentioned_user_ids",
+                                "mentioned_user_ids"
+                            ],
+                            messageType: ChatMessageMessageType.regular,
+                            pinned: true,
+                            plainContent: Nullable<String>.value("plain_content"),
+                            poll: .null,
+                            reactionCounts: [],
+                            replyingToMessage: Optional(.null),
+                            replyingToMessageId: Nullable<String>.value("replying_to_message_id"),
+                            replyingToUserId: Nullable<String>.value("replying_to_user_id"),
+                            updatedAt: "updated_at",
+                            viewCount: Nullable<Int>.value(1)
+                        ))),
                         replyingToMessageId: Nullable<String>.value("replying_to_message_id"),
                         replyingToUserId: Nullable<String>.value("replying_to_user_id"),
                         updatedAt: "updated_at",
@@ -1655,6 +1921,7 @@ import WhopSDK
                         ChannelMember(
                             channelId: "channel_id",
                             createdAt: Nullable<String>.value("created_at"),
+                            deletedAt: Nullable<String>.value("deleted_at"),
                             id: Nullable<String>.value("id"),
                             inboxStatus: Nullable<ChannelMemberInboxStatus>.value(ChannelMemberInboxStatus.requested),
                             lastViewedAt: Nullable<String>.value("last_viewed_at"),
@@ -1663,6 +1930,14 @@ import WhopSDK
                             unread: Nullable<Bool>.value(true),
                             updatedAt: Nullable<String>.value("updated_at"),
                             user: UserSummary(
+                                badges: [
+                                    UserBadge(
+                                        type: UserBadgeType.whopTeam
+                                    ),
+                                    UserBadge(
+                                        type: UserBadgeType.whopTeam
+                                    )
+                                ],
                                 id: "id",
                                 name: Nullable<String>.value("name"),
                                 profilePicture: UserProfilePicture(
@@ -1675,6 +1950,7 @@ import WhopSDK
                         ChannelMember(
                             channelId: "channel_id",
                             createdAt: Nullable<String>.value("created_at"),
+                            deletedAt: Nullable<String>.value("deleted_at"),
                             id: Nullable<String>.value("id"),
                             inboxStatus: Nullable<ChannelMemberInboxStatus>.value(ChannelMemberInboxStatus.requested),
                             lastViewedAt: Nullable<String>.value("last_viewed_at"),
@@ -1683,6 +1959,14 @@ import WhopSDK
                             unread: Nullable<Bool>.value(true),
                             updatedAt: Nullable<String>.value("updated_at"),
                             user: UserSummary(
+                                badges: [
+                                    UserBadge(
+                                        type: UserBadgeType.whopTeam
+                                    ),
+                                    UserBadge(
+                                        type: UserBadgeType.whopTeam
+                                    )
+                                ],
                                 id: "id",
                                 name: Nullable<String>.value("name"),
                                 profilePicture: UserProfilePicture(
@@ -1696,6 +1980,7 @@ import WhopSDK
                     membership: Nullable<ChannelMember>.value(ChannelMember(
                         channelId: "channel_id",
                         createdAt: Nullable<String>.value("created_at"),
+                        deletedAt: Nullable<String>.value("deleted_at"),
                         id: Nullable<String>.value("id"),
                         inboxStatus: Nullable<ChannelMemberInboxStatus>.value(ChannelMemberInboxStatus.requested),
                         lastViewedAt: Nullable<String>.value("last_viewed_at"),
@@ -1704,6 +1989,14 @@ import WhopSDK
                         unread: Nullable<Bool>.value(true),
                         updatedAt: Nullable<String>.value("updated_at"),
                         user: UserSummary(
+                            badges: [
+                                UserBadge(
+                                    type: UserBadgeType.whopTeam
+                                ),
+                                UserBadge(
+                                    type: UserBadgeType.whopTeam
+                                )
+                            ],
                             id: "id",
                             name: Nullable<String>.value("name"),
                             profilePicture: UserProfilePicture(
@@ -1762,6 +2055,7 @@ import WhopSDK
                             )
                         ])),
                         object: "object",
+                        optimizedUrl: Nullable<String>.value("optimized_url"),
                         removedByModeration: true,
                         size: Nullable<Int>.value(1),
                         uploadHeaders: Optional([
@@ -1794,6 +2088,7 @@ import WhopSDK
                                 multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
                                 multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([])),
                                 object: "object",
+                                optimizedUrl: Nullable<String>.value("optimized_url"),
                                 removedByModeration: true,
                                 size: Nullable<Int>.value(1),
                                 uploadHeaders: Optional([
@@ -1822,6 +2117,7 @@ import WhopSDK
                                 multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
                                 multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([])),
                                 object: "object",
+                                optimizedUrl: Nullable<String>.value("optimized_url"),
                                 removedByModeration: true,
                                 size: Nullable<Int>.value(1),
                                 uploadHeaders: Optional([
@@ -1840,6 +2136,14 @@ import WhopSDK
                             )
                         ],
                         author: Nullable<UserSummary>.value(UserSummary(
+                            badges: [
+                                UserBadge(
+                                    type: UserBadgeType.whopTeam
+                                ),
+                                UserBadge(
+                                    type: UserBadgeType.whopTeam
+                                )
+                            ],
                             id: "id",
                             name: Nullable<String>.value("name"),
                             profilePicture: UserProfilePicture(
@@ -1849,6 +2153,10 @@ import WhopSDK
                         )),
                         authorIsTeamMember: true,
                         authorUserId: Nullable<String>.value("author_user_id"),
+                        automation: Nullable<MessageAutomation>.value(MessageAutomation(
+                            id: "id",
+                            name: "name"
+                        )),
                         channelId: "channel_id",
                         content: Nullable<String>.value("content"),
                         createdAt: "created_at",
@@ -1863,6 +2171,7 @@ import WhopSDK
                                 height: .null,
                                 id: "id",
                                 object: "object",
+                                optimizedUrl: .null,
                                 removedByModeration: true,
                                 size: .null,
                                 uploadStatus: FileUploadStatus.pending,
@@ -1946,6 +2255,14 @@ import WhopSDK
                                 url: Nullable<String>.value("url")
                             )
                         ],
+                        externalMessage: Nullable<ExternalMessageEmail>.value(ExternalMessageEmail(
+                            fromAddress: Nullable<String>.value("from_address"),
+                            id: "id",
+                            object: ExternalMessageEmailObject.emailMessage,
+                            status: ExternalMessageEmailStatus.received,
+                            subject: Nullable<String>.value("subject"),
+                            toAddress: Nullable<String>.value("to_address")
+                        )),
                         gifs: [
                             Gif(
                                 height: 1,
@@ -2034,6 +2351,38 @@ import WhopSDK
                                 value: Nullable<String>.value("value")
                             )
                         ],
+                        replyingToMessage: Optional(Nullable<ChatMessage>.value(ChatMessage(
+                            attachments: [],
+                            author: .null,
+                            authorIsTeamMember: true,
+                            authorUserId: Nullable<String>.value("author_user_id"),
+                            automation: .null,
+                            channelId: "channel_id",
+                            content: Nullable<String>.value("content"),
+                            createdAt: "created_at",
+                            customAuthor: .null,
+                            deletedAt: Nullable<String>.value("deleted_at"),
+                            edited: true,
+                            embeds: [],
+                            externalMessage: .null,
+                            gifs: [],
+                            id: "id",
+                            linkPreviews: [],
+                            mentionedUserIds: [
+                                "mentioned_user_ids",
+                                "mentioned_user_ids"
+                            ],
+                            messageType: ChatMessageMessageType.regular,
+                            pinned: true,
+                            plainContent: Nullable<String>.value("plain_content"),
+                            poll: .null,
+                            reactionCounts: [],
+                            replyingToMessage: Optional(.null),
+                            replyingToMessageId: Nullable<String>.value("replying_to_message_id"),
+                            replyingToUserId: Nullable<String>.value("replying_to_user_id"),
+                            updatedAt: "updated_at",
+                            viewCount: Nullable<Int>.value(1)
+                        ))),
                         replyingToMessageId: Nullable<String>.value("replying_to_message_id"),
                         replyingToUserId: Nullable<String>.value("replying_to_user_id"),
                         updatedAt: "updated_at",
@@ -2045,6 +2394,7 @@ import WhopSDK
                         ChannelMember(
                             channelId: "channel_id",
                             createdAt: Nullable<String>.value("created_at"),
+                            deletedAt: Nullable<String>.value("deleted_at"),
                             id: Nullable<String>.value("id"),
                             inboxStatus: Nullable<ChannelMemberInboxStatus>.value(ChannelMemberInboxStatus.requested),
                             lastViewedAt: Nullable<String>.value("last_viewed_at"),
@@ -2053,6 +2403,14 @@ import WhopSDK
                             unread: Nullable<Bool>.value(true),
                             updatedAt: Nullable<String>.value("updated_at"),
                             user: UserSummary(
+                                badges: [
+                                    UserBadge(
+                                        type: UserBadgeType.whopTeam
+                                    ),
+                                    UserBadge(
+                                        type: UserBadgeType.whopTeam
+                                    )
+                                ],
                                 id: "id",
                                 name: Nullable<String>.value("name"),
                                 profilePicture: UserProfilePicture(
@@ -2065,6 +2423,7 @@ import WhopSDK
                         ChannelMember(
                             channelId: "channel_id",
                             createdAt: Nullable<String>.value("created_at"),
+                            deletedAt: Nullable<String>.value("deleted_at"),
                             id: Nullable<String>.value("id"),
                             inboxStatus: Nullable<ChannelMemberInboxStatus>.value(ChannelMemberInboxStatus.requested),
                             lastViewedAt: Nullable<String>.value("last_viewed_at"),
@@ -2073,6 +2432,14 @@ import WhopSDK
                             unread: Nullable<Bool>.value(true),
                             updatedAt: Nullable<String>.value("updated_at"),
                             user: UserSummary(
+                                badges: [
+                                    UserBadge(
+                                        type: UserBadgeType.whopTeam
+                                    ),
+                                    UserBadge(
+                                        type: UserBadgeType.whopTeam
+                                    )
+                                ],
                                 id: "id",
                                 name: Nullable<String>.value("name"),
                                 profilePicture: UserProfilePicture(
@@ -2086,6 +2453,7 @@ import WhopSDK
                     membership: Nullable<ChannelMember>.value(ChannelMember(
                         channelId: "channel_id",
                         createdAt: Nullable<String>.value("created_at"),
+                        deletedAt: Nullable<String>.value("deleted_at"),
                         id: Nullable<String>.value("id"),
                         inboxStatus: Nullable<ChannelMemberInboxStatus>.value(ChannelMemberInboxStatus.requested),
                         lastViewedAt: Nullable<String>.value("last_viewed_at"),
@@ -2094,6 +2462,14 @@ import WhopSDK
                         unread: Nullable<Bool>.value(true),
                         updatedAt: Nullable<String>.value("updated_at"),
                         user: UserSummary(
+                            badges: [
+                                UserBadge(
+                                    type: UserBadgeType.whopTeam
+                                ),
+                                UserBadge(
+                                    type: UserBadgeType.whopTeam
+                                )
+                            ],
                             id: "id",
                             name: Nullable<String>.value("name"),
                             profilePicture: UserProfilePicture(
@@ -2167,6 +2543,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -2186,6 +2563,7 @@ import WhopSDK
                   "membership": {
                     "channel_id": "feed_xxxxxxxxxxxxxxxxxxxxxx",
                     "created_at": "2026-01-01T12:00:00.000Z",
+                    "deleted_at": "deleted_at",
                     "id": "memb_1_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "inbox_status": "requested",
                     "last_viewed_at": "2026-01-01T12:00:00.000Z",
@@ -2194,6 +2572,11 @@ import WhopSDK
                     "unread": false,
                     "updated_at": "2026-01-01T12:00:00.000Z",
                     "user": {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
                       "id": "user_xxxxxxxxxxxxxx",
                       "name": "Dana Whitfield",
                       "profile_picture": {
@@ -2254,6 +2637,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -2273,6 +2657,7 @@ import WhopSDK
             membership: Nullable<ChannelMember>.value(ChannelMember(
                 channelId: "feed_xxxxxxxxxxxxxxxxxxxxxx",
                 createdAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+                deletedAt: Nullable<String>.value("deleted_at"),
                 id: Nullable<String>.value("memb_1_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 inboxStatus: Nullable<ChannelMemberInboxStatus>.value(ChannelMemberInboxStatus.requested),
                 lastViewedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -2281,6 +2666,11 @@ import WhopSDK
                 unread: Nullable<Bool>.value(false),
                 updatedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                 user: UserSummary(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
                     id: "user_xxxxxxxxxxxxxx",
                     name: Nullable<String>.value("Dana Whitfield"),
                     profilePicture: UserProfilePicture(
@@ -2349,6 +2739,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -2370,6 +2761,7 @@ import WhopSDK
                   "membership": {
                     "channel_id": "channel_id",
                     "created_at": "created_at",
+                    "deleted_at": "deleted_at",
                     "id": "id",
                     "inbox_status": "requested",
                     "last_viewed_at": "last_viewed_at",
@@ -2378,6 +2770,14 @@ import WhopSDK
                     "unread": true,
                     "updated_at": "updated_at",
                     "user": {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        },
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
                       "id": "id",
                       "name": "name",
                       "profile_picture": {
@@ -2443,6 +2843,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -2466,6 +2867,7 @@ import WhopSDK
             membership: Nullable<ChannelMember>.value(ChannelMember(
                 channelId: "channel_id",
                 createdAt: Nullable<String>.value("created_at"),
+                deletedAt: Nullable<String>.value("deleted_at"),
                 id: Nullable<String>.value("id"),
                 inboxStatus: Nullable<ChannelMemberInboxStatus>.value(ChannelMemberInboxStatus.requested),
                 lastViewedAt: Nullable<String>.value("last_viewed_at"),
@@ -2474,6 +2876,14 @@ import WhopSDK
                 unread: Nullable<Bool>.value(true),
                 updatedAt: Nullable<String>.value("updated_at"),
                 user: UserSummary(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        ),
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
                     id: "id",
                     name: Nullable<String>.value("name"),
                     profilePicture: UserProfilePicture(
@@ -2539,6 +2949,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -2558,6 +2969,7 @@ import WhopSDK
                   "membership": {
                     "channel_id": "feed_xxxxxxxxxxxxxxxxxxxxxx",
                     "created_at": "2026-01-01T12:00:00.000Z",
+                    "deleted_at": "deleted_at",
                     "id": "memb_1_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "inbox_status": "requested",
                     "last_viewed_at": "2026-01-01T12:00:00.000Z",
@@ -2566,6 +2978,11 @@ import WhopSDK
                     "unread": false,
                     "updated_at": "2026-01-01T12:00:00.000Z",
                     "user": {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
                       "id": "user_xxxxxxxxxxxxxx",
                       "name": "Dana Whitfield",
                       "profile_picture": {
@@ -2626,6 +3043,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -2645,6 +3063,7 @@ import WhopSDK
             membership: Nullable<ChannelMember>.value(ChannelMember(
                 channelId: "feed_xxxxxxxxxxxxxxxxxxxxxx",
                 createdAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+                deletedAt: Nullable<String>.value("deleted_at"),
                 id: Nullable<String>.value("memb_1_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 inboxStatus: Nullable<ChannelMemberInboxStatus>.value(ChannelMemberInboxStatus.requested),
                 lastViewedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -2653,6 +3072,11 @@ import WhopSDK
                 unread: Nullable<Bool>.value(false),
                 updatedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                 user: UserSummary(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
                     id: "user_xxxxxxxxxxxxxx",
                     name: Nullable<String>.value("Dana Whitfield"),
                     profilePicture: UserProfilePicture(
@@ -2721,6 +3145,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -2742,6 +3167,7 @@ import WhopSDK
                   "membership": {
                     "channel_id": "channel_id",
                     "created_at": "created_at",
+                    "deleted_at": "deleted_at",
                     "id": "id",
                     "inbox_status": "requested",
                     "last_viewed_at": "last_viewed_at",
@@ -2750,6 +3176,14 @@ import WhopSDK
                     "unread": true,
                     "updated_at": "updated_at",
                     "user": {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        },
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
                       "id": "id",
                       "name": "name",
                       "profile_picture": {
@@ -2815,6 +3249,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -2838,6 +3273,7 @@ import WhopSDK
             membership: Nullable<ChannelMember>.value(ChannelMember(
                 channelId: "channel_id",
                 createdAt: Nullable<String>.value("created_at"),
+                deletedAt: Nullable<String>.value("deleted_at"),
                 id: Nullable<String>.value("id"),
                 inboxStatus: Nullable<ChannelMemberInboxStatus>.value(ChannelMemberInboxStatus.requested),
                 lastViewedAt: Nullable<String>.value("last_viewed_at"),
@@ -2846,6 +3282,14 @@ import WhopSDK
                 unread: Nullable<Bool>.value(true),
                 updatedAt: Nullable<String>.value("updated_at"),
                 user: UserSummary(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        ),
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
                     id: "id",
                     name: Nullable<String>.value("name"),
                     profilePicture: UserProfilePicture(
@@ -2911,6 +3355,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -2930,6 +3375,7 @@ import WhopSDK
                   "membership": {
                     "channel_id": "feed_xxxxxxxxxxxxxxxxxxxxxx",
                     "created_at": "2026-01-01T12:00:00.000Z",
+                    "deleted_at": "deleted_at",
                     "id": "memb_1_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "inbox_status": "requested",
                     "last_viewed_at": "2026-01-01T12:00:00.000Z",
@@ -2938,6 +3384,11 @@ import WhopSDK
                     "unread": false,
                     "updated_at": "2026-01-01T12:00:00.000Z",
                     "user": {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
                       "id": "user_xxxxxxxxxxxxxx",
                       "name": "Dana Whitfield",
                       "profile_picture": {
@@ -2998,6 +3449,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -3017,6 +3469,7 @@ import WhopSDK
             membership: Nullable<ChannelMember>.value(ChannelMember(
                 channelId: "feed_xxxxxxxxxxxxxxxxxxxxxx",
                 createdAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+                deletedAt: Nullable<String>.value("deleted_at"),
                 id: Nullable<String>.value("memb_1_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 inboxStatus: Nullable<ChannelMemberInboxStatus>.value(ChannelMemberInboxStatus.requested),
                 lastViewedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -3025,6 +3478,11 @@ import WhopSDK
                 unread: Nullable<Bool>.value(false),
                 updatedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                 user: UserSummary(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
                     id: "user_xxxxxxxxxxxxxx",
                     name: Nullable<String>.value("Dana Whitfield"),
                     profilePicture: UserProfilePicture(
@@ -3094,6 +3552,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -3115,6 +3574,7 @@ import WhopSDK
                   "membership": {
                     "channel_id": "channel_id",
                     "created_at": "created_at",
+                    "deleted_at": "deleted_at",
                     "id": "id",
                     "inbox_status": "requested",
                     "last_viewed_at": "last_viewed_at",
@@ -3123,6 +3583,14 @@ import WhopSDK
                     "unread": true,
                     "updated_at": "updated_at",
                     "user": {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        },
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
                       "id": "id",
                       "name": "name",
                       "profile_picture": {
@@ -3188,6 +3656,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -3211,6 +3680,7 @@ import WhopSDK
             membership: Nullable<ChannelMember>.value(ChannelMember(
                 channelId: "channel_id",
                 createdAt: Nullable<String>.value("created_at"),
+                deletedAt: Nullable<String>.value("deleted_at"),
                 id: Nullable<String>.value("id"),
                 inboxStatus: Nullable<ChannelMemberInboxStatus>.value(ChannelMemberInboxStatus.requested),
                 lastViewedAt: Nullable<String>.value("last_viewed_at"),
@@ -3219,6 +3689,14 @@ import WhopSDK
                 unread: Nullable<Bool>.value(true),
                 updatedAt: Nullable<String>.value("updated_at"),
                 user: UserSummary(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        ),
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
                     id: "id",
                     name: Nullable<String>.value("name"),
                     profilePicture: UserProfilePicture(
@@ -3266,6 +3744,7 @@ import WhopSDK
                 {
                   "channel_id": "feed_xxxxxxxxxxxxxxxxxxxxxx",
                   "created_at": "2026-01-01T12:00:00.000Z",
+                  "deleted_at": "deleted_at",
                   "id": "memb_1_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                   "inbox_status": "requested",
                   "last_viewed_at": "2026-01-01T12:00:00.000Z",
@@ -3274,6 +3753,11 @@ import WhopSDK
                   "unread": false,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -3294,6 +3778,7 @@ import WhopSDK
         let expectedResponse = ChannelMember(
             channelId: "feed_xxxxxxxxxxxxxxxxxxxxxx",
             createdAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            deletedAt: Nullable<String>.value("deleted_at"),
             id: Nullable<String>.value("memb_1_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
             inboxStatus: Nullable<ChannelMemberInboxStatus>.value(ChannelMemberInboxStatus.requested),
             lastViewedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -3302,6 +3787,11 @@ import WhopSDK
             unread: Nullable<Bool>.value(false),
             updatedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             user: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -3327,6 +3817,7 @@ import WhopSDK
                 {
                   "channel_id": "channel_id",
                   "created_at": "created_at",
+                  "deleted_at": "deleted_at",
                   "id": "id",
                   "inbox_status": "requested",
                   "last_viewed_at": "last_viewed_at",
@@ -3335,6 +3826,14 @@ import WhopSDK
                   "unread": true,
                   "updated_at": "updated_at",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -3355,6 +3854,7 @@ import WhopSDK
         let expectedResponse = ChannelMember(
             channelId: "channel_id",
             createdAt: Nullable<String>.value("created_at"),
+            deletedAt: Nullable<String>.value("deleted_at"),
             id: Nullable<String>.value("id"),
             inboxStatus: Nullable<ChannelMemberInboxStatus>.value(ChannelMemberInboxStatus.requested),
             lastViewedAt: Nullable<String>.value("last_viewed_at"),
@@ -3363,6 +3863,14 @@ import WhopSDK
             unread: Nullable<Bool>.value(true),
             updatedAt: Nullable<String>.value("updated_at"),
             user: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -3388,6 +3896,7 @@ import WhopSDK
                 {
                   "channel_id": "feed_xxxxxxxxxxxxxxxxxxxxxx",
                   "created_at": "2026-01-01T12:00:00.000Z",
+                  "deleted_at": "deleted_at",
                   "id": "memb_1_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                   "inbox_status": "requested",
                   "last_viewed_at": "2026-01-01T12:00:00.000Z",
@@ -3396,6 +3905,11 @@ import WhopSDK
                   "unread": false,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -3416,6 +3930,7 @@ import WhopSDK
         let expectedResponse = ChannelMember(
             channelId: "feed_xxxxxxxxxxxxxxxxxxxxxx",
             createdAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            deletedAt: Nullable<String>.value("deleted_at"),
             id: Nullable<String>.value("memb_1_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
             inboxStatus: Nullable<ChannelMemberInboxStatus>.value(ChannelMemberInboxStatus.requested),
             lastViewedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -3424,6 +3939,11 @@ import WhopSDK
             unread: Nullable<Bool>.value(false),
             updatedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             user: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -3449,6 +3969,7 @@ import WhopSDK
                 {
                   "channel_id": "channel_id",
                   "created_at": "created_at",
+                  "deleted_at": "deleted_at",
                   "id": "id",
                   "inbox_status": "requested",
                   "last_viewed_at": "last_viewed_at",
@@ -3457,6 +3978,14 @@ import WhopSDK
                   "unread": true,
                   "updated_at": "updated_at",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -3477,6 +4006,7 @@ import WhopSDK
         let expectedResponse = ChannelMember(
             channelId: "channel_id",
             createdAt: Nullable<String>.value("created_at"),
+            deletedAt: Nullable<String>.value("deleted_at"),
             id: Nullable<String>.value("id"),
             inboxStatus: Nullable<ChannelMemberInboxStatus>.value(ChannelMemberInboxStatus.requested),
             lastViewedAt: Nullable<String>.value("last_viewed_at"),
@@ -3485,6 +4015,14 @@ import WhopSDK
             unread: Nullable<Bool>.value(true),
             updatedAt: Nullable<String>.value("updated_at"),
             user: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -3510,6 +4048,7 @@ import WhopSDK
                 {
                   "channel_id": "feed_xxxxxxxxxxxxxxxxxxxxxx",
                   "created_at": "2026-01-01T12:00:00.000Z",
+                  "deleted_at": "deleted_at",
                   "id": "memb_1_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                   "inbox_status": "requested",
                   "last_viewed_at": "2026-01-01T12:00:00.000Z",
@@ -3518,6 +4057,11 @@ import WhopSDK
                   "unread": false,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -3538,6 +4082,7 @@ import WhopSDK
         let expectedResponse = ChannelMember(
             channelId: "feed_xxxxxxxxxxxxxxxxxxxxxx",
             createdAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            deletedAt: Nullable<String>.value("deleted_at"),
             id: Nullable<String>.value("memb_1_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
             inboxStatus: Nullable<ChannelMemberInboxStatus>.value(ChannelMemberInboxStatus.requested),
             lastViewedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -3546,6 +4091,11 @@ import WhopSDK
             unread: Nullable<Bool>.value(false),
             updatedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             user: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -3571,6 +4121,7 @@ import WhopSDK
                 {
                   "channel_id": "channel_id",
                   "created_at": "created_at",
+                  "deleted_at": "deleted_at",
                   "id": "id",
                   "inbox_status": "requested",
                   "last_viewed_at": "last_viewed_at",
@@ -3579,6 +4130,14 @@ import WhopSDK
                   "unread": true,
                   "updated_at": "updated_at",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -3599,6 +4158,7 @@ import WhopSDK
         let expectedResponse = ChannelMember(
             channelId: "channel_id",
             createdAt: Nullable<String>.value("created_at"),
+            deletedAt: Nullable<String>.value("deleted_at"),
             id: Nullable<String>.value("id"),
             inboxStatus: Nullable<ChannelMemberInboxStatus>.value(ChannelMemberInboxStatus.requested),
             lastViewedAt: Nullable<String>.value("last_viewed_at"),
@@ -3607,6 +4167,14 @@ import WhopSDK
             unread: Nullable<Bool>.value(true),
             updatedAt: Nullable<String>.value("updated_at"),
             user: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -3632,6 +4200,7 @@ import WhopSDK
                 {
                   "channel_id": "feed_xxxxxxxxxxxxxxxxxxxxxx",
                   "created_at": "2026-01-01T12:00:00.000Z",
+                  "deleted_at": "deleted_at",
                   "id": "memb_1_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                   "inbox_status": "requested",
                   "last_viewed_at": "2026-01-01T12:00:00.000Z",
@@ -3640,6 +4209,11 @@ import WhopSDK
                   "unread": false,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -3660,6 +4234,7 @@ import WhopSDK
         let expectedResponse = ChannelMember(
             channelId: "feed_xxxxxxxxxxxxxxxxxxxxxx",
             createdAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            deletedAt: Nullable<String>.value("deleted_at"),
             id: Nullable<String>.value("memb_1_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
             inboxStatus: Nullable<ChannelMemberInboxStatus>.value(ChannelMemberInboxStatus.requested),
             lastViewedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -3668,6 +4243,11 @@ import WhopSDK
             unread: Nullable<Bool>.value(false),
             updatedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             user: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -3693,6 +4273,7 @@ import WhopSDK
                 {
                   "channel_id": "channel_id",
                   "created_at": "created_at",
+                  "deleted_at": "deleted_at",
                   "id": "id",
                   "inbox_status": "requested",
                   "last_viewed_at": "last_viewed_at",
@@ -3701,6 +4282,14 @@ import WhopSDK
                   "unread": true,
                   "updated_at": "updated_at",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -3721,6 +4310,7 @@ import WhopSDK
         let expectedResponse = ChannelMember(
             channelId: "channel_id",
             createdAt: Nullable<String>.value("created_at"),
+            deletedAt: Nullable<String>.value("deleted_at"),
             id: Nullable<String>.value("id"),
             inboxStatus: Nullable<ChannelMemberInboxStatus>.value(ChannelMemberInboxStatus.requested),
             lastViewedAt: Nullable<String>.value("last_viewed_at"),
@@ -3729,6 +4319,14 @@ import WhopSDK
             unread: Nullable<Bool>.value(true),
             updatedAt: Nullable<String>.value("updated_at"),
             user: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -3773,6 +4371,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -3792,6 +4391,7 @@ import WhopSDK
                   "membership": {
                     "channel_id": "feed_xxxxxxxxxxxxxxxxxxxxxx",
                     "created_at": "2026-01-01T12:00:00.000Z",
+                    "deleted_at": "deleted_at",
                     "id": "memb_1_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "inbox_status": "requested",
                     "last_viewed_at": "2026-01-01T12:00:00.000Z",
@@ -3800,6 +4400,11 @@ import WhopSDK
                     "unread": false,
                     "updated_at": "2026-01-01T12:00:00.000Z",
                     "user": {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
                       "id": "user_xxxxxxxxxxxxxx",
                       "name": "Dana Whitfield",
                       "profile_picture": {
@@ -3860,6 +4465,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -3879,6 +4485,7 @@ import WhopSDK
             membership: Nullable<ChannelMember>.value(ChannelMember(
                 channelId: "feed_xxxxxxxxxxxxxxxxxxxxxx",
                 createdAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+                deletedAt: Nullable<String>.value("deleted_at"),
                 id: Nullable<String>.value("memb_1_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 inboxStatus: Nullable<ChannelMemberInboxStatus>.value(ChannelMemberInboxStatus.requested),
                 lastViewedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -3887,6 +4494,11 @@ import WhopSDK
                 unread: Nullable<Bool>.value(false),
                 updatedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                 user: UserSummary(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
                     id: "user_xxxxxxxxxxxxxx",
                     name: Nullable<String>.value("Dana Whitfield"),
                     profilePicture: UserProfilePicture(
@@ -3956,6 +4568,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -3977,6 +4590,7 @@ import WhopSDK
                   "membership": {
                     "channel_id": "channel_id",
                     "created_at": "created_at",
+                    "deleted_at": "deleted_at",
                     "id": "id",
                     "inbox_status": "requested",
                     "last_viewed_at": "last_viewed_at",
@@ -3985,6 +4599,14 @@ import WhopSDK
                     "unread": true,
                     "updated_at": "updated_at",
                     "user": {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        },
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
                       "id": "id",
                       "name": "name",
                       "profile_picture": {
@@ -4050,6 +4672,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -4073,6 +4696,7 @@ import WhopSDK
             membership: Nullable<ChannelMember>.value(ChannelMember(
                 channelId: "channel_id",
                 createdAt: Nullable<String>.value("created_at"),
+                deletedAt: Nullable<String>.value("deleted_at"),
                 id: Nullable<String>.value("id"),
                 inboxStatus: Nullable<ChannelMemberInboxStatus>.value(ChannelMemberInboxStatus.requested),
                 lastViewedAt: Nullable<String>.value("last_viewed_at"),
@@ -4081,6 +4705,14 @@ import WhopSDK
                 unread: Nullable<Bool>.value(true),
                 updatedAt: Nullable<String>.value("updated_at"),
                 user: UserSummary(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        ),
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
                     id: "id",
                     name: Nullable<String>.value("name"),
                     profilePicture: UserProfilePicture(
@@ -4147,6 +4779,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -4166,6 +4799,7 @@ import WhopSDK
                   "membership": {
                     "channel_id": "feed_xxxxxxxxxxxxxxxxxxxxxx",
                     "created_at": "2026-01-01T12:00:00.000Z",
+                    "deleted_at": "deleted_at",
                     "id": "memb_1_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "inbox_status": "requested",
                     "last_viewed_at": "2026-01-01T12:00:00.000Z",
@@ -4174,6 +4808,11 @@ import WhopSDK
                     "unread": false,
                     "updated_at": "2026-01-01T12:00:00.000Z",
                     "user": {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
                       "id": "user_xxxxxxxxxxxxxx",
                       "name": "Dana Whitfield",
                       "profile_picture": {
@@ -4234,6 +4873,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -4253,6 +4893,7 @@ import WhopSDK
             membership: Nullable<ChannelMember>.value(ChannelMember(
                 channelId: "feed_xxxxxxxxxxxxxxxxxxxxxx",
                 createdAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+                deletedAt: Nullable<String>.value("deleted_at"),
                 id: Nullable<String>.value("memb_1_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                 inboxStatus: Nullable<ChannelMemberInboxStatus>.value(ChannelMemberInboxStatus.requested),
                 lastViewedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -4261,6 +4902,11 @@ import WhopSDK
                 unread: Nullable<Bool>.value(false),
                 updatedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                 user: UserSummary(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
                     id: "user_xxxxxxxxxxxxxx",
                     name: Nullable<String>.value("Dana Whitfield"),
                     profilePicture: UserProfilePicture(
@@ -4330,6 +4976,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -4351,6 +4998,7 @@ import WhopSDK
                   "membership": {
                     "channel_id": "channel_id",
                     "created_at": "created_at",
+                    "deleted_at": "deleted_at",
                     "id": "id",
                     "inbox_status": "requested",
                     "last_viewed_at": "last_viewed_at",
@@ -4359,6 +5007,14 @@ import WhopSDK
                     "unread": true,
                     "updated_at": "updated_at",
                     "user": {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        },
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
                       "id": "id",
                       "name": "name",
                       "profile_picture": {
@@ -4424,6 +5080,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -4447,6 +5104,7 @@ import WhopSDK
             membership: Nullable<ChannelMember>.value(ChannelMember(
                 channelId: "channel_id",
                 createdAt: Nullable<String>.value("created_at"),
+                deletedAt: Nullable<String>.value("deleted_at"),
                 id: Nullable<String>.value("id"),
                 inboxStatus: Nullable<ChannelMemberInboxStatus>.value(ChannelMemberInboxStatus.requested),
                 lastViewedAt: Nullable<String>.value("last_viewed_at"),
@@ -4455,6 +5113,14 @@ import WhopSDK
                 unread: Nullable<Bool>.value(true),
                 updatedAt: Nullable<String>.value("updated_at"),
                 user: UserSummary(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        ),
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
                     id: "id",
                     name: Nullable<String>.value("name"),
                     profilePicture: UserProfilePicture(

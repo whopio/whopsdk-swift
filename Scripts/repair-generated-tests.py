@@ -2,29 +2,14 @@ import json
 import pathlib
 import re
 
-PAIR = re.compile(
-    r'(?P<start>\bverification:\s*\[\s*"business":\s*)JSONValue\.value'
-    r'(?P<middle>\s*,\s*"individual":\s*)JSONValue\.value(?P<end>\s*\])'
-)
+# fern-swift-sdk writes a JSON null inside a free-form map (`[String: JSONValue]`) as
+# `"<key>": JSONValue.value`, a case JSONValue does not have.
+NULL_ENTRY = re.compile(r'(?P<entry>"(?P<key>[^"\\]+)":\s*)JSONValue\.value\b')
 OPTIONAL_SELF = re.compile(
     r"(?P<prefix>\b(?P<field>[a-z][A-Za-z0-9]*):\s*Optional\()"
     r"(?P<enum>[A-Za-z_][A-Za-z0-9_]*)\.self(?P<suffix>\))"
 )
 RAW_JSON = re.compile(r'#"""(.*?)"""#\.utf8', re.DOTALL)
-
-
-def verification_values(value):
-    found = []
-    if isinstance(value, dict):
-        verification = value.get("verification")
-        if isinstance(verification, dict) and {"business", "individual"} <= verification.keys():
-            found.append((verification["business"], verification["individual"]))
-        for child in value.values():
-            found.extend(verification_values(child))
-    elif isinstance(value, list):
-        for child in value:
-            found.extend(verification_values(child))
-    return found
 
 
 def field_values(value, key):
@@ -42,17 +27,16 @@ def repair_text(text, self_case_enums=()):
     repaired = []
     replacements = 0
     for chunk in chunks:
-        matches = list(PAIR.finditer(chunk))
-        if matches:
+        entries = list(NULL_ENTRY.finditer(chunk))
+        if entries:
             fixtures = [json.loads(raw) for raw in RAW_JSON.findall(chunk)]
-            evidence = [pair for fixture in fixtures for pair in verification_values(fixture)]
-            if len(evidence) < len(matches) or any(pair != (None, None) for pair in evidence):
-                raise ValueError("Cannot prove the invalid verification examples correspond to JSON null")
-            chunk, count = PAIR.subn(
-                lambda match: match["start"] + "JSONValue.null" + match["middle"] + "JSONValue.null" + match["end"],
-                chunk,
-            )
-            replacements += count * 2
+            for key in sorted({entry["key"] for entry in entries}):
+                values = [value for fixture in fixtures for value in field_values(fixture, key)]
+                placeholders = sum(entry["key"] == key for entry in entries)
+                if len(values) < placeholders or any(value is not None for value in values):
+                    raise ValueError(f"Cannot prove the JSONValue.value examples for {key!r} correspond to JSON null")
+            chunk, count = NULL_ENTRY.subn(lambda match: match["entry"] + "JSONValue.null", chunk)
+            replacements += count
         optional_cases = [match for match in OPTIONAL_SELF.finditer(chunk) if match["enum"] in self_case_enums]
         if optional_cases:
             fixtures = [json.loads(raw) for raw in RAW_JSON.findall(chunk)]
@@ -65,7 +49,7 @@ def repair_text(text, self_case_enums=()):
                 chunk = chunk[:match.start()] + match["prefix"] + match["enum"] + ".`self`" + match["suffix"] + chunk[match.end():]
             replacements += len(optional_cases)
         if re.search(r"\bJSONValue\.value\b", chunk):
-            raise ValueError("Unexpected JSONValue.value outside a proven null verification example")
+            raise ValueError("Unexpected JSONValue.value outside a fixture-proven null map entry")
         repaired.append(chunk)
     result = "".join(repaired)
     if RAW_JSON.findall(result) != RAW_JSON.findall(text):

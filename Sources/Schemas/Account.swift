@@ -1,7 +1,7 @@
 import Foundation
 
 public struct Account: Codable, Hashable, Sendable {
-    /// Lifetime charged ad spend for the account, in USD. Computed only on `list` for callers with `stats:read` on the account; `null` otherwise.
+    /// Lifetime charged ad spend for the account, in USD. Computed only on `list` for callers with `stats:read` on the account, and `null` otherwise.
     public let adsSpendUsd: Nullable<Double>
     public let balances: [AccountBalanceToken]
     /// Account banner image URL.
@@ -20,7 +20,7 @@ public struct Account: Codable, Hashable, Sendable {
     public let capabilities: Nullable<AccountCapabilities>
     /// Whop Cards application details for the account. Returned on `list`, `retrieve`, and `me` for callers with `company:balance:read` scope; `null` otherwise, or when the account has no card application or blocking application review.
     public let cards: Nullable<AccountCards>
-    /// Whether checkout shows a VAT/tax ID field for buyers to optionally enter. Does not require a VAT ID to purchase.
+    /// The account's saved preference for offering optional buyer VAT/tax ID entry. Checkouts where Whop collects and remits tax offer entry automatically, regardless of this preference. Does not require a VAT ID to purchase.
     public let collectVatId: Bool
     /// Company formation state for the account, managed through [Form Company](/api-reference/accounts/form-company). A `draft` `status` until the formation checkout is paid, then filing progress with downloadable documents and signatures awaiting action. Empty when the formation state is temporarily unavailable.
     public let companyFormation: AccountCompanyFormation
@@ -59,6 +59,8 @@ public struct Account: Codable, Hashable, Sendable {
     public let level: Nullable<AccountLevel>
     /// Account logo image URL.
     public let logoUrl: Nullable<String>
+    /// The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `required_actions` lists what the account must answer, or says that it was not approved. `account` means the account is the merchant of record. Switch with `merchant_of_record` on `PATCH /accounts/{id}/preferences`. Whop sends `account.updated` when this value changes.
+    public let merchantOfRecord: Nullable<AccountMerchantOfRecord>
     /// Arbitrary key/value metadata supplied at account creation.
     public let metadata: [String: JSONValue]
     /// Type of onboarding the account has completed.
@@ -109,9 +111,11 @@ public struct Account: Codable, Hashable, Sendable {
     /// Whether the account shows users in the user directory.
     public let showUserDirectory: Bool
     public let socialLinks: [AccountSocialLink]
+    /// The text on buyers' card statements for this account's payments, up to 22 characters. While Whop is the merchant of record, it starts with `WHOP*`. Whop drops the `WHOP*` prefix when the account is its own merchant of record and can take card payments. It keeps the prefix if fewer than five characters or no letters would remain. A product or payment descriptor takes precedence. `null` uses a descriptor made from the account's title.
+    public let statementDescriptor: Nullable<String>
     /// Whether the account can operate on Whop: `active` or `suspended`. Computed on `list`, `retrieve`, `me`, and `suspend`; `null` otherwise.
     public let status: Nullable<String>
-    /// Why the account was suspended, as the label shown to the account owner, such as `Suspended - Fraudulent activity`. Computed on `retrieve`, `me`, and `suspend`; `null` otherwise, when `status` is not `suspended`, and when the suspension was recorded without a reason.
+    /// Why the account was suspended, as a label such as `Suspended - Fraudulent activity`. `Suspended` when no reason is recorded. Computed on `retrieve`, `me`, and `suspend`. `null` otherwise, or when `status` is not `suspended`.
     public let statusReason: Nullable<String>
     /// Account store page display configuration.
     public let storePageConfig: AccountStorePageConfig
@@ -139,9 +143,9 @@ public struct Account: Codable, Hashable, Sendable {
     public let useLogoAsOpengraphImageFallback: Bool
     /// Account identity verification status for the `individual` (KYC) and `business` (KYB) profiles. Each is `null` until created, otherwise a `status` of `not_started`, `pending`, `manual_review`, `approved`, or `rejected`.
     public let verification: [String: JSONValue]
-    /// Volume through the account in the last 30 days (GMV from paid receipts), normalized to USD. Computed only on `list` for callers with `stats:read` on the account; `null` otherwise.
+    /// Volume through the account in the last 30 days (GMV from paid receipts), normalized to USD. Computed only on `list` for callers with `stats:read` on the account, and `null` otherwise.
     public let volumeL30DUsd: Nullable<Double>
-    /// Lifetime volume through the account — sales plus transfers received — normalized to USD. Computed only on `list` for callers with `stats:read` on the account; `null` otherwise.
+    /// Lifetime volume through the account (sales plus transfers received), normalized to USD. Computed only on `list` for callers with `stats:read` on the account, and `null` otherwise.
     public let volumeUsd: Nullable<Double>
     /// Account primary crypto wallet, or `null` if none has been provisioned.
     public let wallet: Nullable<AccountWallet>
@@ -183,6 +187,7 @@ public struct Account: Codable, Hashable, Sendable {
         invoicePrefix: Nullable<String>,
         level: Nullable<AccountLevel>,
         logoUrl: Nullable<String>,
+        merchantOfRecord: Nullable<AccountMerchantOfRecord>,
         metadata: [String: JSONValue],
         onboardingType: Nullable<AccountOnboardingType>,
         opengraphImageUrl: Nullable<String>,
@@ -210,6 +215,7 @@ public struct Account: Codable, Hashable, Sendable {
         showReviewsDtc: Bool,
         showUserDirectory: Bool,
         socialLinks: [AccountSocialLink],
+        statementDescriptor: Nullable<String>,
         status: Nullable<String>,
         statusReason: Nullable<String>,
         storePageConfig: AccountStorePageConfig,
@@ -263,6 +269,7 @@ public struct Account: Codable, Hashable, Sendable {
         self.invoicePrefix = invoicePrefix
         self.level = level
         self.logoUrl = logoUrl
+        self.merchantOfRecord = merchantOfRecord
         self.metadata = metadata
         self.onboardingType = onboardingType
         self.opengraphImageUrl = opengraphImageUrl
@@ -290,6 +297,7 @@ public struct Account: Codable, Hashable, Sendable {
         self.showReviewsDtc = showReviewsDtc
         self.showUserDirectory = showUserDirectory
         self.socialLinks = socialLinks
+        self.statementDescriptor = statementDescriptor
         self.status = status
         self.statusReason = statusReason
         self.storePageConfig = storePageConfig
@@ -346,6 +354,7 @@ public struct Account: Codable, Hashable, Sendable {
         self.invoicePrefix = try container.decode(Nullable<String>.self, forKey: .invoicePrefix)
         self.level = try container.decode(Nullable<AccountLevel>.self, forKey: .level)
         self.logoUrl = try container.decode(Nullable<String>.self, forKey: .logoUrl)
+        self.merchantOfRecord = try container.decode(Nullable<AccountMerchantOfRecord>.self, forKey: .merchantOfRecord)
         self.metadata = try container.decode([String: JSONValue].self, forKey: .metadata)
         self.onboardingType = try container.decode(Nullable<AccountOnboardingType>.self, forKey: .onboardingType)
         self.opengraphImageUrl = try container.decode(Nullable<String>.self, forKey: .opengraphImageUrl)
@@ -373,6 +382,7 @@ public struct Account: Codable, Hashable, Sendable {
         self.showReviewsDtc = try container.decode(Bool.self, forKey: .showReviewsDtc)
         self.showUserDirectory = try container.decode(Bool.self, forKey: .showUserDirectory)
         self.socialLinks = try container.decode([AccountSocialLink].self, forKey: .socialLinks)
+        self.statementDescriptor = try container.decode(Nullable<String>.self, forKey: .statementDescriptor)
         self.status = try container.decode(Nullable<String>.self, forKey: .status)
         self.statusReason = try container.decode(Nullable<String>.self, forKey: .statusReason)
         self.storePageConfig = try container.decode(AccountStorePageConfig.self, forKey: .storePageConfig)
@@ -430,6 +440,7 @@ public struct Account: Codable, Hashable, Sendable {
         try container.encode(self.invoicePrefix, forKey: .invoicePrefix)
         try container.encode(self.level, forKey: .level)
         try container.encode(self.logoUrl, forKey: .logoUrl)
+        try container.encode(self.merchantOfRecord, forKey: .merchantOfRecord)
         try container.encode(self.metadata, forKey: .metadata)
         try container.encode(self.onboardingType, forKey: .onboardingType)
         try container.encode(self.opengraphImageUrl, forKey: .opengraphImageUrl)
@@ -457,6 +468,7 @@ public struct Account: Codable, Hashable, Sendable {
         try container.encode(self.showReviewsDtc, forKey: .showReviewsDtc)
         try container.encode(self.showUserDirectory, forKey: .showUserDirectory)
         try container.encode(self.socialLinks, forKey: .socialLinks)
+        try container.encode(self.statementDescriptor, forKey: .statementDescriptor)
         try container.encode(self.status, forKey: .status)
         try container.encode(self.statusReason, forKey: .statusReason)
         try container.encode(self.storePageConfig, forKey: .storePageConfig)
@@ -512,6 +524,7 @@ public struct Account: Codable, Hashable, Sendable {
         case invoicePrefix = "invoice_prefix"
         case level
         case logoUrl = "logo_url"
+        case merchantOfRecord = "merchant_of_record"
         case metadata
         case onboardingType = "onboarding_type"
         case opengraphImageUrl = "opengraph_image_url"
@@ -539,6 +552,7 @@ public struct Account: Codable, Hashable, Sendable {
         case showReviewsDtc = "show_reviews_dtc"
         case showUserDirectory = "show_user_directory"
         case socialLinks = "social_links"
+        case statementDescriptor = "statement_descriptor"
         case status
         case statusReason = "status_reason"
         case storePageConfig = "store_page_config"

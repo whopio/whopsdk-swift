@@ -12,4 +12,5 @@ public enum ExternalAccountParentPlatform: String, Codable, Hashable, CaseIterab
     case klaviyo
     case quickbooks
     case aimerce
+    case stripe
 }

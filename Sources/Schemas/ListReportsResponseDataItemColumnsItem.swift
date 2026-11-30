@@ -13,7 +13,7 @@ public struct ListReportsResponseDataItemColumnsItem: Codable, Hashable, Sendabl
     public let key: String
     /// The column's display name.
     public let name: String
-    /// Properties only. `fixed` breakdowns list every value, zero-filled; `open` ones list values with activity.
+    /// Properties only. `fixed` breakdowns list every value, zero-filled. `open` ones list values with activity.
     public let set: ListReportsResponseDataItemColumnsItemSet?
     /// Whether the column is an attribute of the row or a number measured over it.
     public let type: ListReportsResponseDataItemColumnsItemType

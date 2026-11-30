@@ -11,6 +11,11 @@ import WhopSDK
                 {
                   "data": [
                     {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
                       "balance": {
                         "businesses": [
                           {
@@ -48,6 +53,7 @@ import WhopSDK
                                   "date": "2026-01-01"
                                 }
                               ],
+                              "perps": "0",
                               "reserve": "0"
                             },
                             "icon_url": "https://assets.whop.com/tokens/usdt.png",
@@ -87,6 +93,7 @@ import WhopSDK
                                 "date": "2026-01-01"
                               }
                             ],
+                            "perps": "0",
                             "reserve": "0"
                           },
                           "icon_url": "https://assets.whop.com/tokens/usdt.png",
@@ -101,6 +108,7 @@ import WhopSDK
                       },
                       "bio": "Ceramic coating specialist. Detailing cars in Austin since 2016.",
                       "cards": {
+                        "decline_reason": null,
                         "kind": null,
                         "status": "approved"
                       },
@@ -136,59 +144,18 @@ import WhopSDK
                         }
                       },
                       "email": "marcus@shinetime.example",
+                      "followers_count": 0,
                       "id": "user_xxxxxxxxxxxxxx",
                       "level": {
-                        "applied_level": 1,
-                        "levels": [
-                          {
-                            "level": 0,
-                            "minimum_spend": {
-                              "amount": "-1234.56",
-                              "currency": "usd",
-                              "decimals": 2,
-                              "display_decimals": 2
-                            },
-                            "processing_rate_percentage": 2.7,
-                            "regional_rates": [
-                              {
-                                "processing_rate_percentage": 1.7,
-                                "region": "us_and_canada"
-                              }
-                            ]
-                          }
-                        ],
-                        "monthly_ads_spend": {
-                          "amount": "-1234.56",
-                          "currency": "usd",
-                          "decimals": 2,
-                          "display_decimals": 2
-                        },
-                        "monthly_card_spend": {
-                          "amount": "-1234.56",
-                          "currency": "usd",
-                          "decimals": 2,
-                          "display_decimals": 2
-                        },
-                        "monthly_qualifying_spend": {
-                          "amount": "-1234.56",
-                          "currency": "usd",
-                          "decimals": 2,
-                          "display_decimals": 2
-                        },
-                        "monthly_trading_volume": {
-                          "amount": "-1234.56",
-                          "currency": "usd",
-                          "decimals": 2,
-                          "display_decimals": 2
-                        },
-                        "points": 41000,
+                        "current": 1,
+                        "points": 41500,
                         "points_by_source": {
+                          "actions": 0,
                           "ads": 0,
-                          "cards": 40000,
+                          "cards": 0,
                           "partners": 0,
-                          "trading": 1000
+                          "trading": 0
                         },
-                        "points_to_next": 59000,
                         "resets_at": "2026-01-01T12:00:00.000Z"
                       },
                       "name": "Marcus Webb",
@@ -352,6 +319,7 @@ import WhopSDK
                         "business": null,
                         "individual": null
                       },
+                      "verified_at": "2026-01-01T12:00:00.000Z",
                       "whop_partner_enabled_at": "2026-01-01T12:00:00.000Z",
                       "whop_partner_onboarded_accounts_count": 1,
                       "whop_partner_verified_at": "2026-01-01T12:00:00.000Z"
@@ -375,6 +343,11 @@ import WhopSDK
         let expectedResponse = ListUsersResponse(
             data: [
                 User(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
                     balance: Nullable<UserBalance>.value(UserBalance(
                         businesses: [
                             UserBalanceBusiness(
@@ -412,6 +385,7 @@ import WhopSDK
                                             date: "2026-01-01"
                                         )
                                     ],
+                                    perps: "0",
                                     reserve: "0"
                                 ),
                                 iconUrl: Nullable<String>.value("https://assets.whop.com/tokens/usdt.png"),
@@ -451,6 +425,7 @@ import WhopSDK
                                         date: "2026-01-01"
                                     )
                                 ],
+                                perps: "0",
                                 reserve: "0"
                             ),
                             iconUrl: Nullable<String>.value("https://assets.whop.com/tokens/usdt.png"),
@@ -465,6 +440,7 @@ import WhopSDK
                     )),
                     bio: Nullable<String>.value("Ceramic coating specialist. Detailing cars in Austin since 2016."),
                     cards: Nullable<AccountCards>.value(AccountCards(
+                        declineReason: .null,
                         kind: .null,
                         status: AccountCardsStatus.approved
                     )),
@@ -500,60 +476,19 @@ import WhopSDK
                         )
                     )),
                     email: Nullable<String>.value("marcus@shinetime.example"),
+                    followersCount: 0,
                     id: "user_xxxxxxxxxxxxxx",
-                    level: Nullable<OwnerLevel>.value(OwnerLevel(
-                        appliedLevel: 1,
-                        levels: [
-                            AccountProcessingOfferLevel(
-                                level: 0,
-                                minimumSpend: Money(
-                                    amount: "-1234.56",
-                                    currency: "usd",
-                                    decimals: 2,
-                                    displayDecimals: 2
-                                ),
-                                processingRatePercentage: 2.7,
-                                regionalRates: [
-                                    AccountProcessingOfferRegionalRate(
-                                        processingRatePercentage: 1.7,
-                                        region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                                    )
-                                ]
-                            )
-                        ],
-                        monthlyAdsSpend: Money(
-                            amount: "-1234.56",
-                            currency: "usd",
-                            decimals: 2,
-                            displayDecimals: 2
-                        ),
-                        monthlyCardSpend: Money(
-                            amount: "-1234.56",
-                            currency: "usd",
-                            decimals: 2,
-                            displayDecimals: 2
-                        ),
-                        monthlyQualifyingSpend: Money(
-                            amount: "-1234.56",
-                            currency: "usd",
-                            decimals: 2,
-                            displayDecimals: 2
-                        ),
-                        monthlyTradingVolume: Money(
-                            amount: "-1234.56",
-                            currency: "usd",
-                            decimals: 2,
-                            displayDecimals: 2
-                        ),
-                        points: 41000,
-                        pointsBySource: OwnerLevelPoints(
+                    level: Nullable<UserLevel>.value(UserLevel(
+                        current: 1,
+                        points: Nullable<Int>.value(41500),
+                        pointsBySource: Nullable<OwnerLevelPoints>.value(OwnerLevelPoints(
+                            actions: 0,
                             ads: 0,
-                            cards: 40000,
+                            cards: 0,
                             partners: 0,
-                            trading: 1000
-                        ),
-                        pointsToNext: Nullable<Int>.value(59000),
-                        resetsAt: "2026-01-01T12:00:00.000Z"
+                            trading: 0
+                        )),
+                        resetsAt: Nullable<String>.value("2026-01-01T12:00:00.000Z")
                     )),
                     name: Nullable<String>.value("Marcus Webb"),
                     profilePicture: UserProfilePicture(
@@ -713,9 +648,10 @@ import WhopSDK
                     )),
                     username: "marcuswebb",
                     verification: [
-                        "business": JSONValue.null, 
-                        "individual": JSONValue.null
+                        "business": JSONValue.value, 
+                        "individual": JSONValue.value
                     ],
+                    verifiedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                     whopPartnerEnabledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                     whopPartnerOnboardedAccountsCount: Nullable<Int>.value(1),
                     whopPartnerVerifiedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z")
@@ -740,6 +676,14 @@ import WhopSDK
                 {
                   "data": [
                     {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        },
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
                       "balance": {
                         "businesses": [
                           {
@@ -797,6 +741,7 @@ import WhopSDK
                                   "date": "date"
                                 }
                               ],
+                              "perps": "perps",
                               "reserve": "reserve"
                             },
                             "icon_url": "icon_url",
@@ -822,6 +767,7 @@ import WhopSDK
                                   "date": "date"
                                 }
                               ],
+                              "perps": "perps",
                               "reserve": "reserve"
                             },
                             "icon_url": "icon_url",
@@ -869,6 +815,7 @@ import WhopSDK
                                 "date": "date"
                               }
                             ],
+                            "perps": "perps",
                             "reserve": "reserve"
                           },
                           "icon_url": "icon_url",
@@ -894,6 +841,7 @@ import WhopSDK
                                 "date": "date"
                               }
                             ],
+                            "perps": "perps",
                             "reserve": "reserve"
                           },
                           "icon_url": "icon_url",
@@ -908,6 +856,7 @@ import WhopSDK
                       },
                       "bio": "bio",
                       "cards": {
+                        "decline_reason": "compromised_identity",
                         "kind": "individual",
                         "status": "approved"
                       },
@@ -943,83 +892,18 @@ import WhopSDK
                         }
                       },
                       "email": "email",
+                      "followers_count": 1,
                       "id": "id",
                       "level": {
-                        "applied_level": 1,
-                        "levels": [
-                          {
-                            "level": 1,
-                            "minimum_spend": {
-                              "amount": "amount",
-                              "currency": "currency",
-                              "decimals": 1,
-                              "display_decimals": 1
-                            },
-                            "processing_rate_percentage": 1.1,
-                            "regional_rates": [
-                              {
-                                "processing_rate_percentage": 1.1,
-                                "region": "us_and_canada"
-                              },
-                              {
-                                "processing_rate_percentage": 1.1,
-                                "region": "us_and_canada"
-                              }
-                            ]
-                          },
-                          {
-                            "level": 1,
-                            "minimum_spend": {
-                              "amount": "amount",
-                              "currency": "currency",
-                              "decimals": 1,
-                              "display_decimals": 1
-                            },
-                            "processing_rate_percentage": 1.1,
-                            "regional_rates": [
-                              {
-                                "processing_rate_percentage": 1.1,
-                                "region": "us_and_canada"
-                              },
-                              {
-                                "processing_rate_percentage": 1.1,
-                                "region": "us_and_canada"
-                              }
-                            ]
-                          }
-                        ],
-                        "monthly_ads_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "monthly_card_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "monthly_qualifying_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "monthly_trading_volume": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
+                        "current": 1,
                         "points": 1,
                         "points_by_source": {
+                          "actions": 1,
                           "ads": 1,
                           "cards": 1,
                           "partners": 1,
                           "trading": 1
                         },
-                        "points_to_next": 1,
                         "resets_at": "resets_at"
                       },
                       "name": "name",
@@ -1147,11 +1031,20 @@ import WhopSDK
                           "key": "value"
                         }
                       },
+                      "verified_at": "verified_at",
                       "whop_partner_enabled_at": "whop_partner_enabled_at",
                       "whop_partner_onboarded_accounts_count": 1,
                       "whop_partner_verified_at": "whop_partner_verified_at"
                     },
                     {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        },
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
                       "balance": {
                         "businesses": [
                           {
@@ -1209,6 +1102,7 @@ import WhopSDK
                                   "date": "date"
                                 }
                               ],
+                              "perps": "perps",
                               "reserve": "reserve"
                             },
                             "icon_url": "icon_url",
@@ -1234,6 +1128,7 @@ import WhopSDK
                                   "date": "date"
                                 }
                               ],
+                              "perps": "perps",
                               "reserve": "reserve"
                             },
                             "icon_url": "icon_url",
@@ -1281,6 +1176,7 @@ import WhopSDK
                                 "date": "date"
                               }
                             ],
+                            "perps": "perps",
                             "reserve": "reserve"
                           },
                           "icon_url": "icon_url",
@@ -1306,6 +1202,7 @@ import WhopSDK
                                 "date": "date"
                               }
                             ],
+                            "perps": "perps",
                             "reserve": "reserve"
                           },
                           "icon_url": "icon_url",
@@ -1320,6 +1217,7 @@ import WhopSDK
                       },
                       "bio": "bio",
                       "cards": {
+                        "decline_reason": "compromised_identity",
                         "kind": "individual",
                         "status": "approved"
                       },
@@ -1355,83 +1253,18 @@ import WhopSDK
                         }
                       },
                       "email": "email",
+                      "followers_count": 1,
                       "id": "id",
                       "level": {
-                        "applied_level": 1,
-                        "levels": [
-                          {
-                            "level": 1,
-                            "minimum_spend": {
-                              "amount": "amount",
-                              "currency": "currency",
-                              "decimals": 1,
-                              "display_decimals": 1
-                            },
-                            "processing_rate_percentage": 1.1,
-                            "regional_rates": [
-                              {
-                                "processing_rate_percentage": 1.1,
-                                "region": "us_and_canada"
-                              },
-                              {
-                                "processing_rate_percentage": 1.1,
-                                "region": "us_and_canada"
-                              }
-                            ]
-                          },
-                          {
-                            "level": 1,
-                            "minimum_spend": {
-                              "amount": "amount",
-                              "currency": "currency",
-                              "decimals": 1,
-                              "display_decimals": 1
-                            },
-                            "processing_rate_percentage": 1.1,
-                            "regional_rates": [
-                              {
-                                "processing_rate_percentage": 1.1,
-                                "region": "us_and_canada"
-                              },
-                              {
-                                "processing_rate_percentage": 1.1,
-                                "region": "us_and_canada"
-                              }
-                            ]
-                          }
-                        ],
-                        "monthly_ads_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "monthly_card_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "monthly_qualifying_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "monthly_trading_volume": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
+                        "current": 1,
                         "points": 1,
                         "points_by_source": {
+                          "actions": 1,
                           "ads": 1,
                           "cards": 1,
                           "partners": 1,
                           "trading": 1
                         },
-                        "points_to_next": 1,
                         "resets_at": "resets_at"
                       },
                       "name": "name",
@@ -1559,6 +1392,7 @@ import WhopSDK
                           "key": "value"
                         }
                       },
+                      "verified_at": "verified_at",
                       "whop_partner_enabled_at": "whop_partner_enabled_at",
                       "whop_partner_onboarded_accounts_count": 1,
                       "whop_partner_verified_at": "whop_partner_verified_at"
@@ -1582,6 +1416,14 @@ import WhopSDK
         let expectedResponse = ListUsersResponse(
             data: [
                 User(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        ),
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
                     balance: Nullable<UserBalance>.value(UserBalance(
                         businesses: [
                             UserBalanceBusiness(
@@ -1639,6 +1481,7 @@ import WhopSDK
                                             date: "date"
                                         )
                                     ],
+                                    perps: "perps",
                                     reserve: "reserve"
                                 ),
                                 iconUrl: Nullable<String>.value("icon_url"),
@@ -1664,6 +1507,7 @@ import WhopSDK
                                             date: "date"
                                         )
                                     ],
+                                    perps: "perps",
                                     reserve: "reserve"
                                 ),
                                 iconUrl: Nullable<String>.value("icon_url"),
@@ -1711,6 +1555,7 @@ import WhopSDK
                                         date: "date"
                                     )
                                 ],
+                                perps: "perps",
                                 reserve: "reserve"
                             ),
                             iconUrl: Nullable<String>.value("icon_url"),
@@ -1736,6 +1581,7 @@ import WhopSDK
                                         date: "date"
                                     )
                                 ],
+                                perps: "perps",
                                 reserve: "reserve"
                             ),
                             iconUrl: Nullable<String>.value("icon_url"),
@@ -1750,6 +1596,7 @@ import WhopSDK
                     )),
                     bio: Nullable<String>.value("bio"),
                     cards: Nullable<AccountCards>.value(AccountCards(
+                        declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                         kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                         status: AccountCardsStatus.approved
                     )),
@@ -1785,84 +1632,19 @@ import WhopSDK
                         )
                     )),
                     email: Nullable<String>.value("email"),
+                    followersCount: 1,
                     id: "id",
-                    level: Nullable<OwnerLevel>.value(OwnerLevel(
-                        appliedLevel: 1,
-                        levels: [
-                            AccountProcessingOfferLevel(
-                                level: 1,
-                                minimumSpend: Money(
-                                    amount: "amount",
-                                    currency: "currency",
-                                    decimals: 1,
-                                    displayDecimals: 1
-                                ),
-                                processingRatePercentage: 1.1,
-                                regionalRates: [
-                                    AccountProcessingOfferRegionalRate(
-                                        processingRatePercentage: 1.1,
-                                        region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                                    ),
-                                    AccountProcessingOfferRegionalRate(
-                                        processingRatePercentage: 1.1,
-                                        region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                                    )
-                                ]
-                            ),
-                            AccountProcessingOfferLevel(
-                                level: 1,
-                                minimumSpend: Money(
-                                    amount: "amount",
-                                    currency: "currency",
-                                    decimals: 1,
-                                    displayDecimals: 1
-                                ),
-                                processingRatePercentage: 1.1,
-                                regionalRates: [
-                                    AccountProcessingOfferRegionalRate(
-                                        processingRatePercentage: 1.1,
-                                        region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                                    ),
-                                    AccountProcessingOfferRegionalRate(
-                                        processingRatePercentage: 1.1,
-                                        region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                                    )
-                                ]
-                            )
-                        ],
-                        monthlyAdsSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        monthlyCardSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        monthlyQualifyingSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        monthlyTradingVolume: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        points: 1,
-                        pointsBySource: OwnerLevelPoints(
+                    level: Nullable<UserLevel>.value(UserLevel(
+                        current: 1,
+                        points: Nullable<Int>.value(1),
+                        pointsBySource: Nullable<OwnerLevelPoints>.value(OwnerLevelPoints(
+                            actions: 1,
                             ads: 1,
                             cards: 1,
                             partners: 1,
                             trading: 1
-                        ),
-                        pointsToNext: Nullable<Int>.value(1),
-                        resetsAt: "resets_at"
+                        )),
+                        resetsAt: Nullable<String>.value("resets_at")
                     )),
                     name: Nullable<String>.value("name"),
                     profilePicture: UserProfilePicture(
@@ -1991,11 +1773,20 @@ import WhopSDK
                             ]
                         )
                     ],
+                    verifiedAt: Nullable<String>.value("verified_at"),
                     whopPartnerEnabledAt: Nullable<String>.value("whop_partner_enabled_at"),
                     whopPartnerOnboardedAccountsCount: Nullable<Int>.value(1),
                     whopPartnerVerifiedAt: Nullable<String>.value("whop_partner_verified_at")
                 ),
                 User(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        ),
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
                     balance: Nullable<UserBalance>.value(UserBalance(
                         businesses: [
                             UserBalanceBusiness(
@@ -2053,6 +1844,7 @@ import WhopSDK
                                             date: "date"
                                         )
                                     ],
+                                    perps: "perps",
                                     reserve: "reserve"
                                 ),
                                 iconUrl: Nullable<String>.value("icon_url"),
@@ -2078,6 +1870,7 @@ import WhopSDK
                                             date: "date"
                                         )
                                     ],
+                                    perps: "perps",
                                     reserve: "reserve"
                                 ),
                                 iconUrl: Nullable<String>.value("icon_url"),
@@ -2125,6 +1918,7 @@ import WhopSDK
                                         date: "date"
                                     )
                                 ],
+                                perps: "perps",
                                 reserve: "reserve"
                             ),
                             iconUrl: Nullable<String>.value("icon_url"),
@@ -2150,6 +1944,7 @@ import WhopSDK
                                         date: "date"
                                     )
                                 ],
+                                perps: "perps",
                                 reserve: "reserve"
                             ),
                             iconUrl: Nullable<String>.value("icon_url"),
@@ -2164,6 +1959,7 @@ import WhopSDK
                     )),
                     bio: Nullable<String>.value("bio"),
                     cards: Nullable<AccountCards>.value(AccountCards(
+                        declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                         kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                         status: AccountCardsStatus.approved
                     )),
@@ -2199,84 +1995,19 @@ import WhopSDK
                         )
                     )),
                     email: Nullable<String>.value("email"),
+                    followersCount: 1,
                     id: "id",
-                    level: Nullable<OwnerLevel>.value(OwnerLevel(
-                        appliedLevel: 1,
-                        levels: [
-                            AccountProcessingOfferLevel(
-                                level: 1,
-                                minimumSpend: Money(
-                                    amount: "amount",
-                                    currency: "currency",
-                                    decimals: 1,
-                                    displayDecimals: 1
-                                ),
-                                processingRatePercentage: 1.1,
-                                regionalRates: [
-                                    AccountProcessingOfferRegionalRate(
-                                        processingRatePercentage: 1.1,
-                                        region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                                    ),
-                                    AccountProcessingOfferRegionalRate(
-                                        processingRatePercentage: 1.1,
-                                        region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                                    )
-                                ]
-                            ),
-                            AccountProcessingOfferLevel(
-                                level: 1,
-                                minimumSpend: Money(
-                                    amount: "amount",
-                                    currency: "currency",
-                                    decimals: 1,
-                                    displayDecimals: 1
-                                ),
-                                processingRatePercentage: 1.1,
-                                regionalRates: [
-                                    AccountProcessingOfferRegionalRate(
-                                        processingRatePercentage: 1.1,
-                                        region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                                    ),
-                                    AccountProcessingOfferRegionalRate(
-                                        processingRatePercentage: 1.1,
-                                        region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                                    )
-                                ]
-                            )
-                        ],
-                        monthlyAdsSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        monthlyCardSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        monthlyQualifyingSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        monthlyTradingVolume: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        points: 1,
-                        pointsBySource: OwnerLevelPoints(
+                    level: Nullable<UserLevel>.value(UserLevel(
+                        current: 1,
+                        points: Nullable<Int>.value(1),
+                        pointsBySource: Nullable<OwnerLevelPoints>.value(OwnerLevelPoints(
+                            actions: 1,
                             ads: 1,
                             cards: 1,
                             partners: 1,
                             trading: 1
-                        ),
-                        pointsToNext: Nullable<Int>.value(1),
-                        resetsAt: "resets_at"
+                        )),
+                        resetsAt: Nullable<String>.value("resets_at")
                     )),
                     name: Nullable<String>.value("name"),
                     profilePicture: UserProfilePicture(
@@ -2405,6 +2136,7 @@ import WhopSDK
                             ]
                         )
                     ],
+                    verifiedAt: Nullable<String>.value("verified_at"),
                     whopPartnerEnabledAt: Nullable<String>.value("whop_partner_enabled_at"),
                     whopPartnerOnboardedAccountsCount: Nullable<Int>.value(1),
                     whopPartnerVerifiedAt: Nullable<String>.value("whop_partner_verified_at")
@@ -2427,6 +2159,11 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "badges": [
+                    {
+                      "type": "whop_team"
+                    }
+                  ],
                   "balance": {
                     "businesses": [
                       {
@@ -2464,6 +2201,7 @@ import WhopSDK
                               "date": "2026-01-01"
                             }
                           ],
+                          "perps": "0",
                           "reserve": "0"
                         },
                         "icon_url": "https://assets.whop.com/tokens/usdt.png",
@@ -2503,6 +2241,7 @@ import WhopSDK
                             "date": "2026-01-01"
                           }
                         ],
+                        "perps": "0",
                         "reserve": "0"
                       },
                       "icon_url": "https://assets.whop.com/tokens/usdt.png",
@@ -2517,6 +2256,7 @@ import WhopSDK
                   },
                   "bio": "Ceramic coating specialist. Detailing cars in Austin since 2016.",
                   "cards": {
+                    "decline_reason": "compromised_identity",
                     "kind": "individual",
                     "status": "approved"
                   },
@@ -2552,59 +2292,18 @@ import WhopSDK
                     }
                   },
                   "email": "marcus@shinetime.example",
+                  "followers_count": 0,
                   "id": "user_xxxxxxxxxxxxxx",
                   "level": {
-                    "applied_level": 1,
-                    "levels": [
-                      {
-                        "level": 0,
-                        "minimum_spend": {
-                          "amount": "-1234.56",
-                          "currency": "usd",
-                          "decimals": 2,
-                          "display_decimals": 2
-                        },
-                        "processing_rate_percentage": 2.7,
-                        "regional_rates": [
-                          {
-                            "processing_rate_percentage": 1.7,
-                            "region": "us_and_canada"
-                          }
-                        ]
-                      }
-                    ],
-                    "monthly_ads_spend": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "monthly_card_spend": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "monthly_qualifying_spend": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "monthly_trading_volume": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "points": 41000,
+                    "current": 1,
+                    "points": 41500,
                     "points_by_source": {
+                      "actions": 0,
                       "ads": 0,
-                      "cards": 40000,
+                      "cards": 0,
                       "partners": 0,
-                      "trading": 1000
+                      "trading": 0
                     },
-                    "points_to_next": 59000,
                     "resets_at": "2026-01-01T12:00:00.000Z"
                   },
                   "name": "Marcus Webb",
@@ -2768,6 +2467,7 @@ import WhopSDK
                     "business": null,
                     "individual": null
                   },
+                  "verified_at": "2026-01-01T12:00:00.000Z",
                   "whop_partner_enabled_at": "2026-01-01T12:00:00.000Z",
                   "whop_partner_onboarded_accounts_count": 1,
                   "whop_partner_verified_at": "2026-01-01T12:00:00.000Z"
@@ -2781,6 +2481,11 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = User(
+            badges: [
+                UserBadge(
+                    type: UserBadgeType.whopTeam
+                )
+            ],
             balance: Nullable<UserBalance>.value(UserBalance(
                 businesses: [
                     UserBalanceBusiness(
@@ -2818,6 +2523,7 @@ import WhopSDK
                                     date: "2026-01-01"
                                 )
                             ],
+                            perps: "0",
                             reserve: "0"
                         ),
                         iconUrl: Nullable<String>.value("https://assets.whop.com/tokens/usdt.png"),
@@ -2857,6 +2563,7 @@ import WhopSDK
                                 date: "2026-01-01"
                             )
                         ],
+                        perps: "0",
                         reserve: "0"
                     ),
                     iconUrl: Nullable<String>.value("https://assets.whop.com/tokens/usdt.png"),
@@ -2871,6 +2578,7 @@ import WhopSDK
             )),
             bio: Nullable<String>.value("Ceramic coating specialist. Detailing cars in Austin since 2016."),
             cards: Nullable<AccountCards>.value(AccountCards(
+                declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
@@ -2906,60 +2614,19 @@ import WhopSDK
                 )
             )),
             email: Nullable<String>.value("marcus@shinetime.example"),
+            followersCount: 0,
             id: "user_xxxxxxxxxxxxxx",
-            level: Nullable<OwnerLevel>.value(OwnerLevel(
-                appliedLevel: 1,
-                levels: [
-                    AccountProcessingOfferLevel(
-                        level: 0,
-                        minimumSpend: Money(
-                            amount: "-1234.56",
-                            currency: "usd",
-                            decimals: 2,
-                            displayDecimals: 2
-                        ),
-                        processingRatePercentage: 2.7,
-                        regionalRates: [
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.7,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            )
-                        ]
-                    )
-                ],
-                monthlyAdsSpend: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                monthlyCardSpend: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                monthlyQualifyingSpend: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                monthlyTradingVolume: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                points: 41000,
-                pointsBySource: OwnerLevelPoints(
+            level: Nullable<UserLevel>.value(UserLevel(
+                current: 1,
+                points: Nullable<Int>.value(41500),
+                pointsBySource: Nullable<OwnerLevelPoints>.value(OwnerLevelPoints(
+                    actions: 0,
                     ads: 0,
-                    cards: 40000,
+                    cards: 0,
                     partners: 0,
-                    trading: 1000
-                ),
-                pointsToNext: Nullable<Int>.value(59000),
-                resetsAt: "2026-01-01T12:00:00.000Z"
+                    trading: 0
+                )),
+                resetsAt: Nullable<String>.value("2026-01-01T12:00:00.000Z")
             )),
             name: Nullable<String>.value("Marcus Webb"),
             profilePicture: UserProfilePicture(
@@ -3119,9 +2786,10 @@ import WhopSDK
             )),
             username: "marcuswebb",
             verification: [
-                "business": JSONValue.null, 
-                "individual": JSONValue.null
+                "business": JSONValue.value, 
+                "individual": JSONValue.value
             ],
+            verifiedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             whopPartnerEnabledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             whopPartnerOnboardedAccountsCount: Nullable<Int>.value(1),
             whopPartnerVerifiedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z")
@@ -3136,6 +2804,14 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "badges": [
+                    {
+                      "type": "whop_team"
+                    },
+                    {
+                      "type": "whop_team"
+                    }
+                  ],
                   "balance": {
                     "businesses": [
                       {
@@ -3193,6 +2869,7 @@ import WhopSDK
                               "date": "date"
                             }
                           ],
+                          "perps": "perps",
                           "reserve": "reserve"
                         },
                         "icon_url": "icon_url",
@@ -3218,6 +2895,7 @@ import WhopSDK
                               "date": "date"
                             }
                           ],
+                          "perps": "perps",
                           "reserve": "reserve"
                         },
                         "icon_url": "icon_url",
@@ -3265,6 +2943,7 @@ import WhopSDK
                             "date": "date"
                           }
                         ],
+                        "perps": "perps",
                         "reserve": "reserve"
                       },
                       "icon_url": "icon_url",
@@ -3290,6 +2969,7 @@ import WhopSDK
                             "date": "date"
                           }
                         ],
+                        "perps": "perps",
                         "reserve": "reserve"
                       },
                       "icon_url": "icon_url",
@@ -3304,6 +2984,7 @@ import WhopSDK
                   },
                   "bio": "bio",
                   "cards": {
+                    "decline_reason": "compromised_identity",
                     "kind": "individual",
                     "status": "approved"
                   },
@@ -3339,83 +3020,18 @@ import WhopSDK
                     }
                   },
                   "email": "email",
+                  "followers_count": 1,
                   "id": "id",
                   "level": {
-                    "applied_level": 1,
-                    "levels": [
-                      {
-                        "level": 1,
-                        "minimum_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "processing_rate_percentage": 1.1,
-                        "regional_rates": [
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          },
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          }
-                        ]
-                      },
-                      {
-                        "level": 1,
-                        "minimum_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "processing_rate_percentage": 1.1,
-                        "regional_rates": [
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          },
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          }
-                        ]
-                      }
-                    ],
-                    "monthly_ads_spend": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
-                    "monthly_card_spend": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
-                    "monthly_qualifying_spend": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
-                    "monthly_trading_volume": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
+                    "current": 1,
                     "points": 1,
                     "points_by_source": {
+                      "actions": 1,
                       "ads": 1,
                       "cards": 1,
                       "partners": 1,
                       "trading": 1
                     },
-                    "points_to_next": 1,
                     "resets_at": "resets_at"
                   },
                   "name": "name",
@@ -3606,6 +3222,7 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "verified_at": "verified_at",
                   "whop_partner_enabled_at": "whop_partner_enabled_at",
                   "whop_partner_onboarded_accounts_count": 1,
                   "whop_partner_verified_at": "whop_partner_verified_at"
@@ -3619,6 +3236,14 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = User(
+            badges: [
+                UserBadge(
+                    type: UserBadgeType.whopTeam
+                ),
+                UserBadge(
+                    type: UserBadgeType.whopTeam
+                )
+            ],
             balance: Nullable<UserBalance>.value(UserBalance(
                 businesses: [
                     UserBalanceBusiness(
@@ -3676,6 +3301,7 @@ import WhopSDK
                                     date: "date"
                                 )
                             ],
+                            perps: "perps",
                             reserve: "reserve"
                         ),
                         iconUrl: Nullable<String>.value("icon_url"),
@@ -3701,6 +3327,7 @@ import WhopSDK
                                     date: "date"
                                 )
                             ],
+                            perps: "perps",
                             reserve: "reserve"
                         ),
                         iconUrl: Nullable<String>.value("icon_url"),
@@ -3748,6 +3375,7 @@ import WhopSDK
                                 date: "date"
                             )
                         ],
+                        perps: "perps",
                         reserve: "reserve"
                     ),
                     iconUrl: Nullable<String>.value("icon_url"),
@@ -3773,6 +3401,7 @@ import WhopSDK
                                 date: "date"
                             )
                         ],
+                        perps: "perps",
                         reserve: "reserve"
                     ),
                     iconUrl: Nullable<String>.value("icon_url"),
@@ -3787,6 +3416,7 @@ import WhopSDK
             )),
             bio: Nullable<String>.value("bio"),
             cards: Nullable<AccountCards>.value(AccountCards(
+                declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
@@ -3822,84 +3452,19 @@ import WhopSDK
                 )
             )),
             email: Nullable<String>.value("email"),
+            followersCount: 1,
             id: "id",
-            level: Nullable<OwnerLevel>.value(OwnerLevel(
-                appliedLevel: 1,
-                levels: [
-                    AccountProcessingOfferLevel(
-                        level: 1,
-                        minimumSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        processingRatePercentage: 1.1,
-                        regionalRates: [
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            ),
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            )
-                        ]
-                    ),
-                    AccountProcessingOfferLevel(
-                        level: 1,
-                        minimumSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        processingRatePercentage: 1.1,
-                        regionalRates: [
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            ),
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            )
-                        ]
-                    )
-                ],
-                monthlyAdsSpend: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                monthlyCardSpend: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                monthlyQualifyingSpend: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                monthlyTradingVolume: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                points: 1,
-                pointsBySource: OwnerLevelPoints(
+            level: Nullable<UserLevel>.value(UserLevel(
+                current: 1,
+                points: Nullable<Int>.value(1),
+                pointsBySource: Nullable<OwnerLevelPoints>.value(OwnerLevelPoints(
+                    actions: 1,
                     ads: 1,
                     cards: 1,
                     partners: 1,
                     trading: 1
-                ),
-                pointsToNext: Nullable<Int>.value(1),
-                resetsAt: "resets_at"
+                )),
+                resetsAt: Nullable<String>.value("resets_at")
             )),
             name: Nullable<String>.value("name"),
             profilePicture: UserProfilePicture(
@@ -4091,6 +3656,7 @@ import WhopSDK
                     ]
                 )
             ],
+            verifiedAt: Nullable<String>.value("verified_at"),
             whopPartnerEnabledAt: Nullable<String>.value("whop_partner_enabled_at"),
             whopPartnerOnboardedAccountsCount: Nullable<Int>.value(1),
             whopPartnerVerifiedAt: Nullable<String>.value("whop_partner_verified_at")
@@ -4105,6 +3671,11 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "badges": [
+                    {
+                      "type": "whop_team"
+                    }
+                  ],
                   "balance": {
                     "businesses": [
                       {
@@ -4142,6 +3713,7 @@ import WhopSDK
                               "date": "2026-01-01"
                             }
                           ],
+                          "perps": "0",
                           "reserve": "0"
                         },
                         "icon_url": "https://assets.whop.com/tokens/usdt.png",
@@ -4181,6 +3753,7 @@ import WhopSDK
                             "date": "2026-01-01"
                           }
                         ],
+                        "perps": "0",
                         "reserve": "0"
                       },
                       "icon_url": "https://assets.whop.com/tokens/usdt.png",
@@ -4195,6 +3768,7 @@ import WhopSDK
                   },
                   "bio": "Ceramic coating specialist. Detailing cars in Austin since 2016.",
                   "cards": {
+                    "decline_reason": "compromised_identity",
                     "kind": "individual",
                     "status": "approved"
                   },
@@ -4230,59 +3804,18 @@ import WhopSDK
                     }
                   },
                   "email": "marcus@shinetime.example",
+                  "followers_count": 0,
                   "id": "user_xxxxxxxxxxxxxx",
                   "level": {
-                    "applied_level": 1,
-                    "levels": [
-                      {
-                        "level": 0,
-                        "minimum_spend": {
-                          "amount": "-1234.56",
-                          "currency": "usd",
-                          "decimals": 2,
-                          "display_decimals": 2
-                        },
-                        "processing_rate_percentage": 2.7,
-                        "regional_rates": [
-                          {
-                            "processing_rate_percentage": 1.7,
-                            "region": "us_and_canada"
-                          }
-                        ]
-                      }
-                    ],
-                    "monthly_ads_spend": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "monthly_card_spend": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "monthly_qualifying_spend": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "monthly_trading_volume": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "points": 41000,
+                    "current": 1,
+                    "points": 41500,
                     "points_by_source": {
+                      "actions": 0,
                       "ads": 0,
-                      "cards": 40000,
+                      "cards": 0,
                       "partners": 0,
-                      "trading": 1000
+                      "trading": 0
                     },
-                    "points_to_next": 59000,
                     "resets_at": "2026-01-01T12:00:00.000Z"
                   },
                   "name": "Marcus Webb",
@@ -4446,6 +3979,7 @@ import WhopSDK
                     "business": null,
                     "individual": null
                   },
+                  "verified_at": "2026-01-01T12:00:00.000Z",
                   "whop_partner_enabled_at": "2026-01-01T12:00:00.000Z",
                   "whop_partner_onboarded_accounts_count": 1,
                   "whop_partner_verified_at": "2026-01-01T12:00:00.000Z"
@@ -4459,6 +3993,11 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = User(
+            badges: [
+                UserBadge(
+                    type: UserBadgeType.whopTeam
+                )
+            ],
             balance: Nullable<UserBalance>.value(UserBalance(
                 businesses: [
                     UserBalanceBusiness(
@@ -4496,6 +4035,7 @@ import WhopSDK
                                     date: "2026-01-01"
                                 )
                             ],
+                            perps: "0",
                             reserve: "0"
                         ),
                         iconUrl: Nullable<String>.value("https://assets.whop.com/tokens/usdt.png"),
@@ -4535,6 +4075,7 @@ import WhopSDK
                                 date: "2026-01-01"
                             )
                         ],
+                        perps: "0",
                         reserve: "0"
                     ),
                     iconUrl: Nullable<String>.value("https://assets.whop.com/tokens/usdt.png"),
@@ -4549,6 +4090,7 @@ import WhopSDK
             )),
             bio: Nullable<String>.value("Ceramic coating specialist. Detailing cars in Austin since 2016."),
             cards: Nullable<AccountCards>.value(AccountCards(
+                declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
@@ -4584,60 +4126,19 @@ import WhopSDK
                 )
             )),
             email: Nullable<String>.value("marcus@shinetime.example"),
+            followersCount: 0,
             id: "user_xxxxxxxxxxxxxx",
-            level: Nullable<OwnerLevel>.value(OwnerLevel(
-                appliedLevel: 1,
-                levels: [
-                    AccountProcessingOfferLevel(
-                        level: 0,
-                        minimumSpend: Money(
-                            amount: "-1234.56",
-                            currency: "usd",
-                            decimals: 2,
-                            displayDecimals: 2
-                        ),
-                        processingRatePercentage: 2.7,
-                        regionalRates: [
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.7,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            )
-                        ]
-                    )
-                ],
-                monthlyAdsSpend: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                monthlyCardSpend: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                monthlyQualifyingSpend: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                monthlyTradingVolume: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                points: 41000,
-                pointsBySource: OwnerLevelPoints(
+            level: Nullable<UserLevel>.value(UserLevel(
+                current: 1,
+                points: Nullable<Int>.value(41500),
+                pointsBySource: Nullable<OwnerLevelPoints>.value(OwnerLevelPoints(
+                    actions: 0,
                     ads: 0,
-                    cards: 40000,
+                    cards: 0,
                     partners: 0,
-                    trading: 1000
-                ),
-                pointsToNext: Nullable<Int>.value(59000),
-                resetsAt: "2026-01-01T12:00:00.000Z"
+                    trading: 0
+                )),
+                resetsAt: Nullable<String>.value("2026-01-01T12:00:00.000Z")
             )),
             name: Nullable<String>.value("Marcus Webb"),
             profilePicture: UserProfilePicture(
@@ -4797,9 +4298,10 @@ import WhopSDK
             )),
             username: "marcuswebb",
             verification: [
-                "business": JSONValue.null, 
-                "individual": JSONValue.null
+                "business": JSONValue.value, 
+                "individual": JSONValue.value
             ],
+            verifiedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             whopPartnerEnabledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             whopPartnerOnboardedAccountsCount: Nullable<Int>.value(1),
             whopPartnerVerifiedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z")
@@ -4817,6 +4319,14 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "badges": [
+                    {
+                      "type": "whop_team"
+                    },
+                    {
+                      "type": "whop_team"
+                    }
+                  ],
                   "balance": {
                     "businesses": [
                       {
@@ -4874,6 +4384,7 @@ import WhopSDK
                               "date": "date"
                             }
                           ],
+                          "perps": "perps",
                           "reserve": "reserve"
                         },
                         "icon_url": "icon_url",
@@ -4899,6 +4410,7 @@ import WhopSDK
                               "date": "date"
                             }
                           ],
+                          "perps": "perps",
                           "reserve": "reserve"
                         },
                         "icon_url": "icon_url",
@@ -4946,6 +4458,7 @@ import WhopSDK
                             "date": "date"
                           }
                         ],
+                        "perps": "perps",
                         "reserve": "reserve"
                       },
                       "icon_url": "icon_url",
@@ -4971,6 +4484,7 @@ import WhopSDK
                             "date": "date"
                           }
                         ],
+                        "perps": "perps",
                         "reserve": "reserve"
                       },
                       "icon_url": "icon_url",
@@ -4985,6 +4499,7 @@ import WhopSDK
                   },
                   "bio": "bio",
                   "cards": {
+                    "decline_reason": "compromised_identity",
                     "kind": "individual",
                     "status": "approved"
                   },
@@ -5020,83 +4535,18 @@ import WhopSDK
                     }
                   },
                   "email": "email",
+                  "followers_count": 1,
                   "id": "id",
                   "level": {
-                    "applied_level": 1,
-                    "levels": [
-                      {
-                        "level": 1,
-                        "minimum_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "processing_rate_percentage": 1.1,
-                        "regional_rates": [
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          },
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          }
-                        ]
-                      },
-                      {
-                        "level": 1,
-                        "minimum_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "processing_rate_percentage": 1.1,
-                        "regional_rates": [
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          },
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          }
-                        ]
-                      }
-                    ],
-                    "monthly_ads_spend": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
-                    "monthly_card_spend": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
-                    "monthly_qualifying_spend": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
-                    "monthly_trading_volume": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
+                    "current": 1,
                     "points": 1,
                     "points_by_source": {
+                      "actions": 1,
                       "ads": 1,
                       "cards": 1,
                       "partners": 1,
                       "trading": 1
                     },
-                    "points_to_next": 1,
                     "resets_at": "resets_at"
                   },
                   "name": "name",
@@ -5287,6 +4737,7 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "verified_at": "verified_at",
                   "whop_partner_enabled_at": "whop_partner_enabled_at",
                   "whop_partner_onboarded_accounts_count": 1,
                   "whop_partner_verified_at": "whop_partner_verified_at"
@@ -5300,6 +4751,14 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = User(
+            badges: [
+                UserBadge(
+                    type: UserBadgeType.whopTeam
+                ),
+                UserBadge(
+                    type: UserBadgeType.whopTeam
+                )
+            ],
             balance: Nullable<UserBalance>.value(UserBalance(
                 businesses: [
                     UserBalanceBusiness(
@@ -5357,6 +4816,7 @@ import WhopSDK
                                     date: "date"
                                 )
                             ],
+                            perps: "perps",
                             reserve: "reserve"
                         ),
                         iconUrl: Nullable<String>.value("icon_url"),
@@ -5382,6 +4842,7 @@ import WhopSDK
                                     date: "date"
                                 )
                             ],
+                            perps: "perps",
                             reserve: "reserve"
                         ),
                         iconUrl: Nullable<String>.value("icon_url"),
@@ -5429,6 +4890,7 @@ import WhopSDK
                                 date: "date"
                             )
                         ],
+                        perps: "perps",
                         reserve: "reserve"
                     ),
                     iconUrl: Nullable<String>.value("icon_url"),
@@ -5454,6 +4916,7 @@ import WhopSDK
                                 date: "date"
                             )
                         ],
+                        perps: "perps",
                         reserve: "reserve"
                     ),
                     iconUrl: Nullable<String>.value("icon_url"),
@@ -5468,6 +4931,7 @@ import WhopSDK
             )),
             bio: Nullable<String>.value("bio"),
             cards: Nullable<AccountCards>.value(AccountCards(
+                declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
@@ -5503,84 +4967,19 @@ import WhopSDK
                 )
             )),
             email: Nullable<String>.value("email"),
+            followersCount: 1,
             id: "id",
-            level: Nullable<OwnerLevel>.value(OwnerLevel(
-                appliedLevel: 1,
-                levels: [
-                    AccountProcessingOfferLevel(
-                        level: 1,
-                        minimumSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        processingRatePercentage: 1.1,
-                        regionalRates: [
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            ),
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            )
-                        ]
-                    ),
-                    AccountProcessingOfferLevel(
-                        level: 1,
-                        minimumSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        processingRatePercentage: 1.1,
-                        regionalRates: [
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            ),
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            )
-                        ]
-                    )
-                ],
-                monthlyAdsSpend: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                monthlyCardSpend: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                monthlyQualifyingSpend: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                monthlyTradingVolume: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                points: 1,
-                pointsBySource: OwnerLevelPoints(
+            level: Nullable<UserLevel>.value(UserLevel(
+                current: 1,
+                points: Nullable<Int>.value(1),
+                pointsBySource: Nullable<OwnerLevelPoints>.value(OwnerLevelPoints(
+                    actions: 1,
                     ads: 1,
                     cards: 1,
                     partners: 1,
                     trading: 1
-                ),
-                pointsToNext: Nullable<Int>.value(1),
-                resetsAt: "resets_at"
+                )),
+                resetsAt: Nullable<String>.value("resets_at")
             )),
             name: Nullable<String>.value("name"),
             profilePicture: UserProfilePicture(
@@ -5772,6 +5171,7 @@ import WhopSDK
                     ]
                 )
             ],
+            verifiedAt: Nullable<String>.value("verified_at"),
             whopPartnerEnabledAt: Nullable<String>.value("whop_partner_enabled_at"),
             whopPartnerOnboardedAccountsCount: Nullable<Int>.value(1),
             whopPartnerVerifiedAt: Nullable<String>.value("whop_partner_verified_at")
@@ -5789,6 +5189,11 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "badges": [
+                    {
+                      "type": "whop_team"
+                    }
+                  ],
                   "balance": {
                     "businesses": [
                       {
@@ -5826,6 +5231,7 @@ import WhopSDK
                               "date": "2026-01-01"
                             }
                           ],
+                          "perps": "0",
                           "reserve": "0"
                         },
                         "icon_url": "https://assets.whop.com/tokens/usdt.png",
@@ -5865,6 +5271,7 @@ import WhopSDK
                             "date": "2026-01-01"
                           }
                         ],
+                        "perps": "0",
                         "reserve": "0"
                       },
                       "icon_url": "https://assets.whop.com/tokens/usdt.png",
@@ -5879,6 +5286,7 @@ import WhopSDK
                   },
                   "bio": "Ceramic coating specialist. Detailing cars in Austin since 2016.",
                   "cards": {
+                    "decline_reason": "compromised_identity",
                     "kind": "individual",
                     "status": "approved"
                   },
@@ -5914,59 +5322,18 @@ import WhopSDK
                     }
                   },
                   "email": "marcus@shinetime.example",
+                  "followers_count": 0,
                   "id": "user_xxxxxxxxxxxxxx",
                   "level": {
-                    "applied_level": 1,
-                    "levels": [
-                      {
-                        "level": 0,
-                        "minimum_spend": {
-                          "amount": "-1234.56",
-                          "currency": "usd",
-                          "decimals": 2,
-                          "display_decimals": 2
-                        },
-                        "processing_rate_percentage": 2.7,
-                        "regional_rates": [
-                          {
-                            "processing_rate_percentage": 1.7,
-                            "region": "us_and_canada"
-                          }
-                        ]
-                      }
-                    ],
-                    "monthly_ads_spend": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "monthly_card_spend": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "monthly_qualifying_spend": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "monthly_trading_volume": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "points": 41000,
+                    "current": 1,
+                    "points": 41500,
                     "points_by_source": {
+                      "actions": 0,
                       "ads": 0,
-                      "cards": 40000,
+                      "cards": 0,
                       "partners": 0,
-                      "trading": 1000
+                      "trading": 0
                     },
-                    "points_to_next": 59000,
                     "resets_at": "2026-01-01T12:00:00.000Z"
                   },
                   "name": "Marcus Webb",
@@ -6130,6 +5497,7 @@ import WhopSDK
                     "business": null,
                     "individual": null
                   },
+                  "verified_at": "2026-01-01T12:00:00.000Z",
                   "whop_partner_enabled_at": "2026-01-01T12:00:00.000Z",
                   "whop_partner_onboarded_accounts_count": 1,
                   "whop_partner_verified_at": "2026-01-01T12:00:00.000Z"
@@ -6143,6 +5511,11 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = User(
+            badges: [
+                UserBadge(
+                    type: UserBadgeType.whopTeam
+                )
+            ],
             balance: Nullable<UserBalance>.value(UserBalance(
                 businesses: [
                     UserBalanceBusiness(
@@ -6180,6 +5553,7 @@ import WhopSDK
                                     date: "2026-01-01"
                                 )
                             ],
+                            perps: "0",
                             reserve: "0"
                         ),
                         iconUrl: Nullable<String>.value("https://assets.whop.com/tokens/usdt.png"),
@@ -6219,6 +5593,7 @@ import WhopSDK
                                 date: "2026-01-01"
                             )
                         ],
+                        perps: "0",
                         reserve: "0"
                     ),
                     iconUrl: Nullable<String>.value("https://assets.whop.com/tokens/usdt.png"),
@@ -6233,6 +5608,7 @@ import WhopSDK
             )),
             bio: Nullable<String>.value("Ceramic coating specialist. Detailing cars in Austin since 2016."),
             cards: Nullable<AccountCards>.value(AccountCards(
+                declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
@@ -6268,60 +5644,19 @@ import WhopSDK
                 )
             )),
             email: Nullable<String>.value("marcus@shinetime.example"),
+            followersCount: 0,
             id: "user_xxxxxxxxxxxxxx",
-            level: Nullable<OwnerLevel>.value(OwnerLevel(
-                appliedLevel: 1,
-                levels: [
-                    AccountProcessingOfferLevel(
-                        level: 0,
-                        minimumSpend: Money(
-                            amount: "-1234.56",
-                            currency: "usd",
-                            decimals: 2,
-                            displayDecimals: 2
-                        ),
-                        processingRatePercentage: 2.7,
-                        regionalRates: [
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.7,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            )
-                        ]
-                    )
-                ],
-                monthlyAdsSpend: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                monthlyCardSpend: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                monthlyQualifyingSpend: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                monthlyTradingVolume: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                points: 41000,
-                pointsBySource: OwnerLevelPoints(
+            level: Nullable<UserLevel>.value(UserLevel(
+                current: 1,
+                points: Nullable<Int>.value(41500),
+                pointsBySource: Nullable<OwnerLevelPoints>.value(OwnerLevelPoints(
+                    actions: 0,
                     ads: 0,
-                    cards: 40000,
+                    cards: 0,
                     partners: 0,
-                    trading: 1000
-                ),
-                pointsToNext: Nullable<Int>.value(59000),
-                resetsAt: "2026-01-01T12:00:00.000Z"
+                    trading: 0
+                )),
+                resetsAt: Nullable<String>.value("2026-01-01T12:00:00.000Z")
             )),
             name: Nullable<String>.value("Marcus Webb"),
             profilePicture: UserProfilePicture(
@@ -6481,9 +5816,10 @@ import WhopSDK
             )),
             username: "marcuswebb",
             verification: [
-                "business": JSONValue.null, 
-                "individual": JSONValue.null
+                "business": JSONValue.value, 
+                "individual": JSONValue.value
             ],
+            verifiedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             whopPartnerEnabledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             whopPartnerOnboardedAccountsCount: Nullable<Int>.value(1),
             whopPartnerVerifiedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z")
@@ -6501,6 +5837,14 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "badges": [
+                    {
+                      "type": "whop_team"
+                    },
+                    {
+                      "type": "whop_team"
+                    }
+                  ],
                   "balance": {
                     "businesses": [
                       {
@@ -6558,6 +5902,7 @@ import WhopSDK
                               "date": "date"
                             }
                           ],
+                          "perps": "perps",
                           "reserve": "reserve"
                         },
                         "icon_url": "icon_url",
@@ -6583,6 +5928,7 @@ import WhopSDK
                               "date": "date"
                             }
                           ],
+                          "perps": "perps",
                           "reserve": "reserve"
                         },
                         "icon_url": "icon_url",
@@ -6630,6 +5976,7 @@ import WhopSDK
                             "date": "date"
                           }
                         ],
+                        "perps": "perps",
                         "reserve": "reserve"
                       },
                       "icon_url": "icon_url",
@@ -6655,6 +6002,7 @@ import WhopSDK
                             "date": "date"
                           }
                         ],
+                        "perps": "perps",
                         "reserve": "reserve"
                       },
                       "icon_url": "icon_url",
@@ -6669,6 +6017,7 @@ import WhopSDK
                   },
                   "bio": "bio",
                   "cards": {
+                    "decline_reason": "compromised_identity",
                     "kind": "individual",
                     "status": "approved"
                   },
@@ -6704,83 +6053,18 @@ import WhopSDK
                     }
                   },
                   "email": "email",
+                  "followers_count": 1,
                   "id": "id",
                   "level": {
-                    "applied_level": 1,
-                    "levels": [
-                      {
-                        "level": 1,
-                        "minimum_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "processing_rate_percentage": 1.1,
-                        "regional_rates": [
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          },
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          }
-                        ]
-                      },
-                      {
-                        "level": 1,
-                        "minimum_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "processing_rate_percentage": 1.1,
-                        "regional_rates": [
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          },
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          }
-                        ]
-                      }
-                    ],
-                    "monthly_ads_spend": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
-                    "monthly_card_spend": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
-                    "monthly_qualifying_spend": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
-                    "monthly_trading_volume": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
+                    "current": 1,
                     "points": 1,
                     "points_by_source": {
+                      "actions": 1,
                       "ads": 1,
                       "cards": 1,
                       "partners": 1,
                       "trading": 1
                     },
-                    "points_to_next": 1,
                     "resets_at": "resets_at"
                   },
                   "name": "name",
@@ -6971,6 +6255,7 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "verified_at": "verified_at",
                   "whop_partner_enabled_at": "whop_partner_enabled_at",
                   "whop_partner_onboarded_accounts_count": 1,
                   "whop_partner_verified_at": "whop_partner_verified_at"
@@ -6984,6 +6269,14 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = User(
+            badges: [
+                UserBadge(
+                    type: UserBadgeType.whopTeam
+                ),
+                UserBadge(
+                    type: UserBadgeType.whopTeam
+                )
+            ],
             balance: Nullable<UserBalance>.value(UserBalance(
                 businesses: [
                     UserBalanceBusiness(
@@ -7041,6 +6334,7 @@ import WhopSDK
                                     date: "date"
                                 )
                             ],
+                            perps: "perps",
                             reserve: "reserve"
                         ),
                         iconUrl: Nullable<String>.value("icon_url"),
@@ -7066,6 +6360,7 @@ import WhopSDK
                                     date: "date"
                                 )
                             ],
+                            perps: "perps",
                             reserve: "reserve"
                         ),
                         iconUrl: Nullable<String>.value("icon_url"),
@@ -7113,6 +6408,7 @@ import WhopSDK
                                 date: "date"
                             )
                         ],
+                        perps: "perps",
                         reserve: "reserve"
                     ),
                     iconUrl: Nullable<String>.value("icon_url"),
@@ -7138,6 +6434,7 @@ import WhopSDK
                                 date: "date"
                             )
                         ],
+                        perps: "perps",
                         reserve: "reserve"
                     ),
                     iconUrl: Nullable<String>.value("icon_url"),
@@ -7152,6 +6449,7 @@ import WhopSDK
             )),
             bio: Nullable<String>.value("bio"),
             cards: Nullable<AccountCards>.value(AccountCards(
+                declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
@@ -7187,84 +6485,19 @@ import WhopSDK
                 )
             )),
             email: Nullable<String>.value("email"),
+            followersCount: 1,
             id: "id",
-            level: Nullable<OwnerLevel>.value(OwnerLevel(
-                appliedLevel: 1,
-                levels: [
-                    AccountProcessingOfferLevel(
-                        level: 1,
-                        minimumSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        processingRatePercentage: 1.1,
-                        regionalRates: [
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            ),
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            )
-                        ]
-                    ),
-                    AccountProcessingOfferLevel(
-                        level: 1,
-                        minimumSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        processingRatePercentage: 1.1,
-                        regionalRates: [
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            ),
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            )
-                        ]
-                    )
-                ],
-                monthlyAdsSpend: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                monthlyCardSpend: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                monthlyQualifyingSpend: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                monthlyTradingVolume: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                points: 1,
-                pointsBySource: OwnerLevelPoints(
+            level: Nullable<UserLevel>.value(UserLevel(
+                current: 1,
+                points: Nullable<Int>.value(1),
+                pointsBySource: Nullable<OwnerLevelPoints>.value(OwnerLevelPoints(
+                    actions: 1,
                     ads: 1,
                     cards: 1,
                     partners: 1,
                     trading: 1
-                ),
-                pointsToNext: Nullable<Int>.value(1),
-                resetsAt: "resets_at"
+                )),
+                resetsAt: Nullable<String>.value("resets_at")
             )),
             name: Nullable<String>.value("name"),
             profilePicture: UserProfilePicture(
@@ -7456,6 +6689,7 @@ import WhopSDK
                     ]
                 )
             ],
+            verifiedAt: Nullable<String>.value("verified_at"),
             whopPartnerEnabledAt: Nullable<String>.value("whop_partner_enabled_at"),
             whopPartnerOnboardedAccountsCount: Nullable<Int>.value(1),
             whopPartnerVerifiedAt: Nullable<String>.value("whop_partner_verified_at")
@@ -7473,6 +6707,11 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "badges": [
+                    {
+                      "type": "whop_team"
+                    }
+                  ],
                   "balance": {
                     "businesses": [
                       {
@@ -7510,6 +6749,7 @@ import WhopSDK
                               "date": "2026-01-01"
                             }
                           ],
+                          "perps": "0",
                           "reserve": "0"
                         },
                         "icon_url": "https://assets.whop.com/tokens/usdt.png",
@@ -7549,6 +6789,7 @@ import WhopSDK
                             "date": "2026-01-01"
                           }
                         ],
+                        "perps": "0",
                         "reserve": "0"
                       },
                       "icon_url": "https://assets.whop.com/tokens/usdt.png",
@@ -7563,6 +6804,7 @@ import WhopSDK
                   },
                   "bio": "Ceramic coating specialist. Detailing cars in Austin since 2016.",
                   "cards": {
+                    "decline_reason": "compromised_identity",
                     "kind": "individual",
                     "status": "approved"
                   },
@@ -7598,59 +6840,18 @@ import WhopSDK
                     }
                   },
                   "email": "marcus@shinetime.example",
+                  "followers_count": 0,
                   "id": "user_xxxxxxxxxxxxxx",
                   "level": {
-                    "applied_level": 1,
-                    "levels": [
-                      {
-                        "level": 0,
-                        "minimum_spend": {
-                          "amount": "-1234.56",
-                          "currency": "usd",
-                          "decimals": 2,
-                          "display_decimals": 2
-                        },
-                        "processing_rate_percentage": 2.7,
-                        "regional_rates": [
-                          {
-                            "processing_rate_percentage": 1.7,
-                            "region": "us_and_canada"
-                          }
-                        ]
-                      }
-                    ],
-                    "monthly_ads_spend": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "monthly_card_spend": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "monthly_qualifying_spend": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "monthly_trading_volume": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "points": 41000,
+                    "current": 1,
+                    "points": 41500,
                     "points_by_source": {
+                      "actions": 0,
                       "ads": 0,
-                      "cards": 40000,
+                      "cards": 0,
                       "partners": 0,
-                      "trading": 1000
+                      "trading": 0
                     },
-                    "points_to_next": 59000,
                     "resets_at": "2026-01-01T12:00:00.000Z"
                   },
                   "name": "Marcus Webb",
@@ -7814,6 +7015,7 @@ import WhopSDK
                     "business": null,
                     "individual": null
                   },
+                  "verified_at": "2026-01-01T12:00:00.000Z",
                   "whop_partner_enabled_at": "2026-01-01T12:00:00.000Z",
                   "whop_partner_onboarded_accounts_count": 1,
                   "whop_partner_verified_at": "2026-01-01T12:00:00.000Z"
@@ -7827,6 +7029,11 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = User(
+            badges: [
+                UserBadge(
+                    type: UserBadgeType.whopTeam
+                )
+            ],
             balance: Nullable<UserBalance>.value(UserBalance(
                 businesses: [
                     UserBalanceBusiness(
@@ -7864,6 +7071,7 @@ import WhopSDK
                                     date: "2026-01-01"
                                 )
                             ],
+                            perps: "0",
                             reserve: "0"
                         ),
                         iconUrl: Nullable<String>.value("https://assets.whop.com/tokens/usdt.png"),
@@ -7903,6 +7111,7 @@ import WhopSDK
                                 date: "2026-01-01"
                             )
                         ],
+                        perps: "0",
                         reserve: "0"
                     ),
                     iconUrl: Nullable<String>.value("https://assets.whop.com/tokens/usdt.png"),
@@ -7917,6 +7126,7 @@ import WhopSDK
             )),
             bio: Nullable<String>.value("Ceramic coating specialist. Detailing cars in Austin since 2016."),
             cards: Nullable<AccountCards>.value(AccountCards(
+                declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
@@ -7952,60 +7162,19 @@ import WhopSDK
                 )
             )),
             email: Nullable<String>.value("marcus@shinetime.example"),
+            followersCount: 0,
             id: "user_xxxxxxxxxxxxxx",
-            level: Nullable<OwnerLevel>.value(OwnerLevel(
-                appliedLevel: 1,
-                levels: [
-                    AccountProcessingOfferLevel(
-                        level: 0,
-                        minimumSpend: Money(
-                            amount: "-1234.56",
-                            currency: "usd",
-                            decimals: 2,
-                            displayDecimals: 2
-                        ),
-                        processingRatePercentage: 2.7,
-                        regionalRates: [
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.7,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            )
-                        ]
-                    )
-                ],
-                monthlyAdsSpend: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                monthlyCardSpend: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                monthlyQualifyingSpend: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                monthlyTradingVolume: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                points: 41000,
-                pointsBySource: OwnerLevelPoints(
+            level: Nullable<UserLevel>.value(UserLevel(
+                current: 1,
+                points: Nullable<Int>.value(41500),
+                pointsBySource: Nullable<OwnerLevelPoints>.value(OwnerLevelPoints(
+                    actions: 0,
                     ads: 0,
-                    cards: 40000,
+                    cards: 0,
                     partners: 0,
-                    trading: 1000
-                ),
-                pointsToNext: Nullable<Int>.value(59000),
-                resetsAt: "2026-01-01T12:00:00.000Z"
+                    trading: 0
+                )),
+                resetsAt: Nullable<String>.value("2026-01-01T12:00:00.000Z")
             )),
             name: Nullable<String>.value("Marcus Webb"),
             profilePicture: UserProfilePicture(
@@ -8165,9 +7334,10 @@ import WhopSDK
             )),
             username: "marcuswebb",
             verification: [
-                "business": JSONValue.null, 
-                "individual": JSONValue.null
+                "business": JSONValue.value, 
+                "individual": JSONValue.value
             ],
+            verifiedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             whopPartnerEnabledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             whopPartnerOnboardedAccountsCount: Nullable<Int>.value(1),
             whopPartnerVerifiedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z")
@@ -8186,6 +7356,14 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "badges": [
+                    {
+                      "type": "whop_team"
+                    },
+                    {
+                      "type": "whop_team"
+                    }
+                  ],
                   "balance": {
                     "businesses": [
                       {
@@ -8243,6 +7421,7 @@ import WhopSDK
                               "date": "date"
                             }
                           ],
+                          "perps": "perps",
                           "reserve": "reserve"
                         },
                         "icon_url": "icon_url",
@@ -8268,6 +7447,7 @@ import WhopSDK
                               "date": "date"
                             }
                           ],
+                          "perps": "perps",
                           "reserve": "reserve"
                         },
                         "icon_url": "icon_url",
@@ -8315,6 +7495,7 @@ import WhopSDK
                             "date": "date"
                           }
                         ],
+                        "perps": "perps",
                         "reserve": "reserve"
                       },
                       "icon_url": "icon_url",
@@ -8340,6 +7521,7 @@ import WhopSDK
                             "date": "date"
                           }
                         ],
+                        "perps": "perps",
                         "reserve": "reserve"
                       },
                       "icon_url": "icon_url",
@@ -8354,6 +7536,7 @@ import WhopSDK
                   },
                   "bio": "bio",
                   "cards": {
+                    "decline_reason": "compromised_identity",
                     "kind": "individual",
                     "status": "approved"
                   },
@@ -8389,83 +7572,18 @@ import WhopSDK
                     }
                   },
                   "email": "email",
+                  "followers_count": 1,
                   "id": "id",
                   "level": {
-                    "applied_level": 1,
-                    "levels": [
-                      {
-                        "level": 1,
-                        "minimum_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "processing_rate_percentage": 1.1,
-                        "regional_rates": [
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          },
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          }
-                        ]
-                      },
-                      {
-                        "level": 1,
-                        "minimum_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "processing_rate_percentage": 1.1,
-                        "regional_rates": [
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          },
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          }
-                        ]
-                      }
-                    ],
-                    "monthly_ads_spend": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
-                    "monthly_card_spend": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
-                    "monthly_qualifying_spend": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
-                    "monthly_trading_volume": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
+                    "current": 1,
                     "points": 1,
                     "points_by_source": {
+                      "actions": 1,
                       "ads": 1,
                       "cards": 1,
                       "partners": 1,
                       "trading": 1
                     },
-                    "points_to_next": 1,
                     "resets_at": "resets_at"
                   },
                   "name": "name",
@@ -8656,6 +7774,7 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "verified_at": "verified_at",
                   "whop_partner_enabled_at": "whop_partner_enabled_at",
                   "whop_partner_onboarded_accounts_count": 1,
                   "whop_partner_verified_at": "whop_partner_verified_at"
@@ -8669,6 +7788,14 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = User(
+            badges: [
+                UserBadge(
+                    type: UserBadgeType.whopTeam
+                ),
+                UserBadge(
+                    type: UserBadgeType.whopTeam
+                )
+            ],
             balance: Nullable<UserBalance>.value(UserBalance(
                 businesses: [
                     UserBalanceBusiness(
@@ -8726,6 +7853,7 @@ import WhopSDK
                                     date: "date"
                                 )
                             ],
+                            perps: "perps",
                             reserve: "reserve"
                         ),
                         iconUrl: Nullable<String>.value("icon_url"),
@@ -8751,6 +7879,7 @@ import WhopSDK
                                     date: "date"
                                 )
                             ],
+                            perps: "perps",
                             reserve: "reserve"
                         ),
                         iconUrl: Nullable<String>.value("icon_url"),
@@ -8798,6 +7927,7 @@ import WhopSDK
                                 date: "date"
                             )
                         ],
+                        perps: "perps",
                         reserve: "reserve"
                     ),
                     iconUrl: Nullable<String>.value("icon_url"),
@@ -8823,6 +7953,7 @@ import WhopSDK
                                 date: "date"
                             )
                         ],
+                        perps: "perps",
                         reserve: "reserve"
                     ),
                     iconUrl: Nullable<String>.value("icon_url"),
@@ -8837,6 +7968,7 @@ import WhopSDK
             )),
             bio: Nullable<String>.value("bio"),
             cards: Nullable<AccountCards>.value(AccountCards(
+                declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
@@ -8872,84 +8004,19 @@ import WhopSDK
                 )
             )),
             email: Nullable<String>.value("email"),
+            followersCount: 1,
             id: "id",
-            level: Nullable<OwnerLevel>.value(OwnerLevel(
-                appliedLevel: 1,
-                levels: [
-                    AccountProcessingOfferLevel(
-                        level: 1,
-                        minimumSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        processingRatePercentage: 1.1,
-                        regionalRates: [
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            ),
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            )
-                        ]
-                    ),
-                    AccountProcessingOfferLevel(
-                        level: 1,
-                        minimumSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        processingRatePercentage: 1.1,
-                        regionalRates: [
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            ),
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            )
-                        ]
-                    )
-                ],
-                monthlyAdsSpend: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                monthlyCardSpend: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                monthlyQualifyingSpend: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                monthlyTradingVolume: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                points: 1,
-                pointsBySource: OwnerLevelPoints(
+            level: Nullable<UserLevel>.value(UserLevel(
+                current: 1,
+                points: Nullable<Int>.value(1),
+                pointsBySource: Nullable<OwnerLevelPoints>.value(OwnerLevelPoints(
+                    actions: 1,
                     ads: 1,
                     cards: 1,
                     partners: 1,
                     trading: 1
-                ),
-                pointsToNext: Nullable<Int>.value(1),
-                resetsAt: "resets_at"
+                )),
+                resetsAt: Nullable<String>.value("resets_at")
             )),
             name: Nullable<String>.value("name"),
             profilePicture: UserProfilePicture(
@@ -9141,6 +8208,7 @@ import WhopSDK
                     ]
                 )
             ],
+            verifiedAt: Nullable<String>.value("verified_at"),
             whopPartnerEnabledAt: Nullable<String>.value("whop_partner_enabled_at"),
             whopPartnerOnboardedAccountsCount: Nullable<Int>.value(1),
             whopPartnerVerifiedAt: Nullable<String>.value("whop_partner_verified_at")

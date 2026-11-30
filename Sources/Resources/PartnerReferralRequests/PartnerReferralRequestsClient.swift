@@ -7,7 +7,7 @@ public final class PartnerReferralRequestsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Lists your referral links and attribution requests, including incoming requests for you or businesses you own, with filters for recipient, partner, type, and status.
+    /// Lists your referral links and attribution requests, including incoming requests for businesses you own, with filters for business, partner, type, and status.
     ///
     /// ```swift
     /// import Foundation
@@ -26,9 +26,9 @@ public final class PartnerReferralRequestsClient: Sendable {
     /// ```
     ///
     /// - Parameter accountId: Only requests for this business ID, prefixed `biz_`.
-    /// - Parameter targetUserId: Only requests received by this user ID, prefixed `user_`.
+    /// - Parameter targetUserId: Deprecated: requests to a user have ended. Returns no requests.
     /// - Parameter partnerId: Only requests sent by this partner's user ID, prefixed `user_`.
-    /// - Parameter referringAccountId: Only the referral links created for memberships on this business's team, prefixed `biz_`. Needs read access to the business: its owner sees every member's links, a manager the links of the people reporting to them, and other members only their own.
+    /// - Parameter referringAccountId: Only the referral links created for memberships on this business's team, prefixed `biz_`. Needs read access to the business: its owner sees every member's links, a manager the links of the people reporting to them, and other members only their own. With `request_type=lead`, it lists your lead offers that count toward this team, plus your personal lead offers.
     /// - Parameter status: Only requests with this approval status.
     /// - Parameter requestType: Only requests initiated in this way.
     /// - Parameter authorizedUserId: Only requests created for this team membership, prefixed `ausr_`.
@@ -67,7 +67,7 @@ public final class PartnerReferralRequestsClient: Sendable {
         )
     }
 
-    /// Creates a referral link, or sends an attribution request to an existing business or user for approval. Links require an enrolled partner who is not suspended; attribution requests require an enrolled, verified partner. Recipients do not need to join the partner program.
+    /// Creates a referral link, or sends an attribution request to an existing business for approval. Links require an enrolled partner who is not suspended. Attribution requests require an enrolled, verified partner. Recipients do not need to join the partner program.
     ///
     /// ```swift
     /// import Foundation

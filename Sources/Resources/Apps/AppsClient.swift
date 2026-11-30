@@ -122,7 +122,7 @@ public final class AppsClient: Sendable {
     /// try await main()
     /// ```
     ///
-    /// - Parameter id: App ID (prefixed `app_`). Retrieval also accepts the app's claimed route, an active verified custom hostname, or its proxy domain id; a custom hostname returns `404` when its assignment is inactive, the owning account is suspended, or the app is deleted.
+    /// - Parameter id: App ID (prefixed `app_`). Retrieval also accepts the app's claimed route, an active verified custom hostname, or its proxy domain id. A custom hostname returns `404` when its assignment is inactive or the app or its owning account is deleted.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
     public func retrieve(id: String, requestOptions: RequestOptions? = nil) async throws -> App {
         return try await httpClient.performRequest(
@@ -151,7 +151,7 @@ public final class AppsClient: Sendable {
     /// try await main()
     /// ```
     ///
-    /// - Parameter id: App ID (prefixed `app_`). Retrieval also accepts the app's claimed route, an active verified custom hostname, or its proxy domain id; a custom hostname returns `404` when its assignment is inactive, the owning account is suspended, or the app is deleted.
+    /// - Parameter id: App ID (prefixed `app_`). Retrieval also accepts the app's claimed route, an active verified custom hostname, or its proxy domain id. A custom hostname returns `404` when its assignment is inactive or the app or its owning account is deleted.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
     public func delete(id: String, requestOptions: RequestOptions? = nil) async throws -> DeleteAppsResponse {
         return try await httpClient.performRequest(
@@ -183,7 +183,7 @@ public final class AppsClient: Sendable {
     /// try await main()
     /// ```
     ///
-    /// - Parameter id: App ID (prefixed `app_`). Retrieval also accepts the app's claimed route, an active verified custom hostname, or its proxy domain id; a custom hostname returns `404` when its assignment is inactive, the owning account is suspended, or the app is deleted.
+    /// - Parameter id: App ID (prefixed `app_`). Retrieval also accepts the app's claimed route, an active verified custom hostname, or its proxy domain id. A custom hostname returns `404` when its assignment is inactive or the app or its owning account is deleted.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
     public func update(id: String, request: Requests.UpdateAppsRequest, requestOptions: RequestOptions? = nil) async throws -> App {
         return try await httpClient.performRequest(

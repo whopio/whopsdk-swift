@@ -26,7 +26,7 @@ public final class LivestreamsClient: Sendable {
     /// ```
     ///
     /// - Parameter experienceId: ID of a livestreams experience, prefixed `exp_`.
-    /// - Parameter pinned: When `true`, only pinned livestreams, most recently pinned first. When `false`, only livestreams that are not pinned.
+    /// - Parameter pinned: When `true`, only pinned livestreams, newest `pinned_at` first. When `false`, only livestreams that are not pinned.
     /// - Parameter recorded: When `true`, only ended livestreams that were recorded, including recordings still processing. `false` or omitted lists every livestream.
     /// - Parameter first: Number of results to return from the start of the range.
     /// - Parameter after: Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
@@ -51,7 +51,7 @@ public final class LivestreamsClient: Sendable {
         )
     }
 
-    /// Retrieves a livestream by ID.
+    /// Retrieves a livestream by ID. Callers with the `livestream:moderate` permission also get its `recap`: the top moments AI picked from chat, and chat activity.
     ///
     /// ```swift
     /// import Foundation
@@ -80,7 +80,7 @@ public final class LivestreamsClient: Sendable {
         )
     }
 
-    /// Pins an ended livestream's recording so everyone in the experience sees it featured. Pinning it again keeps the original `pinned_at`.
+    /// Makes someone in a live livestream a co-host until it ends. Co-hosts can change chat settings, manage the stage, and moderate chat, but can't end the livestream.
     ///
     /// ```swift
     /// import Foundation
@@ -92,7 +92,10 @@ public final class LivestreamsClient: Sendable {
     ///         token: "<token>"
     ///     )
     ///
-    ///     _ = try await client.livestreams.pin(id: "id")
+    ///     _ = try await client.livestreams.addCoHost(
+    ///         id: "id",
+    ///         request: .init(userId: "user_xxxxxxxxxxxxxx")
+    ///     )
     /// }
     ///
     /// try await main()
@@ -100,10 +103,77 @@ public final class LivestreamsClient: Sendable {
     ///
     /// - Parameter id: Livestream ID, prefixed `lfeed_`.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func pin(id: String, requestOptions: RequestOptions? = nil) async throws -> Livestream {
+    public func addCoHost(id: String, request: Requests.AddCoHostLivestreamsRequest, requestOptions: RequestOptions? = nil) async throws -> Livestream {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/livestreams/\(id)/add_co_host",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: Livestream.self
+        )
+    }
+
+    /// Pins an ended livestream's recording so everyone in the experience sees it featured, up to 3 per experience. Without `position`, a new pin goes first and an existing pin keeps its place. With `position`, the pin moves there and every pinned livestream in that experience gets a new `pinned_at` in the new order.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import WhopSDK
+    ///
+    /// private func main() async throws {
+    ///     let client = Whop(
+    ///         baseURL: "https://api.whop.com/api/v1",
+    ///         token: "<token>"
+    ///     )
+    ///
+    ///     _ = try await client.livestreams.pin(
+    ///         id: "id",
+    ///         request: .init()
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter id: Livestream ID, prefixed `lfeed_`.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func pin(id: String, request: Requests.PinLivestreamsRequest, requestOptions: RequestOptions? = nil) async throws -> Livestream {
         return try await httpClient.performRequest(
             method: .post,
             path: "/livestreams/\(id)/pin",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: Livestream.self
+        )
+    }
+
+    /// Removes a co-host from a live livestream.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import WhopSDK
+    ///
+    /// private func main() async throws {
+    ///     let client = Whop(
+    ///         baseURL: "https://api.whop.com/api/v1",
+    ///         token: "<token>"
+    ///     )
+    ///
+    ///     _ = try await client.livestreams.removeCoHost(
+    ///         id: "id",
+    ///         request: .init(userId: "user_xxxxxxxxxxxxxx")
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter id: Livestream ID, prefixed `lfeed_`.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func removeCoHost(id: String, request: Requests.RemoveCoHostLivestreamsRequest, requestOptions: RequestOptions? = nil) async throws -> Livestream {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/livestreams/\(id)/remove_co_host",
+            body: request,
             requestOptions: requestOptions,
             responseType: Livestream.self
         )
@@ -135,6 +205,35 @@ public final class LivestreamsClient: Sendable {
             path: "/livestreams/\(id)/unpin",
             requestOptions: requestOptions,
             responseType: Livestream.self
+        )
+    }
+
+    /// Retrieves a livestream's viewership: peak, average, and unique viewers, total watch time, viewers for each minute, and how many members joined the account during it. Counts update while the livestream is live and settle about five minutes after it ends.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import WhopSDK
+    ///
+    /// private func main() async throws {
+    ///     let client = Whop(
+    ///         baseURL: "https://api.whop.com/api/v1",
+    ///         token: "<token>"
+    ///     )
+    ///
+    ///     _ = try await client.livestreams.retrieveViewership(id: "id")
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter id: Livestream ID, prefixed `lfeed_`.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func retrieveViewership(id: String, requestOptions: RequestOptions? = nil) async throws -> LivestreamViewership {
+        return try await httpClient.performRequest(
+            method: .get,
+            path: "/livestreams/\(id)/viewership",
+            requestOptions: requestOptions,
+            responseType: LivestreamViewership.self
         )
     }
 }

@@ -18,7 +18,7 @@ extension Requests {
         public let checkoutStyling: Nullable<[String: JSONValue]>?
         /// The three-letter ISO currency code for the variant's pricing. Defaults to USD.
         public let currency: String?
-        /// An array of custom field definitions to collect from customers at checkout. Omitting this field clears existing custom fields.
+        /// An array of custom field definitions to collect from customers at checkout. On update, omitting this field leaves existing custom fields unchanged. Send an empty array to clear them.
         public let customFields: Nullable<[UpdateVariantsRequestCustomFieldsItem]>?
         /// A text description of the variant displayed to customers on the product page.
         public let description: Nullable<String>?
@@ -48,6 +48,8 @@ extension Requests {
         public let splitPayRequiredPayments: Nullable<Int>?
         /// The maximum number of units available for purchase. Ignored when unlimited_stock is true.
         public let stock: Nullable<Int>?
+        /// The number of units to add to the current stock. Use a negative number to remove units. The change applies after the other changes in this request, to the stock at that time. This keeps a sale made at the same time. Do not send 0, and do not send it with `stock`. A variant with unlimited stock, or a change that takes the stock below 0, returns a `409`.
+        public let stockAdjustment: Int?
         /// A comparison price displayed with a strikethrough for the initial price.
         public let strikeThroughInitialPrice: Nullable<Double>?
         /// A comparison price displayed with a strikethrough for the renewal price.
@@ -89,6 +91,7 @@ extension Requests {
             sku: Nullable<String>? = nil,
             splitPayRequiredPayments: Nullable<Int>? = nil,
             stock: Nullable<Int>? = nil,
+            stockAdjustment: Int? = nil,
             strikeThroughInitialPrice: Nullable<Double>? = nil,
             strikeThroughRenewalPrice: Nullable<Double>? = nil,
             threeDsLevel: Nullable<UpdateVariantsRequestThreeDsLevel>? = nil,
@@ -121,6 +124,7 @@ extension Requests {
             self.sku = sku
             self.splitPayRequiredPayments = splitPayRequiredPayments
             self.stock = stock
+            self.stockAdjustment = stockAdjustment
             self.strikeThroughInitialPrice = strikeThroughInitialPrice
             self.strikeThroughRenewalPrice = strikeThroughRenewalPrice
             self.threeDsLevel = threeDsLevel
@@ -156,6 +160,7 @@ extension Requests {
             self.sku = try container.decodeNullableIfPresent(String.self, forKey: .sku)
             self.splitPayRequiredPayments = try container.decodeNullableIfPresent(Int.self, forKey: .splitPayRequiredPayments)
             self.stock = try container.decodeNullableIfPresent(Int.self, forKey: .stock)
+            self.stockAdjustment = try container.decodeIfPresent(Int.self, forKey: .stockAdjustment)
             self.strikeThroughInitialPrice = try container.decodeNullableIfPresent(Double.self, forKey: .strikeThroughInitialPrice)
             self.strikeThroughRenewalPrice = try container.decodeNullableIfPresent(Double.self, forKey: .strikeThroughRenewalPrice)
             self.threeDsLevel = try container.decodeNullableIfPresent(UpdateVariantsRequestThreeDsLevel.self, forKey: .threeDsLevel)
@@ -192,6 +197,7 @@ extension Requests {
             try container.encodeNullableIfPresent(self.sku, forKey: .sku)
             try container.encodeNullableIfPresent(self.splitPayRequiredPayments, forKey: .splitPayRequiredPayments)
             try container.encodeNullableIfPresent(self.stock, forKey: .stock)
+            try container.encodeIfPresent(self.stockAdjustment, forKey: .stockAdjustment)
             try container.encodeNullableIfPresent(self.strikeThroughInitialPrice, forKey: .strikeThroughInitialPrice)
             try container.encodeNullableIfPresent(self.strikeThroughRenewalPrice, forKey: .strikeThroughRenewalPrice)
             try container.encodeNullableIfPresent(self.threeDsLevel, forKey: .threeDsLevel)
@@ -226,6 +232,7 @@ extension Requests {
             case sku
             case splitPayRequiredPayments = "split_pay_required_payments"
             case stock
+            case stockAdjustment = "stock_adjustment"
             case strikeThroughInitialPrice = "strike_through_initial_price"
             case strikeThroughRenewalPrice = "strike_through_renewal_price"
             case threeDsLevel = "three_ds_level"

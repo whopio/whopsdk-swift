@@ -1,6 +1,7 @@
 import Foundation
 
 public final class AccountsClient: Sendable {
+    public let affiliateProgram: AffiliateProgramClient
     public let customerTracking: CustomerTrackingClient
     public let fees: FeesClient
     public let financingProviders: FinancingProvidersClient
@@ -9,6 +10,7 @@ public final class AccountsClient: Sendable {
     private let httpClient: HTTPClient
 
     init(config: ClientConfig) {
+        self.affiliateProgram = AffiliateProgramClient(config: config)
         self.customerTracking = CustomerTrackingClient(config: config)
         self.fees = FeesClient(config: config)
         self.financingProviders = FinancingProvidersClient(config: config)
@@ -138,7 +140,7 @@ public final class AccountsClient: Sendable {
         )
     }
 
-    /// Finds accounts by name among the accounts the credential can list. Support searches cover every company and return only the 50 best matches.
+    /// Finds accounts by name among the accounts the credential can list. Support searches cover every account and return only the 50 best matches.
     ///
     /// ```swift
     /// import Foundation

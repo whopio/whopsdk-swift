@@ -55,7 +55,7 @@ public final class PaymentRulesClient: Sendable {
         )
     }
 
-    /// Creates a payment rule. It is created `active` and applies its `action` to new payments that match all of its `conditions`.
+    /// Creates a payment rule. It is created `active` and applies its `action` to new payments that match all of its `conditions`. A rule on a bank check field applies after the bank authorizes the card.
     ///
     /// ```swift
     /// import Foundation
@@ -116,11 +116,15 @@ public final class PaymentRulesClient: Sendable {
     /// try await main()
     /// ```
     ///
+    /// - Parameter accountId: The account to list fields for. Defaults to the account the request is acting for.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func listFields(requestOptions: RequestOptions? = nil) async throws -> ListFieldsPaymentRulesResponse {
+    public func listFields(accountId: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListFieldsPaymentRulesResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/payment_rules/fields",
+            queryParams: [
+                "account_id": accountId.map { .string($0) }
+            ],
             requestOptions: requestOptions,
             responseType: ListFieldsPaymentRulesResponse.self
         )

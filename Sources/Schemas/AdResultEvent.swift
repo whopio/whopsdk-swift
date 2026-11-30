@@ -1,6 +1,6 @@
 import Foundation
 
-/// The Whop pixel conversion event whose attributed count represents results — the optimization goal, or the highest-volume attributed event for campaigns that budget per ad group. Null when the goal isn't a Whop-attributed event.
+/// The Whop pixel event whose attributed count represents results. It's the optimization goal, or the highest-volume attributed event for a campaign that budgets per ad group. `impressions` counts reported impressions. `null` when the goal isn't a Whop-attributed event.
 public enum AdResultEvent: String, Codable, Hashable, CaseIterable, Sendable {
     case purchase
     case lead
@@ -12,4 +12,5 @@ public enum AdResultEvent: String, Codable, Hashable, CaseIterable, Sendable {
     case addToCart = "add_to_cart"
     case custom
     case messagingConversation = "messaging_conversation"
+    case impressions
 }

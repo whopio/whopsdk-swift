@@ -21,7 +21,7 @@ import WhopSDK
                   "billing_details": {
                     "country": "AR",
                     "email": "marcus@shinetime.example",
-                    "name": "Buyer Name",
+                    "name": "Dana Whitfield",
                     "postal_code": "C1043"
                   },
                   "created_at": "2026-01-01T12:00:00.000Z",
@@ -78,7 +78,7 @@ import WhopSDK
             billingDetails: Nullable<PaymentBillingDetailsPreview>.value(PaymentBillingDetailsPreview(
                 country: Nullable<String>.value("AR"),
                 email: Nullable<String>.value("marcus@shinetime.example"),
-                name: Nullable<String>.value("Buyer Name"),
+                name: Nullable<String>.value("Dana Whitfield"),
                 postalCode: Nullable<String>.value("C1043")
             )),
             createdAt: "2026-01-01T12:00:00.000Z",

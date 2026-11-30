@@ -4,6 +4,8 @@ extension Requests {
     public struct CreateDepositsRequest: Codable, Hashable, Sendable {
         /// Amount to prefill on hosted deposit page. Crypto deposits require a $10 minimum. With `payment_method_id`, the amount in USD to charge, and required.
         public let amount: Double?
+        /// Bank account currency to set up for the destination. A USD account is always set up. Pass `cad` once to also set up a CAD account. After that, every request returns the details of all set-up currencies.
+        public let currency: CreateDepositsRequestCurrency?
         /// Account ID to fund, `biz_` or `user_`. Any business resolves without authentication; a user account resolves only for that same authenticated user.
         public let destination: String
         /// Custom metadata to attach to the payment the charge creates. Ignored unless `payment_method_id` is provided.
@@ -17,6 +19,7 @@ extension Requests {
 
         public init(
             amount: Double? = nil,
+            currency: CreateDepositsRequestCurrency? = nil,
             destination: String,
             metadata: Nullable<[String: Nullable<CreateDepositsRequestMetadataValue>]>? = nil,
             originBic: String? = nil,
@@ -24,6 +27,7 @@ extension Requests {
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.amount = amount
+            self.currency = currency
             self.destination = destination
             self.metadata = metadata
             self.originBic = originBic
@@ -34,6 +38,7 @@ extension Requests {
         public init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.amount = try container.decodeIfPresent(Double.self, forKey: .amount)
+            self.currency = try container.decodeIfPresent(CreateDepositsRequestCurrency.self, forKey: .currency)
             self.destination = try container.decode(String.self, forKey: .destination)
             self.metadata = try container.decodeNullableIfPresent([String: Nullable<CreateDepositsRequestMetadataValue>].self, forKey: .metadata)
             self.originBic = try container.decodeIfPresent(String.self, forKey: .originBic)
@@ -45,6 +50,7 @@ extension Requests {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try encoder.encodeAdditionalProperties(self.additionalProperties)
             try container.encodeIfPresent(self.amount, forKey: .amount)
+            try container.encodeIfPresent(self.currency, forKey: .currency)
             try container.encode(self.destination, forKey: .destination)
             try container.encodeNullableIfPresent(self.metadata, forKey: .metadata)
             try container.encodeIfPresent(self.originBic, forKey: .originBic)
@@ -54,6 +60,7 @@ extension Requests {
         /// Keys for encoding/decoding struct properties.
         enum CodingKeys: String, CodingKey, CaseIterable {
             case amount
+            case currency
             case destination
             case metadata
             case originBic = "origin_bic"

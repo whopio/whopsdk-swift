@@ -44,7 +44,28 @@ import WhopSDK
                     "shop_domain": "shinetime.myshopify.com",
                     "status": "connected"
                   },
+                  "affiliate_program": {
+                    "application_questions": [
+                      {
+                        "field_type": "text",
+                        "id": "field_xxxxxxxxxxxxxx",
+                        "name": "Where do you post?",
+                        "order": 0,
+                        "placeholder": null,
+                        "required": true
+                      }
+                    ],
+                    "application_required": true,
+                    "featured_product_id": "prod_xxxxxxxxxxxxxx",
+                    "instructions": "Share your link on your socials."
+                  },
+                  "apple_iap_fee_payer": "buyer",
                   "cancellation_emails": true,
+                  "card_surcharge": {
+                    "enabled": true,
+                    "maximum_percentage": 2,
+                    "percentage": 2
+                  },
                   "cards_auto_top_up": false,
                   "cards_notifications": true,
                   "covers_subaccount_negative_balances": true,
@@ -84,6 +105,8 @@ import WhopSDK
                       "label": "I don't get my car detailed often enough"
                     }
                   ],
+                  "merchant_of_record": "whop",
+                  "off_session_payment_rules": false,
                   "preferred_settlement_currency": "usd",
                   "preferred_settlement_currency_changeable_at": "preferred_settlement_currency_changeable_at",
                   "renewal_reminder_emails": true,
@@ -136,7 +159,28 @@ import WhopSDK
                 shopDomain: Nullable<String>.value("shinetime.myshopify.com"),
                 status: RetrievePreferencesResponseAdsTripleWhaleIntegrationStatus.connected
             ),
+            affiliateProgram: AccountAffiliateProgram(
+                applicationQuestions: [
+                    AccountAffiliateProgramQuestion(
+                        fieldType: AccountAffiliateProgramQuestionFieldType.text,
+                        id: "field_xxxxxxxxxxxxxx",
+                        name: "Where do you post?",
+                        order: 0,
+                        placeholder: .null,
+                        required: true
+                    )
+                ],
+                applicationRequired: true,
+                featuredProductId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
+                instructions: Nullable<String>.value("Share your link on your socials.")
+            ),
+            appleIapFeePayer: RetrievePreferencesResponseAppleIapFeePayer.buyer,
             cancellationEmails: true,
+            cardSurcharge: CardSurchargePreferences(
+                enabled: true,
+                maximumPercentage: Nullable<Double>.value(2),
+                percentage: Nullable<Double>.value(2)
+            ),
             cardsAutoTopUp: false,
             cardsNotifications: true,
             coversSubaccountNegativeBalances: Nullable<Bool>.value(true),
@@ -176,6 +220,8 @@ import WhopSDK
                     label: "I don't get my car detailed often enough"
                 )
             ],
+            merchantOfRecord: Nullable<RetrievePreferencesResponseMerchantOfRecord>.value(RetrievePreferencesResponseMerchantOfRecord.whop),
+            offSessionPaymentRules: false,
             preferredSettlementCurrency: Nullable<RetrievePreferencesResponsePreferredSettlementCurrency>.value(RetrievePreferencesResponsePreferredSettlementCurrency.usd),
             preferredSettlementCurrencyChangeableAt: Nullable<String>.value("preferred_settlement_currency_changeable_at"),
             renewalReminderEmails: true,
@@ -232,7 +278,36 @@ import WhopSDK
                     "shop_domain": "shop_domain",
                     "status": "connected"
                   },
+                  "affiliate_program": {
+                    "application_questions": [
+                      {
+                        "field_type": "text",
+                        "id": "id",
+                        "name": "name",
+                        "order": 1.1,
+                        "placeholder": "placeholder",
+                        "required": true
+                      },
+                      {
+                        "field_type": "text",
+                        "id": "id",
+                        "name": "name",
+                        "order": 1.1,
+                        "placeholder": "placeholder",
+                        "required": true
+                      }
+                    ],
+                    "application_required": true,
+                    "featured_product_id": "featured_product_id",
+                    "instructions": "instructions"
+                  },
+                  "apple_iap_fee_payer": "buyer",
                   "cancellation_emails": true,
+                  "card_surcharge": {
+                    "enabled": true,
+                    "maximum_percentage": 1.1,
+                    "percentage": 1.1
+                  },
                   "cards_auto_top_up": true,
                   "cards_notifications": true,
                   "covers_subaccount_negative_balances": true,
@@ -285,6 +360,8 @@ import WhopSDK
                       "label": "label"
                     }
                   ],
+                  "merchant_of_record": "whop",
+                  "off_session_payment_rules": true,
                   "preferred_settlement_currency": "usd",
                   "preferred_settlement_currency_changeable_at": "preferred_settlement_currency_changeable_at",
                   "renewal_reminder_emails": true,
@@ -337,7 +414,36 @@ import WhopSDK
                 shopDomain: Nullable<String>.value("shop_domain"),
                 status: RetrievePreferencesResponseAdsTripleWhaleIntegrationStatus.connected
             ),
+            affiliateProgram: AccountAffiliateProgram(
+                applicationQuestions: [
+                    AccountAffiliateProgramQuestion(
+                        fieldType: AccountAffiliateProgramQuestionFieldType.text,
+                        id: "id",
+                        name: "name",
+                        order: 1.1,
+                        placeholder: Nullable<String>.value("placeholder"),
+                        required: true
+                    ),
+                    AccountAffiliateProgramQuestion(
+                        fieldType: AccountAffiliateProgramQuestionFieldType.text,
+                        id: "id",
+                        name: "name",
+                        order: 1.1,
+                        placeholder: Nullable<String>.value("placeholder"),
+                        required: true
+                    )
+                ],
+                applicationRequired: true,
+                featuredProductId: Nullable<String>.value("featured_product_id"),
+                instructions: Nullable<String>.value("instructions")
+            ),
+            appleIapFeePayer: RetrievePreferencesResponseAppleIapFeePayer.buyer,
             cancellationEmails: true,
+            cardSurcharge: CardSurchargePreferences(
+                enabled: true,
+                maximumPercentage: Nullable<Double>.value(1.1),
+                percentage: Nullable<Double>.value(1.1)
+            ),
             cardsAutoTopUp: true,
             cardsNotifications: true,
             coversSubaccountNegativeBalances: Nullable<Bool>.value(true),
@@ -390,6 +496,8 @@ import WhopSDK
                     label: "label"
                 )
             ],
+            merchantOfRecord: Nullable<RetrievePreferencesResponseMerchantOfRecord>.value(RetrievePreferencesResponseMerchantOfRecord.whop),
+            offSessionPaymentRules: true,
             preferredSettlementCurrency: Nullable<RetrievePreferencesResponsePreferredSettlementCurrency>.value(RetrievePreferencesResponsePreferredSettlementCurrency.usd),
             preferredSettlementCurrencyChangeableAt: Nullable<String>.value("preferred_settlement_currency_changeable_at"),
             renewalReminderEmails: true,
@@ -446,7 +554,28 @@ import WhopSDK
                     "shop_domain": "shinetime.myshopify.com",
                     "status": "connected"
                   },
+                  "affiliate_program": {
+                    "application_questions": [
+                      {
+                        "field_type": "text",
+                        "id": "field_xxxxxxxxxxxxxx",
+                        "name": "Where do you post?",
+                        "order": 0,
+                        "placeholder": null,
+                        "required": true
+                      }
+                    ],
+                    "application_required": true,
+                    "featured_product_id": "prod_xxxxxxxxxxxxxx",
+                    "instructions": "Share your link on your socials."
+                  },
+                  "apple_iap_fee_payer": "buyer",
                   "cancellation_emails": true,
+                  "card_surcharge": {
+                    "enabled": true,
+                    "maximum_percentage": 2,
+                    "percentage": 2
+                  },
                   "cards_auto_top_up": false,
                   "cards_notifications": true,
                   "covers_subaccount_negative_balances": false,
@@ -486,6 +615,8 @@ import WhopSDK
                       "label": "The detail missed spots"
                     }
                   ],
+                  "merchant_of_record": "whop",
+                  "off_session_payment_rules": false,
                   "preferred_settlement_currency": "usd",
                   "preferred_settlement_currency_changeable_at": "2026-01-01T12:00:00.000Z",
                   "renewal_reminder_emails": true,
@@ -538,7 +669,28 @@ import WhopSDK
                 shopDomain: Nullable<String>.value("shinetime.myshopify.com"),
                 status: UpdatePreferencesResponseAdsTripleWhaleIntegrationStatus.connected
             ),
+            affiliateProgram: AccountAffiliateProgram(
+                applicationQuestions: [
+                    AccountAffiliateProgramQuestion(
+                        fieldType: AccountAffiliateProgramQuestionFieldType.text,
+                        id: "field_xxxxxxxxxxxxxx",
+                        name: "Where do you post?",
+                        order: 0,
+                        placeholder: .null,
+                        required: true
+                    )
+                ],
+                applicationRequired: true,
+                featuredProductId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
+                instructions: Nullable<String>.value("Share your link on your socials.")
+            ),
+            appleIapFeePayer: UpdatePreferencesResponseAppleIapFeePayer.buyer,
             cancellationEmails: true,
+            cardSurcharge: CardSurchargePreferences(
+                enabled: true,
+                maximumPercentage: Nullable<Double>.value(2),
+                percentage: Nullable<Double>.value(2)
+            ),
             cardsAutoTopUp: false,
             cardsNotifications: true,
             coversSubaccountNegativeBalances: Nullable<Bool>.value(false),
@@ -578,6 +730,8 @@ import WhopSDK
                     label: "The detail missed spots"
                 )
             ],
+            merchantOfRecord: Nullable<UpdatePreferencesResponseMerchantOfRecord>.value(UpdatePreferencesResponseMerchantOfRecord.whop),
+            offSessionPaymentRules: false,
             preferredSettlementCurrency: Nullable<UpdatePreferencesResponsePreferredSettlementCurrency>.value(UpdatePreferencesResponsePreferredSettlementCurrency.usd),
             preferredSettlementCurrencyChangeableAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             renewalReminderEmails: true,
@@ -635,7 +789,36 @@ import WhopSDK
                     "shop_domain": "shop_domain",
                     "status": "connected"
                   },
+                  "affiliate_program": {
+                    "application_questions": [
+                      {
+                        "field_type": "text",
+                        "id": "id",
+                        "name": "name",
+                        "order": 1.1,
+                        "placeholder": "placeholder",
+                        "required": true
+                      },
+                      {
+                        "field_type": "text",
+                        "id": "id",
+                        "name": "name",
+                        "order": 1.1,
+                        "placeholder": "placeholder",
+                        "required": true
+                      }
+                    ],
+                    "application_required": true,
+                    "featured_product_id": "featured_product_id",
+                    "instructions": "instructions"
+                  },
+                  "apple_iap_fee_payer": "buyer",
                   "cancellation_emails": true,
+                  "card_surcharge": {
+                    "enabled": true,
+                    "maximum_percentage": 1.1,
+                    "percentage": 1.1
+                  },
                   "cards_auto_top_up": true,
                   "cards_notifications": true,
                   "covers_subaccount_negative_balances": true,
@@ -688,6 +871,8 @@ import WhopSDK
                       "label": "label"
                     }
                   ],
+                  "merchant_of_record": "whop",
+                  "off_session_payment_rules": true,
                   "preferred_settlement_currency": "usd",
                   "preferred_settlement_currency_changeable_at": "preferred_settlement_currency_changeable_at",
                   "renewal_reminder_emails": true,
@@ -740,7 +925,36 @@ import WhopSDK
                 shopDomain: Nullable<String>.value("shop_domain"),
                 status: UpdatePreferencesResponseAdsTripleWhaleIntegrationStatus.connected
             ),
+            affiliateProgram: AccountAffiliateProgram(
+                applicationQuestions: [
+                    AccountAffiliateProgramQuestion(
+                        fieldType: AccountAffiliateProgramQuestionFieldType.text,
+                        id: "id",
+                        name: "name",
+                        order: 1.1,
+                        placeholder: Nullable<String>.value("placeholder"),
+                        required: true
+                    ),
+                    AccountAffiliateProgramQuestion(
+                        fieldType: AccountAffiliateProgramQuestionFieldType.text,
+                        id: "id",
+                        name: "name",
+                        order: 1.1,
+                        placeholder: Nullable<String>.value("placeholder"),
+                        required: true
+                    )
+                ],
+                applicationRequired: true,
+                featuredProductId: Nullable<String>.value("featured_product_id"),
+                instructions: Nullable<String>.value("instructions")
+            ),
+            appleIapFeePayer: UpdatePreferencesResponseAppleIapFeePayer.buyer,
             cancellationEmails: true,
+            cardSurcharge: CardSurchargePreferences(
+                enabled: true,
+                maximumPercentage: Nullable<Double>.value(1.1),
+                percentage: Nullable<Double>.value(1.1)
+            ),
             cardsAutoTopUp: true,
             cardsNotifications: true,
             coversSubaccountNegativeBalances: Nullable<Bool>.value(true),
@@ -793,6 +1007,8 @@ import WhopSDK
                     label: "label"
                 )
             ],
+            merchantOfRecord: Nullable<UpdatePreferencesResponseMerchantOfRecord>.value(UpdatePreferencesResponseMerchantOfRecord.whop),
+            offSessionPaymentRules: true,
             preferredSettlementCurrency: Nullable<UpdatePreferencesResponsePreferredSettlementCurrency>.value(UpdatePreferencesResponsePreferredSettlementCurrency.usd),
             preferredSettlementCurrencyChangeableAt: Nullable<String>.value("preferred_settlement_currency_changeable_at"),
             renewalReminderEmails: true,

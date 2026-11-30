@@ -19,12 +19,10 @@ public struct Audience: Codable, Hashable, Sendable {
     public let lookalikeRatio: Nullable<Double>
     /// For lookalikes: the lower bound of the similarity band as a fraction. `null` for custom audiences and first-tier lookalikes.
     public let lookalikeStartingRatio: Nullable<Double>
-    public let matchRates: [AudienceMatchRate]
-    /// Members successfully uploaded to connected ad accounts. Always 0 for lookalikes and engagement audiences.
+    /// Members Whop can target with ads. Always 0 for lookalikes and engagement audiences.
     public let matchedRows: Double
     /// Audience display name.
     public let name: String
-    public let platformAudienceIds: [String]
     /// Members processed from the source so far. Always 0 for lookalikes and engagement audiences.
     public let processedRows: Double
     /// Processing progress from 0 to 100.
@@ -33,9 +31,9 @@ public struct Audience: Codable, Hashable, Sendable {
     public let sourceAudienceId: Nullable<String>
     /// Membership source: an uploaded CSV, Whop People filters, or social engagement. Engagement audiences can no longer be created.
     public let sourceType: AudienceSourceType
-    /// Current state of audience creation. When a `pending` audience is waiting on something, such as an ad account to upload to, `error_message` says what. When status is `partial` or `failed`, `error_message` explains what went wrong.
+    /// Processing state. When the audience is `pending`, `partial`, or `failed`, `error_message` says why.
     public let status: AudienceStatus
-    /// Total members detected in the source — CSV rows for uploaded lists, matching people for automatic audiences. Always 0 for lookalikes and engagement audiences.
+    /// Members found in the source: CSV rows for an uploaded list, or matching people for a People audience. Always 0 for lookalikes and engagement audiences.
     public let totalRows: Double
     /// When the audience was last updated, as an ISO 8601 timestamp.
     public let updatedAt: String
@@ -52,10 +50,8 @@ public struct Audience: Codable, Hashable, Sendable {
         lastRefreshedAt: Nullable<String>,
         lookalikeRatio: Nullable<Double>,
         lookalikeStartingRatio: Nullable<Double>,
-        matchRates: [AudienceMatchRate],
         matchedRows: Double,
         name: String,
-        platformAudienceIds: [String],
         processedRows: Double,
         progressPercent: Double,
         sourceAudienceId: Nullable<String>,
@@ -74,10 +70,8 @@ public struct Audience: Codable, Hashable, Sendable {
         self.lastRefreshedAt = lastRefreshedAt
         self.lookalikeRatio = lookalikeRatio
         self.lookalikeStartingRatio = lookalikeStartingRatio
-        self.matchRates = matchRates
         self.matchedRows = matchedRows
         self.name = name
-        self.platformAudienceIds = platformAudienceIds
         self.processedRows = processedRows
         self.progressPercent = progressPercent
         self.sourceAudienceId = sourceAudienceId
@@ -99,10 +93,8 @@ public struct Audience: Codable, Hashable, Sendable {
         self.lastRefreshedAt = try container.decode(Nullable<String>.self, forKey: .lastRefreshedAt)
         self.lookalikeRatio = try container.decode(Nullable<Double>.self, forKey: .lookalikeRatio)
         self.lookalikeStartingRatio = try container.decode(Nullable<Double>.self, forKey: .lookalikeStartingRatio)
-        self.matchRates = try container.decode([AudienceMatchRate].self, forKey: .matchRates)
         self.matchedRows = try container.decode(Double.self, forKey: .matchedRows)
         self.name = try container.decode(String.self, forKey: .name)
-        self.platformAudienceIds = try container.decode([String].self, forKey: .platformAudienceIds)
         self.processedRows = try container.decode(Double.self, forKey: .processedRows)
         self.progressPercent = try container.decode(Double.self, forKey: .progressPercent)
         self.sourceAudienceId = try container.decode(Nullable<String>.self, forKey: .sourceAudienceId)
@@ -125,10 +117,8 @@ public struct Audience: Codable, Hashable, Sendable {
         try container.encode(self.lastRefreshedAt, forKey: .lastRefreshedAt)
         try container.encode(self.lookalikeRatio, forKey: .lookalikeRatio)
         try container.encode(self.lookalikeStartingRatio, forKey: .lookalikeStartingRatio)
-        try container.encode(self.matchRates, forKey: .matchRates)
         try container.encode(self.matchedRows, forKey: .matchedRows)
         try container.encode(self.name, forKey: .name)
-        try container.encode(self.platformAudienceIds, forKey: .platformAudienceIds)
         try container.encode(self.processedRows, forKey: .processedRows)
         try container.encode(self.progressPercent, forKey: .progressPercent)
         try container.encode(self.sourceAudienceId, forKey: .sourceAudienceId)
@@ -149,10 +139,8 @@ public struct Audience: Codable, Hashable, Sendable {
         case lastRefreshedAt = "last_refreshed_at"
         case lookalikeRatio = "lookalike_ratio"
         case lookalikeStartingRatio = "lookalike_starting_ratio"
-        case matchRates = "match_rates"
         case matchedRows = "matched_rows"
         case name
-        case platformAudienceIds = "platform_audience_ids"
         case processedRows = "processed_rows"
         case progressPercent = "progress_percent"
         case sourceAudienceId = "source_audience_id"

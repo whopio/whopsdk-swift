@@ -40,7 +40,7 @@ public struct ProductLegacy: Codable, Hashable, Sendable {
     public let productTaxCode: Nullable<ProductLegacyProductTaxCode>
     /// The total number of published customer reviews for this product's company.
     public let publishedReviewsCount: Int
-    /// URL slug in the product's public link, e.g. `pickaxe-analytics` in whop.com/company/pickaxe-analytics.
+    /// URL slug in the product's public link, e.g. `ceramic-coating-package` in whop.com/company/ceramic-coating-package.
     public let route: String
     /// The display name of the product shown to customers on the product page and in search results.
     public let title: String

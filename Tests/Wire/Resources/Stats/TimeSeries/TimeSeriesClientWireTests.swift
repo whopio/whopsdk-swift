@@ -12,13 +12,16 @@ import WhopSDK
                   "data": [
                     {
                       "breakdowns": [
-                        "component"
+                        "result_type"
                       ],
-                      "description": "A 0 to 100 campaign score at each interval, over the hours since the current claim (at most the last 7 days) that the campaign was active or paused: half the share of its daily budget it charged in those hours, half the share of those hours it charged in. A claim that hasn't charged yet is not scored for its first 24 such hours. Several ad_xxxxxxxxxxxxxx_ids (up to 100) average their scores weighted by daily budget. breakdown_by=component, for one campaign, adds each part's score and weight and the totals behind them. A runner reads the campaigns they run; staff read any campaign with account_id=global.",
-                      "key": "ad_xxxxxxxxxxxxxx_score",
-                      "name": "Ad campaign score",
+                      "description": "The average wait from a runner claiming and keeping an ad campaign to its first result of the kind it is set to get, by the day it was claimed. Campaigns set to get no result are left out. breakdown_by=result_type splits it by that kind. Campaigns with no result yet are left out, so a recent day's average can still rise. The total is the average over every campaign in the range.",
+                      "key": "ad_xxxxxxxxxxxxxx_average_result_seconds",
+                      "modes": [
+                        "global"
+                      ],
+                      "name": "Average seconds to an ad campaign getting a first result",
                       "properties": [
-                        "source"
+                        "runner_ids"
                       ],
                       "unit": "count",
                       "windows": [
@@ -39,13 +42,16 @@ import WhopSDK
             data: [
                 ListTimeSeriesResponseDataItem(
                     breakdowns: Optional([
-                        "component"
+                        "result_type"
                     ]),
-                    description: "A 0 to 100 campaign score at each interval, over the hours since the current claim (at most the last 7 days) that the campaign was active or paused: half the share of its daily budget it charged in those hours, half the share of those hours it charged in. A claim that hasn't charged yet is not scored for its first 24 such hours. Several ad_xxxxxxxxxxxxxx_ids (up to 100) average their scores weighted by daily budget. breakdown_by=component, for one campaign, adds each part's score and weight and the totals behind them. A runner reads the campaigns they run; staff read any campaign with account_id=global.",
-                    key: "ad_xxxxxxxxxxxxxx_score",
-                    name: "Ad campaign score",
+                    description: "The average wait from a runner claiming and keeping an ad campaign to its first result of the kind it is set to get, by the day it was claimed. Campaigns set to get no result are left out. breakdown_by=result_type splits it by that kind. Campaigns with no result yet are left out, so a recent day's average can still rise. The total is the average over every campaign in the range.",
+                    key: "ad_xxxxxxxxxxxxxx_average_result_seconds",
+                    modes: Optional([
+                        "global"
+                    ]),
+                    name: "Average seconds to an ad campaign getting a first result",
                     properties: [
-                        "source"
+                        "runner_ids"
                     ],
                     unit: ListTimeSeriesResponseDataItemUnit.count,
                     windows: Optional([
@@ -72,6 +78,10 @@ import WhopSDK
                       ],
                       "description": "description",
                       "key": "key",
+                      "modes": [
+                        "modes",
+                        "modes"
+                      ],
                       "name": "name",
                       "properties": [
                         "properties",
@@ -90,6 +100,10 @@ import WhopSDK
                       ],
                       "description": "description",
                       "key": "key",
+                      "modes": [
+                        "modes",
+                        "modes"
+                      ],
                       "name": "name",
                       "properties": [
                         "properties",
@@ -120,6 +134,10 @@ import WhopSDK
                     ]),
                     description: "description",
                     key: "key",
+                    modes: Optional([
+                        "modes",
+                        "modes"
+                    ]),
                     name: "name",
                     properties: [
                         "properties",
@@ -138,6 +156,10 @@ import WhopSDK
                     ]),
                     description: "description",
                     key: "key",
+                    modes: Optional([
+                        "modes",
+                        "modes"
+                    ]),
                     name: "name",
                     properties: [
                         "properties",
@@ -164,11 +186,12 @@ import WhopSDK
                   "data": {
                     "complete": false,
                     "currency": "usd",
+                    "data_as_of": "data_as_of",
                     "points": [
                       {
                         "breakdown": [
                           {
-                            "name": "success",
+                            "name": "visa",
                             "steps": [
                               {
                                 "conversion_rate": 100,
@@ -176,7 +199,7 @@ import WhopSDK
                                 "step": 1
                               }
                             ],
-                            "value": 5
+                            "value": 150
                           }
                         ],
                         "steps": [
@@ -217,11 +240,12 @@ import WhopSDK
             data: RetrieveTimeSeriesResponseData(
                 complete: Optional(Nullable<Bool>.value(false)),
                 currency: Optional(Nullable<String>.value("usd")),
+                dataAsOf: Optional(Nullable<String>.value("data_as_of")),
                 points: [
                     RetrieveTimeSeriesResponseDataPointsItem(
                         breakdown: Optional([
                             RetrieveTimeSeriesResponseDataPointsItemBreakdownItem(
-                                name: "success",
+                                name: "visa",
                                 steps: Optional([
                                     FunnelStepResult(
                                         conversionRate: Nullable<Double>.value(100),
@@ -229,7 +253,7 @@ import WhopSDK
                                         step: 1
                                     )
                                 ]),
-                                value: Nullable<Double>.value(5)
+                                value: Nullable<Double>.value(150)
                             )
                         ]),
                         steps: Optional([
@@ -271,6 +295,12 @@ import WhopSDK
             adIds: [
                 "ad_xxxxxxxxxxxxxx"
             ],
+            accountIds: [
+                "biz_xxxxxxxxxxxxxx"
+            ],
+            runnerIds: [
+                "user_xxxxxxxxxxxxxx"
+            ],
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -285,10 +315,12 @@ import WhopSDK
                   "data": {
                     "complete": true,
                     "currency": "currency",
+                    "data_as_of": "data_as_of",
                     "points": [
                       {
                         "breakdown": [
                           {
+                            "label": "label",
                             "name": "name",
                             "steps": [
                               {
@@ -305,6 +337,7 @@ import WhopSDK
                             "value": 1.1
                           },
                           {
+                            "label": "label",
                             "name": "name",
                             "steps": [
                               {
@@ -339,6 +372,7 @@ import WhopSDK
                       {
                         "breakdown": [
                           {
+                            "label": "label",
                             "name": "name",
                             "steps": [
                               {
@@ -355,6 +389,7 @@ import WhopSDK
                             "value": 1.1
                           },
                           {
+                            "label": "label",
                             "name": "name",
                             "steps": [
                               {
@@ -455,10 +490,12 @@ import WhopSDK
             data: RetrieveTimeSeriesResponseData(
                 complete: Optional(Nullable<Bool>.value(true)),
                 currency: Optional(Nullable<String>.value("currency")),
+                dataAsOf: Optional(Nullable<String>.value("data_as_of")),
                 points: [
                     RetrieveTimeSeriesResponseDataPointsItem(
                         breakdown: Optional([
                             RetrieveTimeSeriesResponseDataPointsItemBreakdownItem(
+                                label: Optional("label"),
                                 name: "name",
                                 steps: Optional([
                                     FunnelStepResult(
@@ -475,6 +512,7 @@ import WhopSDK
                                 value: Nullable<Double>.value(1.1)
                             ),
                             RetrieveTimeSeriesResponseDataPointsItemBreakdownItem(
+                                label: Optional("label"),
                                 name: "name",
                                 steps: Optional([
                                     FunnelStepResult(
@@ -509,6 +547,7 @@ import WhopSDK
                     RetrieveTimeSeriesResponseDataPointsItem(
                         breakdown: Optional([
                             RetrieveTimeSeriesResponseDataPointsItemBreakdownItem(
+                                label: Optional("label"),
                                 name: "name",
                                 steps: Optional([
                                     FunnelStepResult(
@@ -525,6 +564,7 @@ import WhopSDK
                                 value: Nullable<Double>.value(1.1)
                             ),
                             RetrieveTimeSeriesResponseDataPointsItemBreakdownItem(
+                                label: Optional("label"),
                                 name: "name",
                                 steps: Optional([
                                     FunnelStepResult(

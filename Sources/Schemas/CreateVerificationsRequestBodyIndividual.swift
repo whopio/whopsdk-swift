@@ -10,7 +10,7 @@ public struct CreateVerificationsRequestBodyIndividual: Codable, Hashable, Senda
     public let businessName: String?
     /// Entity type for sole proprietors, such as `single_member_llc`. Supported values vary by country of incorporation — see [Business structures](/developer/verification/business-structures).
     public let businessStructure: String?
-    /// The business ID number of the company, as appropriate for the company's country. Examples are an Employer Identification Number (EIN) in the US, a Business Number in Canada, or a Company Number in the UK.
+    /// The business ID number, as appropriate for the business's country. Examples are an Employer Identification Number (EIN) in the US, a Business Number in Canada, or a Company Number in the UK.
     public let businessTaxIdentificationNumber: String?
     /// Business website URL. Whop store pages are not accepted.
     public let businessWebsite: String?

@@ -9,6 +9,8 @@ public struct Ad: Codable, Hashable, Sendable {
     public let addedToCartValue: Double
     /// Whop pixel-attributed add-to-cart events, last-click.
     public let addedToCarts: Double
+    /// When the ad can next be appealed, as an ISO 8601 timestamp. `null` when it can be appealed now.
+    public let appealAvailableAt: Nullable<String>
     /// The call-to-action button shown on the ad.
     public let callToAction: Nullable<AdCallToAction>
     /// Clicks divided by impressions, between 0 and 1.
@@ -23,7 +25,7 @@ public struct Ad: Codable, Hashable, Sendable {
     public let contactValue: Double
     /// Whop pixel-attributed contact events, last-click.
     public let contacts: Double
-    /// Whop's content review of this ad: whether it has finished, which ad networks it is recommended for, and the content rules it breaks.
+    /// Whop's content review of this ad: whether it has finished and the content rules it breaks.
     public let contentReview: AdContentReview
     /// Spend divided by attributed add-to-cart events; null when they are not the goal and none are attributed.
     public let costPerAddedToCart: Nullable<Double>
@@ -39,7 +41,7 @@ public struct Ad: Codable, Hashable, Sendable {
     public let costPerMille: Double
     /// Spend divided by attributed purchases; null when purchases are not a goal and none are attributed.
     public let costPerPurchase: Nullable<Double>
-    /// Spend divided by Whop pixel-attributed results; null when nothing Whop-attributable is being optimized for.
+    /// Spend divided by Whop pixel-attributed results. For `impressions`, it's the spend per 1,000 impressions. `null` when nothing Whop-attributable is being optimized for.
     public let costPerResult: Nullable<Double>
     /// Spend divided by attributed schedule events; null when schedules are not the goal and none are attributed.
     public let costPerSchedule: Nullable<Double>
@@ -82,7 +84,7 @@ public struct Ad: Codable, Hashable, Sendable {
     public let purchases: Double
     /// The number of unique people who saw this.
     public let reach: Double
-    /// The Whop pixel conversion event whose attributed count represents results — the optimization goal, or the highest-volume attributed event for campaigns that budget per ad group. Null when the goal isn't a Whop-attributed event.
+    /// The Whop pixel event whose attributed count represents results. It's the optimization goal, or the highest-volume attributed event for a campaign that budgets per ad group. `impressions` counts reported impressions. `null` when the goal isn't a Whop-attributed event.
     public let resultEvent: Nullable<AdResultEvent>
     /// The merchant-defined event name when result_event is custom; null for the standard events.
     public let resultEventName: Nullable<String>
@@ -128,6 +130,7 @@ public struct Ad: Codable, Hashable, Sendable {
         adGroup: AdEntityReference,
         addedToCartValue: Double,
         addedToCarts: Double,
+        appealAvailableAt: Nullable<String>,
         callToAction: Nullable<AdCallToAction>,
         clickThroughRate: Double,
         clicks: Double,
@@ -192,6 +195,7 @@ public struct Ad: Codable, Hashable, Sendable {
         self.adGroup = adGroup
         self.addedToCartValue = addedToCartValue
         self.addedToCarts = addedToCarts
+        self.appealAvailableAt = appealAvailableAt
         self.callToAction = callToAction
         self.clickThroughRate = clickThroughRate
         self.clicks = clicks
@@ -259,6 +263,7 @@ public struct Ad: Codable, Hashable, Sendable {
         self.adGroup = try container.decode(AdEntityReference.self, forKey: .adGroup)
         self.addedToCartValue = try container.decode(Double.self, forKey: .addedToCartValue)
         self.addedToCarts = try container.decode(Double.self, forKey: .addedToCarts)
+        self.appealAvailableAt = try container.decode(Nullable<String>.self, forKey: .appealAvailableAt)
         self.callToAction = try container.decode(Nullable<AdCallToAction>.self, forKey: .callToAction)
         self.clickThroughRate = try container.decode(Double.self, forKey: .clickThroughRate)
         self.clicks = try container.decode(Double.self, forKey: .clicks)
@@ -327,6 +332,7 @@ public struct Ad: Codable, Hashable, Sendable {
         try container.encode(self.adGroup, forKey: .adGroup)
         try container.encode(self.addedToCartValue, forKey: .addedToCartValue)
         try container.encode(self.addedToCarts, forKey: .addedToCarts)
+        try container.encode(self.appealAvailableAt, forKey: .appealAvailableAt)
         try container.encode(self.callToAction, forKey: .callToAction)
         try container.encode(self.clickThroughRate, forKey: .clickThroughRate)
         try container.encode(self.clicks, forKey: .clicks)
@@ -393,6 +399,7 @@ public struct Ad: Codable, Hashable, Sendable {
         case adGroup = "ad_group"
         case addedToCartValue = "added_to_cart_value"
         case addedToCarts = "added_to_carts"
+        case appealAvailableAt = "appeal_available_at"
         case callToAction = "call_to_action"
         case clickThroughRate = "click_through_rate"
         case clicks

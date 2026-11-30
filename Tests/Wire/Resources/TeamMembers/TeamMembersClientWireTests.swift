@@ -37,10 +37,17 @@ import WhopSDK
                       "id": "ausr_xxxxxxxxxxxxxx",
                       "is_agent": false,
                       "is_partner": false,
+                      "legal_name": "legal_name",
                       "reports_to_chain": [
                         {
                           "id": "ausr_xxxxxxxxxxxxxx",
+                          "legal_name": null,
                           "user": {
+                            "badges": [
+                              {
+                                "type": "whop_team"
+                              }
+                            ],
                             "id": "user_xxxxxxxxxxxxxx",
                             "name": "Dana Whitfield",
                             "profile_picture": {
@@ -55,6 +62,11 @@ import WhopSDK
                       "status": "joined",
                       "updated_at": "2026-01-01T12:00:00.000Z",
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "user_xxxxxxxxxxxxxx",
                         "name": "Dana Whitfield",
                         "profile_picture": {
@@ -108,10 +120,17 @@ import WhopSDK
                     id: "ausr_xxxxxxxxxxxxxx",
                     isAgent: false,
                     isPartner: false,
+                    legalName: Nullable<String>.value("legal_name"),
                     reportsToChain: Nullable<[TeamMemberManager]>.value([
                         TeamMemberManager(
                             id: "ausr_xxxxxxxxxxxxxx",
+                            legalName: .null,
                             user: UserSummary(
+                                badges: [
+                                    UserBadge(
+                                        type: UserBadgeType.whopTeam
+                                    )
+                                ],
                                 id: "user_xxxxxxxxxxxxxx",
                                 name: Nullable<String>.value("Dana Whitfield"),
                                 profilePicture: UserProfilePicture(
@@ -126,6 +145,11 @@ import WhopSDK
                     status: TeamMemberStatus.joined,
                     updatedAt: "2026-01-01T12:00:00.000Z",
                     user: Nullable<UserSummary>.value(UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "user_xxxxxxxxxxxxxx",
                         name: Nullable<String>.value("Dana Whitfield"),
                         profilePicture: UserProfilePicture(
@@ -176,10 +200,20 @@ import WhopSDK
                       "id": "id",
                       "is_agent": true,
                       "is_partner": true,
+                      "legal_name": "legal_name",
                       "reports_to_chain": [
                         {
                           "id": "id",
+                          "legal_name": "legal_name",
                           "user": {
+                            "badges": [
+                              {
+                                "type": "whop_team"
+                              },
+                              {
+                                "type": "whop_team"
+                              }
+                            ],
                             "id": "id",
                             "name": "name",
                             "profile_picture": {
@@ -190,7 +224,16 @@ import WhopSDK
                         },
                         {
                           "id": "id",
+                          "legal_name": "legal_name",
                           "user": {
+                            "badges": [
+                              {
+                                "type": "whop_team"
+                              },
+                              {
+                                "type": "whop_team"
+                              }
+                            ],
                             "id": "id",
                             "name": "name",
                             "profile_picture": {
@@ -205,6 +248,14 @@ import WhopSDK
                       "status": "joined",
                       "updated_at": "updated_at",
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -236,10 +287,20 @@ import WhopSDK
                       "id": "id",
                       "is_agent": true,
                       "is_partner": true,
+                      "legal_name": "legal_name",
                       "reports_to_chain": [
                         {
                           "id": "id",
+                          "legal_name": "legal_name",
                           "user": {
+                            "badges": [
+                              {
+                                "type": "whop_team"
+                              },
+                              {
+                                "type": "whop_team"
+                              }
+                            ],
                             "id": "id",
                             "name": "name",
                             "profile_picture": {
@@ -250,7 +311,16 @@ import WhopSDK
                         },
                         {
                           "id": "id",
+                          "legal_name": "legal_name",
                           "user": {
+                            "badges": [
+                              {
+                                "type": "whop_team"
+                              },
+                              {
+                                "type": "whop_team"
+                              }
+                            ],
                             "id": "id",
                             "name": "name",
                             "profile_picture": {
@@ -265,6 +335,14 @@ import WhopSDK
                       "status": "joined",
                       "updated_at": "updated_at",
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -314,10 +392,20 @@ import WhopSDK
                     id: "id",
                     isAgent: true,
                     isPartner: true,
+                    legalName: Nullable<String>.value("legal_name"),
                     reportsToChain: Nullable<[TeamMemberManager]>.value([
                         TeamMemberManager(
                             id: "id",
+                            legalName: Nullable<String>.value("legal_name"),
                             user: UserSummary(
+                                badges: [
+                                    UserBadge(
+                                        type: UserBadgeType.whopTeam
+                                    ),
+                                    UserBadge(
+                                        type: UserBadgeType.whopTeam
+                                    )
+                                ],
                                 id: "id",
                                 name: Nullable<String>.value("name"),
                                 profilePicture: UserProfilePicture(
@@ -328,7 +416,16 @@ import WhopSDK
                         ),
                         TeamMemberManager(
                             id: "id",
+                            legalName: Nullable<String>.value("legal_name"),
                             user: UserSummary(
+                                badges: [
+                                    UserBadge(
+                                        type: UserBadgeType.whopTeam
+                                    ),
+                                    UserBadge(
+                                        type: UserBadgeType.whopTeam
+                                    )
+                                ],
                                 id: "id",
                                 name: Nullable<String>.value("name"),
                                 profilePicture: UserProfilePicture(
@@ -343,6 +440,14 @@ import WhopSDK
                     status: TeamMemberStatus.joined,
                     updatedAt: "updated_at",
                     user: Nullable<UserSummary>.value(UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -374,10 +479,20 @@ import WhopSDK
                     id: "id",
                     isAgent: true,
                     isPartner: true,
+                    legalName: Nullable<String>.value("legal_name"),
                     reportsToChain: Nullable<[TeamMemberManager]>.value([
                         TeamMemberManager(
                             id: "id",
+                            legalName: Nullable<String>.value("legal_name"),
                             user: UserSummary(
+                                badges: [
+                                    UserBadge(
+                                        type: UserBadgeType.whopTeam
+                                    ),
+                                    UserBadge(
+                                        type: UserBadgeType.whopTeam
+                                    )
+                                ],
                                 id: "id",
                                 name: Nullable<String>.value("name"),
                                 profilePicture: UserProfilePicture(
@@ -388,7 +503,16 @@ import WhopSDK
                         ),
                         TeamMemberManager(
                             id: "id",
+                            legalName: Nullable<String>.value("legal_name"),
                             user: UserSummary(
+                                badges: [
+                                    UserBadge(
+                                        type: UserBadgeType.whopTeam
+                                    ),
+                                    UserBadge(
+                                        type: UserBadgeType.whopTeam
+                                    )
+                                ],
                                 id: "id",
                                 name: Nullable<String>.value("name"),
                                 profilePicture: UserProfilePicture(
@@ -403,6 +527,14 @@ import WhopSDK
                     status: TeamMemberStatus.joined,
                     updatedAt: "updated_at",
                     user: Nullable<UserSummary>.value(UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -455,10 +587,17 @@ import WhopSDK
                   "id": "ausr_xxxxxxxxxxxxxx",
                   "is_agent": false,
                   "is_partner": false,
+                  "legal_name": "legal_name",
                   "reports_to_chain": [
                     {
                       "id": "ausr_xxxxxxxxxxxxxx",
+                      "legal_name": "legal_name",
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "user_xxxxxxxxxxxxxx",
                         "name": "Dana Whitfield",
                         "profile_picture": {
@@ -473,6 +612,11 @@ import WhopSDK
                   "status": "joined",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -516,10 +660,17 @@ import WhopSDK
             id: "ausr_xxxxxxxxxxxxxx",
             isAgent: false,
             isPartner: false,
+            legalName: Nullable<String>.value("legal_name"),
             reportsToChain: Nullable<[TeamMemberManager]>.value([
                 TeamMemberManager(
                     id: "ausr_xxxxxxxxxxxxxx",
+                    legalName: Nullable<String>.value("legal_name"),
                     user: UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "user_xxxxxxxxxxxxxx",
                         name: Nullable<String>.value("Dana Whitfield"),
                         profilePicture: UserProfilePicture(
@@ -534,6 +685,11 @@ import WhopSDK
             status: TeamMemberStatus.joined,
             updatedAt: "2026-01-01T12:00:00.000Z",
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -581,10 +737,20 @@ import WhopSDK
                   "id": "id",
                   "is_agent": true,
                   "is_partner": true,
+                  "legal_name": "legal_name",
                   "reports_to_chain": [
                     {
                       "id": "id",
+                      "legal_name": "legal_name",
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -595,7 +761,16 @@ import WhopSDK
                     },
                     {
                       "id": "id",
+                      "legal_name": "legal_name",
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -610,6 +785,14 @@ import WhopSDK
                   "status": "joined",
                   "updated_at": "updated_at",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -649,10 +832,20 @@ import WhopSDK
             id: "id",
             isAgent: true,
             isPartner: true,
+            legalName: Nullable<String>.value("legal_name"),
             reportsToChain: Nullable<[TeamMemberManager]>.value([
                 TeamMemberManager(
                     id: "id",
+                    legalName: Nullable<String>.value("legal_name"),
                     user: UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -663,7 +856,16 @@ import WhopSDK
                 ),
                 TeamMemberManager(
                     id: "id",
+                    legalName: Nullable<String>.value("legal_name"),
                     user: UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -678,6 +880,14 @@ import WhopSDK
             status: TeamMemberStatus.joined,
             updatedAt: "updated_at",
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -728,10 +938,17 @@ import WhopSDK
                   "id": "ausr_xxxxxxxxxxxxxx",
                   "is_agent": false,
                   "is_partner": false,
+                  "legal_name": "legal_name",
                   "reports_to_chain": [
                     {
                       "id": "ausr_xxxxxxxxxxxxxx",
+                      "legal_name": "legal_name",
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "user_xxxxxxxxxxxxxx",
                         "name": "Dana Whitfield",
                         "profile_picture": {
@@ -746,6 +963,11 @@ import WhopSDK
                   "status": "joined",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -789,10 +1011,17 @@ import WhopSDK
             id: "ausr_xxxxxxxxxxxxxx",
             isAgent: false,
             isPartner: false,
+            legalName: Nullable<String>.value("legal_name"),
             reportsToChain: Nullable<[TeamMemberManager]>.value([
                 TeamMemberManager(
                     id: "ausr_xxxxxxxxxxxxxx",
+                    legalName: Nullable<String>.value("legal_name"),
                     user: UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "user_xxxxxxxxxxxxxx",
                         name: Nullable<String>.value("Dana Whitfield"),
                         profilePicture: UserProfilePicture(
@@ -807,6 +1036,11 @@ import WhopSDK
             status: TeamMemberStatus.joined,
             updatedAt: "2026-01-01T12:00:00.000Z",
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -850,10 +1084,20 @@ import WhopSDK
                   "id": "id",
                   "is_agent": true,
                   "is_partner": true,
+                  "legal_name": "legal_name",
                   "reports_to_chain": [
                     {
                       "id": "id",
+                      "legal_name": "legal_name",
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -864,7 +1108,16 @@ import WhopSDK
                     },
                     {
                       "id": "id",
+                      "legal_name": "legal_name",
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -879,6 +1132,14 @@ import WhopSDK
                   "status": "joined",
                   "updated_at": "updated_at",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -918,10 +1179,20 @@ import WhopSDK
             id: "id",
             isAgent: true,
             isPartner: true,
+            legalName: Nullable<String>.value("legal_name"),
             reportsToChain: Nullable<[TeamMemberManager]>.value([
                 TeamMemberManager(
                     id: "id",
+                    legalName: Nullable<String>.value("legal_name"),
                     user: UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -932,7 +1203,16 @@ import WhopSDK
                 ),
                 TeamMemberManager(
                     id: "id",
+                    legalName: Nullable<String>.value("legal_name"),
                     user: UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -947,6 +1227,14 @@ import WhopSDK
             status: TeamMemberStatus.joined,
             updatedAt: "updated_at",
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -1046,10 +1334,17 @@ import WhopSDK
                   "id": "ausr_xxxxxxxxxxxxxx",
                   "is_agent": false,
                   "is_partner": false,
+                  "legal_name": "legal_name",
                   "reports_to_chain": [
                     {
                       "id": "ausr_xxxxxxxxxxxxxx",
+                      "legal_name": "legal_name",
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "user_xxxxxxxxxxxxxx",
                         "name": "Dana Whitfield",
                         "profile_picture": {
@@ -1064,6 +1359,11 @@ import WhopSDK
                   "status": "joined",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -1107,10 +1407,17 @@ import WhopSDK
             id: "ausr_xxxxxxxxxxxxxx",
             isAgent: false,
             isPartner: false,
+            legalName: Nullable<String>.value("legal_name"),
             reportsToChain: Nullable<[TeamMemberManager]>.value([
                 TeamMemberManager(
                     id: "ausr_xxxxxxxxxxxxxx",
+                    legalName: Nullable<String>.value("legal_name"),
                     user: UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "user_xxxxxxxxxxxxxx",
                         name: Nullable<String>.value("Dana Whitfield"),
                         profilePicture: UserProfilePicture(
@@ -1125,6 +1432,11 @@ import WhopSDK
             status: TeamMemberStatus.joined,
             updatedAt: "2026-01-01T12:00:00.000Z",
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -1169,10 +1481,20 @@ import WhopSDK
                   "id": "id",
                   "is_agent": true,
                   "is_partner": true,
+                  "legal_name": "legal_name",
                   "reports_to_chain": [
                     {
                       "id": "id",
+                      "legal_name": "legal_name",
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -1183,7 +1505,16 @@ import WhopSDK
                     },
                     {
                       "id": "id",
+                      "legal_name": "legal_name",
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -1198,6 +1529,14 @@ import WhopSDK
                   "status": "joined",
                   "updated_at": "updated_at",
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -1237,10 +1576,20 @@ import WhopSDK
             id: "id",
             isAgent: true,
             isPartner: true,
+            legalName: Nullable<String>.value("legal_name"),
             reportsToChain: Nullable<[TeamMemberManager]>.value([
                 TeamMemberManager(
                     id: "id",
+                    legalName: Nullable<String>.value("legal_name"),
                     user: UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -1251,7 +1600,16 @@ import WhopSDK
                 ),
                 TeamMemberManager(
                     id: "id",
+                    legalName: Nullable<String>.value("legal_name"),
                     user: UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -1266,6 +1624,14 @@ import WhopSDK
             status: TeamMemberStatus.joined,
             updatedAt: "updated_at",
             user: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(

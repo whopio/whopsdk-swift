@@ -14,7 +14,6 @@ import WhopSDK
                       "created_at": "2026-01-01T12:00:00.000Z",
                       "id": "unpf_xxxxxxxxxxxxxx",
                       "level": "all",
-                      "object": "notification_preference",
                       "scope": {
                         "account_id": "biz_xxxxxxxxxxxxxx",
                         "channel": null,
@@ -22,6 +21,7 @@ import WhopSDK
                         "team_account_id": "biz_xxxxxxxxxxxxxx",
                         "topic_id": "topic_xxxxxxxxxxxxxx"
                       },
+                      "type": "notification_preference",
                       "updated_at": "2026-01-01T12:00:00.000Z"
                     }
                   ],
@@ -46,7 +46,6 @@ import WhopSDK
                     createdAt: "2026-01-01T12:00:00.000Z",
                     id: "unpf_xxxxxxxxxxxxxx",
                     level: UserNotificationPreferenceLevel.all,
-                    object: UserNotificationPreferenceObject.notificationPreference,
                     scope: NotificationPreferenceScope(
                         accountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
                         channel: .null,
@@ -54,6 +53,7 @@ import WhopSDK
                         teamAccountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
                         topicId: Nullable<String>.value("topic_xxxxxxxxxxxxxx")
                     ),
+                    type: UserNotificationPreferenceType.notificationPreference,
                     updatedAt: "2026-01-01T12:00:00.000Z"
                 )
             ],
@@ -79,7 +79,6 @@ import WhopSDK
                       "created_at": "created_at",
                       "id": "id",
                       "level": "all",
-                      "object": "notification_preference",
                       "scope": {
                         "account_id": "account_id",
                         "channel": "in_app",
@@ -87,13 +86,13 @@ import WhopSDK
                         "team_account_id": "team_account_id",
                         "topic_id": "topic_id"
                       },
+                      "type": "notification_preference",
                       "updated_at": "updated_at"
                     },
                     {
                       "created_at": "created_at",
                       "id": "id",
                       "level": "all",
-                      "object": "notification_preference",
                       "scope": {
                         "account_id": "account_id",
                         "channel": "in_app",
@@ -101,6 +100,7 @@ import WhopSDK
                         "team_account_id": "team_account_id",
                         "topic_id": "topic_id"
                       },
+                      "type": "notification_preference",
                       "updated_at": "updated_at"
                     }
                   ],
@@ -125,7 +125,6 @@ import WhopSDK
                     createdAt: "created_at",
                     id: "id",
                     level: UserNotificationPreferenceLevel.all,
-                    object: UserNotificationPreferenceObject.notificationPreference,
                     scope: NotificationPreferenceScope(
                         accountId: Nullable<String>.value("account_id"),
                         channel: Nullable<NotificationPreferenceScopeChannel>.value(NotificationPreferenceScopeChannel.inApp),
@@ -133,13 +132,13 @@ import WhopSDK
                         teamAccountId: Nullable<String>.value("team_account_id"),
                         topicId: Nullable<String>.value("topic_id")
                     ),
+                    type: UserNotificationPreferenceType.notificationPreference,
                     updatedAt: "updated_at"
                 ),
                 UserNotificationPreference(
                     createdAt: "created_at",
                     id: "id",
                     level: UserNotificationPreferenceLevel.all,
-                    object: UserNotificationPreferenceObject.notificationPreference,
                     scope: NotificationPreferenceScope(
                         accountId: Nullable<String>.value("account_id"),
                         channel: Nullable<NotificationPreferenceScopeChannel>.value(NotificationPreferenceScopeChannel.inApp),
@@ -147,6 +146,7 @@ import WhopSDK
                         teamAccountId: Nullable<String>.value("team_account_id"),
                         topicId: Nullable<String>.value("topic_id")
                     ),
+                    type: UserNotificationPreferenceType.notificationPreference,
                     updatedAt: "updated_at"
                 )
             ],

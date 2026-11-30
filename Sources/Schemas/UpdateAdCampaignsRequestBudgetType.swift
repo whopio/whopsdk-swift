@@ -1,6 +1,6 @@
 import Foundation
 
-/// Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`). Only changeable while the campaign is a draft; send budget_amount in the same request so the amount lands on the new type.
+/// Deprecated: lifetime budgets have ended. A draft campaign with a lifetime budget can switch to `daily`. Send `budget_amount` in the same request. A switch to `lifetime` returns a `400`.
 public enum UpdateAdCampaignsRequestBudgetType: String, Codable, Hashable, CaseIterable, Sendable {
     case daily
     case lifetime

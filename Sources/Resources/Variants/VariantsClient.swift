@@ -32,6 +32,7 @@ public final class VariantsClient: Sendable {
     ///         productIds: [
     ///             "prod_xxxxxxxxxxxxxx"
     ///         ],
+    ///         sku: "TEE-LARGE-BLUE",
     ///         presentmentCurrency: .value("auto"),
     ///         ipAddress: .value("203.0.113.7"),
     ///         presentmentCountry: .value("JP")
@@ -48,6 +49,7 @@ public final class VariantsClient: Sendable {
     /// - Parameter visibilities: Filter to only variants matching these visibility states.
     /// - Parameter billingTypes: Filter to only variants matching these billing types.
     /// - Parameter productIds: Filter to only variants belonging to these product identifiers. When `account_id` is omitted, this is required and the response is publicly readable: only visible, non-invoice variants are returned.
+    /// - Parameter sku: Filter to only variants with this stock keeping unit. The match is on the full value and is not case-sensitive.
     /// - Parameter createdBefore: Only return variants created before this timestamp.
     /// - Parameter createdAfter: Only return variants created after this timestamp.
     /// - Parameter presentmentCurrency: The currency to state each variant's prices in. Omit it, or send null, for each variant's own currency. `auto` states them in the currency of the country Whop places the buyer in: by `ip_address` when your server sends one, and by the request's own IP address otherwise. To choose that country instead, send `presentment_country` in place of this. A three-letter ISO 4217 code, such as `eur`, states them in that currency. A variant converts only where a payment quote for it would be priced in that currency, and stays in its own currency otherwise: a renewing variant, one with adaptive pricing off, a currency no payment method can collect, or `auto` for a buyer Whop cannot place in a country. Converted prices are an estimate at the current exchange rate. Nothing is held: the payment quote the buyer pays from fixes the rate.
@@ -58,7 +60,7 @@ public final class VariantsClient: Sendable {
     /// - Parameter last: Number of results to return from the end of the range.
     /// - Parameter before: Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func list(accountId: String? = nil, direction: ListVariantsRequestDirection? = nil, order: ListVariantsRequestOrder? = nil, releaseMethods: [String]? = nil, visibilities: [String]? = nil, billingTypes: [String]? = nil, productIds: [String]? = nil, createdBefore: String? = nil, createdAfter: String? = nil, presentmentCurrency: Nullable<String>? = nil, ipAddress: Nullable<String>? = nil, presentmentCountry: Nullable<String>? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListVariantsResponse {
+    public func list(accountId: String? = nil, direction: ListVariantsRequestDirection? = nil, order: ListVariantsRequestOrder? = nil, releaseMethods: [String]? = nil, visibilities: [String]? = nil, billingTypes: [String]? = nil, productIds: [String]? = nil, sku: String? = nil, createdBefore: String? = nil, createdAfter: String? = nil, presentmentCurrency: Nullable<String>? = nil, ipAddress: Nullable<String>? = nil, presentmentCountry: Nullable<String>? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListVariantsResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/variants",
@@ -70,6 +72,7 @@ public final class VariantsClient: Sendable {
                 "visibilities": visibilities.map { .stringArray($0) }, 
                 "billing_types": billingTypes.map { .stringArray($0) }, 
                 "product_ids": productIds.map { .stringArray($0) }, 
+                "sku": sku.map { .string($0) }, 
                 "created_before": createdBefore.map { .string($0) }, 
                 "created_after": createdAfter.map { .string($0) }, 
                 "presentment_currency": presentmentCurrency?.wrappedValue.map { .string($0) }, 
@@ -185,7 +188,7 @@ public final class VariantsClient: Sendable {
         )
     }
 
-    /// Updates a variant's pricing, billing interval, visibility, stock, and other settings.
+    /// Updates a variant's pricing, billing interval, visibility, stock, and other settings. While `unpaid_invoice_count` is above `0`, a change to the prices, billing period, trial, number of payments, currency or billing type returns a `400`.
     ///
     /// ```swift
     /// import Foundation

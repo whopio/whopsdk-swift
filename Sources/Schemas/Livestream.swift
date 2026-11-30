@@ -7,8 +7,10 @@ public struct Livestream: Codable, Hashable, Sendable {
     public let endedAt: Nullable<String>
     /// Livestream ID, prefixed `lfeed_`.
     public let id: String
-    /// When a moderator pinned this livestream's recording, as an ISO 8601 timestamp. `null` when it is not pinned.
+    /// When the recording was pinned or last moved, as an ISO 8601 timestamp. Pinned livestreams are ordered by it, newest first. `null` when not pinned.
     public let pinnedAt: Nullable<String>
+    /// Top moments AI picked from chat, and chat activity. Only `retrieve` returns it, and only to callers with the `livestream:moderate` permission.
+    public let recap: LivestreamRecap?
     /// When the recording's first frame was captured, as an ISO 8601 timestamp. Offsets into the recording count from here, not from `started_at`. `null` until recording starts.
     public let recordingStartedAt: Nullable<String>
     /// State of the recording. `null` when the livestream was not recorded.
@@ -29,6 +31,7 @@ public struct Livestream: Codable, Hashable, Sendable {
         endedAt: Nullable<String>,
         id: String,
         pinnedAt: Nullable<String>,
+        recap: LivestreamRecap? = nil,
         recordingStartedAt: Nullable<String>,
         recordingStatus: Nullable<LivestreamRecordingStatus>,
         recordingUrl: Nullable<String>,
@@ -41,6 +44,7 @@ public struct Livestream: Codable, Hashable, Sendable {
         self.endedAt = endedAt
         self.id = id
         self.pinnedAt = pinnedAt
+        self.recap = recap
         self.recordingStartedAt = recordingStartedAt
         self.recordingStatus = recordingStatus
         self.recordingUrl = recordingUrl
@@ -56,6 +60,7 @@ public struct Livestream: Codable, Hashable, Sendable {
         self.endedAt = try container.decode(Nullable<String>.self, forKey: .endedAt)
         self.id = try container.decode(String.self, forKey: .id)
         self.pinnedAt = try container.decode(Nullable<String>.self, forKey: .pinnedAt)
+        self.recap = try container.decodeIfPresent(LivestreamRecap.self, forKey: .recap)
         self.recordingStartedAt = try container.decode(Nullable<String>.self, forKey: .recordingStartedAt)
         self.recordingStatus = try container.decode(Nullable<LivestreamRecordingStatus>.self, forKey: .recordingStatus)
         self.recordingUrl = try container.decode(Nullable<String>.self, forKey: .recordingUrl)
@@ -72,6 +77,7 @@ public struct Livestream: Codable, Hashable, Sendable {
         try container.encode(self.endedAt, forKey: .endedAt)
         try container.encode(self.id, forKey: .id)
         try container.encode(self.pinnedAt, forKey: .pinnedAt)
+        try container.encodeIfPresent(self.recap, forKey: .recap)
         try container.encode(self.recordingStartedAt, forKey: .recordingStartedAt)
         try container.encode(self.recordingStatus, forKey: .recordingStatus)
         try container.encode(self.recordingUrl, forKey: .recordingUrl)
@@ -86,6 +92,7 @@ public struct Livestream: Codable, Hashable, Sendable {
         case endedAt = "ended_at"
         case id
         case pinnedAt = "pinned_at"
+        case recap
         case recordingStartedAt = "recording_started_at"
         case recordingStatus = "recording_status"
         case recordingUrl = "recording_url"

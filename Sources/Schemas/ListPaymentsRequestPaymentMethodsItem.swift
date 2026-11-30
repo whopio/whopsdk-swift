@@ -68,6 +68,7 @@ public enum ListPaymentsRequestPaymentMethodsItem: String, Codable, Hashable, Ca
     case bancontact
     case bankWire = "bank_wire"
     case billie
+    case bizum
     case blik
     case boleto
     case breB = "bre_b"
@@ -149,6 +150,7 @@ public enum ListPaymentsRequestPaymentMethodsItem: String, Codable, Hashable, Ca
     case paytoPhone = "payto_phone"
     case paytoBankAccount = "payto_bank_account"
     case pix
+    case pixAutomatico = "pix_automatico"
     case platformBalance = "platform_balance"
     case promptpay
     case qris

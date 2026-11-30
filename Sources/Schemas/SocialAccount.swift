@@ -1,8 +1,6 @@
 import Foundation
 
 public struct SocialAccount: Codable, Hashable, Sendable {
-    /// Why this social account currently can't be used for advertising — a failed share or a Meta-side restriction. Null when the account is healthy.
-    public let error: Nullable<String>
     /// The platform-specific ID for this social account.
     public let externalId: Nullable<String>
     /// Unique identifier for the social account.
@@ -28,7 +26,6 @@ public struct SocialAccount: Codable, Hashable, Sendable {
     public let additionalProperties: [String: JSONValue]
 
     public init(
-        error: Nullable<String>,
         externalId: Nullable<String>,
         id: String,
         name: Nullable<String>,
@@ -42,7 +39,6 @@ public struct SocialAccount: Codable, Hashable, Sendable {
         verified: Bool,
         additionalProperties: [String: JSONValue] = .init()
     ) {
-        self.error = error
         self.externalId = externalId
         self.id = id
         self.name = name
@@ -59,7 +55,6 @@ public struct SocialAccount: Codable, Hashable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.error = try container.decode(Nullable<String>.self, forKey: .error)
         self.externalId = try container.decode(Nullable<String>.self, forKey: .externalId)
         self.id = try container.decode(String.self, forKey: .id)
         self.name = try container.decode(Nullable<String>.self, forKey: .name)
@@ -77,7 +72,6 @@ public struct SocialAccount: Codable, Hashable, Sendable {
     public func encode(to encoder: Encoder) throws -> Void {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
-        try container.encode(self.error, forKey: .error)
         try container.encode(self.externalId, forKey: .externalId)
         try container.encode(self.id, forKey: .id)
         try container.encode(self.name, forKey: .name)
@@ -93,7 +87,6 @@ public struct SocialAccount: Codable, Hashable, Sendable {
 
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
-        case error
         case externalId = "external_id"
         case id
         case name

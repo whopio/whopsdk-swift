@@ -14,4 +14,5 @@ public enum SocialAccountParentPlatform: String, Codable, Hashable, CaseIterable
     case klaviyo
     case quickbooks
     case aimerce
+    case stripe
 }

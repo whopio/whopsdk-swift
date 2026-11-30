@@ -23,7 +23,7 @@ public struct AccountFee: Codable, Hashable, Sendable {
     public let regions: [String: AccountFeeRegionalRate]
     /// The rate that takes effect when this account's custom rate is cleared, including inherited pricing. Its `percentage` and `fixed` are `null` when a subaccount's fees are read without access to its parent account.
     public let reset: AccountFeeRate
-    /// Where the rate in effect comes from: `default` is the platform rate, `custom` a rate negotiated for this account, and `inherited` a rate negotiated by the platform this account is connected to. `null` when a subaccount's fees are read without access to its parent account.
+    /// Where the rate in effect comes from. `default` is the platform rate, `custom` a rate negotiated for this account, and `inherited` a rate negotiated by this account's platform. `null` when a subaccount's fees are read without access to its parent account.
     public let source: Nullable<AccountFeeSource>
     /// Why the caller may not change this fee, or `null` when `adjustable`. `not_permitted` when the caller has no say over it.
     public let unadjustableReason: Nullable<AccountFeeUnadjustableReason>

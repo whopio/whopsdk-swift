@@ -12,7 +12,7 @@ import WhopSDK
                   "data": [
                     {
                       "api_version": "v1",
-                      "api_version_date": "2026-11-13-1",
+                      "api_version_date": "2026-01-01",
                       "child_resource_events": false,
                       "consecutive_failures": 0,
                       "created_at": "2026-01-01T12:00:00.000Z",
@@ -27,7 +27,7 @@ import WhopSDK
                       "last_failure_at": "2026-01-01T12:00:00.000Z",
                       "resource_id": "biz_xxxxxxxxxxxxxx",
                       "title": "title",
-                      "url": "https://example.com/shine-time/whop",
+                      "url": "https://shinetime.example/whop",
                       "webhook_secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
                     }
                   ],
@@ -50,7 +50,7 @@ import WhopSDK
             data: [
                 WebhookListItem(
                     apiVersion: WebhookListItemApiVersion.v1,
-                    apiVersionDate: Nullable<String>.value("2026-11-13-1"),
+                    apiVersionDate: Nullable<String>.value("2026-01-01"),
                     childResourceEvents: false,
                     consecutiveFailures: 0,
                     createdAt: "2026-01-01T12:00:00.000Z",
@@ -65,7 +65,7 @@ import WhopSDK
                     lastFailureAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                     resourceId: "biz_xxxxxxxxxxxxxx",
                     title: Nullable<String>.value("title"),
-                    url: "https://example.com/shine-time/whop",
+                    url: "https://shinetime.example/whop",
                     webhookSecret: Nullable<String>.value("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx")
                 )
             ],
@@ -208,7 +208,7 @@ import WhopSDK
                 #"""
                 {
                   "api_version": "v1",
-                  "api_version_date": "2026-11-13-1",
+                  "api_version_date": "2026-01-01",
                   "child_resource_events": false,
                   "consecutive_failures": 9,
                   "created_at": "2026-01-01T12:00:00.000Z",
@@ -239,7 +239,7 @@ import WhopSDK
         )
         let expectedResponse = Webhook(
             apiVersion: WebhookApiVersion.v1,
-            apiVersionDate: Nullable<String>.value("2026-11-13-1"),
+            apiVersionDate: Nullable<String>.value("2026-01-01"),
             childResourceEvents: false,
             consecutiveFailures: 9,
             createdAt: "2026-01-01T12:00:00.000Z",
@@ -344,7 +344,7 @@ import WhopSDK
                 #"""
                 {
                   "api_version": "v1",
-                  "api_version_date": "2026-11-13-1",
+                  "api_version_date": "2026-01-01",
                   "child_resource_events": false,
                   "consecutive_failures": 9,
                   "created_at": "2026-01-01T12:00:00.000Z",
@@ -375,7 +375,7 @@ import WhopSDK
         )
         let expectedResponse = Webhook(
             apiVersion: WebhookApiVersion.v1,
-            apiVersionDate: Nullable<String>.value("2026-11-13-1"),
+            apiVersionDate: Nullable<String>.value("2026-01-01"),
             childResourceEvents: false,
             consecutiveFailures: 9,
             createdAt: "2026-01-01T12:00:00.000Z",
@@ -536,7 +536,7 @@ import WhopSDK
                 #"""
                 {
                   "api_version": "v1",
-                  "api_version_date": "2026-11-13-1",
+                  "api_version_date": "2026-01-01",
                   "child_resource_events": false,
                   "consecutive_failures": 9,
                   "created_at": "2026-01-01T12:00:00.000Z",
@@ -567,7 +567,7 @@ import WhopSDK
         )
         let expectedResponse = Webhook(
             apiVersion: WebhookApiVersion.v1,
-            apiVersionDate: Nullable<String>.value("2026-11-13-1"),
+            apiVersionDate: Nullable<String>.value("2026-01-01"),
             childResourceEvents: false,
             consecutiveFailures: 9,
             createdAt: "2026-01-01T12:00:00.000Z",

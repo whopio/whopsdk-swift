@@ -3,18 +3,23 @@ import Foundation
 extension Requests {
     public struct CreatePromoCodesRequest: Codable, Hashable, Sendable {
         public let accountId: String
+        /// The discount. For `percentage`, a whole percent from 0.01 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For `flat_amount`, an amount in `base_currency` units, such as dollars (5 means $5.00).
         public let amountOff: Double
         public let baseCurrency: CreatePromoCodesRequestBaseCurrency
         public let churnedUsersOnly: Bool?
+        /// The code customers enter at checkout. Stored lowercase.
         public let code: String
         public let existingMembershipsOnly: Bool?
         public let expiresAt: Nullable<String>?
         public let newUsersOnly: Bool
         public let onePerCustomer: Bool?
         public let productId: Nullable<String>?
+        /// How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments.
         public let promoDurationMonths: Int
         public let promoType: CreatePromoCodesRequestPromoType
+        /// How many times the code can be used. Required unless `unlimited_stock` is true.
         public let stock: Nullable<Int>?
+        /// Allow unlimited uses. When false or omitted, `stock` is required.
         public let unlimitedStock: Bool?
         public let variantIds: [String]?
         /// Additional properties that are not explicitly defined in the schema

@@ -9,10 +9,10 @@ public struct MemberLastActivityMessage: Codable, Hashable, Sendable {
     public let createdAt: String
     /// The message ID.
     public let id: String
-    /// Always `message`.
-    public let object: MemberLastActivityMessageObject
     /// The message text without formatting. `null` when the message has no text, such as an attachment on its own.
     public let plainContent: Nullable<String>
+    /// Always `message`.
+    public let type: MemberLastActivityMessageType
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -21,16 +21,16 @@ public struct MemberLastActivityMessage: Codable, Hashable, Sendable {
         channelId: String,
         createdAt: String,
         id: String,
-        object: MemberLastActivityMessageObject,
         plainContent: Nullable<String>,
+        type: MemberLastActivityMessageType,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.author = author
         self.channelId = channelId
         self.createdAt = createdAt
         self.id = id
-        self.object = object
         self.plainContent = plainContent
+        self.type = type
         self.additionalProperties = additionalProperties
     }
 
@@ -40,8 +40,8 @@ public struct MemberLastActivityMessage: Codable, Hashable, Sendable {
         self.channelId = try container.decode(String.self, forKey: .channelId)
         self.createdAt = try container.decode(String.self, forKey: .createdAt)
         self.id = try container.decode(String.self, forKey: .id)
-        self.object = try container.decode(MemberLastActivityMessageObject.self, forKey: .object)
         self.plainContent = try container.decode(Nullable<String>.self, forKey: .plainContent)
+        self.type = try container.decode(MemberLastActivityMessageType.self, forKey: .type)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -52,8 +52,8 @@ public struct MemberLastActivityMessage: Codable, Hashable, Sendable {
         try container.encode(self.channelId, forKey: .channelId)
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.id, forKey: .id)
-        try container.encode(self.object, forKey: .object)
         try container.encode(self.plainContent, forKey: .plainContent)
+        try container.encode(self.type, forKey: .type)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -62,7 +62,7 @@ public struct MemberLastActivityMessage: Codable, Hashable, Sendable {
         case channelId = "channel_id"
         case createdAt = "created_at"
         case id
-        case object
         case plainContent = "plain_content"
+        case type
     }
 }

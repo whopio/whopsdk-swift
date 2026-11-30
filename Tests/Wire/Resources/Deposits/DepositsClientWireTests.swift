@@ -356,12 +356,19 @@ import WhopSDK
                     "title": "Shine Time Auto Detailing"
                   },
                   "source": {
+                    "account_id": "account_id",
                     "amount_float": 1500,
+                    "bank_deposit_id": "bank_deposit_id",
                     "card_brand": "card_brand",
                     "chain": "plasma",
                     "claim_url": "https://whop.com/claim",
                     "created_at": "2026-01-01T12:00:00Z",
                     "created_by_user": {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
                       "id": "user_xxxxxxxxxxxxxx",
                       "name": "Dana Whitfield",
                       "profile_picture": {
@@ -408,6 +415,7 @@ import WhopSDK
                     "risk_review_hold": true,
                     "sender_address": "0x8a4de51b9c37f2e6a0d1b8c94e5f7a2d3c6b0e19",
                     "status": "fully_claimed",
+                    "title": "title",
                     "to_amount": "500.0",
                     "to_currency": "usd",
                     "trace_code": "trace_code",
@@ -492,12 +500,19 @@ import WhopSDK
                 )
             )),
             source: Nullable<LedgerActivitySource>.value(LedgerActivitySource(
+                accountId: Optional(Nullable<String>.value("account_id")),
                 amountFloat: Optional(Nullable<Double>.value(1500)),
+                bankDepositId: Optional("bank_deposit_id"),
                 cardBrand: Optional(Nullable<String>.value("card_brand")),
                 chain: Optional(Nullable<String>.value("plasma")),
                 claimUrl: Optional(Nullable<String>.value("https://whop.com/claim")),
                 createdAt: Optional(Nullable<Date>.value(try! Date("2026-01-01T12:00:00Z", strategy: .iso8601))),
                 createdByUser: Optional(Nullable<UserSummary>.value(UserSummary(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
                     id: "user_xxxxxxxxxxxxxx",
                     name: Nullable<String>.value("Dana Whitfield"),
                     profilePicture: UserProfilePicture(
@@ -544,6 +559,7 @@ import WhopSDK
                 riskReviewHold: Optional(Nullable<Bool>.value(true)),
                 senderAddress: Optional(Nullable<String>.value("0x8a4de51b9c37f2e6a0d1b8c94e5f7a2d3c6b0e19")),
                 status: Optional(Nullable<String>.value("fully_claimed")),
+                title: Optional(Nullable<String>.value("title")),
                 toAmount: Optional(Nullable<String>.value("500.0")),
                 toCurrency: Optional(Nullable<String>.value("usd")),
                 traceCode: Optional(Nullable<String>.value("trace_code")),
@@ -627,12 +643,22 @@ import WhopSDK
                     "title": "title"
                   },
                   "source": {
+                    "account_id": "account_id",
                     "amount_float": 1.1,
+                    "bank_deposit_id": "bank_deposit_id",
                     "card_brand": "card_brand",
                     "chain": "chain",
                     "claim_url": "claim_url",
                     "created_at": "2024-01-15T09:30:00Z",
                     "created_by_user": {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        },
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
                       "id": "id",
                       "name": "name",
                       "profile_picture": {
@@ -679,6 +705,7 @@ import WhopSDK
                     "risk_review_hold": true,
                     "sender_address": "sender_address",
                     "status": "status",
+                    "title": "title",
                     "to_amount": "to_amount",
                     "to_currency": "to_currency",
                     "trace_code": "trace_code",
@@ -763,12 +790,22 @@ import WhopSDK
                 )
             )),
             source: Nullable<LedgerActivitySource>.value(LedgerActivitySource(
+                accountId: Optional(Nullable<String>.value("account_id")),
                 amountFloat: Optional(Nullable<Double>.value(1.1)),
+                bankDepositId: Optional("bank_deposit_id"),
                 cardBrand: Optional(Nullable<String>.value("card_brand")),
                 chain: Optional(Nullable<String>.value("chain")),
                 claimUrl: Optional(Nullable<String>.value("claim_url")),
                 createdAt: Optional(Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601))),
                 createdByUser: Optional(Nullable<UserSummary>.value(UserSummary(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        ),
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
                     id: "id",
                     name: Nullable<String>.value("name"),
                     profilePicture: UserProfilePicture(
@@ -815,6 +852,7 @@ import WhopSDK
                 riskReviewHold: Optional(Nullable<Bool>.value(true)),
                 senderAddress: Optional(Nullable<String>.value("sender_address")),
                 status: Optional(Nullable<String>.value("status")),
+                title: Optional(Nullable<String>.value("title")),
                 toAmount: Optional(Nullable<String>.value("to_amount")),
                 toCurrency: Optional(Nullable<String>.value("to_currency")),
                 traceCode: Optional(Nullable<String>.value("trace_code")),

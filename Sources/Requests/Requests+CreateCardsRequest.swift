@@ -2,13 +2,13 @@ import Foundation
 
 extension Requests {
     public struct CreateCardsRequest: Codable, Hashable, Sendable {
-        /// The owning account ID (a biz_ identifier). Provide this or user_id.
+        /// The owning account ID: a biz_ identifier for a business, or a user_ identifier for a personal account. Provide this or user_id.
         public let accountId: String?
-        /// The account member (a user_ identifier) to assign the card to. Required for business card issuing accounts. When this call files the card application, the member applies with their identity; a company API key that sends neither this nor kind is refused.
+        /// The account member (a user_ identifier) to assign the card to. Required for business card issuing accounts. When this call files the card application, the member applies with their identity. An account API key that sends neither this nor kind is refused.
         public let assignedUserId: String?
-        /// The card's initial billing address. On a company card it also registers the assigned member as a cardholder if they are not one yet. For an individual card, region is also required.
+        /// The card's initial billing address. On a business card it also registers the assigned member as a cardholder if they are not one yet. For an individual card, region is also required.
         public let billing: CreateCardsRequestBilling?
-        /// Details for a company card's assigned member when they are not registered as a cardholder yet. Send with billing to register them and start provisioning in one call instead of sending them an onboarding invitation. The legal name comes from the member's approved identity verification when they have one, and from these fields when they do not.
+        /// Details for a business card's assigned member when they are not registered as a cardholder yet. Send with billing to register them and start provisioning in one call instead of sending them an onboarding invitation. The legal name comes from the member's approved identity verification when they have one, and from these fields when they do not.
         public let cardholder: CreateCardsRequestCardholder?
         /// Who the card application verifies, set only on the call that files it; sending it while the account's application is in progress or approved is a 400. `business` applies as the account with its approved KYB. `individual` applies as a person: assigned_user_id when given, otherwise the account owner, using the identity verified on the account. Omit it to apply as the business when its KYB is approved, and as an individual otherwise.
         public let kind: CreateCardsRequestKind?

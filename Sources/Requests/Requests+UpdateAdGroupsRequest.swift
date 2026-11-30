@@ -10,15 +10,15 @@ extension Requests {
         public let budgetAmount: Double?
         /// This ad group's budget stated in the account's ads reporting currency (`budget_currency` on the response) instead of USD. Converted to USD at the current exchange rate and stored as budget_amount; on an update, an amount equal to the current budget_amount_local keeps the stored USD budget as is. Provide this or budget_amount, not both.
         public let budgetAmountLocal: Double?
-        /// Whether budget_amount is spent per day (`daily`) or over the ad group's full run (`lifetime`).
+        /// Deprecated: lifetime budgets have ended. Leave this out, or send `daily`. `lifetime` returns a `400` unless the ad group already has a lifetime budget.
         public let budgetType: UpdateAdGroupsRequestBudgetType?
         public let conversionEvent: Nullable<ConversionEvent>?
-        /// Hours the ad group delivers in each week, keyed by day. Each window runs from `start` to `end` on the hour, with `24:00` for midnight, and a day's windows can't overlap or touch. A day that's empty or left out doesn't deliver. Replaces the whole schedule; `null` delivers at every hour. Some platforms need a lifetime `budget_type` for a schedule, on the ad group or on its campaign when the campaign holds the budget.
+        /// Hours the ad group delivers in each week, keyed by day. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't deliver. The schedule is replaced as a whole. `null` delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.
         public let deliverySchedule: Nullable<UpdateAdGroupsRequestDeliverySchedule>?
         /// Age, gender, and automatic-audience targeting.
         public let demographics: AdGroupDemographicsBody?
-        /// Cost per result to aim for (`average_target`) or never exceed (`maximum_target`).
-        public let desiredCostPerResult: Double?
+        /// The cost per result you want for this ad group, in USD. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` uses the campaign's `desired_cost_per_result`.
+        public let desiredCostPerResult: Nullable<Double>?
         /// Device platforms and operating systems to target.
         public let devices: AdGroupDevicesBody?
         /// When the ad group stops delivering, as an ISO 8601 timestamp. Omit to run until paused.
@@ -47,7 +47,7 @@ extension Requests {
             conversionEvent: Nullable<ConversionEvent>? = nil,
             deliverySchedule: Nullable<UpdateAdGroupsRequestDeliverySchedule>? = nil,
             demographics: AdGroupDemographicsBody? = nil,
-            desiredCostPerResult: Double? = nil,
+            desiredCostPerResult: Nullable<Double>? = nil,
             devices: AdGroupDevicesBody? = nil,
             endsAt: String? = nil,
             keywords: [UpdateAdGroupsRequestKeywordsItem]? = nil,
@@ -88,7 +88,7 @@ extension Requests {
             self.conversionEvent = try container.decodeNullableIfPresent(ConversionEvent.self, forKey: .conversionEvent)
             self.deliverySchedule = try container.decodeNullableIfPresent(UpdateAdGroupsRequestDeliverySchedule.self, forKey: .deliverySchedule)
             self.demographics = try container.decodeIfPresent(AdGroupDemographicsBody.self, forKey: .demographics)
-            self.desiredCostPerResult = try container.decodeIfPresent(Double.self, forKey: .desiredCostPerResult)
+            self.desiredCostPerResult = try container.decodeNullableIfPresent(Double.self, forKey: .desiredCostPerResult)
             self.devices = try container.decodeIfPresent(AdGroupDevicesBody.self, forKey: .devices)
             self.endsAt = try container.decodeIfPresent(String.self, forKey: .endsAt)
             self.keywords = try container.decodeIfPresent([UpdateAdGroupsRequestKeywordsItem].self, forKey: .keywords)
@@ -111,7 +111,7 @@ extension Requests {
             try container.encodeNullableIfPresent(self.conversionEvent, forKey: .conversionEvent)
             try container.encodeNullableIfPresent(self.deliverySchedule, forKey: .deliverySchedule)
             try container.encodeIfPresent(self.demographics, forKey: .demographics)
-            try container.encodeIfPresent(self.desiredCostPerResult, forKey: .desiredCostPerResult)
+            try container.encodeNullableIfPresent(self.desiredCostPerResult, forKey: .desiredCostPerResult)
             try container.encodeIfPresent(self.devices, forKey: .devices)
             try container.encodeIfPresent(self.endsAt, forKey: .endsAt)
             try container.encodeIfPresent(self.keywords, forKey: .keywords)

@@ -2,7 +2,7 @@ import Foundation
 
 extension Requests {
     public struct CreateCourseChaptersRequest: Codable, Hashable, Sendable {
-        /// The unique identifier of the course to create the chapter in (e.g., "course_XXXXX").
+        /// The unique identifier of the course to create the chapter in (for example, "cors_XXXXX").
         public let courseId: String
         /// The display title of the chapter (e.g., "Module 1: Introduction").
         public let title: Nullable<String>?

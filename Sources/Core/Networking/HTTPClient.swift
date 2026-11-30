@@ -33,6 +33,7 @@ final class HTTPClient: Swift.Sendable {
     /// Performs a request with no response.
     func performRequest(
         method: HTTP.Method,
+        server: WhopServer = .api,
         path: Swift.String,
         contentType requestContentType: HTTP.ContentType = .applicationJson,
         headers requestHeaders: [Swift.String: Swift.String?] = [:],
@@ -43,6 +44,7 @@ final class HTTPClient: Swift.Sendable {
     ) async throws {
         _ = try await performRequest(
             method: method,
+            server: server,
             path: path,
             contentType: requestContentType,
             headers: requestHeaders,
@@ -57,6 +59,7 @@ final class HTTPClient: Swift.Sendable {
     /// Performs a request with the specified response type.
     func performRequest<T: Swift.Decodable>(
         method: HTTP.Method,
+        server: WhopServer = .api,
         path: Swift.String,
         contentType requestContentType: HTTP.ContentType = .applicationJson,
         headers requestHeaders: [Swift.String: Swift.String?] = [:],
@@ -80,6 +83,7 @@ final class HTTPClient: Swift.Sendable {
 
         let request = try await buildRequest(
             method: method,
+            server: server,
             path: path,
             requestContentType: requestContentType,
             requestHeaders: requestHeaders,
@@ -119,6 +123,7 @@ final class HTTPClient: Swift.Sendable {
 
     private func buildRequest(
         method: HTTP.Method,
+        server: WhopServer,
         path: Swift.String,
         requestContentType: HTTP.ContentType,
         requestHeaders: [Swift.String: Swift.String?],
@@ -128,7 +133,7 @@ final class HTTPClient: Swift.Sendable {
     ) async throws -> Networking.URLRequest {
         // Init with URL
         let url = try buildRequestURL(
-            path: path, requestQueryParams: requestQueryParams, requestOptions: requestOptions
+            server: server, path: path, requestQueryParams: requestQueryParams, requestOptions: requestOptions
         )
         var request = Networking.URLRequest(url: url)
 
@@ -162,11 +167,12 @@ final class HTTPClient: Swift.Sendable {
     }
 
     private func buildRequestURL(
+        server: WhopServer,
         path: Swift.String,
         requestQueryParams: [Swift.String: QueryParameter?],
         requestOptions: RequestOptions? = nil
     ) throws -> URL {
-        let endpointURL = "\(clientConfig.baseURL)\(path)"
+        let endpointURL = "\(clientConfig.baseURL(for: server))\(path)"
         guard var components = Foundation.URLComponents(string: endpointURL) else {
             preconditionFailure(
                 "Invalid URL '\(endpointURL)' - this indicates an unexpected error in the SDK."

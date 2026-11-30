@@ -45,7 +45,8 @@ public final class ClientConfig: Swift.Sendable {
         }
     }
 
-    let baseURL: Swift.String
+    let environment: WhopEnvironment
+    let baseURL: Swift.String?
     let headerAuth: HeaderAuth?
     let bearerAuth: BearerAuth?
     let basicAuth: BasicAuth?
@@ -55,7 +56,8 @@ public final class ClientConfig: Swift.Sendable {
     let urlSession: Networking.URLSession
 
     init(
-        baseURL: Swift.String,
+        environment: WhopEnvironment = .production,
+        baseURL: Swift.String? = nil,
         headerAuth: HeaderAuth? = nil,
         bearerAuth: BearerAuth? = nil,
         basicAuth: BasicAuth? = nil,
@@ -64,6 +66,7 @@ public final class ClientConfig: Swift.Sendable {
         maxRetries: Swift.Int? = nil,
         urlSession: Networking.URLSession? = nil
     ) {
+        self.environment = environment
         self.baseURL = baseURL
         self.headerAuth = headerAuth
         self.bearerAuth = bearerAuth
@@ -72,6 +75,10 @@ public final class ClientConfig: Swift.Sendable {
         self.timeout = timeout ?? Defaults.timeout
         self.maxRetries = maxRetries ?? Defaults.maxRetries
         self.urlSession = urlSession ?? buildURLSession(timeoutSeconds: self.timeout)
+    }
+
+    func baseURL(for server: WhopServer) -> Swift.String {
+        baseURL ?? environment.url(for: server)
     }
 }
 

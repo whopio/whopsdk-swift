@@ -5,6 +5,8 @@ public struct Member: Codable, Hashable, Sendable {
     public let accessLevel: MemberAccessLevel
     /// The account this member belongs to, prefixed `biz_`.
     public let accountId: String
+    /// The business that bought, prefixed `biz_`. `null` when the buyer is a person.
+    public let buyerAccountId: Nullable<String>
     /// When the member record was created, as an ISO 8601 timestamp.
     public let createdAt: String
     /// The name to show for this member: the user's name, or their username when they have not set one. The buying business's name when `user` is `null`.
@@ -19,8 +21,8 @@ public struct Member: Codable, Hashable, Sendable {
     public let joinedAt: String
     /// When the member last opened the account's content, as an ISO 8601 timestamp. `null` if they never have.
     public let lastAccessedAt: Nullable<String>
-    /// What happened at `last_activity_at`. `object` says which kind of activity it is. `null` without `support_chat:read` on the account, or when `last_activity_at` is `null`.
-    public let lastActivity: Nullable<MemberLastActivity>
+    /// What happened at `last_activity_at`: a message in the member's support chat. `type` says which kind of activity it is. `null` without `support_chat:read` on the account, or when `last_activity_at` is `null`.
+    public let lastActivity: Nullable<MemberLastActivityMessage>
     /// When the member and the account last interacted, as an ISO 8601 timestamp. For example, a message in the member's support chat.
     public let lastActivityAt: Nullable<String>
     /// Your own key-value data stored on this member. `null` when none is set.
@@ -49,6 +51,7 @@ public struct Member: Codable, Hashable, Sendable {
     public init(
         accessLevel: MemberAccessLevel,
         accountId: String,
+        buyerAccountId: Nullable<String>,
         createdAt: String,
         displayName: String,
         earningsUsd: Nullable<UserEarningsAmount>,
@@ -56,7 +59,7 @@ public struct Member: Codable, Hashable, Sendable {
         id: String,
         joinedAt: String,
         lastAccessedAt: Nullable<String>,
-        lastActivity: Nullable<MemberLastActivity>,
+        lastActivity: Nullable<MemberLastActivityMessage>,
         lastActivityAt: Nullable<String>,
         metadata: Nullable<[String: JSONValue]>,
         mostRecentAction: Nullable<MemberMostRecentAction>,
@@ -72,6 +75,7 @@ public struct Member: Codable, Hashable, Sendable {
     ) {
         self.accessLevel = accessLevel
         self.accountId = accountId
+        self.buyerAccountId = buyerAccountId
         self.createdAt = createdAt
         self.displayName = displayName
         self.earningsUsd = earningsUsd
@@ -98,6 +102,7 @@ public struct Member: Codable, Hashable, Sendable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.accessLevel = try container.decode(MemberAccessLevel.self, forKey: .accessLevel)
         self.accountId = try container.decode(String.self, forKey: .accountId)
+        self.buyerAccountId = try container.decode(Nullable<String>.self, forKey: .buyerAccountId)
         self.createdAt = try container.decode(String.self, forKey: .createdAt)
         self.displayName = try container.decode(String.self, forKey: .displayName)
         self.earningsUsd = try container.decode(Nullable<UserEarningsAmount>.self, forKey: .earningsUsd)
@@ -105,7 +110,7 @@ public struct Member: Codable, Hashable, Sendable {
         self.id = try container.decode(String.self, forKey: .id)
         self.joinedAt = try container.decode(String.self, forKey: .joinedAt)
         self.lastAccessedAt = try container.decode(Nullable<String>.self, forKey: .lastAccessedAt)
-        self.lastActivity = try container.decode(Nullable<MemberLastActivity>.self, forKey: .lastActivity)
+        self.lastActivity = try container.decode(Nullable<MemberLastActivityMessage>.self, forKey: .lastActivity)
         self.lastActivityAt = try container.decode(Nullable<String>.self, forKey: .lastActivityAt)
         self.metadata = try container.decode(Nullable<[String: JSONValue]>.self, forKey: .metadata)
         self.mostRecentAction = try container.decode(Nullable<MemberMostRecentAction>.self, forKey: .mostRecentAction)
@@ -125,6 +130,7 @@ public struct Member: Codable, Hashable, Sendable {
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.accessLevel, forKey: .accessLevel)
         try container.encode(self.accountId, forKey: .accountId)
+        try container.encode(self.buyerAccountId, forKey: .buyerAccountId)
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.displayName, forKey: .displayName)
         try container.encode(self.earningsUsd, forKey: .earningsUsd)
@@ -150,6 +156,7 @@ public struct Member: Codable, Hashable, Sendable {
     enum CodingKeys: String, CodingKey, CaseIterable {
         case accessLevel = "access_level"
         case accountId = "account_id"
+        case buyerAccountId = "buyer_account_id"
         case createdAt = "created_at"
         case displayName = "display_name"
         case earningsUsd = "earnings_usd"

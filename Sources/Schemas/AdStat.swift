@@ -13,7 +13,7 @@ public struct AdStat: Codable, Hashable, Sendable {
     public let hourStartedAt: String
     /// The ad's impressions in the hour.
     public let impressions: Int
-    /// The spend recorded and paid for the ad in the hour, exactly as reported.
+    /// The spend recorded for the ad in the hour, exactly as reported.
     public let spend: Money
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]

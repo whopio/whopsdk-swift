@@ -11,6 +11,11 @@ import WhopSDK
                 {
                   "bounty_worker_onboarding_dismissed": false,
                   "cards_auto_top_up": false,
+                  "show_joined_whops": true,
+                  "show_level": true,
+                  "show_location": true,
+                  "show_owned_whops": true,
+                  "show_user_ranking": true,
                   "terms_accepted": true,
                   "terms_accepted_at": "2026-01-01T12:00:00.000Z"
                 }
@@ -25,6 +30,11 @@ import WhopSDK
         let expectedResponse = UserPreferences(
             bountyWorkerOnboardingDismissed: false,
             cardsAutoTopUp: false,
+            showJoinedWhops: true,
+            showLevel: true,
+            showLocation: true,
+            showOwnedWhops: true,
+            showUserRanking: true,
             termsAccepted: true,
             termsAcceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z")
         )
@@ -40,6 +50,11 @@ import WhopSDK
                 {
                   "bounty_worker_onboarding_dismissed": true,
                   "cards_auto_top_up": true,
+                  "show_joined_whops": true,
+                  "show_level": true,
+                  "show_location": true,
+                  "show_owned_whops": true,
+                  "show_user_ranking": true,
                   "terms_accepted": true,
                   "terms_accepted_at": "terms_accepted_at"
                 }
@@ -54,6 +69,11 @@ import WhopSDK
         let expectedResponse = UserPreferences(
             bountyWorkerOnboardingDismissed: true,
             cardsAutoTopUp: true,
+            showJoinedWhops: true,
+            showLevel: true,
+            showLocation: true,
+            showOwnedWhops: true,
+            showUserRanking: true,
             termsAccepted: true,
             termsAcceptedAt: Nullable<String>.value("terms_accepted_at")
         )
@@ -69,6 +89,11 @@ import WhopSDK
                 {
                   "bounty_worker_onboarding_dismissed": false,
                   "cards_auto_top_up": false,
+                  "show_joined_whops": true,
+                  "show_level": true,
+                  "show_location": true,
+                  "show_owned_whops": true,
+                  "show_user_ranking": true,
                   "terms_accepted": true,
                   "terms_accepted_at": "2026-01-01T12:00:00.000Z"
                 }
@@ -83,6 +108,11 @@ import WhopSDK
         let expectedResponse = UserPreferences(
             bountyWorkerOnboardingDismissed: false,
             cardsAutoTopUp: false,
+            showJoinedWhops: true,
+            showLevel: true,
+            showLocation: true,
+            showOwnedWhops: true,
+            showUserRanking: true,
             termsAccepted: true,
             termsAcceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z")
         )
@@ -101,6 +131,11 @@ import WhopSDK
                 {
                   "bounty_worker_onboarding_dismissed": true,
                   "cards_auto_top_up": true,
+                  "show_joined_whops": true,
+                  "show_level": true,
+                  "show_location": true,
+                  "show_owned_whops": true,
+                  "show_user_ranking": true,
                   "terms_accepted": true,
                   "terms_accepted_at": "terms_accepted_at"
                 }
@@ -115,6 +150,11 @@ import WhopSDK
         let expectedResponse = UserPreferences(
             bountyWorkerOnboardingDismissed: true,
             cardsAutoTopUp: true,
+            showJoinedWhops: true,
+            showLevel: true,
+            showLocation: true,
+            showOwnedWhops: true,
+            showUserRanking: true,
             termsAccepted: true,
             termsAcceptedAt: Nullable<String>.value("terms_accepted_at")
         )

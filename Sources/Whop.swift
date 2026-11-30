@@ -28,7 +28,6 @@ public final class Whop: Sendable {
     public let cashbackRules: CashbackRulesClient
     public let channelMembers: ChannelMembersClient
     public let channels: ChannelsClient
-    public let chatChannels: ChatChannelsClient
     public let checkoutConfigurations: CheckoutConfigurationsClient
     public let claimLinks: ClaimLinksClient
     public let companyTokenTransactions: CompanyTokenTransactionsClient
@@ -41,8 +40,6 @@ public final class Whop: Sendable {
     public let deposits: DepositsClient
     public let disputeAlerts: DisputeAlertsClient
     public let disputes: DisputesClient
-    public let dmChannels: DmChannelsClient
-    public let dmMembers: DmMembersClient
     public let domains: DomainsClient
     public let economicIntelligence: EconomicIntelligenceClient
     public let emailAddresses: EmailAddressesClient
@@ -85,6 +82,7 @@ public final class Whop: Sendable {
     public let products: ProductsClient
     public let promoCodes: PromoCodesClient
     public let reactions: ReactionsClient
+    public let recommendedActions: RecommendedActionsClient
     public let refunds: RefundsClient
     public let resolutionCenterCases: ResolutionCenterCasesClient
     public let reviewReports: ReviewReportsClient
@@ -94,7 +92,7 @@ public final class Whop: Sendable {
     public let shipments: ShipmentsClient
     public let socialAccounts: SocialAccountsClient
     public let stats: StatsClient
-    public let supportChannels: SupportChannelsClient
+    public let suspensionAppeals: SuspensionAppealsClient
     public let swaps: SwapsClient
     public let teamMembers: TeamMembersClient
     public let trades: TradesClient
@@ -110,14 +108,16 @@ public final class Whop: Sendable {
 
     /// Initialize the client with the specified configuration and a static bearer token.
     ///
-    /// - Parameter baseURL: The base URL to use for requests from the client. If not provided, the default base URL will be used.
+    /// - Parameter environment: The environment whose servers receive requests. Defaults to `.production`.
+    /// - Parameter baseURL: A URL that receives every request, whatever its server, in place of the environment's.
     /// - Parameter token: Bearer token for authentication. If provided, will be sent as "Bearer {token}" in Authorization header.
     /// - Parameter headers: Additional headers to send with each request.
     /// - Parameter timeout: Request timeout in seconds. Defaults to 60 seconds. Ignored if a custom `urlSession` is provided.
     /// - Parameter maxRetries: Maximum number of retries for failed requests. Defaults to 2.
     /// - Parameter urlSession: Custom `URLSession` to use for requests. If not provided, a default session will be created with the specified timeout.
     public convenience init(
-        baseURL: String,
+        environment: WhopEnvironment = .production,
+        baseURL: String? = nil,
         token: String? = nil,
         apiVersionDate: String? = nil,
         idempotencyKey: String? = nil,
@@ -134,6 +134,7 @@ public final class Whop: Sendable {
             mergedHeaders["Idempotency-Key"] = idempotencyKey
         }
         self.init(
+            environment: environment,
             baseURL: baseURL,
             headerAuth: nil,
             bearerAuth: token.map {
@@ -149,14 +150,16 @@ public final class Whop: Sendable {
 
     /// Initialize the client with the specified configuration and an async bearer token provider.
     ///
-    /// - Parameter baseURL: The base URL to use for requests from the client. If not provided, the default base URL will be used.
+    /// - Parameter environment: The environment whose servers receive requests. Defaults to `.production`.
+    /// - Parameter baseURL: A URL that receives every request, whatever its server, in place of the environment's.
     /// - Parameter token: An async function that returns the bearer token for authentication. If provided, will be sent as "Bearer {token}" in Authorization header.
     /// - Parameter headers: Additional headers to send with each request.
     /// - Parameter timeout: Request timeout in seconds. Defaults to 60 seconds. Ignored if a custom `urlSession` is provided.
     /// - Parameter maxRetries: Maximum number of retries for failed requests. Defaults to 2.
     /// - Parameter urlSession: Custom `URLSession` to use for requests. If not provided, a default session will be created with the specified timeout.
     public convenience init(
-        baseURL: String,
+        environment: WhopEnvironment = .production,
+        baseURL: String? = nil,
         token: ClientConfig.CredentialProvider? = nil,
         apiVersionDate: String? = nil,
         idempotencyKey: String? = nil,
@@ -173,6 +176,7 @@ public final class Whop: Sendable {
             mergedHeaders["Idempotency-Key"] = idempotencyKey
         }
         self.init(
+            environment: environment,
             baseURL: baseURL,
             headerAuth: nil,
             bearerAuth: token.map {
@@ -187,7 +191,8 @@ public final class Whop: Sendable {
     }
 
     init(
-        baseURL: String,
+        environment: WhopEnvironment = .production,
+        baseURL: String? = nil,
         headerAuth: ClientConfig.HeaderAuth? = nil,
         bearerAuth: ClientConfig.BearerAuth? = nil,
         basicAuth: ClientConfig.BasicAuth? = nil,
@@ -197,6 +202,7 @@ public final class Whop: Sendable {
         urlSession: Networking.URLSession? = nil
     ) {
         let config = ClientConfig(
+            environment: environment,
             baseURL: baseURL,
             headerAuth: headerAuth,
             bearerAuth: bearerAuth,
@@ -232,7 +238,6 @@ public final class Whop: Sendable {
         self.cashbackRules = CashbackRulesClient(config: config)
         self.channelMembers = ChannelMembersClient(config: config)
         self.channels = ChannelsClient(config: config)
-        self.chatChannels = ChatChannelsClient(config: config)
         self.checkoutConfigurations = CheckoutConfigurationsClient(config: config)
         self.claimLinks = ClaimLinksClient(config: config)
         self.companyTokenTransactions = CompanyTokenTransactionsClient(config: config)
@@ -245,8 +250,6 @@ public final class Whop: Sendable {
         self.deposits = DepositsClient(config: config)
         self.disputeAlerts = DisputeAlertsClient(config: config)
         self.disputes = DisputesClient(config: config)
-        self.dmChannels = DmChannelsClient(config: config)
-        self.dmMembers = DmMembersClient(config: config)
         self.domains = DomainsClient(config: config)
         self.economicIntelligence = EconomicIntelligenceClient(config: config)
         self.emailAddresses = EmailAddressesClient(config: config)
@@ -289,6 +292,7 @@ public final class Whop: Sendable {
         self.products = ProductsClient(config: config)
         self.promoCodes = PromoCodesClient(config: config)
         self.reactions = ReactionsClient(config: config)
+        self.recommendedActions = RecommendedActionsClient(config: config)
         self.refunds = RefundsClient(config: config)
         self.resolutionCenterCases = ResolutionCenterCasesClient(config: config)
         self.reviewReports = ReviewReportsClient(config: config)
@@ -298,7 +302,7 @@ public final class Whop: Sendable {
         self.shipments = ShipmentsClient(config: config)
         self.socialAccounts = SocialAccountsClient(config: config)
         self.stats = StatsClient(config: config)
-        self.supportChannels = SupportChannelsClient(config: config)
+        self.suspensionAppeals = SuspensionAppealsClient(config: config)
         self.swaps = SwapsClient(config: config)
         self.teamMembers = TeamMembersClient(config: config)
         self.trades = TradesClient(config: config)

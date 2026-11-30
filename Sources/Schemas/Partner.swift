@@ -7,10 +7,15 @@ public struct Partner: Codable, Hashable, Sendable {
     public let certificationComplete: Bool
     /// When the user joined the partner program, as an ISO 8601 timestamp. Null when they have not joined.
     public let joinedAt: Nullable<String>
+    /// How many leads the partner can hold at once. A waiting lead offer takes a slot, and so does a lead accepted in the last 30 days whose business has made $1 or less.
+    public let leadSlotLimit: Int
+    /// How many of the partner's lead slots are taken now.
+    public let leadSlotsUsed: Int
     public let payoutRates: [PartnerPayoutTier]
     /// Number of active first-tier business referrals attributed to the partner, excluding deleted businesses.
     public let referredBusinessesCount: Int
-    /// The user currently attributed as this user's primary referrer. Null when there is no active primary referral.
+    /// The user who referred this user. Deprecated: no longer populated. Always `null`.
+    /// DEPRECATED: No longer populated. Always null.
     public let referringPartner: Nullable<UserSummary>
     /// The authenticated partner's public profile.
     public let user: UserSummary
@@ -25,6 +30,8 @@ public struct Partner: Codable, Hashable, Sendable {
         accountId: Nullable<String>,
         certificationComplete: Bool,
         joinedAt: Nullable<String>,
+        leadSlotLimit: Int,
+        leadSlotsUsed: Int,
         payoutRates: [PartnerPayoutTier],
         referredBusinessesCount: Int,
         referringPartner: Nullable<UserSummary>,
@@ -36,6 +43,8 @@ public struct Partner: Codable, Hashable, Sendable {
         self.accountId = accountId
         self.certificationComplete = certificationComplete
         self.joinedAt = joinedAt
+        self.leadSlotLimit = leadSlotLimit
+        self.leadSlotsUsed = leadSlotsUsed
         self.payoutRates = payoutRates
         self.referredBusinessesCount = referredBusinessesCount
         self.referringPartner = referringPartner
@@ -50,6 +59,8 @@ public struct Partner: Codable, Hashable, Sendable {
         self.accountId = try container.decode(Nullable<String>.self, forKey: .accountId)
         self.certificationComplete = try container.decode(Bool.self, forKey: .certificationComplete)
         self.joinedAt = try container.decode(Nullable<String>.self, forKey: .joinedAt)
+        self.leadSlotLimit = try container.decode(Int.self, forKey: .leadSlotLimit)
+        self.leadSlotsUsed = try container.decode(Int.self, forKey: .leadSlotsUsed)
         self.payoutRates = try container.decode([PartnerPayoutTier].self, forKey: .payoutRates)
         self.referredBusinessesCount = try container.decode(Int.self, forKey: .referredBusinessesCount)
         self.referringPartner = try container.decode(Nullable<UserSummary>.self, forKey: .referringPartner)
@@ -65,6 +76,8 @@ public struct Partner: Codable, Hashable, Sendable {
         try container.encode(self.accountId, forKey: .accountId)
         try container.encode(self.certificationComplete, forKey: .certificationComplete)
         try container.encode(self.joinedAt, forKey: .joinedAt)
+        try container.encode(self.leadSlotLimit, forKey: .leadSlotLimit)
+        try container.encode(self.leadSlotsUsed, forKey: .leadSlotsUsed)
         try container.encode(self.payoutRates, forKey: .payoutRates)
         try container.encode(self.referredBusinessesCount, forKey: .referredBusinessesCount)
         try container.encode(self.referringPartner, forKey: .referringPartner)
@@ -78,6 +91,8 @@ public struct Partner: Codable, Hashable, Sendable {
         case accountId = "account_id"
         case certificationComplete = "certification_complete"
         case joinedAt = "joined_at"
+        case leadSlotLimit = "lead_slot_limit"
+        case leadSlotsUsed = "lead_slots_used"
         case payoutRates = "payout_rates"
         case referredBusinessesCount = "referred_businesses_count"
         case referringPartner = "referring_partner"

@@ -13,21 +13,21 @@ import WhopSDK
                     {
                       "account": {
                         "id": "biz_xxxxxxxxxxxxxx",
-                        "title": "Acme Bookkeeping"
+                        "title": "Shine Time Auto Detailing"
                       },
                       "app": {
                         "developer": {
                           "id": "biz_xxxxxxxxxxxxxx",
-                          "title": "Acme Bookkeeping"
+                          "title": "Shine Time Auto Detailing"
                         },
                         "icon": {
                           "url": "https://pub-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.r2.dev/custom-perk-icon.svg"
                         },
                         "id": "app_xxxxxxxxxxxxxx",
-                        "name": "Other App"
+                        "name": "Shine Time Alerts"
                       },
                       "created_at": "2026-01-01T12:00:00.000Z",
-                      "external_id": "acme-books",
+                      "external_id": "shine-time-austin",
                       "id": "aag_xxxxxxxxxxxxxx",
                       "metadata": {
                         "last_synced_at": "2026-01-01T12:00:00.000Z",
@@ -41,7 +41,9 @@ import WhopSDK
                     "end_cursor": "WyJjdXJzb3IiLDFd",
                     "has_next_page": false,
                     "has_previous_page": false,
-                    "start_cursor": "WyJjdXJzb3IiLDFd"
+                    "start_cursor": "WyJjdXJzb3IiLDFd",
+                    "total_count": 1,
+                    "total_count_capped": true
                   }
                 }
                 """#.utf8
@@ -57,21 +59,21 @@ import WhopSDK
                 AppInstallation(
                     account: AccountSummary(
                         id: "biz_xxxxxxxxxxxxxx",
-                        title: "Acme Bookkeeping"
+                        title: "Shine Time Auto Detailing"
                     ),
                     app: AppSummary(
                         developer: AccountSummary(
                             id: "biz_xxxxxxxxxxxxxx",
-                            title: "Acme Bookkeeping"
+                            title: "Shine Time Auto Detailing"
                         ),
                         icon: AppIcon(
                             url: "https://pub-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.r2.dev/custom-perk-icon.svg"
                         ),
                         id: "app_xxxxxxxxxxxxxx",
-                        name: "Other App"
+                        name: "Shine Time Alerts"
                     ),
                     createdAt: "2026-01-01T12:00:00.000Z",
-                    externalId: Nullable<String>.value("acme-books"),
+                    externalId: Nullable<String>.value("shine-time-austin"),
                     id: "aag_xxxxxxxxxxxxxx",
                     metadata: Nullable<[String: Nullable<String>]>.value([
                         "last_synced_at": Nullable<String>.value("2026-01-01T12:00:00.000Z"), 
@@ -85,7 +87,9 @@ import WhopSDK
                 endCursor: Nullable<String>.value("WyJjdXJzb3IiLDFd"),
                 hasNextPage: false,
                 hasPreviousPage: false,
-                startCursor: Nullable<String>.value("WyJjdXJzb3IiLDFd")
+                startCursor: Nullable<String>.value("WyJjdXJzb3IiLDFd"),
+                totalCount: Nullable<Int>.value(1),
+                totalCountCapped: true
             )
         )
         let response = try await client.appInstallations.list(requestOptions: RequestOptions(additionalHeaders: stub.headers))
@@ -154,7 +158,9 @@ import WhopSDK
                     "end_cursor": "end_cursor",
                     "has_next_page": true,
                     "has_previous_page": true,
-                    "start_cursor": "start_cursor"
+                    "start_cursor": "start_cursor",
+                    "total_count": 1,
+                    "total_count_capped": true
                   }
                 }
                 """#.utf8
@@ -222,7 +228,9 @@ import WhopSDK
                 endCursor: Nullable<String>.value("end_cursor"),
                 hasNextPage: true,
                 hasPreviousPage: true,
-                startCursor: Nullable<String>.value("start_cursor")
+                startCursor: Nullable<String>.value("start_cursor"),
+                totalCount: Nullable<Int>.value(1),
+                totalCountCapped: true
             )
         )
         let response = try await client.appInstallations.list(requestOptions: RequestOptions(additionalHeaders: stub.headers))
@@ -237,21 +245,21 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "app": {
                     "developer": {
                       "id": "biz_xxxxxxxxxxxxxx",
-                      "title": "Acme Bookkeeping"
+                      "title": "Shine Time Auto Detailing"
                     },
                     "icon": {
                       "url": "https://pub-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.r2.dev/custom-perk-icon.svg"
                     },
                     "id": "app_xxxxxxxxxxxxxx",
-                    "name": "Other App"
+                    "name": "Shine Time Alerts"
                   },
                   "created_at": "2026-01-01T12:00:00.000Z",
-                  "external_id": "acme-books",
+                  "external_id": "shine-time-austin",
                   "id": "aag_xxxxxxxxxxxxxx",
                   "metadata": {
                     "last_synced_at": "2026-01-01T12:00:00.000Z",
@@ -271,21 +279,21 @@ import WhopSDK
         let expectedResponse = AppInstallation(
             account: AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             ),
             app: AppSummary(
                 developer: AccountSummary(
                     id: "biz_xxxxxxxxxxxxxx",
-                    title: "Acme Bookkeeping"
+                    title: "Shine Time Auto Detailing"
                 ),
                 icon: AppIcon(
                     url: "https://pub-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.r2.dev/custom-perk-icon.svg"
                 ),
                 id: "app_xxxxxxxxxxxxxx",
-                name: "Other App"
+                name: "Shine Time Alerts"
             ),
             createdAt: "2026-01-01T12:00:00.000Z",
-            externalId: Nullable<String>.value("acme-books"),
+            externalId: Nullable<String>.value("shine-time-austin"),
             id: "aag_xxxxxxxxxxxxxx",
             metadata: Nullable<[String: Nullable<String>]>.value([
                 "last_synced_at": Nullable<String>.value("2026-01-01T12:00:00.000Z"), 
@@ -379,21 +387,21 @@ import WhopSDK
                 {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
-                    "title": "Acme Bookkeeping"
+                    "title": "Shine Time Auto Detailing"
                   },
                   "app": {
                     "developer": {
                       "id": "biz_xxxxxxxxxxxxxx",
-                      "title": "Acme Bookkeeping"
+                      "title": "Shine Time Auto Detailing"
                     },
                     "icon": {
                       "url": "https://pub-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.r2.dev/custom-perk-icon.svg"
                     },
                     "id": "app_xxxxxxxxxxxxxx",
-                    "name": "Other App"
+                    "name": "Shine Time Alerts"
                   },
                   "created_at": "2026-01-01T12:00:00.000Z",
-                  "external_id": "acme-books",
+                  "external_id": "shine-time-austin",
                   "id": "aag_xxxxxxxxxxxxxx",
                   "metadata": {
                     "last_synced_at": "2026-01-01T12:00:00.000Z",
@@ -413,21 +421,21 @@ import WhopSDK
         let expectedResponse = AppInstallation(
             account: AccountSummary(
                 id: "biz_xxxxxxxxxxxxxx",
-                title: "Acme Bookkeeping"
+                title: "Shine Time Auto Detailing"
             ),
             app: AppSummary(
                 developer: AccountSummary(
                     id: "biz_xxxxxxxxxxxxxx",
-                    title: "Acme Bookkeeping"
+                    title: "Shine Time Auto Detailing"
                 ),
                 icon: AppIcon(
                     url: "https://pub-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.r2.dev/custom-perk-icon.svg"
                 ),
                 id: "app_xxxxxxxxxxxxxx",
-                name: "Other App"
+                name: "Shine Time Alerts"
             ),
             createdAt: "2026-01-01T12:00:00.000Z",
-            externalId: Nullable<String>.value("acme-books"),
+            externalId: Nullable<String>.value("shine-time-austin"),
             id: "aag_xxxxxxxxxxxxxx",
             metadata: Nullable<[String: Nullable<String>]>.value([
                 "last_synced_at": Nullable<String>.value("2026-01-01T12:00:00.000Z"), 

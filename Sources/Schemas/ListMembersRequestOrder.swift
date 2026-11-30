@@ -7,4 +7,5 @@ public enum ListMembersRequestOrder: String, Codable, Hashable, CaseIterable, Se
     case lastActivityAt = "last_activity_at"
     case mostRecentActionAt = "most_recent_action_at"
     case usdTotalSpent = "usd_total_spent"
+    case needsReply = "needs_reply"
 }

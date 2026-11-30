@@ -6,7 +6,7 @@ public struct PaymentListItemProduct: Codable, Hashable, Sendable {
     public let id: String
     /// Custom key-value pairs stored on the product and included in payment and membership webhook payloads. Max 50 keys, 100 characters per key, 500 characters per string value.
     public let metadata: Nullable<[String: JSONValue]>
-    /// URL slug in the product's public link, e.g. `pickaxe-analytics` in whop.com/company/pickaxe-analytics.
+    /// URL slug in the product's public link, e.g. `ceramic-coating-package` in whop.com/company/ceramic-coating-package.
     public let route: String
     /// The display name of the product shown to customers on the product page and in search results.
     public let title: String

@@ -19,6 +19,9 @@ import WhopSDK
                     "url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
                   },
                   "generation": {
+                    "ad_video": {
+                      "ad_id": "ad_id"
+                    },
                     "duration_seconds": 5,
                     "prompt": "A 9:16 product showcase of a cordless power scrubber",
                     "reference_media": [
@@ -50,6 +53,9 @@ import WhopSDK
                 url: "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
             )),
             generation: MediaAssetGeneration(
+                adVideo: Nullable<MediaAssetsAdVideo>.value(MediaAssetsAdVideo(
+                    adId: Nullable<String>.value("ad_id")
+                )),
                 durationSeconds: Nullable<Double>.value(5),
                 prompt: "A 9:16 product showcase of a cordless power scrubber",
                 referenceMedia: [
@@ -63,10 +69,7 @@ import WhopSDK
             status: MediaAssetStatus.processing
         )
         let response = try await client.media.generate(
-            request: .init(
-                prompt: "A 9:16 product showcase of a cordless power scrubber",
-                type: .video
-            ),
+            request: .init(type: .video),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -88,6 +91,9 @@ import WhopSDK
                     "url": "url"
                   },
                   "generation": {
+                    "ad_video": {
+                      "ad_id": "ad_id"
+                    },
                     "duration_seconds": 1.1,
                     "prompt": "prompt",
                     "reference_media": [
@@ -120,6 +126,9 @@ import WhopSDK
                 url: "url"
             )),
             generation: MediaAssetGeneration(
+                adVideo: Nullable<MediaAssetsAdVideo>.value(MediaAssetsAdVideo(
+                    adId: Nullable<String>.value("ad_id")
+                )),
                 durationSeconds: Nullable<Double>.value(1.1),
                 prompt: "prompt",
                 referenceMedia: [
@@ -134,10 +143,7 @@ import WhopSDK
             status: MediaAssetStatus.processing
         )
         let response = try await client.media.generate(
-            request: .init(
-                prompt: "prompt",
-                type: .video
-            ),
+            request: .init(type: .video),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -159,6 +165,9 @@ import WhopSDK
                     "url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
                   },
                   "generation": {
+                    "ad_video": {
+                      "ad_id": "ad_id"
+                    },
                     "duration_seconds": 5,
                     "prompt": "A 9:16 product showcase of a cordless power scrubber",
                     "reference_media": [
@@ -190,6 +199,9 @@ import WhopSDK
                 url: "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
             )),
             generation: MediaAssetGeneration(
+                adVideo: Nullable<MediaAssetsAdVideo>.value(MediaAssetsAdVideo(
+                    adId: Nullable<String>.value("ad_id")
+                )),
                 durationSeconds: Nullable<Double>.value(5),
                 prompt: "A 9:16 product showcase of a cordless power scrubber",
                 referenceMedia: [
@@ -225,6 +237,9 @@ import WhopSDK
                     "url": "url"
                   },
                   "generation": {
+                    "ad_video": {
+                      "ad_id": "ad_id"
+                    },
                     "duration_seconds": 1.1,
                     "prompt": "prompt",
                     "reference_media": [
@@ -257,6 +272,9 @@ import WhopSDK
                 url: "url"
             )),
             generation: MediaAssetGeneration(
+                adVideo: Nullable<MediaAssetsAdVideo>.value(MediaAssetsAdVideo(
+                    adId: Nullable<String>.value("ad_id")
+                )),
                 durationSeconds: Nullable<Double>.value(1.1),
                 prompt: "prompt",
                 referenceMedia: [

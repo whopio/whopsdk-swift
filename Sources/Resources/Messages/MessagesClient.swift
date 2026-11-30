@@ -29,6 +29,7 @@ public final class MessagesClient: Sendable {
     /// - Parameter replyingToMessageId: Return replies to this message.
     /// - Parameter pinned: Filter by message pin state.
     /// - Parameter includeDeleted: Include redacted deletion entries for cache synchronization.
+    /// - Parameter includeReplyingToMessage: Include the full replied-to message. Nested replies are not included.
     /// - Parameter createdAfter: Return messages created strictly after this ISO 8601 timestamp.
     /// - Parameter createdBefore: Return messages created strictly before this ISO 8601 timestamp.
     /// - Parameter updatedAfter: Return messages changed at or after this ISO 8601 timestamp in ascending change order. Cannot be combined with history filters, around anchors, order, or direction.
@@ -43,7 +44,7 @@ public final class MessagesClient: Sendable {
     /// - Parameter last: Number of results to return from the end of the range.
     /// - Parameter before: Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func list(channelId: String, replyingToMessageId: String? = nil, pinned: Bool? = nil, includeDeleted: Bool? = nil, createdAfter: String? = nil, createdBefore: String? = nil, updatedAfter: String? = nil, beforeMessageId: String? = nil, afterMessageId: String? = nil, aroundMessageId: String? = nil, aroundTimestamp: String? = nil, order: ListMessagesRequestOrder? = nil, direction: ListMessagesRequestDirection? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListMessagesResponse {
+    public func list(channelId: String, replyingToMessageId: String? = nil, pinned: Bool? = nil, includeDeleted: Bool? = nil, includeReplyingToMessage: Bool? = nil, createdAfter: String? = nil, createdBefore: String? = nil, updatedAfter: String? = nil, beforeMessageId: String? = nil, afterMessageId: String? = nil, aroundMessageId: String? = nil, aroundTimestamp: String? = nil, order: ListMessagesRequestOrder? = nil, direction: ListMessagesRequestDirection? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListMessagesResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/messages",
@@ -52,6 +53,7 @@ public final class MessagesClient: Sendable {
                 "replying_to_message_id": replyingToMessageId.map { .string($0) }, 
                 "pinned": pinned.map { .bool($0) }, 
                 "include_deleted": includeDeleted.map { .bool($0) }, 
+                "include_replying_to_message": includeReplyingToMessage.map { .bool($0) }, 
                 "created_after": createdAfter.map { .string($0) }, 
                 "created_before": createdBefore.map { .string($0) }, 
                 "updated_after": updatedAfter.map { .string($0) }, 
@@ -85,7 +87,7 @@ public final class MessagesClient: Sendable {
     ///
     ///     _ = try await client.messages.create(request: .init(
     ///         channelId: "feed_xxxxxxxxxxxxxxxxxxxxxx",
-    ///         content: "New **message**"
+    ///         content: "Your **ceramic coating** is booked for Tuesday."
     ///     ))
     /// }
     ///
@@ -122,11 +124,15 @@ public final class MessagesClient: Sendable {
     /// ```
     ///
     /// - Parameter id: Existing public message ID.
+    /// - Parameter includeReplyingToMessage: Include the full replied-to message. Nested replies are not included.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func retrieve(id: String, requestOptions: RequestOptions? = nil) async throws -> ChatMessage {
+    public func retrieve(id: String, includeReplyingToMessage: Bool? = nil, requestOptions: RequestOptions? = nil) async throws -> ChatMessage {
         return try await httpClient.performRequest(
             method: .get,
             path: "/messages/\(id)",
+            queryParams: [
+                "include_replying_to_message": includeReplyingToMessage.map { .bool($0) }
+            ],
             requestOptions: requestOptions,
             responseType: ChatMessage.self
         )

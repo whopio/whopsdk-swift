@@ -6,8 +6,10 @@ public struct RetrievePayoutsResponseFailure: Codable, Hashable, Sendable {
     public let code: Nullable<String>
     /// The effective time of the reversal that put the funds back in the balance — `null` if they never left it or have not returned yet. Set only once the return is confirmed in the ledger; the ledger posting itself can land moments after this time.
     public let fundsReturnedAt: Nullable<Date>
-    /// Human-readable explanation of the failure. Callers holding `payout:destination:read` may receive text personalized to the destination; other callers get the generic catalog message.
+    /// Human-readable explanation of the failure. Callers holding `payout:destination:read` may receive text personalized to the destination. Other callers get the generic catalog message.
     public let message: Nullable<String>
+    /// What to do before a new payout can succeed. `withdraw_again` means that the payout method needs no change. `null` when the failure has no code from the error catalog, or when the account owner canceled the payout.
+    public let nextStep: Nullable<RetrievePayoutsResponseFailureNextStep>
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -15,11 +17,13 @@ public struct RetrievePayoutsResponseFailure: Codable, Hashable, Sendable {
         code: Nullable<String>,
         fundsReturnedAt: Nullable<Date>,
         message: Nullable<String>,
+        nextStep: Nullable<RetrievePayoutsResponseFailureNextStep>,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.code = code
         self.fundsReturnedAt = fundsReturnedAt
         self.message = message
+        self.nextStep = nextStep
         self.additionalProperties = additionalProperties
     }
 
@@ -28,6 +32,7 @@ public struct RetrievePayoutsResponseFailure: Codable, Hashable, Sendable {
         self.code = try container.decode(Nullable<String>.self, forKey: .code)
         self.fundsReturnedAt = try container.decode(Nullable<Date>.self, forKey: .fundsReturnedAt)
         self.message = try container.decode(Nullable<String>.self, forKey: .message)
+        self.nextStep = try container.decode(Nullable<RetrievePayoutsResponseFailureNextStep>.self, forKey: .nextStep)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -37,6 +42,7 @@ public struct RetrievePayoutsResponseFailure: Codable, Hashable, Sendable {
         try container.encode(self.code, forKey: .code)
         try container.encode(self.fundsReturnedAt, forKey: .fundsReturnedAt)
         try container.encode(self.message, forKey: .message)
+        try container.encode(self.nextStep, forKey: .nextStep)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -44,5 +50,6 @@ public struct RetrievePayoutsResponseFailure: Codable, Hashable, Sendable {
         case code
         case fundsReturnedAt = "funds_returned_at"
         case message
+        case nextStep = "next_step"
     }
 }

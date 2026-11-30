@@ -10,8 +10,14 @@ extension Requests {
         public let adsSchedulingTimezone: String?
         /// Connects or disconnects the Triple Whale integration, or changes the shop it reports to. Requires the `ad_campaign:create` scope on your API key. Connecting requires a `shop_domain` to report spend against.
         public let adsTripleWhaleIntegration: UpdatePreferencesRequestAdsTripleWhaleIntegration?
+        /// The account's affiliate program. Only the fields you send change, and fields left out keep their current values. To clear a field, set it to `null`. To turn affiliates on or off, set `global_affiliate_status` and `member_affiliate_status` on each product with `PATCH /products/{id}`. Requires the `affiliate:update` scope on your API key.
+        public let affiliateProgram: UpdatePreferencesRequestAffiliateProgram?
+        /// Who pays Apple's 30% fee on one-time purchases made in the Whop iOS app. Set it to `company` to sell at the product's own price and pay the fee from the sale. Set it to `buyer` to add about 43% to the iOS price, so the buyer pays the fee. Requires the `company:update` scope on your API key.
+        public let appleIapFeePayer: UpdatePreferencesRequestAppleIapFeePayer?
         /// Whether Whop emails members when their membership is canceled or terminated. Set it to `false` to stop these emails while keeping the account's other customer emails. Requires the `company:update` scope on your API key.
         public let cancellationEmails: Bool?
+        /// The card surcharge a point of sale adds to credit card payments, replaced as a whole. You can always turn it off. You can turn it on only when `card_surcharge.maximum_percentage` is not null. Requires the `company:update` scope on your API key.
+        public let cardSurcharge: UpdatePreferencesRequestCardSurcharge?
         /// Whether incoming funds are automatically moved to the account's cards balance. Requires a cards balance on the account and the `payout:account:update` scope on your API key.
         public let cardsAutoTopUp: Bool?
         /// Whether Whop Card notifications reach this account's team. Set it to `false` to stop every card email and push notification for the account — application status, verification and action-required alerts, card-ready alerts, declines, large charges, and cashback summaries. Cardholder onboarding invitations still send, because they carry the only link an invited cardholder can onboard with. Requesting a card is rejected while notifications are off, since the request reaches nobody. Cards on personal accounts are unaffected. Requires a cards balance on the account and the `payout:account:update` scope on your API key.
@@ -28,8 +34,12 @@ extension Requests {
         public let economicIntelligenceDurationKey: UpdatePreferencesRequestEconomicIntelligenceDurationKey?
         /// Whether Whop emails members when a renewal payment fails or needs them to verify it. Set it to `false` to stop these emails while keeping the account's other customer emails. Subscriptions billed by invoice still get their invoice emails. Requires the `company:update` scope on your API key.
         public let failedPaymentEmails: Bool?
-        /// Replaces the account's own cancel reasons, shown to members in this order when they cancel. Pass an option's `id` to keep it, for example when renaming it; options without an `id` are added, and options left out are removed. Pass an empty array to go back to Whop's default reasons. Members who already picked an option keep the label they saw. Requires the `company:manage_checkout` scope on your API key.
+        /// Replaces the account's own cancel reasons, shown to members in this order when they cancel. Pass an option's `id` to keep it, for example when renaming it. Options without an `id` are added, and options left out are removed. Pass an empty array to go back to Whop's default reasons. Members who already picked an option keep the label they saw. Requires the `company:manage_checkout` scope on your API key.
         public let feedbackOptions: [UpdatePreferencesRequestFeedbackOptionsItem]?
+        /// Set it to `account` to make the account the merchant of record. Only some business categories can switch. A subaccount can also switch when Whop has approved its platform. Its business category must not be prohibited. The business must be verified. The switch cannot be undone. The response shows `pending` until approval. Checkout takes no payments until then. After the switch, the account accepts only card, Apple Pay, Google Pay and crypto payments. PayPal, buy now pay later and local payment methods stop. Requires the `payout:account:update` scope on your API key.
+        public let merchantOfRecord: UpdatePreferencesRequestMerchantOfRecord?
+        /// Whether this account's active payment rules apply to future off-session charges, including renewals. Off by default. Requires the payment:manage scope on your API key.
+        public let offSessionPaymentRules: Bool?
         /// Settle every new sale into this currency, regardless of the plan's currency or what the buyer paid in; sales converted this way carry an additional 0.5% FX fee. Pass `null` to go back to settling each sale in its plan's currency. Changing it never converts money already in your balances, and it can change at most once a day (see `preferred_settlement_currency_changeable_at`). Requires the `payout:account:update` scope on your API key.
         public let preferredSettlementCurrency: Nullable<UpdatePreferencesRequestPreferredSettlementCurrency>?
         /// Whether Whop emails members the day before their membership renews or their free trial converts. Set it to `false` to stop that reminder. Members still get the reminders card networks require. Requires the `company:update` scope on your API key.
@@ -50,7 +60,10 @@ extension Requests {
             adsReportingCurrency: String? = nil,
             adsSchedulingTimezone: String? = nil,
             adsTripleWhaleIntegration: UpdatePreferencesRequestAdsTripleWhaleIntegration? = nil,
+            affiliateProgram: UpdatePreferencesRequestAffiliateProgram? = nil,
+            appleIapFeePayer: UpdatePreferencesRequestAppleIapFeePayer? = nil,
             cancellationEmails: Bool? = nil,
+            cardSurcharge: UpdatePreferencesRequestCardSurcharge? = nil,
             cardsAutoTopUp: Bool? = nil,
             cardsNotifications: Bool? = nil,
             coversSubaccountNegativeBalances: Bool? = nil,
@@ -60,6 +73,8 @@ extension Requests {
             economicIntelligenceDurationKey: UpdatePreferencesRequestEconomicIntelligenceDurationKey? = nil,
             failedPaymentEmails: Bool? = nil,
             feedbackOptions: [UpdatePreferencesRequestFeedbackOptionsItem]? = nil,
+            merchantOfRecord: UpdatePreferencesRequestMerchantOfRecord? = nil,
+            offSessionPaymentRules: Bool? = nil,
             preferredSettlementCurrency: Nullable<UpdatePreferencesRequestPreferredSettlementCurrency>? = nil,
             renewalReminderEmails: Bool? = nil,
             reviewRequestEmails: Bool? = nil,
@@ -72,7 +87,10 @@ extension Requests {
             self.adsReportingCurrency = adsReportingCurrency
             self.adsSchedulingTimezone = adsSchedulingTimezone
             self.adsTripleWhaleIntegration = adsTripleWhaleIntegration
+            self.affiliateProgram = affiliateProgram
+            self.appleIapFeePayer = appleIapFeePayer
             self.cancellationEmails = cancellationEmails
+            self.cardSurcharge = cardSurcharge
             self.cardsAutoTopUp = cardsAutoTopUp
             self.cardsNotifications = cardsNotifications
             self.coversSubaccountNegativeBalances = coversSubaccountNegativeBalances
@@ -82,6 +100,8 @@ extension Requests {
             self.economicIntelligenceDurationKey = economicIntelligenceDurationKey
             self.failedPaymentEmails = failedPaymentEmails
             self.feedbackOptions = feedbackOptions
+            self.merchantOfRecord = merchantOfRecord
+            self.offSessionPaymentRules = offSessionPaymentRules
             self.preferredSettlementCurrency = preferredSettlementCurrency
             self.renewalReminderEmails = renewalReminderEmails
             self.reviewRequestEmails = reviewRequestEmails
@@ -97,7 +117,10 @@ extension Requests {
             self.adsReportingCurrency = try container.decodeIfPresent(String.self, forKey: .adsReportingCurrency)
             self.adsSchedulingTimezone = try container.decodeIfPresent(String.self, forKey: .adsSchedulingTimezone)
             self.adsTripleWhaleIntegration = try container.decodeIfPresent(UpdatePreferencesRequestAdsTripleWhaleIntegration.self, forKey: .adsTripleWhaleIntegration)
+            self.affiliateProgram = try container.decodeIfPresent(UpdatePreferencesRequestAffiliateProgram.self, forKey: .affiliateProgram)
+            self.appleIapFeePayer = try container.decodeIfPresent(UpdatePreferencesRequestAppleIapFeePayer.self, forKey: .appleIapFeePayer)
             self.cancellationEmails = try container.decodeIfPresent(Bool.self, forKey: .cancellationEmails)
+            self.cardSurcharge = try container.decodeIfPresent(UpdatePreferencesRequestCardSurcharge.self, forKey: .cardSurcharge)
             self.cardsAutoTopUp = try container.decodeIfPresent(Bool.self, forKey: .cardsAutoTopUp)
             self.cardsNotifications = try container.decodeIfPresent(Bool.self, forKey: .cardsNotifications)
             self.coversSubaccountNegativeBalances = try container.decodeIfPresent(Bool.self, forKey: .coversSubaccountNegativeBalances)
@@ -107,6 +130,8 @@ extension Requests {
             self.economicIntelligenceDurationKey = try container.decodeIfPresent(UpdatePreferencesRequestEconomicIntelligenceDurationKey.self, forKey: .economicIntelligenceDurationKey)
             self.failedPaymentEmails = try container.decodeIfPresent(Bool.self, forKey: .failedPaymentEmails)
             self.feedbackOptions = try container.decodeIfPresent([UpdatePreferencesRequestFeedbackOptionsItem].self, forKey: .feedbackOptions)
+            self.merchantOfRecord = try container.decodeIfPresent(UpdatePreferencesRequestMerchantOfRecord.self, forKey: .merchantOfRecord)
+            self.offSessionPaymentRules = try container.decodeIfPresent(Bool.self, forKey: .offSessionPaymentRules)
             self.preferredSettlementCurrency = try container.decodeNullableIfPresent(UpdatePreferencesRequestPreferredSettlementCurrency.self, forKey: .preferredSettlementCurrency)
             self.renewalReminderEmails = try container.decodeIfPresent(Bool.self, forKey: .renewalReminderEmails)
             self.reviewRequestEmails = try container.decodeIfPresent(Bool.self, forKey: .reviewRequestEmails)
@@ -123,7 +148,10 @@ extension Requests {
             try container.encodeIfPresent(self.adsReportingCurrency, forKey: .adsReportingCurrency)
             try container.encodeIfPresent(self.adsSchedulingTimezone, forKey: .adsSchedulingTimezone)
             try container.encodeIfPresent(self.adsTripleWhaleIntegration, forKey: .adsTripleWhaleIntegration)
+            try container.encodeIfPresent(self.affiliateProgram, forKey: .affiliateProgram)
+            try container.encodeIfPresent(self.appleIapFeePayer, forKey: .appleIapFeePayer)
             try container.encodeIfPresent(self.cancellationEmails, forKey: .cancellationEmails)
+            try container.encodeIfPresent(self.cardSurcharge, forKey: .cardSurcharge)
             try container.encodeIfPresent(self.cardsAutoTopUp, forKey: .cardsAutoTopUp)
             try container.encodeIfPresent(self.cardsNotifications, forKey: .cardsNotifications)
             try container.encodeIfPresent(self.coversSubaccountNegativeBalances, forKey: .coversSubaccountNegativeBalances)
@@ -133,6 +161,8 @@ extension Requests {
             try container.encodeIfPresent(self.economicIntelligenceDurationKey, forKey: .economicIntelligenceDurationKey)
             try container.encodeIfPresent(self.failedPaymentEmails, forKey: .failedPaymentEmails)
             try container.encodeIfPresent(self.feedbackOptions, forKey: .feedbackOptions)
+            try container.encodeIfPresent(self.merchantOfRecord, forKey: .merchantOfRecord)
+            try container.encodeIfPresent(self.offSessionPaymentRules, forKey: .offSessionPaymentRules)
             try container.encodeNullableIfPresent(self.preferredSettlementCurrency, forKey: .preferredSettlementCurrency)
             try container.encodeIfPresent(self.renewalReminderEmails, forKey: .renewalReminderEmails)
             try container.encodeIfPresent(self.reviewRequestEmails, forKey: .reviewRequestEmails)
@@ -147,7 +177,10 @@ extension Requests {
             case adsReportingCurrency = "ads_reporting_currency"
             case adsSchedulingTimezone = "ads_scheduling_timezone"
             case adsTripleWhaleIntegration = "ads_triple_whale_integration"
+            case affiliateProgram = "affiliate_program"
+            case appleIapFeePayer = "apple_iap_fee_payer"
             case cancellationEmails = "cancellation_emails"
+            case cardSurcharge = "card_surcharge"
             case cardsAutoTopUp = "cards_auto_top_up"
             case cardsNotifications = "cards_notifications"
             case coversSubaccountNegativeBalances = "covers_subaccount_negative_balances"
@@ -157,6 +190,8 @@ extension Requests {
             case economicIntelligenceDurationKey = "economic_intelligence_duration_key"
             case failedPaymentEmails = "failed_payment_emails"
             case feedbackOptions = "feedback_options"
+            case merchantOfRecord = "merchant_of_record"
+            case offSessionPaymentRules = "off_session_payment_rules"
             case preferredSettlementCurrency = "preferred_settlement_currency"
             case renewalReminderEmails = "renewal_reminder_emails"
             case reviewRequestEmails = "review_request_emails"

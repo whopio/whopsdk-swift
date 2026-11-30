@@ -5,9 +5,12 @@ public struct ResolutionCenterCase: Codable, Hashable, Sendable {
     public let account: Nullable<AccountSummary>
     /// The amount in question, in whole units of `currency`.
     public let amount: Double
+    public let answers: [ResolutionCenterCaseAnswer]
     public let availableActions: [ResolutionCenterCaseAvailableActionsItem]
     /// The customer who opened the case.
     public let buyer: ResolutionBuyer
+    /// When the case closed, as an ISO 8601 timestamp. `null` while the case is open, and on older closed cases that predate this being recorded.
+    public let closedAt: Nullable<String>
     /// When the case was opened, as an ISO 8601 timestamp.
     public let createdAt: String
     /// Three-letter ISO currency code of the amount.
@@ -43,8 +46,10 @@ public struct ResolutionCenterCase: Codable, Hashable, Sendable {
     public init(
         account: Nullable<AccountSummary>,
         amount: Double,
+        answers: [ResolutionCenterCaseAnswer],
         availableActions: [ResolutionCenterCaseAvailableActionsItem],
         buyer: ResolutionBuyer,
+        closedAt: Nullable<String>,
         createdAt: String,
         currency: Nullable<String>,
         customerAppealed: Bool,
@@ -64,8 +69,10 @@ public struct ResolutionCenterCase: Codable, Hashable, Sendable {
     ) {
         self.account = account
         self.amount = amount
+        self.answers = answers
         self.availableActions = availableActions
         self.buyer = buyer
+        self.closedAt = closedAt
         self.createdAt = createdAt
         self.currency = currency
         self.customerAppealed = customerAppealed
@@ -88,8 +95,10 @@ public struct ResolutionCenterCase: Codable, Hashable, Sendable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.account = try container.decode(Nullable<AccountSummary>.self, forKey: .account)
         self.amount = try container.decode(Double.self, forKey: .amount)
+        self.answers = try container.decode([ResolutionCenterCaseAnswer].self, forKey: .answers)
         self.availableActions = try container.decode([ResolutionCenterCaseAvailableActionsItem].self, forKey: .availableActions)
         self.buyer = try container.decode(ResolutionBuyer.self, forKey: .buyer)
+        self.closedAt = try container.decode(Nullable<String>.self, forKey: .closedAt)
         self.createdAt = try container.decode(String.self, forKey: .createdAt)
         self.currency = try container.decode(Nullable<String>.self, forKey: .currency)
         self.customerAppealed = try container.decode(Bool.self, forKey: .customerAppealed)
@@ -113,8 +122,10 @@ public struct ResolutionCenterCase: Codable, Hashable, Sendable {
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.account, forKey: .account)
         try container.encode(self.amount, forKey: .amount)
+        try container.encode(self.answers, forKey: .answers)
         try container.encode(self.availableActions, forKey: .availableActions)
         try container.encode(self.buyer, forKey: .buyer)
+        try container.encode(self.closedAt, forKey: .closedAt)
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.currency, forKey: .currency)
         try container.encode(self.customerAppealed, forKey: .customerAppealed)
@@ -136,8 +147,10 @@ public struct ResolutionCenterCase: Codable, Hashable, Sendable {
     enum CodingKeys: String, CodingKey, CaseIterable {
         case account
         case amount
+        case answers
         case availableActions = "available_actions"
         case buyer
+        case closedAt = "closed_at"
         case createdAt = "created_at"
         case currency
         case customerAppealed = "customer_appealed"

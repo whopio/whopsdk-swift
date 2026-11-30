@@ -13,4 +13,5 @@ public enum ListSocialAccountsRequestPlatform: String, Codable, Hashable, CaseIt
     case klaviyo
     case quickbooks
     case aimerce
+    case stripe
 }

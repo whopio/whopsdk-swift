@@ -34,7 +34,7 @@ public struct Domain: Codable, Hashable, Sendable {
     public let status: Nullable<DomainStatus>
     /// A subdomain of a domain this account bought through Whop, whose DNS Whop runs. Whop removes it when the account no longer holds the root domain. `null` for other domains or when not visible to you.
     public let subdomain: Nullable<DomainSubdomain>
-    /// Moving the domain to another Whop account. `null` when not turned on or not visible to you.
+    /// Moving the domain out of this account, to another Whop account or another registrar. `null` when not turned on or not visible to you.
     public let transfer: Nullable<DomainTransfer>
     /// When the domain was last updated, as an ISO 8601 timestamp.
     public let updatedAt: Nullable<String>

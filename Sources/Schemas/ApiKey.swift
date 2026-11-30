@@ -13,6 +13,8 @@ public struct ApiKey: Codable, Hashable, Sendable {
     public let ipAllowlist: Nullable<[String]>
     /// Whether this is the resource's default API key. Default keys cannot be updated or deleted, only rotated.
     public let isDefaultForResource: Bool
+    /// When the API key last authenticated a request, as an ISO 8601 timestamp. Recorded at most once an hour, so it can trail the latest request by up to an hour. `null` means the key has not been used since this field was introduced.
+    public let lastUsedAt: Nullable<String>
     /// Human-readable name identifying the API key, or `null` when none was set.
     public let name: Nullable<String>
     /// Masked version of the secret key, so the key can be recognized without revealing the full secret.
@@ -34,6 +36,7 @@ public struct ApiKey: Codable, Hashable, Sendable {
         id: String,
         ipAllowlist: Nullable<[String]>,
         isDefaultForResource: Bool,
+        lastUsedAt: Nullable<String>,
         name: Nullable<String>,
         obfuscatedSecretKey: String,
         secretKey: String? = nil,
@@ -48,6 +51,7 @@ public struct ApiKey: Codable, Hashable, Sendable {
         self.id = id
         self.ipAllowlist = ipAllowlist
         self.isDefaultForResource = isDefaultForResource
+        self.lastUsedAt = lastUsedAt
         self.name = name
         self.obfuscatedSecretKey = obfuscatedSecretKey
         self.secretKey = secretKey
@@ -65,6 +69,7 @@ public struct ApiKey: Codable, Hashable, Sendable {
         self.id = try container.decode(String.self, forKey: .id)
         self.ipAllowlist = try container.decode(Nullable<[String]>.self, forKey: .ipAllowlist)
         self.isDefaultForResource = try container.decode(Bool.self, forKey: .isDefaultForResource)
+        self.lastUsedAt = try container.decode(Nullable<String>.self, forKey: .lastUsedAt)
         self.name = try container.decode(Nullable<String>.self, forKey: .name)
         self.obfuscatedSecretKey = try container.decode(String.self, forKey: .obfuscatedSecretKey)
         self.secretKey = try container.decodeIfPresent(String.self, forKey: .secretKey)
@@ -83,6 +88,7 @@ public struct ApiKey: Codable, Hashable, Sendable {
         try container.encode(self.id, forKey: .id)
         try container.encode(self.ipAllowlist, forKey: .ipAllowlist)
         try container.encode(self.isDefaultForResource, forKey: .isDefaultForResource)
+        try container.encode(self.lastUsedAt, forKey: .lastUsedAt)
         try container.encode(self.name, forKey: .name)
         try container.encode(self.obfuscatedSecretKey, forKey: .obfuscatedSecretKey)
         try container.encodeIfPresent(self.secretKey, forKey: .secretKey)
@@ -99,6 +105,7 @@ public struct ApiKey: Codable, Hashable, Sendable {
         case id
         case ipAllowlist = "ip_allowlist"
         case isDefaultForResource = "is_default_for_resource"
+        case lastUsedAt = "last_used_at"
         case name
         case obfuscatedSecretKey = "obfuscated_secret_key"
         case secretKey = "secret_key"

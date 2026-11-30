@@ -15,6 +15,8 @@ public struct CreateVerificationsResponseOwnersItem: Codable, Hashable, Sendable
     public let requiredDocuments: [CreateVerificationsResponseOwnersItemRequiredDocumentsItem]
     /// What the person is to the business.
     public let roles: [CreateVerificationsResponseOwnersItemRolesItem]
+    /// Hosted verification session URL for the owner to complete their own identity checks. Expires 7 days after creation. `null` unless the business review waits on this owner to start or finish a hosted session.
+    public let sessionUrl: Nullable<String>
     /// Where the owner's own verification stands, in the same states as `status`. `action_required` when their documents need sending again.
     public let status: CreateVerificationsResponseOwnersItemStatus
     /// Additional properties that are not explicitly defined in the schema
@@ -29,6 +31,7 @@ public struct CreateVerificationsResponseOwnersItem: Codable, Hashable, Sendable
         rejectedChecks: [CreateVerificationsResponseOwnersItemRejectedChecksItem],
         requiredDocuments: [CreateVerificationsResponseOwnersItemRequiredDocumentsItem],
         roles: [CreateVerificationsResponseOwnersItemRolesItem],
+        sessionUrl: Nullable<String>,
         status: CreateVerificationsResponseOwnersItemStatus,
         additionalProperties: [String: JSONValue] = .init()
     ) {
@@ -40,6 +43,7 @@ public struct CreateVerificationsResponseOwnersItem: Codable, Hashable, Sendable
         self.rejectedChecks = rejectedChecks
         self.requiredDocuments = requiredDocuments
         self.roles = roles
+        self.sessionUrl = sessionUrl
         self.status = status
         self.additionalProperties = additionalProperties
     }
@@ -54,6 +58,7 @@ public struct CreateVerificationsResponseOwnersItem: Codable, Hashable, Sendable
         self.rejectedChecks = try container.decode([CreateVerificationsResponseOwnersItemRejectedChecksItem].self, forKey: .rejectedChecks)
         self.requiredDocuments = try container.decode([CreateVerificationsResponseOwnersItemRequiredDocumentsItem].self, forKey: .requiredDocuments)
         self.roles = try container.decode([CreateVerificationsResponseOwnersItemRolesItem].self, forKey: .roles)
+        self.sessionUrl = try container.decode(Nullable<String>.self, forKey: .sessionUrl)
         self.status = try container.decode(CreateVerificationsResponseOwnersItemStatus.self, forKey: .status)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
@@ -69,6 +74,7 @@ public struct CreateVerificationsResponseOwnersItem: Codable, Hashable, Sendable
         try container.encode(self.rejectedChecks, forKey: .rejectedChecks)
         try container.encode(self.requiredDocuments, forKey: .requiredDocuments)
         try container.encode(self.roles, forKey: .roles)
+        try container.encode(self.sessionUrl, forKey: .sessionUrl)
         try container.encode(self.status, forKey: .status)
     }
 
@@ -82,6 +88,7 @@ public struct CreateVerificationsResponseOwnersItem: Codable, Hashable, Sendable
         case rejectedChecks = "rejected_checks"
         case requiredDocuments = "required_documents"
         case roles
+        case sessionUrl = "session_url"
         case status
     }
 }

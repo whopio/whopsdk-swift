@@ -2,17 +2,17 @@ import Foundation
 
 extension Requests {
     public struct UpdateAdCampaignsRequest: Codable, Hashable, Sendable {
-        /// The campaign budget in USD, which is what it is stored and billed in. Interpreted as daily or lifetime per the campaign's budget type, including a budget_type sent in the same request.
+        /// The campaign budget in USD, which is what it is stored and billed in. Spent per day, or over the campaign's full run when its `budget_type` is `lifetime`.
         public let budgetAmount: Double?
         /// The campaign budget stated in the account's ads reporting currency (`budget_currency` on the response) instead of USD. Converted to USD at the current exchange rate and stored as budget_amount; an amount equal to the current budget_amount_local keeps the stored USD budget as is. Provide this or budget_amount, not both.
         public let budgetAmountLocal: Double?
         /// Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). Only changeable before the campaign launches; switching to `ad_campaign` requires budget_amount in the same request, and switching to `ad_group` clears the campaign budget.
         public let budgetOptimization: UpdateAdCampaignsRequestBudgetOptimization?
-        /// Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`). Only changeable while the campaign is a draft; send budget_amount in the same request so the amount lands on the new type.
+        /// Deprecated: lifetime budgets have ended. A draft campaign with a lifetime budget can switch to `daily`. Send `budget_amount` in the same request. A switch to `lifetime` returns a `400`.
         public let budgetType: UpdateAdCampaignsRequestBudgetType?
         /// Accepted only when it matches the campaign's current type, so a read can be sent back unchanged. The type is fixed at creation.
         public let campaignType: UpdateAdCampaignsRequestCampaignType?
-        /// The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. Ad groups set cost and bid caps with their own `desired_cost_per_result`. `null` clears it.
+        /// The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` clears it.
         public let desiredCostPerResult: Nullable<Double>?
         /// When the campaign stops delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget.
         public let endsAt: String?

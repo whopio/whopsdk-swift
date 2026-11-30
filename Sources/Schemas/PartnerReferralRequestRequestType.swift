@@ -5,4 +5,5 @@ public enum PartnerReferralRequestRequestType: String, Codable, Hashable, CaseIt
     case manual
     case ownershipTransfer = "ownership_transfer"
     case link
+    case lead
 }

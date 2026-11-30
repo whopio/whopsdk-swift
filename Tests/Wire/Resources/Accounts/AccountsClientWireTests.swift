@@ -26,6 +26,7 @@ import WhopSDK
                                 "date": "2026-01-01"
                               }
                             ],
+                            "perps": "0",
                             "reserve": "0"
                           },
                           "icon_url": "https://assets.whop.com/tokens/usdt.png",
@@ -45,7 +46,7 @@ import WhopSDK
                         "state": "TX"
                       },
                       "business_name": "Shine Time Auto Detailing, LLC",
-                      "business_type": "software",
+                      "business_type": "services",
                       "can_transfer_pending_balance_to_children": false,
                       "cancellation_policy": {
                         "blurhash": null,
@@ -64,6 +65,7 @@ import WhopSDK
                           }
                         ],
                         "object": "file",
+                        "optimized_url": null,
                         "removed_by_moderation": false,
                         "size": 9670,
                         "upload_headers": {
@@ -91,6 +93,7 @@ import WhopSDK
                         "transfer": "active"
                       },
                       "cards": {
+                        "decline_reason": null,
                         "kind": null,
                         "status": "approved"
                       },
@@ -145,6 +148,7 @@ import WhopSDK
                           }
                         ],
                         "object": "file",
+                        "optimized_url": null,
                         "removed_by_moderation": false,
                         "size": 9670,
                         "upload_headers": {
@@ -167,65 +171,23 @@ import WhopSDK
                         "hide_member_count"
                       ],
                       "id": "biz_xxxxxxxxxxxxxx",
-                      "industry_type": "trading",
+                      "industry_type": "car_detailing",
                       "invoice_prefix": "INV",
                       "level": {
                         "account_level": 0,
-                        "applied_level": 1,
-                        "boosted": true,
-                        "levels": [
-                          {
-                            "level": 0,
-                            "minimum_spend": {
-                              "amount": "-1234.56",
-                              "currency": "usd",
-                              "decimals": 2,
-                              "display_decimals": 2
-                            },
-                            "processing_rate_percentage": 2.7,
-                            "regional_rates": [
-                              {
-                                "processing_rate_percentage": 1.7,
-                                "region": "us_and_canada"
-                              }
-                            ]
-                          }
-                        ],
-                        "monthly_ads_spend": {
-                          "amount": "-1234.56",
-                          "currency": "usd",
-                          "decimals": 2,
-                          "display_decimals": 2
-                        },
-                        "monthly_card_spend": {
-                          "amount": "-1234.56",
-                          "currency": "usd",
-                          "decimals": 2,
-                          "display_decimals": 2
-                        },
-                        "monthly_qualifying_spend": {
-                          "amount": "-1234.56",
-                          "currency": "usd",
-                          "decimals": 2,
-                          "display_decimals": 2
-                        },
-                        "monthly_trading_volume": {
-                          "amount": "-1234.56",
-                          "currency": "usd",
-                          "decimals": 2,
-                          "display_decimals": 2
-                        },
-                        "points": 41000,
+                        "current": 0,
+                        "points": 0,
                         "points_by_source": {
+                          "actions": 0,
                           "ads": 0,
-                          "cards": 40000,
+                          "cards": 0,
                           "partners": 0,
-                          "trading": 1000
+                          "trading": 0
                         },
-                        "points_to_next": 59000,
                         "resets_at": "2026-01-01T12:00:00.000Z"
                       },
                       "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                      "merchant_of_record": "whop",
                       "metadata": {
                         "external_id": "connected_account_123"
                       },
@@ -236,6 +198,11 @@ import WhopSDK
                       "other_business_description": "other_business_description",
                       "other_industry_description": "other_industry_description",
                       "owner": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "user_xxxxxxxxxxxxxx",
                         "name": "Dana Whitfield",
                         "profile_picture": {
@@ -260,6 +227,11 @@ import WhopSDK
                         "title": "Shine Time Holdings"
                       },
                       "partner": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "email": null,
                         "id": "id",
                         "name": null,
@@ -268,7 +240,7 @@ import WhopSDK
                         },
                         "referring_account": {
                           "id": "biz_xxxxxxxxxxxxxx",
-                          "title": "Acme Bookkeeping"
+                          "title": "Shine Time Auto Detailing"
                         },
                         "username": "username",
                         "whop_partner_verified_at": null
@@ -294,9 +266,10 @@ import WhopSDK
                           "percentage": 15
                         },
                         "resolution_center_auto_refund": {
-                          "card_threshold_usd": 50,
+                          "card_threshold_usd": 49.99,
                           "financing_threshold_usd": 25,
                           "locked": false,
+                          "message": "We refunded your payment. Sorry it didn't work out.",
                           "paypal_threshold_usd": 40
                         },
                         "restricted_payment_methods": [
@@ -343,6 +316,7 @@ import WhopSDK
                           }
                         ],
                         "object": "file",
+                        "optimized_url": null,
                         "removed_by_moderation": false,
                         "size": 9670,
                         "upload_headers": {
@@ -357,8 +331,8 @@ import WhopSDK
                       },
                       "product_tax_code": {
                         "id": "ptc_xxxxxxxxxxxxxx",
-                        "name": "General - Digital Goods",
-                        "product_type": "digital"
+                        "name": "Services",
+                        "product_type": "services"
                       },
                       "recommended_actions": [
                         {
@@ -408,6 +382,7 @@ import WhopSDK
                           }
                         ],
                         "object": "file",
+                        "optimized_url": null,
                         "removed_by_moderation": false,
                         "size": 9670,
                         "upload_headers": {
@@ -445,7 +420,7 @@ import WhopSDK
                           "status": "in_progress"
                         }
                       ],
-                      "route": "biz_xxxxxxxxxxxxxx",
+                      "route": "jordan",
                       "send_customer_emails": false,
                       "shipping_policy": {
                         "blurhash": null,
@@ -464,6 +439,7 @@ import WhopSDK
                           }
                         ],
                         "object": "file",
+                        "optimized_url": null,
                         "removed_by_moderation": false,
                         "size": 9670,
                         "upload_headers": {
@@ -487,6 +463,7 @@ import WhopSDK
                           "website": "x"
                         }
                       ],
+                      "statement_descriptor": "BUSINESS",
                       "status": "active",
                       "status_reason": "Suspended - Fraudulent activity",
                       "store_page_config": {
@@ -497,7 +474,7 @@ import WhopSDK
                       },
                       "target_audience": "Owners of new and enthusiast vehicles in Austin, TX",
                       "tax_collection_enabled_states": [
-                        "TX"
+                        "AL"
                       ],
                       "tax_identifiers": [
                         {
@@ -525,6 +502,7 @@ import WhopSDK
                           }
                         ],
                         "object": "file",
+                        "optimized_url": null,
                         "removed_by_moderation": false,
                         "size": 9670,
                         "upload_headers": {
@@ -732,6 +710,7 @@ import WhopSDK
                                         date: "2026-01-01"
                                     )
                                 ],
+                                perps: "0",
                                 reserve: "0"
                             ),
                             iconUrl: Nullable<String>.value("https://assets.whop.com/tokens/usdt.png"),
@@ -751,7 +730,7 @@ import WhopSDK
                         "state": JSONValue.string("TX")
                     ]),
                     businessName: Nullable<String>.value("Shine Time Auto Detailing, LLC"),
-                    businessType: Nullable<String>.value("software"),
+                    businessType: Nullable<String>.value("services"),
                     canTransferPendingBalanceToChildren: false,
                     cancellationPolicy: Nullable<File>.value(File(
                         blurhash: .null,
@@ -770,6 +749,7 @@ import WhopSDK
                             )
                         ])),
                         object: "file",
+                        optimizedUrl: .null,
                         removedByModeration: false,
                         size: Nullable<Int>.value(9670),
                         uploadHeaders: Optional([
@@ -797,6 +777,7 @@ import WhopSDK
                         transfer: AccountCapabilitiesTransfer.active
                     )),
                     cards: Nullable<AccountCards>.value(AccountCards(
+                        declineReason: .null,
                         kind: .null,
                         status: AccountCardsStatus.approved
                     )),
@@ -851,6 +832,7 @@ import WhopSDK
                             )
                         ])),
                         object: "file",
+                        optimizedUrl: .null,
                         removedByModeration: false,
                         size: Nullable<Int>.value(9670),
                         uploadHeaders: Optional([
@@ -873,65 +855,23 @@ import WhopSDK
                         AccountHomePreferencesItem.hideMemberCount
                     ],
                     id: "biz_xxxxxxxxxxxxxx",
-                    industryType: Nullable<String>.value("trading"),
+                    industryType: Nullable<String>.value("car_detailing"),
                     invoicePrefix: Nullable<String>.value("INV"),
                     level: Nullable<AccountLevel>.value(AccountLevel(
                         accountLevel: 0,
-                        appliedLevel: 1,
-                        boosted: true,
-                        levels: [
-                            AccountProcessingOfferLevel(
-                                level: 0,
-                                minimumSpend: Money(
-                                    amount: "-1234.56",
-                                    currency: "usd",
-                                    decimals: 2,
-                                    displayDecimals: 2
-                                ),
-                                processingRatePercentage: 2.7,
-                                regionalRates: [
-                                    AccountProcessingOfferRegionalRate(
-                                        processingRatePercentage: 1.7,
-                                        region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                                    )
-                                ]
-                            )
-                        ],
-                        monthlyAdsSpend: Money(
-                            amount: "-1234.56",
-                            currency: "usd",
-                            decimals: 2,
-                            displayDecimals: 2
-                        ),
-                        monthlyCardSpend: Money(
-                            amount: "-1234.56",
-                            currency: "usd",
-                            decimals: 2,
-                            displayDecimals: 2
-                        ),
-                        monthlyQualifyingSpend: Money(
-                            amount: "-1234.56",
-                            currency: "usd",
-                            decimals: 2,
-                            displayDecimals: 2
-                        ),
-                        monthlyTradingVolume: Money(
-                            amount: "-1234.56",
-                            currency: "usd",
-                            decimals: 2,
-                            displayDecimals: 2
-                        ),
-                        points: 41000,
+                        current: 0,
+                        points: 0,
                         pointsBySource: OwnerLevelPoints(
+                            actions: 0,
                             ads: 0,
-                            cards: 40000,
+                            cards: 0,
                             partners: 0,
-                            trading: 1000
+                            trading: 0
                         ),
-                        pointsToNext: Nullable<Int>.value(59000),
                         resetsAt: "2026-01-01T12:00:00.000Z"
                     )),
                     logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                    merchantOfRecord: Nullable<AccountMerchantOfRecord>.value(AccountMerchantOfRecord.whop),
                     metadata: [
                         "external_id": JSONValue.string("connected_account_123")
                     ],
@@ -942,6 +882,11 @@ import WhopSDK
                     otherBusinessDescription: Nullable<String>.value("other_business_description"),
                     otherIndustryDescription: Nullable<String>.value("other_industry_description"),
                     owner: UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "user_xxxxxxxxxxxxxx",
                         name: Nullable<String>.value("Dana Whitfield"),
                         profilePicture: UserProfilePicture(
@@ -966,6 +911,11 @@ import WhopSDK
                         title: "Shine Time Holdings"
                     )),
                     partner: Optional(Nullable<AccountPartner>.value(AccountPartner(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         email: .null,
                         id: "id",
                         name: .null,
@@ -974,7 +924,7 @@ import WhopSDK
                         ),
                         referringAccount: Nullable<AccountSummary>.value(AccountSummary(
                             id: "biz_xxxxxxxxxxxxxx",
-                            title: "Acme Bookkeeping"
+                            title: "Shine Time Auto Detailing"
                         )),
                         username: "username",
                         whopPartnerVerifiedAt: .null
@@ -1000,9 +950,10 @@ import WhopSDK
                             percentage: Nullable<Double>.value(15)
                         ),
                         resolutionCenterAutoRefund: AccountResolutionCenterAutoRefundControl(
-                            cardThresholdUsd: Nullable<Double>.value(50),
+                            cardThresholdUsd: Nullable<Double>.value(49.99),
                             financingThresholdUsd: Nullable<Double>.value(25),
                             locked: false,
+                            message: Nullable<String>.value("We refunded your payment. Sorry it didn't work out."),
                             paypalThresholdUsd: Nullable<Double>.value(40)
                         ),
                         restrictedPaymentMethods: [
@@ -1049,6 +1000,7 @@ import WhopSDK
                             )
                         ])),
                         object: "file",
+                        optimizedUrl: .null,
                         removedByModeration: false,
                         size: Nullable<Int>.value(9670),
                         uploadHeaders: Optional([
@@ -1063,8 +1015,8 @@ import WhopSDK
                     )),
                     productTaxCode: Nullable<[String: JSONValue]>.value([
                         "id": JSONValue.string("ptc_xxxxxxxxxxxxxx"), 
-                        "name": JSONValue.string("General - Digital Goods"), 
-                        "product_type": JSONValue.string("digital")
+                        "name": JSONValue.string("Services"), 
+                        "product_type": JSONValue.string("services")
                     ]),
                     recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                         AccountRecommendedAction(
@@ -1114,6 +1066,7 @@ import WhopSDK
                             )
                         ])),
                         object: "file",
+                        optimizedUrl: .null,
                         removedByModeration: false,
                         size: Nullable<Int>.value(9670),
                         uploadHeaders: Optional([
@@ -1151,7 +1104,7 @@ import WhopSDK
                             status: AccountPartnerRewardStatus.inProgress
                         )
                     ]),
-                    route: "biz_xxxxxxxxxxxxxx",
+                    route: "jordan",
                     sendCustomerEmails: false,
                     shippingPolicy: Nullable<File>.value(File(
                         blurhash: .null,
@@ -1170,6 +1123,7 @@ import WhopSDK
                             )
                         ])),
                         object: "file",
+                        optimizedUrl: .null,
                         removedByModeration: false,
                         size: Nullable<Int>.value(9670),
                         uploadHeaders: Optional([
@@ -1193,6 +1147,7 @@ import WhopSDK
                             website: AccountSocialLinkWebsite.x
                         )
                     ],
+                    statementDescriptor: Nullable<String>.value("BUSINESS"),
                     status: Nullable<String>.value("active"),
                     statusReason: Nullable<String>.value("Suspended - Fraudulent activity"),
                     storePageConfig: AccountStorePageConfig(
@@ -1203,7 +1158,7 @@ import WhopSDK
                     ),
                     targetAudience: Nullable<String>.value("Owners of new and enthusiast vehicles in Austin, TX"),
                     taxCollectionEnabledStates: [
-                        "TX"
+                        "AL"
                     ],
                     taxIdentifiers: [
                         AccountTaxIdentifier(
@@ -1231,6 +1186,7 @@ import WhopSDK
                             )
                         ])),
                         object: "file",
+                        optimizedUrl: .null,
                         removedByModeration: false,
                         size: Nullable<Int>.value(9670),
                         uploadHeaders: Optional([
@@ -1391,8 +1347,8 @@ import WhopSDK
                     )),
                     useLogoAsOpengraphImageFallback: false,
                     verification: [
-                        "business": JSONValue.null, 
-                        "individual": JSONValue.null
+                        "business": JSONValue.value, 
+                        "individual": JSONValue.value
                     ],
                     volumeL30DUsd: Nullable<Double>.value(0),
                     volumeUsd: Nullable<Double>.value(1.1),
@@ -1443,6 +1399,7 @@ import WhopSDK
                                 "date": "date"
                               }
                             ],
+                            "perps": "perps",
                             "reserve": "reserve"
                           },
                           "icon_url": "icon_url",
@@ -1468,6 +1425,7 @@ import WhopSDK
                                 "date": "date"
                               }
                             ],
+                            "perps": "perps",
                             "reserve": "reserve"
                           },
                           "icon_url": "icon_url",
@@ -1507,6 +1465,7 @@ import WhopSDK
                           }
                         ],
                         "object": "object",
+                        "optimized_url": "optimized_url",
                         "removed_by_moderation": true,
                         "size": 1,
                         "upload_headers": {
@@ -1536,6 +1495,7 @@ import WhopSDK
                         "transfer": "active"
                       },
                       "cards": {
+                        "decline_reason": "compromised_identity",
                         "kind": "individual",
                         "status": "approved"
                       },
@@ -1601,6 +1561,7 @@ import WhopSDK
                           }
                         ],
                         "object": "object",
+                        "optimized_url": "optimized_url",
                         "removed_by_moderation": true,
                         "size": 1,
                         "upload_headers": {
@@ -1630,85 +1591,19 @@ import WhopSDK
                       "invoice_prefix": "invoice_prefix",
                       "level": {
                         "account_level": 1,
-                        "applied_level": 1,
-                        "boosted": true,
-                        "levels": [
-                          {
-                            "level": 1,
-                            "minimum_spend": {
-                              "amount": "amount",
-                              "currency": "currency",
-                              "decimals": 1,
-                              "display_decimals": 1
-                            },
-                            "processing_rate_percentage": 1.1,
-                            "regional_rates": [
-                              {
-                                "processing_rate_percentage": 1.1,
-                                "region": "us_and_canada"
-                              },
-                              {
-                                "processing_rate_percentage": 1.1,
-                                "region": "us_and_canada"
-                              }
-                            ]
-                          },
-                          {
-                            "level": 1,
-                            "minimum_spend": {
-                              "amount": "amount",
-                              "currency": "currency",
-                              "decimals": 1,
-                              "display_decimals": 1
-                            },
-                            "processing_rate_percentage": 1.1,
-                            "regional_rates": [
-                              {
-                                "processing_rate_percentage": 1.1,
-                                "region": "us_and_canada"
-                              },
-                              {
-                                "processing_rate_percentage": 1.1,
-                                "region": "us_and_canada"
-                              }
-                            ]
-                          }
-                        ],
-                        "monthly_ads_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "monthly_card_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "monthly_qualifying_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "monthly_trading_volume": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
+                        "current": 1,
                         "points": 1,
                         "points_by_source": {
+                          "actions": 1,
                           "ads": 1,
                           "cards": 1,
                           "partners": 1,
                           "trading": 1
                         },
-                        "points_to_next": 1,
                         "resets_at": "resets_at"
                       },
                       "logo_url": "logo_url",
+                      "merchant_of_record": "whop",
                       "metadata": {
                         "metadata": {
                           "key": "value"
@@ -1721,6 +1616,14 @@ import WhopSDK
                       "other_business_description": "other_business_description",
                       "other_industry_description": "other_industry_description",
                       "owner": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -1741,6 +1644,14 @@ import WhopSDK
                         "title": "title"
                       },
                       "partner": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "email": "email",
                         "id": "id",
                         "name": "name",
@@ -1785,6 +1696,7 @@ import WhopSDK
                           "card_threshold_usd": 1.1,
                           "financing_threshold_usd": 1.1,
                           "locked": true,
+                          "message": "message",
                           "paypal_threshold_usd": 1.1
                         },
                         "restricted_payment_methods": [
@@ -1844,6 +1756,7 @@ import WhopSDK
                           }
                         ],
                         "object": "object",
+                        "optimized_url": "optimized_url",
                         "removed_by_moderation": true,
                         "size": 1,
                         "upload_headers": {
@@ -1945,6 +1858,7 @@ import WhopSDK
                           }
                         ],
                         "object": "object",
+                        "optimized_url": "optimized_url",
                         "removed_by_moderation": true,
                         "size": 1,
                         "upload_headers": {
@@ -2030,6 +1944,7 @@ import WhopSDK
                           }
                         ],
                         "object": "object",
+                        "optimized_url": "optimized_url",
                         "removed_by_moderation": true,
                         "size": 1,
                         "upload_headers": {
@@ -2061,6 +1976,7 @@ import WhopSDK
                           "website": "x"
                         }
                       ],
+                      "statement_descriptor": "statement_descriptor",
                       "status": "status",
                       "status_reason": "status_reason",
                       "store_page_config": {
@@ -2109,6 +2025,7 @@ import WhopSDK
                           }
                         ],
                         "object": "object",
+                        "optimized_url": "optimized_url",
                         "removed_by_moderation": true,
                         "size": 1,
                         "upload_headers": {
@@ -2262,6 +2179,7 @@ import WhopSDK
                                 "date": "date"
                               }
                             ],
+                            "perps": "perps",
                             "reserve": "reserve"
                           },
                           "icon_url": "icon_url",
@@ -2287,6 +2205,7 @@ import WhopSDK
                                 "date": "date"
                               }
                             ],
+                            "perps": "perps",
                             "reserve": "reserve"
                           },
                           "icon_url": "icon_url",
@@ -2326,6 +2245,7 @@ import WhopSDK
                           }
                         ],
                         "object": "object",
+                        "optimized_url": "optimized_url",
                         "removed_by_moderation": true,
                         "size": 1,
                         "upload_headers": {
@@ -2355,6 +2275,7 @@ import WhopSDK
                         "transfer": "active"
                       },
                       "cards": {
+                        "decline_reason": "compromised_identity",
                         "kind": "individual",
                         "status": "approved"
                       },
@@ -2420,6 +2341,7 @@ import WhopSDK
                           }
                         ],
                         "object": "object",
+                        "optimized_url": "optimized_url",
                         "removed_by_moderation": true,
                         "size": 1,
                         "upload_headers": {
@@ -2449,85 +2371,19 @@ import WhopSDK
                       "invoice_prefix": "invoice_prefix",
                       "level": {
                         "account_level": 1,
-                        "applied_level": 1,
-                        "boosted": true,
-                        "levels": [
-                          {
-                            "level": 1,
-                            "minimum_spend": {
-                              "amount": "amount",
-                              "currency": "currency",
-                              "decimals": 1,
-                              "display_decimals": 1
-                            },
-                            "processing_rate_percentage": 1.1,
-                            "regional_rates": [
-                              {
-                                "processing_rate_percentage": 1.1,
-                                "region": "us_and_canada"
-                              },
-                              {
-                                "processing_rate_percentage": 1.1,
-                                "region": "us_and_canada"
-                              }
-                            ]
-                          },
-                          {
-                            "level": 1,
-                            "minimum_spend": {
-                              "amount": "amount",
-                              "currency": "currency",
-                              "decimals": 1,
-                              "display_decimals": 1
-                            },
-                            "processing_rate_percentage": 1.1,
-                            "regional_rates": [
-                              {
-                                "processing_rate_percentage": 1.1,
-                                "region": "us_and_canada"
-                              },
-                              {
-                                "processing_rate_percentage": 1.1,
-                                "region": "us_and_canada"
-                              }
-                            ]
-                          }
-                        ],
-                        "monthly_ads_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "monthly_card_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "monthly_qualifying_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "monthly_trading_volume": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
+                        "current": 1,
                         "points": 1,
                         "points_by_source": {
+                          "actions": 1,
                           "ads": 1,
                           "cards": 1,
                           "partners": 1,
                           "trading": 1
                         },
-                        "points_to_next": 1,
                         "resets_at": "resets_at"
                       },
                       "logo_url": "logo_url",
+                      "merchant_of_record": "whop",
                       "metadata": {
                         "metadata": {
                           "key": "value"
@@ -2540,6 +2396,14 @@ import WhopSDK
                       "other_business_description": "other_business_description",
                       "other_industry_description": "other_industry_description",
                       "owner": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "id": "id",
                         "name": "name",
                         "profile_picture": {
@@ -2560,6 +2424,14 @@ import WhopSDK
                         "title": "title"
                       },
                       "partner": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "email": "email",
                         "id": "id",
                         "name": "name",
@@ -2604,6 +2476,7 @@ import WhopSDK
                           "card_threshold_usd": 1.1,
                           "financing_threshold_usd": 1.1,
                           "locked": true,
+                          "message": "message",
                           "paypal_threshold_usd": 1.1
                         },
                         "restricted_payment_methods": [
@@ -2663,6 +2536,7 @@ import WhopSDK
                           }
                         ],
                         "object": "object",
+                        "optimized_url": "optimized_url",
                         "removed_by_moderation": true,
                         "size": 1,
                         "upload_headers": {
@@ -2764,6 +2638,7 @@ import WhopSDK
                           }
                         ],
                         "object": "object",
+                        "optimized_url": "optimized_url",
                         "removed_by_moderation": true,
                         "size": 1,
                         "upload_headers": {
@@ -2849,6 +2724,7 @@ import WhopSDK
                           }
                         ],
                         "object": "object",
+                        "optimized_url": "optimized_url",
                         "removed_by_moderation": true,
                         "size": 1,
                         "upload_headers": {
@@ -2880,6 +2756,7 @@ import WhopSDK
                           "website": "x"
                         }
                       ],
+                      "statement_descriptor": "statement_descriptor",
                       "status": "status",
                       "status_reason": "status_reason",
                       "store_page_config": {
@@ -2928,6 +2805,7 @@ import WhopSDK
                           }
                         ],
                         "object": "object",
+                        "optimized_url": "optimized_url",
                         "removed_by_moderation": true,
                         "size": 1,
                         "upload_headers": {
@@ -3099,6 +2977,7 @@ import WhopSDK
                                         date: "date"
                                     )
                                 ],
+                                perps: "perps",
                                 reserve: "reserve"
                             ),
                             iconUrl: Nullable<String>.value("icon_url"),
@@ -3124,6 +3003,7 @@ import WhopSDK
                                         date: "date"
                                     )
                                 ],
+                                perps: "perps",
                                 reserve: "reserve"
                             ),
                             iconUrl: Nullable<String>.value("icon_url"),
@@ -3165,6 +3045,7 @@ import WhopSDK
                             )
                         ])),
                         object: "object",
+                        optimizedUrl: Nullable<String>.value("optimized_url"),
                         removedByModeration: true,
                         size: Nullable<Int>.value(1),
                         uploadHeaders: Optional([
@@ -3196,6 +3077,7 @@ import WhopSDK
                         transfer: AccountCapabilitiesTransfer.active
                     )),
                     cards: Nullable<AccountCards>.value(AccountCards(
+                        declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                         kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                         status: AccountCardsStatus.approved
                     )),
@@ -3261,6 +3143,7 @@ import WhopSDK
                             )
                         ])),
                         object: "object",
+                        optimizedUrl: Nullable<String>.value("optimized_url"),
                         removedByModeration: true,
                         size: Nullable<Int>.value(1),
                         uploadHeaders: Optional([
@@ -3292,85 +3175,19 @@ import WhopSDK
                     invoicePrefix: Nullable<String>.value("invoice_prefix"),
                     level: Nullable<AccountLevel>.value(AccountLevel(
                         accountLevel: 1,
-                        appliedLevel: 1,
-                        boosted: true,
-                        levels: [
-                            AccountProcessingOfferLevel(
-                                level: 1,
-                                minimumSpend: Money(
-                                    amount: "amount",
-                                    currency: "currency",
-                                    decimals: 1,
-                                    displayDecimals: 1
-                                ),
-                                processingRatePercentage: 1.1,
-                                regionalRates: [
-                                    AccountProcessingOfferRegionalRate(
-                                        processingRatePercentage: 1.1,
-                                        region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                                    ),
-                                    AccountProcessingOfferRegionalRate(
-                                        processingRatePercentage: 1.1,
-                                        region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                                    )
-                                ]
-                            ),
-                            AccountProcessingOfferLevel(
-                                level: 1,
-                                minimumSpend: Money(
-                                    amount: "amount",
-                                    currency: "currency",
-                                    decimals: 1,
-                                    displayDecimals: 1
-                                ),
-                                processingRatePercentage: 1.1,
-                                regionalRates: [
-                                    AccountProcessingOfferRegionalRate(
-                                        processingRatePercentage: 1.1,
-                                        region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                                    ),
-                                    AccountProcessingOfferRegionalRate(
-                                        processingRatePercentage: 1.1,
-                                        region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                                    )
-                                ]
-                            )
-                        ],
-                        monthlyAdsSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        monthlyCardSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        monthlyQualifyingSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        monthlyTradingVolume: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
+                        current: 1,
                         points: 1,
                         pointsBySource: OwnerLevelPoints(
+                            actions: 1,
                             ads: 1,
                             cards: 1,
                             partners: 1,
                             trading: 1
                         ),
-                        pointsToNext: Nullable<Int>.value(1),
                         resetsAt: "resets_at"
                     )),
                     logoUrl: Nullable<String>.value("logo_url"),
+                    merchantOfRecord: Nullable<AccountMerchantOfRecord>.value(AccountMerchantOfRecord.whop),
                     metadata: [
                         "metadata": JSONValue.object(
                             [
@@ -3385,6 +3202,14 @@ import WhopSDK
                     otherBusinessDescription: Nullable<String>.value("other_business_description"),
                     otherIndustryDescription: Nullable<String>.value("other_industry_description"),
                     owner: UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -3405,6 +3230,14 @@ import WhopSDK
                         title: "title"
                     )),
                     partner: Optional(Nullable<AccountPartner>.value(AccountPartner(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         email: Nullable<String>.value("email"),
                         id: "id",
                         name: Nullable<String>.value("name"),
@@ -3453,6 +3286,7 @@ import WhopSDK
                             cardThresholdUsd: Nullable<Double>.value(1.1),
                             financingThresholdUsd: Nullable<Double>.value(1.1),
                             locked: true,
+                            message: Nullable<String>.value("message"),
                             paypalThresholdUsd: Nullable<Double>.value(1.1)
                         ),
                         restrictedPaymentMethods: [
@@ -3512,6 +3346,7 @@ import WhopSDK
                             )
                         ])),
                         object: "object",
+                        optimizedUrl: Nullable<String>.value("optimized_url"),
                         removedByModeration: true,
                         size: Nullable<Int>.value(1),
                         uploadHeaders: Optional([
@@ -3617,6 +3452,7 @@ import WhopSDK
                             )
                         ])),
                         object: "object",
+                        optimizedUrl: Nullable<String>.value("optimized_url"),
                         removedByModeration: true,
                         size: Nullable<Int>.value(1),
                         uploadHeaders: Optional([
@@ -3704,6 +3540,7 @@ import WhopSDK
                             )
                         ])),
                         object: "object",
+                        optimizedUrl: Nullable<String>.value("optimized_url"),
                         removedByModeration: true,
                         size: Nullable<Int>.value(1),
                         uploadHeaders: Optional([
@@ -3737,6 +3574,7 @@ import WhopSDK
                             website: AccountSocialLinkWebsite.x
                         )
                     ],
+                    statementDescriptor: Nullable<String>.value("statement_descriptor"),
                     status: Nullable<String>.value("status"),
                     statusReason: Nullable<String>.value("status_reason"),
                     storePageConfig: AccountStorePageConfig(
@@ -3785,6 +3623,7 @@ import WhopSDK
                             )
                         ])),
                         object: "object",
+                        optimizedUrl: Nullable<String>.value("optimized_url"),
                         removedByModeration: true,
                         size: Nullable<Int>.value(1),
                         uploadHeaders: Optional([
@@ -3942,6 +3781,7 @@ import WhopSDK
                                         date: "date"
                                     )
                                 ],
+                                perps: "perps",
                                 reserve: "reserve"
                             ),
                             iconUrl: Nullable<String>.value("icon_url"),
@@ -3967,6 +3807,7 @@ import WhopSDK
                                         date: "date"
                                     )
                                 ],
+                                perps: "perps",
                                 reserve: "reserve"
                             ),
                             iconUrl: Nullable<String>.value("icon_url"),
@@ -4008,6 +3849,7 @@ import WhopSDK
                             )
                         ])),
                         object: "object",
+                        optimizedUrl: Nullable<String>.value("optimized_url"),
                         removedByModeration: true,
                         size: Nullable<Int>.value(1),
                         uploadHeaders: Optional([
@@ -4039,6 +3881,7 @@ import WhopSDK
                         transfer: AccountCapabilitiesTransfer.active
                     )),
                     cards: Nullable<AccountCards>.value(AccountCards(
+                        declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                         kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                         status: AccountCardsStatus.approved
                     )),
@@ -4104,6 +3947,7 @@ import WhopSDK
                             )
                         ])),
                         object: "object",
+                        optimizedUrl: Nullable<String>.value("optimized_url"),
                         removedByModeration: true,
                         size: Nullable<Int>.value(1),
                         uploadHeaders: Optional([
@@ -4135,85 +3979,19 @@ import WhopSDK
                     invoicePrefix: Nullable<String>.value("invoice_prefix"),
                     level: Nullable<AccountLevel>.value(AccountLevel(
                         accountLevel: 1,
-                        appliedLevel: 1,
-                        boosted: true,
-                        levels: [
-                            AccountProcessingOfferLevel(
-                                level: 1,
-                                minimumSpend: Money(
-                                    amount: "amount",
-                                    currency: "currency",
-                                    decimals: 1,
-                                    displayDecimals: 1
-                                ),
-                                processingRatePercentage: 1.1,
-                                regionalRates: [
-                                    AccountProcessingOfferRegionalRate(
-                                        processingRatePercentage: 1.1,
-                                        region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                                    ),
-                                    AccountProcessingOfferRegionalRate(
-                                        processingRatePercentage: 1.1,
-                                        region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                                    )
-                                ]
-                            ),
-                            AccountProcessingOfferLevel(
-                                level: 1,
-                                minimumSpend: Money(
-                                    amount: "amount",
-                                    currency: "currency",
-                                    decimals: 1,
-                                    displayDecimals: 1
-                                ),
-                                processingRatePercentage: 1.1,
-                                regionalRates: [
-                                    AccountProcessingOfferRegionalRate(
-                                        processingRatePercentage: 1.1,
-                                        region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                                    ),
-                                    AccountProcessingOfferRegionalRate(
-                                        processingRatePercentage: 1.1,
-                                        region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                                    )
-                                ]
-                            )
-                        ],
-                        monthlyAdsSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        monthlyCardSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        monthlyQualifyingSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        monthlyTradingVolume: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
+                        current: 1,
                         points: 1,
                         pointsBySource: OwnerLevelPoints(
+                            actions: 1,
                             ads: 1,
                             cards: 1,
                             partners: 1,
                             trading: 1
                         ),
-                        pointsToNext: Nullable<Int>.value(1),
                         resetsAt: "resets_at"
                     )),
                     logoUrl: Nullable<String>.value("logo_url"),
+                    merchantOfRecord: Nullable<AccountMerchantOfRecord>.value(AccountMerchantOfRecord.whop),
                     metadata: [
                         "metadata": JSONValue.object(
                             [
@@ -4228,6 +4006,14 @@ import WhopSDK
                     otherBusinessDescription: Nullable<String>.value("other_business_description"),
                     otherIndustryDescription: Nullable<String>.value("other_industry_description"),
                     owner: UserSummary(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         id: "id",
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
@@ -4248,6 +4034,14 @@ import WhopSDK
                         title: "title"
                     )),
                     partner: Optional(Nullable<AccountPartner>.value(AccountPartner(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         email: Nullable<String>.value("email"),
                         id: "id",
                         name: Nullable<String>.value("name"),
@@ -4296,6 +4090,7 @@ import WhopSDK
                             cardThresholdUsd: Nullable<Double>.value(1.1),
                             financingThresholdUsd: Nullable<Double>.value(1.1),
                             locked: true,
+                            message: Nullable<String>.value("message"),
                             paypalThresholdUsd: Nullable<Double>.value(1.1)
                         ),
                         restrictedPaymentMethods: [
@@ -4355,6 +4150,7 @@ import WhopSDK
                             )
                         ])),
                         object: "object",
+                        optimizedUrl: Nullable<String>.value("optimized_url"),
                         removedByModeration: true,
                         size: Nullable<Int>.value(1),
                         uploadHeaders: Optional([
@@ -4460,6 +4256,7 @@ import WhopSDK
                             )
                         ])),
                         object: "object",
+                        optimizedUrl: Nullable<String>.value("optimized_url"),
                         removedByModeration: true,
                         size: Nullable<Int>.value(1),
                         uploadHeaders: Optional([
@@ -4547,6 +4344,7 @@ import WhopSDK
                             )
                         ])),
                         object: "object",
+                        optimizedUrl: Nullable<String>.value("optimized_url"),
                         removedByModeration: true,
                         size: Nullable<Int>.value(1),
                         uploadHeaders: Optional([
@@ -4580,6 +4378,7 @@ import WhopSDK
                             website: AccountSocialLinkWebsite.x
                         )
                     ],
+                    statementDescriptor: Nullable<String>.value("statement_descriptor"),
                     status: Nullable<String>.value("status"),
                     statusReason: Nullable<String>.value("status_reason"),
                     storePageConfig: AccountStorePageConfig(
@@ -4628,6 +4427,7 @@ import WhopSDK
                             )
                         ])),
                         object: "object",
+                        optimizedUrl: Nullable<String>.value("optimized_url"),
                         removedByModeration: true,
                         size: Nullable<Int>.value(1),
                         uploadHeaders: Optional([
@@ -4798,6 +4598,7 @@ import WhopSDK
                             "date": "2026-01-01"
                           }
                         ],
+                        "perps": "0",
                         "reserve": "0"
                       },
                       "icon_url": "https://assets.whop.com/tokens/usdt.png",
@@ -4817,7 +4618,7 @@ import WhopSDK
                     "state": "TX"
                   },
                   "business_name": "Shine Time Auto Detailing, LLC",
-                  "business_type": "software",
+                  "business_type": "services",
                   "can_transfer_pending_balance_to_children": false,
                   "cancellation_policy": {
                     "blurhash": "blurhash",
@@ -4836,6 +4637,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -4863,6 +4665,7 @@ import WhopSDK
                     "transfer": "active"
                   },
                   "cards": {
+                    "decline_reason": "compromised_identity",
                     "kind": "individual",
                     "status": "approved"
                   },
@@ -4918,6 +4721,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -4940,65 +4744,23 @@ import WhopSDK
                     "hide_member_count"
                   ],
                   "id": "biz_xxxxxxxxxxxxxx",
-                  "industry_type": "trading",
+                  "industry_type": "car_detailing",
                   "invoice_prefix": "INV",
                   "level": {
                     "account_level": 0,
-                    "applied_level": 1,
-                    "boosted": true,
-                    "levels": [
-                      {
-                        "level": 0,
-                        "minimum_spend": {
-                          "amount": "-1234.56",
-                          "currency": "usd",
-                          "decimals": 2,
-                          "display_decimals": 2
-                        },
-                        "processing_rate_percentage": 2.7,
-                        "regional_rates": [
-                          {
-                            "processing_rate_percentage": 1.7,
-                            "region": "us_and_canada"
-                          }
-                        ]
-                      }
-                    ],
-                    "monthly_ads_spend": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "monthly_card_spend": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "monthly_qualifying_spend": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "monthly_trading_volume": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "points": 41000,
+                    "current": 0,
+                    "points": 0,
                     "points_by_source": {
+                      "actions": 0,
                       "ads": 0,
-                      "cards": 40000,
+                      "cards": 0,
                       "partners": 0,
-                      "trading": 1000
+                      "trading": 0
                     },
-                    "points_to_next": 59000,
                     "resets_at": "2026-01-01T12:00:00.000Z"
                   },
                   "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                  "merchant_of_record": "whop",
                   "metadata": {
                     "external_id": "connected_account_123"
                   },
@@ -5009,6 +4771,11 @@ import WhopSDK
                   "other_business_description": "other_business_description",
                   "other_industry_description": "other_industry_description",
                   "owner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -5033,6 +4800,11 @@ import WhopSDK
                     "title": "Shine Time Holdings"
                   },
                   "partner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "email": "email",
                     "id": "id",
                     "name": "name",
@@ -5041,7 +4813,7 @@ import WhopSDK
                     },
                     "referring_account": {
                       "id": "biz_xxxxxxxxxxxxxx",
-                      "title": "Acme Bookkeeping"
+                      "title": "Shine Time Auto Detailing"
                     },
                     "username": "username",
                     "whop_partner_verified_at": "whop_partner_verified_at"
@@ -5067,9 +4839,10 @@ import WhopSDK
                       "percentage": 15
                     },
                     "resolution_center_auto_refund": {
-                      "card_threshold_usd": 50,
+                      "card_threshold_usd": 49.99,
                       "financing_threshold_usd": 25,
                       "locked": false,
+                      "message": "We refunded your payment. Sorry it didn't work out.",
                       "paypal_threshold_usd": 40
                     },
                     "restricted_payment_methods": [
@@ -5116,6 +4889,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -5130,8 +4904,8 @@ import WhopSDK
                   },
                   "product_tax_code": {
                     "id": "ptc_xxxxxxxxxxxxxx",
-                    "name": "General - Digital Goods",
-                    "product_type": "digital"
+                    "name": "Services",
+                    "product_type": "services"
                   },
                   "recommended_actions": [
                     {
@@ -5181,6 +4955,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -5218,7 +4993,7 @@ import WhopSDK
                       "status": "in_progress"
                     }
                   ],
-                  "route": "biz_xxxxxxxxxxxxxx",
+                  "route": "jordan",
                   "send_customer_emails": false,
                   "shipping_policy": {
                     "blurhash": "blurhash",
@@ -5237,6 +5012,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -5260,6 +5036,7 @@ import WhopSDK
                       "website": "x"
                     }
                   ],
+                  "statement_descriptor": "BUSINESS",
                   "status": "active",
                   "status_reason": "Suspended - Fraudulent activity",
                   "store_page_config": {
@@ -5270,7 +5047,7 @@ import WhopSDK
                   },
                   "target_audience": "Owners of new and enthusiast vehicles in Austin, TX",
                   "tax_collection_enabled_states": [
-                    "TX"
+                    "AL"
                   ],
                   "tax_identifiers": [
                     {
@@ -5298,6 +5075,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -5495,6 +5273,7 @@ import WhopSDK
                                 date: "2026-01-01"
                             )
                         ],
+                        perps: "0",
                         reserve: "0"
                     ),
                     iconUrl: Nullable<String>.value("https://assets.whop.com/tokens/usdt.png"),
@@ -5514,7 +5293,7 @@ import WhopSDK
                 "state": JSONValue.string("TX")
             ]),
             businessName: Nullable<String>.value("Shine Time Auto Detailing, LLC"),
-            businessType: Nullable<String>.value("software"),
+            businessType: Nullable<String>.value("services"),
             canTransferPendingBalanceToChildren: false,
             cancellationPolicy: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("blurhash"),
@@ -5533,6 +5312,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -5560,6 +5340,7 @@ import WhopSDK
                 transfer: AccountCapabilitiesTransfer.active
             )),
             cards: Nullable<AccountCards>.value(AccountCards(
+                declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
@@ -5615,6 +5396,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -5637,65 +5419,23 @@ import WhopSDK
                 AccountHomePreferencesItem.hideMemberCount
             ],
             id: "biz_xxxxxxxxxxxxxx",
-            industryType: Nullable<String>.value("trading"),
+            industryType: Nullable<String>.value("car_detailing"),
             invoicePrefix: Nullable<String>.value("INV"),
             level: Nullable<AccountLevel>.value(AccountLevel(
                 accountLevel: 0,
-                appliedLevel: 1,
-                boosted: true,
-                levels: [
-                    AccountProcessingOfferLevel(
-                        level: 0,
-                        minimumSpend: Money(
-                            amount: "-1234.56",
-                            currency: "usd",
-                            decimals: 2,
-                            displayDecimals: 2
-                        ),
-                        processingRatePercentage: 2.7,
-                        regionalRates: [
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.7,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            )
-                        ]
-                    )
-                ],
-                monthlyAdsSpend: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                monthlyCardSpend: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                monthlyQualifyingSpend: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                monthlyTradingVolume: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                points: 41000,
+                current: 0,
+                points: 0,
                 pointsBySource: OwnerLevelPoints(
+                    actions: 0,
                     ads: 0,
-                    cards: 40000,
+                    cards: 0,
                     partners: 0,
-                    trading: 1000
+                    trading: 0
                 ),
-                pointsToNext: Nullable<Int>.value(59000),
                 resetsAt: "2026-01-01T12:00:00.000Z"
             )),
             logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+            merchantOfRecord: Nullable<AccountMerchantOfRecord>.value(AccountMerchantOfRecord.whop),
             metadata: [
                 "external_id": JSONValue.string("connected_account_123")
             ],
@@ -5706,6 +5446,11 @@ import WhopSDK
             otherBusinessDescription: Nullable<String>.value("other_business_description"),
             otherIndustryDescription: Nullable<String>.value("other_industry_description"),
             owner: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -5730,6 +5475,11 @@ import WhopSDK
                 title: "Shine Time Holdings"
             )),
             partner: Optional(Nullable<AccountPartner>.value(AccountPartner(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 email: Nullable<String>.value("email"),
                 id: "id",
                 name: Nullable<String>.value("name"),
@@ -5738,7 +5488,7 @@ import WhopSDK
                 ),
                 referringAccount: Nullable<AccountSummary>.value(AccountSummary(
                     id: "biz_xxxxxxxxxxxxxx",
-                    title: "Acme Bookkeeping"
+                    title: "Shine Time Auto Detailing"
                 )),
                 username: "username",
                 whopPartnerVerifiedAt: Nullable<String>.value("whop_partner_verified_at")
@@ -5764,9 +5514,10 @@ import WhopSDK
                     percentage: Nullable<Double>.value(15)
                 ),
                 resolutionCenterAutoRefund: AccountResolutionCenterAutoRefundControl(
-                    cardThresholdUsd: Nullable<Double>.value(50),
+                    cardThresholdUsd: Nullable<Double>.value(49.99),
                     financingThresholdUsd: Nullable<Double>.value(25),
                     locked: false,
+                    message: Nullable<String>.value("We refunded your payment. Sorry it didn't work out."),
                     paypalThresholdUsd: Nullable<Double>.value(40)
                 ),
                 restrictedPaymentMethods: [
@@ -5813,6 +5564,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -5827,8 +5579,8 @@ import WhopSDK
             )),
             productTaxCode: Nullable<[String: JSONValue]>.value([
                 "id": JSONValue.string("ptc_xxxxxxxxxxxxxx"), 
-                "name": JSONValue.string("General - Digital Goods"), 
-                "product_type": JSONValue.string("digital")
+                "name": JSONValue.string("Services"), 
+                "product_type": JSONValue.string("services")
             ]),
             recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                 AccountRecommendedAction(
@@ -5878,6 +5630,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -5915,7 +5668,7 @@ import WhopSDK
                     status: AccountPartnerRewardStatus.inProgress
                 )
             ]),
-            route: "biz_xxxxxxxxxxxxxx",
+            route: "jordan",
             sendCustomerEmails: false,
             shippingPolicy: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("blurhash"),
@@ -5934,6 +5687,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -5957,6 +5711,7 @@ import WhopSDK
                     website: AccountSocialLinkWebsite.x
                 )
             ],
+            statementDescriptor: Nullable<String>.value("BUSINESS"),
             status: Nullable<String>.value("active"),
             statusReason: Nullable<String>.value("Suspended - Fraudulent activity"),
             storePageConfig: AccountStorePageConfig(
@@ -5967,7 +5722,7 @@ import WhopSDK
             ),
             targetAudience: Nullable<String>.value("Owners of new and enthusiast vehicles in Austin, TX"),
             taxCollectionEnabledStates: [
-                "TX"
+                "AL"
             ],
             taxIdentifiers: [
                 AccountTaxIdentifier(
@@ -5995,6 +5750,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -6155,8 +5911,8 @@ import WhopSDK
             )),
             useLogoAsOpengraphImageFallback: false,
             verification: [
-                "business": JSONValue.null, 
-                "individual": JSONValue.null
+                "business": JSONValue.value, 
+                "individual": JSONValue.value
             ],
             volumeL30DUsd: Nullable<Double>.value(0),
             volumeUsd: Nullable<Double>.value(1.1),
@@ -6200,6 +5956,7 @@ import WhopSDK
                             "date": "date"
                           }
                         ],
+                        "perps": "perps",
                         "reserve": "reserve"
                       },
                       "icon_url": "icon_url",
@@ -6225,6 +5982,7 @@ import WhopSDK
                             "date": "date"
                           }
                         ],
+                        "perps": "perps",
                         "reserve": "reserve"
                       },
                       "icon_url": "icon_url",
@@ -6264,6 +6022,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -6293,6 +6052,7 @@ import WhopSDK
                     "transfer": "active"
                   },
                   "cards": {
+                    "decline_reason": "compromised_identity",
                     "kind": "individual",
                     "status": "approved"
                   },
@@ -6358,6 +6118,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -6387,85 +6148,19 @@ import WhopSDK
                   "invoice_prefix": "invoice_prefix",
                   "level": {
                     "account_level": 1,
-                    "applied_level": 1,
-                    "boosted": true,
-                    "levels": [
-                      {
-                        "level": 1,
-                        "minimum_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "processing_rate_percentage": 1.1,
-                        "regional_rates": [
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          },
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          }
-                        ]
-                      },
-                      {
-                        "level": 1,
-                        "minimum_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "processing_rate_percentage": 1.1,
-                        "regional_rates": [
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          },
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          }
-                        ]
-                      }
-                    ],
-                    "monthly_ads_spend": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
-                    "monthly_card_spend": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
-                    "monthly_qualifying_spend": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
-                    "monthly_trading_volume": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
+                    "current": 1,
                     "points": 1,
                     "points_by_source": {
+                      "actions": 1,
                       "ads": 1,
                       "cards": 1,
                       "partners": 1,
                       "trading": 1
                     },
-                    "points_to_next": 1,
                     "resets_at": "resets_at"
                   },
                   "logo_url": "logo_url",
+                  "merchant_of_record": "whop",
                   "metadata": {
                     "metadata": {
                       "key": "value"
@@ -6478,6 +6173,14 @@ import WhopSDK
                   "other_business_description": "other_business_description",
                   "other_industry_description": "other_industry_description",
                   "owner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -6498,6 +6201,14 @@ import WhopSDK
                     "title": "title"
                   },
                   "partner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "email": "email",
                     "id": "id",
                     "name": "name",
@@ -6542,6 +6253,7 @@ import WhopSDK
                       "card_threshold_usd": 1.1,
                       "financing_threshold_usd": 1.1,
                       "locked": true,
+                      "message": "message",
                       "paypal_threshold_usd": 1.1
                     },
                     "restricted_payment_methods": [
@@ -6601,6 +6313,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -6702,6 +6415,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -6787,6 +6501,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -6818,6 +6533,7 @@ import WhopSDK
                       "website": "x"
                     }
                   ],
+                  "statement_descriptor": "statement_descriptor",
                   "status": "status",
                   "status_reason": "status_reason",
                   "store_page_config": {
@@ -6866,6 +6582,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -7090,6 +6807,7 @@ import WhopSDK
                                 date: "date"
                             )
                         ],
+                        perps: "perps",
                         reserve: "reserve"
                     ),
                     iconUrl: Nullable<String>.value("icon_url"),
@@ -7115,6 +6833,7 @@ import WhopSDK
                                 date: "date"
                             )
                         ],
+                        perps: "perps",
                         reserve: "reserve"
                     ),
                     iconUrl: Nullable<String>.value("icon_url"),
@@ -7156,6 +6875,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -7187,6 +6907,7 @@ import WhopSDK
                 transfer: AccountCapabilitiesTransfer.active
             )),
             cards: Nullable<AccountCards>.value(AccountCards(
+                declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
@@ -7252,6 +6973,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -7283,85 +7005,19 @@ import WhopSDK
             invoicePrefix: Nullable<String>.value("invoice_prefix"),
             level: Nullable<AccountLevel>.value(AccountLevel(
                 accountLevel: 1,
-                appliedLevel: 1,
-                boosted: true,
-                levels: [
-                    AccountProcessingOfferLevel(
-                        level: 1,
-                        minimumSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        processingRatePercentage: 1.1,
-                        regionalRates: [
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            ),
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            )
-                        ]
-                    ),
-                    AccountProcessingOfferLevel(
-                        level: 1,
-                        minimumSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        processingRatePercentage: 1.1,
-                        regionalRates: [
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            ),
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            )
-                        ]
-                    )
-                ],
-                monthlyAdsSpend: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                monthlyCardSpend: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                monthlyQualifyingSpend: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                monthlyTradingVolume: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
+                current: 1,
                 points: 1,
                 pointsBySource: OwnerLevelPoints(
+                    actions: 1,
                     ads: 1,
                     cards: 1,
                     partners: 1,
                     trading: 1
                 ),
-                pointsToNext: Nullable<Int>.value(1),
                 resetsAt: "resets_at"
             )),
             logoUrl: Nullable<String>.value("logo_url"),
+            merchantOfRecord: Nullable<AccountMerchantOfRecord>.value(AccountMerchantOfRecord.whop),
             metadata: [
                 "metadata": JSONValue.object(
                     [
@@ -7376,6 +7032,14 @@ import WhopSDK
             otherBusinessDescription: Nullable<String>.value("other_business_description"),
             otherIndustryDescription: Nullable<String>.value("other_industry_description"),
             owner: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -7396,6 +7060,14 @@ import WhopSDK
                 title: "title"
             )),
             partner: Optional(Nullable<AccountPartner>.value(AccountPartner(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 email: Nullable<String>.value("email"),
                 id: "id",
                 name: Nullable<String>.value("name"),
@@ -7444,6 +7116,7 @@ import WhopSDK
                     cardThresholdUsd: Nullable<Double>.value(1.1),
                     financingThresholdUsd: Nullable<Double>.value(1.1),
                     locked: true,
+                    message: Nullable<String>.value("message"),
                     paypalThresholdUsd: Nullable<Double>.value(1.1)
                 ),
                 restrictedPaymentMethods: [
@@ -7503,6 +7176,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -7608,6 +7282,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -7695,6 +7370,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -7728,6 +7404,7 @@ import WhopSDK
                     website: AccountSocialLinkWebsite.x
                 )
             ],
+            statementDescriptor: Nullable<String>.value("statement_descriptor"),
             status: Nullable<String>.value("status"),
             statusReason: Nullable<String>.value("status_reason"),
             storePageConfig: AccountStorePageConfig(
@@ -7776,6 +7453,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -8004,6 +7682,7 @@ import WhopSDK
                             "date": "2026-01-01"
                           }
                         ],
+                        "perps": "0",
                         "reserve": "0"
                       },
                       "icon_url": "https://assets.whop.com/tokens/usdt.png",
@@ -8023,7 +7702,7 @@ import WhopSDK
                     "state": "TX"
                   },
                   "business_name": "Shine Time Auto Detailing, LLC",
-                  "business_type": "software",
+                  "business_type": "services",
                   "can_transfer_pending_balance_to_children": false,
                   "cancellation_policy": {
                     "blurhash": "blurhash",
@@ -8042,6 +7721,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -8069,6 +7749,7 @@ import WhopSDK
                     "transfer": "active"
                   },
                   "cards": {
+                    "decline_reason": "compromised_identity",
                     "kind": "individual",
                     "status": "approved"
                   },
@@ -8124,6 +7805,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -8146,65 +7828,23 @@ import WhopSDK
                     "hide_member_count"
                   ],
                   "id": "biz_xxxxxxxxxxxxxx",
-                  "industry_type": "trading",
+                  "industry_type": "car_detailing",
                   "invoice_prefix": "INV",
                   "level": {
                     "account_level": 0,
-                    "applied_level": 1,
-                    "boosted": true,
-                    "levels": [
-                      {
-                        "level": 0,
-                        "minimum_spend": {
-                          "amount": "-1234.56",
-                          "currency": "usd",
-                          "decimals": 2,
-                          "display_decimals": 2
-                        },
-                        "processing_rate_percentage": 2.7,
-                        "regional_rates": [
-                          {
-                            "processing_rate_percentage": 1.7,
-                            "region": "us_and_canada"
-                          }
-                        ]
-                      }
-                    ],
-                    "monthly_ads_spend": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "monthly_card_spend": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "monthly_qualifying_spend": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "monthly_trading_volume": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "points": 41000,
+                    "current": 0,
+                    "points": 0,
                     "points_by_source": {
+                      "actions": 0,
                       "ads": 0,
-                      "cards": 40000,
+                      "cards": 0,
                       "partners": 0,
-                      "trading": 1000
+                      "trading": 0
                     },
-                    "points_to_next": 59000,
                     "resets_at": "2026-01-01T12:00:00.000Z"
                   },
                   "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                  "merchant_of_record": "whop",
                   "metadata": {
                     "external_id": "connected_account_123"
                   },
@@ -8215,6 +7855,11 @@ import WhopSDK
                   "other_business_description": "other_business_description",
                   "other_industry_description": "other_industry_description",
                   "owner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -8239,6 +7884,11 @@ import WhopSDK
                     "title": "Shine Time Holdings"
                   },
                   "partner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "email": "email",
                     "id": "id",
                     "name": "name",
@@ -8247,7 +7897,7 @@ import WhopSDK
                     },
                     "referring_account": {
                       "id": "biz_xxxxxxxxxxxxxx",
-                      "title": "Acme Bookkeeping"
+                      "title": "Shine Time Auto Detailing"
                     },
                     "username": "username",
                     "whop_partner_verified_at": "whop_partner_verified_at"
@@ -8273,9 +7923,10 @@ import WhopSDK
                       "percentage": 15
                     },
                     "resolution_center_auto_refund": {
-                      "card_threshold_usd": 50,
+                      "card_threshold_usd": 49.99,
                       "financing_threshold_usd": 25,
                       "locked": false,
+                      "message": "We refunded your payment. Sorry it didn't work out.",
                       "paypal_threshold_usd": 40
                     },
                     "restricted_payment_methods": [
@@ -8322,6 +7973,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -8336,8 +7988,8 @@ import WhopSDK
                   },
                   "product_tax_code": {
                     "id": "ptc_xxxxxxxxxxxxxx",
-                    "name": "General - Digital Goods",
-                    "product_type": "digital"
+                    "name": "Services",
+                    "product_type": "services"
                   },
                   "recommended_actions": [
                     {
@@ -8387,6 +8039,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -8424,7 +8077,7 @@ import WhopSDK
                       "status": "in_progress"
                     }
                   ],
-                  "route": "biz_xxxxxxxxxxxxxx",
+                  "route": "jordan",
                   "send_customer_emails": false,
                   "shipping_policy": {
                     "blurhash": "blurhash",
@@ -8443,6 +8096,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -8466,6 +8120,7 @@ import WhopSDK
                       "website": "x"
                     }
                   ],
+                  "statement_descriptor": "BUSINESS",
                   "status": "active",
                   "status_reason": "Suspended - Fraudulent activity",
                   "store_page_config": {
@@ -8476,7 +8131,7 @@ import WhopSDK
                   },
                   "target_audience": "Owners of new and enthusiast vehicles in Austin, TX",
                   "tax_collection_enabled_states": [
-                    "TX"
+                    "AL"
                   ],
                   "tax_identifiers": [
                     {
@@ -8504,6 +8159,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -8701,6 +8357,7 @@ import WhopSDK
                                 date: "2026-01-01"
                             )
                         ],
+                        perps: "0",
                         reserve: "0"
                     ),
                     iconUrl: Nullable<String>.value("https://assets.whop.com/tokens/usdt.png"),
@@ -8720,7 +8377,7 @@ import WhopSDK
                 "state": JSONValue.string("TX")
             ]),
             businessName: Nullable<String>.value("Shine Time Auto Detailing, LLC"),
-            businessType: Nullable<String>.value("software"),
+            businessType: Nullable<String>.value("services"),
             canTransferPendingBalanceToChildren: false,
             cancellationPolicy: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("blurhash"),
@@ -8739,6 +8396,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -8766,6 +8424,7 @@ import WhopSDK
                 transfer: AccountCapabilitiesTransfer.active
             )),
             cards: Nullable<AccountCards>.value(AccountCards(
+                declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
@@ -8821,6 +8480,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -8843,65 +8503,23 @@ import WhopSDK
                 AccountHomePreferencesItem.hideMemberCount
             ],
             id: "biz_xxxxxxxxxxxxxx",
-            industryType: Nullable<String>.value("trading"),
+            industryType: Nullable<String>.value("car_detailing"),
             invoicePrefix: Nullable<String>.value("INV"),
             level: Nullable<AccountLevel>.value(AccountLevel(
                 accountLevel: 0,
-                appliedLevel: 1,
-                boosted: true,
-                levels: [
-                    AccountProcessingOfferLevel(
-                        level: 0,
-                        minimumSpend: Money(
-                            amount: "-1234.56",
-                            currency: "usd",
-                            decimals: 2,
-                            displayDecimals: 2
-                        ),
-                        processingRatePercentage: 2.7,
-                        regionalRates: [
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.7,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            )
-                        ]
-                    )
-                ],
-                monthlyAdsSpend: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                monthlyCardSpend: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                monthlyQualifyingSpend: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                monthlyTradingVolume: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                points: 41000,
+                current: 0,
+                points: 0,
                 pointsBySource: OwnerLevelPoints(
+                    actions: 0,
                     ads: 0,
-                    cards: 40000,
+                    cards: 0,
                     partners: 0,
-                    trading: 1000
+                    trading: 0
                 ),
-                pointsToNext: Nullable<Int>.value(59000),
                 resetsAt: "2026-01-01T12:00:00.000Z"
             )),
             logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+            merchantOfRecord: Nullable<AccountMerchantOfRecord>.value(AccountMerchantOfRecord.whop),
             metadata: [
                 "external_id": JSONValue.string("connected_account_123")
             ],
@@ -8912,6 +8530,11 @@ import WhopSDK
             otherBusinessDescription: Nullable<String>.value("other_business_description"),
             otherIndustryDescription: Nullable<String>.value("other_industry_description"),
             owner: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -8936,6 +8559,11 @@ import WhopSDK
                 title: "Shine Time Holdings"
             )),
             partner: Optional(Nullable<AccountPartner>.value(AccountPartner(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 email: Nullable<String>.value("email"),
                 id: "id",
                 name: Nullable<String>.value("name"),
@@ -8944,7 +8572,7 @@ import WhopSDK
                 ),
                 referringAccount: Nullable<AccountSummary>.value(AccountSummary(
                     id: "biz_xxxxxxxxxxxxxx",
-                    title: "Acme Bookkeeping"
+                    title: "Shine Time Auto Detailing"
                 )),
                 username: "username",
                 whopPartnerVerifiedAt: Nullable<String>.value("whop_partner_verified_at")
@@ -8970,9 +8598,10 @@ import WhopSDK
                     percentage: Nullable<Double>.value(15)
                 ),
                 resolutionCenterAutoRefund: AccountResolutionCenterAutoRefundControl(
-                    cardThresholdUsd: Nullable<Double>.value(50),
+                    cardThresholdUsd: Nullable<Double>.value(49.99),
                     financingThresholdUsd: Nullable<Double>.value(25),
                     locked: false,
+                    message: Nullable<String>.value("We refunded your payment. Sorry it didn't work out."),
                     paypalThresholdUsd: Nullable<Double>.value(40)
                 ),
                 restrictedPaymentMethods: [
@@ -9019,6 +8648,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -9033,8 +8663,8 @@ import WhopSDK
             )),
             productTaxCode: Nullable<[String: JSONValue]>.value([
                 "id": JSONValue.string("ptc_xxxxxxxxxxxxxx"), 
-                "name": JSONValue.string("General - Digital Goods"), 
-                "product_type": JSONValue.string("digital")
+                "name": JSONValue.string("Services"), 
+                "product_type": JSONValue.string("services")
             ]),
             recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                 AccountRecommendedAction(
@@ -9084,6 +8714,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -9121,7 +8752,7 @@ import WhopSDK
                     status: AccountPartnerRewardStatus.inProgress
                 )
             ]),
-            route: "biz_xxxxxxxxxxxxxx",
+            route: "jordan",
             sendCustomerEmails: false,
             shippingPolicy: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("blurhash"),
@@ -9140,6 +8771,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -9163,6 +8795,7 @@ import WhopSDK
                     website: AccountSocialLinkWebsite.x
                 )
             ],
+            statementDescriptor: Nullable<String>.value("BUSINESS"),
             status: Nullable<String>.value("active"),
             statusReason: Nullable<String>.value("Suspended - Fraudulent activity"),
             storePageConfig: AccountStorePageConfig(
@@ -9173,7 +8806,7 @@ import WhopSDK
             ),
             targetAudience: Nullable<String>.value("Owners of new and enthusiast vehicles in Austin, TX"),
             taxCollectionEnabledStates: [
-                "TX"
+                "AL"
             ],
             taxIdentifiers: [
                 AccountTaxIdentifier(
@@ -9201,6 +8834,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -9361,8 +8995,8 @@ import WhopSDK
             )),
             useLogoAsOpengraphImageFallback: false,
             verification: [
-                "business": JSONValue.null, 
-                "individual": JSONValue.null
+                "business": JSONValue.value, 
+                "individual": JSONValue.value
             ],
             volumeL30DUsd: Nullable<Double>.value(0),
             volumeUsd: Nullable<Double>.value(1.1),
@@ -9403,6 +9037,7 @@ import WhopSDK
                             "date": "date"
                           }
                         ],
+                        "perps": "perps",
                         "reserve": "reserve"
                       },
                       "icon_url": "icon_url",
@@ -9428,6 +9063,7 @@ import WhopSDK
                             "date": "date"
                           }
                         ],
+                        "perps": "perps",
                         "reserve": "reserve"
                       },
                       "icon_url": "icon_url",
@@ -9467,6 +9103,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -9496,6 +9133,7 @@ import WhopSDK
                     "transfer": "active"
                   },
                   "cards": {
+                    "decline_reason": "compromised_identity",
                     "kind": "individual",
                     "status": "approved"
                   },
@@ -9561,6 +9199,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -9590,85 +9229,19 @@ import WhopSDK
                   "invoice_prefix": "invoice_prefix",
                   "level": {
                     "account_level": 1,
-                    "applied_level": 1,
-                    "boosted": true,
-                    "levels": [
-                      {
-                        "level": 1,
-                        "minimum_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "processing_rate_percentage": 1.1,
-                        "regional_rates": [
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          },
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          }
-                        ]
-                      },
-                      {
-                        "level": 1,
-                        "minimum_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "processing_rate_percentage": 1.1,
-                        "regional_rates": [
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          },
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          }
-                        ]
-                      }
-                    ],
-                    "monthly_ads_spend": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
-                    "monthly_card_spend": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
-                    "monthly_qualifying_spend": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
-                    "monthly_trading_volume": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
+                    "current": 1,
                     "points": 1,
                     "points_by_source": {
+                      "actions": 1,
                       "ads": 1,
                       "cards": 1,
                       "partners": 1,
                       "trading": 1
                     },
-                    "points_to_next": 1,
                     "resets_at": "resets_at"
                   },
                   "logo_url": "logo_url",
+                  "merchant_of_record": "whop",
                   "metadata": {
                     "metadata": {
                       "key": "value"
@@ -9681,6 +9254,14 @@ import WhopSDK
                   "other_business_description": "other_business_description",
                   "other_industry_description": "other_industry_description",
                   "owner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -9701,6 +9282,14 @@ import WhopSDK
                     "title": "title"
                   },
                   "partner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "email": "email",
                     "id": "id",
                     "name": "name",
@@ -9745,6 +9334,7 @@ import WhopSDK
                       "card_threshold_usd": 1.1,
                       "financing_threshold_usd": 1.1,
                       "locked": true,
+                      "message": "message",
                       "paypal_threshold_usd": 1.1
                     },
                     "restricted_payment_methods": [
@@ -9804,6 +9394,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -9905,6 +9496,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -9990,6 +9582,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -10021,6 +9614,7 @@ import WhopSDK
                       "website": "x"
                     }
                   ],
+                  "statement_descriptor": "statement_descriptor",
                   "status": "status",
                   "status_reason": "status_reason",
                   "store_page_config": {
@@ -10069,6 +9663,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -10293,6 +9888,7 @@ import WhopSDK
                                 date: "date"
                             )
                         ],
+                        perps: "perps",
                         reserve: "reserve"
                     ),
                     iconUrl: Nullable<String>.value("icon_url"),
@@ -10318,6 +9914,7 @@ import WhopSDK
                                 date: "date"
                             )
                         ],
+                        perps: "perps",
                         reserve: "reserve"
                     ),
                     iconUrl: Nullable<String>.value("icon_url"),
@@ -10359,6 +9956,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -10390,6 +9988,7 @@ import WhopSDK
                 transfer: AccountCapabilitiesTransfer.active
             )),
             cards: Nullable<AccountCards>.value(AccountCards(
+                declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
@@ -10455,6 +10054,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -10486,85 +10086,19 @@ import WhopSDK
             invoicePrefix: Nullable<String>.value("invoice_prefix"),
             level: Nullable<AccountLevel>.value(AccountLevel(
                 accountLevel: 1,
-                appliedLevel: 1,
-                boosted: true,
-                levels: [
-                    AccountProcessingOfferLevel(
-                        level: 1,
-                        minimumSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        processingRatePercentage: 1.1,
-                        regionalRates: [
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            ),
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            )
-                        ]
-                    ),
-                    AccountProcessingOfferLevel(
-                        level: 1,
-                        minimumSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        processingRatePercentage: 1.1,
-                        regionalRates: [
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            ),
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            )
-                        ]
-                    )
-                ],
-                monthlyAdsSpend: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                monthlyCardSpend: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                monthlyQualifyingSpend: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                monthlyTradingVolume: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
+                current: 1,
                 points: 1,
                 pointsBySource: OwnerLevelPoints(
+                    actions: 1,
                     ads: 1,
                     cards: 1,
                     partners: 1,
                     trading: 1
                 ),
-                pointsToNext: Nullable<Int>.value(1),
                 resetsAt: "resets_at"
             )),
             logoUrl: Nullable<String>.value("logo_url"),
+            merchantOfRecord: Nullable<AccountMerchantOfRecord>.value(AccountMerchantOfRecord.whop),
             metadata: [
                 "metadata": JSONValue.object(
                     [
@@ -10579,6 +10113,14 @@ import WhopSDK
             otherBusinessDescription: Nullable<String>.value("other_business_description"),
             otherIndustryDescription: Nullable<String>.value("other_industry_description"),
             owner: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -10599,6 +10141,14 @@ import WhopSDK
                 title: "title"
             )),
             partner: Optional(Nullable<AccountPartner>.value(AccountPartner(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 email: Nullable<String>.value("email"),
                 id: "id",
                 name: Nullable<String>.value("name"),
@@ -10647,6 +10197,7 @@ import WhopSDK
                     cardThresholdUsd: Nullable<Double>.value(1.1),
                     financingThresholdUsd: Nullable<Double>.value(1.1),
                     locked: true,
+                    message: Nullable<String>.value("message"),
                     paypalThresholdUsd: Nullable<Double>.value(1.1)
                 ),
                 restrictedPaymentMethods: [
@@ -10706,6 +10257,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -10811,6 +10363,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -10898,6 +10451,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -10931,6 +10485,7 @@ import WhopSDK
                     website: AccountSocialLinkWebsite.x
                 )
             ],
+            statementDescriptor: Nullable<String>.value("statement_descriptor"),
             status: Nullable<String>.value("status"),
             statusReason: Nullable<String>.value("status_reason"),
             storePageConfig: AccountStorePageConfig(
@@ -10979,6 +10534,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -11320,6 +10876,7 @@ import WhopSDK
                             "date": "2026-01-01"
                           }
                         ],
+                        "perps": "0",
                         "reserve": "0"
                       },
                       "icon_url": "https://assets.whop.com/tokens/usdt.png",
@@ -11339,7 +10896,7 @@ import WhopSDK
                     "state": "TX"
                   },
                   "business_name": "Shine Time Auto Detailing, LLC",
-                  "business_type": "software",
+                  "business_type": "services",
                   "can_transfer_pending_balance_to_children": false,
                   "cancellation_policy": {
                     "blurhash": "blurhash",
@@ -11358,6 +10915,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -11385,6 +10943,7 @@ import WhopSDK
                     "transfer": "active"
                   },
                   "cards": {
+                    "decline_reason": "compromised_identity",
                     "kind": "individual",
                     "status": "approved"
                   },
@@ -11440,6 +10999,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -11462,65 +11022,23 @@ import WhopSDK
                     "hide_member_count"
                   ],
                   "id": "biz_xxxxxxxxxxxxxx",
-                  "industry_type": "trading",
+                  "industry_type": "car_detailing",
                   "invoice_prefix": "INV",
                   "level": {
                     "account_level": 0,
-                    "applied_level": 1,
-                    "boosted": true,
-                    "levels": [
-                      {
-                        "level": 0,
-                        "minimum_spend": {
-                          "amount": "-1234.56",
-                          "currency": "usd",
-                          "decimals": 2,
-                          "display_decimals": 2
-                        },
-                        "processing_rate_percentage": 2.7,
-                        "regional_rates": [
-                          {
-                            "processing_rate_percentage": 1.7,
-                            "region": "us_and_canada"
-                          }
-                        ]
-                      }
-                    ],
-                    "monthly_ads_spend": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "monthly_card_spend": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "monthly_qualifying_spend": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "monthly_trading_volume": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "points": 41000,
+                    "current": 0,
+                    "points": 0,
                     "points_by_source": {
+                      "actions": 0,
                       "ads": 0,
-                      "cards": 40000,
+                      "cards": 0,
                       "partners": 0,
-                      "trading": 1000
+                      "trading": 0
                     },
-                    "points_to_next": 59000,
                     "resets_at": "2026-01-01T12:00:00.000Z"
                   },
                   "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                  "merchant_of_record": "whop",
                   "metadata": {
                     "external_id": "connected_account_123"
                   },
@@ -11531,6 +11049,11 @@ import WhopSDK
                   "other_business_description": "other_business_description",
                   "other_industry_description": "other_industry_description",
                   "owner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -11555,6 +11078,11 @@ import WhopSDK
                     "title": "Shine Time Holdings"
                   },
                   "partner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "email": "email",
                     "id": "id",
                     "name": "name",
@@ -11563,7 +11091,7 @@ import WhopSDK
                     },
                     "referring_account": {
                       "id": "biz_xxxxxxxxxxxxxx",
-                      "title": "Acme Bookkeeping"
+                      "title": "Shine Time Auto Detailing"
                     },
                     "username": "username",
                     "whop_partner_verified_at": "whop_partner_verified_at"
@@ -11589,9 +11117,10 @@ import WhopSDK
                       "percentage": 15
                     },
                     "resolution_center_auto_refund": {
-                      "card_threshold_usd": 50,
+                      "card_threshold_usd": 49.99,
                       "financing_threshold_usd": 25,
                       "locked": false,
+                      "message": "We refunded your payment. Sorry it didn't work out.",
                       "paypal_threshold_usd": 40
                     },
                     "restricted_payment_methods": [
@@ -11638,6 +11167,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -11652,8 +11182,8 @@ import WhopSDK
                   },
                   "product_tax_code": {
                     "id": "ptc_xxxxxxxxxxxxxx",
-                    "name": "General - Digital Goods",
-                    "product_type": "digital"
+                    "name": "Services",
+                    "product_type": "services"
                   },
                   "recommended_actions": [
                     {
@@ -11703,6 +11233,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -11740,7 +11271,7 @@ import WhopSDK
                       "status": "in_progress"
                     }
                   ],
-                  "route": "biz_xxxxxxxxxxxxxx",
+                  "route": "jordan",
                   "send_customer_emails": false,
                   "shipping_policy": {
                     "blurhash": "blurhash",
@@ -11759,6 +11290,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -11782,6 +11314,7 @@ import WhopSDK
                       "website": "x"
                     }
                   ],
+                  "statement_descriptor": "BUSINESS",
                   "status": "active",
                   "status_reason": "Suspended - Fraudulent activity",
                   "store_page_config": {
@@ -11792,7 +11325,7 @@ import WhopSDK
                   },
                   "target_audience": "Owners of new and enthusiast vehicles in Austin, TX",
                   "tax_collection_enabled_states": [
-                    "TX"
+                    "AL"
                   ],
                   "tax_identifiers": [
                     {
@@ -11820,6 +11353,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -12017,6 +11551,7 @@ import WhopSDK
                                 date: "2026-01-01"
                             )
                         ],
+                        perps: "0",
                         reserve: "0"
                     ),
                     iconUrl: Nullable<String>.value("https://assets.whop.com/tokens/usdt.png"),
@@ -12036,7 +11571,7 @@ import WhopSDK
                 "state": JSONValue.string("TX")
             ]),
             businessName: Nullable<String>.value("Shine Time Auto Detailing, LLC"),
-            businessType: Nullable<String>.value("software"),
+            businessType: Nullable<String>.value("services"),
             canTransferPendingBalanceToChildren: false,
             cancellationPolicy: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("blurhash"),
@@ -12055,6 +11590,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -12082,6 +11618,7 @@ import WhopSDK
                 transfer: AccountCapabilitiesTransfer.active
             )),
             cards: Nullable<AccountCards>.value(AccountCards(
+                declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
@@ -12137,6 +11674,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -12159,65 +11697,23 @@ import WhopSDK
                 AccountHomePreferencesItem.hideMemberCount
             ],
             id: "biz_xxxxxxxxxxxxxx",
-            industryType: Nullable<String>.value("trading"),
+            industryType: Nullable<String>.value("car_detailing"),
             invoicePrefix: Nullable<String>.value("INV"),
             level: Nullable<AccountLevel>.value(AccountLevel(
                 accountLevel: 0,
-                appliedLevel: 1,
-                boosted: true,
-                levels: [
-                    AccountProcessingOfferLevel(
-                        level: 0,
-                        minimumSpend: Money(
-                            amount: "-1234.56",
-                            currency: "usd",
-                            decimals: 2,
-                            displayDecimals: 2
-                        ),
-                        processingRatePercentage: 2.7,
-                        regionalRates: [
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.7,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            )
-                        ]
-                    )
-                ],
-                monthlyAdsSpend: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                monthlyCardSpend: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                monthlyQualifyingSpend: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                monthlyTradingVolume: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                points: 41000,
+                current: 0,
+                points: 0,
                 pointsBySource: OwnerLevelPoints(
+                    actions: 0,
                     ads: 0,
-                    cards: 40000,
+                    cards: 0,
                     partners: 0,
-                    trading: 1000
+                    trading: 0
                 ),
-                pointsToNext: Nullable<Int>.value(59000),
                 resetsAt: "2026-01-01T12:00:00.000Z"
             )),
             logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+            merchantOfRecord: Nullable<AccountMerchantOfRecord>.value(AccountMerchantOfRecord.whop),
             metadata: [
                 "external_id": JSONValue.string("connected_account_123")
             ],
@@ -12228,6 +11724,11 @@ import WhopSDK
             otherBusinessDescription: Nullable<String>.value("other_business_description"),
             otherIndustryDescription: Nullable<String>.value("other_industry_description"),
             owner: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -12252,6 +11753,11 @@ import WhopSDK
                 title: "Shine Time Holdings"
             )),
             partner: Optional(Nullable<AccountPartner>.value(AccountPartner(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 email: Nullable<String>.value("email"),
                 id: "id",
                 name: Nullable<String>.value("name"),
@@ -12260,7 +11766,7 @@ import WhopSDK
                 ),
                 referringAccount: Nullable<AccountSummary>.value(AccountSummary(
                     id: "biz_xxxxxxxxxxxxxx",
-                    title: "Acme Bookkeeping"
+                    title: "Shine Time Auto Detailing"
                 )),
                 username: "username",
                 whopPartnerVerifiedAt: Nullable<String>.value("whop_partner_verified_at")
@@ -12286,9 +11792,10 @@ import WhopSDK
                     percentage: Nullable<Double>.value(15)
                 ),
                 resolutionCenterAutoRefund: AccountResolutionCenterAutoRefundControl(
-                    cardThresholdUsd: Nullable<Double>.value(50),
+                    cardThresholdUsd: Nullable<Double>.value(49.99),
                     financingThresholdUsd: Nullable<Double>.value(25),
                     locked: false,
+                    message: Nullable<String>.value("We refunded your payment. Sorry it didn't work out."),
                     paypalThresholdUsd: Nullable<Double>.value(40)
                 ),
                 restrictedPaymentMethods: [
@@ -12335,6 +11842,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -12349,8 +11857,8 @@ import WhopSDK
             )),
             productTaxCode: Nullable<[String: JSONValue]>.value([
                 "id": JSONValue.string("ptc_xxxxxxxxxxxxxx"), 
-                "name": JSONValue.string("General - Digital Goods"), 
-                "product_type": JSONValue.string("digital")
+                "name": JSONValue.string("Services"), 
+                "product_type": JSONValue.string("services")
             ]),
             recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                 AccountRecommendedAction(
@@ -12400,6 +11908,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -12437,7 +11946,7 @@ import WhopSDK
                     status: AccountPartnerRewardStatus.inProgress
                 )
             ]),
-            route: "biz_xxxxxxxxxxxxxx",
+            route: "jordan",
             sendCustomerEmails: false,
             shippingPolicy: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("blurhash"),
@@ -12456,6 +11965,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -12479,6 +11989,7 @@ import WhopSDK
                     website: AccountSocialLinkWebsite.x
                 )
             ],
+            statementDescriptor: Nullable<String>.value("BUSINESS"),
             status: Nullable<String>.value("active"),
             statusReason: Nullable<String>.value("Suspended - Fraudulent activity"),
             storePageConfig: AccountStorePageConfig(
@@ -12489,7 +12000,7 @@ import WhopSDK
             ),
             targetAudience: Nullable<String>.value("Owners of new and enthusiast vehicles in Austin, TX"),
             taxCollectionEnabledStates: [
-                "TX"
+                "AL"
             ],
             taxIdentifiers: [
                 AccountTaxIdentifier(
@@ -12517,6 +12028,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -12677,8 +12189,8 @@ import WhopSDK
             )),
             useLogoAsOpengraphImageFallback: false,
             verification: [
-                "business": JSONValue.null, 
-                "individual": JSONValue.null
+                "business": JSONValue.value, 
+                "individual": JSONValue.value
             ],
             volumeL30DUsd: Nullable<Double>.value(0),
             volumeUsd: Nullable<Double>.value(1.1),
@@ -12722,6 +12234,7 @@ import WhopSDK
                             "date": "date"
                           }
                         ],
+                        "perps": "perps",
                         "reserve": "reserve"
                       },
                       "icon_url": "icon_url",
@@ -12747,6 +12260,7 @@ import WhopSDK
                             "date": "date"
                           }
                         ],
+                        "perps": "perps",
                         "reserve": "reserve"
                       },
                       "icon_url": "icon_url",
@@ -12786,6 +12300,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -12815,6 +12330,7 @@ import WhopSDK
                     "transfer": "active"
                   },
                   "cards": {
+                    "decline_reason": "compromised_identity",
                     "kind": "individual",
                     "status": "approved"
                   },
@@ -12880,6 +12396,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -12909,85 +12426,19 @@ import WhopSDK
                   "invoice_prefix": "invoice_prefix",
                   "level": {
                     "account_level": 1,
-                    "applied_level": 1,
-                    "boosted": true,
-                    "levels": [
-                      {
-                        "level": 1,
-                        "minimum_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "processing_rate_percentage": 1.1,
-                        "regional_rates": [
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          },
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          }
-                        ]
-                      },
-                      {
-                        "level": 1,
-                        "minimum_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "processing_rate_percentage": 1.1,
-                        "regional_rates": [
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          },
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          }
-                        ]
-                      }
-                    ],
-                    "monthly_ads_spend": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
-                    "monthly_card_spend": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
-                    "monthly_qualifying_spend": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
-                    "monthly_trading_volume": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
+                    "current": 1,
                     "points": 1,
                     "points_by_source": {
+                      "actions": 1,
                       "ads": 1,
                       "cards": 1,
                       "partners": 1,
                       "trading": 1
                     },
-                    "points_to_next": 1,
                     "resets_at": "resets_at"
                   },
                   "logo_url": "logo_url",
+                  "merchant_of_record": "whop",
                   "metadata": {
                     "metadata": {
                       "key": "value"
@@ -13000,6 +12451,14 @@ import WhopSDK
                   "other_business_description": "other_business_description",
                   "other_industry_description": "other_industry_description",
                   "owner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -13020,6 +12479,14 @@ import WhopSDK
                     "title": "title"
                   },
                   "partner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "email": "email",
                     "id": "id",
                     "name": "name",
@@ -13064,6 +12531,7 @@ import WhopSDK
                       "card_threshold_usd": 1.1,
                       "financing_threshold_usd": 1.1,
                       "locked": true,
+                      "message": "message",
                       "paypal_threshold_usd": 1.1
                     },
                     "restricted_payment_methods": [
@@ -13123,6 +12591,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -13224,6 +12693,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -13309,6 +12779,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -13340,6 +12811,7 @@ import WhopSDK
                       "website": "x"
                     }
                   ],
+                  "statement_descriptor": "statement_descriptor",
                   "status": "status",
                   "status_reason": "status_reason",
                   "store_page_config": {
@@ -13388,6 +12860,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -13612,6 +13085,7 @@ import WhopSDK
                                 date: "date"
                             )
                         ],
+                        perps: "perps",
                         reserve: "reserve"
                     ),
                     iconUrl: Nullable<String>.value("icon_url"),
@@ -13637,6 +13111,7 @@ import WhopSDK
                                 date: "date"
                             )
                         ],
+                        perps: "perps",
                         reserve: "reserve"
                     ),
                     iconUrl: Nullable<String>.value("icon_url"),
@@ -13678,6 +13153,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -13709,6 +13185,7 @@ import WhopSDK
                 transfer: AccountCapabilitiesTransfer.active
             )),
             cards: Nullable<AccountCards>.value(AccountCards(
+                declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
@@ -13774,6 +13251,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -13805,85 +13283,19 @@ import WhopSDK
             invoicePrefix: Nullable<String>.value("invoice_prefix"),
             level: Nullable<AccountLevel>.value(AccountLevel(
                 accountLevel: 1,
-                appliedLevel: 1,
-                boosted: true,
-                levels: [
-                    AccountProcessingOfferLevel(
-                        level: 1,
-                        minimumSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        processingRatePercentage: 1.1,
-                        regionalRates: [
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            ),
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            )
-                        ]
-                    ),
-                    AccountProcessingOfferLevel(
-                        level: 1,
-                        minimumSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        processingRatePercentage: 1.1,
-                        regionalRates: [
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            ),
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            )
-                        ]
-                    )
-                ],
-                monthlyAdsSpend: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                monthlyCardSpend: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                monthlyQualifyingSpend: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                monthlyTradingVolume: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
+                current: 1,
                 points: 1,
                 pointsBySource: OwnerLevelPoints(
+                    actions: 1,
                     ads: 1,
                     cards: 1,
                     partners: 1,
                     trading: 1
                 ),
-                pointsToNext: Nullable<Int>.value(1),
                 resetsAt: "resets_at"
             )),
             logoUrl: Nullable<String>.value("logo_url"),
+            merchantOfRecord: Nullable<AccountMerchantOfRecord>.value(AccountMerchantOfRecord.whop),
             metadata: [
                 "metadata": JSONValue.object(
                     [
@@ -13898,6 +13310,14 @@ import WhopSDK
             otherBusinessDescription: Nullable<String>.value("other_business_description"),
             otherIndustryDescription: Nullable<String>.value("other_industry_description"),
             owner: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -13918,6 +13338,14 @@ import WhopSDK
                 title: "title"
             )),
             partner: Optional(Nullable<AccountPartner>.value(AccountPartner(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 email: Nullable<String>.value("email"),
                 id: "id",
                 name: Nullable<String>.value("name"),
@@ -13966,6 +13394,7 @@ import WhopSDK
                     cardThresholdUsd: Nullable<Double>.value(1.1),
                     financingThresholdUsd: Nullable<Double>.value(1.1),
                     locked: true,
+                    message: Nullable<String>.value("message"),
                     paypalThresholdUsd: Nullable<Double>.value(1.1)
                 ),
                 restrictedPaymentMethods: [
@@ -14025,6 +13454,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -14130,6 +13560,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -14217,6 +13648,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -14250,6 +13682,7 @@ import WhopSDK
                     website: AccountSocialLinkWebsite.x
                 )
             ],
+            statementDescriptor: Nullable<String>.value("statement_descriptor"),
             status: Nullable<String>.value("status"),
             statusReason: Nullable<String>.value("status_reason"),
             storePageConfig: AccountStorePageConfig(
@@ -14298,6 +13731,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -14582,6 +14016,7 @@ import WhopSDK
                             "date": "2026-01-01"
                           }
                         ],
+                        "perps": "0",
                         "reserve": "0"
                       },
                       "icon_url": "https://assets.whop.com/tokens/usdt.png",
@@ -14601,7 +14036,7 @@ import WhopSDK
                     "state": "TX"
                   },
                   "business_name": "Shine Time Auto Detailing, LLC",
-                  "business_type": "software",
+                  "business_type": "services",
                   "can_transfer_pending_balance_to_children": false,
                   "cancellation_policy": {
                     "blurhash": "blurhash",
@@ -14620,6 +14055,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -14647,6 +14083,7 @@ import WhopSDK
                     "transfer": "active"
                   },
                   "cards": {
+                    "decline_reason": "compromised_identity",
                     "kind": "individual",
                     "status": "approved"
                   },
@@ -14702,6 +14139,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -14724,65 +14162,23 @@ import WhopSDK
                     "hide_member_count"
                   ],
                   "id": "biz_xxxxxxxxxxxxxx",
-                  "industry_type": "trading",
+                  "industry_type": "car_detailing",
                   "invoice_prefix": "INV",
                   "level": {
                     "account_level": 0,
-                    "applied_level": 1,
-                    "boosted": true,
-                    "levels": [
-                      {
-                        "level": 0,
-                        "minimum_spend": {
-                          "amount": "-1234.56",
-                          "currency": "usd",
-                          "decimals": 2,
-                          "display_decimals": 2
-                        },
-                        "processing_rate_percentage": 2.7,
-                        "regional_rates": [
-                          {
-                            "processing_rate_percentage": 1.7,
-                            "region": "us_and_canada"
-                          }
-                        ]
-                      }
-                    ],
-                    "monthly_ads_spend": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "monthly_card_spend": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "monthly_qualifying_spend": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "monthly_trading_volume": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "points": 41000,
+                    "current": 0,
+                    "points": 0,
                     "points_by_source": {
+                      "actions": 0,
                       "ads": 0,
-                      "cards": 40000,
+                      "cards": 0,
                       "partners": 0,
-                      "trading": 1000
+                      "trading": 0
                     },
-                    "points_to_next": 59000,
                     "resets_at": "2026-01-01T12:00:00.000Z"
                   },
                   "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                  "merchant_of_record": "whop",
                   "metadata": {
                     "external_id": "connected_account_123"
                   },
@@ -14793,6 +14189,11 @@ import WhopSDK
                   "other_business_description": "other_business_description",
                   "other_industry_description": "other_industry_description",
                   "owner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -14817,6 +14218,11 @@ import WhopSDK
                     "title": "Shine Time Holdings"
                   },
                   "partner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "email": "email",
                     "id": "id",
                     "name": "name",
@@ -14825,7 +14231,7 @@ import WhopSDK
                     },
                     "referring_account": {
                       "id": "biz_xxxxxxxxxxxxxx",
-                      "title": "Acme Bookkeeping"
+                      "title": "Shine Time Auto Detailing"
                     },
                     "username": "username",
                     "whop_partner_verified_at": "whop_partner_verified_at"
@@ -14851,9 +14257,10 @@ import WhopSDK
                       "percentage": 15
                     },
                     "resolution_center_auto_refund": {
-                      "card_threshold_usd": 50,
+                      "card_threshold_usd": 49.99,
                       "financing_threshold_usd": 25,
                       "locked": false,
+                      "message": "We refunded your payment. Sorry it didn't work out.",
                       "paypal_threshold_usd": 40
                     },
                     "restricted_payment_methods": [
@@ -14900,6 +14307,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -14914,8 +14322,8 @@ import WhopSDK
                   },
                   "product_tax_code": {
                     "id": "ptc_xxxxxxxxxxxxxx",
-                    "name": "General - Digital Goods",
-                    "product_type": "digital"
+                    "name": "Services",
+                    "product_type": "services"
                   },
                   "recommended_actions": [
                     {
@@ -14965,6 +14373,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -15002,7 +14411,7 @@ import WhopSDK
                       "status": "in_progress"
                     }
                   ],
-                  "route": "biz_xxxxxxxxxxxxxx",
+                  "route": "jordan",
                   "send_customer_emails": false,
                   "shipping_policy": {
                     "blurhash": "blurhash",
@@ -15021,6 +14430,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -15044,6 +14454,7 @@ import WhopSDK
                       "website": "x"
                     }
                   ],
+                  "statement_descriptor": "BUSINESS",
                   "status": "active",
                   "status_reason": "Suspended - Fraudulent activity",
                   "store_page_config": {
@@ -15054,7 +14465,7 @@ import WhopSDK
                   },
                   "target_audience": "Owners of new and enthusiast vehicles in Austin, TX",
                   "tax_collection_enabled_states": [
-                    "TX"
+                    "AL"
                   ],
                   "tax_identifiers": [
                     {
@@ -15082,6 +14493,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -15279,6 +14691,7 @@ import WhopSDK
                                 date: "2026-01-01"
                             )
                         ],
+                        perps: "0",
                         reserve: "0"
                     ),
                     iconUrl: Nullable<String>.value("https://assets.whop.com/tokens/usdt.png"),
@@ -15298,7 +14711,7 @@ import WhopSDK
                 "state": JSONValue.string("TX")
             ]),
             businessName: Nullable<String>.value("Shine Time Auto Detailing, LLC"),
-            businessType: Nullable<String>.value("software"),
+            businessType: Nullable<String>.value("services"),
             canTransferPendingBalanceToChildren: false,
             cancellationPolicy: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("blurhash"),
@@ -15317,6 +14730,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -15344,6 +14758,7 @@ import WhopSDK
                 transfer: AccountCapabilitiesTransfer.active
             )),
             cards: Nullable<AccountCards>.value(AccountCards(
+                declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
@@ -15399,6 +14814,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -15421,65 +14837,23 @@ import WhopSDK
                 AccountHomePreferencesItem.hideMemberCount
             ],
             id: "biz_xxxxxxxxxxxxxx",
-            industryType: Nullable<String>.value("trading"),
+            industryType: Nullable<String>.value("car_detailing"),
             invoicePrefix: Nullable<String>.value("INV"),
             level: Nullable<AccountLevel>.value(AccountLevel(
                 accountLevel: 0,
-                appliedLevel: 1,
-                boosted: true,
-                levels: [
-                    AccountProcessingOfferLevel(
-                        level: 0,
-                        minimumSpend: Money(
-                            amount: "-1234.56",
-                            currency: "usd",
-                            decimals: 2,
-                            displayDecimals: 2
-                        ),
-                        processingRatePercentage: 2.7,
-                        regionalRates: [
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.7,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            )
-                        ]
-                    )
-                ],
-                monthlyAdsSpend: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                monthlyCardSpend: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                monthlyQualifyingSpend: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                monthlyTradingVolume: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                points: 41000,
+                current: 0,
+                points: 0,
                 pointsBySource: OwnerLevelPoints(
+                    actions: 0,
                     ads: 0,
-                    cards: 40000,
+                    cards: 0,
                     partners: 0,
-                    trading: 1000
+                    trading: 0
                 ),
-                pointsToNext: Nullable<Int>.value(59000),
                 resetsAt: "2026-01-01T12:00:00.000Z"
             )),
             logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+            merchantOfRecord: Nullable<AccountMerchantOfRecord>.value(AccountMerchantOfRecord.whop),
             metadata: [
                 "external_id": JSONValue.string("connected_account_123")
             ],
@@ -15490,6 +14864,11 @@ import WhopSDK
             otherBusinessDescription: Nullable<String>.value("other_business_description"),
             otherIndustryDescription: Nullable<String>.value("other_industry_description"),
             owner: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -15514,6 +14893,11 @@ import WhopSDK
                 title: "Shine Time Holdings"
             )),
             partner: Optional(Nullable<AccountPartner>.value(AccountPartner(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 email: Nullable<String>.value("email"),
                 id: "id",
                 name: Nullable<String>.value("name"),
@@ -15522,7 +14906,7 @@ import WhopSDK
                 ),
                 referringAccount: Nullable<AccountSummary>.value(AccountSummary(
                     id: "biz_xxxxxxxxxxxxxx",
-                    title: "Acme Bookkeeping"
+                    title: "Shine Time Auto Detailing"
                 )),
                 username: "username",
                 whopPartnerVerifiedAt: Nullable<String>.value("whop_partner_verified_at")
@@ -15548,9 +14932,10 @@ import WhopSDK
                     percentage: Nullable<Double>.value(15)
                 ),
                 resolutionCenterAutoRefund: AccountResolutionCenterAutoRefundControl(
-                    cardThresholdUsd: Nullable<Double>.value(50),
+                    cardThresholdUsd: Nullable<Double>.value(49.99),
                     financingThresholdUsd: Nullable<Double>.value(25),
                     locked: false,
+                    message: Nullable<String>.value("We refunded your payment. Sorry it didn't work out."),
                     paypalThresholdUsd: Nullable<Double>.value(40)
                 ),
                 restrictedPaymentMethods: [
@@ -15597,6 +14982,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -15611,8 +14997,8 @@ import WhopSDK
             )),
             productTaxCode: Nullable<[String: JSONValue]>.value([
                 "id": JSONValue.string("ptc_xxxxxxxxxxxxxx"), 
-                "name": JSONValue.string("General - Digital Goods"), 
-                "product_type": JSONValue.string("digital")
+                "name": JSONValue.string("Services"), 
+                "product_type": JSONValue.string("services")
             ]),
             recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                 AccountRecommendedAction(
@@ -15662,6 +15048,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -15699,7 +15086,7 @@ import WhopSDK
                     status: AccountPartnerRewardStatus.inProgress
                 )
             ]),
-            route: "biz_xxxxxxxxxxxxxx",
+            route: "jordan",
             sendCustomerEmails: false,
             shippingPolicy: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("blurhash"),
@@ -15718,6 +15105,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -15741,6 +15129,7 @@ import WhopSDK
                     website: AccountSocialLinkWebsite.x
                 )
             ],
+            statementDescriptor: Nullable<String>.value("BUSINESS"),
             status: Nullable<String>.value("active"),
             statusReason: Nullable<String>.value("Suspended - Fraudulent activity"),
             storePageConfig: AccountStorePageConfig(
@@ -15751,7 +15140,7 @@ import WhopSDK
             ),
             targetAudience: Nullable<String>.value("Owners of new and enthusiast vehicles in Austin, TX"),
             taxCollectionEnabledStates: [
-                "TX"
+                "AL"
             ],
             taxIdentifiers: [
                 AccountTaxIdentifier(
@@ -15779,6 +15168,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -15939,8 +15329,8 @@ import WhopSDK
             )),
             useLogoAsOpengraphImageFallback: false,
             verification: [
-                "business": JSONValue.null, 
-                "individual": JSONValue.null
+                "business": JSONValue.value, 
+                "individual": JSONValue.value
             ],
             volumeL30DUsd: Nullable<Double>.value(0),
             volumeUsd: Nullable<Double>.value(1.1),
@@ -15985,6 +15375,7 @@ import WhopSDK
                             "date": "date"
                           }
                         ],
+                        "perps": "perps",
                         "reserve": "reserve"
                       },
                       "icon_url": "icon_url",
@@ -16010,6 +15401,7 @@ import WhopSDK
                             "date": "date"
                           }
                         ],
+                        "perps": "perps",
                         "reserve": "reserve"
                       },
                       "icon_url": "icon_url",
@@ -16049,6 +15441,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -16078,6 +15471,7 @@ import WhopSDK
                     "transfer": "active"
                   },
                   "cards": {
+                    "decline_reason": "compromised_identity",
                     "kind": "individual",
                     "status": "approved"
                   },
@@ -16143,6 +15537,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -16172,85 +15567,19 @@ import WhopSDK
                   "invoice_prefix": "invoice_prefix",
                   "level": {
                     "account_level": 1,
-                    "applied_level": 1,
-                    "boosted": true,
-                    "levels": [
-                      {
-                        "level": 1,
-                        "minimum_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "processing_rate_percentage": 1.1,
-                        "regional_rates": [
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          },
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          }
-                        ]
-                      },
-                      {
-                        "level": 1,
-                        "minimum_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "processing_rate_percentage": 1.1,
-                        "regional_rates": [
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          },
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          }
-                        ]
-                      }
-                    ],
-                    "monthly_ads_spend": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
-                    "monthly_card_spend": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
-                    "monthly_qualifying_spend": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
-                    "monthly_trading_volume": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
+                    "current": 1,
                     "points": 1,
                     "points_by_source": {
+                      "actions": 1,
                       "ads": 1,
                       "cards": 1,
                       "partners": 1,
                       "trading": 1
                     },
-                    "points_to_next": 1,
                     "resets_at": "resets_at"
                   },
                   "logo_url": "logo_url",
+                  "merchant_of_record": "whop",
                   "metadata": {
                     "metadata": {
                       "key": "value"
@@ -16263,6 +15592,14 @@ import WhopSDK
                   "other_business_description": "other_business_description",
                   "other_industry_description": "other_industry_description",
                   "owner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -16283,6 +15620,14 @@ import WhopSDK
                     "title": "title"
                   },
                   "partner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "email": "email",
                     "id": "id",
                     "name": "name",
@@ -16327,6 +15672,7 @@ import WhopSDK
                       "card_threshold_usd": 1.1,
                       "financing_threshold_usd": 1.1,
                       "locked": true,
+                      "message": "message",
                       "paypal_threshold_usd": 1.1
                     },
                     "restricted_payment_methods": [
@@ -16386,6 +15732,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -16487,6 +15834,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -16572,6 +15920,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -16603,6 +15952,7 @@ import WhopSDK
                       "website": "x"
                     }
                   ],
+                  "statement_descriptor": "statement_descriptor",
                   "status": "status",
                   "status_reason": "status_reason",
                   "store_page_config": {
@@ -16651,6 +16001,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -16875,6 +16226,7 @@ import WhopSDK
                                 date: "date"
                             )
                         ],
+                        perps: "perps",
                         reserve: "reserve"
                     ),
                     iconUrl: Nullable<String>.value("icon_url"),
@@ -16900,6 +16252,7 @@ import WhopSDK
                                 date: "date"
                             )
                         ],
+                        perps: "perps",
                         reserve: "reserve"
                     ),
                     iconUrl: Nullable<String>.value("icon_url"),
@@ -16941,6 +16294,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -16972,6 +16326,7 @@ import WhopSDK
                 transfer: AccountCapabilitiesTransfer.active
             )),
             cards: Nullable<AccountCards>.value(AccountCards(
+                declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
@@ -17037,6 +16392,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -17068,85 +16424,19 @@ import WhopSDK
             invoicePrefix: Nullable<String>.value("invoice_prefix"),
             level: Nullable<AccountLevel>.value(AccountLevel(
                 accountLevel: 1,
-                appliedLevel: 1,
-                boosted: true,
-                levels: [
-                    AccountProcessingOfferLevel(
-                        level: 1,
-                        minimumSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        processingRatePercentage: 1.1,
-                        regionalRates: [
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            ),
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            )
-                        ]
-                    ),
-                    AccountProcessingOfferLevel(
-                        level: 1,
-                        minimumSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        processingRatePercentage: 1.1,
-                        regionalRates: [
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            ),
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            )
-                        ]
-                    )
-                ],
-                monthlyAdsSpend: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                monthlyCardSpend: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                monthlyQualifyingSpend: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                monthlyTradingVolume: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
+                current: 1,
                 points: 1,
                 pointsBySource: OwnerLevelPoints(
+                    actions: 1,
                     ads: 1,
                     cards: 1,
                     partners: 1,
                     trading: 1
                 ),
-                pointsToNext: Nullable<Int>.value(1),
                 resetsAt: "resets_at"
             )),
             logoUrl: Nullable<String>.value("logo_url"),
+            merchantOfRecord: Nullable<AccountMerchantOfRecord>.value(AccountMerchantOfRecord.whop),
             metadata: [
                 "metadata": JSONValue.object(
                     [
@@ -17161,6 +16451,14 @@ import WhopSDK
             otherBusinessDescription: Nullable<String>.value("other_business_description"),
             otherIndustryDescription: Nullable<String>.value("other_industry_description"),
             owner: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -17181,6 +16479,14 @@ import WhopSDK
                 title: "title"
             )),
             partner: Optional(Nullable<AccountPartner>.value(AccountPartner(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 email: Nullable<String>.value("email"),
                 id: "id",
                 name: Nullable<String>.value("name"),
@@ -17229,6 +16535,7 @@ import WhopSDK
                     cardThresholdUsd: Nullable<Double>.value(1.1),
                     financingThresholdUsd: Nullable<Double>.value(1.1),
                     locked: true,
+                    message: Nullable<String>.value("message"),
                     paypalThresholdUsd: Nullable<Double>.value(1.1)
                 ),
                 restrictedPaymentMethods: [
@@ -17288,6 +16595,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -17393,6 +16701,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -17480,6 +16789,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -17513,6 +16823,7 @@ import WhopSDK
                     website: AccountSocialLinkWebsite.x
                 )
             ],
+            statementDescriptor: Nullable<String>.value("statement_descriptor"),
             status: Nullable<String>.value("status"),
             statusReason: Nullable<String>.value("status_reason"),
             storePageConfig: AccountStorePageConfig(
@@ -17561,6 +16872,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -17989,6 +17301,7 @@ import WhopSDK
                             "date": "2026-01-01"
                           }
                         ],
+                        "perps": "0",
                         "reserve": "0"
                       },
                       "icon_url": "https://assets.whop.com/tokens/usdt.png",
@@ -18008,7 +17321,7 @@ import WhopSDK
                     "state": "TX"
                   },
                   "business_name": "Shine Time Auto Detailing, LLC",
-                  "business_type": "software",
+                  "business_type": "services",
                   "can_transfer_pending_balance_to_children": false,
                   "cancellation_policy": {
                     "blurhash": "blurhash",
@@ -18027,6 +17340,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -18054,6 +17368,7 @@ import WhopSDK
                     "transfer": "active"
                   },
                   "cards": {
+                    "decline_reason": "compromised_identity",
                     "kind": "individual",
                     "status": "approved"
                   },
@@ -18109,6 +17424,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -18131,65 +17447,23 @@ import WhopSDK
                     "hide_member_count"
                   ],
                   "id": "biz_xxxxxxxxxxxxxx",
-                  "industry_type": "trading",
+                  "industry_type": "car_detailing",
                   "invoice_prefix": "INV",
                   "level": {
                     "account_level": 0,
-                    "applied_level": 1,
-                    "boosted": true,
-                    "levels": [
-                      {
-                        "level": 0,
-                        "minimum_spend": {
-                          "amount": "-1234.56",
-                          "currency": "usd",
-                          "decimals": 2,
-                          "display_decimals": 2
-                        },
-                        "processing_rate_percentage": 2.7,
-                        "regional_rates": [
-                          {
-                            "processing_rate_percentage": 1.7,
-                            "region": "us_and_canada"
-                          }
-                        ]
-                      }
-                    ],
-                    "monthly_ads_spend": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "monthly_card_spend": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "monthly_qualifying_spend": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "monthly_trading_volume": {
-                      "amount": "-1234.56",
-                      "currency": "usd",
-                      "decimals": 2,
-                      "display_decimals": 2
-                    },
-                    "points": 41000,
+                    "current": 0,
+                    "points": 0,
                     "points_by_source": {
+                      "actions": 0,
                       "ads": 0,
-                      "cards": 40000,
+                      "cards": 0,
                       "partners": 0,
-                      "trading": 1000
+                      "trading": 0
                     },
-                    "points_to_next": 59000,
                     "resets_at": "2026-01-01T12:00:00.000Z"
                   },
                   "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                  "merchant_of_record": "whop",
                   "metadata": {
                     "external_id": "connected_account_123"
                   },
@@ -18200,6 +17474,11 @@ import WhopSDK
                   "other_business_description": "other_business_description",
                   "other_industry_description": "other_industry_description",
                   "owner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -18224,6 +17503,11 @@ import WhopSDK
                     "title": "Shine Time Holdings"
                   },
                   "partner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "email": "email",
                     "id": "id",
                     "name": "name",
@@ -18232,7 +17516,7 @@ import WhopSDK
                     },
                     "referring_account": {
                       "id": "biz_xxxxxxxxxxxxxx",
-                      "title": "Acme Bookkeeping"
+                      "title": "Shine Time Auto Detailing"
                     },
                     "username": "username",
                     "whop_partner_verified_at": "whop_partner_verified_at"
@@ -18258,9 +17542,10 @@ import WhopSDK
                       "percentage": 15
                     },
                     "resolution_center_auto_refund": {
-                      "card_threshold_usd": 50,
+                      "card_threshold_usd": 49.99,
                       "financing_threshold_usd": 25,
                       "locked": false,
+                      "message": "We refunded your payment. Sorry it didn't work out.",
                       "paypal_threshold_usd": 40
                     },
                     "restricted_payment_methods": [
@@ -18307,6 +17592,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -18321,8 +17607,8 @@ import WhopSDK
                   },
                   "product_tax_code": {
                     "id": "ptc_xxxxxxxxxxxxxx",
-                    "name": "General - Digital Goods",
-                    "product_type": "digital"
+                    "name": "Services",
+                    "product_type": "services"
                   },
                   "recommended_actions": [
                     {
@@ -18372,6 +17658,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -18409,7 +17696,7 @@ import WhopSDK
                       "status": "in_progress"
                     }
                   ],
-                  "route": "biz_xxxxxxxxxxxxxx",
+                  "route": "jordan",
                   "send_customer_emails": false,
                   "shipping_policy": {
                     "blurhash": "blurhash",
@@ -18428,6 +17715,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -18451,6 +17739,7 @@ import WhopSDK
                       "website": "x"
                     }
                   ],
+                  "statement_descriptor": "BUSINESS",
                   "status": "active",
                   "status_reason": "Suspended - Fraudulent activity",
                   "store_page_config": {
@@ -18461,7 +17750,7 @@ import WhopSDK
                   },
                   "target_audience": "Owners of new and enthusiast vehicles in Austin, TX",
                   "tax_collection_enabled_states": [
-                    "TX"
+                    "AL"
                   ],
                   "tax_identifiers": [
                     {
@@ -18489,6 +17778,7 @@ import WhopSDK
                       }
                     ],
                     "object": "file",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": false,
                     "size": 9670,
                     "upload_headers": {
@@ -18686,6 +17976,7 @@ import WhopSDK
                                 date: "2026-01-01"
                             )
                         ],
+                        perps: "0",
                         reserve: "0"
                     ),
                     iconUrl: Nullable<String>.value("https://assets.whop.com/tokens/usdt.png"),
@@ -18705,7 +17996,7 @@ import WhopSDK
                 "state": JSONValue.string("TX")
             ]),
             businessName: Nullable<String>.value("Shine Time Auto Detailing, LLC"),
-            businessType: Nullable<String>.value("software"),
+            businessType: Nullable<String>.value("services"),
             canTransferPendingBalanceToChildren: false,
             cancellationPolicy: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("blurhash"),
@@ -18724,6 +18015,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -18751,6 +18043,7 @@ import WhopSDK
                 transfer: AccountCapabilitiesTransfer.active
             )),
             cards: Nullable<AccountCards>.value(AccountCards(
+                declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
@@ -18806,6 +18099,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -18828,65 +18122,23 @@ import WhopSDK
                 AccountHomePreferencesItem.hideMemberCount
             ],
             id: "biz_xxxxxxxxxxxxxx",
-            industryType: Nullable<String>.value("trading"),
+            industryType: Nullable<String>.value("car_detailing"),
             invoicePrefix: Nullable<String>.value("INV"),
             level: Nullable<AccountLevel>.value(AccountLevel(
                 accountLevel: 0,
-                appliedLevel: 1,
-                boosted: true,
-                levels: [
-                    AccountProcessingOfferLevel(
-                        level: 0,
-                        minimumSpend: Money(
-                            amount: "-1234.56",
-                            currency: "usd",
-                            decimals: 2,
-                            displayDecimals: 2
-                        ),
-                        processingRatePercentage: 2.7,
-                        regionalRates: [
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.7,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            )
-                        ]
-                    )
-                ],
-                monthlyAdsSpend: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                monthlyCardSpend: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                monthlyQualifyingSpend: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                monthlyTradingVolume: Money(
-                    amount: "-1234.56",
-                    currency: "usd",
-                    decimals: 2,
-                    displayDecimals: 2
-                ),
-                points: 41000,
+                current: 0,
+                points: 0,
                 pointsBySource: OwnerLevelPoints(
+                    actions: 0,
                     ads: 0,
-                    cards: 40000,
+                    cards: 0,
                     partners: 0,
-                    trading: 1000
+                    trading: 0
                 ),
-                pointsToNext: Nullable<Int>.value(59000),
                 resetsAt: "2026-01-01T12:00:00.000Z"
             )),
             logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+            merchantOfRecord: Nullable<AccountMerchantOfRecord>.value(AccountMerchantOfRecord.whop),
             metadata: [
                 "external_id": JSONValue.string("connected_account_123")
             ],
@@ -18897,6 +18149,11 @@ import WhopSDK
             otherBusinessDescription: Nullable<String>.value("other_business_description"),
             otherIndustryDescription: Nullable<String>.value("other_industry_description"),
             owner: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -18921,6 +18178,11 @@ import WhopSDK
                 title: "Shine Time Holdings"
             )),
             partner: Optional(Nullable<AccountPartner>.value(AccountPartner(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 email: Nullable<String>.value("email"),
                 id: "id",
                 name: Nullable<String>.value("name"),
@@ -18929,7 +18191,7 @@ import WhopSDK
                 ),
                 referringAccount: Nullable<AccountSummary>.value(AccountSummary(
                     id: "biz_xxxxxxxxxxxxxx",
-                    title: "Acme Bookkeeping"
+                    title: "Shine Time Auto Detailing"
                 )),
                 username: "username",
                 whopPartnerVerifiedAt: Nullable<String>.value("whop_partner_verified_at")
@@ -18955,9 +18217,10 @@ import WhopSDK
                     percentage: Nullable<Double>.value(15)
                 ),
                 resolutionCenterAutoRefund: AccountResolutionCenterAutoRefundControl(
-                    cardThresholdUsd: Nullable<Double>.value(50),
+                    cardThresholdUsd: Nullable<Double>.value(49.99),
                     financingThresholdUsd: Nullable<Double>.value(25),
                     locked: false,
+                    message: Nullable<String>.value("We refunded your payment. Sorry it didn't work out."),
                     paypalThresholdUsd: Nullable<Double>.value(40)
                 ),
                 restrictedPaymentMethods: [
@@ -19004,6 +18267,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -19018,8 +18282,8 @@ import WhopSDK
             )),
             productTaxCode: Nullable<[String: JSONValue]>.value([
                 "id": JSONValue.string("ptc_xxxxxxxxxxxxxx"), 
-                "name": JSONValue.string("General - Digital Goods"), 
-                "product_type": JSONValue.string("digital")
+                "name": JSONValue.string("Services"), 
+                "product_type": JSONValue.string("services")
             ]),
             recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                 AccountRecommendedAction(
@@ -19069,6 +18333,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -19106,7 +18371,7 @@ import WhopSDK
                     status: AccountPartnerRewardStatus.inProgress
                 )
             ]),
-            route: "biz_xxxxxxxxxxxxxx",
+            route: "jordan",
             sendCustomerEmails: false,
             shippingPolicy: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("blurhash"),
@@ -19125,6 +18390,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -19148,6 +18414,7 @@ import WhopSDK
                     website: AccountSocialLinkWebsite.x
                 )
             ],
+            statementDescriptor: Nullable<String>.value("BUSINESS"),
             status: Nullable<String>.value("active"),
             statusReason: Nullable<String>.value("Suspended - Fraudulent activity"),
             storePageConfig: AccountStorePageConfig(
@@ -19158,7 +18425,7 @@ import WhopSDK
             ),
             targetAudience: Nullable<String>.value("Owners of new and enthusiast vehicles in Austin, TX"),
             taxCollectionEnabledStates: [
-                "TX"
+                "AL"
             ],
             taxIdentifiers: [
                 AccountTaxIdentifier(
@@ -19186,6 +18453,7 @@ import WhopSDK
                     )
                 ])),
                 object: "file",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: false,
                 size: Nullable<Int>.value(9670),
                 uploadHeaders: Optional([
@@ -19346,8 +18614,8 @@ import WhopSDK
             )),
             useLogoAsOpengraphImageFallback: false,
             verification: [
-                "business": JSONValue.null, 
-                "individual": JSONValue.null
+                "business": JSONValue.value, 
+                "individual": JSONValue.value
             ],
             volumeL30DUsd: Nullable<Double>.value(0),
             volumeUsd: Nullable<Double>.value(1.1),
@@ -19391,6 +18659,7 @@ import WhopSDK
                             "date": "date"
                           }
                         ],
+                        "perps": "perps",
                         "reserve": "reserve"
                       },
                       "icon_url": "icon_url",
@@ -19416,6 +18685,7 @@ import WhopSDK
                             "date": "date"
                           }
                         ],
+                        "perps": "perps",
                         "reserve": "reserve"
                       },
                       "icon_url": "icon_url",
@@ -19455,6 +18725,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -19484,6 +18755,7 @@ import WhopSDK
                     "transfer": "active"
                   },
                   "cards": {
+                    "decline_reason": "compromised_identity",
                     "kind": "individual",
                     "status": "approved"
                   },
@@ -19549,6 +18821,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -19578,85 +18851,19 @@ import WhopSDK
                   "invoice_prefix": "invoice_prefix",
                   "level": {
                     "account_level": 1,
-                    "applied_level": 1,
-                    "boosted": true,
-                    "levels": [
-                      {
-                        "level": 1,
-                        "minimum_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "processing_rate_percentage": 1.1,
-                        "regional_rates": [
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          },
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          }
-                        ]
-                      },
-                      {
-                        "level": 1,
-                        "minimum_spend": {
-                          "amount": "amount",
-                          "currency": "currency",
-                          "decimals": 1,
-                          "display_decimals": 1
-                        },
-                        "processing_rate_percentage": 1.1,
-                        "regional_rates": [
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          },
-                          {
-                            "processing_rate_percentage": 1.1,
-                            "region": "us_and_canada"
-                          }
-                        ]
-                      }
-                    ],
-                    "monthly_ads_spend": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
-                    "monthly_card_spend": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
-                    "monthly_qualifying_spend": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
-                    "monthly_trading_volume": {
-                      "amount": "amount",
-                      "currency": "currency",
-                      "decimals": 1,
-                      "display_decimals": 1
-                    },
+                    "current": 1,
                     "points": 1,
                     "points_by_source": {
+                      "actions": 1,
                       "ads": 1,
                       "cards": 1,
                       "partners": 1,
                       "trading": 1
                     },
-                    "points_to_next": 1,
                     "resets_at": "resets_at"
                   },
                   "logo_url": "logo_url",
+                  "merchant_of_record": "whop",
                   "metadata": {
                     "metadata": {
                       "key": "value"
@@ -19669,6 +18876,14 @@ import WhopSDK
                   "other_business_description": "other_business_description",
                   "other_industry_description": "other_industry_description",
                   "owner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -19689,6 +18904,14 @@ import WhopSDK
                     "title": "title"
                   },
                   "partner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "email": "email",
                     "id": "id",
                     "name": "name",
@@ -19733,6 +18956,7 @@ import WhopSDK
                       "card_threshold_usd": 1.1,
                       "financing_threshold_usd": 1.1,
                       "locked": true,
+                      "message": "message",
                       "paypal_threshold_usd": 1.1
                     },
                     "restricted_payment_methods": [
@@ -19792,6 +19016,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -19893,6 +19118,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -19978,6 +19204,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -20009,6 +19236,7 @@ import WhopSDK
                       "website": "x"
                     }
                   ],
+                  "statement_descriptor": "statement_descriptor",
                   "status": "status",
                   "status_reason": "status_reason",
                   "store_page_config": {
@@ -20057,6 +19285,7 @@ import WhopSDK
                       }
                     ],
                     "object": "object",
+                    "optimized_url": "optimized_url",
                     "removed_by_moderation": true,
                     "size": 1,
                     "upload_headers": {
@@ -20281,6 +19510,7 @@ import WhopSDK
                                 date: "date"
                             )
                         ],
+                        perps: "perps",
                         reserve: "reserve"
                     ),
                     iconUrl: Nullable<String>.value("icon_url"),
@@ -20306,6 +19536,7 @@ import WhopSDK
                                 date: "date"
                             )
                         ],
+                        perps: "perps",
                         reserve: "reserve"
                     ),
                     iconUrl: Nullable<String>.value("icon_url"),
@@ -20347,6 +19578,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -20378,6 +19610,7 @@ import WhopSDK
                 transfer: AccountCapabilitiesTransfer.active
             )),
             cards: Nullable<AccountCards>.value(AccountCards(
+                declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
@@ -20443,6 +19676,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -20474,85 +19708,19 @@ import WhopSDK
             invoicePrefix: Nullable<String>.value("invoice_prefix"),
             level: Nullable<AccountLevel>.value(AccountLevel(
                 accountLevel: 1,
-                appliedLevel: 1,
-                boosted: true,
-                levels: [
-                    AccountProcessingOfferLevel(
-                        level: 1,
-                        minimumSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        processingRatePercentage: 1.1,
-                        regionalRates: [
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            ),
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            )
-                        ]
-                    ),
-                    AccountProcessingOfferLevel(
-                        level: 1,
-                        minimumSpend: Money(
-                            amount: "amount",
-                            currency: "currency",
-                            decimals: 1,
-                            displayDecimals: 1
-                        ),
-                        processingRatePercentage: 1.1,
-                        regionalRates: [
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            ),
-                            AccountProcessingOfferRegionalRate(
-                                processingRatePercentage: 1.1,
-                                region: AccountProcessingOfferRegionalRateRegion.usAndCanada
-                            )
-                        ]
-                    )
-                ],
-                monthlyAdsSpend: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                monthlyCardSpend: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                monthlyQualifyingSpend: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
-                monthlyTradingVolume: Money(
-                    amount: "amount",
-                    currency: "currency",
-                    decimals: 1,
-                    displayDecimals: 1
-                ),
+                current: 1,
                 points: 1,
                 pointsBySource: OwnerLevelPoints(
+                    actions: 1,
                     ads: 1,
                     cards: 1,
                     partners: 1,
                     trading: 1
                 ),
-                pointsToNext: Nullable<Int>.value(1),
                 resetsAt: "resets_at"
             )),
             logoUrl: Nullable<String>.value("logo_url"),
+            merchantOfRecord: Nullable<AccountMerchantOfRecord>.value(AccountMerchantOfRecord.whop),
             metadata: [
                 "metadata": JSONValue.object(
                     [
@@ -20567,6 +19735,14 @@ import WhopSDK
             otherBusinessDescription: Nullable<String>.value("other_business_description"),
             otherIndustryDescription: Nullable<String>.value("other_industry_description"),
             owner: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -20587,6 +19763,14 @@ import WhopSDK
                 title: "title"
             )),
             partner: Optional(Nullable<AccountPartner>.value(AccountPartner(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 email: Nullable<String>.value("email"),
                 id: "id",
                 name: Nullable<String>.value("name"),
@@ -20635,6 +19819,7 @@ import WhopSDK
                     cardThresholdUsd: Nullable<Double>.value(1.1),
                     financingThresholdUsd: Nullable<Double>.value(1.1),
                     locked: true,
+                    message: Nullable<String>.value("message"),
                     paypalThresholdUsd: Nullable<Double>.value(1.1)
                 ),
                 restrictedPaymentMethods: [
@@ -20694,6 +19879,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -20799,6 +19985,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -20886,6 +20073,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([
@@ -20919,6 +20107,7 @@ import WhopSDK
                     website: AccountSocialLinkWebsite.x
                 )
             ],
+            statementDescriptor: Nullable<String>.value("statement_descriptor"),
             status: Nullable<String>.value("status"),
             statusReason: Nullable<String>.value("status_reason"),
             storePageConfig: AccountStorePageConfig(
@@ -20967,6 +20156,7 @@ import WhopSDK
                     )
                 ])),
                 object: "object",
+                optimizedUrl: Nullable<String>.value("optimized_url"),
                 removedByModeration: true,
                 size: Nullable<Int>.value(1),
                 uploadHeaders: Optional([

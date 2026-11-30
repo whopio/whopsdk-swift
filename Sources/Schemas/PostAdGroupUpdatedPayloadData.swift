@@ -18,13 +18,13 @@ public struct PostAdGroupUpdatedPayloadData: Codable, Hashable, Sendable {
     public let conversionEvent: Nullable<ConversionEvent>
     /// When the ad group was created, as an ISO 8601 timestamp.
     public let createdAt: String
-    /// Hours the ad group delivers in each week, keyed by day. Days it doesn't deliver are omitted. `null` when it delivers at every hour. Some platforms need a lifetime `budget_type` for a schedule, on the ad group or on its campaign when the campaign holds the budget.
+    /// Hours the ad group delivers in each week, keyed by day. Days it doesn't deliver are omitted. `null` when it delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.
     public let deliverySchedule: Nullable<AdGroupDeliverySchedule>
     /// Whether ads in this ad group are delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned.
     public let deliveryStatus: PostAdGroupUpdatedPayloadDataDeliveryStatus
     /// Age, gender, and automatic-audience targeting.
     public let demographics: AdGroupDemographics
-    /// Cost per result to aim for (`average_target`) or never exceed (`maximum_target`). `null` for `minimum_cost` bidding.
+    /// The cost per result the advertiser wants for this ad group, in USD. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when the ad group uses its campaign's `desired_cost_per_result`.
     public let desiredCostPerResult: Nullable<Double>
     /// Device platforms and operating systems targeted.
     public let devices: AdGroupDevices

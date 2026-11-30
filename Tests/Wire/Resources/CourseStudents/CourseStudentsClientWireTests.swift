@@ -19,8 +19,11 @@ import WhopSDK
                       "total_lessons_count": 42,
                       "user": {
                         "id": "user_xxxxxxxxxxxxx",
-                        "name": "John Doe",
-                        "username": "johndoe42"
+                        "name": "Marcus Webb",
+                        "profile_picture": {
+                          "url": "https://media.whop.com/abc123/optimized.jpg"
+                        },
+                        "username": "marcuswebb"
                       }
                     }
                   ],
@@ -50,8 +53,11 @@ import WhopSDK
                     totalLessonsCount: 42,
                     user: CourseStudentListItemUser(
                         id: "user_xxxxxxxxxxxxx",
-                        name: Nullable<String>.value("John Doe"),
-                        username: "johndoe42"
+                        name: Nullable<String>.value("Marcus Webb"),
+                        profilePicture: Nullable<CourseStudentListItemUserProfilePicture>.value(CourseStudentListItemUserProfilePicture(
+                            url: Nullable<String>.value("https://media.whop.com/abc123/optimized.jpg")
+                        )),
+                        username: "marcuswebb"
                     )
                 )
             ],
@@ -88,6 +94,9 @@ import WhopSDK
                       "user": {
                         "id": "id",
                         "name": "name",
+                        "profile_picture": {
+                          "url": "url"
+                        },
                         "username": "username"
                       }
                     },
@@ -101,6 +110,9 @@ import WhopSDK
                       "user": {
                         "id": "id",
                         "name": "name",
+                        "profile_picture": {
+                          "url": "url"
+                        },
                         "username": "username"
                       }
                     }
@@ -132,6 +144,9 @@ import WhopSDK
                     user: CourseStudentListItemUser(
                         id: "id",
                         name: Nullable<String>.value("name"),
+                        profilePicture: Nullable<CourseStudentListItemUserProfilePicture>.value(CourseStudentListItemUserProfilePicture(
+                            url: Nullable<String>.value("url")
+                        )),
                         username: "username"
                     )
                 ),
@@ -145,6 +160,9 @@ import WhopSDK
                     user: CourseStudentListItemUser(
                         id: "id",
                         name: Nullable<String>.value("name"),
+                        profilePicture: Nullable<CourseStudentListItemUserProfilePicture>.value(CourseStudentListItemUserProfilePicture(
+                            url: Nullable<String>.value("url")
+                        )),
                         username: "username"
                     )
                 )
@@ -176,7 +194,7 @@ import WhopSDK
                       "id": "exp_xxxxxxxxxxxxxx"
                     },
                     "id": "cors_xxxxxxxxxxxxx",
-                    "title": "Introduction to Technical Analysis"
+                    "title": "Introduction to Ceramic Coating"
                   },
                   "first_interaction_at": "2023-12-01T05:00:00Z",
                   "id": "id",
@@ -184,8 +202,11 @@ import WhopSDK
                   "total_lessons_count": 42,
                   "user": {
                     "id": "user_xxxxxxxxxxxxx",
-                    "name": "John Doe",
-                    "username": "johndoe42"
+                    "name": "Marcus Webb",
+                    "profile_picture": {
+                      "url": "https://media.whop.com/abc123/optimized.jpg"
+                    },
+                    "username": "marcuswebb"
                   }
                 }
                 """#.utf8
@@ -204,7 +225,7 @@ import WhopSDK
                     id: "exp_xxxxxxxxxxxxxx"
                 ),
                 id: "cors_xxxxxxxxxxxxx",
-                title: Nullable<String>.value("Introduction to Technical Analysis")
+                title: Nullable<String>.value("Introduction to Ceramic Coating")
             ),
             firstInteractionAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
             id: "id",
@@ -212,8 +233,11 @@ import WhopSDK
             totalLessonsCount: 42,
             user: CourseStudentUser(
                 id: "user_xxxxxxxxxxxxx",
-                name: Nullable<String>.value("John Doe"),
-                username: "johndoe42"
+                name: Nullable<String>.value("Marcus Webb"),
+                profilePicture: Nullable<CourseStudentUserProfilePicture>.value(CourseStudentUserProfilePicture(
+                    url: Nullable<String>.value("https://media.whop.com/abc123/optimized.jpg")
+                )),
+                username: "marcuswebb"
             )
         )
         let response = try await client.courseStudents.retrieve(
@@ -245,6 +269,9 @@ import WhopSDK
                   "user": {
                     "id": "id",
                     "name": "name",
+                    "profile_picture": {
+                      "url": "url"
+                    },
                     "username": "username"
                   }
                 }
@@ -273,6 +300,9 @@ import WhopSDK
             user: CourseStudentUser(
                 id: "id",
                 name: Nullable<String>.value("name"),
+                profilePicture: Nullable<CourseStudentUserProfilePicture>.value(CourseStudentUserProfilePicture(
+                    url: Nullable<String>.value("url")
+                )),
                 username: "username"
             )
         )

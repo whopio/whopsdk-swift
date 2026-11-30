@@ -86,4 +86,5 @@ public enum BountyCurrency: String, Codable, Hashable, CaseIterable, Sendable {
     case cny
     case kzt
     case awg
+    case hnl
 }

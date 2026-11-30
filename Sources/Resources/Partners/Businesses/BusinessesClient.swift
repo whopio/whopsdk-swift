@@ -31,6 +31,7 @@ public final class BusinessesClient: Sendable {
     /// - Parameter advanceStatus: Filter the authenticated partner's CPA offers by status, or with referring_account_id, the CPA terms of the reps the caller manages. Use offered for every state after qualification.
     /// - Parameter status: Filter by referral status.
     /// - Parameter hasEarnings: When true, only businesses with pending or completed earnings paid to the caller.
+    /// - Parameter countedInNetworkVolume: When true, only the referrals that the `partner_network_volume` series count today. A referral whose window has ended is left out. Requires `referring_account_id`.
     /// - Parameter first: Number of results to return from the start of the range.
     /// - Parameter after: Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     /// - Parameter last: Number of results to return from the end of the range.
@@ -48,7 +49,7 @@ public final class BusinessesClient: Sendable {
     /// - Parameter businessPrefixQuery: Case-insensitive business-name prefix, or an exact `biz_` account ID. Surrounding whitespace is ignored; blank values apply no filter.
     /// - Parameter earningPartnerId: Only the referrals this team member made, plus the ones they were added to as a deal participant. User ID, prefixed `user_`. Requires `referring_account_id`.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func list(referringAccountId: String? = nil, advanceStatus: ListBusinessesRequestAdvanceStatus? = nil, status: ListBusinessesRequestStatus? = nil, hasEarnings: Bool? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, includeTotalCount: Bool? = nil, order: ListBusinessesRequestOrder? = nil, direction: ListBusinessesRequestDirection? = nil, createdBefore: String? = nil, createdAfter: String? = nil, firstSaleBefore: String? = nil, firstSaleAfter: String? = nil, referredUserId: String? = nil, referredUsername: String? = nil, tier: ListBusinessesRequestTier? = nil, businessPrefixQuery: String? = nil, earningPartnerId: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListBusinessesResponse {
+    public func list(referringAccountId: String? = nil, advanceStatus: ListBusinessesRequestAdvanceStatus? = nil, status: ListBusinessesRequestStatus? = nil, hasEarnings: Bool? = nil, countedInNetworkVolume: Bool? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, includeTotalCount: Bool? = nil, order: ListBusinessesRequestOrder? = nil, direction: ListBusinessesRequestDirection? = nil, createdBefore: String? = nil, createdAfter: String? = nil, firstSaleBefore: String? = nil, firstSaleAfter: String? = nil, referredUserId: String? = nil, referredUsername: String? = nil, tier: ListBusinessesRequestTier? = nil, businessPrefixQuery: String? = nil, earningPartnerId: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListBusinessesResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/partners/businesses",
@@ -57,6 +58,7 @@ public final class BusinessesClient: Sendable {
                 "advance_status": advanceStatus.map { .string($0.rawValue) }, 
                 "status": status.map { .string($0.rawValue) }, 
                 "has_earnings": hasEarnings.map { .bool($0) }, 
+                "counted_in_network_volume": countedInNetworkVolume.map { .bool($0) }, 
                 "first": first.map { .int($0) }, 
                 "after": after.map { .string($0) }, 
                 "last": last.map { .int($0) }, 

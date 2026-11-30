@@ -549,254 +549,6 @@ import WhopSDK
         try #require(response == expectedResponse)
     }
 
-    @Test func referredUsers1() async throws -> Void {
-        let stub = HTTPStub()
-        stub.setResponse(
-            body: Foundation.Data(
-                #"""
-                {
-                  "data": [
-                    {
-                      "business_count": 1,
-                      "earnings": {
-                        "amount": "-1234.56",
-                        "currency": "usd",
-                        "decimals": 2,
-                        "display_decimals": 2
-                      },
-                      "joined_at": "2026-01-01T12:00:00Z",
-                      "total_earnings_usd": "10.00",
-                      "total_volume_usd": "100.00",
-                      "user": {
-                        "city": "Austin",
-                        "country": "US",
-                        "email": "marcus@shinetime.example",
-                        "id": "user_xxxxxxxxxxxxxx",
-                        "name": "Tanya Cole",
-                        "profile_picture": {
-                          "url": "https://ui-avatars.com/api/"
-                        },
-                        "username": "tanyacole"
-                      },
-                      "volume_30d": {
-                        "amount": "-1234.56",
-                        "currency": "usd",
-                        "decimals": 2,
-                        "display_decimals": 2
-                      }
-                    }
-                  ],
-                  "page_info": {
-                    "end_cursor": "end_cursor",
-                    "has_next_page": false,
-                    "has_previous_page": false,
-                    "start_cursor": "WyJjdXJzb3IiLDFd"
-                  }
-                }
-                """#.utf8
-            )
-        )
-        let client = Whop(
-            baseURL: "https://api.fern.com",
-            token: "<token>",
-            urlSession: stub.urlSession
-        )
-        let expectedResponse = ReferredUsersPartnersResponse(
-            data: [
-                ReferredUsersPartnersResponseDataItem(
-                    businessCount: 1,
-                    earnings: Money(
-                        amount: "-1234.56",
-                        currency: "usd",
-                        decimals: 2,
-                        displayDecimals: 2
-                    ),
-                    joinedAt: try! Date("2026-01-01T12:00:00Z", strategy: .iso8601),
-                    totalEarningsUsd: "10.00",
-                    totalVolumeUsd: "100.00",
-                    user: ReferredUsersPartnersResponseDataItemUser(
-                        city: Optional(Nullable<String>.value("Austin")),
-                        country: Optional(Nullable<String>.value("US")),
-                        email: Nullable<String>.value("marcus@shinetime.example"),
-                        id: "user_xxxxxxxxxxxxxx",
-                        name: Optional(Nullable<String>.value("Tanya Cole")),
-                        profilePicture: Optional(ReferredUsersPartnersResponseDataItemUserProfilePicture(
-                            url: Optional(Nullable<String>.value("https://ui-avatars.com/api/"))
-                        )),
-                        username: "tanyacole"
-                    ),
-                    volume30D: Money(
-                        amount: "-1234.56",
-                        currency: "usd",
-                        decimals: 2,
-                        displayDecimals: 2
-                    )
-                )
-            ],
-            pageInfo: ReferredUsersPartnersResponsePageInfo(
-                endCursor: Nullable<String>.value("end_cursor"),
-                hasNextPage: false,
-                hasPreviousPage: false,
-                startCursor: Nullable<String>.value("WyJjdXJzb3IiLDFd")
-            )
-        )
-        let response = try await client.partners.referredUsers(requestOptions: RequestOptions(additionalHeaders: stub.headers))
-        try #require(response == expectedResponse)
-    }
-
-    @Test func referredUsers2() async throws -> Void {
-        let stub = HTTPStub()
-        stub.setResponse(
-            body: Foundation.Data(
-                #"""
-                {
-                  "data": [
-                    {
-                      "business_count": 1,
-                      "earnings": {
-                        "amount": "amount",
-                        "currency": "currency",
-                        "decimals": 1,
-                        "display_decimals": 1
-                      },
-                      "joined_at": "2024-01-15T09:30:00Z",
-                      "total_earnings_usd": "total_earnings_usd",
-                      "total_volume_usd": "total_volume_usd",
-                      "user": {
-                        "city": "city",
-                        "country": "country",
-                        "email": "email",
-                        "id": "id",
-                        "name": "name",
-                        "profile_picture": {
-                          "url": "url"
-                        },
-                        "username": "username"
-                      },
-                      "volume_30d": {
-                        "amount": "amount",
-                        "currency": "currency",
-                        "decimals": 1,
-                        "display_decimals": 1
-                      }
-                    },
-                    {
-                      "business_count": 1,
-                      "earnings": {
-                        "amount": "amount",
-                        "currency": "currency",
-                        "decimals": 1,
-                        "display_decimals": 1
-                      },
-                      "joined_at": "2024-01-15T09:30:00Z",
-                      "total_earnings_usd": "total_earnings_usd",
-                      "total_volume_usd": "total_volume_usd",
-                      "user": {
-                        "city": "city",
-                        "country": "country",
-                        "email": "email",
-                        "id": "id",
-                        "name": "name",
-                        "profile_picture": {
-                          "url": "url"
-                        },
-                        "username": "username"
-                      },
-                      "volume_30d": {
-                        "amount": "amount",
-                        "currency": "currency",
-                        "decimals": 1,
-                        "display_decimals": 1
-                      }
-                    }
-                  ],
-                  "page_info": {
-                    "end_cursor": "end_cursor",
-                    "has_next_page": true,
-                    "has_previous_page": true,
-                    "start_cursor": "start_cursor"
-                  }
-                }
-                """#.utf8
-            )
-        )
-        let client = Whop(
-            baseURL: "https://api.fern.com",
-            token: "<token>",
-            urlSession: stub.urlSession
-        )
-        let expectedResponse = ReferredUsersPartnersResponse(
-            data: [
-                ReferredUsersPartnersResponseDataItem(
-                    businessCount: 1,
-                    earnings: Money(
-                        amount: "amount",
-                        currency: "currency",
-                        decimals: 1,
-                        displayDecimals: 1
-                    ),
-                    joinedAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-                    totalEarningsUsd: "total_earnings_usd",
-                    totalVolumeUsd: "total_volume_usd",
-                    user: ReferredUsersPartnersResponseDataItemUser(
-                        city: Optional(Nullable<String>.value("city")),
-                        country: Optional(Nullable<String>.value("country")),
-                        email: Nullable<String>.value("email"),
-                        id: "id",
-                        name: Optional(Nullable<String>.value("name")),
-                        profilePicture: Optional(ReferredUsersPartnersResponseDataItemUserProfilePicture(
-                            url: Optional(Nullable<String>.value("url"))
-                        )),
-                        username: "username"
-                    ),
-                    volume30D: Money(
-                        amount: "amount",
-                        currency: "currency",
-                        decimals: 1,
-                        displayDecimals: 1
-                    )
-                ),
-                ReferredUsersPartnersResponseDataItem(
-                    businessCount: 1,
-                    earnings: Money(
-                        amount: "amount",
-                        currency: "currency",
-                        decimals: 1,
-                        displayDecimals: 1
-                    ),
-                    joinedAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-                    totalEarningsUsd: "total_earnings_usd",
-                    totalVolumeUsd: "total_volume_usd",
-                    user: ReferredUsersPartnersResponseDataItemUser(
-                        city: Optional(Nullable<String>.value("city")),
-                        country: Optional(Nullable<String>.value("country")),
-                        email: Nullable<String>.value("email"),
-                        id: "id",
-                        name: Optional(Nullable<String>.value("name")),
-                        profilePicture: Optional(ReferredUsersPartnersResponseDataItemUserProfilePicture(
-                            url: Optional(Nullable<String>.value("url"))
-                        )),
-                        username: "username"
-                    ),
-                    volume30D: Money(
-                        amount: "amount",
-                        currency: "currency",
-                        decimals: 1,
-                        displayDecimals: 1
-                    )
-                )
-            ],
-            pageInfo: ReferredUsersPartnersResponsePageInfo(
-                endCursor: Nullable<String>.value("end_cursor"),
-                hasNextPage: true,
-                hasPreviousPage: true,
-                startCursor: Nullable<String>.value("start_cursor")
-            )
-        )
-        let response = try await client.partners.referredUsers(requestOptions: RequestOptions(additionalHeaders: stub.headers))
-        try #require(response == expectedResponse)
-    }
-
     @Test func retrieve1() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(
@@ -806,6 +558,8 @@ import WhopSDK
                   "account_id": "account_id",
                   "certification_complete": false,
                   "joined_at": "2026-01-01T12:00:00.000Z",
+                  "lead_slot_limit": 5,
+                  "lead_slots_used": 0,
                   "payout_rates": [
                     {
                       "duration": {
@@ -823,6 +577,11 @@ import WhopSDK
                   ],
                   "referred_businesses_count": 1,
                   "referring_partner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -831,6 +590,11 @@ import WhopSDK
                     "username": "danawhitfield"
                   },
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
                     "profile_picture": {
@@ -853,6 +617,8 @@ import WhopSDK
             accountId: Nullable<String>.value("account_id"),
             certificationComplete: false,
             joinedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            leadSlotLimit: 5,
+            leadSlotsUsed: 0,
             payoutRates: [
                 PartnerPayoutTier(
                     duration: PartnerPayoutDuration(
@@ -870,6 +636,11 @@ import WhopSDK
             ],
             referredBusinessesCount: 1,
             referringPartner: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -878,6 +649,11 @@ import WhopSDK
                 username: "danawhitfield"
             )),
             user: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
@@ -904,6 +680,8 @@ import WhopSDK
                   "account_id": "account_id",
                   "certification_complete": true,
                   "joined_at": "joined_at",
+                  "lead_slot_limit": 1,
+                  "lead_slots_used": 1,
                   "payout_rates": [
                     {
                       "duration": {
@@ -942,6 +720,14 @@ import WhopSDK
                   ],
                   "referred_businesses_count": 1,
                   "referring_partner": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -950,6 +736,14 @@ import WhopSDK
                     "username": "username"
                   },
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "id": "id",
                     "name": "name",
                     "profile_picture": {
@@ -972,6 +766,8 @@ import WhopSDK
             accountId: Nullable<String>.value("account_id"),
             certificationComplete: true,
             joinedAt: Nullable<String>.value("joined_at"),
+            leadSlotLimit: 1,
+            leadSlotsUsed: 1,
             payoutRates: [
                 PartnerPayoutTier(
                     duration: PartnerPayoutDuration(
@@ -1010,6 +806,14 @@ import WhopSDK
             ],
             referredBusinessesCount: 1,
             referringPartner: Nullable<UserSummary>.value(UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
@@ -1018,6 +822,14 @@ import WhopSDK
                 username: "username"
             )),
             user: UserSummary(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 id: "id",
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(

@@ -8,7 +8,7 @@ public struct UpdateVerificationsRequestBodyBusinessAddress: Codable, Hashable, 
     public let businessName: String?
     /// Legal entity structure of the business, such as `private_corporation` or `sole_proprietorship`. Supported values vary by country of incorporation — see [Business structures](/developer/verification/business-structures).
     public let businessStructure: String?
-    /// The business ID number of the company, as appropriate for the company's country. Examples are an Employer Identification Number (EIN) in the US, a Business Number in Canada, or a Company Number in the UK.
+    /// The business ID number, as appropriate for the business's country. Examples are an Employer Identification Number (EIN) in the US, a Business Number in Canada, or a Company Number in the UK.
     public let businessTaxIdentificationNumber: String?
     /// Two-letter ISO 3166-1 country code, for example `US`, `DE`, or `GB`.
     public let country: String?
@@ -22,8 +22,10 @@ public struct UpdateVerificationsRequestBodyBusinessAddress: Codable, Hashable, 
     public let incorporationDate: CalendarDate?
     /// Last name of the business representative.
     public let lastName: String?
-    /// Owners of the business, up to 10 per request. Once the company details, the company documents, and the owners are in and every new owner's documents were sent, Create Verification sends the business for review: in the request that completes it, as soon as the last owner's documents finish sending in the background, or when called again after Update Verification. Owners can still be added, changed, or removed while the review waits on them.
+    /// Owners of the business, up to 10 per request. Create Verification sends the business for review when the business details, business documents, and owners are in, and every new owner's documents are sent. It does this in the request that completes the set. It also does this when the last owner's documents finish sending in the background, or when you call it again after Update Verification. Owners can still be added, changed, or removed while the review waits on them.
     public let owners: [UpdateVerificationsRequestBodyBusinessAddressOwnersItem]?
+    /// Phone number of the business representative, with country code.
+    public let phone: String?
     /// State or region where the business is incorporated. Sent to the verification provider and returned in the response; `requested_information` asks for it while it is still missing.
     public let placeOfIncorporation: String?
     /// Number the business was registered under in its place of incorporation, such as a state file number in the US or a Company Number in the UK. Sent to the verification provider and returned in the response; `requested_information` asks for it while it is still missing.
@@ -47,6 +49,7 @@ public struct UpdateVerificationsRequestBodyBusinessAddress: Codable, Hashable, 
         incorporationDate: CalendarDate? = nil,
         lastName: String? = nil,
         owners: [UpdateVerificationsRequestBodyBusinessAddressOwnersItem]? = nil,
+        phone: String? = nil,
         placeOfIncorporation: String? = nil,
         registrationNumber: String? = nil,
         requestedInformation: [UpdateVerificationsRequestBodyBusinessAddressRequestedInformationItem]? = nil,
@@ -64,6 +67,7 @@ public struct UpdateVerificationsRequestBodyBusinessAddress: Codable, Hashable, 
         self.incorporationDate = incorporationDate
         self.lastName = lastName
         self.owners = owners
+        self.phone = phone
         self.placeOfIncorporation = placeOfIncorporation
         self.registrationNumber = registrationNumber
         self.requestedInformation = requestedInformation
@@ -84,6 +88,7 @@ public struct UpdateVerificationsRequestBodyBusinessAddress: Codable, Hashable, 
         self.incorporationDate = try container.decodeIfPresent(CalendarDate.self, forKey: .incorporationDate)
         self.lastName = try container.decodeIfPresent(String.self, forKey: .lastName)
         self.owners = try container.decodeIfPresent([UpdateVerificationsRequestBodyBusinessAddressOwnersItem].self, forKey: .owners)
+        self.phone = try container.decodeIfPresent(String.self, forKey: .phone)
         self.placeOfIncorporation = try container.decodeIfPresent(String.self, forKey: .placeOfIncorporation)
         self.registrationNumber = try container.decodeIfPresent(String.self, forKey: .registrationNumber)
         self.requestedInformation = try container.decodeIfPresent([UpdateVerificationsRequestBodyBusinessAddressRequestedInformationItem].self, forKey: .requestedInformation)
@@ -105,6 +110,7 @@ public struct UpdateVerificationsRequestBodyBusinessAddress: Codable, Hashable, 
         try container.encodeIfPresent(self.incorporationDate, forKey: .incorporationDate)
         try container.encodeIfPresent(self.lastName, forKey: .lastName)
         try container.encodeIfPresent(self.owners, forKey: .owners)
+        try container.encodeIfPresent(self.phone, forKey: .phone)
         try container.encodeIfPresent(self.placeOfIncorporation, forKey: .placeOfIncorporation)
         try container.encodeIfPresent(self.registrationNumber, forKey: .registrationNumber)
         try container.encodeIfPresent(self.requestedInformation, forKey: .requestedInformation)
@@ -124,6 +130,7 @@ public struct UpdateVerificationsRequestBodyBusinessAddress: Codable, Hashable, 
         case incorporationDate = "incorporation_date"
         case lastName = "last_name"
         case owners
+        case phone
         case placeOfIncorporation = "place_of_incorporation"
         case registrationNumber = "registration_number"
         case requestedInformation = "requested_information"

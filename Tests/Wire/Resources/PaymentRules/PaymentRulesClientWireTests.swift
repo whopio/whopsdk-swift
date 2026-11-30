@@ -444,6 +444,9 @@ import WhopSDK
                 {
                   "data": [
                     {
+                      "actions": [
+                        "allow"
+                      ],
                       "field": "risk_score",
                       "maximum": 100,
                       "minimum": 0,
@@ -456,6 +459,7 @@ import WhopSDK
                           "value": "AB"
                         }
                       ],
+                      "stage": "before_authorization",
                       "type": "integer"
                     }
                   ],
@@ -477,6 +481,9 @@ import WhopSDK
         let expectedResponse = ListFieldsPaymentRulesResponse(
             data: [
                 PaymentRuleField(
+                    actions: [
+                        PaymentRuleFieldActionsItem.allow
+                    ],
                     field: PaymentRuleFieldField.riskScore,
                     maximum: Nullable<Int>.value(100),
                     minimum: Nullable<Int>.value(0),
@@ -489,6 +496,7 @@ import WhopSDK
                             value: "AB"
                         )
                     ]),
+                    stage: PaymentRuleFieldStage.beforeAuthorization,
                     type: PaymentRuleFieldType.integer
                 )
             ],
@@ -511,6 +519,10 @@ import WhopSDK
                 {
                   "data": [
                     {
+                      "actions": [
+                        "allow",
+                        "allow"
+                      ],
                       "field": "risk_score",
                       "maximum": 1,
                       "minimum": 1,
@@ -528,9 +540,14 @@ import WhopSDK
                           "value": "value"
                         }
                       ],
+                      "stage": "before_authorization",
                       "type": "integer"
                     },
                     {
+                      "actions": [
+                        "allow",
+                        "allow"
+                      ],
                       "field": "risk_score",
                       "maximum": 1,
                       "minimum": 1,
@@ -548,6 +565,7 @@ import WhopSDK
                           "value": "value"
                         }
                       ],
+                      "stage": "before_authorization",
                       "type": "integer"
                     }
                   ],
@@ -569,6 +587,10 @@ import WhopSDK
         let expectedResponse = ListFieldsPaymentRulesResponse(
             data: [
                 PaymentRuleField(
+                    actions: [
+                        PaymentRuleFieldActionsItem.allow,
+                        PaymentRuleFieldActionsItem.allow
+                    ],
                     field: PaymentRuleFieldField.riskScore,
                     maximum: Nullable<Int>.value(1),
                     minimum: Nullable<Int>.value(1),
@@ -586,9 +608,14 @@ import WhopSDK
                             value: "value"
                         )
                     ]),
+                    stage: PaymentRuleFieldStage.beforeAuthorization,
                     type: PaymentRuleFieldType.integer
                 ),
                 PaymentRuleField(
+                    actions: [
+                        PaymentRuleFieldActionsItem.allow,
+                        PaymentRuleFieldActionsItem.allow
+                    ],
                     field: PaymentRuleFieldField.riskScore,
                     maximum: Nullable<Int>.value(1),
                     minimum: Nullable<Int>.value(1),
@@ -606,6 +633,7 @@ import WhopSDK
                             value: "value"
                         )
                     ]),
+                    stage: PaymentRuleFieldStage.beforeAuthorization,
                     type: PaymentRuleFieldType.integer
                 )
             ],

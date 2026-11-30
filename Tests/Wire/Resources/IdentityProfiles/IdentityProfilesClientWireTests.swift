@@ -31,7 +31,7 @@ import WhopSDK
                       "linked_companies": [
                         {
                           "id": "biz_xxxxxxxxxxxxxx",
-                          "title": "Pickaxe"
+                          "title": "Shine Time Auto Detailing"
                         }
                       ],
                       "payout_status": "connected",
@@ -98,7 +98,7 @@ import WhopSDK
                     linkedCompanies: [
                         IdentityProfileListItemLinkedCompaniesItem(
                             id: "biz_xxxxxxxxxxxxxx",
-                            title: "Pickaxe"
+                            title: "Shine Time Auto Detailing"
                         )
                     ],
                     payoutStatus: PayoutAccountCalculatedStatuses.connected,
@@ -450,7 +450,7 @@ import WhopSDK
                   "linked_companies": [
                     {
                       "id": "biz_xxxxxxxxxxxxxx",
-                      "title": "Pickaxe"
+                      "title": "Shine Time Auto Detailing"
                     }
                   ],
                   "payout_status": "connected",
@@ -507,7 +507,7 @@ import WhopSDK
             linkedCompanies: [
                 IdentityProfileLinkedCompaniesItem(
                     id: "biz_xxxxxxxxxxxxxx",
-                    title: "Pickaxe"
+                    title: "Shine Time Auto Detailing"
                 )
             ],
             payoutStatus: PayoutAccountCalculatedStatuses.connected,
@@ -710,7 +710,7 @@ import WhopSDK
                   "linked_companies": [
                     {
                       "id": "biz_xxxxxxxxxxxxxx",
-                      "title": "Pickaxe"
+                      "title": "Shine Time Auto Detailing"
                     }
                   ],
                   "payout_status": "connected",
@@ -767,7 +767,7 @@ import WhopSDK
             linkedCompanies: [
                 IdentityProfileLinkedCompaniesItem(
                     id: "biz_xxxxxxxxxxxxxx",
-                    title: "Pickaxe"
+                    title: "Shine Time Auto Detailing"
                 )
             ],
             payoutStatus: PayoutAccountCalculatedStatuses.connected,

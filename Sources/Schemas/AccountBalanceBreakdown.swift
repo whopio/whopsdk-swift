@@ -10,6 +10,8 @@ public struct AccountBalanceBreakdown: Codable, Hashable, Sendable {
     /// Amount from recent payments still settling, in native units, as a decimal string.
     public let pending: String
     public let pendingSettlements: [AccountBalanceSettlement]
+    /// Amount held for perpetual trading, at what the trading account is worth now, in native units, as a decimal string. It is not part of `available`.
+    public let perps: String
     /// Amount held back, in native units, as a decimal string. Retrieve the account's reserves for why it is held and when it unlocks.
     public let reserve: String
     /// Additional properties that are not explicitly defined in the schema
@@ -21,6 +23,7 @@ public struct AccountBalanceBreakdown: Codable, Hashable, Sendable {
         inTransit: String,
         pending: String,
         pendingSettlements: [AccountBalanceSettlement],
+        perps: String,
         reserve: String,
         additionalProperties: [String: JSONValue] = .init()
     ) {
@@ -29,6 +32,7 @@ public struct AccountBalanceBreakdown: Codable, Hashable, Sendable {
         self.inTransit = inTransit
         self.pending = pending
         self.pendingSettlements = pendingSettlements
+        self.perps = perps
         self.reserve = reserve
         self.additionalProperties = additionalProperties
     }
@@ -40,6 +44,7 @@ public struct AccountBalanceBreakdown: Codable, Hashable, Sendable {
         self.inTransit = try container.decode(String.self, forKey: .inTransit)
         self.pending = try container.decode(String.self, forKey: .pending)
         self.pendingSettlements = try container.decode([AccountBalanceSettlement].self, forKey: .pendingSettlements)
+        self.perps = try container.decode(String.self, forKey: .perps)
         self.reserve = try container.decode(String.self, forKey: .reserve)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
@@ -52,6 +57,7 @@ public struct AccountBalanceBreakdown: Codable, Hashable, Sendable {
         try container.encode(self.inTransit, forKey: .inTransit)
         try container.encode(self.pending, forKey: .pending)
         try container.encode(self.pendingSettlements, forKey: .pendingSettlements)
+        try container.encode(self.perps, forKey: .perps)
         try container.encode(self.reserve, forKey: .reserve)
     }
 
@@ -62,6 +68,7 @@ public struct AccountBalanceBreakdown: Codable, Hashable, Sendable {
         case inTransit = "in_transit"
         case pending
         case pendingSettlements = "pending_settlements"
+        case perps
         case reserve
     }
 }

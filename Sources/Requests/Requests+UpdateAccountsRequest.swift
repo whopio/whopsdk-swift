@@ -14,7 +14,7 @@ extension Requests {
         public let businessName: Nullable<String>?
         /// The account's cancellation policy document. Attached to new disputes as the cancellation policy evidence, with the terms of service as the fallback. PDF only. Pass a JSON object containing an `id` from [Create File](/api-reference/files/create-file), or `null` to remove it.
         public let cancellationPolicy: Nullable<UpdateAccountsRequestCancellationPolicy>?
-        /// Whether checkout shows a VAT/tax ID field for buyers to optionally enter. Does not require a VAT ID to purchase.
+        /// The account's saved preference for offering optional buyer VAT/tax ID entry. Checkouts where Whop collects and remits tax offer entry automatically, regardless of this preference. Does not require a VAT ID to purchase.
         public let collectVatId: Bool?
         /// Country where the account is located.
         public let country: Nullable<String>?
@@ -48,6 +48,8 @@ extension Requests {
         public let otherBusinessDescription: Nullable<String>?
         /// The description of the industry type when industry_type is other.
         public let otherIndustryDescription: Nullable<String>?
+        /// Payment controls to change. Only `resolution_center_auto_refund` can change. Whop ignores the other fields, so you can send back the object from `GET`. Requires the `payment:resolution_center` and `company:balance:read` scopes.
+        public let paymentControls: UpdateAccountsRequestPaymentControls?
         /// The account's privacy policy document. PDF only. Pass a JSON object containing an `id` from [Create File](/api-reference/files/create-file), or `null` to remove it.
         public let privacyPolicy: Nullable<UpdateAccountsRequestPrivacyPolicy>?
         /// ID of the tax classification code applied by default to the account's products. See the available [product categories](https://docs.numeral.com/essentials/product-categories).
@@ -70,6 +72,8 @@ extension Requests {
         public let showUserDirectory: Bool?
         /// The full list of social links to display for the account.
         public let socialLinks: [[String: JSONValue]]?
+        /// The text on buyers' card statements for this account's payments. It must be 5 to 22 characters with at least one letter, using only A-Z and 0-9 after any `WHOP*` prefix. It must start with `WHOP*` while Whop is the merchant of record. Once the account has switched to being its own merchant of record (`merchant_of_record` in account preferences), it can be set without the prefix. `null` clears it. Requires the `payout:account:update` scope.
+        public let statementDescriptor: Nullable<String>?
         /// Account store page display configuration.
         public let storePageConfig: Nullable<UpdateAccountsRequestStorePageConfig>?
         /// The target audience for this account.
@@ -122,6 +126,7 @@ extension Requests {
             orchestrationEnabled: Bool? = nil,
             otherBusinessDescription: Nullable<String>? = nil,
             otherIndustryDescription: Nullable<String>? = nil,
+            paymentControls: UpdateAccountsRequestPaymentControls? = nil,
             privacyPolicy: Nullable<UpdateAccountsRequestPrivacyPolicy>? = nil,
             productTaxCodeId: Nullable<String>? = nil,
             require2Fa: Bool? = nil,
@@ -133,6 +138,7 @@ extension Requests {
             showReviewsDtc: Bool? = nil,
             showUserDirectory: Bool? = nil,
             socialLinks: [[String: JSONValue]]? = nil,
+            statementDescriptor: Nullable<String>? = nil,
             storePageConfig: Nullable<UpdateAccountsRequestStorePageConfig>? = nil,
             targetAudience: Nullable<String>? = nil,
             taxCollectionEnabledStates: [UpdateAccountsRequestTaxCollectionEnabledStatesItem]? = nil,
@@ -171,6 +177,7 @@ extension Requests {
             self.orchestrationEnabled = orchestrationEnabled
             self.otherBusinessDescription = otherBusinessDescription
             self.otherIndustryDescription = otherIndustryDescription
+            self.paymentControls = paymentControls
             self.privacyPolicy = privacyPolicy
             self.productTaxCodeId = productTaxCodeId
             self.require2Fa = require2Fa
@@ -182,6 +189,7 @@ extension Requests {
             self.showReviewsDtc = showReviewsDtc
             self.showUserDirectory = showUserDirectory
             self.socialLinks = socialLinks
+            self.statementDescriptor = statementDescriptor
             self.storePageConfig = storePageConfig
             self.targetAudience = targetAudience
             self.taxCollectionEnabledStates = taxCollectionEnabledStates
@@ -223,6 +231,7 @@ extension Requests {
             self.orchestrationEnabled = try container.decodeIfPresent(Bool.self, forKey: .orchestrationEnabled)
             self.otherBusinessDescription = try container.decodeNullableIfPresent(String.self, forKey: .otherBusinessDescription)
             self.otherIndustryDescription = try container.decodeNullableIfPresent(String.self, forKey: .otherIndustryDescription)
+            self.paymentControls = try container.decodeIfPresent(UpdateAccountsRequestPaymentControls.self, forKey: .paymentControls)
             self.privacyPolicy = try container.decodeNullableIfPresent(UpdateAccountsRequestPrivacyPolicy.self, forKey: .privacyPolicy)
             self.productTaxCodeId = try container.decodeNullableIfPresent(String.self, forKey: .productTaxCodeId)
             self.require2Fa = try container.decodeIfPresent(Bool.self, forKey: .require2Fa)
@@ -234,6 +243,7 @@ extension Requests {
             self.showReviewsDtc = try container.decodeIfPresent(Bool.self, forKey: .showReviewsDtc)
             self.showUserDirectory = try container.decodeIfPresent(Bool.self, forKey: .showUserDirectory)
             self.socialLinks = try container.decodeIfPresent([[String: JSONValue]].self, forKey: .socialLinks)
+            self.statementDescriptor = try container.decodeNullableIfPresent(String.self, forKey: .statementDescriptor)
             self.storePageConfig = try container.decodeNullableIfPresent(UpdateAccountsRequestStorePageConfig.self, forKey: .storePageConfig)
             self.targetAudience = try container.decodeNullableIfPresent(String.self, forKey: .targetAudience)
             self.taxCollectionEnabledStates = try container.decodeIfPresent([UpdateAccountsRequestTaxCollectionEnabledStatesItem].self, forKey: .taxCollectionEnabledStates)
@@ -276,6 +286,7 @@ extension Requests {
             try container.encodeIfPresent(self.orchestrationEnabled, forKey: .orchestrationEnabled)
             try container.encodeNullableIfPresent(self.otherBusinessDescription, forKey: .otherBusinessDescription)
             try container.encodeNullableIfPresent(self.otherIndustryDescription, forKey: .otherIndustryDescription)
+            try container.encodeIfPresent(self.paymentControls, forKey: .paymentControls)
             try container.encodeNullableIfPresent(self.privacyPolicy, forKey: .privacyPolicy)
             try container.encodeNullableIfPresent(self.productTaxCodeId, forKey: .productTaxCodeId)
             try container.encodeIfPresent(self.require2Fa, forKey: .require2Fa)
@@ -287,6 +298,7 @@ extension Requests {
             try container.encodeIfPresent(self.showReviewsDtc, forKey: .showReviewsDtc)
             try container.encodeIfPresent(self.showUserDirectory, forKey: .showUserDirectory)
             try container.encodeIfPresent(self.socialLinks, forKey: .socialLinks)
+            try container.encodeNullableIfPresent(self.statementDescriptor, forKey: .statementDescriptor)
             try container.encodeNullableIfPresent(self.storePageConfig, forKey: .storePageConfig)
             try container.encodeNullableIfPresent(self.targetAudience, forKey: .targetAudience)
             try container.encodeIfPresent(self.taxCollectionEnabledStates, forKey: .taxCollectionEnabledStates)
@@ -327,6 +339,7 @@ extension Requests {
             case orchestrationEnabled = "orchestration_enabled"
             case otherBusinessDescription = "other_business_description"
             case otherIndustryDescription = "other_industry_description"
+            case paymentControls = "payment_controls"
             case privacyPolicy = "privacy_policy"
             case productTaxCodeId = "product_tax_code_id"
             case require2Fa = "require_2fa"
@@ -338,6 +351,7 @@ extension Requests {
             case showReviewsDtc = "show_reviews_dtc"
             case showUserDirectory = "show_user_directory"
             case socialLinks = "social_links"
+            case statementDescriptor = "statement_descriptor"
             case storePageConfig = "store_page_config"
             case targetAudience = "target_audience"
             case taxCollectionEnabledStates = "tax_collection_enabled_states"

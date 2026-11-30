@@ -238,7 +238,7 @@ import WhopSDK
                     },
                     "timeout": 300000,
                     "user": {
-                      "display_name": "Jack Sharkey the 1st",
+                      "display_name": "Marcus Webb",
                       "id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
                       "name": "marcus@shinetime.example"
                     }
@@ -301,7 +301,7 @@ import WhopSDK
                 ),
                 timeout: 300000,
                 user: PasskeyUserEntity(
-                    displayName: "Jack Sharkey the 1st",
+                    displayName: "Marcus Webb",
                     id: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
                     name: "marcus@shinetime.example"
                 )

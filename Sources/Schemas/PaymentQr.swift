@@ -3,7 +3,7 @@ import Foundation
 public struct PaymentQr: Codable, Hashable, Sendable {
     /// Exactly what the buyer must pay, in the charged currency.
     public let amount: Money?
-    /// The code the buyer pastes into their payment app instead of scanning, such as Pix's copy-and-paste code, so they can pay from the device showing the QR. Only present for methods that accept a pasted code.
+    /// The code the buyer pastes into their payment app instead of scanning, such as Pix's copy-and-paste code. This lets them pay from the device showing the QR. Only present for methods that accept a pasted code.
     public let copyCode: String?
     /// A hosted page with the complete, printable instructions. If you would rather not render the details yourself, send the buyer here.
     public let documentUrl: String?
@@ -11,7 +11,7 @@ public struct PaymentQr: Codable, Hashable, Sendable {
     public let expiresAt: String?
     /// An account key the buyer can pay to directly (Colombia's Bre-B llave), for apps that take a key instead of a scan.
     public let key: String?
-    /// The QR code's contents, ready to render as a scannable image — `qr_format` says how it is encoded.
+    /// The QR code's contents, ready to render as a scannable image. `qr_format` says how it is encoded.
     public let qrCode: String?
     /// How `qr_code` is encoded.
     public let qrFormat: String?

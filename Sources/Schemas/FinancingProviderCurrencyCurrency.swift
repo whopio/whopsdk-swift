@@ -92,4 +92,5 @@ public enum FinancingProviderCurrencyCurrency: String, Codable, Hashable, CaseIt
     case awg
     case whopUsd = "whop_usd"
     case xau
+    case hnl
 }

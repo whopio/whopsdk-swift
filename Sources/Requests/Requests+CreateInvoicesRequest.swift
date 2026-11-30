@@ -8,13 +8,15 @@ extension Requests {
         public let billingAddress: Nullable<CreateInvoicesRequestBillingAddress>?
         /// The buyer's adjustable fee in percentage points, with at most two decimal places: `0` for none, or between 5 and 100. The account keeps it, and Whop waives its take rate on the invoice.
         public let buyerFeePercentage: Double?
+        /// When true, the customer pays only each item's initial fee now, and their payment method is first charged the renewal price at `subscription_starts_at`. The membership is `scheduled` and has no access until then. Needs `subscription_starts_at`, items that all renew, no split pay, and renewals that charge the payment method. With nothing due now, it also needs `payment_method_id`. Defaults to `false`. Can be updated on drafts.
+        public let chargeAtSubscriptionStart: Bool?
         /// The contact name when creating an email-only member.
         public let customerName: Nullable<String>?
         /// When payment is due, as an ISO 8601 timestamp.
         public let dueAt: Nullable<Date>?
         /// Resolve or create the member for this email, creating a Whop user when none exists. Mutually exclusive with member_id.
         public let emailAddress: Nullable<String>?
-        /// The variants being invoiced, all in the same currency. Each variant may appear once. Use quantity for multiple units. A recurring variant must belong to a product. Its first invoice charges `initial_price` plus `renewal_price`. Later invoices charge only `renewal_price`. Paying the first invoice starts a paid billing period immediately, without the variant's trial. The subscription uses the `collection_method` the invoice was sent or issued with. A finite payment count includes the first paid invoice. With several items, every item that has a product must be a regular product, and all items need compatible payment, tax, and access settings.
+        /// The variants being invoiced, all in the same currency. Each variant may appear once. Use quantity for multiple units. A recurring variant must belong to a product. Its first invoice charges `initial_price` plus `renewal_price`. Later invoices charge only `renewal_price`. When the variant has `trial_period_days`, the first invoice charges only `initial_price`. Paying it starts the trial, and the first renewal is billed when the trial ends. A customer who already had a subscription to the variant gets no trial, so paying starts a paid billing period immediately. Renewal invoices never start a trial. When the trial leaves nothing due, issuing or sending needs a `payment_method_id` or the `send_invoice` collection method. The subscription uses the `collection_method` the invoice was sent or issued with. A finite payment count includes the first paid invoice. With several items, every item that has a product must be a regular product, and all items need compatible payment, tax, access, and trial settings.
         public let items: [CreateInvoicesRequestItemsItem]
         /// An address associated with the member. Mutually exclusive with billing_address.
         public let mailingAddressId: Nullable<String>?
@@ -30,6 +32,10 @@ extension Requests {
         public let paymentMethodId: Nullable<String>?
         /// Email addresses saved for invoice delivery, independent of the billed customer. Saving them sends no email. Defaults to the customer email when omitted on create. Can be updated on draft, open, or uncollectible invoices.
         public let recipientEmails: [String]?
+        /// When the first billing period of the invoice's recurring items starts, as an ISO 8601 timestamp in the future. Renewals count from this moment. `null` starts the period when the invoice is paid. Needs a recurring item. Can be updated on drafts. A start date replaces a variant's free trial, and the invoice bills the full price. With `charge_at_subscription_start`, the subscription, its first renewal charge and its access begin at this moment instead.
+        public let subscriptionStartsAt: Nullable<Date>?
+        /// The IANA time zone for the dates on the invoice's email and PDF. Set it so the due date reads as the day you picked. When omitted, a new invoice uses the time zone Whop has for the user creating it, else UTC. Can be updated on drafts.
+        public let timeZone: Nullable<String>?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
@@ -37,6 +43,7 @@ extension Requests {
             accountId: String,
             billingAddress: Nullable<CreateInvoicesRequestBillingAddress>? = nil,
             buyerFeePercentage: Double? = nil,
+            chargeAtSubscriptionStart: Bool? = nil,
             customerName: Nullable<String>? = nil,
             dueAt: Nullable<Date>? = nil,
             emailAddress: Nullable<String>? = nil,
@@ -48,11 +55,14 @@ extension Requests {
             paymentMethodConfiguration: Nullable<CreateInvoicesRequestPaymentMethodConfiguration>? = nil,
             paymentMethodId: Nullable<String>? = nil,
             recipientEmails: [String]? = nil,
+            subscriptionStartsAt: Nullable<Date>? = nil,
+            timeZone: Nullable<String>? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.accountId = accountId
             self.billingAddress = billingAddress
             self.buyerFeePercentage = buyerFeePercentage
+            self.chargeAtSubscriptionStart = chargeAtSubscriptionStart
             self.customerName = customerName
             self.dueAt = dueAt
             self.emailAddress = emailAddress
@@ -64,6 +74,8 @@ extension Requests {
             self.paymentMethodConfiguration = paymentMethodConfiguration
             self.paymentMethodId = paymentMethodId
             self.recipientEmails = recipientEmails
+            self.subscriptionStartsAt = subscriptionStartsAt
+            self.timeZone = timeZone
             self.additionalProperties = additionalProperties
         }
 
@@ -72,6 +84,7 @@ extension Requests {
             self.accountId = try container.decode(String.self, forKey: .accountId)
             self.billingAddress = try container.decodeNullableIfPresent(CreateInvoicesRequestBillingAddress.self, forKey: .billingAddress)
             self.buyerFeePercentage = try container.decodeIfPresent(Double.self, forKey: .buyerFeePercentage)
+            self.chargeAtSubscriptionStart = try container.decodeIfPresent(Bool.self, forKey: .chargeAtSubscriptionStart)
             self.customerName = try container.decodeNullableIfPresent(String.self, forKey: .customerName)
             self.dueAt = try container.decodeNullableIfPresent(Date.self, forKey: .dueAt)
             self.emailAddress = try container.decodeNullableIfPresent(String.self, forKey: .emailAddress)
@@ -83,6 +96,8 @@ extension Requests {
             self.paymentMethodConfiguration = try container.decodeNullableIfPresent(CreateInvoicesRequestPaymentMethodConfiguration.self, forKey: .paymentMethodConfiguration)
             self.paymentMethodId = try container.decodeNullableIfPresent(String.self, forKey: .paymentMethodId)
             self.recipientEmails = try container.decodeIfPresent([String].self, forKey: .recipientEmails)
+            self.subscriptionStartsAt = try container.decodeNullableIfPresent(Date.self, forKey: .subscriptionStartsAt)
+            self.timeZone = try container.decodeNullableIfPresent(String.self, forKey: .timeZone)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
 
@@ -92,6 +107,7 @@ extension Requests {
             try container.encode(self.accountId, forKey: .accountId)
             try container.encodeNullableIfPresent(self.billingAddress, forKey: .billingAddress)
             try container.encodeIfPresent(self.buyerFeePercentage, forKey: .buyerFeePercentage)
+            try container.encodeIfPresent(self.chargeAtSubscriptionStart, forKey: .chargeAtSubscriptionStart)
             try container.encodeNullableIfPresent(self.customerName, forKey: .customerName)
             try container.encodeNullableIfPresent(self.dueAt, forKey: .dueAt)
             try container.encodeNullableIfPresent(self.emailAddress, forKey: .emailAddress)
@@ -103,6 +119,8 @@ extension Requests {
             try container.encodeNullableIfPresent(self.paymentMethodConfiguration, forKey: .paymentMethodConfiguration)
             try container.encodeNullableIfPresent(self.paymentMethodId, forKey: .paymentMethodId)
             try container.encodeIfPresent(self.recipientEmails, forKey: .recipientEmails)
+            try container.encodeNullableIfPresent(self.subscriptionStartsAt, forKey: .subscriptionStartsAt)
+            try container.encodeNullableIfPresent(self.timeZone, forKey: .timeZone)
         }
 
         /// Keys for encoding/decoding struct properties.
@@ -110,6 +128,7 @@ extension Requests {
             case accountId = "account_id"
             case billingAddress = "billing_address"
             case buyerFeePercentage = "buyer_fee_percentage"
+            case chargeAtSubscriptionStart = "charge_at_subscription_start"
             case customerName = "customer_name"
             case dueAt = "due_at"
             case emailAddress = "email_address"
@@ -121,6 +140,8 @@ extension Requests {
             case paymentMethodConfiguration = "payment_method_configuration"
             case paymentMethodId = "payment_method_id"
             case recipientEmails = "recipient_emails"
+            case subscriptionStartsAt = "subscription_starts_at"
+            case timeZone = "time_zone"
         }
     }
 }

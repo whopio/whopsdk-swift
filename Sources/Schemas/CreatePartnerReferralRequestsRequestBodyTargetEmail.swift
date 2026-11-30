@@ -5,7 +5,7 @@ public struct CreatePartnerReferralRequestsRequestBodyTargetEmail: Codable, Hash
     public let authorizedUserId: String?
     /// Your member record on the business this referral is made for, prefixed `mber_`, when your role there is held on your member record. Send this or `authorized_user_id`, not both.
     public let memberId: String?
-    /// Email address on an existing user's account. Matching is case-insensitive. The user does not need to be enrolled in the partner program.
+    /// Deprecated: requests to a user have ended. The API rejects this field with a `400`.
     public let targetEmail: String
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]

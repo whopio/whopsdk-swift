@@ -13,7 +13,7 @@ public struct ListReportsResponseDataItem: Codable, Hashable, Sendable {
     public let path: String
     /// The timestamp a range window filters on, such as `paid_at`.
     public let windowField: Nullable<String>
-    /// `range` reports measure activity in a period; `as_of` reports measure state at a moment.
+    /// `range` reports measure activity in a period. `as_of` reports measure state at a moment.
     public let windowKind: ListReportsResponseDataItemWindowKind
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]

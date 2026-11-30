@@ -20,7 +20,7 @@ import WhopSDK
                         "parent_account_id": null,
                         "subtitle": null,
                         "title": null,
-                        "object": "account"
+                        "type": "account"
                       }
                     }
                   ],
@@ -53,7 +53,7 @@ import WhopSDK
                             subtitle: .null,
                             title: .null,
                             additionalProperties: [
-                                "object": JSONValue.string("account")
+                                "type": JSONValue.string("account")
                             ]
                         )
                     )
@@ -84,7 +84,7 @@ import WhopSDK
                     {
                       "match_reason": "id",
                       "record": {
-                        "object": "account",
+                        "type": "account",
                         "banner_image_url": "banner_image_url",
                         "description": "description",
                         "id": "id",
@@ -97,7 +97,7 @@ import WhopSDK
                     {
                       "match_reason": "id",
                       "record": {
-                        "object": "account",
+                        "type": "account",
                         "banner_image_url": "banner_image_url",
                         "description": "description",
                         "id": "id",
@@ -137,7 +137,7 @@ import WhopSDK
                             subtitle: Nullable<String>.value("subtitle"),
                             title: Nullable<String>.value("title"),
                             additionalProperties: [
-                                "object": JSONValue.string("account")
+                                "type": JSONValue.string("account")
                             ]
                         )
                     )
@@ -154,7 +154,7 @@ import WhopSDK
                             subtitle: Nullable<String>.value("subtitle"),
                             title: Nullable<String>.value("title"),
                             additionalProperties: [
-                                "object": JSONValue.string("account")
+                                "type": JSONValue.string("account")
                             ]
                         )
                     )

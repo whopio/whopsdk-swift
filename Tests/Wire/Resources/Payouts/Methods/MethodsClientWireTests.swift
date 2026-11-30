@@ -25,6 +25,7 @@ import WhopSDK
                         "percentage": 0
                       },
                       "id": "pyot_xxxxxxxxxxxxx",
+                      "instant_unavailable_reason": "minimum_crypto_sales_not_met",
                       "institution_name": "Frost Bank",
                       "is_clone": false,
                       "is_default": true,
@@ -52,7 +53,7 @@ import WhopSDK
                       },
                       "recipient": {
                         "country": "country",
-                        "email": "jane.doe@example.com",
+                        "email": "dana@shinetime.example",
                         "first_name": "first_name",
                         "last_name": "last_name"
                       },
@@ -119,6 +120,7 @@ import WhopSDK
                         percentage: 0
                     )),
                     id: "pyot_xxxxxxxxxxxxx",
+                    instantUnavailableReason: Nullable<ListMethodsResponseDataItemInstantUnavailableReason>.value(ListMethodsResponseDataItemInstantUnavailableReason.minimumCryptoSalesNotMet),
                     institutionName: Nullable<String>.value("Frost Bank"),
                     isClone: false,
                     isDefault: true,
@@ -146,7 +148,7 @@ import WhopSDK
                     )),
                     recipient: Optional(ListMethodsResponseDataItemRecipient(
                         country: "country",
-                        email: "jane.doe@example.com",
+                        email: "dana@shinetime.example",
                         firstName: "first_name",
                         lastName: "last_name"
                     )),
@@ -214,6 +216,7 @@ import WhopSDK
                         "percentage": 1.1
                       },
                       "id": "id",
+                      "instant_unavailable_reason": "minimum_crypto_sales_not_met",
                       "institution_name": "institution_name",
                       "is_clone": true,
                       "is_default": true,
@@ -274,6 +277,7 @@ import WhopSDK
                         "percentage": 1.1
                       },
                       "id": "id",
+                      "instant_unavailable_reason": "minimum_crypto_sales_not_met",
                       "institution_name": "institution_name",
                       "is_clone": true,
                       "is_default": true,
@@ -368,6 +372,7 @@ import WhopSDK
                         percentage: 1.1
                     )),
                     id: "id",
+                    instantUnavailableReason: Nullable<ListMethodsResponseDataItemInstantUnavailableReason>.value(ListMethodsResponseDataItemInstantUnavailableReason.minimumCryptoSalesNotMet),
                     institutionName: Nullable<String>.value("institution_name"),
                     isClone: true,
                     isDefault: true,
@@ -428,6 +433,7 @@ import WhopSDK
                         percentage: 1.1
                     )),
                     id: "id",
+                    instantUnavailableReason: Nullable<ListMethodsResponseDataItemInstantUnavailableReason>.value(ListMethodsResponseDataItemInstantUnavailableReason.minimumCryptoSalesNotMet),
                     institutionName: Nullable<String>.value("institution_name"),
                     isClone: true,
                     isDefault: true,
@@ -518,6 +524,7 @@ import WhopSDK
                     "key": "value"
                   },
                   "id": "potk_xxxxxxxxxxxxxx",
+                  "instant_unavailable_reason": "minimum_crypto_sales_not_met",
                   "institution_name": "Frost Bank",
                   "is_clone": false,
                   "is_default": false,
@@ -532,9 +539,9 @@ import WhopSDK
                   },
                   "recipient": {
                     "country": "USA",
-                    "email": "jane.doe@example.com",
-                    "first_name": "Jane",
-                    "last_name": "Doe"
+                    "email": "dana@shinetime.example",
+                    "first_name": "Dana",
+                    "last_name": "Whitfield"
                   },
                   "status": "created",
                   "status_reason": "status_reason",
@@ -570,6 +577,7 @@ import WhopSDK
                 "key": JSONValue.string("value")
             ]),
             id: "potk_xxxxxxxxxxxxxx",
+            instantUnavailableReason: Optional(Nullable<CreateMethodsResponseInstantUnavailableReason>.value(CreateMethodsResponseInstantUnavailableReason.minimumCryptoSalesNotMet)),
             institutionName: Nullable<String>.value("Frost Bank"),
             isClone: Optional(false),
             isDefault: false,
@@ -584,9 +592,9 @@ import WhopSDK
             ]),
             recipient: Optional(CreateMethodsResponseRecipient(
                 country: "USA",
-                email: "jane.doe@example.com",
-                firstName: "Jane",
-                lastName: "Doe"
+                email: "dana@shinetime.example",
+                firstName: "Dana",
+                lastName: "Whitfield"
             )),
             status: CreateMethodsResponseStatus.created,
             statusReason: Nullable<String>.value("status_reason"),
@@ -630,6 +638,7 @@ import WhopSDK
                     }
                   },
                   "id": "id",
+                  "instant_unavailable_reason": "minimum_crypto_sales_not_met",
                   "institution_name": "institution_name",
                   "is_clone": true,
                   "is_default": true,
@@ -692,6 +701,7 @@ import WhopSDK
                 )
             ]),
             id: "id",
+            instantUnavailableReason: Optional(Nullable<CreateMethodsResponseInstantUnavailableReason>.value(CreateMethodsResponseInstantUnavailableReason.minimumCryptoSalesNotMet)),
             institutionName: Nullable<String>.value("institution_name"),
             isClone: Optional(true),
             isDefault: true,
@@ -808,6 +818,7 @@ import WhopSDK
                     "key": "value"
                   },
                   "id": "potk_xxxxxxxxxxxxxx",
+                  "instant_unavailable_reason": "minimum_crypto_sales_not_met",
                   "institution_name": "Frost Bank",
                   "is_clone": false,
                   "is_default": true,
@@ -822,7 +833,7 @@ import WhopSDK
                   },
                   "recipient": {
                     "country": "country",
-                    "email": "jane.doe@example.com",
+                    "email": "dana@shinetime.example",
                     "first_name": "first_name",
                     "last_name": "last_name"
                   },
@@ -860,6 +871,7 @@ import WhopSDK
                 "key": JSONValue.string("value")
             ]),
             id: "potk_xxxxxxxxxxxxxx",
+            instantUnavailableReason: Nullable<UpdateMethodsResponseInstantUnavailableReason>.value(UpdateMethodsResponseInstantUnavailableReason.minimumCryptoSalesNotMet),
             institutionName: Nullable<String>.value("Frost Bank"),
             isClone: false,
             isDefault: true,
@@ -874,7 +886,7 @@ import WhopSDK
             ]),
             recipient: Optional(UpdateMethodsResponseRecipient(
                 country: "country",
-                email: "jane.doe@example.com",
+                email: "dana@shinetime.example",
                 firstName: "first_name",
                 lastName: "last_name"
             )),
@@ -921,6 +933,7 @@ import WhopSDK
                     }
                   },
                   "id": "id",
+                  "instant_unavailable_reason": "minimum_crypto_sales_not_met",
                   "institution_name": "institution_name",
                   "is_clone": true,
                   "is_default": true,
@@ -983,6 +996,7 @@ import WhopSDK
                 )
             ]),
             id: "id",
+            instantUnavailableReason: Nullable<UpdateMethodsResponseInstantUnavailableReason>.value(UpdateMethodsResponseInstantUnavailableReason.minimumCryptoSalesNotMet),
             institutionName: Nullable<String>.value("institution_name"),
             isClone: true,
             isDefault: true,

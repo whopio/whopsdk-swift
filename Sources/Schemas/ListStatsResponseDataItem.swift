@@ -7,6 +7,8 @@ public struct ListStatsResponseDataItem: Codable, Hashable, Sendable {
     public let description: String
     /// The metric's key. Pass it to GET /stats/time_series/{metric} to query its values.
     public let key: String
+    /// The values of the mode parameter that the metric takes. owner reads the account or user named. global reads all of Whop.
+    public let modes: [String]?
     /// Human-readable display name for the metric.
     public let name: String
     /// The properties you can use with this metric — pass one as a filter (property=value) to narrow the series, or as breakdown_by=property to split it.
@@ -22,6 +24,7 @@ public struct ListStatsResponseDataItem: Codable, Hashable, Sendable {
         breakdowns: [String]? = nil,
         description: String,
         key: String,
+        modes: [String]? = nil,
         name: String,
         properties: [String],
         unit: ListStatsResponseDataItemUnit,
@@ -31,6 +34,7 @@ public struct ListStatsResponseDataItem: Codable, Hashable, Sendable {
         self.breakdowns = breakdowns
         self.description = description
         self.key = key
+        self.modes = modes
         self.name = name
         self.properties = properties
         self.unit = unit
@@ -43,6 +47,7 @@ public struct ListStatsResponseDataItem: Codable, Hashable, Sendable {
         self.breakdowns = try container.decodeIfPresent([String].self, forKey: .breakdowns)
         self.description = try container.decode(String.self, forKey: .description)
         self.key = try container.decode(String.self, forKey: .key)
+        self.modes = try container.decodeIfPresent([String].self, forKey: .modes)
         self.name = try container.decode(String.self, forKey: .name)
         self.properties = try container.decode([String].self, forKey: .properties)
         self.unit = try container.decode(ListStatsResponseDataItemUnit.self, forKey: .unit)
@@ -56,6 +61,7 @@ public struct ListStatsResponseDataItem: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.breakdowns, forKey: .breakdowns)
         try container.encode(self.description, forKey: .description)
         try container.encode(self.key, forKey: .key)
+        try container.encodeIfPresent(self.modes, forKey: .modes)
         try container.encode(self.name, forKey: .name)
         try container.encode(self.properties, forKey: .properties)
         try container.encode(self.unit, forKey: .unit)
@@ -67,6 +73,7 @@ public struct ListStatsResponseDataItem: Codable, Hashable, Sendable {
         case breakdowns
         case description
         case key
+        case modes
         case name
         case properties
         case unit

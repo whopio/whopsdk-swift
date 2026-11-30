@@ -111,8 +111,8 @@ public final class TransfersClient: Sendable {
     /// try await main()
     /// ```
     ///
-    /// - Parameter originId: The account sending the money: a company account ID (`biz_`), or a user ID (`user_`) for that user's own personal balance.
-    /// - Parameter query: Search anyone on Whop by name or username, plus your own accounts by name or ID. An exact business ID (`biz_`), user ID (`user_`), or username returns that recipient first; an ID or an `@username` returns only that recipient. Omit it to get the team around the balance, the people you follow, and your own accounts. The list is the same whether the balance belongs to a company or to you. Searching from a `biz_` origin additionally requires the member:basic:read scope. A credential scoped to a single company is the exception to the search itself: it only ever sees that company's own people. Complete email addresses return no matches. Search results are limited to 20 recipients.
+    /// - Parameter originId: The account sending the money: an account ID (`biz_`), or a user ID (`user_`) for that user's own personal balance.
+    /// - Parameter query: Search anyone on Whop by name or username, plus your own accounts by name or ID. An exact account ID (`biz_`), user ID (`user_`), or username returns that recipient first. An ID or an `@username` returns only that recipient. Omit it to get the team around the balance, the people you follow, and your own accounts. The list is the same whether the balance belongs to an account or to you. Searching from a `biz_` origin additionally requires the member:basic:read scope. A credential scoped to a single account is the exception to the search itself: it only ever sees that account's own people. Complete email addresses return no matches. Search results are limited to 20 recipients.
     /// - Parameter first: Number of results to return from the start of the range.
     /// - Parameter after: Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.

@@ -45,7 +45,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
     public let costPerMille: Double
     /// Spend divided by attributed purchases; null when purchases are not a goal and none are attributed.
     public let costPerPurchase: Nullable<Double>
-    /// Spend divided by Whop pixel-attributed results; null when nothing Whop-attributable is being optimized for.
+    /// Spend divided by Whop pixel-attributed results. For `impressions`, it's the spend per 1,000 impressions. `null` when nothing Whop-attributable is being optimized for.
     public let costPerResult: Nullable<Double>
     /// Spend divided by attributed schedule events; null when schedules are not the goal and none are attributed.
     public let costPerSchedule: Nullable<Double>
@@ -65,7 +65,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
     public let customEventValues: [String: JSONValue]
     /// Whether the campaign's ads are delivering right now, and if not, why. Content review is in_review; a campaign waiting to start is processing. Account billing failures set payment_failed without changing the configured status. Successful payment retry clears that block and recalculates delivery. When several states apply at once, the highest-precedence one is returned.
     public let deliveryStatus: AdCampaignDeliveryStatus
-    /// The cost per result, in USD, the advertiser wants this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. `null` when no target is set.
+    /// The cost per result, in USD, the advertiser wants this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set.
     public let desiredCostPerResult: Nullable<Double>?
     /// When the campaign stops delivering, as an ISO 8601 timestamp. `null` when it runs until paused, or when its ad groups set their own schedule.
     public let endsAt: Nullable<String>
@@ -82,7 +82,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
     public let leads: Double
     /// Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform.
     public let linkClicks: Double
-    /// The goal the campaign optimizes toward. `awareness` appears only on campaigns created before it was retired; those campaigns can't launch.
+    /// The goal the campaign optimizes toward. `awareness` optimizes for impressions. `engagement` appears only on campaigns created before it was retired.
     public let objective: Nullable<AdCampaignObjective>
     /// USD value of pixel-attributed purchases.
     public let purchaseValue: Double
@@ -90,7 +90,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
     public let purchases: Double
     /// The number of unique people who saw this.
     public let reach: Double
-    /// The Whop pixel conversion event whose attributed count represents results — the optimization goal, or the highest-volume attributed event for campaigns that budget per ad group. Null when the goal isn't a Whop-attributed event.
+    /// The Whop pixel event whose attributed count represents results. It's the optimization goal, or the highest-volume attributed event for a campaign that budgets per ad group. `impressions` counts reported impressions. `null` when the goal isn't a Whop-attributed event.
     public let resultEvent: Nullable<AdCampaignResultEvent>
     /// The merchant-defined event name when result_event is custom; null for the standard events.
     public let resultEventName: Nullable<String>
@@ -115,7 +115,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
     public let submittedApplicationValue: Double
     /// Whop pixel-attributed submit-application events, last-click.
     public let submittedApplications: Double
-    /// The desired cost per result for `target_result_event`, in USD. `null` when none is set.
+    /// The desired cost per result for `target_result_event`, in USD. For `impressions`, it's the cost per 1,000 impressions. `null` when none is set or the ad groups set different ones.
     public let targetCostPerResult: Nullable<Double>
     /// The event `target_cost_per_result` is priced per, such as `purchase` or `lead`. `null` when the campaign has no single goal.
     public let targetResultEvent: Nullable<String>

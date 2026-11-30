@@ -278,6 +278,7 @@ import WhopSDK
                   "metadata": {
                     "external_id": "shop_4417"
                   },
+                  "mid_market_rate": "mid_market_rate",
                   "object": "swap_quote",
                   "rate": "1.5",
                   "requires_token_approval": true,
@@ -316,6 +317,7 @@ import WhopSDK
             metadata: [
                 "external_id": JSONValue.string("shop_4417")
             ],
+            midMarketRate: Nullable<String>.value("mid_market_rate"),
             object: CreateQuoteSwapsResponseObject.swapQuote,
             rate: "1.5",
             requiresTokenApproval: Optional(Nullable<Bool>.value(true)),
@@ -362,6 +364,7 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "mid_market_rate": "mid_market_rate",
                   "object": "swap_quote",
                   "rate": "rate",
                   "requires_token_approval": true,
@@ -402,6 +405,7 @@ import WhopSDK
                     ]
                 )
             ],
+            midMarketRate: Nullable<String>.value("mid_market_rate"),
             object: CreateQuoteSwapsResponseObject.swapQuote,
             rate: "rate",
             requiresTokenApproval: Optional(Nullable<Bool>.value(true)),

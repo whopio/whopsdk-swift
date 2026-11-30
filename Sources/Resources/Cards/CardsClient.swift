@@ -25,7 +25,7 @@ public final class CardsClient: Sendable {
     /// try await main()
     /// ```
     ///
-    /// - Parameter accountId: The owning account ID (a biz_ identifier). Provide this or user_id.
+    /// - Parameter accountId: The owning account ID: a biz_ identifier for a business, or a user_ identifier for a personal account. Provide this or user_id.
     /// - Parameter userId: The owning user ID (a user_ identifier). Provide this or account_id.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
     public func list(accountId: String? = nil, userId: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListCardsResponse {
@@ -89,7 +89,7 @@ public final class CardsClient: Sendable {
     /// ```
     ///
     /// - Parameter id: Card ID to retrieve, prefixed `icrd_`.
-    /// - Parameter accountId: The owning account ID (a biz_ identifier). Provide this or user_id.
+    /// - Parameter accountId: The owning account ID: a biz_ identifier for a business, or a user_ identifier for a personal account. Provide this or user_id.
     /// - Parameter userId: The owning user ID (a user_ identifier). Provide this or account_id.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
     public func retrieve(id: String, accountId: String? = nil, userId: String? = nil, requestOptions: RequestOptions? = nil) async throws -> RetrieveCardsResponse {

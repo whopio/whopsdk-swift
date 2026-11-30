@@ -1,6 +1,6 @@
 import Foundation
 
-/// `queued` when awaiting generation; `pending` while generating or preparing its work; `ready` when available to run; `running` while Whop AI or the recommendation's API calls carry it out; `executed` when carried out; `incomplete` when the run ended without carrying it out; `superseded` when rejected or replaced.
+/// `queued` waits for generation. `pending` is being generated or prepared. `ready` can run. `running` is sending its API calls. `executed` was carried out. `incomplete` ended before it was carried out. `superseded` was rejected or replaced.
 public enum EconomicIntelligenceStatus: String, Codable, Hashable, CaseIterable, Sendable {
     case queued
     case pending

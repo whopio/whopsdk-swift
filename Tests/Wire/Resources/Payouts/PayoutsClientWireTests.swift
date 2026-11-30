@@ -27,7 +27,8 @@ import WhopSDK
                       "failure": {
                         "code": "beneficiary_name_mismatch",
                         "funds_returned_at": null,
-                        "message": null
+                        "message": null,
+                        "next_step": null
                       },
                       "fee_amount": "0.25",
                       "fee_paid_by": "self",
@@ -92,7 +93,8 @@ import WhopSDK
                     failure: Nullable<ListPayoutsResponseDataItemFailure>.value(ListPayoutsResponseDataItemFailure(
                         code: Nullable<String>.value("beneficiary_name_mismatch"),
                         fundsReturnedAt: .null,
-                        message: .null
+                        message: .null,
+                        nextStep: .null
                     )),
                     feeAmount: "0.25",
                     feePaidBy: ListPayoutsResponseDataItemFeePaidBy.self,
@@ -158,7 +160,8 @@ import WhopSDK
                       "failure": {
                         "code": "code",
                         "funds_returned_at": "2024-01-15T09:30:00Z",
-                        "message": "message"
+                        "message": "message",
+                        "next_step": "update_payout_method"
                       },
                       "fee_amount": "fee_amount",
                       "fee_paid_by": "self",
@@ -205,7 +208,8 @@ import WhopSDK
                       "failure": {
                         "code": "code",
                         "funds_returned_at": "2024-01-15T09:30:00Z",
-                        "message": "message"
+                        "message": "message",
+                        "next_step": "update_payout_method"
                       },
                       "fee_amount": "fee_amount",
                       "fee_paid_by": "self",
@@ -270,7 +274,8 @@ import WhopSDK
                     failure: Nullable<ListPayoutsResponseDataItemFailure>.value(ListPayoutsResponseDataItemFailure(
                         code: Nullable<String>.value("code"),
                         fundsReturnedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
-                        message: Nullable<String>.value("message")
+                        message: Nullable<String>.value("message"),
+                        nextStep: Nullable<ListPayoutsResponseDataItemFailureNextStep>.value(ListPayoutsResponseDataItemFailureNextStep.updatePayoutMethod)
                     )),
                     feeAmount: "fee_amount",
                     feePaidBy: ListPayoutsResponseDataItemFeePaidBy.self,
@@ -317,7 +322,8 @@ import WhopSDK
                     failure: Nullable<ListPayoutsResponseDataItemFailure>.value(ListPayoutsResponseDataItemFailure(
                         code: Nullable<String>.value("code"),
                         fundsReturnedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
-                        message: Nullable<String>.value("message")
+                        message: Nullable<String>.value("message"),
+                        nextStep: Nullable<ListPayoutsResponseDataItemFailureNextStep>.value(ListPayoutsResponseDataItemFailureNextStep.updatePayoutMethod)
                     )),
                     feeAmount: "fee_amount",
                     feePaidBy: ListPayoutsResponseDataItemFeePaidBy.self,
@@ -381,7 +387,8 @@ import WhopSDK
                   "failure": {
                     "code": "beneficiary_name_mismatch",
                     "funds_returned_at": "2024-01-15T09:30:00Z",
-                    "message": "message"
+                    "message": "message",
+                    "next_step": "update_payout_method"
                   },
                   "fee_amount": "2.5",
                   "fee_paid_by": "self",
@@ -436,7 +443,8 @@ import WhopSDK
             failure: Nullable<CreatePayoutsResponseFailure>.value(CreatePayoutsResponseFailure(
                 code: Nullable<String>.value("beneficiary_name_mismatch"),
                 fundsReturnedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
-                message: Nullable<String>.value("message")
+                message: Nullable<String>.value("message"),
+                nextStep: Nullable<CreatePayoutsResponseFailureNextStep>.value(CreatePayoutsResponseFailureNextStep.updatePayoutMethod)
             )),
             feeAmount: "2.5",
             feePaidBy: CreatePayoutsResponseFeePaidBy.self,
@@ -499,7 +507,8 @@ import WhopSDK
                   "failure": {
                     "code": "code",
                     "funds_returned_at": "2024-01-15T09:30:00Z",
-                    "message": "message"
+                    "message": "message",
+                    "next_step": "update_payout_method"
                   },
                   "fee_amount": "fee_amount",
                   "fee_paid_by": "self",
@@ -554,7 +563,8 @@ import WhopSDK
             failure: Nullable<CreatePayoutsResponseFailure>.value(CreatePayoutsResponseFailure(
                 code: Nullable<String>.value("code"),
                 fundsReturnedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
-                message: Nullable<String>.value("message")
+                message: Nullable<String>.value("message"),
+                nextStep: Nullable<CreatePayoutsResponseFailureNextStep>.value(CreatePayoutsResponseFailureNextStep.updatePayoutMethod)
             )),
             feeAmount: "fee_amount",
             feePaidBy: CreatePayoutsResponseFeePaidBy.self,
@@ -951,7 +961,8 @@ import WhopSDK
                   "failure": {
                     "code": "beneficiary_name_mismatch",
                     "funds_returned_at": "2024-01-15T09:30:00Z",
-                    "message": "message"
+                    "message": "message",
+                    "next_step": "update_payout_method"
                   },
                   "fee_amount": "0.25",
                   "fee_paid_by": "self",
@@ -1019,10 +1030,11 @@ import WhopSDK
             failure: Nullable<RetrievePayoutsResponseFailure>.value(RetrievePayoutsResponseFailure(
                 code: Nullable<String>.value("beneficiary_name_mismatch"),
                 fundsReturnedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
-                message: Nullable<String>.value("message")
+                message: Nullable<String>.value("message"),
+                nextStep: Nullable<RetrievePayoutsResponseFailureNextStep>.value(RetrievePayoutsResponseFailureNextStep.updatePayoutMethod)
             )),
             feeAmount: Optional("0.25"),
-            feePaidBy: Optional(RetrievePayoutsResponseFeePaidBy.`self`),
+            feePaidBy: Optional(RetrievePayoutsResponseFeePaidBy.self),
             id: "wdrl_xxxxxxxxxxxxx",
             markupFee: Optional("0.0"),
             metadata: Optional([
@@ -1091,7 +1103,8 @@ import WhopSDK
                   "failure": {
                     "code": "code",
                     "funds_returned_at": "2024-01-15T09:30:00Z",
-                    "message": "message"
+                    "message": "message",
+                    "next_step": "update_payout_method"
                   },
                   "fee_amount": "fee_amount",
                   "fee_paid_by": "self",
@@ -1166,10 +1179,11 @@ import WhopSDK
             failure: Nullable<RetrievePayoutsResponseFailure>.value(RetrievePayoutsResponseFailure(
                 code: Nullable<String>.value("code"),
                 fundsReturnedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
-                message: Nullable<String>.value("message")
+                message: Nullable<String>.value("message"),
+                nextStep: Nullable<RetrievePayoutsResponseFailureNextStep>.value(RetrievePayoutsResponseFailureNextStep.updatePayoutMethod)
             )),
             feeAmount: Optional("fee_amount"),
-            feePaidBy: Optional(RetrievePayoutsResponseFeePaidBy.`self`),
+            feePaidBy: Optional(RetrievePayoutsResponseFeePaidBy.self),
             id: "id",
             markupFee: Optional("markup_fee"),
             metadata: Optional([
@@ -1243,7 +1257,8 @@ import WhopSDK
                   "failure": {
                     "code": "beneficiary_name_mismatch",
                     "funds_returned_at": "2024-01-15T09:30:00Z",
-                    "message": "Canceled by the account owner"
+                    "message": "Canceled by the account owner",
+                    "next_step": "update_payout_method"
                   },
                   "fee_amount": "0.25",
                   "fee_paid_by": "self",
@@ -1298,7 +1313,8 @@ import WhopSDK
             failure: Nullable<CancelPayoutsResponseFailure>.value(CancelPayoutsResponseFailure(
                 code: Nullable<String>.value("beneficiary_name_mismatch"),
                 fundsReturnedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
-                message: Nullable<String>.value("Canceled by the account owner")
+                message: Nullable<String>.value("Canceled by the account owner"),
+                nextStep: Nullable<CancelPayoutsResponseFailureNextStep>.value(CancelPayoutsResponseFailureNextStep.updatePayoutMethod)
             )),
             feeAmount: "0.25",
             feePaidBy: CancelPayoutsResponseFeePaidBy.self,
@@ -1357,7 +1373,8 @@ import WhopSDK
                   "failure": {
                     "code": "code",
                     "funds_returned_at": "2024-01-15T09:30:00Z",
-                    "message": "message"
+                    "message": "message",
+                    "next_step": "update_payout_method"
                   },
                   "fee_amount": "fee_amount",
                   "fee_paid_by": "self",
@@ -1412,7 +1429,8 @@ import WhopSDK
             failure: Nullable<CancelPayoutsResponseFailure>.value(CancelPayoutsResponseFailure(
                 code: Nullable<String>.value("code"),
                 fundsReturnedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
-                message: Nullable<String>.value("message")
+                message: Nullable<String>.value("message"),
+                nextStep: Nullable<CancelPayoutsResponseFailureNextStep>.value(CancelPayoutsResponseFailureNextStep.updatePayoutMethod)
             )),
             feeAmount: "fee_amount",
             feePaidBy: CancelPayoutsResponseFeePaidBy.self,

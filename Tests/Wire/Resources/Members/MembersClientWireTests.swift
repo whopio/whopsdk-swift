@@ -13,6 +13,7 @@ import WhopSDK
                     {
                       "access_level": "no_access",
                       "account_id": "biz_xxxxxxxxxxxxxx",
+                      "buyer_account_id": "biz_xxxxxxxxxxxxxx",
                       "created_at": "2026-01-01T12:00:00.000Z",
                       "display_name": "Dana Whitfield",
                       "earnings_usd": {
@@ -27,6 +28,11 @@ import WhopSDK
                       "last_accessed_at": "2026-01-01T12:00:00.000Z",
                       "last_activity": {
                         "author": {
+                          "badges": [
+                            {
+                              "type": "whop_team"
+                            }
+                          ],
                           "id": "user_xxxxxxxxxxxxxx",
                           "name": "Dana Whitfield",
                           "profile_picture": {
@@ -37,8 +43,8 @@ import WhopSDK
                         "channel_id": "channel_id",
                         "created_at": "created_at",
                         "id": "id",
-                        "object": "message",
-                        "plain_content": null
+                        "plain_content": null,
+                        "type": "message"
                       },
                       "last_activity_at": "2026-01-01T12:00:00.000Z",
                       "metadata": {
@@ -46,7 +52,7 @@ import WhopSDK
                       },
                       "most_recent_action": "canceling",
                       "most_recent_action_at": "2026-01-01T12:00:00.000Z",
-                      "name": "Northwind Legal LLP",
+                      "name": "Austin Fleet Care",
                       "phone_number": "+xxxxxxxxxxx",
                       "status": "joined",
                       "token_balance": 70.25,
@@ -58,6 +64,11 @@ import WhopSDK
                         "display_decimals": 2
                       },
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "city": "Austin",
                         "country": "US",
                         "id": "user_xxxxxxxxxxxxxx",
@@ -92,6 +103,7 @@ import WhopSDK
                 Member(
                     accessLevel: MemberAccessLevel.noAccess,
                     accountId: "biz_xxxxxxxxxxxxxx",
+                    buyerAccountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
                     createdAt: "2026-01-01T12:00:00.000Z",
                     displayName: "Dana Whitfield",
                     earningsUsd: Nullable<UserEarningsAmount>.value(UserEarningsAmount(
@@ -104,8 +116,13 @@ import WhopSDK
                     id: "mber_xxxxxxxxxxxxxx",
                     joinedAt: "2026-01-01T12:00:00.000Z",
                     lastAccessedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-                    lastActivity: Nullable<MemberLastActivity>.value(MemberLastActivityMessage(
+                    lastActivity: Nullable<MemberLastActivityMessage>.value(MemberLastActivityMessage(
                         author: Nullable<UserSummary>.value(UserSummary(
+                            badges: [
+                                UserBadge(
+                                    type: UserBadgeType.whopTeam
+                                )
+                            ],
                             id: "user_xxxxxxxxxxxxxx",
                             name: Nullable<String>.value("Dana Whitfield"),
                             profilePicture: UserProfilePicture(
@@ -116,8 +133,8 @@ import WhopSDK
                         channelId: "channel_id",
                         createdAt: "created_at",
                         id: "id",
-                        object: MemberLastActivityMessageObject.message,
-                        plainContent: .null
+                        plainContent: .null,
+                        type: MemberLastActivityMessageType.message
                     )),
                     lastActivityAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                     metadata: Nullable<[String: JSONValue]>.value([
@@ -125,7 +142,7 @@ import WhopSDK
                     ]),
                     mostRecentAction: Nullable<MemberMostRecentAction>.value(MemberMostRecentAction.canceling),
                     mostRecentActionAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-                    name: Nullable<String>.value("Northwind Legal LLP"),
+                    name: Nullable<String>.value("Austin Fleet Care"),
                     phoneNumber: Nullable<String>.value("+xxxxxxxxxxx"),
                     status: MemberStatus.joined,
                     tokenBalance: 70.25,
@@ -137,6 +154,11 @@ import WhopSDK
                         displayDecimals: 2
                     ),
                     user: Nullable<MemberUser>.value(MemberUser(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         city: Nullable<String>.value("Austin"),
                         country: Nullable<String>.value("US"),
                         id: "user_xxxxxxxxxxxxxx",
@@ -171,6 +193,10 @@ import WhopSDK
             promoCodeIds: [
                 "promo_xxxxxxxxxxxx"
             ],
+            affiliateId: "aff_xxxxxxxxxxxxxx",
+            buyerAccountIds: [
+                "biz_xxxxxxxxxxxxxx"
+            ],
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -186,6 +212,7 @@ import WhopSDK
                     {
                       "access_level": "no_access",
                       "account_id": "account_id",
+                      "buyer_account_id": "buyer_account_id",
                       "created_at": "created_at",
                       "display_name": "display_name",
                       "earnings_usd": {
@@ -200,6 +227,14 @@ import WhopSDK
                       "last_accessed_at": "last_accessed_at",
                       "last_activity": {
                         "author": {
+                          "badges": [
+                            {
+                              "type": "whop_team"
+                            },
+                            {
+                              "type": "whop_team"
+                            }
+                          ],
                           "id": "id",
                           "name": "name",
                           "profile_picture": {
@@ -210,8 +245,8 @@ import WhopSDK
                         "channel_id": "channel_id",
                         "created_at": "created_at",
                         "id": "id",
-                        "object": "message",
-                        "plain_content": "plain_content"
+                        "plain_content": "plain_content",
+                        "type": "message"
                       },
                       "last_activity_at": "last_activity_at",
                       "metadata": {
@@ -233,6 +268,14 @@ import WhopSDK
                         "display_decimals": 1
                       },
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "city": "city",
                         "country": "country",
                         "id": "id",
@@ -247,6 +290,7 @@ import WhopSDK
                     {
                       "access_level": "no_access",
                       "account_id": "account_id",
+                      "buyer_account_id": "buyer_account_id",
                       "created_at": "created_at",
                       "display_name": "display_name",
                       "earnings_usd": {
@@ -261,6 +305,14 @@ import WhopSDK
                       "last_accessed_at": "last_accessed_at",
                       "last_activity": {
                         "author": {
+                          "badges": [
+                            {
+                              "type": "whop_team"
+                            },
+                            {
+                              "type": "whop_team"
+                            }
+                          ],
                           "id": "id",
                           "name": "name",
                           "profile_picture": {
@@ -271,8 +323,8 @@ import WhopSDK
                         "channel_id": "channel_id",
                         "created_at": "created_at",
                         "id": "id",
-                        "object": "message",
-                        "plain_content": "plain_content"
+                        "plain_content": "plain_content",
+                        "type": "message"
                       },
                       "last_activity_at": "last_activity_at",
                       "metadata": {
@@ -294,6 +346,14 @@ import WhopSDK
                         "display_decimals": 1
                       },
                       "user": {
+                        "badges": [
+                          {
+                            "type": "whop_team"
+                          },
+                          {
+                            "type": "whop_team"
+                          }
+                        ],
                         "city": "city",
                         "country": "country",
                         "id": "id",
@@ -328,6 +388,7 @@ import WhopSDK
                 Member(
                     accessLevel: MemberAccessLevel.noAccess,
                     accountId: "account_id",
+                    buyerAccountId: Nullable<String>.value("buyer_account_id"),
                     createdAt: "created_at",
                     displayName: "display_name",
                     earningsUsd: Nullable<UserEarningsAmount>.value(UserEarningsAmount(
@@ -340,8 +401,16 @@ import WhopSDK
                     id: "id",
                     joinedAt: "joined_at",
                     lastAccessedAt: Nullable<String>.value("last_accessed_at"),
-                    lastActivity: Nullable<MemberLastActivity>.value(MemberLastActivityMessage(
+                    lastActivity: Nullable<MemberLastActivityMessage>.value(MemberLastActivityMessage(
                         author: Nullable<UserSummary>.value(UserSummary(
+                            badges: [
+                                UserBadge(
+                                    type: UserBadgeType.whopTeam
+                                ),
+                                UserBadge(
+                                    type: UserBadgeType.whopTeam
+                                )
+                            ],
                             id: "id",
                             name: Nullable<String>.value("name"),
                             profilePicture: UserProfilePicture(
@@ -352,8 +421,8 @@ import WhopSDK
                         channelId: "channel_id",
                         createdAt: "created_at",
                         id: "id",
-                        object: MemberLastActivityMessageObject.message,
-                        plainContent: Nullable<String>.value("plain_content")
+                        plainContent: Nullable<String>.value("plain_content"),
+                        type: MemberLastActivityMessageType.message
                     )),
                     lastActivityAt: Nullable<String>.value("last_activity_at"),
                     metadata: Nullable<[String: JSONValue]>.value([
@@ -377,6 +446,14 @@ import WhopSDK
                         displayDecimals: 1
                     ),
                     user: Nullable<MemberUser>.value(MemberUser(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         city: Nullable<String>.value("city"),
                         country: Nullable<String>.value("country"),
                         id: "id",
@@ -391,6 +468,7 @@ import WhopSDK
                 Member(
                     accessLevel: MemberAccessLevel.noAccess,
                     accountId: "account_id",
+                    buyerAccountId: Nullable<String>.value("buyer_account_id"),
                     createdAt: "created_at",
                     displayName: "display_name",
                     earningsUsd: Nullable<UserEarningsAmount>.value(UserEarningsAmount(
@@ -403,8 +481,16 @@ import WhopSDK
                     id: "id",
                     joinedAt: "joined_at",
                     lastAccessedAt: Nullable<String>.value("last_accessed_at"),
-                    lastActivity: Nullable<MemberLastActivity>.value(MemberLastActivityMessage(
+                    lastActivity: Nullable<MemberLastActivityMessage>.value(MemberLastActivityMessage(
                         author: Nullable<UserSummary>.value(UserSummary(
+                            badges: [
+                                UserBadge(
+                                    type: UserBadgeType.whopTeam
+                                ),
+                                UserBadge(
+                                    type: UserBadgeType.whopTeam
+                                )
+                            ],
                             id: "id",
                             name: Nullable<String>.value("name"),
                             profilePicture: UserProfilePicture(
@@ -415,8 +501,8 @@ import WhopSDK
                         channelId: "channel_id",
                         createdAt: "created_at",
                         id: "id",
-                        object: MemberLastActivityMessageObject.message,
-                        plainContent: Nullable<String>.value("plain_content")
+                        plainContent: Nullable<String>.value("plain_content"),
+                        type: MemberLastActivityMessageType.message
                     )),
                     lastActivityAt: Nullable<String>.value("last_activity_at"),
                     metadata: Nullable<[String: JSONValue]>.value([
@@ -440,6 +526,14 @@ import WhopSDK
                         displayDecimals: 1
                     ),
                     user: Nullable<MemberUser>.value(MemberUser(
+                        badges: [
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            ),
+                            UserBadge(
+                                type: UserBadgeType.whopTeam
+                            )
+                        ],
                         city: Nullable<String>.value("city"),
                         country: Nullable<String>.value("country"),
                         id: "id",
@@ -473,6 +567,7 @@ import WhopSDK
                 {
                   "access_level": "no_access",
                   "account_id": "biz_xxxxxxxxxxxxxx",
+                  "buyer_account_id": "biz_xxxxxxxxxxxxxx",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "display_name": "Dana Whitfield",
                   "earnings_usd": {
@@ -487,6 +582,11 @@ import WhopSDK
                   "last_accessed_at": "2026-01-01T12:00:00.000Z",
                   "last_activity": {
                     "author": {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
                       "id": "user_xxxxxxxxxxxxxx",
                       "name": "Dana Whitfield",
                       "profile_picture": {
@@ -497,8 +597,8 @@ import WhopSDK
                     "channel_id": "channel_id",
                     "created_at": "created_at",
                     "id": "id",
-                    "object": "message",
-                    "plain_content": "plain_content"
+                    "plain_content": "plain_content",
+                    "type": "message"
                   },
                   "last_activity_at": "2026-01-01T12:00:00.000Z",
                   "metadata": {
@@ -506,7 +606,7 @@ import WhopSDK
                   },
                   "most_recent_action": "canceling",
                   "most_recent_action_at": "2026-01-01T12:00:00.000Z",
-                  "name": "Northwind Legal LLP",
+                  "name": "Austin Fleet Care",
                   "phone_number": "+xxxxxxxxxxx",
                   "status": "joined",
                   "token_balance": 70.25,
@@ -518,6 +618,11 @@ import WhopSDK
                     "display_decimals": 2
                   },
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "city": "Austin",
                     "country": "US",
                     "id": "user_xxxxxxxxxxxxxx",
@@ -540,6 +645,7 @@ import WhopSDK
         let expectedResponse = Member(
             accessLevel: MemberAccessLevel.noAccess,
             accountId: "biz_xxxxxxxxxxxxxx",
+            buyerAccountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
             createdAt: "2026-01-01T12:00:00.000Z",
             displayName: "Dana Whitfield",
             earningsUsd: Nullable<UserEarningsAmount>.value(UserEarningsAmount(
@@ -552,8 +658,13 @@ import WhopSDK
             id: "mber_xxxxxxxxxxxxxx",
             joinedAt: "2026-01-01T12:00:00.000Z",
             lastAccessedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-            lastActivity: Nullable<MemberLastActivity>.value(MemberLastActivityMessage(
+            lastActivity: Nullable<MemberLastActivityMessage>.value(MemberLastActivityMessage(
                 author: Nullable<UserSummary>.value(UserSummary(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
                     id: "user_xxxxxxxxxxxxxx",
                     name: Nullable<String>.value("Dana Whitfield"),
                     profilePicture: UserProfilePicture(
@@ -564,8 +675,8 @@ import WhopSDK
                 channelId: "channel_id",
                 createdAt: "created_at",
                 id: "id",
-                object: MemberLastActivityMessageObject.message,
-                plainContent: Nullable<String>.value("plain_content")
+                plainContent: Nullable<String>.value("plain_content"),
+                type: MemberLastActivityMessageType.message
             )),
             lastActivityAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             metadata: Nullable<[String: JSONValue]>.value([
@@ -573,7 +684,7 @@ import WhopSDK
             ]),
             mostRecentAction: Nullable<MemberMostRecentAction>.value(MemberMostRecentAction.canceling),
             mostRecentActionAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-            name: Nullable<String>.value("Northwind Legal LLP"),
+            name: Nullable<String>.value("Austin Fleet Care"),
             phoneNumber: Nullable<String>.value("+xxxxxxxxxxx"),
             status: MemberStatus.joined,
             tokenBalance: 70.25,
@@ -585,6 +696,11 @@ import WhopSDK
                 displayDecimals: 2
             ),
             user: Nullable<MemberUser>.value(MemberUser(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 city: Nullable<String>.value("Austin"),
                 country: Nullable<String>.value("US"),
                 id: "user_xxxxxxxxxxxxxx",
@@ -597,7 +713,7 @@ import WhopSDK
             ))
         )
         let response = try await client.members.create(
-            request: .init(email: "jane@example.com"),
+            request: .init(email: "dana@shinetime.example"),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -611,6 +727,7 @@ import WhopSDK
                 {
                   "access_level": "no_access",
                   "account_id": "account_id",
+                  "buyer_account_id": "buyer_account_id",
                   "created_at": "created_at",
                   "display_name": "display_name",
                   "earnings_usd": {
@@ -625,6 +742,14 @@ import WhopSDK
                   "last_accessed_at": "last_accessed_at",
                   "last_activity": {
                     "author": {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        },
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
                       "id": "id",
                       "name": "name",
                       "profile_picture": {
@@ -635,8 +760,8 @@ import WhopSDK
                     "channel_id": "channel_id",
                     "created_at": "created_at",
                     "id": "id",
-                    "object": "message",
-                    "plain_content": "plain_content"
+                    "plain_content": "plain_content",
+                    "type": "message"
                   },
                   "last_activity_at": "last_activity_at",
                   "metadata": {
@@ -658,6 +783,14 @@ import WhopSDK
                     "display_decimals": 1
                   },
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "city": "city",
                     "country": "country",
                     "id": "id",
@@ -680,6 +813,7 @@ import WhopSDK
         let expectedResponse = Member(
             accessLevel: MemberAccessLevel.noAccess,
             accountId: "account_id",
+            buyerAccountId: Nullable<String>.value("buyer_account_id"),
             createdAt: "created_at",
             displayName: "display_name",
             earningsUsd: Nullable<UserEarningsAmount>.value(UserEarningsAmount(
@@ -692,8 +826,16 @@ import WhopSDK
             id: "id",
             joinedAt: "joined_at",
             lastAccessedAt: Nullable<String>.value("last_accessed_at"),
-            lastActivity: Nullable<MemberLastActivity>.value(MemberLastActivityMessage(
+            lastActivity: Nullable<MemberLastActivityMessage>.value(MemberLastActivityMessage(
                 author: Nullable<UserSummary>.value(UserSummary(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        ),
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
                     id: "id",
                     name: Nullable<String>.value("name"),
                     profilePicture: UserProfilePicture(
@@ -704,8 +846,8 @@ import WhopSDK
                 channelId: "channel_id",
                 createdAt: "created_at",
                 id: "id",
-                object: MemberLastActivityMessageObject.message,
-                plainContent: Nullable<String>.value("plain_content")
+                plainContent: Nullable<String>.value("plain_content"),
+                type: MemberLastActivityMessageType.message
             )),
             lastActivityAt: Nullable<String>.value("last_activity_at"),
             metadata: Nullable<[String: JSONValue]>.value([
@@ -729,6 +871,14 @@ import WhopSDK
                 displayDecimals: 1
             ),
             user: Nullable<MemberUser>.value(MemberUser(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 city: Nullable<String>.value("city"),
                 country: Nullable<String>.value("country"),
                 id: "id",
@@ -755,6 +905,7 @@ import WhopSDK
                 {
                   "access_level": "no_access",
                   "account_id": "biz_xxxxxxxxxxxxxx",
+                  "buyer_account_id": "biz_xxxxxxxxxxxxxx",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "display_name": "Dana Whitfield",
                   "earnings_usd": {
@@ -769,6 +920,11 @@ import WhopSDK
                   "last_accessed_at": "2026-01-01T12:00:00.000Z",
                   "last_activity": {
                     "author": {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
                       "id": "user_xxxxxxxxxxxxxx",
                       "name": "Dana Whitfield",
                       "profile_picture": {
@@ -779,8 +935,8 @@ import WhopSDK
                     "channel_id": "channel_id",
                     "created_at": "created_at",
                     "id": "id",
-                    "object": "message",
-                    "plain_content": "plain_content"
+                    "plain_content": "plain_content",
+                    "type": "message"
                   },
                   "last_activity_at": "2026-01-01T12:00:00.000Z",
                   "metadata": {
@@ -788,7 +944,7 @@ import WhopSDK
                   },
                   "most_recent_action": "canceling",
                   "most_recent_action_at": "2026-01-01T12:00:00.000Z",
-                  "name": "Northwind Legal LLP",
+                  "name": "Austin Fleet Care",
                   "phone_number": "+xxxxxxxxxxx",
                   "status": "joined",
                   "token_balance": 70.25,
@@ -800,6 +956,11 @@ import WhopSDK
                     "display_decimals": 2
                   },
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "city": "Austin",
                     "country": "US",
                     "id": "user_xxxxxxxxxxxxxx",
@@ -822,6 +983,7 @@ import WhopSDK
         let expectedResponse = Member(
             accessLevel: MemberAccessLevel.noAccess,
             accountId: "biz_xxxxxxxxxxxxxx",
+            buyerAccountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
             createdAt: "2026-01-01T12:00:00.000Z",
             displayName: "Dana Whitfield",
             earningsUsd: Nullable<UserEarningsAmount>.value(UserEarningsAmount(
@@ -834,8 +996,13 @@ import WhopSDK
             id: "mber_xxxxxxxxxxxxxx",
             joinedAt: "2026-01-01T12:00:00.000Z",
             lastAccessedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-            lastActivity: Nullable<MemberLastActivity>.value(MemberLastActivityMessage(
+            lastActivity: Nullable<MemberLastActivityMessage>.value(MemberLastActivityMessage(
                 author: Nullable<UserSummary>.value(UserSummary(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
                     id: "user_xxxxxxxxxxxxxx",
                     name: Nullable<String>.value("Dana Whitfield"),
                     profilePicture: UserProfilePicture(
@@ -846,8 +1013,8 @@ import WhopSDK
                 channelId: "channel_id",
                 createdAt: "created_at",
                 id: "id",
-                object: MemberLastActivityMessageObject.message,
-                plainContent: Nullable<String>.value("plain_content")
+                plainContent: Nullable<String>.value("plain_content"),
+                type: MemberLastActivityMessageType.message
             )),
             lastActivityAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             metadata: Nullable<[String: JSONValue]>.value([
@@ -855,7 +1022,7 @@ import WhopSDK
             ]),
             mostRecentAction: Nullable<MemberMostRecentAction>.value(MemberMostRecentAction.canceling),
             mostRecentActionAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-            name: Nullable<String>.value("Northwind Legal LLP"),
+            name: Nullable<String>.value("Austin Fleet Care"),
             phoneNumber: Nullable<String>.value("+xxxxxxxxxxx"),
             status: MemberStatus.joined,
             tokenBalance: 70.25,
@@ -867,6 +1034,11 @@ import WhopSDK
                 displayDecimals: 2
             ),
             user: Nullable<MemberUser>.value(MemberUser(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 city: Nullable<String>.value("Austin"),
                 country: Nullable<String>.value("US"),
                 id: "user_xxxxxxxxxxxxxx",
@@ -893,6 +1065,7 @@ import WhopSDK
                 {
                   "access_level": "no_access",
                   "account_id": "account_id",
+                  "buyer_account_id": "buyer_account_id",
                   "created_at": "created_at",
                   "display_name": "display_name",
                   "earnings_usd": {
@@ -907,6 +1080,14 @@ import WhopSDK
                   "last_accessed_at": "last_accessed_at",
                   "last_activity": {
                     "author": {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        },
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
                       "id": "id",
                       "name": "name",
                       "profile_picture": {
@@ -917,8 +1098,8 @@ import WhopSDK
                     "channel_id": "channel_id",
                     "created_at": "created_at",
                     "id": "id",
-                    "object": "message",
-                    "plain_content": "plain_content"
+                    "plain_content": "plain_content",
+                    "type": "message"
                   },
                   "last_activity_at": "last_activity_at",
                   "metadata": {
@@ -940,6 +1121,14 @@ import WhopSDK
                     "display_decimals": 1
                   },
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "city": "city",
                     "country": "country",
                     "id": "id",
@@ -962,6 +1151,7 @@ import WhopSDK
         let expectedResponse = Member(
             accessLevel: MemberAccessLevel.noAccess,
             accountId: "account_id",
+            buyerAccountId: Nullable<String>.value("buyer_account_id"),
             createdAt: "created_at",
             displayName: "display_name",
             earningsUsd: Nullable<UserEarningsAmount>.value(UserEarningsAmount(
@@ -974,8 +1164,16 @@ import WhopSDK
             id: "id",
             joinedAt: "joined_at",
             lastAccessedAt: Nullable<String>.value("last_accessed_at"),
-            lastActivity: Nullable<MemberLastActivity>.value(MemberLastActivityMessage(
+            lastActivity: Nullable<MemberLastActivityMessage>.value(MemberLastActivityMessage(
                 author: Nullable<UserSummary>.value(UserSummary(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        ),
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
                     id: "id",
                     name: Nullable<String>.value("name"),
                     profilePicture: UserProfilePicture(
@@ -986,8 +1184,8 @@ import WhopSDK
                 channelId: "channel_id",
                 createdAt: "created_at",
                 id: "id",
-                object: MemberLastActivityMessageObject.message,
-                plainContent: Nullable<String>.value("plain_content")
+                plainContent: Nullable<String>.value("plain_content"),
+                type: MemberLastActivityMessageType.message
             )),
             lastActivityAt: Nullable<String>.value("last_activity_at"),
             metadata: Nullable<[String: JSONValue]>.value([
@@ -1011,6 +1209,14 @@ import WhopSDK
                 displayDecimals: 1
             ),
             user: Nullable<MemberUser>.value(MemberUser(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 city: Nullable<String>.value("city"),
                 country: Nullable<String>.value("country"),
                 id: "id",
@@ -1037,6 +1243,7 @@ import WhopSDK
                 {
                   "access_level": "no_access",
                   "account_id": "biz_xxxxxxxxxxxxxx",
+                  "buyer_account_id": "biz_xxxxxxxxxxxxxx",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "display_name": "Dana Whitfield",
                   "earnings_usd": {
@@ -1051,6 +1258,11 @@ import WhopSDK
                   "last_accessed_at": "2026-01-01T12:00:00.000Z",
                   "last_activity": {
                     "author": {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
                       "id": "user_xxxxxxxxxxxxxx",
                       "name": "Dana Whitfield",
                       "profile_picture": {
@@ -1061,8 +1273,8 @@ import WhopSDK
                     "channel_id": "channel_id",
                     "created_at": "created_at",
                     "id": "id",
-                    "object": "message",
-                    "plain_content": "plain_content"
+                    "plain_content": "plain_content",
+                    "type": "message"
                   },
                   "last_activity_at": "2026-01-01T12:00:00.000Z",
                   "metadata": {
@@ -1070,7 +1282,7 @@ import WhopSDK
                   },
                   "most_recent_action": "canceling",
                   "most_recent_action_at": "2026-01-01T12:00:00.000Z",
-                  "name": "Northwind Legal LLP",
+                  "name": "Austin Fleet Care",
                   "phone_number": "+xxxxxxxxxxx",
                   "status": "joined",
                   "token_balance": 70.25,
@@ -1082,6 +1294,11 @@ import WhopSDK
                     "display_decimals": 2
                   },
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "city": "Austin",
                     "country": "US",
                     "id": "user_xxxxxxxxxxxxxx",
@@ -1104,6 +1321,7 @@ import WhopSDK
         let expectedResponse = Member(
             accessLevel: MemberAccessLevel.noAccess,
             accountId: "biz_xxxxxxxxxxxxxx",
+            buyerAccountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
             createdAt: "2026-01-01T12:00:00.000Z",
             displayName: "Dana Whitfield",
             earningsUsd: Nullable<UserEarningsAmount>.value(UserEarningsAmount(
@@ -1116,8 +1334,13 @@ import WhopSDK
             id: "mber_xxxxxxxxxxxxxx",
             joinedAt: "2026-01-01T12:00:00.000Z",
             lastAccessedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-            lastActivity: Nullable<MemberLastActivity>.value(MemberLastActivityMessage(
+            lastActivity: Nullable<MemberLastActivityMessage>.value(MemberLastActivityMessage(
                 author: Nullable<UserSummary>.value(UserSummary(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
                     id: "user_xxxxxxxxxxxxxx",
                     name: Nullable<String>.value("Dana Whitfield"),
                     profilePicture: UserProfilePicture(
@@ -1128,8 +1351,8 @@ import WhopSDK
                 channelId: "channel_id",
                 createdAt: "created_at",
                 id: "id",
-                object: MemberLastActivityMessageObject.message,
-                plainContent: Nullable<String>.value("plain_content")
+                plainContent: Nullable<String>.value("plain_content"),
+                type: MemberLastActivityMessageType.message
             )),
             lastActivityAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             metadata: Nullable<[String: JSONValue]>.value([
@@ -1137,7 +1360,7 @@ import WhopSDK
             ]),
             mostRecentAction: Nullable<MemberMostRecentAction>.value(MemberMostRecentAction.canceling),
             mostRecentActionAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-            name: Nullable<String>.value("Northwind Legal LLP"),
+            name: Nullable<String>.value("Austin Fleet Care"),
             phoneNumber: Nullable<String>.value("+xxxxxxxxxxx"),
             status: MemberStatus.joined,
             tokenBalance: 70.25,
@@ -1149,6 +1372,11 @@ import WhopSDK
                 displayDecimals: 2
             ),
             user: Nullable<MemberUser>.value(MemberUser(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 city: Nullable<String>.value("Austin"),
                 country: Nullable<String>.value("US"),
                 id: "user_xxxxxxxxxxxxxx",
@@ -1176,6 +1404,7 @@ import WhopSDK
                 {
                   "access_level": "no_access",
                   "account_id": "account_id",
+                  "buyer_account_id": "buyer_account_id",
                   "created_at": "created_at",
                   "display_name": "display_name",
                   "earnings_usd": {
@@ -1190,6 +1419,14 @@ import WhopSDK
                   "last_accessed_at": "last_accessed_at",
                   "last_activity": {
                     "author": {
+                      "badges": [
+                        {
+                          "type": "whop_team"
+                        },
+                        {
+                          "type": "whop_team"
+                        }
+                      ],
                       "id": "id",
                       "name": "name",
                       "profile_picture": {
@@ -1200,8 +1437,8 @@ import WhopSDK
                     "channel_id": "channel_id",
                     "created_at": "created_at",
                     "id": "id",
-                    "object": "message",
-                    "plain_content": "plain_content"
+                    "plain_content": "plain_content",
+                    "type": "message"
                   },
                   "last_activity_at": "last_activity_at",
                   "metadata": {
@@ -1223,6 +1460,14 @@ import WhopSDK
                     "display_decimals": 1
                   },
                   "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
                     "city": "city",
                     "country": "country",
                     "id": "id",
@@ -1245,6 +1490,7 @@ import WhopSDK
         let expectedResponse = Member(
             accessLevel: MemberAccessLevel.noAccess,
             accountId: "account_id",
+            buyerAccountId: Nullable<String>.value("buyer_account_id"),
             createdAt: "created_at",
             displayName: "display_name",
             earningsUsd: Nullable<UserEarningsAmount>.value(UserEarningsAmount(
@@ -1257,8 +1503,16 @@ import WhopSDK
             id: "id",
             joinedAt: "joined_at",
             lastAccessedAt: Nullable<String>.value("last_accessed_at"),
-            lastActivity: Nullable<MemberLastActivity>.value(MemberLastActivityMessage(
+            lastActivity: Nullable<MemberLastActivityMessage>.value(MemberLastActivityMessage(
                 author: Nullable<UserSummary>.value(UserSummary(
+                    badges: [
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        ),
+                        UserBadge(
+                            type: UserBadgeType.whopTeam
+                        )
+                    ],
                     id: "id",
                     name: Nullable<String>.value("name"),
                     profilePicture: UserProfilePicture(
@@ -1269,8 +1523,8 @@ import WhopSDK
                 channelId: "channel_id",
                 createdAt: "created_at",
                 id: "id",
-                object: MemberLastActivityMessageObject.message,
-                plainContent: Nullable<String>.value("plain_content")
+                plainContent: Nullable<String>.value("plain_content"),
+                type: MemberLastActivityMessageType.message
             )),
             lastActivityAt: Nullable<String>.value("last_activity_at"),
             metadata: Nullable<[String: JSONValue]>.value([
@@ -1294,6 +1548,14 @@ import WhopSDK
                 displayDecimals: 1
             ),
             user: Nullable<MemberUser>.value(MemberUser(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
                 city: Nullable<String>.value("city"),
                 country: Nullable<String>.value("country"),
                 id: "id",
