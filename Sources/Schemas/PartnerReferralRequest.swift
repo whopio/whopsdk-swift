@@ -2,7 +2,7 @@ import Foundation
 
 public struct PartnerReferralRequest: Codable, Hashable, Sendable {
     /// Business receiving the request, when one is assigned.
-    public let account: Nullable<AccountSummary>
+    public let account: Nullable<StorefrontAccount>
     /// The partner's team membership this referral was created for, prefixed `ausr_`. `null` when the referral is personal.
     public let authorizedUserId: Nullable<String>
     /// Unique referral code, when assigned.
@@ -39,7 +39,7 @@ public struct PartnerReferralRequest: Codable, Hashable, Sendable {
     public let additionalProperties: [String: JSONValue]
 
     public init(
-        account: Nullable<AccountSummary>,
+        account: Nullable<StorefrontAccount>,
         authorizedUserId: Nullable<String>,
         code: Nullable<String>,
         createdAt: String,
@@ -80,7 +80,7 @@ public struct PartnerReferralRequest: Codable, Hashable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.account = try container.decode(Nullable<AccountSummary>.self, forKey: .account)
+        self.account = try container.decode(Nullable<StorefrontAccount>.self, forKey: .account)
         self.authorizedUserId = try container.decode(Nullable<String>.self, forKey: .authorizedUserId)
         self.code = try container.decode(Nullable<String>.self, forKey: .code)
         self.createdAt = try container.decode(String.self, forKey: .createdAt)

@@ -12,7 +12,10 @@ import WhopSDK
                   "data": [
                     {
                       "account": {
+                        "banner_image_url": null,
                         "id": "biz_xxxxxxxxxxxxxx",
+                        "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                        "route": "shine-time-auto-detailing",
                         "title": "Shine Time Auto Detailing"
                       },
                       "authorized_user_id": "authorized_user_id",
@@ -127,8 +130,11 @@ import WhopSDK
         let expectedResponse = ListPartnerReferralRequestsResponse(
             data: [
                 PartnerReferralRequest(
-                    account: Nullable<AccountSummary>.value(AccountSummary(
+                    account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                        bannerImageUrl: .null,
                         id: "biz_xxxxxxxxxxxxxx",
+                        logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                        route: "shine-time-auto-detailing",
                         title: "Shine Time Auto Detailing"
                     )),
                     authorizedUserId: Nullable<String>.value("authorized_user_id"),
@@ -245,7 +251,10 @@ import WhopSDK
                   "data": [
                     {
                       "account": {
+                        "banner_image_url": "banner_image_url",
                         "id": "id",
+                        "logo_url": "logo_url",
+                        "route": "route",
                         "title": "title"
                       },
                       "authorized_user_id": "authorized_user_id",
@@ -370,7 +379,10 @@ import WhopSDK
                     },
                     {
                       "account": {
+                        "banner_image_url": "banner_image_url",
                         "id": "id",
+                        "logo_url": "logo_url",
+                        "route": "route",
                         "title": "title"
                       },
                       "authorized_user_id": "authorized_user_id",
@@ -512,8 +524,11 @@ import WhopSDK
         let expectedResponse = ListPartnerReferralRequestsResponse(
             data: [
                 PartnerReferralRequest(
-                    account: Nullable<AccountSummary>.value(AccountSummary(
+                    account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                        bannerImageUrl: Nullable<String>.value("banner_image_url"),
                         id: "id",
+                        logoUrl: Nullable<String>.value("logo_url"),
+                        route: "route",
                         title: "title"
                     )),
                     authorizedUserId: Nullable<String>.value("authorized_user_id"),
@@ -637,8 +652,11 @@ import WhopSDK
                     ))
                 ),
                 PartnerReferralRequest(
-                    account: Nullable<AccountSummary>.value(AccountSummary(
+                    account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                        bannerImageUrl: Nullable<String>.value("banner_image_url"),
                         id: "id",
+                        logoUrl: Nullable<String>.value("logo_url"),
+                        route: "route",
                         title: "title"
                     )),
                     authorizedUserId: Nullable<String>.value("authorized_user_id"),
@@ -780,7 +798,10 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
+                    "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                    "route": "shine-time-auto-detailing",
                     "title": "Shine Time Auto Detailing"
                   },
                   "authorized_user_id": "authorized_user_id",
@@ -885,8 +906,11 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = PartnerReferralRequest(
-            account: Nullable<AccountSummary>.value(AccountSummary(
+            account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
+                logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                route: "shine-time-auto-detailing",
                 title: "Shine Time Auto Detailing"
             )),
             authorizedUserId: Nullable<String>.value("authorized_user_id"),
@@ -1000,7 +1024,10 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
+                    "logo_url": "logo_url",
+                    "route": "route",
                     "title": "title"
                   },
                   "authorized_user_id": "authorized_user_id",
@@ -1132,8 +1159,11 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = PartnerReferralRequest(
-            account: Nullable<AccountSummary>.value(AccountSummary(
+            account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
+                logoUrl: Nullable<String>.value("logo_url"),
+                route: "route",
                 title: "title"
             )),
             authorizedUserId: Nullable<String>.value("authorized_user_id"),
@@ -1274,7 +1304,10 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
+                    "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                    "route": "shine-time-auto-detailing",
                     "title": "Shine Time Auto Detailing"
                   },
                   "authorized_user_id": "authorized_user_id",
@@ -1379,8 +1412,11 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = PartnerReferralRequest(
-            account: Nullable<AccountSummary>.value(AccountSummary(
+            account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
+                logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                route: "shine-time-auto-detailing",
                 title: "Shine Time Auto Detailing"
             )),
             authorizedUserId: Nullable<String>.value("authorized_user_id"),
@@ -1490,7 +1526,10 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
+                    "logo_url": "logo_url",
+                    "route": "route",
                     "title": "title"
                   },
                   "authorized_user_id": "authorized_user_id",
@@ -1622,8 +1661,11 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = PartnerReferralRequest(
-            account: Nullable<AccountSummary>.value(AccountSummary(
+            account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
+                logoUrl: Nullable<String>.value("logo_url"),
+                route: "route",
                 title: "title"
             )),
             authorizedUserId: Nullable<String>.value("authorized_user_id"),
@@ -1760,7 +1802,10 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
+                    "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                    "route": "shine-time-auto-detailing",
                     "title": "Shine Time Auto Detailing"
                   },
                   "authorized_user_id": "authorized_user_id",
@@ -1865,8 +1910,11 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = PartnerReferralRequest(
-            account: Nullable<AccountSummary>.value(AccountSummary(
+            account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
+                logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                route: "shine-time-auto-detailing",
                 title: "Shine Time Auto Detailing"
             )),
             authorizedUserId: Nullable<String>.value("authorized_user_id"),
@@ -1976,7 +2024,10 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
+                    "logo_url": "logo_url",
+                    "route": "route",
                     "title": "title"
                   },
                   "authorized_user_id": "authorized_user_id",
@@ -2108,8 +2159,11 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = PartnerReferralRequest(
-            account: Nullable<AccountSummary>.value(AccountSummary(
+            account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
+                logoUrl: Nullable<String>.value("logo_url"),
+                route: "route",
                 title: "title"
             )),
             authorizedUserId: Nullable<String>.value("authorized_user_id"),
@@ -2246,7 +2300,10 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
+                    "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                    "route": "shine-time-auto-detailing",
                     "title": "Shine Time Auto Detailing"
                   },
                   "authorized_user_id": "authorized_user_id",
@@ -2351,8 +2408,11 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = PartnerReferralRequest(
-            account: Nullable<AccountSummary>.value(AccountSummary(
+            account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
+                logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                route: "shine-time-auto-detailing",
                 title: "Shine Time Auto Detailing"
             )),
             authorizedUserId: Nullable<String>.value("authorized_user_id"),
@@ -2462,7 +2522,10 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
+                    "logo_url": "logo_url",
+                    "route": "route",
                     "title": "title"
                   },
                   "authorized_user_id": "authorized_user_id",
@@ -2594,8 +2657,11 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = PartnerReferralRequest(
-            account: Nullable<AccountSummary>.value(AccountSummary(
+            account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
+                logoUrl: Nullable<String>.value("logo_url"),
+                route: "route",
                 title: "title"
             )),
             authorizedUserId: Nullable<String>.value("authorized_user_id"),
@@ -2732,7 +2798,10 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "biz_xxxxxxxxxxxxxx",
+                    "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                    "route": "shine-time-auto-detailing",
                     "title": "Shine Time Auto Detailing"
                   },
                   "authorized_user_id": "authorized_user_id",
@@ -2837,8 +2906,11 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = PartnerReferralRequest(
-            account: Nullable<AccountSummary>.value(AccountSummary(
+            account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "biz_xxxxxxxxxxxxxx",
+                logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                route: "shine-time-auto-detailing",
                 title: "Shine Time Auto Detailing"
             )),
             authorizedUserId: Nullable<String>.value("authorized_user_id"),
@@ -2948,7 +3020,10 @@ import WhopSDK
                 #"""
                 {
                   "account": {
+                    "banner_image_url": "banner_image_url",
                     "id": "id",
+                    "logo_url": "logo_url",
+                    "route": "route",
                     "title": "title"
                   },
                   "authorized_user_id": "authorized_user_id",
@@ -3080,8 +3155,11 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = PartnerReferralRequest(
-            account: Nullable<AccountSummary>.value(AccountSummary(
+            account: Nullable<StorefrontAccount>.value(StorefrontAccount(
+                bannerImageUrl: Nullable<String>.value("banner_image_url"),
                 id: "id",
+                logoUrl: Nullable<String>.value("logo_url"),
+                route: "route",
                 title: "title"
             )),
             authorizedUserId: Nullable<String>.value("authorized_user_id"),
