@@ -131,6 +131,7 @@ Sources/Requests/Requests+GenerateDocumentUrlVerificationsRequest.swift
 Sources/Requests/Requests+GenerateMediaRequest.swift
 Sources/Requests/Requests+GeneratePdfInvoicesRequest.swift
 Sources/Requests/Requests+HideChannelsRequest.swift
+Sources/Requests/Requests+IdentityAccessTokensRequest.swift
 Sources/Requests/Requests+InviteMembershipsRequest.swift
 Sources/Requests/Requests+IssueInvoicesRequest.swift
 Sources/Requests/Requests+LookupShipmentsRequest.swift
@@ -1449,6 +1450,7 @@ Sources/Schemas/GenerateMediaRequestType.swift
 Sources/Schemas/Gif.swift
 Sources/Schemas/GlobalAffiliateStatuses.swift
 Sources/Schemas/GrantableAuthorizedUserRoles.swift
+Sources/Schemas/IdentityAccessTokensResponse.swift
 Sources/Schemas/IdentityProfile.swift
 Sources/Schemas/IdentityProfileBusinessAddress.swift
 Sources/Schemas/IdentityProfileKinds.swift

@@ -136,6 +136,7 @@ public enum PermissionAction: String, Codable, Hashable, CaseIterable, Sendable 
     case iapRead = "iap:read"
     case identityRead = "identity:read"
     case identityWrite = "identity:write"
+    case identityTokenCreate = "identity_token:create"
     case incorporationRead = "incorporation:read"
     case incorporationWrite = "incorporation:write"
     case invoiceBasicExport = "invoice:basic:export"

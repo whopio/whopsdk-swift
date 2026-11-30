@@ -90,13 +90,8 @@ import Testing
         )
 
         do {
-            _ = try await client.accountLinks.create(
-                request: .init(
-                    accountId: "biz_xxxxxxxxxxxxxx",
-                    refreshUrl: "refresh_url",
-                    returnUrl: "return_url",
-                    useCase: .accountOnboarding
-                ),
+            _ = try await client.accessTokens.identity(
+                request: .init(audience: "https://database.example.com"),
                 requestOptions: RequestOptions(additionalHeaders: stub.headers, additionalBodyParameters: additionalBodyParameters, additionalBodyProperties: additionalBodyProperties)
             )
 
