@@ -40210,7 +40210,7 @@ try await main()
 </details>
 
 ## Shipments
-<details><summary><code>client.shipments.<a href="/Sources/Resources/Shipments/ShipmentsClient.swift">list</a>(accountId: String?, status: ListShipmentsRequestStatus?, paymentId: [String]?, createdBefore: String?, createdAfter: String?, order: ListShipmentsRequestOrder?, direction: ListShipmentsRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, requestOptions: RequestOptions?) -> ListShipmentsResponse</code></summary>
+<details><summary><code>client.shipments.<a href="/Sources/Resources/Shipments/ShipmentsClient.swift">list</a>(accountId: String?, status: ListShipmentsRequestStatus?, paymentId: [String]?, userId: String?, createdBefore: String?, createdAfter: String?, order: ListShipmentsRequestOrder?, direction: ListShipmentsRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, requestOptions: RequestOptions?) -> ListShipmentsResponse</code></summary>
 <dl>
 <dd>
 
@@ -40222,7 +40222,7 @@ try await main()
 <dl>
 <dd>
 
-Lists an account's shipments.
+Lists an account's shipments. With `user_id` set to `me`, lists the shipments of the payments the authenticated user made instead.
 </dd>
 </dl>
 </dd>
@@ -40246,9 +40246,12 @@ private func main() async throws {
         token: "<token>"
     )
 
-    _ = try await client.shipments.list(paymentId: [
-        "pay_xxxxxxxxxxxxxx"
-    ])
+    _ = try await client.shipments.list(
+        paymentId: [
+            "pay_xxxxxxxxxxxxxx"
+        ],
+        userId: "me"
+    )
 }
 
 try await main()
@@ -40266,7 +40269,7 @@ try await main()
 <dl>
 <dd>
 
-**accountId:** `String?` — The account to list shipments for. Defaults to the acting account.
+**accountId:** `String?` — The account to list shipments for. Defaults to the acting account. With `user_id`, only the user's shipments from this account.
     
 </dd>
 </dl>
@@ -40283,6 +40286,14 @@ try await main()
 <dd>
 
 **paymentId:** `[String]?` — Only shipments fulfilling these payments, each prefixed `pay_`. Repeat the parameter to pass several, up to 100 per request — one paginated list covers all of them.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**userId:** `String?` — `me` lists the shipments of the payments the authenticated user made, across all accounts, and needs a user credential. A user ID, prefixed `user_`, narrows the account's shipments to that buyer's payments.
     
 </dd>
 </dl>

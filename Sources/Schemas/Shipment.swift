@@ -12,6 +12,8 @@ public struct Shipment: Codable, Hashable, Sendable {
     public let id: String
     /// The payment this shipment fulfills, prefixed `pay_`.
     public let paymentId: String
+    /// The product bought with the payment this shipment fulfills. `null` when the payment has no product.
+    public let product: Nullable<ShipmentProduct>
     /// The current delivery status of this shipment.
     public let status: ShipmentStatus
     /// The carrier-assigned tracking number used to look up shipment progress.
@@ -30,6 +32,7 @@ public struct Shipment: Codable, Hashable, Sendable {
         createdAt: String,
         id: String,
         paymentId: String,
+        product: Nullable<ShipmentProduct>,
         status: ShipmentStatus,
         trackingNumber: String,
         trackingUrl: String,
@@ -42,6 +45,7 @@ public struct Shipment: Codable, Hashable, Sendable {
         self.createdAt = createdAt
         self.id = id
         self.paymentId = paymentId
+        self.product = product
         self.status = status
         self.trackingNumber = trackingNumber
         self.trackingUrl = trackingUrl
@@ -57,6 +61,7 @@ public struct Shipment: Codable, Hashable, Sendable {
         self.createdAt = try container.decode(String.self, forKey: .createdAt)
         self.id = try container.decode(String.self, forKey: .id)
         self.paymentId = try container.decode(String.self, forKey: .paymentId)
+        self.product = try container.decode(Nullable<ShipmentProduct>.self, forKey: .product)
         self.status = try container.decode(ShipmentStatus.self, forKey: .status)
         self.trackingNumber = try container.decode(String.self, forKey: .trackingNumber)
         self.trackingUrl = try container.decode(String.self, forKey: .trackingUrl)
@@ -73,6 +78,7 @@ public struct Shipment: Codable, Hashable, Sendable {
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.id, forKey: .id)
         try container.encode(self.paymentId, forKey: .paymentId)
+        try container.encode(self.product, forKey: .product)
         try container.encode(self.status, forKey: .status)
         try container.encode(self.trackingNumber, forKey: .trackingNumber)
         try container.encode(self.trackingUrl, forKey: .trackingUrl)
@@ -87,6 +93,7 @@ public struct Shipment: Codable, Hashable, Sendable {
         case createdAt = "created_at"
         case id
         case paymentId = "payment_id"
+        case product
         case status
         case trackingNumber = "tracking_number"
         case trackingUrl = "tracking_url"

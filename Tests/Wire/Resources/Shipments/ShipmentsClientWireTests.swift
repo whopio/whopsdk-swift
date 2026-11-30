@@ -24,6 +24,11 @@ import WhopSDK
                       "created_at": "2026-01-01T12:00:00.000Z",
                       "id": "ship_xxxxxxxxxxxxxx",
                       "payment_id": "pay_xxxxxxxxxxxxxx",
+                      "product": {
+                        "id": "prod_xxxxxxxxxxxxxx",
+                        "image_url": null,
+                        "title": "Persevering actuating local..."
+                      },
                       "status": "unknown",
                       "tracking_number": "1Z999AA10123456784",
                       "tracking_url": "https://track.aftership.com/xxxxxxxxxxxxxxxxxx",
@@ -61,6 +66,11 @@ import WhopSDK
                     createdAt: "2026-01-01T12:00:00.000Z",
                     id: "ship_xxxxxxxxxxxxxx",
                     paymentId: "pay_xxxxxxxxxxxxxx",
+                    product: Nullable<ShipmentProduct>.value(ShipmentProduct(
+                        id: "prod_xxxxxxxxxxxxxx",
+                        imageUrl: .null,
+                        title: "Persevering actuating local..."
+                    )),
                     status: ShipmentStatus.unknown,
                     trackingNumber: "1Z999AA10123456784",
                     trackingUrl: "https://track.aftership.com/xxxxxxxxxxxxxxxxxx",
@@ -78,6 +88,7 @@ import WhopSDK
             paymentId: [
                 "pay_xxxxxxxxxxxxxx"
             ],
+            userId: "me",
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -110,6 +121,11 @@ import WhopSDK
                       "created_at": "created_at",
                       "id": "id",
                       "payment_id": "payment_id",
+                      "product": {
+                        "id": "id",
+                        "image_url": "image_url",
+                        "title": "title"
+                      },
                       "status": "unknown",
                       "tracking_number": "tracking_number",
                       "tracking_url": "tracking_url",
@@ -135,6 +151,11 @@ import WhopSDK
                       "created_at": "created_at",
                       "id": "id",
                       "payment_id": "payment_id",
+                      "product": {
+                        "id": "id",
+                        "image_url": "image_url",
+                        "title": "title"
+                      },
                       "status": "unknown",
                       "tracking_number": "tracking_number",
                       "tracking_url": "tracking_url",
@@ -178,6 +199,11 @@ import WhopSDK
                     createdAt: "created_at",
                     id: "id",
                     paymentId: "payment_id",
+                    product: Nullable<ShipmentProduct>.value(ShipmentProduct(
+                        id: "id",
+                        imageUrl: Nullable<String>.value("image_url"),
+                        title: "title"
+                    )),
                     status: ShipmentStatus.unknown,
                     trackingNumber: "tracking_number",
                     trackingUrl: "tracking_url",
@@ -203,6 +229,11 @@ import WhopSDK
                     createdAt: "created_at",
                     id: "id",
                     paymentId: "payment_id",
+                    product: Nullable<ShipmentProduct>.value(ShipmentProduct(
+                        id: "id",
+                        imageUrl: Nullable<String>.value("image_url"),
+                        title: "title"
+                    )),
                     status: ShipmentStatus.unknown,
                     trackingNumber: "tracking_number",
                     trackingUrl: "tracking_url",
@@ -239,6 +270,11 @@ import WhopSDK
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "id": "ship_xxxxxxxxxxxxxx",
                   "payment_id": "pay_xxxxxxxxxxxxxx",
+                  "product": {
+                    "id": "prod_xxxxxxxxxxxxxx",
+                    "image_url": "image_url",
+                    "title": "Persevering actuating local..."
+                  },
                   "status": "unknown",
                   "tracking_number": "1Z999AA10123456784",
                   "tracking_url": "https://track.aftership.com/xxxxxxxxxxxxxxxxxx",
@@ -266,6 +302,11 @@ import WhopSDK
             createdAt: "2026-01-01T12:00:00.000Z",
             id: "ship_xxxxxxxxxxxxxx",
             paymentId: "pay_xxxxxxxxxxxxxx",
+            product: Nullable<ShipmentProduct>.value(ShipmentProduct(
+                id: "prod_xxxxxxxxxxxxxx",
+                imageUrl: Nullable<String>.value("image_url"),
+                title: "Persevering actuating local..."
+            )),
             status: ShipmentStatus.unknown,
             trackingNumber: "1Z999AA10123456784",
             trackingUrl: "https://track.aftership.com/xxxxxxxxxxxxxxxxxx",
@@ -306,6 +347,11 @@ import WhopSDK
                   "created_at": "created_at",
                   "id": "id",
                   "payment_id": "payment_id",
+                  "product": {
+                    "id": "id",
+                    "image_url": "image_url",
+                    "title": "title"
+                  },
                   "status": "unknown",
                   "tracking_number": "tracking_number",
                   "tracking_url": "tracking_url",
@@ -339,6 +385,11 @@ import WhopSDK
             createdAt: "created_at",
             id: "id",
             paymentId: "payment_id",
+            product: Nullable<ShipmentProduct>.value(ShipmentProduct(
+                id: "id",
+                imageUrl: Nullable<String>.value("image_url"),
+                title: "title"
+            )),
             status: ShipmentStatus.unknown,
             trackingNumber: "tracking_number",
             trackingUrl: "tracking_url",
@@ -375,6 +426,11 @@ import WhopSDK
                     "created_at": "2026-01-01T12:00:00.000Z",
                     "id": "ship_xxxxxxxxxxxxxx",
                     "payment_id": "pay_xxxxxxxxxxxxxx",
+                    "product": {
+                      "id": "prod_xxxxxxxxxxxxxx",
+                      "image_url": "image_url",
+                      "title": "Persevering actuating local..."
+                    },
                     "status": "unknown",
                     "tracking_number": "1Z999AA10123456784",
                     "tracking_url": "https://track.aftership.com/xxxxxxxxxxxxxxxxxx",
@@ -405,6 +461,11 @@ import WhopSDK
                 createdAt: "2026-01-01T12:00:00.000Z",
                 id: "ship_xxxxxxxxxxxxxx",
                 paymentId: "pay_xxxxxxxxxxxxxx",
+                product: Nullable<ShipmentProduct>.value(ShipmentProduct(
+                    id: "prod_xxxxxxxxxxxxxx",
+                    imageUrl: Nullable<String>.value("image_url"),
+                    title: "Persevering actuating local..."
+                )),
                 status: ShipmentStatus.unknown,
                 trackingNumber: "1Z999AA10123456784",
                 trackingUrl: "https://track.aftership.com/xxxxxxxxxxxxxxxxxx",
@@ -448,6 +509,11 @@ import WhopSDK
                     "created_at": "created_at",
                     "id": "id",
                     "payment_id": "payment_id",
+                    "product": {
+                      "id": "id",
+                      "image_url": "image_url",
+                      "title": "title"
+                    },
                     "status": "unknown",
                     "tracking_number": "tracking_number",
                     "tracking_url": "tracking_url",
@@ -484,6 +550,11 @@ import WhopSDK
                 createdAt: "created_at",
                 id: "id",
                 paymentId: "payment_id",
+                product: Nullable<ShipmentProduct>.value(ShipmentProduct(
+                    id: "id",
+                    imageUrl: Nullable<String>.value("image_url"),
+                    title: "title"
+                )),
                 status: ShipmentStatus.unknown,
                 trackingNumber: "tracking_number",
                 trackingUrl: "tracking_url",
@@ -519,6 +590,11 @@ import WhopSDK
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "id": "ship_xxxxxxxxxxxxxx",
                   "payment_id": "pay_xxxxxxxxxxxxxx",
+                  "product": {
+                    "id": "prod_xxxxxxxxxxxxxx",
+                    "image_url": "image_url",
+                    "title": "Persevering actuating local..."
+                  },
                   "status": "unknown",
                   "tracking_number": "1Z999AA10123456784",
                   "tracking_url": "https://track.aftership.com/xxxxxxxxxxxxxxxxxx",
@@ -546,6 +622,11 @@ import WhopSDK
             createdAt: "2026-01-01T12:00:00.000Z",
             id: "ship_xxxxxxxxxxxxxx",
             paymentId: "pay_xxxxxxxxxxxxxx",
+            product: Nullable<ShipmentProduct>.value(ShipmentProduct(
+                id: "prod_xxxxxxxxxxxxxx",
+                imageUrl: Nullable<String>.value("image_url"),
+                title: "Persevering actuating local..."
+            )),
             status: ShipmentStatus.unknown,
             trackingNumber: "1Z999AA10123456784",
             trackingUrl: "https://track.aftership.com/xxxxxxxxxxxxxxxxxx",
@@ -583,6 +664,11 @@ import WhopSDK
                   "created_at": "created_at",
                   "id": "id",
                   "payment_id": "payment_id",
+                  "product": {
+                    "id": "id",
+                    "image_url": "image_url",
+                    "title": "title"
+                  },
                   "status": "unknown",
                   "tracking_number": "tracking_number",
                   "tracking_url": "tracking_url",
@@ -616,6 +702,11 @@ import WhopSDK
             createdAt: "created_at",
             id: "id",
             paymentId: "payment_id",
+            product: Nullable<ShipmentProduct>.value(ShipmentProduct(
+                id: "id",
+                imageUrl: Nullable<String>.value("image_url"),
+                title: "title"
+            )),
             status: ShipmentStatus.unknown,
             trackingNumber: "tracking_number",
             trackingUrl: "tracking_url",
@@ -647,6 +738,11 @@ import WhopSDK
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "id": "ship_xxxxxxxxxxxxxx",
                   "payment_id": "pay_xxxxxxxxxxxxxx",
+                  "product": {
+                    "id": "prod_xxxxxxxxxxxxxx",
+                    "image_url": "image_url",
+                    "title": "Persevering actuating local..."
+                  },
                   "status": "unknown",
                   "tracking_number": "1Z999AA10123456784",
                   "tracking_url": "https://track.aftership.com/xxxxxxxxxxxxxxxxxx",
@@ -674,6 +770,11 @@ import WhopSDK
             createdAt: "2026-01-01T12:00:00.000Z",
             id: "ship_xxxxxxxxxxxxxx",
             paymentId: "pay_xxxxxxxxxxxxxx",
+            product: Nullable<ShipmentProduct>.value(ShipmentProduct(
+                id: "prod_xxxxxxxxxxxxxx",
+                imageUrl: Nullable<String>.value("image_url"),
+                title: "Persevering actuating local..."
+            )),
             status: ShipmentStatus.unknown,
             trackingNumber: "1Z999AA10123456784",
             trackingUrl: "https://track.aftership.com/xxxxxxxxxxxxxxxxxx",
@@ -712,6 +813,11 @@ import WhopSDK
                   "created_at": "created_at",
                   "id": "id",
                   "payment_id": "payment_id",
+                  "product": {
+                    "id": "id",
+                    "image_url": "image_url",
+                    "title": "title"
+                  },
                   "status": "unknown",
                   "tracking_number": "tracking_number",
                   "tracking_url": "tracking_url",
@@ -745,6 +851,11 @@ import WhopSDK
             createdAt: "created_at",
             id: "id",
             paymentId: "payment_id",
+            product: Nullable<ShipmentProduct>.value(ShipmentProduct(
+                id: "id",
+                imageUrl: Nullable<String>.value("image_url"),
+                title: "title"
+            )),
             status: ShipmentStatus.unknown,
             trackingNumber: "tracking_number",
             trackingUrl: "tracking_url",

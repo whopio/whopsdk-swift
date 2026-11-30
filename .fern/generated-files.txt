@@ -3534,6 +3534,7 @@ Sources/Schemas/ShipmentLegacyPayment.swift
 Sources/Schemas/ShipmentListItem.swift
 Sources/Schemas/ShipmentListItemPayment.swift
 Sources/Schemas/ShipmentLookup.swift
+Sources/Schemas/ShipmentProduct.swift
 Sources/Schemas/ShipmentStatus.swift
 Sources/Schemas/ShipmentStatuses.swift
 Sources/Schemas/ShipmentSubstatuses.swift

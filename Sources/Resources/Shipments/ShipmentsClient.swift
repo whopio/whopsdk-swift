@@ -7,7 +7,7 @@ public final class ShipmentsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Lists an account's shipments.
+    /// Lists an account's shipments. With `user_id` set to `me`, lists the shipments of the payments the authenticated user made instead.
     ///
     /// ```swift
     /// import Foundation
@@ -19,17 +19,21 @@ public final class ShipmentsClient: Sendable {
     ///         token: "<token>"
     ///     )
     ///
-    ///     _ = try await client.shipments.list(paymentId: [
-    ///         "pay_xxxxxxxxxxxxxx"
-    ///     ])
+    ///     _ = try await client.shipments.list(
+    ///         paymentId: [
+    ///             "pay_xxxxxxxxxxxxxx"
+    ///         ],
+    ///         userId: "me"
+    ///     )
     /// }
     ///
     /// try await main()
     /// ```
     ///
-    /// - Parameter accountId: The account to list shipments for. Defaults to the acting account.
+    /// - Parameter accountId: The account to list shipments for. Defaults to the acting account. With `user_id`, only the user's shipments from this account.
     /// - Parameter status: Filter to shipments with this delivery status.
     /// - Parameter paymentId: Only shipments fulfilling these payments, each prefixed `pay_`. Repeat the parameter to pass several, up to 100 per request — one paginated list covers all of them.
+    /// - Parameter userId: `me` lists the shipments of the payments the authenticated user made, across all accounts, and needs a user credential. A user ID, prefixed `user_`, narrows the account's shipments to that buyer's payments.
     /// - Parameter createdBefore: Return shipments created before this ISO 8601 timestamp.
     /// - Parameter createdAfter: Return shipments created after this ISO 8601 timestamp.
     /// - Parameter order: The field to sort by.
@@ -39,7 +43,7 @@ public final class ShipmentsClient: Sendable {
     /// - Parameter last: Number of results to return from the end of the range.
     /// - Parameter before: Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func list(accountId: String? = nil, status: ListShipmentsRequestStatus? = nil, paymentId: [String]? = nil, createdBefore: String? = nil, createdAfter: String? = nil, order: ListShipmentsRequestOrder? = nil, direction: ListShipmentsRequestDirection? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListShipmentsResponse {
+    public func list(accountId: String? = nil, status: ListShipmentsRequestStatus? = nil, paymentId: [String]? = nil, userId: String? = nil, createdBefore: String? = nil, createdAfter: String? = nil, order: ListShipmentsRequestOrder? = nil, direction: ListShipmentsRequestDirection? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListShipmentsResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/shipments",
@@ -47,6 +51,7 @@ public final class ShipmentsClient: Sendable {
                 "account_id": accountId.map { .string($0) }, 
                 "status": status.map { .string($0.rawValue) }, 
                 "payment_id": paymentId.map { .stringArray($0) }, 
+                "user_id": userId.map { .string($0) }, 
                 "created_before": createdBefore.map { .string($0) }, 
                 "created_after": createdAfter.map { .string($0) }, 
                 "order": order.map { .string($0.rawValue) }, 
