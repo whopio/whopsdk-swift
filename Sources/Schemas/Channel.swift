@@ -1,6 +1,8 @@
 import Foundation
 
 public struct Channel: Codable, Hashable, Sendable {
+    /// Account that owns the channel. `null` when the channel has no account or was removed from your channel list.
+    public let account: Nullable<ChannelAccount>
     public let accountId: Nullable<String>
     /// Creation time as an ISO 8601 timestamp.
     public let createdAt: String
@@ -27,6 +29,7 @@ public struct Channel: Codable, Hashable, Sendable {
     public let additionalProperties: [String: JSONValue]
 
     public init(
+        account: Nullable<ChannelAccount>,
         accountId: Nullable<String>,
         createdAt: String,
         deletedAt: Nullable<String>,
@@ -44,6 +47,7 @@ public struct Channel: Codable, Hashable, Sendable {
         updatedAt: String,
         additionalProperties: [String: JSONValue] = .init()
     ) {
+        self.account = account
         self.accountId = accountId
         self.createdAt = createdAt
         self.deletedAt = deletedAt
@@ -64,6 +68,7 @@ public struct Channel: Codable, Hashable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.account = try container.decode(Nullable<ChannelAccount>.self, forKey: .account)
         self.accountId = try container.decode(Nullable<String>.self, forKey: .accountId)
         self.createdAt = try container.decode(String.self, forKey: .createdAt)
         self.deletedAt = try container.decode(Nullable<String>.self, forKey: .deletedAt)
@@ -85,6 +90,7 @@ public struct Channel: Codable, Hashable, Sendable {
     public func encode(to encoder: Encoder) throws -> Void {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
+        try container.encode(self.account, forKey: .account)
         try container.encode(self.accountId, forKey: .accountId)
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.deletedAt, forKey: .deletedAt)
@@ -104,6 +110,7 @@ public struct Channel: Codable, Hashable, Sendable {
 
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
+        case account
         case accountId = "account_id"
         case createdAt = "created_at"
         case deletedAt = "deleted_at"

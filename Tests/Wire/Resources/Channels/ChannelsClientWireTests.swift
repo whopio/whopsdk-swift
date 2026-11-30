@@ -11,10 +11,15 @@ import WhopSDK
                 {
                   "data": [
                     {
-                      "account_id": "account_id",
+                      "account": {
+                        "id": "biz_xxxxxxxxxxxxxx",
+                        "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                        "title": "Shine Time Auto Detailing"
+                      },
+                      "account_id": "biz_xxxxxxxxxxxxxx",
                       "created_at": "2026-01-01T12:00:00.000Z",
                       "deleted_at": "deleted_at",
-                      "experience_id": "experience_id",
+                      "experience_id": "exp_xxxxxxxxxxxxxx",
                       "icon": {
                         "blurhash": null,
                         "content_type": "application/pdf",
@@ -45,7 +50,7 @@ import WhopSDK
                         "waveform_url": null,
                         "width": null
                       },
-                      "id": "feed_xxxxxxxxxxxxxxxxxxxxxx",
+                      "id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
                       "kind": "private",
                       "last_message": {
                         "attachments": [
@@ -264,14 +269,14 @@ import WhopSDK
                         "user_id": "user_xxxxxxxxxxxxxx"
                       },
                       "moderation": {
-                        "ban_media": true,
-                        "ban_urls": true,
+                        "ban_media": false,
+                        "ban_urls": false,
                         "banned_words": null,
                         "user_posts_cooldown_seconds": null,
                         "who_can_post": "everyone",
                         "who_can_react": "everyone"
                       },
-                      "name": "name",
+                      "name": "Name1",
                       "notifications_enabled": true,
                       "support": {
                         "awaiting_reply": false,
@@ -304,10 +309,15 @@ import WhopSDK
         let expectedResponse = ListChannelsResponse(
             data: [
                 ChannelListItem(
-                    accountId: Nullable<String>.value("account_id"),
+                    account: Nullable<ChannelAccount>.value(ChannelAccount(
+                        id: "biz_xxxxxxxxxxxxxx",
+                        logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                        title: "Shine Time Auto Detailing"
+                    )),
+                    accountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
                     createdAt: "2026-01-01T12:00:00.000Z",
                     deletedAt: Nullable<String>.value("deleted_at"),
-                    experienceId: Nullable<String>.value("experience_id"),
+                    experienceId: Nullable<String>.value("exp_xxxxxxxxxxxxxx"),
                     icon: Nullable<File>.value(File(
                         blurhash: .null,
                         contentType: Nullable<String>.value("application/pdf"),
@@ -338,7 +348,7 @@ import WhopSDK
                         waveformUrl: .null,
                         width: .null
                     )),
-                    id: "feed_xxxxxxxxxxxxxxxxxxxxxx",
+                    id: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
                     kind: ChannelListItemKind.private,
                     lastMessage: Optional(Nullable<ChatMessage>.value(ChatMessage(
                         attachments: [
@@ -557,14 +567,14 @@ import WhopSDK
                         userId: "user_xxxxxxxxxxxxxx"
                     )),
                     moderation: Nullable<ChannelModeration>.value(ChannelModeration(
-                        banMedia: true,
-                        banUrls: true,
+                        banMedia: false,
+                        banUrls: false,
                         bannedWords: .null,
                         userPostsCooldownSeconds: .null,
                         whoCanPost: ChannelModerationWhoCanPost.everyone,
                         whoCanReact: ChannelModerationWhoCanReact.everyone
                     )),
-                    name: Nullable<String>.value("name"),
+                    name: Nullable<String>.value("Name1"),
                     notificationsEnabled: true,
                     support: Nullable<ChannelSupportState>.value(ChannelSupportState(
                         awaitingReply: false,
@@ -603,6 +613,11 @@ import WhopSDK
                 {
                   "data": [
                     {
+                      "account": {
+                        "id": "id",
+                        "logo_url": "logo_url",
+                        "title": "title"
+                      },
                       "account_id": "account_id",
                       "created_at": "created_at",
                       "deleted_at": "deleted_at",
@@ -1070,6 +1085,11 @@ import WhopSDK
                       "updated_at": "updated_at"
                     },
                     {
+                      "account": {
+                        "id": "id",
+                        "logo_url": "logo_url",
+                        "title": "title"
+                      },
                       "account_id": "account_id",
                       "created_at": "created_at",
                       "deleted_at": "deleted_at",
@@ -1557,6 +1577,11 @@ import WhopSDK
         let expectedResponse = ListChannelsResponse(
             data: [
                 ChannelListItem(
+                    account: Nullable<ChannelAccount>.value(ChannelAccount(
+                        id: "id",
+                        logoUrl: Nullable<String>.value("logo_url"),
+                        title: "title"
+                    )),
                     accountId: Nullable<String>.value("account_id"),
                     createdAt: "created_at",
                     deletedAt: Nullable<String>.value("deleted_at"),
@@ -2030,6 +2055,11 @@ import WhopSDK
                     updatedAt: "updated_at"
                 ),
                 ChannelListItem(
+                    account: Nullable<ChannelAccount>.value(ChannelAccount(
+                        id: "id",
+                        logoUrl: Nullable<String>.value("logo_url"),
+                        title: "title"
+                    )),
                     accountId: Nullable<String>.value("account_id"),
                     createdAt: "created_at",
                     deletedAt: Nullable<String>.value("deleted_at"),
@@ -2522,6 +2552,11 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "id": "biz_xxxxxxxxxxxxxx",
+                    "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                    "title": "Shine Time Auto Detailing"
+                  },
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "deleted_at": "deleted_at",
@@ -2587,8 +2622,8 @@ import WhopSDK
                     "user_id": "user_xxxxxxxxxxxxxx"
                   },
                   "moderation": {
-                    "ban_media": true,
-                    "ban_urls": true,
+                    "ban_media": false,
+                    "ban_urls": false,
                     "banned_words": [
                       "banned_words"
                     ],
@@ -2616,6 +2651,11 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = Channel(
+            account: Nullable<ChannelAccount>.value(ChannelAccount(
+                id: "biz_xxxxxxxxxxxxxx",
+                logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                title: "Shine Time Auto Detailing"
+            )),
             accountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
             createdAt: "2026-01-01T12:00:00.000Z",
             deletedAt: Nullable<String>.value("deleted_at"),
@@ -2681,8 +2721,8 @@ import WhopSDK
                 userId: "user_xxxxxxxxxxxxxx"
             )),
             moderation: Nullable<ChannelModeration>.value(ChannelModeration(
-                banMedia: true,
-                banUrls: true,
+                banMedia: false,
+                banUrls: false,
                 bannedWords: Nullable<[String]>.value([
                     "banned_words"
                 ]),
@@ -2714,6 +2754,11 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "id": "id",
+                    "logo_url": "logo_url",
+                    "title": "title"
+                  },
                   "account_id": "account_id",
                   "created_at": "created_at",
                   "deleted_at": "deleted_at",
@@ -2818,6 +2863,11 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = Channel(
+            account: Nullable<ChannelAccount>.value(ChannelAccount(
+                id: "id",
+                logoUrl: Nullable<String>.value("logo_url"),
+                title: "title"
+            )),
             accountId: Nullable<String>.value("account_id"),
             createdAt: "created_at",
             deletedAt: Nullable<String>.value("deleted_at"),
@@ -2928,6 +2978,11 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "id": "biz_xxxxxxxxxxxxxx",
+                    "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                    "title": "Shine Time Auto Detailing"
+                  },
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "deleted_at": "deleted_at",
@@ -2993,8 +3048,8 @@ import WhopSDK
                     "user_id": "user_xxxxxxxxxxxxxx"
                   },
                   "moderation": {
-                    "ban_media": true,
-                    "ban_urls": true,
+                    "ban_media": false,
+                    "ban_urls": false,
                     "banned_words": [
                       "banned_words"
                     ],
@@ -3022,6 +3077,11 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = Channel(
+            account: Nullable<ChannelAccount>.value(ChannelAccount(
+                id: "biz_xxxxxxxxxxxxxx",
+                logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                title: "Shine Time Auto Detailing"
+            )),
             accountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
             createdAt: "2026-01-01T12:00:00.000Z",
             deletedAt: Nullable<String>.value("deleted_at"),
@@ -3087,8 +3147,8 @@ import WhopSDK
                 userId: "user_xxxxxxxxxxxxxx"
             )),
             moderation: Nullable<ChannelModeration>.value(ChannelModeration(
-                banMedia: true,
-                banUrls: true,
+                banMedia: false,
+                banUrls: false,
                 bannedWords: Nullable<[String]>.value([
                     "banned_words"
                 ]),
@@ -3120,6 +3180,11 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "id": "id",
+                    "logo_url": "logo_url",
+                    "title": "title"
+                  },
                   "account_id": "account_id",
                   "created_at": "created_at",
                   "deleted_at": "deleted_at",
@@ -3224,6 +3289,11 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = Channel(
+            account: Nullable<ChannelAccount>.value(ChannelAccount(
+                id: "id",
+                logoUrl: Nullable<String>.value("logo_url"),
+                title: "title"
+            )),
             accountId: Nullable<String>.value("account_id"),
             createdAt: "created_at",
             deletedAt: Nullable<String>.value("deleted_at"),
@@ -3334,6 +3404,11 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "id": "biz_xxxxxxxxxxxxxx",
+                    "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                    "title": "Shine Time Auto Detailing"
+                  },
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "deleted_at": "deleted_at",
@@ -3399,8 +3474,8 @@ import WhopSDK
                     "user_id": "user_xxxxxxxxxxxxxx"
                   },
                   "moderation": {
-                    "ban_media": true,
-                    "ban_urls": true,
+                    "ban_media": false,
+                    "ban_urls": false,
                     "banned_words": [
                       "banned_words"
                     ],
@@ -3428,6 +3503,11 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = Channel(
+            account: Nullable<ChannelAccount>.value(ChannelAccount(
+                id: "biz_xxxxxxxxxxxxxx",
+                logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                title: "Shine Time Auto Detailing"
+            )),
             accountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
             createdAt: "2026-01-01T12:00:00.000Z",
             deletedAt: Nullable<String>.value("deleted_at"),
@@ -3493,8 +3573,8 @@ import WhopSDK
                 userId: "user_xxxxxxxxxxxxxx"
             )),
             moderation: Nullable<ChannelModeration>.value(ChannelModeration(
-                banMedia: true,
-                banUrls: true,
+                banMedia: false,
+                banUrls: false,
                 bannedWords: Nullable<[String]>.value([
                     "banned_words"
                 ]),
@@ -3527,6 +3607,11 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "id": "id",
+                    "logo_url": "logo_url",
+                    "title": "title"
+                  },
                   "account_id": "account_id",
                   "created_at": "created_at",
                   "deleted_at": "deleted_at",
@@ -3631,6 +3716,11 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = Channel(
+            account: Nullable<ChannelAccount>.value(ChannelAccount(
+                id: "id",
+                logoUrl: Nullable<String>.value("logo_url"),
+                title: "title"
+            )),
             accountId: Nullable<String>.value("account_id"),
             createdAt: "created_at",
             deletedAt: Nullable<String>.value("deleted_at"),
@@ -4350,6 +4440,11 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "id": "biz_xxxxxxxxxxxxxx",
+                    "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                    "title": "Shine Time Auto Detailing"
+                  },
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "deleted_at": "deleted_at",
@@ -4415,8 +4510,8 @@ import WhopSDK
                     "user_id": "user_xxxxxxxxxxxxxx"
                   },
                   "moderation": {
-                    "ban_media": true,
-                    "ban_urls": true,
+                    "ban_media": false,
+                    "ban_urls": false,
                     "banned_words": [
                       "banned_words"
                     ],
@@ -4444,6 +4539,11 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = Channel(
+            account: Nullable<ChannelAccount>.value(ChannelAccount(
+                id: "biz_xxxxxxxxxxxxxx",
+                logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                title: "Shine Time Auto Detailing"
+            )),
             accountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
             createdAt: "2026-01-01T12:00:00.000Z",
             deletedAt: Nullable<String>.value("deleted_at"),
@@ -4509,8 +4609,8 @@ import WhopSDK
                 userId: "user_xxxxxxxxxxxxxx"
             )),
             moderation: Nullable<ChannelModeration>.value(ChannelModeration(
-                banMedia: true,
-                banUrls: true,
+                banMedia: false,
+                banUrls: false,
                 bannedWords: Nullable<[String]>.value([
                     "banned_words"
                 ]),
@@ -4543,6 +4643,11 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "id": "id",
+                    "logo_url": "logo_url",
+                    "title": "title"
+                  },
                   "account_id": "account_id",
                   "created_at": "created_at",
                   "deleted_at": "deleted_at",
@@ -4647,6 +4752,11 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = Channel(
+            account: Nullable<ChannelAccount>.value(ChannelAccount(
+                id: "id",
+                logoUrl: Nullable<String>.value("logo_url"),
+                title: "title"
+            )),
             accountId: Nullable<String>.value("account_id"),
             createdAt: "created_at",
             deletedAt: Nullable<String>.value("deleted_at"),
@@ -4758,6 +4868,11 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "id": "biz_xxxxxxxxxxxxxx",
+                    "logo_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                    "title": "Shine Time Auto Detailing"
+                  },
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "deleted_at": "deleted_at",
@@ -4823,8 +4938,8 @@ import WhopSDK
                     "user_id": "user_xxxxxxxxxxxxxx"
                   },
                   "moderation": {
-                    "ban_media": true,
-                    "ban_urls": true,
+                    "ban_media": false,
+                    "ban_urls": false,
                     "banned_words": [
                       "banned_words"
                     ],
@@ -4852,6 +4967,11 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = Channel(
+            account: Nullable<ChannelAccount>.value(ChannelAccount(
+                id: "biz_xxxxxxxxxxxxxx",
+                logoUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                title: "Shine Time Auto Detailing"
+            )),
             accountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
             createdAt: "2026-01-01T12:00:00.000Z",
             deletedAt: Nullable<String>.value("deleted_at"),
@@ -4917,8 +5037,8 @@ import WhopSDK
                 userId: "user_xxxxxxxxxxxxxx"
             )),
             moderation: Nullable<ChannelModeration>.value(ChannelModeration(
-                banMedia: true,
-                banUrls: true,
+                banMedia: false,
+                banUrls: false,
                 bannedWords: Nullable<[String]>.value([
                     "banned_words"
                 ]),
@@ -4951,6 +5071,11 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "account": {
+                    "id": "id",
+                    "logo_url": "logo_url",
+                    "title": "title"
+                  },
                   "account_id": "account_id",
                   "created_at": "created_at",
                   "deleted_at": "deleted_at",
@@ -5055,6 +5180,11 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = Channel(
+            account: Nullable<ChannelAccount>.value(ChannelAccount(
+                id: "id",
+                logoUrl: Nullable<String>.value("logo_url"),
+                title: "title"
+            )),
             accountId: Nullable<String>.value("account_id"),
             createdAt: "created_at",
             deletedAt: Nullable<String>.value("deleted_at"),

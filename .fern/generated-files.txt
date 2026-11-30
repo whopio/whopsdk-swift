@@ -724,6 +724,7 @@ Sources/Schemas/CashbackPayoutStatus.swift
 Sources/Schemas/CashbackRule.swift
 Sources/Schemas/ChallengePasskeysRequestChallengeType.swift
 Sources/Schemas/Channel.swift
+Sources/Schemas/ChannelAccount.swift
 Sources/Schemas/ChannelKind.swift
 Sources/Schemas/ChannelListItem.swift
 Sources/Schemas/ChannelListItemKind.swift
