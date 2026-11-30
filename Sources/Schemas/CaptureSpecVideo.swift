@@ -16,7 +16,7 @@ public struct CaptureSpecVideo: Codable, Hashable, Sendable {
     public let fps: Int
     /// Longest stall between consecutive frames a clip may contain before the client rejects it, in milliseconds. Every frame is timestamped in the frame log, so a stall stays alignable downstream — this bounds how broken a capture may be, not how evenly it must be paced.
     public let frameGapToleranceMs: Int
-    /// Required frame height in pixels — recorded footage must match exactly.
+    /// Required frame height in pixels. Recorded footage must match exactly.
     public let height: Int
     /// Minimum acceptable horizontal field of view, in degrees.
     public let minFovDegrees: Int
@@ -28,7 +28,7 @@ public struct CaptureSpecVideo: Codable, Hashable, Sendable {
     public let stabilizationMode: CaptureSpecVideoStabilizationMode
     /// Whether hardware/software stabilization must be enabled. True exactly when stabilization_mode is `on`.
     public let stabilizationRequired: Bool
-    /// Required frame width in pixels — recorded footage must match exactly.
+    /// Required frame width in pixels. Recorded footage must match exactly.
     public let width: Int
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]

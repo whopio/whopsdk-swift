@@ -2,7 +2,7 @@ import Foundation
 
 /// Required when `type` is `card_present`.
 public struct CreatePaymentsRequestPaymentMethodCardPresent: Codable, Hashable, Sendable {
-    /// Which Tap to Pay SDK collects the payment. Stripe offers Tap to Pay in different countries per platform, so eligibility is checked for the named one, as it is for the connection-token session.
+    /// The platform the reader runs on. Tap to Pay is offered in different countries on each platform, so Whop checks the account against the named one, as the card_present session does.
     public let platform: CreatePaymentsRequestPaymentMethodCardPresentPlatform
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]

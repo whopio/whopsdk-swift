@@ -1,7 +1,7 @@
 import Foundation
 
 public struct PaymentNextActionCollectCardPresentData: Codable, Hashable, Sendable {
-    /// The Stripe PaymentIntent client secret the Terminal SDK retrieves, collects and confirms this payment with. Treat it as a credential: together with a card-present connection token it is what a device needs to take the payment.
+    /// The client secret the reader collects and confirms this payment with. Treat it as a secret.
     public let clientSecret: String
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]

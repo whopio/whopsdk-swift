@@ -1,7 +1,7 @@
 import Foundation
 
 public struct PaymentNextActionCollectCardPresent: Codable, Hashable, Sendable {
-    /// What the Terminal SDK needs to collect this payment.
+    /// What the reader needs to collect this payment.
     public let data: PaymentNextActionCollectCardPresentData
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
