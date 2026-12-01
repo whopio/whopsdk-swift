@@ -31,7 +31,7 @@ extension Requests {
         public let medium: UpdateAdGroupsRequestMedium?
         /// Locations to target and exclude.
         public let regions: AdGroupRegionsBody?
-        /// When the ad group starts delivering, as an ISO 8601 timestamp. Omit to start as soon as it's active.
+        /// When the ad group starts delivering, as an ISO 8601 timestamp. Once the ad group and its campaign have started, it can only move earlier.
         public let startsAt: String?
         /// Initial status (default: `active`).
         public let status: UpdateAdGroupsRequestStatus?

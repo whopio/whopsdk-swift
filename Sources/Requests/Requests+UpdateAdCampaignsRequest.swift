@@ -18,7 +18,7 @@ extension Requests {
         public let endsAt: String?
         /// Regulated categories the campaign falls under. Editable on any campaign, draft or launched; pass an empty array to clear.
         public let specialAdCategories: [UpdateAdCampaignsRequestSpecialAdCategoriesItem]?
-        /// When the campaign starts delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget.
+        /// When the campaign starts delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget. Once the campaign has started, it can only move earlier.
         public let startsAt: String?
         /// Set to active to launch a draft campaign (moderates and pushes it live). Live-campaign pause and resume use the pause and unpause actions.
         public let status: UpdateAdCampaignsRequestStatus?
