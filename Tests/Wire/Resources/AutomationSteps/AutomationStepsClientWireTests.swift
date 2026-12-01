@@ -23,12 +23,13 @@ import WhopSDK
                       ],
                       "key": 2,
                       "previous_step_id": "atos_xxxxxxxxxxxxxx",
+                      "purpose": "transactional",
                       "sender": {
                         "address": "address",
                         "id": "id",
                         "type": "email_address"
                       },
-                      "source_code": "export default () => message.send({ subject: \"Thanks!\", text: \"Thanks for your order!\" });",
+                      "source_code": "export default () => message.skip();",
                       "updated_at": "2026-01-01T12:00:00.000Z",
                       "version": 1,
                       "waiting_enrollments_count": 0
@@ -66,6 +67,7 @@ import WhopSDK
                     ],
                     key: 2,
                     previousStepId: Nullable<String>.value("atos_xxxxxxxxxxxxxx"),
+                    purpose: Nullable<AutomationStepPurpose>.value(AutomationStepPurpose.transactional),
                     sender: Nullable<AutomationStepSender>.value(AutomationStepSender.emailAddress(
                         .init(
                             address: "address",
@@ -75,7 +77,7 @@ import WhopSDK
                             ]
                         )
                     )),
-                    sourceCode: Nullable<String>.value("export default () => message.send({ subject: \"Thanks!\", text: \"Thanks for your order!\" });"),
+                    sourceCode: Nullable<String>.value("export default () => message.skip();"),
                     updatedAt: "2026-01-01T12:00:00.000Z",
                     version: 1,
                     waitingEnrollmentsCount: 0
@@ -113,6 +115,7 @@ import WhopSDK
                       ],
                       "key": 1,
                       "previous_step_id": "previous_step_id",
+                      "purpose": "transactional",
                       "sender": {
                         "type": "email_address",
                         "address": "address",
@@ -137,6 +140,7 @@ import WhopSDK
                       ],
                       "key": 1,
                       "previous_step_id": "previous_step_id",
+                      "purpose": "transactional",
                       "sender": {
                         "type": "email_address",
                         "address": "address",
@@ -181,6 +185,7 @@ import WhopSDK
                     ],
                     key: 1,
                     previousStepId: Nullable<String>.value("previous_step_id"),
+                    purpose: Nullable<AutomationStepPurpose>.value(AutomationStepPurpose.transactional),
                     sender: Nullable<AutomationStepSender>.value(AutomationStepSender.emailAddress(
                         .init(
                             address: "address",
@@ -211,6 +216,7 @@ import WhopSDK
                     ],
                     key: 1,
                     previousStepId: Nullable<String>.value("previous_step_id"),
+                    purpose: Nullable<AutomationStepPurpose>.value(AutomationStepPurpose.transactional),
                     sender: Nullable<AutomationStepSender>.value(AutomationStepSender.emailAddress(
                         .init(
                             address: "address",
@@ -255,12 +261,13 @@ import WhopSDK
                   ],
                   "key": 2,
                   "previous_step_id": "atos_xxxxxxxxxxxxxx",
+                  "purpose": "transactional",
                   "sender": {
                     "address": "address",
                     "id": "id",
                     "type": "email_address"
                   },
-                  "source_code": "export default () => message.send({ subject: \"Thanks!\", text: \"Thanks for your order!\" });",
+                  "source_code": "export default () => message.skip();",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "version": 1,
                   "waiting_enrollments_count": 0
@@ -288,6 +295,7 @@ import WhopSDK
             ],
             key: 2,
             previousStepId: Nullable<String>.value("atos_xxxxxxxxxxxxxx"),
+            purpose: Nullable<AutomationStepPurpose>.value(AutomationStepPurpose.transactional),
             sender: Nullable<AutomationStepSender>.value(AutomationStepSender.emailAddress(
                 .init(
                     address: "address",
@@ -297,7 +305,7 @@ import WhopSDK
                     ]
                 )
             )),
-            sourceCode: Nullable<String>.value("export default () => message.send({ subject: \"Thanks!\", text: \"Thanks for your order!\" });"),
+            sourceCode: Nullable<String>.value("export default () => message.skip();"),
             updatedAt: "2026-01-01T12:00:00.000Z",
             version: 1,
             waitingEnrollmentsCount: 0
@@ -331,6 +339,7 @@ import WhopSDK
                   ],
                   "key": 1,
                   "previous_step_id": "previous_step_id",
+                  "purpose": "transactional",
                   "sender": {
                     "type": "email_address",
                     "address": "address",
@@ -365,6 +374,7 @@ import WhopSDK
             ],
             key: 1,
             previousStepId: Nullable<String>.value("previous_step_id"),
+            purpose: Nullable<AutomationStepPurpose>.value(AutomationStepPurpose.transactional),
             sender: Nullable<AutomationStepSender>.value(AutomationStepSender.emailAddress(
                 .init(
                     address: "address",
@@ -407,12 +417,13 @@ import WhopSDK
                   ],
                   "key": 2,
                   "previous_step_id": "atos_xxxxxxxxxxxxxx",
+                  "purpose": "transactional",
                   "sender": {
                     "address": "address",
                     "id": "id",
                     "type": "email_address"
                   },
-                  "source_code": "export default () => message.send({ subject: \"Thanks!\", text: \"Thanks for your order!\" });",
+                  "source_code": "export default () => message.skip();",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "version": 1,
                   "waiting_enrollments_count": 0
@@ -440,6 +451,7 @@ import WhopSDK
             ],
             key: 2,
             previousStepId: Nullable<String>.value("atos_xxxxxxxxxxxxxx"),
+            purpose: Nullable<AutomationStepPurpose>.value(AutomationStepPurpose.transactional),
             sender: Nullable<AutomationStepSender>.value(AutomationStepSender.emailAddress(
                 .init(
                     address: "address",
@@ -449,7 +461,7 @@ import WhopSDK
                     ]
                 )
             )),
-            sourceCode: Nullable<String>.value("export default () => message.send({ subject: \"Thanks!\", text: \"Thanks for your order!\" });"),
+            sourceCode: Nullable<String>.value("export default () => message.skip();"),
             updatedAt: "2026-01-01T12:00:00.000Z",
             version: 1,
             waitingEnrollmentsCount: 0
@@ -480,6 +492,7 @@ import WhopSDK
                   ],
                   "key": 1,
                   "previous_step_id": "previous_step_id",
+                  "purpose": "transactional",
                   "sender": {
                     "type": "email_address",
                     "address": "address",
@@ -514,6 +527,7 @@ import WhopSDK
             ],
             key: 1,
             previousStepId: Nullable<String>.value("previous_step_id"),
+            purpose: Nullable<AutomationStepPurpose>.value(AutomationStepPurpose.transactional),
             sender: Nullable<AutomationStepSender>.value(AutomationStepSender.emailAddress(
                 .init(
                     address: "address",
@@ -553,12 +567,13 @@ import WhopSDK
                   ],
                   "key": 2,
                   "previous_step_id": "atos_xxxxxxxxxxxxxx",
+                  "purpose": "transactional",
                   "sender": {
                     "address": "address",
                     "id": "id",
                     "type": "email_address"
                   },
-                  "source_code": "export default () => message.send({ subject: \"Thanks!\", text: \"Thanks for your order!\" });",
+                  "source_code": "export default () => message.skip();",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "version": 1,
                   "waiting_enrollments_count": 0
@@ -586,6 +601,7 @@ import WhopSDK
             ],
             key: 2,
             previousStepId: Nullable<String>.value("atos_xxxxxxxxxxxxxx"),
+            purpose: Nullable<AutomationStepPurpose>.value(AutomationStepPurpose.transactional),
             sender: Nullable<AutomationStepSender>.value(AutomationStepSender.emailAddress(
                 .init(
                     address: "address",
@@ -595,7 +611,7 @@ import WhopSDK
                     ]
                 )
             )),
-            sourceCode: Nullable<String>.value("export default () => message.send({ subject: \"Thanks!\", text: \"Thanks for your order!\" });"),
+            sourceCode: Nullable<String>.value("export default () => message.skip();"),
             updatedAt: "2026-01-01T12:00:00.000Z",
             version: 1,
             waitingEnrollmentsCount: 0
@@ -626,6 +642,7 @@ import WhopSDK
                   ],
                   "key": 1,
                   "previous_step_id": "previous_step_id",
+                  "purpose": "transactional",
                   "sender": {
                     "type": "email_address",
                     "address": "address",
@@ -660,6 +677,7 @@ import WhopSDK
             ],
             key: 1,
             previousStepId: Nullable<String>.value("previous_step_id"),
+            purpose: Nullable<AutomationStepPurpose>.value(AutomationStepPurpose.transactional),
             sender: Nullable<AutomationStepSender>.value(AutomationStepSender.emailAddress(
                 .init(
                     address: "address",
@@ -699,12 +717,13 @@ import WhopSDK
                   ],
                   "key": 2,
                   "previous_step_id": "atos_xxxxxxxxxxxxxx",
+                  "purpose": "transactional",
                   "sender": {
                     "address": "address",
                     "id": "id",
                     "type": "email_address"
                   },
-                  "source_code": "export default () => message.send({ subject: \"Thanks!\", text: \"Thanks for your order!\" });",
+                  "source_code": "export default () => message.skip();",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "version": 1,
                   "waiting_enrollments_count": 0
@@ -732,6 +751,7 @@ import WhopSDK
             ],
             key: 2,
             previousStepId: Nullable<String>.value("atos_xxxxxxxxxxxxxx"),
+            purpose: Nullable<AutomationStepPurpose>.value(AutomationStepPurpose.transactional),
             sender: Nullable<AutomationStepSender>.value(AutomationStepSender.emailAddress(
                 .init(
                     address: "address",
@@ -741,7 +761,7 @@ import WhopSDK
                     ]
                 )
             )),
-            sourceCode: Nullable<String>.value("export default () => message.send({ subject: \"Thanks!\", text: \"Thanks for your order!\" });"),
+            sourceCode: Nullable<String>.value("export default () => message.skip();"),
             updatedAt: "2026-01-01T12:00:00.000Z",
             version: 1,
             waitingEnrollmentsCount: 0
@@ -773,6 +793,7 @@ import WhopSDK
                   ],
                   "key": 1,
                   "previous_step_id": "previous_step_id",
+                  "purpose": "transactional",
                   "sender": {
                     "type": "email_address",
                     "address": "address",
@@ -807,6 +828,7 @@ import WhopSDK
             ],
             key: 1,
             previousStepId: Nullable<String>.value("previous_step_id"),
+            purpose: Nullable<AutomationStepPurpose>.value(AutomationStepPurpose.transactional),
             sender: Nullable<AutomationStepSender>.value(AutomationStepSender.emailAddress(
                 .init(
                     address: "address",

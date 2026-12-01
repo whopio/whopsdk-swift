@@ -647,6 +647,7 @@ Sources/Schemas/AutomationStepMessageConfig.swift
 Sources/Schemas/AutomationStepPreview.swift
 Sources/Schemas/AutomationStepPreviewActionType.swift
 Sources/Schemas/AutomationStepPreviewOutcome.swift
+Sources/Schemas/AutomationStepPurpose.swift
 Sources/Schemas/AutomationStepSender.swift
 Sources/Schemas/AutomationStepUserSender.swift
 Sources/Schemas/AutomationStepWaitConfig.swift

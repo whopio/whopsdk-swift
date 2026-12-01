@@ -16,6 +16,8 @@ public struct AutomationStep: Codable, Hashable, Sendable {
     public let key: Int
     /// ID of the step this one runs after, prefixed `atos_`. `null` when it runs first, directly after the member enrolls.
     public let previousStepId: Nullable<String>
+    /// Whether this step's message is `transactional` or `marketing`. `null` when its code is being classified.
+    public let purpose: Nullable<AutomationStepPurpose>
     /// The sender `config.sender_id` names. `null` on a `wait`, and when the step sends from the default sender.
     public let sender: Nullable<AutomationStepSender>
     /// An `email` or `message` step's code: a TSX module whose default export gets the member and returns `message.send()`, `message.skip()` or `message.exit()` from `whop:message`. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. `null` on a `wait`, and until it is written.
@@ -38,6 +40,7 @@ public struct AutomationStep: Codable, Hashable, Sendable {
         issues: [String],
         key: Int,
         previousStepId: Nullable<String>,
+        purpose: Nullable<AutomationStepPurpose>,
         sender: Nullable<AutomationStepSender>,
         sourceCode: Nullable<String>,
         updatedAt: String,
@@ -53,6 +56,7 @@ public struct AutomationStep: Codable, Hashable, Sendable {
         self.issues = issues
         self.key = key
         self.previousStepId = previousStepId
+        self.purpose = purpose
         self.sender = sender
         self.sourceCode = sourceCode
         self.updatedAt = updatedAt
@@ -71,6 +75,7 @@ public struct AutomationStep: Codable, Hashable, Sendable {
         self.issues = try container.decode([String].self, forKey: .issues)
         self.key = try container.decode(Int.self, forKey: .key)
         self.previousStepId = try container.decode(Nullable<String>.self, forKey: .previousStepId)
+        self.purpose = try container.decode(Nullable<AutomationStepPurpose>.self, forKey: .purpose)
         self.sender = try container.decode(Nullable<AutomationStepSender>.self, forKey: .sender)
         self.sourceCode = try container.decode(Nullable<String>.self, forKey: .sourceCode)
         self.updatedAt = try container.decode(String.self, forKey: .updatedAt)
@@ -90,6 +95,7 @@ public struct AutomationStep: Codable, Hashable, Sendable {
         try container.encode(self.issues, forKey: .issues)
         try container.encode(self.key, forKey: .key)
         try container.encode(self.previousStepId, forKey: .previousStepId)
+        try container.encode(self.purpose, forKey: .purpose)
         try container.encode(self.sender, forKey: .sender)
         try container.encode(self.sourceCode, forKey: .sourceCode)
         try container.encode(self.updatedAt, forKey: .updatedAt)
@@ -107,6 +113,7 @@ public struct AutomationStep: Codable, Hashable, Sendable {
         case issues
         case key
         case previousStepId = "previous_step_id"
+        case purpose
         case sender
         case sourceCode = "source_code"
         case updatedAt = "updated_at"
