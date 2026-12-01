@@ -1,6 +1,6 @@
 import Foundation
 
-/// The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each.
+/// The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each. A `currency_conversion` row is the gain or loss when the account moves its own funds between USD and a USD stablecoin.
 public enum RetrieveFinancialReportsResponseRowsItemLineCategory: String, Codable, Hashable, CaseIterable, Sendable {
     case acceleratedSettlementFee = "accelerated_settlement_fee"
     case accountSettlement = "account_settlement"
@@ -77,6 +77,7 @@ public enum RetrieveFinancialReportsResponseRowsItemLineCategory: String, Codabl
     case connectedAccountNegativeBalance = "connected_account_negative_balance"
     case crossBorderPercentageFee = "cross_border_percentage_fee"
     case crypto
+    case currencyConversion = "currency_conversion"
     case currencyConversionIncoming = "currency_conversion_incoming"
     case currencyConversionOutgoing = "currency_conversion_outgoing"
     case disputeAlertFee = "dispute_alert_fee"

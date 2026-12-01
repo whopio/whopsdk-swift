@@ -152,6 +152,7 @@ public enum LedgerActivityLineType: String, Codable, Hashable, CaseIterable, Sen
     case accountSettlement = "account_settlement"
     case currencyConversionOutgoing = "currency_conversion_outgoing"
     case currencyConversionIncoming = "currency_conversion_incoming"
+    case currencyConversion = "currency_conversion"
     case balanceReservation = "balance_reservation"
     case balanceReservationHold = "balance_reservation_hold"
     case balanceReservationReversal = "balance_reservation_reversal"
