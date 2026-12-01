@@ -5,6 +5,8 @@ public struct NotificationTopic: Codable, Hashable, Sendable {
     public let defaultPreferenceValue: Bool
     /// Human-readable explanation of what notifications in this topic are about. `null` when no description has been set.
     public let description: Nullable<String>
+    /// Whether this topic's email is on by default when the user has not set an `email` preference. Usually equals `default_preference_value`; topics that would send an email per payment default off.
+    public let emailDefaultValue: Bool
     /// How the topic sends email. `optional` means a preference with channel `email` turns its emails on or off. `always` means its emails are sent whatever the preferences say. `unavailable` means the topic sends no email.
     public let emailDelivery: NotificationTopicEmailDelivery
     /// Whether a preference with no channel also turns this topic's email on or off. When `false`, only a preference with channel `email` changes its email.
@@ -27,6 +29,7 @@ public struct NotificationTopic: Codable, Hashable, Sendable {
     public init(
         defaultPreferenceValue: Bool,
         description: Nullable<String>,
+        emailDefaultValue: Bool,
         emailDelivery: NotificationTopicEmailDelivery,
         everyChannelCoversEmail: Bool,
         id: String,
@@ -39,6 +42,7 @@ public struct NotificationTopic: Codable, Hashable, Sendable {
     ) {
         self.defaultPreferenceValue = defaultPreferenceValue
         self.description = description
+        self.emailDefaultValue = emailDefaultValue
         self.emailDelivery = emailDelivery
         self.everyChannelCoversEmail = everyChannelCoversEmail
         self.id = id
@@ -54,6 +58,7 @@ public struct NotificationTopic: Codable, Hashable, Sendable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.defaultPreferenceValue = try container.decode(Bool.self, forKey: .defaultPreferenceValue)
         self.description = try container.decode(Nullable<String>.self, forKey: .description)
+        self.emailDefaultValue = try container.decode(Bool.self, forKey: .emailDefaultValue)
         self.emailDelivery = try container.decode(NotificationTopicEmailDelivery.self, forKey: .emailDelivery)
         self.everyChannelCoversEmail = try container.decode(Bool.self, forKey: .everyChannelCoversEmail)
         self.id = try container.decode(String.self, forKey: .id)
@@ -70,6 +75,7 @@ public struct NotificationTopic: Codable, Hashable, Sendable {
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.defaultPreferenceValue, forKey: .defaultPreferenceValue)
         try container.encode(self.description, forKey: .description)
+        try container.encode(self.emailDefaultValue, forKey: .emailDefaultValue)
         try container.encode(self.emailDelivery, forKey: .emailDelivery)
         try container.encode(self.everyChannelCoversEmail, forKey: .everyChannelCoversEmail)
         try container.encode(self.id, forKey: .id)
@@ -84,6 +90,7 @@ public struct NotificationTopic: Codable, Hashable, Sendable {
     enum CodingKeys: String, CodingKey, CaseIterable {
         case defaultPreferenceValue = "default_preference_value"
         case description
+        case emailDefaultValue = "email_default_value"
         case emailDelivery = "email_delivery"
         case everyChannelCoversEmail = "every_channel_covers_email"
         case id

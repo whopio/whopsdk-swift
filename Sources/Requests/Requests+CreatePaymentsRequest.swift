@@ -14,6 +14,8 @@ extension Requests {
         public let variantId: String?
         /// The code an affiliate link carries, which is the affiliate's username. The affiliate is credited for this payment as on a checkout session. A code naming no one eligible to earn on the product is ignored, and the payment goes ahead. A promo code with its own affiliate takes precedence. No affiliate is credited on a variant without a product or on a purchase of several variants. At most 255 characters. Not supported with a `card_present` `payment_method`.
         public let affiliateCode: Nullable<String>?
+        /// Lets you charge a free plan to a member who already owns it. Free plans allow one membership per user per product by default. Applies only to REST charges of `member_id` and `payment_method_id`. Defaults to false.
+        public let allowMultipleFreeMemberships: Nullable<Bool>?
         /// Adds the account's card surcharge, set in `card_surcharge` on the account's preferences, when the card is a credit card. Send it only after you have shown the buyer the surcharge. Whop calculates the amount. You cannot send an amount. With a `confirmation_token`, the surcharge is a line of its own, calculated on the purchase after discounts and before tax. With a `card_present` `payment_method`, the surcharge is added after the reader reads the card, with `POST /payments/{id}/apply_surcharge`. A debit or prepaid card, or an account that cannot surcharge, pays no surcharge. The payment still goes ahead. Only for a one-time purchase, and not with `quote_id`. Defaults to false.
         public let applySurcharge: Nullable<Bool>?
         /// Minutes after authorization at which Whop captures the hold automatically unless it has been voided. Requires `capture: false`. Between 5 and 5760 (4 days), or 5 and 1440 (1 day) for `card_present`.
@@ -62,6 +64,7 @@ extension Requests {
             variant: PaymentInputVariant? = nil,
             variantId: String? = nil,
             affiliateCode: Nullable<String>? = nil,
+            allowMultipleFreeMemberships: Nullable<Bool>? = nil,
             applySurcharge: Nullable<Bool>? = nil,
             autoCaptureAfterMinutes: Nullable<Int>? = nil,
             billingAddress: Nullable<CreatePaymentsRequestBillingAddress>? = nil,
@@ -89,6 +92,7 @@ extension Requests {
             self.variant = variant
             self.variantId = variantId
             self.affiliateCode = affiliateCode
+            self.allowMultipleFreeMemberships = allowMultipleFreeMemberships
             self.applySurcharge = applySurcharge
             self.autoCaptureAfterMinutes = autoCaptureAfterMinutes
             self.billingAddress = billingAddress
@@ -119,6 +123,7 @@ extension Requests {
             self.variant = try container.decodeIfPresent(PaymentInputVariant.self, forKey: .variant)
             self.variantId = try container.decodeIfPresent(String.self, forKey: .variantId)
             self.affiliateCode = try container.decodeNullableIfPresent(String.self, forKey: .affiliateCode)
+            self.allowMultipleFreeMemberships = try container.decodeNullableIfPresent(Bool.self, forKey: .allowMultipleFreeMemberships)
             self.applySurcharge = try container.decodeNullableIfPresent(Bool.self, forKey: .applySurcharge)
             self.autoCaptureAfterMinutes = try container.decodeNullableIfPresent(Int.self, forKey: .autoCaptureAfterMinutes)
             self.billingAddress = try container.decodeNullableIfPresent(CreatePaymentsRequestBillingAddress.self, forKey: .billingAddress)
@@ -150,6 +155,7 @@ extension Requests {
             try container.encodeIfPresent(self.variant, forKey: .variant)
             try container.encodeIfPresent(self.variantId, forKey: .variantId)
             try container.encodeNullableIfPresent(self.affiliateCode, forKey: .affiliateCode)
+            try container.encodeNullableIfPresent(self.allowMultipleFreeMemberships, forKey: .allowMultipleFreeMemberships)
             try container.encodeNullableIfPresent(self.applySurcharge, forKey: .applySurcharge)
             try container.encodeNullableIfPresent(self.autoCaptureAfterMinutes, forKey: .autoCaptureAfterMinutes)
             try container.encodeNullableIfPresent(self.billingAddress, forKey: .billingAddress)
@@ -179,6 +185,7 @@ extension Requests {
             case variant
             case variantId = "variant_id"
             case affiliateCode = "affiliate_code"
+            case allowMultipleFreeMemberships = "allow_multiple_free_memberships"
             case applySurcharge = "apply_surcharge"
             case autoCaptureAfterMinutes = "auto_capture_after_minutes"
             case billingAddress = "billing_address"

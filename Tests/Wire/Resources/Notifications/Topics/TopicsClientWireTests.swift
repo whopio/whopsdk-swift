@@ -13,6 +13,7 @@ import WhopSDK
                     {
                       "default_preference_value": false,
                       "description": "A customer books and pays for a detail",
+                      "email_default_value": false,
                       "email_delivery": "optional",
                       "every_channel_covers_email": false,
                       "id": "topic_xxxxxxxxxxxxxx",
@@ -43,6 +44,7 @@ import WhopSDK
                 NotificationTopic(
                     defaultPreferenceValue: false,
                     description: Nullable<String>.value("A customer books and pays for a detail"),
+                    emailDefaultValue: false,
                     emailDelivery: NotificationTopicEmailDelivery.optional,
                     everyChannelCoversEmail: false,
                     id: "topic_xxxxxxxxxxxxxx",
@@ -74,6 +76,7 @@ import WhopSDK
                     {
                       "default_preference_value": true,
                       "description": "description",
+                      "email_default_value": true,
                       "email_delivery": "optional",
                       "every_channel_covers_email": true,
                       "id": "id",
@@ -86,6 +89,7 @@ import WhopSDK
                     {
                       "default_preference_value": true,
                       "description": "description",
+                      "email_default_value": true,
                       "email_delivery": "optional",
                       "every_channel_covers_email": true,
                       "id": "id",
@@ -116,6 +120,7 @@ import WhopSDK
                 NotificationTopic(
                     defaultPreferenceValue: true,
                     description: Nullable<String>.value("description"),
+                    emailDefaultValue: true,
                     emailDelivery: NotificationTopicEmailDelivery.optional,
                     everyChannelCoversEmail: true,
                     id: "id",
@@ -128,6 +133,7 @@ import WhopSDK
                 NotificationTopic(
                     defaultPreferenceValue: true,
                     description: Nullable<String>.value("description"),
+                    emailDefaultValue: true,
                     emailDelivery: NotificationTopicEmailDelivery.optional,
                     everyChannelCoversEmail: true,
                     id: "id",
