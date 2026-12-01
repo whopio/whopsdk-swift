@@ -67,6 +67,7 @@ public enum PaymentDeclineCodes: String, Codable, Hashable, CaseIterable, Sendab
     case blockedByCardholder = "blocked_by_cardholder"
     case testModeTestCard = "test_mode_test_card"
     case tryAgainLater = "try_again_later"
+    case cardNotActivated = "card_not_activated"
     case transactionNotAllowed = "transaction_not_allowed"
     case bankInsufficientFunds = "bank_insufficient_funds"
     case bankAccountNotFound = "bank_account_not_found"
