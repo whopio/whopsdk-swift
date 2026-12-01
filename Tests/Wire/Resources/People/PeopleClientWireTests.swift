@@ -98,7 +98,9 @@ import WhopSDK
                     "end_cursor": "cursor_end",
                     "has_next_page": false,
                     "has_previous_page": false,
-                    "start_cursor": "cursor_start"
+                    "start_cursor": "cursor_start",
+                    "total_count": 1,
+                    "total_count_capped": true
                   },
                   "total_count": 42
                 }
@@ -200,7 +202,9 @@ import WhopSDK
                 endCursor: Optional(Nullable<String>.value("cursor_end")),
                 hasNextPage: false,
                 hasPreviousPage: false,
-                startCursor: Optional(Nullable<String>.value("cursor_start"))
+                startCursor: Optional(Nullable<String>.value("cursor_start")),
+                totalCount: Nullable<Int>.value(1),
+                totalCountCapped: true
             ),
             totalCount: Optional(42)
         )
@@ -394,7 +398,9 @@ import WhopSDK
                     "end_cursor": "end_cursor",
                     "has_next_page": true,
                     "has_previous_page": true,
-                    "start_cursor": "start_cursor"
+                    "start_cursor": "start_cursor",
+                    "total_count": 1,
+                    "total_count_capped": true
                   },
                   "total_count": 1
                 }
@@ -579,7 +585,9 @@ import WhopSDK
                 endCursor: Optional(Nullable<String>.value("end_cursor")),
                 hasNextPage: true,
                 hasPreviousPage: true,
-                startCursor: Optional(Nullable<String>.value("start_cursor"))
+                startCursor: Optional(Nullable<String>.value("start_cursor")),
+                totalCount: Nullable<Int>.value(1),
+                totalCountCapped: true
             ),
             totalCount: Optional(1)
         )

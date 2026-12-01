@@ -34485,7 +34485,7 @@ try await main()
 </details>
 
 ## People
-<details><summary><code>client.people.<a href="/Sources/Resources/People/PeopleClient.swift">list</a>(accountId: String?, query: String?, source: [String]?, attributionModel: ListPeopleRequestAttributionModel?, eventName: [String]?, customEvent: String?, eventWithinDays: Int?, from: Date?, to: Date?, eventFrom: Date?, eventTo: Date?, audienceId: String?, userId: String?, email: String?, phone: String?, country: String?, hasPurchased: Bool?, contactable: Bool?, firstSeenWithinDays: Int?, lastSeenWithinDays: Int?, firstSeenAfter: Date?, firstSeenBefore: Date?, lastSeenAfter: Date?, lastSeenBefore: Date?, ltvGt: Double?, ltvGte: Double?, ltvLt: Double?, ltvLte: Double?, aovGt: Double?, aovGte: Double?, aovLt: Double?, aovLte: Double?, purchaseCountGt: Double?, purchaseCountGte: Double?, purchaseCountLt: Double?, purchaseCountLte: Double?, eventCountGt: Double?, eventCountGte: Double?, eventCountLt: Double?, eventCountLte: Double?, first: Int?, after: String?, before: String?, order: ListPeopleRequestOrder?, direction: ListPeopleRequestDirection?, requestOptions: RequestOptions?) -> ListPeopleResponse</code></summary>
+<details><summary><code>client.people.<a href="/Sources/Resources/People/PeopleClient.swift">list</a>(accountId: String?, query: String?, source: [String]?, attributionModel: ListPeopleRequestAttributionModel?, eventName: [String]?, customEvent: String?, eventWithinDays: Int?, from: Date?, to: Date?, eventFrom: Date?, eventTo: Date?, audienceId: String?, userId: String?, email: String?, phone: String?, country: String?, hasPurchased: Bool?, contactable: Bool?, firstSeenWithinDays: Int?, lastSeenWithinDays: Int?, firstSeenAfter: Date?, firstSeenBefore: Date?, lastSeenAfter: Date?, lastSeenBefore: Date?, ltvGt: Double?, ltvGte: Double?, ltvLt: Double?, ltvLte: Double?, aovGt: Double?, aovGte: Double?, aovLt: Double?, aovLte: Double?, purchaseCountGt: Double?, purchaseCountGte: Double?, purchaseCountLt: Double?, purchaseCountLte: Double?, eventCountGt: Double?, eventCountGte: Double?, eventCountLt: Double?, eventCountLte: Double?, first: Int?, after: String?, before: String?, includeTotalCount: Bool?, order: ListPeopleRequestOrder?, direction: ListPeopleRequestDirection?, requestOptions: RequestOptions?) -> ListPeopleResponse</code></summary>
 <dl>
 <dd>
 
@@ -34883,6 +34883,14 @@ try await main()
 <dd>
 
 **before:** `String?` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**includeTotalCount:** `Bool?` — Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
     
 </dd>
 </dl>

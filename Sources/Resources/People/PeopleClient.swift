@@ -75,10 +75,11 @@ public final class PeopleClient: Sendable {
     /// - Parameter first: Number of results to return from the start of the range.
     /// - Parameter after: Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     /// - Parameter before: Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    /// - Parameter includeTotalCount: Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
     /// - Parameter order: Column to sort by. Defaults to last_seen_at.
     /// - Parameter direction: Sort direction. Defaults to desc.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func list(accountId: String? = nil, query: String? = nil, source: [String]? = nil, attributionModel: ListPeopleRequestAttributionModel? = nil, eventName: [String]? = nil, customEvent: String? = nil, eventWithinDays: Int? = nil, from: Date? = nil, to: Date? = nil, eventFrom: Date? = nil, eventTo: Date? = nil, audienceId: String? = nil, userId: String? = nil, email: String? = nil, phone: String? = nil, country: String? = nil, hasPurchased: Bool? = nil, contactable: Bool? = nil, firstSeenWithinDays: Int? = nil, lastSeenWithinDays: Int? = nil, firstSeenAfter: Date? = nil, firstSeenBefore: Date? = nil, lastSeenAfter: Date? = nil, lastSeenBefore: Date? = nil, ltvGt: Double? = nil, ltvGte: Double? = nil, ltvLt: Double? = nil, ltvLte: Double? = nil, aovGt: Double? = nil, aovGte: Double? = nil, aovLt: Double? = nil, aovLte: Double? = nil, purchaseCountGt: Double? = nil, purchaseCountGte: Double? = nil, purchaseCountLt: Double? = nil, purchaseCountLte: Double? = nil, eventCountGt: Double? = nil, eventCountGte: Double? = nil, eventCountLt: Double? = nil, eventCountLte: Double? = nil, first: Int? = nil, after: String? = nil, before: String? = nil, order: ListPeopleRequestOrder? = nil, direction: ListPeopleRequestDirection? = nil, requestOptions: RequestOptions? = nil) async throws -> ListPeopleResponse {
+    public func list(accountId: String? = nil, query: String? = nil, source: [String]? = nil, attributionModel: ListPeopleRequestAttributionModel? = nil, eventName: [String]? = nil, customEvent: String? = nil, eventWithinDays: Int? = nil, from: Date? = nil, to: Date? = nil, eventFrom: Date? = nil, eventTo: Date? = nil, audienceId: String? = nil, userId: String? = nil, email: String? = nil, phone: String? = nil, country: String? = nil, hasPurchased: Bool? = nil, contactable: Bool? = nil, firstSeenWithinDays: Int? = nil, lastSeenWithinDays: Int? = nil, firstSeenAfter: Date? = nil, firstSeenBefore: Date? = nil, lastSeenAfter: Date? = nil, lastSeenBefore: Date? = nil, ltvGt: Double? = nil, ltvGte: Double? = nil, ltvLt: Double? = nil, ltvLte: Double? = nil, aovGt: Double? = nil, aovGte: Double? = nil, aovLt: Double? = nil, aovLte: Double? = nil, purchaseCountGt: Double? = nil, purchaseCountGte: Double? = nil, purchaseCountLt: Double? = nil, purchaseCountLte: Double? = nil, eventCountGt: Double? = nil, eventCountGte: Double? = nil, eventCountLt: Double? = nil, eventCountLte: Double? = nil, first: Int? = nil, after: String? = nil, before: String? = nil, includeTotalCount: Bool? = nil, order: ListPeopleRequestOrder? = nil, direction: ListPeopleRequestDirection? = nil, requestOptions: RequestOptions? = nil) async throws -> ListPeopleResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/people",
@@ -126,6 +127,7 @@ public final class PeopleClient: Sendable {
                 "first": first.map { .int($0) }, 
                 "after": after.map { .string($0) }, 
                 "before": before.map { .string($0) }, 
+                "include_total_count": includeTotalCount.map { .bool($0) }, 
                 "order": order.map { .string($0.rawValue) }, 
                 "direction": direction.map { .string($0.rawValue) }
             ],
