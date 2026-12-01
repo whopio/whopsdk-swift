@@ -48,6 +48,12 @@ import WhopSDK
                   "dispute_created_at": "dispute_created_at",
                   "failure_message": "failure_message",
                   "financing_installments_count": 1.1,
+                  "financing_max_qualified_amount": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
                   "holds": [
                     {
                       "amount": {
@@ -322,6 +328,12 @@ import WhopSDK
             disputeCreatedAt: Nullable<String>.value("dispute_created_at"),
             failureMessage: Nullable<String>.value("failure_message"),
             financingInstallmentsCount: Nullable<Double>.value(1.1),
+            financingMaxQualifiedAmount: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
             holds: [
                 PaymentHold(
                     amount: Money(
@@ -613,6 +625,12 @@ import WhopSDK
                   "dispute_created_at": "dispute_created_at",
                   "failure_message": "failure_message",
                   "financing_installments_count": 1.1,
+                  "financing_max_qualified_amount": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
                   "holds": [
                     {
                       "amount": {
@@ -932,6 +950,12 @@ import WhopSDK
             disputeCreatedAt: Nullable<String>.value("dispute_created_at"),
             failureMessage: Nullable<String>.value("failure_message"),
             financingInstallmentsCount: Nullable<Double>.value(1.1),
+            financingMaxQualifiedAmount: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
             holds: [
                 PaymentHold(
                     amount: Money(
