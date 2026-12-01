@@ -48,6 +48,8 @@ public struct Payment: Codable, Hashable, Sendable {
     public let holds: [PaymentHold]
     /// Payment ID, prefixed `pay_`.
     public let id: String
+    /// True when the Whop Dispute Insurance Program covers fraud disputes on this payment. False when the account is in the program but this payment is not covered. Null when the account is not in the program, and when you read the payment as its buyer.
+    public let insured: Nullable<Bool>
     /// IP address that Whop captured from the buyer's browser at checkout. Null when the buyer was not present at checkout, for example a subscription renewal or a charge made without the buyer. Also null when you read the payment as its buyer.
     public let ipAddress: Nullable<String>
     /// When the most recent charge attempt ran, or null.
@@ -177,6 +179,7 @@ public struct Payment: Codable, Hashable, Sendable {
         financingMaxQualifiedAmount: Nullable<Money>,
         holds: [PaymentHold],
         id: String,
+        insured: Nullable<Bool>,
         ipAddress: Nullable<String>,
         lastPaymentAttemptAt: Nullable<String>,
         lineItems: [ReceiptLineItem],
@@ -254,6 +257,7 @@ public struct Payment: Codable, Hashable, Sendable {
         self.financingMaxQualifiedAmount = financingMaxQualifiedAmount
         self.holds = holds
         self.id = id
+        self.insured = insured
         self.ipAddress = ipAddress
         self.lastPaymentAttemptAt = lastPaymentAttemptAt
         self.lineItems = lineItems
@@ -334,6 +338,7 @@ public struct Payment: Codable, Hashable, Sendable {
         self.financingMaxQualifiedAmount = try container.decode(Nullable<Money>.self, forKey: .financingMaxQualifiedAmount)
         self.holds = try container.decode([PaymentHold].self, forKey: .holds)
         self.id = try container.decode(String.self, forKey: .id)
+        self.insured = try container.decode(Nullable<Bool>.self, forKey: .insured)
         self.ipAddress = try container.decode(Nullable<String>.self, forKey: .ipAddress)
         self.lastPaymentAttemptAt = try container.decode(Nullable<String>.self, forKey: .lastPaymentAttemptAt)
         self.lineItems = try container.decode([ReceiptLineItem].self, forKey: .lineItems)
@@ -415,6 +420,7 @@ public struct Payment: Codable, Hashable, Sendable {
         try container.encode(self.financingMaxQualifiedAmount, forKey: .financingMaxQualifiedAmount)
         try container.encode(self.holds, forKey: .holds)
         try container.encode(self.id, forKey: .id)
+        try container.encode(self.insured, forKey: .insured)
         try container.encode(self.ipAddress, forKey: .ipAddress)
         try container.encode(self.lastPaymentAttemptAt, forKey: .lastPaymentAttemptAt)
         try container.encode(self.lineItems, forKey: .lineItems)
@@ -494,6 +500,7 @@ public struct Payment: Codable, Hashable, Sendable {
         case financingMaxQualifiedAmount = "financing_max_qualified_amount"
         case holds
         case id
+        case insured
         case ipAddress = "ip_address"
         case lastPaymentAttemptAt = "last_payment_attempt_at"
         case lineItems = "line_items"

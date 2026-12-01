@@ -70,6 +70,7 @@ import WhopSDK
                         }
                       ],
                       "id": "pay_xxxxxxxxxxxxxx",
+                      "insured": true,
                       "ip_address": "ip_address",
                       "last_payment_attempt_at": "last_payment_attempt_at",
                       "line_items": [
@@ -362,6 +363,7 @@ import WhopSDK
                         )
                     ],
                     id: "pay_xxxxxxxxxxxxxx",
+                    insured: Nullable<Bool>.value(true),
                     ipAddress: Nullable<String>.value("ip_address"),
                     lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
                     lineItems: [
@@ -679,6 +681,7 @@ import WhopSDK
                         }
                       ],
                       "id": "id",
+                      "insured": true,
                       "ip_address": "ip_address",
                       "last_payment_attempt_at": "last_payment_attempt_at",
                       "line_items": [
@@ -996,6 +999,7 @@ import WhopSDK
                         }
                       ],
                       "id": "id",
+                      "insured": true,
                       "ip_address": "ip_address",
                       "last_payment_attempt_at": "last_payment_attempt_at",
                       "line_items": [
@@ -1333,6 +1337,7 @@ import WhopSDK
                         )
                     ],
                     id: "id",
+                    insured: Nullable<Bool>.value(true),
                     ipAddress: Nullable<String>.value("ip_address"),
                     lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
                     lineItems: [
@@ -1654,6 +1659,7 @@ import WhopSDK
                         )
                     ],
                     id: "id",
+                    insured: Nullable<Bool>.value(true),
                     ipAddress: Nullable<String>.value("ip_address"),
                     lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
                     lineItems: [
@@ -1983,6 +1989,7 @@ import WhopSDK
                     }
                   ],
                   "id": "pay_xxxxxxxxxxxxxx",
+                  "insured": true,
                   "ip_address": "ip_address",
                   "last_payment_attempt_at": "last_payment_attempt_at",
                   "line_items": [
@@ -2263,6 +2270,7 @@ import WhopSDK
                 )
             ],
             id: "pay_xxxxxxxxxxxxxx",
+            insured: Nullable<Bool>.value(true),
             ipAddress: Nullable<String>.value("ip_address"),
             lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
             lineItems: [
@@ -2558,6 +2566,7 @@ import WhopSDK
                     }
                   ],
                   "id": "id",
+                  "insured": true,
                   "ip_address": "ip_address",
                   "last_payment_attempt_at": "last_payment_attempt_at",
                   "line_items": [
@@ -2883,6 +2892,7 @@ import WhopSDK
                 )
             ],
             id: "id",
+            insured: Nullable<Bool>.value(true),
             ipAddress: Nullable<String>.value("ip_address"),
             lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
             lineItems: [
@@ -3404,6 +3414,7 @@ import WhopSDK
                     }
                   ],
                   "id": "pay_xxxxxxxxxxxxxx",
+                  "insured": true,
                   "ip_address": "ip_address",
                   "last_payment_attempt_at": "last_payment_attempt_at",
                   "line_items": [
@@ -3684,6 +3695,7 @@ import WhopSDK
                 )
             ],
             id: "pay_xxxxxxxxxxxxxx",
+            insured: Nullable<Bool>.value(true),
             ipAddress: Nullable<String>.value("ip_address"),
             lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
             lineItems: [
@@ -3979,6 +3991,7 @@ import WhopSDK
                     }
                   ],
                   "id": "id",
+                  "insured": true,
                   "ip_address": "ip_address",
                   "last_payment_attempt_at": "last_payment_attempt_at",
                   "line_items": [
@@ -4304,6 +4317,7 @@ import WhopSDK
                 )
             ],
             id: "id",
+            insured: Nullable<Bool>.value(true),
             ipAddress: Nullable<String>.value("ip_address"),
             lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
             lineItems: [
@@ -4626,6 +4640,7 @@ import WhopSDK
                     }
                   ],
                   "id": "pay_xxxxxxxxxxxxxx",
+                  "insured": true,
                   "ip_address": "ip_address",
                   "last_payment_attempt_at": "last_payment_attempt_at",
                   "line_items": [
@@ -4906,6 +4921,7 @@ import WhopSDK
                 )
             ],
             id: "pay_xxxxxxxxxxxxxx",
+            insured: Nullable<Bool>.value(true),
             ipAddress: Nullable<String>.value("ip_address"),
             lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
             lineItems: [
@@ -5202,6 +5218,7 @@ import WhopSDK
                     }
                   ],
                   "id": "id",
+                  "insured": true,
                   "ip_address": "ip_address",
                   "last_payment_attempt_at": "last_payment_attempt_at",
                   "line_items": [
@@ -5527,6 +5544,7 @@ import WhopSDK
                 )
             ],
             id: "id",
+            insured: Nullable<Bool>.value(true),
             ipAddress: Nullable<String>.value("ip_address"),
             lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
             lineItems: [
@@ -6268,6 +6286,7 @@ import WhopSDK
                     }
                   ],
                   "id": "pay_xxxxxxxxxxxxxx",
+                  "insured": true,
                   "ip_address": "ip_address",
                   "last_payment_attempt_at": "last_payment_attempt_at",
                   "line_items": [
@@ -6548,6 +6567,7 @@ import WhopSDK
                 )
             ],
             id: "pay_xxxxxxxxxxxxxx",
+            insured: Nullable<Bool>.value(true),
             ipAddress: Nullable<String>.value("ip_address"),
             lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
             lineItems: [
@@ -6844,6 +6864,7 @@ import WhopSDK
                     }
                   ],
                   "id": "id",
+                  "insured": true,
                   "ip_address": "ip_address",
                   "last_payment_attempt_at": "last_payment_attempt_at",
                   "line_items": [
@@ -7169,6 +7190,7 @@ import WhopSDK
                 )
             ],
             id: "id",
+            insured: Nullable<Bool>.value(true),
             ipAddress: Nullable<String>.value("ip_address"),
             lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
             lineItems: [
@@ -7492,6 +7514,7 @@ import WhopSDK
                     }
                   ],
                   "id": "pay_xxxxxxxxxxxxxx",
+                  "insured": true,
                   "ip_address": "ip_address",
                   "last_payment_attempt_at": "last_payment_attempt_at",
                   "line_items": [
@@ -7772,6 +7795,7 @@ import WhopSDK
                 )
             ],
             id: "pay_xxxxxxxxxxxxxx",
+            insured: Nullable<Bool>.value(true),
             ipAddress: Nullable<String>.value("ip_address"),
             lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
             lineItems: [
@@ -8067,6 +8091,7 @@ import WhopSDK
                     }
                   ],
                   "id": "id",
+                  "insured": true,
                   "ip_address": "ip_address",
                   "last_payment_attempt_at": "last_payment_attempt_at",
                   "line_items": [
@@ -8392,6 +8417,7 @@ import WhopSDK
                 )
             ],
             id: "id",
+            insured: Nullable<Bool>.value(true),
             ipAddress: Nullable<String>.value("ip_address"),
             lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
             lineItems: [
@@ -8714,6 +8740,7 @@ import WhopSDK
                     }
                   ],
                   "id": "pay_xxxxxxxxxxxxxx",
+                  "insured": true,
                   "ip_address": "ip_address",
                   "last_payment_attempt_at": "last_payment_attempt_at",
                   "line_items": [
@@ -8994,6 +9021,7 @@ import WhopSDK
                 )
             ],
             id: "pay_xxxxxxxxxxxxxx",
+            insured: Nullable<Bool>.value(true),
             ipAddress: Nullable<String>.value("ip_address"),
             lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
             lineItems: [
@@ -9289,6 +9317,7 @@ import WhopSDK
                     }
                   ],
                   "id": "id",
+                  "insured": true,
                   "ip_address": "ip_address",
                   "last_payment_attempt_at": "last_payment_attempt_at",
                   "line_items": [
@@ -9614,6 +9643,7 @@ import WhopSDK
                 )
             ],
             id: "id",
+            insured: Nullable<Bool>.value(true),
             ipAddress: Nullable<String>.value("ip_address"),
             lastPaymentAttemptAt: Nullable<String>.value("last_payment_attempt_at"),
             lineItems: [
