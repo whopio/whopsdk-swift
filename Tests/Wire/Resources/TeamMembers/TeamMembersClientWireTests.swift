@@ -42,6 +42,7 @@ import WhopSDK
                         {
                           "id": "ausr_xxxxxxxxxxxxxx",
                           "legal_name": null,
+                          "team_name": null,
                           "user": {
                             "badges": [
                               {
@@ -60,6 +61,7 @@ import WhopSDK
                       "reports_to_id": "ausr_xxxxxxxxxxxxxx",
                       "role": "owner",
                       "status": "joined",
+                      "team_name": "team_name",
                       "updated_at": "2026-01-01T12:00:00.000Z",
                       "user": {
                         "badges": [
@@ -125,6 +127,7 @@ import WhopSDK
                         TeamMemberManager(
                             id: "ausr_xxxxxxxxxxxxxx",
                             legalName: .null,
+                            teamName: .null,
                             user: UserSummary(
                                 badges: [
                                     UserBadge(
@@ -143,6 +146,7 @@ import WhopSDK
                     reportsToId: Nullable<String>.value("ausr_xxxxxxxxxxxxxx"),
                     role: TeamMemberRole.owner,
                     status: TeamMemberStatus.joined,
+                    teamName: Nullable<String>.value("team_name"),
                     updatedAt: "2026-01-01T12:00:00.000Z",
                     user: Nullable<UserSummary>.value(UserSummary(
                         badges: [
@@ -205,6 +209,7 @@ import WhopSDK
                         {
                           "id": "id",
                           "legal_name": "legal_name",
+                          "team_name": "team_name",
                           "user": {
                             "badges": [
                               {
@@ -225,6 +230,7 @@ import WhopSDK
                         {
                           "id": "id",
                           "legal_name": "legal_name",
+                          "team_name": "team_name",
                           "user": {
                             "badges": [
                               {
@@ -246,6 +252,7 @@ import WhopSDK
                       "reports_to_id": "reports_to_id",
                       "role": "owner",
                       "status": "joined",
+                      "team_name": "team_name",
                       "updated_at": "updated_at",
                       "user": {
                         "badges": [
@@ -292,6 +299,7 @@ import WhopSDK
                         {
                           "id": "id",
                           "legal_name": "legal_name",
+                          "team_name": "team_name",
                           "user": {
                             "badges": [
                               {
@@ -312,6 +320,7 @@ import WhopSDK
                         {
                           "id": "id",
                           "legal_name": "legal_name",
+                          "team_name": "team_name",
                           "user": {
                             "badges": [
                               {
@@ -333,6 +342,7 @@ import WhopSDK
                       "reports_to_id": "reports_to_id",
                       "role": "owner",
                       "status": "joined",
+                      "team_name": "team_name",
                       "updated_at": "updated_at",
                       "user": {
                         "badges": [
@@ -397,6 +407,7 @@ import WhopSDK
                         TeamMemberManager(
                             id: "id",
                             legalName: Nullable<String>.value("legal_name"),
+                            teamName: Nullable<String>.value("team_name"),
                             user: UserSummary(
                                 badges: [
                                     UserBadge(
@@ -417,6 +428,7 @@ import WhopSDK
                         TeamMemberManager(
                             id: "id",
                             legalName: Nullable<String>.value("legal_name"),
+                            teamName: Nullable<String>.value("team_name"),
                             user: UserSummary(
                                 badges: [
                                     UserBadge(
@@ -438,6 +450,7 @@ import WhopSDK
                     reportsToId: Nullable<String>.value("reports_to_id"),
                     role: TeamMemberRole.owner,
                     status: TeamMemberStatus.joined,
+                    teamName: Nullable<String>.value("team_name"),
                     updatedAt: "updated_at",
                     user: Nullable<UserSummary>.value(UserSummary(
                         badges: [
@@ -484,6 +497,7 @@ import WhopSDK
                         TeamMemberManager(
                             id: "id",
                             legalName: Nullable<String>.value("legal_name"),
+                            teamName: Nullable<String>.value("team_name"),
                             user: UserSummary(
                                 badges: [
                                     UserBadge(
@@ -504,6 +518,7 @@ import WhopSDK
                         TeamMemberManager(
                             id: "id",
                             legalName: Nullable<String>.value("legal_name"),
+                            teamName: Nullable<String>.value("team_name"),
                             user: UserSummary(
                                 badges: [
                                     UserBadge(
@@ -525,6 +540,7 @@ import WhopSDK
                     reportsToId: Nullable<String>.value("reports_to_id"),
                     role: TeamMemberRole.owner,
                     status: TeamMemberStatus.joined,
+                    teamName: Nullable<String>.value("team_name"),
                     updatedAt: "updated_at",
                     user: Nullable<UserSummary>.value(UserSummary(
                         badges: [
@@ -592,6 +608,7 @@ import WhopSDK
                     {
                       "id": "ausr_xxxxxxxxxxxxxx",
                       "legal_name": "legal_name",
+                      "team_name": "team_name",
                       "user": {
                         "badges": [
                           {
@@ -610,6 +627,7 @@ import WhopSDK
                   "reports_to_id": "ausr_xxxxxxxxxxxxxx",
                   "role": "owner",
                   "status": "joined",
+                  "team_name": "team_name",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user": {
                     "badges": [
@@ -665,6 +683,7 @@ import WhopSDK
                 TeamMemberManager(
                     id: "ausr_xxxxxxxxxxxxxx",
                     legalName: Nullable<String>.value("legal_name"),
+                    teamName: Nullable<String>.value("team_name"),
                     user: UserSummary(
                         badges: [
                             UserBadge(
@@ -683,6 +702,7 @@ import WhopSDK
             reportsToId: Nullable<String>.value("ausr_xxxxxxxxxxxxxx"),
             role: TeamMemberRole.owner,
             status: TeamMemberStatus.joined,
+            teamName: Nullable<String>.value("team_name"),
             updatedAt: "2026-01-01T12:00:00.000Z",
             user: Nullable<UserSummary>.value(UserSummary(
                 badges: [
@@ -742,6 +762,7 @@ import WhopSDK
                     {
                       "id": "id",
                       "legal_name": "legal_name",
+                      "team_name": "team_name",
                       "user": {
                         "badges": [
                           {
@@ -762,6 +783,7 @@ import WhopSDK
                     {
                       "id": "id",
                       "legal_name": "legal_name",
+                      "team_name": "team_name",
                       "user": {
                         "badges": [
                           {
@@ -783,6 +805,7 @@ import WhopSDK
                   "reports_to_id": "reports_to_id",
                   "role": "owner",
                   "status": "joined",
+                  "team_name": "team_name",
                   "updated_at": "updated_at",
                   "user": {
                     "badges": [
@@ -837,6 +860,7 @@ import WhopSDK
                 TeamMemberManager(
                     id: "id",
                     legalName: Nullable<String>.value("legal_name"),
+                    teamName: Nullable<String>.value("team_name"),
                     user: UserSummary(
                         badges: [
                             UserBadge(
@@ -857,6 +881,7 @@ import WhopSDK
                 TeamMemberManager(
                     id: "id",
                     legalName: Nullable<String>.value("legal_name"),
+                    teamName: Nullable<String>.value("team_name"),
                     user: UserSummary(
                         badges: [
                             UserBadge(
@@ -878,6 +903,7 @@ import WhopSDK
             reportsToId: Nullable<String>.value("reports_to_id"),
             role: TeamMemberRole.owner,
             status: TeamMemberStatus.joined,
+            teamName: Nullable<String>.value("team_name"),
             updatedAt: "updated_at",
             user: Nullable<UserSummary>.value(UserSummary(
                 badges: [
@@ -943,6 +969,7 @@ import WhopSDK
                     {
                       "id": "ausr_xxxxxxxxxxxxxx",
                       "legal_name": "legal_name",
+                      "team_name": "team_name",
                       "user": {
                         "badges": [
                           {
@@ -961,6 +988,7 @@ import WhopSDK
                   "reports_to_id": "ausr_xxxxxxxxxxxxxx",
                   "role": "owner",
                   "status": "joined",
+                  "team_name": "team_name",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user": {
                     "badges": [
@@ -1016,6 +1044,7 @@ import WhopSDK
                 TeamMemberManager(
                     id: "ausr_xxxxxxxxxxxxxx",
                     legalName: Nullable<String>.value("legal_name"),
+                    teamName: Nullable<String>.value("team_name"),
                     user: UserSummary(
                         badges: [
                             UserBadge(
@@ -1034,6 +1063,7 @@ import WhopSDK
             reportsToId: Nullable<String>.value("ausr_xxxxxxxxxxxxxx"),
             role: TeamMemberRole.owner,
             status: TeamMemberStatus.joined,
+            teamName: Nullable<String>.value("team_name"),
             updatedAt: "2026-01-01T12:00:00.000Z",
             user: Nullable<UserSummary>.value(UserSummary(
                 badges: [
@@ -1089,6 +1119,7 @@ import WhopSDK
                     {
                       "id": "id",
                       "legal_name": "legal_name",
+                      "team_name": "team_name",
                       "user": {
                         "badges": [
                           {
@@ -1109,6 +1140,7 @@ import WhopSDK
                     {
                       "id": "id",
                       "legal_name": "legal_name",
+                      "team_name": "team_name",
                       "user": {
                         "badges": [
                           {
@@ -1130,6 +1162,7 @@ import WhopSDK
                   "reports_to_id": "reports_to_id",
                   "role": "owner",
                   "status": "joined",
+                  "team_name": "team_name",
                   "updated_at": "updated_at",
                   "user": {
                     "badges": [
@@ -1184,6 +1217,7 @@ import WhopSDK
                 TeamMemberManager(
                     id: "id",
                     legalName: Nullable<String>.value("legal_name"),
+                    teamName: Nullable<String>.value("team_name"),
                     user: UserSummary(
                         badges: [
                             UserBadge(
@@ -1204,6 +1238,7 @@ import WhopSDK
                 TeamMemberManager(
                     id: "id",
                     legalName: Nullable<String>.value("legal_name"),
+                    teamName: Nullable<String>.value("team_name"),
                     user: UserSummary(
                         badges: [
                             UserBadge(
@@ -1225,6 +1260,7 @@ import WhopSDK
             reportsToId: Nullable<String>.value("reports_to_id"),
             role: TeamMemberRole.owner,
             status: TeamMemberStatus.joined,
+            teamName: Nullable<String>.value("team_name"),
             updatedAt: "updated_at",
             user: Nullable<UserSummary>.value(UserSummary(
                 badges: [
@@ -1339,6 +1375,7 @@ import WhopSDK
                     {
                       "id": "ausr_xxxxxxxxxxxxxx",
                       "legal_name": "legal_name",
+                      "team_name": "team_name",
                       "user": {
                         "badges": [
                           {
@@ -1357,6 +1394,7 @@ import WhopSDK
                   "reports_to_id": "ausr_xxxxxxxxxxxxxx",
                   "role": "owner",
                   "status": "joined",
+                  "team_name": "team_name",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user": {
                     "badges": [
@@ -1412,6 +1450,7 @@ import WhopSDK
                 TeamMemberManager(
                     id: "ausr_xxxxxxxxxxxxxx",
                     legalName: Nullable<String>.value("legal_name"),
+                    teamName: Nullable<String>.value("team_name"),
                     user: UserSummary(
                         badges: [
                             UserBadge(
@@ -1430,6 +1469,7 @@ import WhopSDK
             reportsToId: Nullable<String>.value("ausr_xxxxxxxxxxxxxx"),
             role: TeamMemberRole.owner,
             status: TeamMemberStatus.joined,
+            teamName: Nullable<String>.value("team_name"),
             updatedAt: "2026-01-01T12:00:00.000Z",
             user: Nullable<UserSummary>.value(UserSummary(
                 badges: [
@@ -1486,6 +1526,7 @@ import WhopSDK
                     {
                       "id": "id",
                       "legal_name": "legal_name",
+                      "team_name": "team_name",
                       "user": {
                         "badges": [
                           {
@@ -1506,6 +1547,7 @@ import WhopSDK
                     {
                       "id": "id",
                       "legal_name": "legal_name",
+                      "team_name": "team_name",
                       "user": {
                         "badges": [
                           {
@@ -1527,6 +1569,7 @@ import WhopSDK
                   "reports_to_id": "reports_to_id",
                   "role": "owner",
                   "status": "joined",
+                  "team_name": "team_name",
                   "updated_at": "updated_at",
                   "user": {
                     "badges": [
@@ -1581,6 +1624,7 @@ import WhopSDK
                 TeamMemberManager(
                     id: "id",
                     legalName: Nullable<String>.value("legal_name"),
+                    teamName: Nullable<String>.value("team_name"),
                     user: UserSummary(
                         badges: [
                             UserBadge(
@@ -1601,6 +1645,7 @@ import WhopSDK
                 TeamMemberManager(
                     id: "id",
                     legalName: Nullable<String>.value("legal_name"),
+                    teamName: Nullable<String>.value("team_name"),
                     user: UserSummary(
                         badges: [
                             UserBadge(
@@ -1622,6 +1667,7 @@ import WhopSDK
             reportsToId: Nullable<String>.value("reports_to_id"),
             role: TeamMemberRole.owner,
             status: TeamMemberStatus.joined,
+            teamName: Nullable<String>.value("team_name"),
             updatedAt: "updated_at",
             user: Nullable<UserSummary>.value(UserSummary(
                 badges: [

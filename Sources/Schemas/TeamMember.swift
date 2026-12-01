@@ -26,6 +26,8 @@ public struct TeamMember: Codable, Hashable, Sendable {
     public let role: TeamMemberRole
     /// `joined` for accepted members, `pending` while the invite is pending.
     public let status: TeamMemberStatus
+    /// The name of the team this member leads, up to 64 characters. `null` when the team has no name, and for invites.
+    public let teamName: Nullable<String>
     /// When the membership was last updated, as an ISO 8601 timestamp.
     public let updatedAt: String
     /// The user behind this team membership. `null` for an invite sent to an email with no Whop account yet.
@@ -47,6 +49,7 @@ public struct TeamMember: Codable, Hashable, Sendable {
         reportsToId: Nullable<String>,
         role: TeamMemberRole,
         status: TeamMemberStatus,
+        teamName: Nullable<String>,
         updatedAt: String,
         user: Nullable<UserSummary>,
         additionalProperties: [String: JSONValue] = .init()
@@ -64,6 +67,7 @@ public struct TeamMember: Codable, Hashable, Sendable {
         self.reportsToId = reportsToId
         self.role = role
         self.status = status
+        self.teamName = teamName
         self.updatedAt = updatedAt
         self.user = user
         self.additionalProperties = additionalProperties
@@ -84,6 +88,7 @@ public struct TeamMember: Codable, Hashable, Sendable {
         self.reportsToId = try container.decode(Nullable<String>.self, forKey: .reportsToId)
         self.role = try container.decode(TeamMemberRole.self, forKey: .role)
         self.status = try container.decode(TeamMemberStatus.self, forKey: .status)
+        self.teamName = try container.decode(Nullable<String>.self, forKey: .teamName)
         self.updatedAt = try container.decode(String.self, forKey: .updatedAt)
         self.user = try container.decode(Nullable<UserSummary>.self, forKey: .user)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -105,6 +110,7 @@ public struct TeamMember: Codable, Hashable, Sendable {
         try container.encode(self.reportsToId, forKey: .reportsToId)
         try container.encode(self.role, forKey: .role)
         try container.encode(self.status, forKey: .status)
+        try container.encode(self.teamName, forKey: .teamName)
         try container.encode(self.updatedAt, forKey: .updatedAt)
         try container.encode(self.user, forKey: .user)
     }
@@ -124,6 +130,7 @@ public struct TeamMember: Codable, Hashable, Sendable {
         case reportsToId = "reports_to_id"
         case role
         case status
+        case teamName = "team_name"
         case updatedAt = "updated_at"
         case user
     }
