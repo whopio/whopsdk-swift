@@ -79,7 +79,7 @@ import WhopSDK
                           "options": [
                             "sole_proprietorship"
                           ],
-                          "quote": {
+                          "prescreen": {
                             "approval_likelihood": "low",
                             "description": "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director."
                           },
@@ -220,8 +220,8 @@ import WhopSDK
                             options: Optional([
                                 "sole_proprietorship"
                             ]),
-                            quote: Optional(ListVerificationsResponseDataItemRequestedInformationItemQuote(
-                                approvalLikelihood: ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood.low,
+                            prescreen: Optional(ListVerificationsResponseDataItemRequestedInformationItemPrescreen(
+                                approvalLikelihood: ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood.low,
                                 description: "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director."
                             )),
                             requirement: "bank_statement",
@@ -412,7 +412,7 @@ import WhopSDK
                             "options",
                             "options"
                           ],
-                          "quote": {
+                          "prescreen": {
                             "approval_likelihood": "low",
                             "description": "description"
                           },
@@ -501,7 +501,7 @@ import WhopSDK
                             "options",
                             "options"
                           ],
-                          "quote": {
+                          "prescreen": {
                             "approval_likelihood": "low",
                             "description": "description"
                           },
@@ -704,7 +704,7 @@ import WhopSDK
                             "options",
                             "options"
                           ],
-                          "quote": {
+                          "prescreen": {
                             "approval_likelihood": "low",
                             "description": "description"
                           },
@@ -793,7 +793,7 @@ import WhopSDK
                             "options",
                             "options"
                           ],
-                          "quote": {
+                          "prescreen": {
                             "approval_likelihood": "low",
                             "description": "description"
                           },
@@ -1014,8 +1014,8 @@ import WhopSDK
                                 "options",
                                 "options"
                             ]),
-                            quote: Optional(ListVerificationsResponseDataItemRequestedInformationItemQuote(
-                                approvalLikelihood: ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood.low,
+                            prescreen: Optional(ListVerificationsResponseDataItemRequestedInformationItemPrescreen(
+                                approvalLikelihood: ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood.low,
                                 description: "description"
                             )),
                             requirement: "requirement",
@@ -1103,8 +1103,8 @@ import WhopSDK
                                 "options",
                                 "options"
                             ]),
-                            quote: Optional(ListVerificationsResponseDataItemRequestedInformationItemQuote(
-                                approvalLikelihood: ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood.low,
+                            prescreen: Optional(ListVerificationsResponseDataItemRequestedInformationItemPrescreen(
+                                approvalLikelihood: ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood.low,
                                 description: "description"
                             )),
                             requirement: "requirement",
@@ -1306,8 +1306,8 @@ import WhopSDK
                                 "options",
                                 "options"
                             ]),
-                            quote: Optional(ListVerificationsResponseDataItemRequestedInformationItemQuote(
-                                approvalLikelihood: ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood.low,
+                            prescreen: Optional(ListVerificationsResponseDataItemRequestedInformationItemPrescreen(
+                                approvalLikelihood: ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood.low,
                                 description: "description"
                             )),
                             requirement: "requirement",
@@ -1395,8 +1395,8 @@ import WhopSDK
                                 "options",
                                 "options"
                             ]),
-                            quote: Optional(ListVerificationsResponseDataItemRequestedInformationItemQuote(
-                                approvalLikelihood: ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood.low,
+                            prescreen: Optional(ListVerificationsResponseDataItemRequestedInformationItemPrescreen(
+                                approvalLikelihood: ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood.low,
                                 description: "description"
                             )),
                             requirement: "requirement",
@@ -1571,7 +1571,7 @@ import WhopSDK
                       "options": [
                         "sole_proprietorship"
                       ],
-                      "quote": {
+                      "prescreen": {
                         "approval_likelihood": "low",
                         "description": "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director."
                       },
@@ -1716,8 +1716,8 @@ import WhopSDK
                     options: Optional([
                         "sole_proprietorship"
                     ]),
-                    quote: Optional(CreateVerificationsResponseRequestedInformationItemQuote(
-                        approvalLikelihood: CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood.low,
+                    prescreen: Optional(CreateVerificationsResponseRequestedInformationItemPrescreen(
+                        approvalLikelihood: CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood.low,
                         description: "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director."
                     )),
                     requirement: "bank_statement",
@@ -1913,7 +1913,7 @@ import WhopSDK
                         "options",
                         "options"
                       ],
-                      "quote": {
+                      "prescreen": {
                         "approval_likelihood": "low",
                         "description": "description"
                       },
@@ -2010,7 +2010,7 @@ import WhopSDK
                         "options",
                         "options"
                       ],
-                      "quote": {
+                      "prescreen": {
                         "approval_likelihood": "low",
                         "description": "description"
                       },
@@ -2229,8 +2229,8 @@ import WhopSDK
                         "options",
                         "options"
                     ]),
-                    quote: Optional(CreateVerificationsResponseRequestedInformationItemQuote(
-                        approvalLikelihood: CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood.low,
+                    prescreen: Optional(CreateVerificationsResponseRequestedInformationItemPrescreen(
+                        approvalLikelihood: CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood.low,
                         description: "description"
                     )),
                     requirement: "requirement",
@@ -2330,8 +2330,8 @@ import WhopSDK
                         "options",
                         "options"
                     ]),
-                    quote: Optional(CreateVerificationsResponseRequestedInformationItemQuote(
-                        approvalLikelihood: CreateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood.low,
+                    prescreen: Optional(CreateVerificationsResponseRequestedInformationItemPrescreen(
+                        approvalLikelihood: CreateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood.low,
                         description: "description"
                     )),
                     requirement: "requirement",
@@ -2517,7 +2517,7 @@ import WhopSDK
                       "options": [
                         "sole_proprietorship"
                       ],
-                      "quote": {
+                      "prescreen": {
                         "approval_likelihood": "low",
                         "description": "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director."
                       },
@@ -2662,8 +2662,8 @@ import WhopSDK
                     options: Optional([
                         "sole_proprietorship"
                     ]),
-                    quote: Optional(RetrieveVerificationsResponseRequestedInformationItemQuote(
-                        approvalLikelihood: RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood.low,
+                    prescreen: Optional(RetrieveVerificationsResponseRequestedInformationItemPrescreen(
+                        approvalLikelihood: RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood.low,
                         description: "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director."
                     )),
                     requirement: "bank_statement",
@@ -2855,7 +2855,7 @@ import WhopSDK
                         "options",
                         "options"
                       ],
-                      "quote": {
+                      "prescreen": {
                         "approval_likelihood": "low",
                         "description": "description"
                       },
@@ -2952,7 +2952,7 @@ import WhopSDK
                         "options",
                         "options"
                       ],
-                      "quote": {
+                      "prescreen": {
                         "approval_likelihood": "low",
                         "description": "description"
                       },
@@ -3171,8 +3171,8 @@ import WhopSDK
                         "options",
                         "options"
                     ]),
-                    quote: Optional(RetrieveVerificationsResponseRequestedInformationItemQuote(
-                        approvalLikelihood: RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood.low,
+                    prescreen: Optional(RetrieveVerificationsResponseRequestedInformationItemPrescreen(
+                        approvalLikelihood: RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood.low,
                         description: "description"
                     )),
                     requirement: "requirement",
@@ -3272,8 +3272,8 @@ import WhopSDK
                         "options",
                         "options"
                     ]),
-                    quote: Optional(RetrieveVerificationsResponseRequestedInformationItemQuote(
-                        approvalLikelihood: RetrieveVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood.low,
+                    prescreen: Optional(RetrieveVerificationsResponseRequestedInformationItemPrescreen(
+                        approvalLikelihood: RetrieveVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood.low,
                         description: "description"
                     )),
                     requirement: "requirement",
@@ -3455,7 +3455,7 @@ import WhopSDK
                       "options": [
                         "sole_proprietorship"
                       ],
-                      "quote": {
+                      "prescreen": {
                         "approval_likelihood": "low",
                         "description": "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director."
                       },
@@ -3600,8 +3600,8 @@ import WhopSDK
                     options: Optional([
                         "sole_proprietorship"
                     ]),
-                    quote: Optional(UpdateVerificationsResponseRequestedInformationItemQuote(
-                        approvalLikelihood: UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood.low,
+                    prescreen: Optional(UpdateVerificationsResponseRequestedInformationItemPrescreen(
+                        approvalLikelihood: UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood.low,
                         description: "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director."
                     )),
                     requirement: "bank_statement",
@@ -3798,7 +3798,7 @@ import WhopSDK
                         "options",
                         "options"
                       ],
-                      "quote": {
+                      "prescreen": {
                         "approval_likelihood": "low",
                         "description": "description"
                       },
@@ -3895,7 +3895,7 @@ import WhopSDK
                         "options",
                         "options"
                       ],
-                      "quote": {
+                      "prescreen": {
                         "approval_likelihood": "low",
                         "description": "description"
                       },
@@ -4114,8 +4114,8 @@ import WhopSDK
                         "options",
                         "options"
                     ]),
-                    quote: Optional(UpdateVerificationsResponseRequestedInformationItemQuote(
-                        approvalLikelihood: UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood.low,
+                    prescreen: Optional(UpdateVerificationsResponseRequestedInformationItemPrescreen(
+                        approvalLikelihood: UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood.low,
                         description: "description"
                     )),
                     requirement: "requirement",
@@ -4215,8 +4215,8 @@ import WhopSDK
                         "options",
                         "options"
                     ]),
-                    quote: Optional(UpdateVerificationsResponseRequestedInformationItemQuote(
-                        approvalLikelihood: UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood.low,
+                    prescreen: Optional(UpdateVerificationsResponseRequestedInformationItemPrescreen(
+                        approvalLikelihood: UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood.low,
                         description: "description"
                     )),
                     requirement: "requirement",

@@ -1,16 +1,16 @@
 import Foundation
 
-/// How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `quote` set to `true`.
-public struct ListVerificationsResponseDataItemRequestedInformationItemQuote: Codable, Hashable, Sendable {
+/// How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`.
+public struct ListVerificationsResponseDataItemRequestedInformationItemPrescreen: Codable, Hashable, Sendable {
     /// How likely review is to accept the answer. `low` means review will probably refuse it.
-    public let approvalLikelihood: ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood
+    public let approvalLikelihood: ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood
     /// Why the answer got this likelihood, and what to change before you submit it.
     public let description: String
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
     public init(
-        approvalLikelihood: ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood,
+        approvalLikelihood: ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood,
         description: String,
         additionalProperties: [String: JSONValue] = .init()
     ) {
@@ -21,7 +21,7 @@ public struct ListVerificationsResponseDataItemRequestedInformationItemQuote: Co
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.approvalLikelihood = try container.decode(ListVerificationsResponseDataItemRequestedInformationItemQuoteApprovalLikelihood.self, forKey: .approvalLikelihood)
+        self.approvalLikelihood = try container.decode(ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood.self, forKey: .approvalLikelihood)
         self.description = try container.decode(String.self, forKey: .description)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }

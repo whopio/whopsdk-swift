@@ -21,8 +21,8 @@ public struct ListVerificationsResponseDataItemRequestedInformationItem: Codable
     public let optional: Bool?
     /// The values `value` may take on a `select` item. On an `id_document` item these are the ID types accepted, and the chosen one decides which `documents` slots to send. Absent when the item has no choice to make.
     public let options: [String]?
-    /// How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `quote` set to `true`.
-    public let quote: ListVerificationsResponseDataItemRequestedInformationItemQuote?
+    /// How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`.
+    public let prescreen: ListVerificationsResponseDataItemRequestedInformationItemPrescreen?
     /// What is needed: a document name such as `bank_statement`, or a field key such as `ssn` or `identity_document`. Handle unrecognized values by `type`.
     public let requirement: String
     /// Optional native input format for a text response.
@@ -53,7 +53,7 @@ public struct ListVerificationsResponseDataItemRequestedInformationItem: Codable
         label: String,
         optional: Bool? = nil,
         options: [String]? = nil,
-        quote: ListVerificationsResponseDataItemRequestedInformationItemQuote? = nil,
+        prescreen: ListVerificationsResponseDataItemRequestedInformationItemPrescreen? = nil,
         requirement: String,
         responseType: ListVerificationsResponseDataItemRequestedInformationItemResponseType? = nil,
         selectionMode: ListVerificationsResponseDataItemRequestedInformationItemSelectionMode? = nil,
@@ -74,7 +74,7 @@ public struct ListVerificationsResponseDataItemRequestedInformationItem: Codable
         self.label = label
         self.optional = optional
         self.options = options
-        self.quote = quote
+        self.prescreen = prescreen
         self.requirement = requirement
         self.responseType = responseType
         self.selectionMode = selectionMode
@@ -98,7 +98,7 @@ public struct ListVerificationsResponseDataItemRequestedInformationItem: Codable
         self.label = try container.decode(String.self, forKey: .label)
         self.optional = try container.decodeIfPresent(Bool.self, forKey: .optional)
         self.options = try container.decodeIfPresent([String].self, forKey: .options)
-        self.quote = try container.decodeIfPresent(ListVerificationsResponseDataItemRequestedInformationItemQuote.self, forKey: .quote)
+        self.prescreen = try container.decodeIfPresent(ListVerificationsResponseDataItemRequestedInformationItemPrescreen.self, forKey: .prescreen)
         self.requirement = try container.decode(String.self, forKey: .requirement)
         self.responseType = try container.decodeIfPresent(ListVerificationsResponseDataItemRequestedInformationItemResponseType.self, forKey: .responseType)
         self.selectionMode = try container.decodeIfPresent(ListVerificationsResponseDataItemRequestedInformationItemSelectionMode.self, forKey: .selectionMode)
@@ -123,7 +123,7 @@ public struct ListVerificationsResponseDataItemRequestedInformationItem: Codable
         try container.encode(self.label, forKey: .label)
         try container.encodeIfPresent(self.optional, forKey: .optional)
         try container.encodeIfPresent(self.options, forKey: .options)
-        try container.encodeIfPresent(self.quote, forKey: .quote)
+        try container.encodeIfPresent(self.prescreen, forKey: .prescreen)
         try container.encode(self.requirement, forKey: .requirement)
         try container.encodeIfPresent(self.responseType, forKey: .responseType)
         try container.encodeIfPresent(self.selectionMode, forKey: .selectionMode)
@@ -146,7 +146,7 @@ public struct ListVerificationsResponseDataItemRequestedInformationItem: Codable
         case label
         case optional
         case options
-        case quote
+        case prescreen
         case requirement
         case responseType = "response_type"
         case selectionMode = "selection_mode"
