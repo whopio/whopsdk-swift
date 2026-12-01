@@ -44,6 +44,26 @@ import WhopSDK
                       "profit_and_loss_section": "revenue"
                     }
                   ],
+                  "savings": {
+                    "closing_share_price": "1.012456",
+                    "closing_shares": "595059.289957",
+                    "opening_share_price": "1.006773",
+                    "opening_shares": "447636.747365",
+                    "shares_swapped_in": "840474.554687",
+                    "shares_swapped_out": "693052.012095",
+                    "value_swapped_in": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "value_swapped_out": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    }
+                  },
                   "total": 23750.55
                 }
                 """#.utf8
@@ -90,6 +110,26 @@ import WhopSDK
                     profitAndLossSection: Optional(Nullable<RetrieveFinancialReportsResponseRowsItemProfitAndLossSection>.value(RetrieveFinancialReportsResponseRowsItemProfitAndLossSection.revenue))
                 )
             ],
+            savings: Optional(RetrieveFinancialReportsResponseSavings(
+                closingSharePrice: Nullable<String>.value("1.012456"),
+                closingShares: "595059.289957",
+                openingSharePrice: Nullable<String>.value("1.006773"),
+                openingShares: "447636.747365",
+                sharesSwappedIn: "840474.554687",
+                sharesSwappedOut: "693052.012095",
+                valueSwappedIn: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                valueSwappedOut: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )
+            )),
             total: 23750.55
         )
         let response = try await client.financialReports.retrieve(
@@ -165,6 +205,26 @@ import WhopSDK
                       "profit_and_loss_section": "revenue"
                     }
                   ],
+                  "savings": {
+                    "closing_share_price": "closing_share_price",
+                    "closing_shares": "closing_shares",
+                    "opening_share_price": "opening_share_price",
+                    "opening_shares": "opening_shares",
+                    "shares_swapped_in": "shares_swapped_in",
+                    "shares_swapped_out": "shares_swapped_out",
+                    "value_swapped_in": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "value_swapped_out": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    }
+                  },
                   "total": 1.1
                 }
                 """#.utf8
@@ -235,6 +295,26 @@ import WhopSDK
                     profitAndLossSection: Optional(Nullable<RetrieveFinancialReportsResponseRowsItemProfitAndLossSection>.value(RetrieveFinancialReportsResponseRowsItemProfitAndLossSection.revenue))
                 )
             ],
+            savings: Optional(RetrieveFinancialReportsResponseSavings(
+                closingSharePrice: Nullable<String>.value("closing_share_price"),
+                closingShares: "closing_shares",
+                openingSharePrice: Nullable<String>.value("opening_share_price"),
+                openingShares: "opening_shares",
+                sharesSwappedIn: "shares_swapped_in",
+                sharesSwappedOut: "shares_swapped_out",
+                valueSwappedIn: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                valueSwappedOut: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )
+            )),
             total: 1.1
         )
         let response = try await client.financialReports.retrieve(

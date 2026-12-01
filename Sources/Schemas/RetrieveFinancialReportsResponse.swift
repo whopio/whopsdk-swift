@@ -11,6 +11,8 @@ public struct RetrieveFinancialReportsResponse: Codable, Hashable, Sendable {
     /// The report that was generated, echoing the requested `report_type`.
     public let reportType: RetrieveFinancialReportsResponseReportType
     public let rows: [RetrieveFinancialReportsResponseRowsItem]
+    /// Savings shares and share prices behind the `savings_revaluation` rows. Present on USD `balance_activity` reports for one account when the account held or swapped savings shares in the period. Absent when the request filters by `line_types` or `direction`. To rebuild the `savings_revaluation` total, start with the closing shares times the closing price. Subtract the opening shares times the opening price and the `value_swapped_in` amount, then add the `value_swapped_out` amount.
+    public let savings: RetrieveFinancialReportsResponseSavings?
     public let total: Double
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
@@ -23,6 +25,7 @@ public struct RetrieveFinancialReportsResponse: Codable, Hashable, Sendable {
         paymentFeeBreakdown: [RetrieveFinancialReportsResponsePaymentFeeBreakdownItem]? = nil,
         reportType: RetrieveFinancialReportsResponseReportType,
         rows: [RetrieveFinancialReportsResponseRowsItem],
+        savings: RetrieveFinancialReportsResponseSavings? = nil,
         total: Double,
         additionalProperties: [String: JSONValue] = .init()
     ) {
@@ -33,6 +36,7 @@ public struct RetrieveFinancialReportsResponse: Codable, Hashable, Sendable {
         self.paymentFeeBreakdown = paymentFeeBreakdown
         self.reportType = reportType
         self.rows = rows
+        self.savings = savings
         self.total = total
         self.additionalProperties = additionalProperties
     }
@@ -46,6 +50,7 @@ public struct RetrieveFinancialReportsResponse: Codable, Hashable, Sendable {
         self.paymentFeeBreakdown = try container.decodeIfPresent([RetrieveFinancialReportsResponsePaymentFeeBreakdownItem].self, forKey: .paymentFeeBreakdown)
         self.reportType = try container.decode(RetrieveFinancialReportsResponseReportType.self, forKey: .reportType)
         self.rows = try container.decode([RetrieveFinancialReportsResponseRowsItem].self, forKey: .rows)
+        self.savings = try container.decodeIfPresent(RetrieveFinancialReportsResponseSavings.self, forKey: .savings)
         self.total = try container.decode(Double.self, forKey: .total)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
@@ -60,6 +65,7 @@ public struct RetrieveFinancialReportsResponse: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.paymentFeeBreakdown, forKey: .paymentFeeBreakdown)
         try container.encode(self.reportType, forKey: .reportType)
         try container.encode(self.rows, forKey: .rows)
+        try container.encodeIfPresent(self.savings, forKey: .savings)
         try container.encode(self.total, forKey: .total)
     }
 
@@ -72,6 +78,7 @@ public struct RetrieveFinancialReportsResponse: Codable, Hashable, Sendable {
         case paymentFeeBreakdown = "payment_fee_breakdown"
         case reportType = "report_type"
         case rows
+        case savings
         case total
     }
 }
