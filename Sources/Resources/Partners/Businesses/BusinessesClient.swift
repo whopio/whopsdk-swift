@@ -110,6 +110,35 @@ public final class BusinessesClient: Sendable {
         )
     }
 
+    /// Ends the authenticated partner's attribution on a referred business. The partner business stays readable with `status` `removed`. The partner earns no commission on activity after the removal. Whop cancels commissions that have not settled. When the partner is first tier, the call also removes the second-tier partner business for the same account. The call also removes the fees the partner set for the account. When the partner business came from a lead offer, the call also deletes that offer. The call fails while the partner business has an active commission advance. The call also fails while those fees apply to sales that have not settled.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import WhopSDK
+    ///
+    /// private func main() async throws {
+    ///     let client = Whop(
+    ///         baseURL: "https://api.whop.com/api/v1",
+    ///         token: "<token>"
+    ///     )
+    ///
+    ///     _ = try await client.partners.businesses.delete(id: "id")
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter id: The partner business ID (a coma_ identifier).
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func delete(id: String, requestOptions: RequestOptions? = nil) async throws -> DeleteBusinessesResponse {
+        return try await httpClient.performRequest(
+            method: .delete,
+            path: "/partners/businesses/\(id)",
+            requestOptions: requestOptions,
+            responseType: DeleteBusinessesResponse.self
+        )
+    }
+
     /// Save annual payment projections for a business referred by the authenticated partner. Unaccepted projections can be replaced with updated annual card and BNPL payment volume. To qualify, payment volume over the last 30 days must reach 5% of the annual payment projection. Ads are excluded from CPA; ordinary ad commissions continue. Pass withdraw_projections: true without projection amounts to remove unaccepted projections. Accepted projections are immutable. Public API access requires a partner OAuth token; business API keys are not supported.
     ///
     /// ```swift

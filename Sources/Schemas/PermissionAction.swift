@@ -176,6 +176,7 @@ public enum PermissionAction: String, Codable, Hashable, CaseIterable, Sendable 
     case oauthTokenExchange = "oauth:token_exchange"
     case openid
     case partnerBasicRead = "partner:basic:read"
+    case partnerBusinessDelete = "partner:business:delete"
     case partnerCommissionAdvanceAccept = "partner:commission_advance:accept"
     case partnerCommissionAdvanceUpdate = "partner:commission_advance:update"
     case partnerCreate = "partner:create"

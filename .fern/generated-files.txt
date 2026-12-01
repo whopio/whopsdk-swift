@@ -1204,6 +1204,7 @@ Sources/Schemas/DeleteApiKeysResponse.swift
 Sources/Schemas/DeleteAppsResponse.swift
 Sources/Schemas/DeleteAudiencesResponse.swift
 Sources/Schemas/DeleteBountySubmissionsResponse.swift
+Sources/Schemas/DeleteBusinessesResponse.swift
 Sources/Schemas/DeleteCheckoutConfigurationsResponse.swift
 Sources/Schemas/DeleteExternalAccountsResponse.swift
 Sources/Schemas/DeleteInvoicesResponse.swift
