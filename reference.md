@@ -41332,7 +41332,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.stats.<a href="/Sources/Resources/Stats/StatsClient.swift">retrieve</a>(metric: String, accountId: String?, userId: String?, from: String, to: String, interval: RetrieveStatsRequestInterval?, breakdownBy: String?, convertTo: String?, currency: String?, timeZone: String?, paymentMethod: String?, cardNetwork: String?, disputeReason: String?, source: String?, hostname: String?, page: String?, deviceType: String?, countryCode: String?, eventName: String?, eventType: RetrieveStatsRequestEventType?, customName: String?, segment: String?, category: String?, merchant: String?, feeType: String?, product: String?, status: String?, accessLevel: String?, mostRecentAction: String?, referredUserId: String?, adCampaignIds: [String]?, adGroupIds: [String]?, adIds: [String]?, snapshotWindow: RetrieveStatsRequestSnapshotWindow?, event: String?, businessType: String?, industryType: String?, productCategory: String?, accountCountry: String?, issuer: String?, webhookId: String?, conversionWindow: String?, matureOnly: Bool?, steps: RetrieveStatsRequestSteps?, compareTo: String?, confidenceLevel: Double?, contactable: Bool?, hasPurchased: Bool?, firstSeenAfter: Date?, firstSeenBefore: Date?, lastSeenAfter: Date?, lastSeenBefore: Date?, firstSeenWithinDays: Int?, lastSeenWithinDays: Int?, known: Bool?, hasEmail: Bool?, hasPhone: Bool?, ltvGt: Double?, ltvGte: Double?, ltvLt: Double?, ltvLte: Double?, aovGt: Double?, aovGte: Double?, aovLt: Double?, aovLte: Double?, purchaseCountGt: Double?, purchaseCountGte: Double?, purchaseCountLt: Double?, purchaseCountLte: Double?, eventCountGt: Double?, eventCountGte: Double?, eventCountLt: Double?, eventCountLte: Double?, referringAccountId: String?, teamLeadId: String?, activity: RetrieveStatsRequestActivity?, breakdownLimit: Int?, mode: RetrieveStatsRequestMode?, accountIds: [String]?, runnerIds: [String]?, requestOptions: RequestOptions?) -> RetrieveStatsResponse</code></summary>
+<details><summary><code>client.stats.<a href="/Sources/Resources/Stats/StatsClient.swift">retrieve</a>(metric: String, accountId: String?, userId: String?, from: String, to: String, interval: RetrieveStatsRequestInterval?, breakdownBy: String?, convertTo: String?, currency: String?, timeZone: String?, paymentMethod: String?, cardNetwork: String?, disputeReason: String?, source: String?, hostname: String?, page: String?, deviceType: String?, countryCode: String?, eventName: String?, eventType: RetrieveStatsRequestEventType?, customName: String?, segment: String?, category: String?, merchant: String?, feeType: String?, product: String?, status: String?, accessLevel: String?, mostRecentAction: String?, referredUserId: String?, adCampaignIds: [String]?, adGroupIds: [String]?, adIds: [String]?, snapshotWindow: RetrieveStatsRequestSnapshotWindow?, event: String?, businessType: String?, industryType: String?, productCategory: String?, accountCountry: String?, issuer: String?, webhookId: String?, conversionWindow: String?, matureOnly: Bool?, steps: RetrieveStatsRequestSteps?, compareTo: String?, confidenceLevel: Double?, contactable: Bool?, hasPurchased: Bool?, firstSeenAfter: Date?, firstSeenBefore: Date?, lastSeenAfter: Date?, lastSeenBefore: Date?, firstSeenWithinDays: Int?, lastSeenWithinDays: Int?, known: Bool?, hasEmail: Bool?, hasPhone: Bool?, ltvGt: Double?, ltvGte: Double?, ltvLt: Double?, ltvLte: Double?, aovGt: Double?, aovGte: Double?, aovLt: Double?, aovLte: Double?, purchaseCountGt: Double?, purchaseCountGte: Double?, purchaseCountLt: Double?, purchaseCountLte: Double?, eventCountGt: Double?, eventCountGte: Double?, eventCountLt: Double?, eventCountLte: Double?, referringAccountId: String?, teamLeadId: String?, activity: RetrieveStatsRequestActivity?, earningPartnerId: String?, firstSaleAfter: String?, firstSaleBefore: String?, incomeSource: String?, breakdownLimit: Int?, mode: RetrieveStatsRequestMode?, accountIds: [String]?, runnerIds: [String]?, requestOptions: RequestOptions?) -> RetrieveStatsResponse</code></summary>
 <dl>
 <dd>
 
@@ -42006,6 +42006,38 @@ try await main()
 <dd>
 
 **activity:** `RetrieveStatsRequestActivity?` — On partner_reps, all counts the period's roster, earning counts those who earned in the period, and not_earning counts the roster minus them. On the other partner metrics, earning keeps the figures of the people partner_reps counts as earning over the whole range and not_earning keeps the figures of everyone else; those need referring_account_id or a global query. Defaults to all. Available on metrics that list activity.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**earningPartnerId:** `String?` — User ID of one partner, prefixed `user_`. The metric keeps only the figures credited to that partner. On payout metrics, it also keeps the payouts of deals they were added to. Use it with `referring_account_id` on metrics that list both. Available on metrics that list `earning_partner_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**firstSaleAfter:** `String?` — Start of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example `2026-01-01T00:00:00Z`. The metric keeps only the figures of referred businesses whose first paid sale is after this time. A paid sale counts only when its amount is above zero. Available on metrics that list `first_sale_after`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**firstSaleBefore:** `String?` — End of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example `2026-02-01T00:00:00Z`. The metric keeps only the figures of referred businesses whose first paid sale is before this time. Available on metrics that list `first_sale_before`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**incomeSource:** `String?` — Comma-separated list of income sources to keep, for example `sales,ad_spend`. The metric counts only payouts from the listed sources. Available on metrics that list `income_source`.
     
 </dd>
 </dl>
@@ -51569,7 +51601,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.stats.timeSeries.<a href="/Sources/Resources/Stats/TimeSeries/TimeSeriesClient.swift">retrieve</a>(metric: String, accountId: String?, userId: String?, from: String, to: String, interval: RetrieveTimeSeriesRequestInterval?, breakdownBy: String?, convertTo: String?, currency: String?, timeZone: String?, paymentMethod: String?, cardNetwork: String?, disputeReason: String?, source: String?, hostname: String?, page: String?, deviceType: String?, countryCode: String?, eventName: String?, eventType: RetrieveTimeSeriesRequestEventType?, customName: String?, segment: String?, category: String?, merchant: String?, feeType: String?, product: String?, status: String?, accessLevel: String?, mostRecentAction: String?, referredUserId: String?, adCampaignIds: [String]?, adGroupIds: [String]?, adIds: [String]?, snapshotWindow: RetrieveTimeSeriesRequestSnapshotWindow?, event: String?, businessType: String?, industryType: String?, productCategory: String?, accountCountry: String?, issuer: String?, webhookId: String?, conversionWindow: String?, matureOnly: Bool?, steps: RetrieveTimeSeriesRequestSteps?, compareTo: String?, confidenceLevel: Double?, contactable: Bool?, hasPurchased: Bool?, firstSeenAfter: Date?, firstSeenBefore: Date?, lastSeenAfter: Date?, lastSeenBefore: Date?, firstSeenWithinDays: Int?, lastSeenWithinDays: Int?, known: Bool?, hasEmail: Bool?, hasPhone: Bool?, ltvGt: Double?, ltvGte: Double?, ltvLt: Double?, ltvLte: Double?, aovGt: Double?, aovGte: Double?, aovLt: Double?, aovLte: Double?, purchaseCountGt: Double?, purchaseCountGte: Double?, purchaseCountLt: Double?, purchaseCountLte: Double?, eventCountGt: Double?, eventCountGte: Double?, eventCountLt: Double?, eventCountLte: Double?, referringAccountId: String?, teamLeadId: String?, activity: RetrieveTimeSeriesRequestActivity?, breakdownLimit: Int?, mode: RetrieveTimeSeriesRequestMode?, accountIds: [String]?, runnerIds: [String]?, requestOptions: RequestOptions?) -> RetrieveTimeSeriesResponse</code></summary>
+<details><summary><code>client.stats.timeSeries.<a href="/Sources/Resources/Stats/TimeSeries/TimeSeriesClient.swift">retrieve</a>(metric: String, accountId: String?, userId: String?, from: String, to: String, interval: RetrieveTimeSeriesRequestInterval?, breakdownBy: String?, convertTo: String?, currency: String?, timeZone: String?, paymentMethod: String?, cardNetwork: String?, disputeReason: String?, source: String?, hostname: String?, page: String?, deviceType: String?, countryCode: String?, eventName: String?, eventType: RetrieveTimeSeriesRequestEventType?, customName: String?, segment: String?, category: String?, merchant: String?, feeType: String?, product: String?, status: String?, accessLevel: String?, mostRecentAction: String?, referredUserId: String?, adCampaignIds: [String]?, adGroupIds: [String]?, adIds: [String]?, snapshotWindow: RetrieveTimeSeriesRequestSnapshotWindow?, event: String?, businessType: String?, industryType: String?, productCategory: String?, accountCountry: String?, issuer: String?, webhookId: String?, conversionWindow: String?, matureOnly: Bool?, steps: RetrieveTimeSeriesRequestSteps?, compareTo: String?, confidenceLevel: Double?, contactable: Bool?, hasPurchased: Bool?, firstSeenAfter: Date?, firstSeenBefore: Date?, lastSeenAfter: Date?, lastSeenBefore: Date?, firstSeenWithinDays: Int?, lastSeenWithinDays: Int?, known: Bool?, hasEmail: Bool?, hasPhone: Bool?, ltvGt: Double?, ltvGte: Double?, ltvLt: Double?, ltvLte: Double?, aovGt: Double?, aovGte: Double?, aovLt: Double?, aovLte: Double?, purchaseCountGt: Double?, purchaseCountGte: Double?, purchaseCountLt: Double?, purchaseCountLte: Double?, eventCountGt: Double?, eventCountGte: Double?, eventCountLt: Double?, eventCountLte: Double?, referringAccountId: String?, teamLeadId: String?, activity: RetrieveTimeSeriesRequestActivity?, earningPartnerId: String?, firstSaleAfter: String?, firstSaleBefore: String?, incomeSource: String?, breakdownLimit: Int?, mode: RetrieveTimeSeriesRequestMode?, accountIds: [String]?, runnerIds: [String]?, requestOptions: RequestOptions?) -> RetrieveTimeSeriesResponse</code></summary>
 <dl>
 <dd>
 
@@ -52243,6 +52275,38 @@ try await main()
 <dd>
 
 **activity:** `RetrieveTimeSeriesRequestActivity?` — On partner_reps, all counts the period's roster, earning counts those who earned in the period, and not_earning counts the roster minus them. On the other partner metrics, earning keeps the figures of the people partner_reps counts as earning over the whole range and not_earning keeps the figures of everyone else; those need referring_account_id or a global query. Defaults to all. Available on metrics that list activity.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**earningPartnerId:** `String?` — User ID of one partner, prefixed `user_`. The metric keeps only the figures credited to that partner. On payout metrics, it also keeps the payouts of deals they were added to. Use it with `referring_account_id` on metrics that list both. Available on metrics that list `earning_partner_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**firstSaleAfter:** `String?` — Start of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example `2026-01-01T00:00:00Z`. The metric keeps only the figures of referred businesses whose first paid sale is after this time. A paid sale counts only when its amount is above zero. Available on metrics that list `first_sale_after`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**firstSaleBefore:** `String?` — End of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example `2026-02-01T00:00:00Z`. The metric keeps only the figures of referred businesses whose first paid sale is before this time. Available on metrics that list `first_sale_before`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**incomeSource:** `String?` — Comma-separated list of income sources to keep, for example `sales,ad_spend`. The metric counts only payouts from the listed sources. Available on metrics that list `income_source`.
     
 </dd>
 </dl>
