@@ -36,13 +36,14 @@ public final class ReviewsClient: Sendable {
     /// - Parameter createdAfter: Only return reviews created after this timestamp.
     /// - Parameter order: The field to sort reviews by.
     /// - Parameter direction: The sort direction.
+    /// - Parameter writtenFirst: Whether to list reviews with written text before star-only reviews. Each group uses the requested sort order.
     /// - Parameter first: Number of results to return from the start of the range.
     /// - Parameter after: Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     /// - Parameter last: Number of results to return from the end of the range.
     /// - Parameter before: Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
     /// - Parameter includeTotalCount: Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func list(accountId: String? = nil, productId: String? = nil, minStars: Int? = nil, maxStars: Int? = nil, createdBefore: Date? = nil, createdAfter: Date? = nil, order: ListReviewsRequestOrder? = nil, direction: ListReviewsRequestDirection? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, includeTotalCount: Bool? = nil, requestOptions: RequestOptions? = nil) async throws -> ListReviewsResponse {
+    public func list(accountId: String? = nil, productId: String? = nil, minStars: Int? = nil, maxStars: Int? = nil, createdBefore: Date? = nil, createdAfter: Date? = nil, order: ListReviewsRequestOrder? = nil, direction: ListReviewsRequestDirection? = nil, writtenFirst: Bool? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, includeTotalCount: Bool? = nil, requestOptions: RequestOptions? = nil) async throws -> ListReviewsResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/reviews",
@@ -55,6 +56,7 @@ public final class ReviewsClient: Sendable {
                 "created_after": createdAfter.map { .date($0) }, 
                 "order": order.map { .string($0.rawValue) }, 
                 "direction": direction.map { .string($0.rawValue) }, 
+                "written_first": writtenFirst.map { .bool($0) }, 
                 "first": first.map { .int($0) }, 
                 "after": after.map { .string($0) }, 
                 "last": last.map { .int($0) }, 

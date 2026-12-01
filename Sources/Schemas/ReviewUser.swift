@@ -5,6 +5,8 @@ public struct ReviewUser: Codable, Hashable, Sendable {
     public let id: String
     /// The user's display name shown on their public profile.
     public let name: Nullable<String>
+    /// The user's avatar. Its `url` is always present. It is a generated placeholder when the user set no picture.
+    public let profilePicture: UserProfilePicture
     /// The user's unique username shown on their public profile.
     public let username: String
     /// Additional properties that are not explicitly defined in the schema
@@ -13,11 +15,13 @@ public struct ReviewUser: Codable, Hashable, Sendable {
     public init(
         id: String,
         name: Nullable<String>,
+        profilePicture: UserProfilePicture,
         username: String,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.id = id
         self.name = name
+        self.profilePicture = profilePicture
         self.username = username
         self.additionalProperties = additionalProperties
     }
@@ -26,6 +30,7 @@ public struct ReviewUser: Codable, Hashable, Sendable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.id = try container.decode(String.self, forKey: .id)
         self.name = try container.decode(Nullable<String>.self, forKey: .name)
+        self.profilePicture = try container.decode(UserProfilePicture.self, forKey: .profilePicture)
         self.username = try container.decode(String.self, forKey: .username)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
@@ -35,6 +40,7 @@ public struct ReviewUser: Codable, Hashable, Sendable {
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.id, forKey: .id)
         try container.encode(self.name, forKey: .name)
+        try container.encode(self.profilePicture, forKey: .profilePicture)
         try container.encode(self.username, forKey: .username)
     }
 
@@ -42,6 +48,7 @@ public struct ReviewUser: Codable, Hashable, Sendable {
     enum CodingKeys: String, CodingKey, CaseIterable {
         case id
         case name
+        case profilePicture = "profile_picture"
         case username
     }
 }

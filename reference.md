@@ -39392,7 +39392,7 @@ try await main()
 </details>
 
 ## Reviews
-<details><summary><code>client.reviews.<a href="/Sources/Resources/Reviews/ReviewsClient.swift">list</a>(accountId: String?, productId: String?, minStars: Int?, maxStars: Int?, createdBefore: Date?, createdAfter: Date?, order: ListReviewsRequestOrder?, direction: ListReviewsRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, includeTotalCount: Bool?, requestOptions: RequestOptions?) -> ListReviewsResponse</code></summary>
+<details><summary><code>client.reviews.<a href="/Sources/Resources/Reviews/ReviewsClient.swift">list</a>(accountId: String?, productId: String?, minStars: Int?, maxStars: Int?, createdBefore: Date?, createdAfter: Date?, order: ListReviewsRequestOrder?, direction: ListReviewsRequestDirection?, writtenFirst: Bool?, first: Int?, after: String?, last: Int?, before: String?, includeTotalCount: Bool?, requestOptions: RequestOptions?) -> ListReviewsResponse</code></summary>
 <dl>
 <dd>
 
@@ -39506,6 +39506,14 @@ try await main()
 <dd>
 
 **direction:** `ListReviewsRequestDirection?` — The sort direction.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**writtenFirst:** `Bool?` — Whether to list reviews with written text before star-only reviews. Each group uses the requested sort order.
     
 </dd>
 </dl>

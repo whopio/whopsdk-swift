@@ -32,6 +32,9 @@ import WhopSDK
                       "user": {
                         "id": "user_xxxxxxxxxxxxxx",
                         "name": "Dana Whitfield",
+                        "profile_picture": {
+                          "url": "https://ui-avatars.com/api/"
+                        },
                         "username": "danawhitfield"
                       }
                     }
@@ -77,6 +80,9 @@ import WhopSDK
                     user: ReviewUser(
                         id: "user_xxxxxxxxxxxxxx",
                         name: Nullable<String>.value("Dana Whitfield"),
+                        profilePicture: UserProfilePicture(
+                            url: "https://ui-avatars.com/api/"
+                        ),
                         username: "danawhitfield"
                     )
                 )
@@ -133,6 +139,9 @@ import WhopSDK
                       "user": {
                         "id": "id",
                         "name": "name",
+                        "profile_picture": {
+                          "url": "url"
+                        },
                         "username": "username"
                       }
                     },
@@ -164,6 +173,9 @@ import WhopSDK
                       "user": {
                         "id": "id",
                         "name": "name",
+                        "profile_picture": {
+                          "url": "url"
+                        },
                         "username": "username"
                       }
                     }
@@ -215,6 +227,9 @@ import WhopSDK
                     user: ReviewUser(
                         id: "id",
                         name: Nullable<String>.value("name"),
+                        profilePicture: UserProfilePicture(
+                            url: "url"
+                        ),
                         username: "username"
                     )
                 ),
@@ -246,6 +261,9 @@ import WhopSDK
                     user: ReviewUser(
                         id: "id",
                         name: Nullable<String>.value("name"),
+                        profilePicture: UserProfilePicture(
+                            url: "url"
+                        ),
                         username: "username"
                     )
                 )
@@ -299,6 +317,9 @@ import WhopSDK
                   "user": {
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Dana Whitfield",
+                    "profile_picture": {
+                      "url": "https://ui-avatars.com/api/"
+                    },
                     "username": "danawhitfield"
                   }
                 }
@@ -341,6 +362,9 @@ import WhopSDK
             user: ReviewUser(
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Dana Whitfield"),
+                profilePicture: UserProfilePicture(
+                    url: "https://ui-avatars.com/api/"
+                ),
                 username: "danawhitfield"
             )
         )
@@ -393,6 +417,9 @@ import WhopSDK
                   "user": {
                     "id": "id",
                     "name": "name",
+                    "profile_picture": {
+                      "url": "url"
+                    },
                     "username": "username"
                   }
                 }
@@ -441,6 +468,9 @@ import WhopSDK
             user: ReviewUser(
                 id: "id",
                 name: Nullable<String>.value("name"),
+                profilePicture: UserProfilePicture(
+                    url: "url"
+                ),
                 username: "username"
             )
         )
