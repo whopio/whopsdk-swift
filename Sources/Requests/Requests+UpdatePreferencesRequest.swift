@@ -2,6 +2,8 @@ import Foundation
 
 extension Requests {
     public struct UpdatePreferencesRequest: Codable, Hashable, Sendable {
+        /// Opens an advertising certification application, keyed by certification type (`prescription_drug_ads`). Set the entry's `status` to `pending_information` to start, then answer the requested fields with `PATCH /verifications/{id}`. The application is approved when every field is answered. Only one application per type can be open at a time. Requires the `ad_campaign:create` scope on your API key.
+        public let adsCertifications: [String: UpdatePreferencesRequestAdsCertificationsValue]?
         /// How the account pays for Whop Ads spend. Requires `primary`; `backup` is optional and covers the charge when the primary fails. Requires the `ad_campaign:create` scope on your API key. Configuring a `card` requires a user token; account API keys can configure only `platform_balance` sources.
         public let adsPaymentMethods: UpdatePreferencesRequestAdsPaymentMethods?
         /// Lowercase ISO currency code, such as `usd` or `eur`, used to display ad spend and stats. Defaults to `usd`. Requires the `ad_campaign:create` scope on your API key.
@@ -56,6 +58,7 @@ extension Requests {
         public let additionalProperties: [String: JSONValue]
 
         public init(
+            adsCertifications: [String: UpdatePreferencesRequestAdsCertificationsValue]? = nil,
             adsPaymentMethods: UpdatePreferencesRequestAdsPaymentMethods? = nil,
             adsReportingCurrency: String? = nil,
             adsSchedulingTimezone: String? = nil,
@@ -83,6 +86,7 @@ extension Requests {
             subscriptionFailureBehavior: UpdatePreferencesRequestSubscriptionFailureBehavior? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
+            self.adsCertifications = adsCertifications
             self.adsPaymentMethods = adsPaymentMethods
             self.adsReportingCurrency = adsReportingCurrency
             self.adsSchedulingTimezone = adsSchedulingTimezone
@@ -113,6 +117,7 @@ extension Requests {
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.adsCertifications = try container.decodeIfPresent([String: UpdatePreferencesRequestAdsCertificationsValue].self, forKey: .adsCertifications)
             self.adsPaymentMethods = try container.decodeIfPresent(UpdatePreferencesRequestAdsPaymentMethods.self, forKey: .adsPaymentMethods)
             self.adsReportingCurrency = try container.decodeIfPresent(String.self, forKey: .adsReportingCurrency)
             self.adsSchedulingTimezone = try container.decodeIfPresent(String.self, forKey: .adsSchedulingTimezone)
@@ -144,6 +149,7 @@ extension Requests {
         public func encode(to encoder: Encoder) throws -> Void {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try encoder.encodeAdditionalProperties(self.additionalProperties)
+            try container.encodeIfPresent(self.adsCertifications, forKey: .adsCertifications)
             try container.encodeIfPresent(self.adsPaymentMethods, forKey: .adsPaymentMethods)
             try container.encodeIfPresent(self.adsReportingCurrency, forKey: .adsReportingCurrency)
             try container.encodeIfPresent(self.adsSchedulingTimezone, forKey: .adsSchedulingTimezone)
@@ -173,6 +179,7 @@ extension Requests {
 
         /// Keys for encoding/decoding struct properties.
         enum CodingKeys: String, CodingKey, CaseIterable {
+            case adsCertifications = "ads_certifications"
             case adsPaymentMethods = "ads_payment_methods"
             case adsReportingCurrency = "ads_reporting_currency"
             case adsSchedulingTimezone = "ads_scheduling_timezone"

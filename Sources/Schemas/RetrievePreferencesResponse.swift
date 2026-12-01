@@ -3,6 +3,8 @@ import Foundation
 public struct RetrievePreferencesResponse: Codable, Hashable, Sendable {
     /// The account's Whop Ads services and payment authorization agreement. While `pending_signature`, campaign launch is blocked; sign by answering `requested_information` via `PATCH /verifications/{id}`.
     public let adsAgreement: RetrievePreferencesResponseAdsAgreement
+    /// The account's advertising certifications, one entry per certification type Whop offers. Start an application by setting a type's `status` to `pending_information` via `PATCH`, then answer the fields it requests via `GET`/`PATCH /verifications/{id}`. The application is approved when every field is answered.
+    public let adsCertifications: [RetrievePreferencesResponseAdsCertificationsItem]
     /// How the account pays for Whop Ads spend. `primary` is charged first; `backup` covers the charge when the primary fails. `null` until ads billing has been configured.
     public let adsPaymentMethods: Nullable<RetrievePreferencesResponseAdsPaymentMethods>
     /// Lowercase ISO currency code, such as `usd` or `eur`, used to display ad spend and stats. Defaults to `usd`.
@@ -70,6 +72,7 @@ public struct RetrievePreferencesResponse: Codable, Hashable, Sendable {
 
     public init(
         adsAgreement: RetrievePreferencesResponseAdsAgreement,
+        adsCertifications: [RetrievePreferencesResponseAdsCertificationsItem],
         adsPaymentMethods: Nullable<RetrievePreferencesResponseAdsPaymentMethods>,
         adsReportingCurrency: String,
         adsSchedulingTimezone: String,
@@ -104,6 +107,7 @@ public struct RetrievePreferencesResponse: Codable, Hashable, Sendable {
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.adsAgreement = adsAgreement
+        self.adsCertifications = adsCertifications
         self.adsPaymentMethods = adsPaymentMethods
         self.adsReportingCurrency = adsReportingCurrency
         self.adsSchedulingTimezone = adsSchedulingTimezone
@@ -141,6 +145,7 @@ public struct RetrievePreferencesResponse: Codable, Hashable, Sendable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.adsAgreement = try container.decode(RetrievePreferencesResponseAdsAgreement.self, forKey: .adsAgreement)
+        self.adsCertifications = try container.decode([RetrievePreferencesResponseAdsCertificationsItem].self, forKey: .adsCertifications)
         self.adsPaymentMethods = try container.decode(Nullable<RetrievePreferencesResponseAdsPaymentMethods>.self, forKey: .adsPaymentMethods)
         self.adsReportingCurrency = try container.decode(String.self, forKey: .adsReportingCurrency)
         self.adsSchedulingTimezone = try container.decode(String.self, forKey: .adsSchedulingTimezone)
@@ -179,6 +184,7 @@ public struct RetrievePreferencesResponse: Codable, Hashable, Sendable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.adsAgreement, forKey: .adsAgreement)
+        try container.encode(self.adsCertifications, forKey: .adsCertifications)
         try container.encode(self.adsPaymentMethods, forKey: .adsPaymentMethods)
         try container.encode(self.adsReportingCurrency, forKey: .adsReportingCurrency)
         try container.encode(self.adsSchedulingTimezone, forKey: .adsSchedulingTimezone)
@@ -215,6 +221,7 @@ public struct RetrievePreferencesResponse: Codable, Hashable, Sendable {
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
         case adsAgreement = "ads_agreement"
+        case adsCertifications = "ads_certifications"
         case adsPaymentMethods = "ads_payment_methods"
         case adsReportingCurrency = "ads_reporting_currency"
         case adsSchedulingTimezone = "ads_scheduling_timezone"

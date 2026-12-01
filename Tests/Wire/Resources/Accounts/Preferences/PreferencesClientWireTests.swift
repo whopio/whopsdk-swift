@@ -15,6 +15,20 @@ import WhopSDK
                     "printed_name": "Marcus Webb",
                     "status": "not_required"
                   },
+                  "ads_certifications": [
+                    {
+                      "business_name": "business_name",
+                      "business_type": "online_pharmacy",
+                      "certification_type": "prescription_drug_ads",
+                      "countries": [
+                        "countries"
+                      ],
+                      "denial_reason": "denial_reason",
+                      "request_id": "request_id",
+                      "status": "not_started",
+                      "url": "url"
+                    }
+                  ],
                   "ads_payment_methods": {
                     "backup": {
                       "card_brand": "visa",
@@ -130,6 +144,20 @@ import WhopSDK
                 printedName: Nullable<String>.value("Marcus Webb"),
                 status: RetrievePreferencesResponseAdsAgreementStatus.notRequired
             ),
+            adsCertifications: [
+                RetrievePreferencesResponseAdsCertificationsItem(
+                    businessName: Nullable<String>.value("business_name"),
+                    businessType: Nullable<RetrievePreferencesResponseAdsCertificationsItemBusinessType>.value(RetrievePreferencesResponseAdsCertificationsItemBusinessType.onlinePharmacy),
+                    certificationType: RetrievePreferencesResponseAdsCertificationsItemCertificationType.prescriptionDrugAds,
+                    countries: [
+                        "countries"
+                    ],
+                    denialReason: Nullable<String>.value("denial_reason"),
+                    requestId: Nullable<String>.value("request_id"),
+                    status: RetrievePreferencesResponseAdsCertificationsItemStatus.notStarted,
+                    url: Nullable<String>.value("url")
+                )
+            ],
             adsPaymentMethods: Nullable<RetrievePreferencesResponseAdsPaymentMethods>.value(RetrievePreferencesResponseAdsPaymentMethods(
                 backup: Nullable<RetrievePreferencesResponseAdsPaymentMethodsBackup>.value(RetrievePreferencesResponseAdsPaymentMethodsBackup(
                     cardBrand: Optional(Nullable<String>.value("visa")),
@@ -249,6 +277,34 @@ import WhopSDK
                     "printed_name": "printed_name",
                     "status": "not_required"
                   },
+                  "ads_certifications": [
+                    {
+                      "business_name": "business_name",
+                      "business_type": "online_pharmacy",
+                      "certification_type": "prescription_drug_ads",
+                      "countries": [
+                        "countries",
+                        "countries"
+                      ],
+                      "denial_reason": "denial_reason",
+                      "request_id": "request_id",
+                      "status": "not_started",
+                      "url": "url"
+                    },
+                    {
+                      "business_name": "business_name",
+                      "business_type": "online_pharmacy",
+                      "certification_type": "prescription_drug_ads",
+                      "countries": [
+                        "countries",
+                        "countries"
+                      ],
+                      "denial_reason": "denial_reason",
+                      "request_id": "request_id",
+                      "status": "not_started",
+                      "url": "url"
+                    }
+                  ],
                   "ads_payment_methods": {
                     "backup": {
                       "card_brand": "card_brand",
@@ -385,6 +441,34 @@ import WhopSDK
                 printedName: Nullable<String>.value("printed_name"),
                 status: RetrievePreferencesResponseAdsAgreementStatus.notRequired
             ),
+            adsCertifications: [
+                RetrievePreferencesResponseAdsCertificationsItem(
+                    businessName: Nullable<String>.value("business_name"),
+                    businessType: Nullable<RetrievePreferencesResponseAdsCertificationsItemBusinessType>.value(RetrievePreferencesResponseAdsCertificationsItemBusinessType.onlinePharmacy),
+                    certificationType: RetrievePreferencesResponseAdsCertificationsItemCertificationType.prescriptionDrugAds,
+                    countries: [
+                        "countries",
+                        "countries"
+                    ],
+                    denialReason: Nullable<String>.value("denial_reason"),
+                    requestId: Nullable<String>.value("request_id"),
+                    status: RetrievePreferencesResponseAdsCertificationsItemStatus.notStarted,
+                    url: Nullable<String>.value("url")
+                ),
+                RetrievePreferencesResponseAdsCertificationsItem(
+                    businessName: Nullable<String>.value("business_name"),
+                    businessType: Nullable<RetrievePreferencesResponseAdsCertificationsItemBusinessType>.value(RetrievePreferencesResponseAdsCertificationsItemBusinessType.onlinePharmacy),
+                    certificationType: RetrievePreferencesResponseAdsCertificationsItemCertificationType.prescriptionDrugAds,
+                    countries: [
+                        "countries",
+                        "countries"
+                    ],
+                    denialReason: Nullable<String>.value("denial_reason"),
+                    requestId: Nullable<String>.value("request_id"),
+                    status: RetrievePreferencesResponseAdsCertificationsItemStatus.notStarted,
+                    url: Nullable<String>.value("url")
+                )
+            ],
             adsPaymentMethods: Nullable<RetrievePreferencesResponseAdsPaymentMethods>.value(RetrievePreferencesResponseAdsPaymentMethods(
                 backup: Nullable<RetrievePreferencesResponseAdsPaymentMethodsBackup>.value(RetrievePreferencesResponseAdsPaymentMethodsBackup(
                     cardBrand: Optional(Nullable<String>.value("card_brand")),
@@ -525,6 +609,20 @@ import WhopSDK
                     "printed_name": "Marcus Webb",
                     "status": "not_required"
                   },
+                  "ads_certifications": [
+                    {
+                      "business_name": "business_name",
+                      "business_type": "online_pharmacy",
+                      "certification_type": "prescription_drug_ads",
+                      "countries": [
+                        "countries"
+                      ],
+                      "denial_reason": "denial_reason",
+                      "request_id": "inrq_xxxxxxxxxxxxxx",
+                      "status": "not_started",
+                      "url": "url"
+                    }
+                  ],
                   "ads_payment_methods": {
                     "backup": {
                       "card_brand": "visa",
@@ -640,6 +738,20 @@ import WhopSDK
                 printedName: Nullable<String>.value("Marcus Webb"),
                 status: UpdatePreferencesResponseAdsAgreementStatus.notRequired
             ),
+            adsCertifications: [
+                UpdatePreferencesResponseAdsCertificationsItem(
+                    businessName: Nullable<String>.value("business_name"),
+                    businessType: Nullable<UpdatePreferencesResponseAdsCertificationsItemBusinessType>.value(UpdatePreferencesResponseAdsCertificationsItemBusinessType.onlinePharmacy),
+                    certificationType: UpdatePreferencesResponseAdsCertificationsItemCertificationType.prescriptionDrugAds,
+                    countries: [
+                        "countries"
+                    ],
+                    denialReason: Nullable<String>.value("denial_reason"),
+                    requestId: Nullable<String>.value("inrq_xxxxxxxxxxxxxx"),
+                    status: UpdatePreferencesResponseAdsCertificationsItemStatus.notStarted,
+                    url: Nullable<String>.value("url")
+                )
+            ],
             adsPaymentMethods: Nullable<UpdatePreferencesResponseAdsPaymentMethods>.value(UpdatePreferencesResponseAdsPaymentMethods(
                 backup: Nullable<UpdatePreferencesResponseAdsPaymentMethodsBackup>.value(UpdatePreferencesResponseAdsPaymentMethodsBackup(
                     cardBrand: Optional(Nullable<String>.value("visa")),
@@ -760,6 +872,34 @@ import WhopSDK
                     "printed_name": "printed_name",
                     "status": "not_required"
                   },
+                  "ads_certifications": [
+                    {
+                      "business_name": "business_name",
+                      "business_type": "online_pharmacy",
+                      "certification_type": "prescription_drug_ads",
+                      "countries": [
+                        "countries",
+                        "countries"
+                      ],
+                      "denial_reason": "denial_reason",
+                      "request_id": "request_id",
+                      "status": "not_started",
+                      "url": "url"
+                    },
+                    {
+                      "business_name": "business_name",
+                      "business_type": "online_pharmacy",
+                      "certification_type": "prescription_drug_ads",
+                      "countries": [
+                        "countries",
+                        "countries"
+                      ],
+                      "denial_reason": "denial_reason",
+                      "request_id": "request_id",
+                      "status": "not_started",
+                      "url": "url"
+                    }
+                  ],
                   "ads_payment_methods": {
                     "backup": {
                       "card_brand": "card_brand",
@@ -896,6 +1036,34 @@ import WhopSDK
                 printedName: Nullable<String>.value("printed_name"),
                 status: UpdatePreferencesResponseAdsAgreementStatus.notRequired
             ),
+            adsCertifications: [
+                UpdatePreferencesResponseAdsCertificationsItem(
+                    businessName: Nullable<String>.value("business_name"),
+                    businessType: Nullable<UpdatePreferencesResponseAdsCertificationsItemBusinessType>.value(UpdatePreferencesResponseAdsCertificationsItemBusinessType.onlinePharmacy),
+                    certificationType: UpdatePreferencesResponseAdsCertificationsItemCertificationType.prescriptionDrugAds,
+                    countries: [
+                        "countries",
+                        "countries"
+                    ],
+                    denialReason: Nullable<String>.value("denial_reason"),
+                    requestId: Nullable<String>.value("request_id"),
+                    status: UpdatePreferencesResponseAdsCertificationsItemStatus.notStarted,
+                    url: Nullable<String>.value("url")
+                ),
+                UpdatePreferencesResponseAdsCertificationsItem(
+                    businessName: Nullable<String>.value("business_name"),
+                    businessType: Nullable<UpdatePreferencesResponseAdsCertificationsItemBusinessType>.value(UpdatePreferencesResponseAdsCertificationsItemBusinessType.onlinePharmacy),
+                    certificationType: UpdatePreferencesResponseAdsCertificationsItemCertificationType.prescriptionDrugAds,
+                    countries: [
+                        "countries",
+                        "countries"
+                    ],
+                    denialReason: Nullable<String>.value("denial_reason"),
+                    requestId: Nullable<String>.value("request_id"),
+                    status: UpdatePreferencesResponseAdsCertificationsItemStatus.notStarted,
+                    url: Nullable<String>.value("url")
+                )
+            ],
             adsPaymentMethods: Nullable<UpdatePreferencesResponseAdsPaymentMethods>.value(UpdatePreferencesResponseAdsPaymentMethods(
                 backup: Nullable<UpdatePreferencesResponseAdsPaymentMethodsBackup>.value(UpdatePreferencesResponseAdsPaymentMethodsBackup(
                     cardBrand: Optional(Nullable<String>.value("card_brand")),
