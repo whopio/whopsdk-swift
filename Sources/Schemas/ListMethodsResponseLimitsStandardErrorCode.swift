@@ -10,6 +10,7 @@ public enum ListMethodsResponseLimitsStandardErrorCode: String, Codable, Hashabl
     case rmiClear = "rmi_clear"
     case identityRfiClear = "identity_rfi_clear"
     case guardianIdClear = "guardian_id_clear"
+    case payoutProvidersVerified = "payout_providers_verified"
     case blockMoveMoneyOut = "block_move_money_out"
     case blockMoveMoneyOutSetByParent = "block_move_money_out_set_by_parent"
     case noAvailableBalance = "no_available_balance"
