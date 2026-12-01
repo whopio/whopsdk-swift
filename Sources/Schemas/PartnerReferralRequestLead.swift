@@ -19,7 +19,7 @@ public struct PartnerReferralRequestLead: Codable, Hashable, Sendable {
     public let revenueBand: Nullable<String>
     /// When the business was created, as an ISO 8601 timestamp.
     public let signedUpAt: String
-    /// The business's website. `null` when the business has none.
+    /// The business's website. When the owner typed none but signed up with a company email address, that address's domain, such as `acme.com`. `null` when it has neither.
     public let website: Nullable<String>
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
