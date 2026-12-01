@@ -530,6 +530,7 @@ Sources/Schemas/AdGroupGeoLocationsBodyZipsItemKey.swift
 Sources/Schemas/AdGroupKeyword.swift
 Sources/Schemas/AdGroupKeywordMatchType.swift
 Sources/Schemas/AdGroupLearningProgress.swift
+Sources/Schemas/AdGroupMedium.swift
 Sources/Schemas/AdGroupOperatingSystem.swift
 Sources/Schemas/AdGroupOperatingSystemOs.swift
 Sources/Schemas/AdGroupRegions.swift
@@ -849,6 +850,7 @@ Sources/Schemas/CreateAdGroupsRequestDeliveryScheduleTuesdayItem.swift
 Sources/Schemas/CreateAdGroupsRequestDeliveryScheduleWednesdayItem.swift
 Sources/Schemas/CreateAdGroupsRequestKeywordsItem.swift
 Sources/Schemas/CreateAdGroupsRequestKeywordsItemMatchType.swift
+Sources/Schemas/CreateAdGroupsRequestMedium.swift
 Sources/Schemas/CreateAdGroupsRequestStatus.swift
 Sources/Schemas/CreateAdPixelsRequestPlatform.swift
 Sources/Schemas/CreateAdsRequestCallToAction.swift
@@ -2735,6 +2737,7 @@ Sources/Schemas/PostAdGroupUpdatedPayloadData.swift
 Sources/Schemas/PostAdGroupUpdatedPayloadDataBidType.swift
 Sources/Schemas/PostAdGroupUpdatedPayloadDataBudgetType.swift
 Sources/Schemas/PostAdGroupUpdatedPayloadDataDeliveryStatus.swift
+Sources/Schemas/PostAdGroupUpdatedPayloadDataMedium.swift
 Sources/Schemas/PostAdGroupUpdatedPayloadDataStatus.swift
 Sources/Schemas/PostAdGroupUpdatedPayloadType.swift
 Sources/Schemas/PostAdUpdatedPayload.swift
@@ -3699,6 +3702,7 @@ Sources/Schemas/UpdateAdGroupsRequestDeliveryScheduleTuesdayItem.swift
 Sources/Schemas/UpdateAdGroupsRequestDeliveryScheduleWednesdayItem.swift
 Sources/Schemas/UpdateAdGroupsRequestKeywordsItem.swift
 Sources/Schemas/UpdateAdGroupsRequestKeywordsItemMatchType.swift
+Sources/Schemas/UpdateAdGroupsRequestMedium.swift
 Sources/Schemas/UpdateAdGroupsRequestStatus.swift
 Sources/Schemas/UpdateAdsRequestCallToAction.swift
 Sources/Schemas/UpdateAdsRequestCreativesItem.swift

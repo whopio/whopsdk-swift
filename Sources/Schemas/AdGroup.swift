@@ -93,6 +93,8 @@ public struct AdGroup: Codable, Hashable, Sendable {
     public let learningProgress: Nullable<AdGroupLearningProgress>
     /// Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform.
     public let linkClicks: Double
+    /// The object that shows the ad group's ads. `null` outside a `physical` campaign.
+    public let medium: Nullable<AdGroupMedium>
     /// USD value of pixel-attributed purchases.
     public let purchaseValue: Double
     /// Whop pixel-attributed purchases, last-click.
@@ -189,6 +191,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
         leads: Double,
         learningProgress: Nullable<AdGroupLearningProgress>,
         linkClicks: Double,
+        medium: Nullable<AdGroupMedium>,
         purchaseValue: Double,
         purchases: Double,
         reach: Double,
@@ -261,6 +264,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
         self.leads = leads
         self.learningProgress = learningProgress
         self.linkClicks = linkClicks
+        self.medium = medium
         self.purchaseValue = purchaseValue
         self.purchases = purchases
         self.reach = reach
@@ -336,6 +340,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
         self.leads = try container.decode(Double.self, forKey: .leads)
         self.learningProgress = try container.decode(Nullable<AdGroupLearningProgress>.self, forKey: .learningProgress)
         self.linkClicks = try container.decode(Double.self, forKey: .linkClicks)
+        self.medium = try container.decode(Nullable<AdGroupMedium>.self, forKey: .medium)
         self.purchaseValue = try container.decode(Double.self, forKey: .purchaseValue)
         self.purchases = try container.decode(Double.self, forKey: .purchases)
         self.reach = try container.decode(Double.self, forKey: .reach)
@@ -412,6 +417,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
         try container.encode(self.leads, forKey: .leads)
         try container.encode(self.learningProgress, forKey: .learningProgress)
         try container.encode(self.linkClicks, forKey: .linkClicks)
+        try container.encode(self.medium, forKey: .medium)
         try container.encode(self.purchaseValue, forKey: .purchaseValue)
         try container.encode(self.purchases, forKey: .purchases)
         try container.encode(self.reach, forKey: .reach)
@@ -486,6 +492,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
         case leads
         case learningProgress = "learning_progress"
         case linkClicks = "link_clicks"
+        case medium
         case purchaseValue = "purchase_value"
         case purchases
         case reach

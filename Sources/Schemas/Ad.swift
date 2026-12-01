@@ -114,7 +114,7 @@ public struct Ad: Codable, Hashable, Sendable {
     public let uniqueClicks: Double
     /// When the ad was last updated, as an ISO 8601 timestamp.
     public let updatedAt: String
-    /// The URL the ad links to, without its query string. Parameters belong in `url_parameters`; any you send on `url` are moved there.
+    /// The URL the ad links to, without its query string. Parameters belong in `url_parameters`. Any you send on `url` are moved there.
     public let url: Nullable<String>
     /// Query parameters appended to `url`, keyed by name. Whop's click-attribution parameters are reserved.
     public let urlParameters: [String: JSONValue]

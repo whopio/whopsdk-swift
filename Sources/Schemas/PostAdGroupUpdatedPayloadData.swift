@@ -37,6 +37,8 @@ public struct PostAdGroupUpdatedPayloadData: Codable, Hashable, Sendable {
     public let languages: [String]
     /// Progress toward the conversions this ad group's learning phase needs. Null unless it is learning or learning limited and valid counts are available. Reaching the threshold does not determine delivery status.
     public let learningProgress: Nullable<AdGroupLearningProgress>
+    /// The object that shows the ad group's ads. `null` outside a `physical` campaign.
+    public let medium: Nullable<PostAdGroupUpdatedPayloadDataMedium>
     /// Locations targeted and excluded.
     public let regions: AdGroupRegions
     /// When the ad group starts delivering, as an ISO 8601 timestamp. `null` when it starts as soon as it's active.
@@ -71,6 +73,7 @@ public struct PostAdGroupUpdatedPayloadData: Codable, Hashable, Sendable {
         keywords: [AdGroupKeyword]? = nil,
         languages: [String],
         learningProgress: Nullable<AdGroupLearningProgress>,
+        medium: Nullable<PostAdGroupUpdatedPayloadDataMedium>,
         regions: AdGroupRegions,
         startsAt: Nullable<String>,
         status: PostAdGroupUpdatedPayloadDataStatus,
@@ -98,6 +101,7 @@ public struct PostAdGroupUpdatedPayloadData: Codable, Hashable, Sendable {
         self.keywords = keywords
         self.languages = languages
         self.learningProgress = learningProgress
+        self.medium = medium
         self.regions = regions
         self.startsAt = startsAt
         self.status = status
@@ -128,6 +132,7 @@ public struct PostAdGroupUpdatedPayloadData: Codable, Hashable, Sendable {
         self.keywords = try container.decodeIfPresent([AdGroupKeyword].self, forKey: .keywords)
         self.languages = try container.decode([String].self, forKey: .languages)
         self.learningProgress = try container.decode(Nullable<AdGroupLearningProgress>.self, forKey: .learningProgress)
+        self.medium = try container.decode(Nullable<PostAdGroupUpdatedPayloadDataMedium>.self, forKey: .medium)
         self.regions = try container.decode(AdGroupRegions.self, forKey: .regions)
         self.startsAt = try container.decode(Nullable<String>.self, forKey: .startsAt)
         self.status = try container.decode(PostAdGroupUpdatedPayloadDataStatus.self, forKey: .status)
@@ -159,6 +164,7 @@ public struct PostAdGroupUpdatedPayloadData: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.keywords, forKey: .keywords)
         try container.encode(self.languages, forKey: .languages)
         try container.encode(self.learningProgress, forKey: .learningProgress)
+        try container.encode(self.medium, forKey: .medium)
         try container.encode(self.regions, forKey: .regions)
         try container.encode(self.startsAt, forKey: .startsAt)
         try container.encode(self.status, forKey: .status)
@@ -188,6 +194,7 @@ public struct PostAdGroupUpdatedPayloadData: Codable, Hashable, Sendable {
         case keywords
         case languages
         case learningProgress = "learning_progress"
+        case medium
         case regions
         case startsAt = "starts_at"
         case status

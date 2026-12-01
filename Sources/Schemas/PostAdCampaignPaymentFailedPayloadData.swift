@@ -13,7 +13,7 @@ public struct PostAdCampaignPaymentFailedPayloadData: Codable, Hashable, Sendabl
     public let budgetOptimization: Nullable<PostAdCampaignPaymentFailedPayloadDataBudgetOptimization>
     /// Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`).
     public let budgetType: Nullable<PostAdCampaignPaymentFailedPayloadDataBudgetType>
-    /// The kind of campaign, fixed at creation. `standard` runs image and video ads; `search` shows text ads on search results for the ad groups' keywords.
+    /// The type of campaign. It can't change after the campaign is created.
     public let campaignType: PostAdCampaignPaymentFailedPayloadDataCampaignType
     /// When the campaign was created, as an ISO 8601 timestamp.
     public let createdAt: String

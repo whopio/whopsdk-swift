@@ -17,7 +17,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
     public let budgetOptimization: Nullable<AdCampaignBudgetOptimization>
     /// Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`).
     public let budgetType: Nullable<AdCampaignBudgetType>
-    /// The kind of campaign, fixed at creation. `standard` runs image and video ads; `search` shows text ads on search results for the ad groups' keywords.
+    /// The type of campaign. It can't change after the campaign is created.
     public let campaignType: AdCampaignCampaignType
     /// Clicks divided by impressions, between 0 and 1.
     public let clickThroughRate: Double

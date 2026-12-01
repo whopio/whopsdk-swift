@@ -27,6 +27,8 @@ extension Requests {
         public let keywords: [UpdateAdGroupsRequestKeywordsItem]?
         /// Languages to target, as ISO 639 codes such as `en` or `es`. Empty or omitted targets all languages.
         public let languages: [String]?
+        /// The object that shows the ad group's ads. Required in a `physical` campaign.
+        public let medium: UpdateAdGroupsRequestMedium?
         /// Locations to target and exclude.
         public let regions: AdGroupRegionsBody?
         /// When the ad group starts delivering, as an ISO 8601 timestamp. Omit to start as soon as it's active.
@@ -52,6 +54,7 @@ extension Requests {
             endsAt: String? = nil,
             keywords: [UpdateAdGroupsRequestKeywordsItem]? = nil,
             languages: [String]? = nil,
+            medium: UpdateAdGroupsRequestMedium? = nil,
             regions: AdGroupRegionsBody? = nil,
             startsAt: String? = nil,
             status: UpdateAdGroupsRequestStatus? = nil,
@@ -71,6 +74,7 @@ extension Requests {
             self.endsAt = endsAt
             self.keywords = keywords
             self.languages = languages
+            self.medium = medium
             self.regions = regions
             self.startsAt = startsAt
             self.status = status
@@ -93,6 +97,7 @@ extension Requests {
             self.endsAt = try container.decodeIfPresent(String.self, forKey: .endsAt)
             self.keywords = try container.decodeIfPresent([UpdateAdGroupsRequestKeywordsItem].self, forKey: .keywords)
             self.languages = try container.decodeIfPresent([String].self, forKey: .languages)
+            self.medium = try container.decodeIfPresent(UpdateAdGroupsRequestMedium.self, forKey: .medium)
             self.regions = try container.decodeIfPresent(AdGroupRegionsBody.self, forKey: .regions)
             self.startsAt = try container.decodeIfPresent(String.self, forKey: .startsAt)
             self.status = try container.decodeIfPresent(UpdateAdGroupsRequestStatus.self, forKey: .status)
@@ -116,6 +121,7 @@ extension Requests {
             try container.encodeIfPresent(self.endsAt, forKey: .endsAt)
             try container.encodeIfPresent(self.keywords, forKey: .keywords)
             try container.encodeIfPresent(self.languages, forKey: .languages)
+            try container.encodeIfPresent(self.medium, forKey: .medium)
             try container.encodeIfPresent(self.regions, forKey: .regions)
             try container.encodeIfPresent(self.startsAt, forKey: .startsAt)
             try container.encodeIfPresent(self.status, forKey: .status)
@@ -137,6 +143,7 @@ extension Requests {
             case endsAt = "ends_at"
             case keywords
             case languages
+            case medium
             case regions
             case startsAt = "starts_at"
             case status

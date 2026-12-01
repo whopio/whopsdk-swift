@@ -153,6 +153,7 @@ import WhopSDK
                         "progress_percent": 1.1
                       },
                       "link_clicks": 4400,
+                      "medium": "blimp",
                       "purchase_value": 7920,
                       "purchases": 44,
                       "reach": 0,
@@ -398,6 +399,7 @@ import WhopSDK
                         progressPercent: 1.1
                     )),
                     linkClicks: 4400,
+                    medium: Nullable<AdGroupMedium>.value(AdGroupMedium.blimp),
                     purchaseValue: 7920,
                     purchases: 44,
                     reach: 0,
@@ -698,6 +700,7 @@ import WhopSDK
                         "progress_percent": 1.1
                       },
                       "link_clicks": 1.1,
+                      "medium": "blimp",
                       "purchase_value": 1.1,
                       "purchases": 1.1,
                       "reach": 1.1,
@@ -1008,6 +1011,7 @@ import WhopSDK
                         "progress_percent": 1.1
                       },
                       "link_clicks": 1.1,
+                      "medium": "blimp",
                       "purchase_value": 1.1,
                       "purchases": 1.1,
                       "reach": 1.1,
@@ -1342,6 +1346,7 @@ import WhopSDK
                         progressPercent: 1.1
                     )),
                     linkClicks: 1.1,
+                    medium: Nullable<AdGroupMedium>.value(AdGroupMedium.blimp),
                     purchaseValue: 1.1,
                     purchases: 1.1,
                     reach: 1.1,
@@ -1658,6 +1663,7 @@ import WhopSDK
                         progressPercent: 1.1
                     )),
                     linkClicks: 1.1,
+                    medium: Nullable<AdGroupMedium>.value(AdGroupMedium.blimp),
                     purchaseValue: 1.1,
                     purchases: 1.1,
                     reach: 1.1,
@@ -1934,6 +1940,7 @@ import WhopSDK
                     "progress_percent": 1.1
                   },
                   "link_clicks": 4400,
+                  "medium": "blimp",
                   "purchase_value": 7920,
                   "purchases": 44,
                   "reach": 0,
@@ -2169,6 +2176,7 @@ import WhopSDK
                 progressPercent: 1.1
             )),
             linkClicks: 4400,
+            medium: Nullable<AdGroupMedium>.value(AdGroupMedium.blimp),
             purchaseValue: 7920,
             purchases: 44,
             reach: 0,
@@ -2457,6 +2465,7 @@ import WhopSDK
                     "progress_percent": 1.1
                   },
                   "link_clicks": 1.1,
+                  "medium": "blimp",
                   "purchase_value": 1.1,
                   "purchases": 1.1,
                   "reach": 1.1,
@@ -2781,6 +2790,7 @@ import WhopSDK
                 progressPercent: 1.1
             )),
             linkClicks: 1.1,
+            medium: Nullable<AdGroupMedium>.value(AdGroupMedium.blimp),
             purchaseValue: 1.1,
             purchases: 1.1,
             reach: 1.1,
@@ -3052,6 +3062,7 @@ import WhopSDK
                     "progress_percent": 1.1
                   },
                   "link_clicks": 4400,
+                  "medium": "blimp",
                   "purchase_value": 7920,
                   "purchases": 44,
                   "reach": 0,
@@ -3287,6 +3298,7 @@ import WhopSDK
                 progressPercent: 1.1
             )),
             linkClicks: 4400,
+            medium: Nullable<AdGroupMedium>.value(AdGroupMedium.blimp),
             purchaseValue: 7920,
             purchases: 44,
             reach: 0,
@@ -3575,6 +3587,7 @@ import WhopSDK
                     "progress_percent": 1.1
                   },
                   "link_clicks": 1.1,
+                  "medium": "blimp",
                   "purchase_value": 1.1,
                   "purchases": 1.1,
                   "reach": 1.1,
@@ -3899,6 +3912,7 @@ import WhopSDK
                 progressPercent: 1.1
             )),
             linkClicks: 1.1,
+            medium: Nullable<AdGroupMedium>.value(AdGroupMedium.blimp),
             purchaseValue: 1.1,
             purchases: 1.1,
             reach: 1.1,
@@ -4226,6 +4240,7 @@ import WhopSDK
                     "progress_percent": 1.1
                   },
                   "link_clicks": 4400,
+                  "medium": "blimp",
                   "purchase_value": 7920,
                   "purchases": 44,
                   "reach": 0,
@@ -4461,6 +4476,7 @@ import WhopSDK
                 progressPercent: 1.1
             )),
             linkClicks: 4400,
+            medium: Nullable<AdGroupMedium>.value(AdGroupMedium.blimp),
             purchaseValue: 7920,
             purchases: 44,
             reach: 0,
@@ -4750,6 +4766,7 @@ import WhopSDK
                     "progress_percent": 1.1
                   },
                   "link_clicks": 1.1,
+                  "medium": "blimp",
                   "purchase_value": 1.1,
                   "purchases": 1.1,
                   "reach": 1.1,
@@ -5074,6 +5091,7 @@ import WhopSDK
                 progressPercent: 1.1
             )),
             linkClicks: 1.1,
+            medium: Nullable<AdGroupMedium>.value(AdGroupMedium.blimp),
             purchaseValue: 1.1,
             purchases: 1.1,
             reach: 1.1,
@@ -5348,6 +5366,7 @@ import WhopSDK
                         "progress_percent": 1.1
                       },
                       "link_clicks": 4400,
+                      "medium": "blimp",
                       "purchase_value": 7920,
                       "purchases": 44,
                       "reach": 0,
@@ -5587,6 +5606,7 @@ import WhopSDK
                         progressPercent: 1.1
                     )),
                     linkClicks: 4400,
+                    medium: Nullable<AdGroupMedium>.value(AdGroupMedium.blimp),
                     purchaseValue: 7920,
                     purchases: 44,
                     reach: 0,
@@ -5880,6 +5900,7 @@ import WhopSDK
                         "progress_percent": 1.1
                       },
                       "link_clicks": 1.1,
+                      "medium": "blimp",
                       "purchase_value": 1.1,
                       "purchases": 1.1,
                       "reach": 1.1,
@@ -6190,6 +6211,7 @@ import WhopSDK
                         "progress_percent": 1.1
                       },
                       "link_clicks": 1.1,
+                      "medium": "blimp",
                       "purchase_value": 1.1,
                       "purchases": 1.1,
                       "reach": 1.1,
@@ -6518,6 +6540,7 @@ import WhopSDK
                         progressPercent: 1.1
                     )),
                     linkClicks: 1.1,
+                    medium: Nullable<AdGroupMedium>.value(AdGroupMedium.blimp),
                     purchaseValue: 1.1,
                     purchases: 1.1,
                     reach: 1.1,
@@ -6834,6 +6857,7 @@ import WhopSDK
                         progressPercent: 1.1
                     )),
                     linkClicks: 1.1,
+                    medium: Nullable<AdGroupMedium>.value(AdGroupMedium.blimp),
                     purchaseValue: 1.1,
                     purchases: 1.1,
                     reach: 1.1,
@@ -7108,6 +7132,7 @@ import WhopSDK
                     "progress_percent": 1.1
                   },
                   "link_clicks": 4400,
+                  "medium": "blimp",
                   "purchase_value": 7920,
                   "purchases": 44,
                   "reach": 0,
@@ -7343,6 +7368,7 @@ import WhopSDK
                 progressPercent: 1.1
             )),
             linkClicks: 4400,
+            medium: Nullable<AdGroupMedium>.value(AdGroupMedium.blimp),
             purchaseValue: 7920,
             purchases: 44,
             reach: 0,
@@ -7631,6 +7657,7 @@ import WhopSDK
                     "progress_percent": 1.1
                   },
                   "link_clicks": 1.1,
+                  "medium": "blimp",
                   "purchase_value": 1.1,
                   "purchases": 1.1,
                   "reach": 1.1,
@@ -7955,6 +7982,7 @@ import WhopSDK
                 progressPercent: 1.1
             )),
             linkClicks: 1.1,
+            medium: Nullable<AdGroupMedium>.value(AdGroupMedium.blimp),
             purchaseValue: 1.1,
             purchases: 1.1,
             reach: 1.1,
@@ -8226,6 +8254,7 @@ import WhopSDK
                     "progress_percent": 1.1
                   },
                   "link_clicks": 4400,
+                  "medium": "blimp",
                   "purchase_value": 7920,
                   "purchases": 44,
                   "reach": 0,
@@ -8461,6 +8490,7 @@ import WhopSDK
                 progressPercent: 1.1
             )),
             linkClicks: 4400,
+            medium: Nullable<AdGroupMedium>.value(AdGroupMedium.blimp),
             purchaseValue: 7920,
             purchases: 44,
             reach: 0,
@@ -8749,6 +8779,7 @@ import WhopSDK
                     "progress_percent": 1.1
                   },
                   "link_clicks": 1.1,
+                  "medium": "blimp",
                   "purchase_value": 1.1,
                   "purchases": 1.1,
                   "reach": 1.1,
@@ -9073,6 +9104,7 @@ import WhopSDK
                 progressPercent: 1.1
             )),
             linkClicks: 1.1,
+            medium: Nullable<AdGroupMedium>.value(AdGroupMedium.blimp),
             purchaseValue: 1.1,
             purchases: 1.1,
             reach: 1.1,

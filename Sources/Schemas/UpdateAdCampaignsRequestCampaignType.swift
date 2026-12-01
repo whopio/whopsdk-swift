@@ -4,4 +4,5 @@ import Foundation
 public enum UpdateAdCampaignsRequestCampaignType: String, Codable, Hashable, CaseIterable, Sendable {
     case standard
     case search
+    case physical
 }
