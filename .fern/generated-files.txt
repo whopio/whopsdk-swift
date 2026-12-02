@@ -551,6 +551,9 @@ Sources/Schemas/AdResultEvent.swift
 Sources/Schemas/AdStat.swift
 Sources/Schemas/AdStatus.swift
 Sources/Schemas/AdText.swift
+Sources/Schemas/AdsCertification.swift
+Sources/Schemas/AdsCertificationBusinessType.swift
+Sources/Schemas/AdsCertificationCertificationType.swift
 Sources/Schemas/Affiliate.swift
 Sources/Schemas/AffiliateAppliesToPayments.swift
 Sources/Schemas/AffiliateAppliesToProducts.swift

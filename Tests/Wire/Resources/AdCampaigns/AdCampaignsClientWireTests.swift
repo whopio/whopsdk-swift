@@ -18,6 +18,17 @@ import WhopSDK
                         "route": "shine-time-auto-detailing",
                         "title": "Shine Time Auto Detailing"
                       },
+                      "account_ads_certifications": [
+                        {
+                          "business_name": null,
+                          "business_type": null,
+                          "certification_type": "prescription_drug_ads",
+                          "countries": [
+                            "countries"
+                          ],
+                          "url": null
+                        }
+                      ],
                       "added_to_cart_value": 12650,
                       "added_to_carts": 165,
                       "budget_amount": 50,
@@ -127,6 +138,17 @@ import WhopSDK
                         route: "shine-time-auto-detailing",
                         title: "Shine Time Auto Detailing"
                     )),
+                    accountAdsCertifications: [
+                        AdsCertification(
+                            businessName: .null,
+                            businessType: .null,
+                            certificationType: AdsCertificationCertificationType.prescriptionDrugAds,
+                            countries: [
+                                "countries"
+                            ],
+                            url: .null
+                        )
+                    ],
                     addedToCartValue: 12650,
                     addedToCarts: 165,
                     budgetAmount: Nullable<Double>.value(50),
@@ -237,6 +259,28 @@ import WhopSDK
                         "route": "route",
                         "title": "title"
                       },
+                      "account_ads_certifications": [
+                        {
+                          "business_name": "business_name",
+                          "business_type": "online_pharmacy",
+                          "certification_type": "prescription_drug_ads",
+                          "countries": [
+                            "countries",
+                            "countries"
+                          ],
+                          "url": "url"
+                        },
+                        {
+                          "business_name": "business_name",
+                          "business_type": "online_pharmacy",
+                          "certification_type": "prescription_drug_ads",
+                          "countries": [
+                            "countries",
+                            "countries"
+                          ],
+                          "url": "url"
+                        }
+                      ],
                       "added_to_cart_value": 1.1,
                       "added_to_carts": 1.1,
                       "budget_amount": 1.1,
@@ -339,6 +383,28 @@ import WhopSDK
                         "route": "route",
                         "title": "title"
                       },
+                      "account_ads_certifications": [
+                        {
+                          "business_name": "business_name",
+                          "business_type": "online_pharmacy",
+                          "certification_type": "prescription_drug_ads",
+                          "countries": [
+                            "countries",
+                            "countries"
+                          ],
+                          "url": "url"
+                        },
+                        {
+                          "business_name": "business_name",
+                          "business_type": "online_pharmacy",
+                          "certification_type": "prescription_drug_ads",
+                          "countries": [
+                            "countries",
+                            "countries"
+                          ],
+                          "url": "url"
+                        }
+                      ],
                       "added_to_cart_value": 1.1,
                       "added_to_carts": 1.1,
                       "budget_amount": 1.1,
@@ -459,6 +525,28 @@ import WhopSDK
                         route: "route",
                         title: "title"
                     )),
+                    accountAdsCertifications: [
+                        AdsCertification(
+                            businessName: Nullable<String>.value("business_name"),
+                            businessType: Nullable<AdsCertificationBusinessType>.value(AdsCertificationBusinessType.onlinePharmacy),
+                            certificationType: AdsCertificationCertificationType.prescriptionDrugAds,
+                            countries: [
+                                "countries",
+                                "countries"
+                            ],
+                            url: Nullable<String>.value("url")
+                        ),
+                        AdsCertification(
+                            businessName: Nullable<String>.value("business_name"),
+                            businessType: Nullable<AdsCertificationBusinessType>.value(AdsCertificationBusinessType.onlinePharmacy),
+                            certificationType: AdsCertificationCertificationType.prescriptionDrugAds,
+                            countries: [
+                                "countries",
+                                "countries"
+                            ],
+                            url: Nullable<String>.value("url")
+                        )
+                    ],
                     addedToCartValue: 1.1,
                     addedToCarts: 1.1,
                     budgetAmount: Nullable<Double>.value(1.1),
@@ -565,6 +653,28 @@ import WhopSDK
                         route: "route",
                         title: "title"
                     )),
+                    accountAdsCertifications: [
+                        AdsCertification(
+                            businessName: Nullable<String>.value("business_name"),
+                            businessType: Nullable<AdsCertificationBusinessType>.value(AdsCertificationBusinessType.onlinePharmacy),
+                            certificationType: AdsCertificationCertificationType.prescriptionDrugAds,
+                            countries: [
+                                "countries",
+                                "countries"
+                            ],
+                            url: Nullable<String>.value("url")
+                        ),
+                        AdsCertification(
+                            businessName: Nullable<String>.value("business_name"),
+                            businessType: Nullable<AdsCertificationBusinessType>.value(AdsCertificationBusinessType.onlinePharmacy),
+                            certificationType: AdsCertificationCertificationType.prescriptionDrugAds,
+                            countries: [
+                                "countries",
+                                "countries"
+                            ],
+                            url: Nullable<String>.value("url")
+                        )
+                    ],
                     addedToCartValue: 1.1,
                     addedToCarts: 1.1,
                     budgetAmount: Nullable<Double>.value(1.1),
@@ -688,6 +798,17 @@ import WhopSDK
                     "route": "shine-time-auto-detailing",
                     "title": "Shine Time Auto Detailing"
                   },
+                  "account_ads_certifications": [
+                    {
+                      "business_name": "business_name",
+                      "business_type": "online_pharmacy",
+                      "certification_type": "prescription_drug_ads",
+                      "countries": [
+                        "countries"
+                      ],
+                      "url": "url"
+                    }
+                  ],
                   "added_to_cart_value": 12650,
                   "added_to_carts": 165,
                   "budget_amount": 50,
@@ -787,6 +908,17 @@ import WhopSDK
                 route: "shine-time-auto-detailing",
                 title: "Shine Time Auto Detailing"
             )),
+            accountAdsCertifications: [
+                AdsCertification(
+                    businessName: Nullable<String>.value("business_name"),
+                    businessType: Nullable<AdsCertificationBusinessType>.value(AdsCertificationBusinessType.onlinePharmacy),
+                    certificationType: AdsCertificationCertificationType.prescriptionDrugAds,
+                    countries: [
+                        "countries"
+                    ],
+                    url: Nullable<String>.value("url")
+                )
+            ],
             addedToCartValue: 12650,
             addedToCarts: 165,
             budgetAmount: Nullable<Double>.value(50),
@@ -893,6 +1025,28 @@ import WhopSDK
                     "route": "route",
                     "title": "title"
                   },
+                  "account_ads_certifications": [
+                    {
+                      "business_name": "business_name",
+                      "business_type": "online_pharmacy",
+                      "certification_type": "prescription_drug_ads",
+                      "countries": [
+                        "countries",
+                        "countries"
+                      ],
+                      "url": "url"
+                    },
+                    {
+                      "business_name": "business_name",
+                      "business_type": "online_pharmacy",
+                      "certification_type": "prescription_drug_ads",
+                      "countries": [
+                        "countries",
+                        "countries"
+                      ],
+                      "url": "url"
+                    }
+                  ],
                   "added_to_cart_value": 1.1,
                   "added_to_carts": 1.1,
                   "budget_amount": 1.1,
@@ -1003,6 +1157,28 @@ import WhopSDK
                 route: "route",
                 title: "title"
             )),
+            accountAdsCertifications: [
+                AdsCertification(
+                    businessName: Nullable<String>.value("business_name"),
+                    businessType: Nullable<AdsCertificationBusinessType>.value(AdsCertificationBusinessType.onlinePharmacy),
+                    certificationType: AdsCertificationCertificationType.prescriptionDrugAds,
+                    countries: [
+                        "countries",
+                        "countries"
+                    ],
+                    url: Nullable<String>.value("url")
+                ),
+                AdsCertification(
+                    businessName: Nullable<String>.value("business_name"),
+                    businessType: Nullable<AdsCertificationBusinessType>.value(AdsCertificationBusinessType.onlinePharmacy),
+                    certificationType: AdsCertificationCertificationType.prescriptionDrugAds,
+                    countries: [
+                        "countries",
+                        "countries"
+                    ],
+                    url: Nullable<String>.value("url")
+                )
+            ],
             addedToCartValue: 1.1,
             addedToCarts: 1.1,
             budgetAmount: Nullable<Double>.value(1.1),
@@ -1124,6 +1300,17 @@ import WhopSDK
                     "route": "shine-time-auto-detailing",
                     "title": "Shine Time Auto Detailing"
                   },
+                  "account_ads_certifications": [
+                    {
+                      "business_name": "business_name",
+                      "business_type": "online_pharmacy",
+                      "certification_type": "prescription_drug_ads",
+                      "countries": [
+                        "countries"
+                      ],
+                      "url": "url"
+                    }
+                  ],
                   "added_to_cart_value": 12650,
                   "added_to_carts": 165,
                   "budget_amount": 50,
@@ -1223,6 +1410,17 @@ import WhopSDK
                 route: "shine-time-auto-detailing",
                 title: "Shine Time Auto Detailing"
             )),
+            accountAdsCertifications: [
+                AdsCertification(
+                    businessName: Nullable<String>.value("business_name"),
+                    businessType: Nullable<AdsCertificationBusinessType>.value(AdsCertificationBusinessType.onlinePharmacy),
+                    certificationType: AdsCertificationCertificationType.prescriptionDrugAds,
+                    countries: [
+                        "countries"
+                    ],
+                    url: Nullable<String>.value("url")
+                )
+            ],
             addedToCartValue: 12650,
             addedToCarts: 165,
             budgetAmount: Nullable<Double>.value(50),
@@ -1326,6 +1524,28 @@ import WhopSDK
                     "route": "route",
                     "title": "title"
                   },
+                  "account_ads_certifications": [
+                    {
+                      "business_name": "business_name",
+                      "business_type": "online_pharmacy",
+                      "certification_type": "prescription_drug_ads",
+                      "countries": [
+                        "countries",
+                        "countries"
+                      ],
+                      "url": "url"
+                    },
+                    {
+                      "business_name": "business_name",
+                      "business_type": "online_pharmacy",
+                      "certification_type": "prescription_drug_ads",
+                      "countries": [
+                        "countries",
+                        "countries"
+                      ],
+                      "url": "url"
+                    }
+                  ],
                   "added_to_cart_value": 1.1,
                   "added_to_carts": 1.1,
                   "budget_amount": 1.1,
@@ -1436,6 +1656,28 @@ import WhopSDK
                 route: "route",
                 title: "title"
             )),
+            accountAdsCertifications: [
+                AdsCertification(
+                    businessName: Nullable<String>.value("business_name"),
+                    businessType: Nullable<AdsCertificationBusinessType>.value(AdsCertificationBusinessType.onlinePharmacy),
+                    certificationType: AdsCertificationCertificationType.prescriptionDrugAds,
+                    countries: [
+                        "countries",
+                        "countries"
+                    ],
+                    url: Nullable<String>.value("url")
+                ),
+                AdsCertification(
+                    businessName: Nullable<String>.value("business_name"),
+                    businessType: Nullable<AdsCertificationBusinessType>.value(AdsCertificationBusinessType.onlinePharmacy),
+                    certificationType: AdsCertificationCertificationType.prescriptionDrugAds,
+                    countries: [
+                        "countries",
+                        "countries"
+                    ],
+                    url: Nullable<String>.value("url")
+                )
+            ],
             addedToCartValue: 1.1,
             addedToCarts: 1.1,
             budgetAmount: Nullable<Double>.value(1.1),
@@ -1610,6 +1852,17 @@ import WhopSDK
                     "route": "shine-time-auto-detailing",
                     "title": "Shine Time Auto Detailing"
                   },
+                  "account_ads_certifications": [
+                    {
+                      "business_name": "business_name",
+                      "business_type": "online_pharmacy",
+                      "certification_type": "prescription_drug_ads",
+                      "countries": [
+                        "countries"
+                      ],
+                      "url": "url"
+                    }
+                  ],
                   "added_to_cart_value": 12650,
                   "added_to_carts": 165,
                   "budget_amount": 50,
@@ -1709,6 +1962,17 @@ import WhopSDK
                 route: "shine-time-auto-detailing",
                 title: "Shine Time Auto Detailing"
             )),
+            accountAdsCertifications: [
+                AdsCertification(
+                    businessName: Nullable<String>.value("business_name"),
+                    businessType: Nullable<AdsCertificationBusinessType>.value(AdsCertificationBusinessType.onlinePharmacy),
+                    certificationType: AdsCertificationCertificationType.prescriptionDrugAds,
+                    countries: [
+                        "countries"
+                    ],
+                    url: Nullable<String>.value("url")
+                )
+            ],
             addedToCartValue: 12650,
             addedToCarts: 165,
             budgetAmount: Nullable<Double>.value(50),
@@ -1813,6 +2077,28 @@ import WhopSDK
                     "route": "route",
                     "title": "title"
                   },
+                  "account_ads_certifications": [
+                    {
+                      "business_name": "business_name",
+                      "business_type": "online_pharmacy",
+                      "certification_type": "prescription_drug_ads",
+                      "countries": [
+                        "countries",
+                        "countries"
+                      ],
+                      "url": "url"
+                    },
+                    {
+                      "business_name": "business_name",
+                      "business_type": "online_pharmacy",
+                      "certification_type": "prescription_drug_ads",
+                      "countries": [
+                        "countries",
+                        "countries"
+                      ],
+                      "url": "url"
+                    }
+                  ],
                   "added_to_cart_value": 1.1,
                   "added_to_carts": 1.1,
                   "budget_amount": 1.1,
@@ -1923,6 +2209,28 @@ import WhopSDK
                 route: "route",
                 title: "title"
             )),
+            accountAdsCertifications: [
+                AdsCertification(
+                    businessName: Nullable<String>.value("business_name"),
+                    businessType: Nullable<AdsCertificationBusinessType>.value(AdsCertificationBusinessType.onlinePharmacy),
+                    certificationType: AdsCertificationCertificationType.prescriptionDrugAds,
+                    countries: [
+                        "countries",
+                        "countries"
+                    ],
+                    url: Nullable<String>.value("url")
+                ),
+                AdsCertification(
+                    businessName: Nullable<String>.value("business_name"),
+                    businessType: Nullable<AdsCertificationBusinessType>.value(AdsCertificationBusinessType.onlinePharmacy),
+                    certificationType: AdsCertificationCertificationType.prescriptionDrugAds,
+                    countries: [
+                        "countries",
+                        "countries"
+                    ],
+                    url: Nullable<String>.value("url")
+                )
+            ],
             addedToCartValue: 1.1,
             addedToCarts: 1.1,
             budgetAmount: Nullable<Double>.value(1.1),
@@ -2042,6 +2350,17 @@ import WhopSDK
                     "route": "shine-time-auto-detailing",
                     "title": "Shine Time Auto Detailing"
                   },
+                  "account_ads_certifications": [
+                    {
+                      "business_name": "business_name",
+                      "business_type": "online_pharmacy",
+                      "certification_type": "prescription_drug_ads",
+                      "countries": [
+                        "countries"
+                      ],
+                      "url": "url"
+                    }
+                  ],
                   "added_to_cart_value": 12650,
                   "added_to_carts": 165,
                   "budget_amount": 50,
@@ -2141,6 +2460,17 @@ import WhopSDK
                 route: "shine-time-auto-detailing",
                 title: "Shine Time Auto Detailing"
             )),
+            accountAdsCertifications: [
+                AdsCertification(
+                    businessName: Nullable<String>.value("business_name"),
+                    businessType: Nullable<AdsCertificationBusinessType>.value(AdsCertificationBusinessType.onlinePharmacy),
+                    certificationType: AdsCertificationCertificationType.prescriptionDrugAds,
+                    countries: [
+                        "countries"
+                    ],
+                    url: Nullable<String>.value("url")
+                )
+            ],
             addedToCartValue: 12650,
             addedToCarts: 165,
             budgetAmount: Nullable<Double>.value(50),
@@ -2244,6 +2574,28 @@ import WhopSDK
                     "route": "route",
                     "title": "title"
                   },
+                  "account_ads_certifications": [
+                    {
+                      "business_name": "business_name",
+                      "business_type": "online_pharmacy",
+                      "certification_type": "prescription_drug_ads",
+                      "countries": [
+                        "countries",
+                        "countries"
+                      ],
+                      "url": "url"
+                    },
+                    {
+                      "business_name": "business_name",
+                      "business_type": "online_pharmacy",
+                      "certification_type": "prescription_drug_ads",
+                      "countries": [
+                        "countries",
+                        "countries"
+                      ],
+                      "url": "url"
+                    }
+                  ],
                   "added_to_cart_value": 1.1,
                   "added_to_carts": 1.1,
                   "budget_amount": 1.1,
@@ -2354,6 +2706,28 @@ import WhopSDK
                 route: "route",
                 title: "title"
             )),
+            accountAdsCertifications: [
+                AdsCertification(
+                    businessName: Nullable<String>.value("business_name"),
+                    businessType: Nullable<AdsCertificationBusinessType>.value(AdsCertificationBusinessType.onlinePharmacy),
+                    certificationType: AdsCertificationCertificationType.prescriptionDrugAds,
+                    countries: [
+                        "countries",
+                        "countries"
+                    ],
+                    url: Nullable<String>.value("url")
+                ),
+                AdsCertification(
+                    businessName: Nullable<String>.value("business_name"),
+                    businessType: Nullable<AdsCertificationBusinessType>.value(AdsCertificationBusinessType.onlinePharmacy),
+                    certificationType: AdsCertificationCertificationType.prescriptionDrugAds,
+                    countries: [
+                        "countries",
+                        "countries"
+                    ],
+                    url: Nullable<String>.value("url")
+                )
+            ],
             addedToCartValue: 1.1,
             addedToCarts: 1.1,
             budgetAmount: Nullable<Double>.value(1.1),
@@ -2474,6 +2848,17 @@ import WhopSDK
                         "route": "shine-time-auto-detailing",
                         "title": "Shine Time Auto Detailing"
                       },
+                      "account_ads_certifications": [
+                        {
+                          "business_name": null,
+                          "business_type": null,
+                          "certification_type": "prescription_drug_ads",
+                          "countries": [
+                            "countries"
+                          ],
+                          "url": null
+                        }
+                      ],
                       "added_to_cart_value": 12650,
                       "added_to_carts": 165,
                       "budget_amount": 50,
@@ -2577,6 +2962,17 @@ import WhopSDK
                         route: "shine-time-auto-detailing",
                         title: "Shine Time Auto Detailing"
                     )),
+                    accountAdsCertifications: [
+                        AdsCertification(
+                            businessName: .null,
+                            businessType: .null,
+                            certificationType: AdsCertificationCertificationType.prescriptionDrugAds,
+                            countries: [
+                                "countries"
+                            ],
+                            url: .null
+                        )
+                    ],
                     addedToCartValue: 12650,
                     addedToCarts: 165,
                     budgetAmount: Nullable<Double>.value(50),
@@ -2685,6 +3081,28 @@ import WhopSDK
                         "route": "route",
                         "title": "title"
                       },
+                      "account_ads_certifications": [
+                        {
+                          "business_name": "business_name",
+                          "business_type": "online_pharmacy",
+                          "certification_type": "prescription_drug_ads",
+                          "countries": [
+                            "countries",
+                            "countries"
+                          ],
+                          "url": "url"
+                        },
+                        {
+                          "business_name": "business_name",
+                          "business_type": "online_pharmacy",
+                          "certification_type": "prescription_drug_ads",
+                          "countries": [
+                            "countries",
+                            "countries"
+                          ],
+                          "url": "url"
+                        }
+                      ],
                       "added_to_cart_value": 1.1,
                       "added_to_carts": 1.1,
                       "budget_amount": 1.1,
@@ -2787,6 +3205,28 @@ import WhopSDK
                         "route": "route",
                         "title": "title"
                       },
+                      "account_ads_certifications": [
+                        {
+                          "business_name": "business_name",
+                          "business_type": "online_pharmacy",
+                          "certification_type": "prescription_drug_ads",
+                          "countries": [
+                            "countries",
+                            "countries"
+                          ],
+                          "url": "url"
+                        },
+                        {
+                          "business_name": "business_name",
+                          "business_type": "online_pharmacy",
+                          "certification_type": "prescription_drug_ads",
+                          "countries": [
+                            "countries",
+                            "countries"
+                          ],
+                          "url": "url"
+                        }
+                      ],
                       "added_to_cart_value": 1.1,
                       "added_to_carts": 1.1,
                       "budget_amount": 1.1,
@@ -2901,6 +3341,28 @@ import WhopSDK
                         route: "route",
                         title: "title"
                     )),
+                    accountAdsCertifications: [
+                        AdsCertification(
+                            businessName: Nullable<String>.value("business_name"),
+                            businessType: Nullable<AdsCertificationBusinessType>.value(AdsCertificationBusinessType.onlinePharmacy),
+                            certificationType: AdsCertificationCertificationType.prescriptionDrugAds,
+                            countries: [
+                                "countries",
+                                "countries"
+                            ],
+                            url: Nullable<String>.value("url")
+                        ),
+                        AdsCertification(
+                            businessName: Nullable<String>.value("business_name"),
+                            businessType: Nullable<AdsCertificationBusinessType>.value(AdsCertificationBusinessType.onlinePharmacy),
+                            certificationType: AdsCertificationCertificationType.prescriptionDrugAds,
+                            countries: [
+                                "countries",
+                                "countries"
+                            ],
+                            url: Nullable<String>.value("url")
+                        )
+                    ],
                     addedToCartValue: 1.1,
                     addedToCarts: 1.1,
                     budgetAmount: Nullable<Double>.value(1.1),
@@ -3007,6 +3469,28 @@ import WhopSDK
                         route: "route",
                         title: "title"
                     )),
+                    accountAdsCertifications: [
+                        AdsCertification(
+                            businessName: Nullable<String>.value("business_name"),
+                            businessType: Nullable<AdsCertificationBusinessType>.value(AdsCertificationBusinessType.onlinePharmacy),
+                            certificationType: AdsCertificationCertificationType.prescriptionDrugAds,
+                            countries: [
+                                "countries",
+                                "countries"
+                            ],
+                            url: Nullable<String>.value("url")
+                        ),
+                        AdsCertification(
+                            businessName: Nullable<String>.value("business_name"),
+                            businessType: Nullable<AdsCertificationBusinessType>.value(AdsCertificationBusinessType.onlinePharmacy),
+                            certificationType: AdsCertificationCertificationType.prescriptionDrugAds,
+                            countries: [
+                                "countries",
+                                "countries"
+                            ],
+                            url: Nullable<String>.value("url")
+                        )
+                    ],
                     addedToCartValue: 1.1,
                     addedToCarts: 1.1,
                     budgetAmount: Nullable<Double>.value(1.1),
@@ -3128,6 +3612,17 @@ import WhopSDK
                     "route": "shine-time-auto-detailing",
                     "title": "Shine Time Auto Detailing"
                   },
+                  "account_ads_certifications": [
+                    {
+                      "business_name": "business_name",
+                      "business_type": "online_pharmacy",
+                      "certification_type": "prescription_drug_ads",
+                      "countries": [
+                        "countries"
+                      ],
+                      "url": "url"
+                    }
+                  ],
                   "added_to_cart_value": 12650,
                   "added_to_carts": 165,
                   "budget_amount": 50,
@@ -3227,6 +3722,17 @@ import WhopSDK
                 route: "shine-time-auto-detailing",
                 title: "Shine Time Auto Detailing"
             )),
+            accountAdsCertifications: [
+                AdsCertification(
+                    businessName: Nullable<String>.value("business_name"),
+                    businessType: Nullable<AdsCertificationBusinessType>.value(AdsCertificationBusinessType.onlinePharmacy),
+                    certificationType: AdsCertificationCertificationType.prescriptionDrugAds,
+                    countries: [
+                        "countries"
+                    ],
+                    url: Nullable<String>.value("url")
+                )
+            ],
             addedToCartValue: 12650,
             addedToCarts: 165,
             budgetAmount: Nullable<Double>.value(50),
@@ -3330,6 +3836,28 @@ import WhopSDK
                     "route": "route",
                     "title": "title"
                   },
+                  "account_ads_certifications": [
+                    {
+                      "business_name": "business_name",
+                      "business_type": "online_pharmacy",
+                      "certification_type": "prescription_drug_ads",
+                      "countries": [
+                        "countries",
+                        "countries"
+                      ],
+                      "url": "url"
+                    },
+                    {
+                      "business_name": "business_name",
+                      "business_type": "online_pharmacy",
+                      "certification_type": "prescription_drug_ads",
+                      "countries": [
+                        "countries",
+                        "countries"
+                      ],
+                      "url": "url"
+                    }
+                  ],
                   "added_to_cart_value": 1.1,
                   "added_to_carts": 1.1,
                   "budget_amount": 1.1,
@@ -3440,6 +3968,28 @@ import WhopSDK
                 route: "route",
                 title: "title"
             )),
+            accountAdsCertifications: [
+                AdsCertification(
+                    businessName: Nullable<String>.value("business_name"),
+                    businessType: Nullable<AdsCertificationBusinessType>.value(AdsCertificationBusinessType.onlinePharmacy),
+                    certificationType: AdsCertificationCertificationType.prescriptionDrugAds,
+                    countries: [
+                        "countries",
+                        "countries"
+                    ],
+                    url: Nullable<String>.value("url")
+                ),
+                AdsCertification(
+                    businessName: Nullable<String>.value("business_name"),
+                    businessType: Nullable<AdsCertificationBusinessType>.value(AdsCertificationBusinessType.onlinePharmacy),
+                    certificationType: AdsCertificationCertificationType.prescriptionDrugAds,
+                    countries: [
+                        "countries",
+                        "countries"
+                    ],
+                    url: Nullable<String>.value("url")
+                )
+            ],
             addedToCartValue: 1.1,
             addedToCarts: 1.1,
             budgetAmount: Nullable<Double>.value(1.1),
@@ -3558,6 +4108,17 @@ import WhopSDK
                     "route": "shine-time-auto-detailing",
                     "title": "Shine Time Auto Detailing"
                   },
+                  "account_ads_certifications": [
+                    {
+                      "business_name": "business_name",
+                      "business_type": "online_pharmacy",
+                      "certification_type": "prescription_drug_ads",
+                      "countries": [
+                        "countries"
+                      ],
+                      "url": "url"
+                    }
+                  ],
                   "added_to_cart_value": 12650,
                   "added_to_carts": 165,
                   "budget_amount": 50,
@@ -3657,6 +4218,17 @@ import WhopSDK
                 route: "shine-time-auto-detailing",
                 title: "Shine Time Auto Detailing"
             )),
+            accountAdsCertifications: [
+                AdsCertification(
+                    businessName: Nullable<String>.value("business_name"),
+                    businessType: Nullable<AdsCertificationBusinessType>.value(AdsCertificationBusinessType.onlinePharmacy),
+                    certificationType: AdsCertificationCertificationType.prescriptionDrugAds,
+                    countries: [
+                        "countries"
+                    ],
+                    url: Nullable<String>.value("url")
+                )
+            ],
             addedToCartValue: 12650,
             addedToCarts: 165,
             budgetAmount: Nullable<Double>.value(50),
@@ -3760,6 +4332,28 @@ import WhopSDK
                     "route": "route",
                     "title": "title"
                   },
+                  "account_ads_certifications": [
+                    {
+                      "business_name": "business_name",
+                      "business_type": "online_pharmacy",
+                      "certification_type": "prescription_drug_ads",
+                      "countries": [
+                        "countries",
+                        "countries"
+                      ],
+                      "url": "url"
+                    },
+                    {
+                      "business_name": "business_name",
+                      "business_type": "online_pharmacy",
+                      "certification_type": "prescription_drug_ads",
+                      "countries": [
+                        "countries",
+                        "countries"
+                      ],
+                      "url": "url"
+                    }
+                  ],
                   "added_to_cart_value": 1.1,
                   "added_to_carts": 1.1,
                   "budget_amount": 1.1,
@@ -3870,6 +4464,28 @@ import WhopSDK
                 route: "route",
                 title: "title"
             )),
+            accountAdsCertifications: [
+                AdsCertification(
+                    businessName: Nullable<String>.value("business_name"),
+                    businessType: Nullable<AdsCertificationBusinessType>.value(AdsCertificationBusinessType.onlinePharmacy),
+                    certificationType: AdsCertificationCertificationType.prescriptionDrugAds,
+                    countries: [
+                        "countries",
+                        "countries"
+                    ],
+                    url: Nullable<String>.value("url")
+                ),
+                AdsCertification(
+                    businessName: Nullable<String>.value("business_name"),
+                    businessType: Nullable<AdsCertificationBusinessType>.value(AdsCertificationBusinessType.onlinePharmacy),
+                    certificationType: AdsCertificationCertificationType.prescriptionDrugAds,
+                    countries: [
+                        "countries",
+                        "countries"
+                    ],
+                    url: Nullable<String>.value("url")
+                )
+            ],
             addedToCartValue: 1.1,
             addedToCarts: 1.1,
             budgetAmount: Nullable<Double>.value(1.1),

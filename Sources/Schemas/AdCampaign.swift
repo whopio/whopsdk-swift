@@ -3,6 +3,7 @@ import Foundation
 public struct AdCampaign: Codable, Hashable, Sendable {
     /// The business running this campaign, with the name and logo its ads show.
     public let account: Nullable<StorefrontAccount>
+    public let accountAdsCertifications: [AdsCertification]
     /// USD value attributed to add-to-cart events. Sums the value sent with each event, normalized to USD; events without a value contribute 0.
     public let addedToCartValue: Double
     /// Whop pixel-attributed add-to-cart events, last-click.
@@ -136,6 +137,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
 
     public init(
         account: Nullable<StorefrontAccount>,
+        accountAdsCertifications: [AdsCertification],
         addedToCartValue: Double,
         addedToCarts: Double,
         budgetAmount: Nullable<Double>,
@@ -204,6 +206,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.account = account
+        self.accountAdsCertifications = accountAdsCertifications
         self.addedToCartValue = addedToCartValue
         self.addedToCarts = addedToCarts
         self.budgetAmount = budgetAmount
@@ -275,6 +278,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.account = try container.decode(Nullable<StorefrontAccount>.self, forKey: .account)
+        self.accountAdsCertifications = try container.decode([AdsCertification].self, forKey: .accountAdsCertifications)
         self.addedToCartValue = try container.decode(Double.self, forKey: .addedToCartValue)
         self.addedToCarts = try container.decode(Double.self, forKey: .addedToCarts)
         self.budgetAmount = try container.decode(Nullable<Double>.self, forKey: .budgetAmount)
@@ -347,6 +351,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.account, forKey: .account)
+        try container.encode(self.accountAdsCertifications, forKey: .accountAdsCertifications)
         try container.encode(self.addedToCartValue, forKey: .addedToCartValue)
         try container.encode(self.addedToCarts, forKey: .addedToCarts)
         try container.encode(self.budgetAmount, forKey: .budgetAmount)
@@ -417,6 +422,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
         case account
+        case accountAdsCertifications = "account_ads_certifications"
         case addedToCartValue = "added_to_cart_value"
         case addedToCarts = "added_to_carts"
         case budgetAmount = "budget_amount"

@@ -3,6 +3,7 @@ import Foundation
 public struct PostAdCampaignUpdatedPayloadData: Codable, Hashable, Sendable {
     /// The business running this campaign, with the name and logo its ads show.
     public let account: Nullable<StorefrontAccount>
+    public let accountAdsCertifications: [AdsCertification]
     /// The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead.
     public let budgetAmount: Nullable<Double>
     /// The same budget stated in `budget_currency` at today's exchange rate, for display in the account's ads reporting currency. `null` when `budget_amount` is.
@@ -46,6 +47,7 @@ public struct PostAdCampaignUpdatedPayloadData: Codable, Hashable, Sendable {
 
     public init(
         account: Nullable<StorefrontAccount>,
+        accountAdsCertifications: [AdsCertification],
         budgetAmount: Nullable<Double>,
         budgetAmountLocal: Nullable<Double>,
         budgetCurrency: String,
@@ -69,6 +71,7 @@ public struct PostAdCampaignUpdatedPayloadData: Codable, Hashable, Sendable {
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.account = account
+        self.accountAdsCertifications = accountAdsCertifications
         self.budgetAmount = budgetAmount
         self.budgetAmountLocal = budgetAmountLocal
         self.budgetCurrency = budgetCurrency
@@ -95,6 +98,7 @@ public struct PostAdCampaignUpdatedPayloadData: Codable, Hashable, Sendable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.account = try container.decode(Nullable<StorefrontAccount>.self, forKey: .account)
+        self.accountAdsCertifications = try container.decode([AdsCertification].self, forKey: .accountAdsCertifications)
         self.budgetAmount = try container.decode(Nullable<Double>.self, forKey: .budgetAmount)
         self.budgetAmountLocal = try container.decode(Nullable<Double>.self, forKey: .budgetAmountLocal)
         self.budgetCurrency = try container.decode(String.self, forKey: .budgetCurrency)
@@ -122,6 +126,7 @@ public struct PostAdCampaignUpdatedPayloadData: Codable, Hashable, Sendable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.account, forKey: .account)
+        try container.encode(self.accountAdsCertifications, forKey: .accountAdsCertifications)
         try container.encode(self.budgetAmount, forKey: .budgetAmount)
         try container.encode(self.budgetAmountLocal, forKey: .budgetAmountLocal)
         try container.encode(self.budgetCurrency, forKey: .budgetCurrency)
@@ -147,6 +152,7 @@ public struct PostAdCampaignUpdatedPayloadData: Codable, Hashable, Sendable {
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
         case account
+        case accountAdsCertifications = "account_ads_certifications"
         case budgetAmount = "budget_amount"
         case budgetAmountLocal = "budget_amount_local"
         case budgetCurrency = "budget_currency"
