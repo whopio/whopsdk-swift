@@ -42,6 +42,8 @@ extension Requests {
         public let merchantOfRecord: UpdatePreferencesRequestMerchantOfRecord?
         /// Whether this account's active payment rules apply to future off-session charges, including renewals. Off by default. Requires the payment:manage scope on your API key.
         public let offSessionPaymentRules: Bool?
+        /// Receipt that every register of the account's point of sale prints. Requires the `company:manage_checkout` scope on your API key.
+        public let posReceipt: UpdatePreferencesRequestPosReceipt?
         /// Settle every new sale into this currency, regardless of the plan's currency or what the buyer paid in; sales converted this way carry an additional 0.5% FX fee. Pass `null` to go back to settling each sale in its plan's currency. Changing it never converts money already in your balances, and it can change at most once a day (see `preferred_settlement_currency_changeable_at`). Requires the `payout:account:update` scope on your API key.
         public let preferredSettlementCurrency: Nullable<UpdatePreferencesRequestPreferredSettlementCurrency>?
         /// Whether Whop emails members the day before their membership renews or their free trial converts. Set it to `false` to stop that reminder. Members still get the reminders card networks require. Requires the `company:update` scope on your API key.
@@ -78,6 +80,7 @@ extension Requests {
             feedbackOptions: [UpdatePreferencesRequestFeedbackOptionsItem]? = nil,
             merchantOfRecord: UpdatePreferencesRequestMerchantOfRecord? = nil,
             offSessionPaymentRules: Bool? = nil,
+            posReceipt: UpdatePreferencesRequestPosReceipt? = nil,
             preferredSettlementCurrency: Nullable<UpdatePreferencesRequestPreferredSettlementCurrency>? = nil,
             renewalReminderEmails: Bool? = nil,
             reviewRequestEmails: Bool? = nil,
@@ -106,6 +109,7 @@ extension Requests {
             self.feedbackOptions = feedbackOptions
             self.merchantOfRecord = merchantOfRecord
             self.offSessionPaymentRules = offSessionPaymentRules
+            self.posReceipt = posReceipt
             self.preferredSettlementCurrency = preferredSettlementCurrency
             self.renewalReminderEmails = renewalReminderEmails
             self.reviewRequestEmails = reviewRequestEmails
@@ -137,6 +141,7 @@ extension Requests {
             self.feedbackOptions = try container.decodeIfPresent([UpdatePreferencesRequestFeedbackOptionsItem].self, forKey: .feedbackOptions)
             self.merchantOfRecord = try container.decodeIfPresent(UpdatePreferencesRequestMerchantOfRecord.self, forKey: .merchantOfRecord)
             self.offSessionPaymentRules = try container.decodeIfPresent(Bool.self, forKey: .offSessionPaymentRules)
+            self.posReceipt = try container.decodeIfPresent(UpdatePreferencesRequestPosReceipt.self, forKey: .posReceipt)
             self.preferredSettlementCurrency = try container.decodeNullableIfPresent(UpdatePreferencesRequestPreferredSettlementCurrency.self, forKey: .preferredSettlementCurrency)
             self.renewalReminderEmails = try container.decodeIfPresent(Bool.self, forKey: .renewalReminderEmails)
             self.reviewRequestEmails = try container.decodeIfPresent(Bool.self, forKey: .reviewRequestEmails)
@@ -169,6 +174,7 @@ extension Requests {
             try container.encodeIfPresent(self.feedbackOptions, forKey: .feedbackOptions)
             try container.encodeIfPresent(self.merchantOfRecord, forKey: .merchantOfRecord)
             try container.encodeIfPresent(self.offSessionPaymentRules, forKey: .offSessionPaymentRules)
+            try container.encodeIfPresent(self.posReceipt, forKey: .posReceipt)
             try container.encodeNullableIfPresent(self.preferredSettlementCurrency, forKey: .preferredSettlementCurrency)
             try container.encodeIfPresent(self.renewalReminderEmails, forKey: .renewalReminderEmails)
             try container.encodeIfPresent(self.reviewRequestEmails, forKey: .reviewRequestEmails)
@@ -199,6 +205,7 @@ extension Requests {
             case feedbackOptions = "feedback_options"
             case merchantOfRecord = "merchant_of_record"
             case offSessionPaymentRules = "off_session_payment_rules"
+            case posReceipt = "pos_receipt"
             case preferredSettlementCurrency = "preferred_settlement_currency"
             case renewalReminderEmails = "renewal_reminder_emails"
             case reviewRequestEmails = "review_request_emails"

@@ -53,6 +53,8 @@ public struct RetrievePreferencesResponse: Codable, Hashable, Sendable {
     public let merchantOfRecord: Nullable<RetrievePreferencesResponseMerchantOfRecord>
     /// Whether all active account payment rules apply to future off-session charges, including renewals. Off by default. Requires the payment:manage scope to change.
     public let offSessionPaymentRules: Bool
+    /// The receipt that every register of the account's point of sale prints. Defaults apply to each field the account has not set.
+    public let posReceipt: PosReceiptPreferences
     /// Lowercase ISO currency code every new sale settles into, regardless of the plan's currency or what the buyer paid in. Sales converted this way carry an additional 0.5% FX fee. `null` when the account settles each sale in its plan's currency.
     public let preferredSettlementCurrency: Nullable<RetrievePreferencesResponsePreferredSettlementCurrency>
     /// When `preferred_settlement_currency` may next be changed or turned off, as an ISO 8601 timestamp. It can change at most once a day. `null` when it may change now.
@@ -97,6 +99,7 @@ public struct RetrievePreferencesResponse: Codable, Hashable, Sendable {
         feedbackOptions: [RetrievePreferencesResponseFeedbackOptionsItem],
         merchantOfRecord: Nullable<RetrievePreferencesResponseMerchantOfRecord>,
         offSessionPaymentRules: Bool,
+        posReceipt: PosReceiptPreferences,
         preferredSettlementCurrency: Nullable<RetrievePreferencesResponsePreferredSettlementCurrency>,
         preferredSettlementCurrencyChangeableAt: Nullable<String>,
         renewalReminderEmails: Bool,
@@ -132,6 +135,7 @@ public struct RetrievePreferencesResponse: Codable, Hashable, Sendable {
         self.feedbackOptions = feedbackOptions
         self.merchantOfRecord = merchantOfRecord
         self.offSessionPaymentRules = offSessionPaymentRules
+        self.posReceipt = posReceipt
         self.preferredSettlementCurrency = preferredSettlementCurrency
         self.preferredSettlementCurrencyChangeableAt = preferredSettlementCurrencyChangeableAt
         self.renewalReminderEmails = renewalReminderEmails
@@ -170,6 +174,7 @@ public struct RetrievePreferencesResponse: Codable, Hashable, Sendable {
         self.feedbackOptions = try container.decode([RetrievePreferencesResponseFeedbackOptionsItem].self, forKey: .feedbackOptions)
         self.merchantOfRecord = try container.decode(Nullable<RetrievePreferencesResponseMerchantOfRecord>.self, forKey: .merchantOfRecord)
         self.offSessionPaymentRules = try container.decode(Bool.self, forKey: .offSessionPaymentRules)
+        self.posReceipt = try container.decode(PosReceiptPreferences.self, forKey: .posReceipt)
         self.preferredSettlementCurrency = try container.decode(Nullable<RetrievePreferencesResponsePreferredSettlementCurrency>.self, forKey: .preferredSettlementCurrency)
         self.preferredSettlementCurrencyChangeableAt = try container.decode(Nullable<String>.self, forKey: .preferredSettlementCurrencyChangeableAt)
         self.renewalReminderEmails = try container.decode(Bool.self, forKey: .renewalReminderEmails)
@@ -209,6 +214,7 @@ public struct RetrievePreferencesResponse: Codable, Hashable, Sendable {
         try container.encode(self.feedbackOptions, forKey: .feedbackOptions)
         try container.encode(self.merchantOfRecord, forKey: .merchantOfRecord)
         try container.encode(self.offSessionPaymentRules, forKey: .offSessionPaymentRules)
+        try container.encode(self.posReceipt, forKey: .posReceipt)
         try container.encode(self.preferredSettlementCurrency, forKey: .preferredSettlementCurrency)
         try container.encode(self.preferredSettlementCurrencyChangeableAt, forKey: .preferredSettlementCurrencyChangeableAt)
         try container.encode(self.renewalReminderEmails, forKey: .renewalReminderEmails)
@@ -246,6 +252,7 @@ public struct RetrievePreferencesResponse: Codable, Hashable, Sendable {
         case feedbackOptions = "feedback_options"
         case merchantOfRecord = "merchant_of_record"
         case offSessionPaymentRules = "off_session_payment_rules"
+        case posReceipt = "pos_receipt"
         case preferredSettlementCurrency = "preferred_settlement_currency"
         case preferredSettlementCurrencyChangeableAt = "preferred_settlement_currency_changeable_at"
         case renewalReminderEmails = "renewal_reminder_emails"

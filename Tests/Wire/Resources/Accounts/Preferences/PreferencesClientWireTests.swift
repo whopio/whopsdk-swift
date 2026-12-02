@@ -121,6 +121,27 @@ import WhopSDK
                   ],
                   "merchant_of_record": "whop",
                   "off_session_payment_rules": false,
+                  "pos_receipt": {
+                    "footer_message": "",
+                    "header_message": "",
+                    "logo": {
+                      "file_id": "file_id",
+                      "file_url": "file_url",
+                      "size": "small",
+                      "style": "shaded"
+                    },
+                    "paper_width": "mm58",
+                    "print_after_sales": false,
+                    "qr_codes": [
+                      {
+                        "label": "label",
+                        "type": "reviews",
+                        "value": "value"
+                      }
+                    ],
+                    "return_policy": "",
+                    "show_address": false
+                  },
                   "preferred_settlement_currency": "usd",
                   "preferred_settlement_currency_changeable_at": "preferred_settlement_currency_changeable_at",
                   "renewal_reminder_emails": true,
@@ -250,6 +271,27 @@ import WhopSDK
             ],
             merchantOfRecord: Nullable<RetrievePreferencesResponseMerchantOfRecord>.value(RetrievePreferencesResponseMerchantOfRecord.whop),
             offSessionPaymentRules: false,
+            posReceipt: PosReceiptPreferences(
+                footerMessage: "",
+                headerMessage: "",
+                logo: Nullable<PosReceiptLogo>.value(PosReceiptLogo(
+                    fileId: Nullable<String>.value("file_id"),
+                    fileUrl: Nullable<String>.value("file_url"),
+                    size: PosReceiptLogoSize.small,
+                    style: PosReceiptLogoStyle.shaded
+                )),
+                paperWidth: Nullable<PosReceiptPreferencesPaperWidth>.value(PosReceiptPreferencesPaperWidth.mm58),
+                printAfterSales: false,
+                qrCodes: [
+                    PosReceiptQrCode(
+                        label: "label",
+                        type: PosReceiptQrCodeType.reviews,
+                        value: "value"
+                    )
+                ],
+                returnPolicy: "",
+                showAddress: false
+            ),
             preferredSettlementCurrency: Nullable<RetrievePreferencesResponsePreferredSettlementCurrency>.value(RetrievePreferencesResponsePreferredSettlementCurrency.usd),
             preferredSettlementCurrencyChangeableAt: Nullable<String>.value("preferred_settlement_currency_changeable_at"),
             renewalReminderEmails: true,
@@ -418,6 +460,32 @@ import WhopSDK
                   ],
                   "merchant_of_record": "whop",
                   "off_session_payment_rules": true,
+                  "pos_receipt": {
+                    "footer_message": "footer_message",
+                    "header_message": "header_message",
+                    "logo": {
+                      "file_id": "file_id",
+                      "file_url": "file_url",
+                      "size": "small",
+                      "style": "shaded"
+                    },
+                    "paper_width": "mm58",
+                    "print_after_sales": true,
+                    "qr_codes": [
+                      {
+                        "label": "label",
+                        "type": "reviews",
+                        "value": "value"
+                      },
+                      {
+                        "label": "label",
+                        "type": "reviews",
+                        "value": "value"
+                      }
+                    ],
+                    "return_policy": "return_policy",
+                    "show_address": true
+                  },
                   "preferred_settlement_currency": "usd",
                   "preferred_settlement_currency_changeable_at": "preferred_settlement_currency_changeable_at",
                   "renewal_reminder_emails": true,
@@ -582,6 +650,32 @@ import WhopSDK
             ],
             merchantOfRecord: Nullable<RetrievePreferencesResponseMerchantOfRecord>.value(RetrievePreferencesResponseMerchantOfRecord.whop),
             offSessionPaymentRules: true,
+            posReceipt: PosReceiptPreferences(
+                footerMessage: "footer_message",
+                headerMessage: "header_message",
+                logo: Nullable<PosReceiptLogo>.value(PosReceiptLogo(
+                    fileId: Nullable<String>.value("file_id"),
+                    fileUrl: Nullable<String>.value("file_url"),
+                    size: PosReceiptLogoSize.small,
+                    style: PosReceiptLogoStyle.shaded
+                )),
+                paperWidth: Nullable<PosReceiptPreferencesPaperWidth>.value(PosReceiptPreferencesPaperWidth.mm58),
+                printAfterSales: true,
+                qrCodes: [
+                    PosReceiptQrCode(
+                        label: "label",
+                        type: PosReceiptQrCodeType.reviews,
+                        value: "value"
+                    ),
+                    PosReceiptQrCode(
+                        label: "label",
+                        type: PosReceiptQrCodeType.reviews,
+                        value: "value"
+                    )
+                ],
+                returnPolicy: "return_policy",
+                showAddress: true
+            ),
             preferredSettlementCurrency: Nullable<RetrievePreferencesResponsePreferredSettlementCurrency>.value(RetrievePreferencesResponsePreferredSettlementCurrency.usd),
             preferredSettlementCurrencyChangeableAt: Nullable<String>.value("preferred_settlement_currency_changeable_at"),
             renewalReminderEmails: true,
@@ -715,6 +809,27 @@ import WhopSDK
                   ],
                   "merchant_of_record": "whop",
                   "off_session_payment_rules": false,
+                  "pos_receipt": {
+                    "footer_message": "",
+                    "header_message": "",
+                    "logo": {
+                      "file_id": "file_id",
+                      "file_url": "file_url",
+                      "size": "small",
+                      "style": "shaded"
+                    },
+                    "paper_width": "mm58",
+                    "print_after_sales": false,
+                    "qr_codes": [
+                      {
+                        "label": "label",
+                        "type": "reviews",
+                        "value": "value"
+                      }
+                    ],
+                    "return_policy": "",
+                    "show_address": false
+                  },
                   "preferred_settlement_currency": "usd",
                   "preferred_settlement_currency_changeable_at": "2026-01-01T12:00:00.000Z",
                   "renewal_reminder_emails": true,
@@ -844,6 +959,27 @@ import WhopSDK
             ],
             merchantOfRecord: Nullable<UpdatePreferencesResponseMerchantOfRecord>.value(UpdatePreferencesResponseMerchantOfRecord.whop),
             offSessionPaymentRules: false,
+            posReceipt: PosReceiptPreferences(
+                footerMessage: "",
+                headerMessage: "",
+                logo: Nullable<PosReceiptLogo>.value(PosReceiptLogo(
+                    fileId: Nullable<String>.value("file_id"),
+                    fileUrl: Nullable<String>.value("file_url"),
+                    size: PosReceiptLogoSize.small,
+                    style: PosReceiptLogoStyle.shaded
+                )),
+                paperWidth: Nullable<PosReceiptPreferencesPaperWidth>.value(PosReceiptPreferencesPaperWidth.mm58),
+                printAfterSales: false,
+                qrCodes: [
+                    PosReceiptQrCode(
+                        label: "label",
+                        type: PosReceiptQrCodeType.reviews,
+                        value: "value"
+                    )
+                ],
+                returnPolicy: "",
+                showAddress: false
+            ),
             preferredSettlementCurrency: Nullable<UpdatePreferencesResponsePreferredSettlementCurrency>.value(UpdatePreferencesResponsePreferredSettlementCurrency.usd),
             preferredSettlementCurrencyChangeableAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             renewalReminderEmails: true,
@@ -1013,6 +1149,32 @@ import WhopSDK
                   ],
                   "merchant_of_record": "whop",
                   "off_session_payment_rules": true,
+                  "pos_receipt": {
+                    "footer_message": "footer_message",
+                    "header_message": "header_message",
+                    "logo": {
+                      "file_id": "file_id",
+                      "file_url": "file_url",
+                      "size": "small",
+                      "style": "shaded"
+                    },
+                    "paper_width": "mm58",
+                    "print_after_sales": true,
+                    "qr_codes": [
+                      {
+                        "label": "label",
+                        "type": "reviews",
+                        "value": "value"
+                      },
+                      {
+                        "label": "label",
+                        "type": "reviews",
+                        "value": "value"
+                      }
+                    ],
+                    "return_policy": "return_policy",
+                    "show_address": true
+                  },
                   "preferred_settlement_currency": "usd",
                   "preferred_settlement_currency_changeable_at": "preferred_settlement_currency_changeable_at",
                   "renewal_reminder_emails": true,
@@ -1177,6 +1339,32 @@ import WhopSDK
             ],
             merchantOfRecord: Nullable<UpdatePreferencesResponseMerchantOfRecord>.value(UpdatePreferencesResponseMerchantOfRecord.whop),
             offSessionPaymentRules: true,
+            posReceipt: PosReceiptPreferences(
+                footerMessage: "footer_message",
+                headerMessage: "header_message",
+                logo: Nullable<PosReceiptLogo>.value(PosReceiptLogo(
+                    fileId: Nullable<String>.value("file_id"),
+                    fileUrl: Nullable<String>.value("file_url"),
+                    size: PosReceiptLogoSize.small,
+                    style: PosReceiptLogoStyle.shaded
+                )),
+                paperWidth: Nullable<PosReceiptPreferencesPaperWidth>.value(PosReceiptPreferencesPaperWidth.mm58),
+                printAfterSales: true,
+                qrCodes: [
+                    PosReceiptQrCode(
+                        label: "label",
+                        type: PosReceiptQrCodeType.reviews,
+                        value: "value"
+                    ),
+                    PosReceiptQrCode(
+                        label: "label",
+                        type: PosReceiptQrCodeType.reviews,
+                        value: "value"
+                    )
+                ],
+                returnPolicy: "return_policy",
+                showAddress: true
+            ),
             preferredSettlementCurrency: Nullable<UpdatePreferencesResponsePreferredSettlementCurrency>.value(UpdatePreferencesResponsePreferredSettlementCurrency.usd),
             preferredSettlementCurrencyChangeableAt: Nullable<String>.value("preferred_settlement_currency_changeable_at"),
             renewalReminderEmails: true,
