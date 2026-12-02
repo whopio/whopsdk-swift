@@ -8,10 +8,8 @@ extension Requests {
         public let collectionMethod: Nullable<SendInvoicesRequestCollectionMethod>?
         /// A note to the customer in the quote email. It is not stored. Only with `send_as` set to `quote`. Defaults to "Please review and accept this quote" when it is blank or left out.
         public let message: Nullable<String>?
-        /// A fixed amount in the invoice's currency to bill as a deposit when the customer signs, such as `200` for $200.00. It must be less than the quote total. Mutually exclusive with `quote_deposit_percentage`. Only with `send_as` set to `quote`.
-        public let quoteDepositAmount: Nullable<Double>?
-        /// The share of the quote to bill as a deposit when the customer signs, such as `30` for 30%. The customer is then taken to pay it. Only with `send_as` set to `quote`.
-        public let quoteDepositPercentage: Nullable<Double>?
+        /// The quote's deposit. Only with `send_as` set to `quote`. Left out or `null`, a quote sent again keeps its deposit.
+        public let quote: Nullable<SendInvoicesRequestQuote>?
         /// How to send the draft. `invoice` issues it and emails it to be paid. `quote` emails it as a quote and keeps it a draft. Defaults to `invoice`.
         public let sendAs: SendInvoicesRequestSendAs?
         /// When to send the draft, as an ISO 8601 timestamp in the future. Omit to send now.
@@ -23,8 +21,7 @@ extension Requests {
             chargeAt: Nullable<Date>? = nil,
             collectionMethod: Nullable<SendInvoicesRequestCollectionMethod>? = nil,
             message: Nullable<String>? = nil,
-            quoteDepositAmount: Nullable<Double>? = nil,
-            quoteDepositPercentage: Nullable<Double>? = nil,
+            quote: Nullable<SendInvoicesRequestQuote>? = nil,
             sendAs: SendInvoicesRequestSendAs? = nil,
             sendAt: Nullable<Date>? = nil,
             additionalProperties: [String: JSONValue] = .init()
@@ -32,8 +29,7 @@ extension Requests {
             self.chargeAt = chargeAt
             self.collectionMethod = collectionMethod
             self.message = message
-            self.quoteDepositAmount = quoteDepositAmount
-            self.quoteDepositPercentage = quoteDepositPercentage
+            self.quote = quote
             self.sendAs = sendAs
             self.sendAt = sendAt
             self.additionalProperties = additionalProperties
@@ -44,8 +40,7 @@ extension Requests {
             self.chargeAt = try container.decodeNullableIfPresent(Date.self, forKey: .chargeAt)
             self.collectionMethod = try container.decodeNullableIfPresent(SendInvoicesRequestCollectionMethod.self, forKey: .collectionMethod)
             self.message = try container.decodeNullableIfPresent(String.self, forKey: .message)
-            self.quoteDepositAmount = try container.decodeNullableIfPresent(Double.self, forKey: .quoteDepositAmount)
-            self.quoteDepositPercentage = try container.decodeNullableIfPresent(Double.self, forKey: .quoteDepositPercentage)
+            self.quote = try container.decodeNullableIfPresent(SendInvoicesRequestQuote.self, forKey: .quote)
             self.sendAs = try container.decodeIfPresent(SendInvoicesRequestSendAs.self, forKey: .sendAs)
             self.sendAt = try container.decodeNullableIfPresent(Date.self, forKey: .sendAt)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -57,8 +52,7 @@ extension Requests {
             try container.encodeNullableIfPresent(self.chargeAt, forKey: .chargeAt)
             try container.encodeNullableIfPresent(self.collectionMethod, forKey: .collectionMethod)
             try container.encodeNullableIfPresent(self.message, forKey: .message)
-            try container.encodeNullableIfPresent(self.quoteDepositAmount, forKey: .quoteDepositAmount)
-            try container.encodeNullableIfPresent(self.quoteDepositPercentage, forKey: .quoteDepositPercentage)
+            try container.encodeNullableIfPresent(self.quote, forKey: .quote)
             try container.encodeIfPresent(self.sendAs, forKey: .sendAs)
             try container.encodeNullableIfPresent(self.sendAt, forKey: .sendAt)
         }
@@ -68,8 +62,7 @@ extension Requests {
             case chargeAt = "charge_at"
             case collectionMethod = "collection_method"
             case message
-            case quoteDepositAmount = "quote_deposit_amount"
-            case quoteDepositPercentage = "quote_deposit_percentage"
+            case quote
             case sendAs = "send_as"
             case sendAt = "send_at"
         }

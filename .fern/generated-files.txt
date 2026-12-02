@@ -1494,6 +1494,7 @@ Sources/Schemas/InvoiceLegacyUser.swift
 Sources/Schemas/InvoiceLineItem.swift
 Sources/Schemas/InvoiceObject.swift
 Sources/Schemas/InvoicePdf.swift
+Sources/Schemas/InvoiceQuote.swift
 Sources/Schemas/InvoiceScheduledCollectionMethod.swift
 Sources/Schemas/InvoiceSend.swift
 Sources/Schemas/InvoiceSendKind.swift
@@ -3531,6 +3532,7 @@ Sources/Schemas/SearchRecordReview.swift
 Sources/Schemas/SearchResult.swift
 Sources/Schemas/SearchResultMatchReason.swift
 Sources/Schemas/SendInvoicesRequestCollectionMethod.swift
+Sources/Schemas/SendInvoicesRequestQuote.swift
 Sources/Schemas/SendInvoicesRequestSendAs.swift
 Sources/Schemas/SetNotificationsRequestPreferencesItem.swift
 Sources/Schemas/SetNotificationsRequestPreferencesItemLevel.swift

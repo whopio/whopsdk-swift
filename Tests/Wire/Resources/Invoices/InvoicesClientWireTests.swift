@@ -110,34 +110,36 @@ import WhopSDK
                         "include_platform_defaults": true
                       },
                       "payment_method_id": "payt_xxxxxxxxxxxxxx",
-                      "quote_accepted_at": "2026-01-01T12:00:00.000Z",
-                      "quote_amount_paid": {
-                        "amount": "-1234.56",
-                        "currency": "usd",
-                        "decimals": 2,
-                        "display_decimals": 2
+                      "quote": {
+                        "accepted_at": "2026-01-01T12:00:00.000Z",
+                        "amount_paid": {
+                          "amount": "-1234.56",
+                          "currency": "usd",
+                          "decimals": 2,
+                          "display_decimals": 2
+                        },
+                        "amount_remaining": {
+                          "amount": "-1234.56",
+                          "currency": "usd",
+                          "decimals": 2,
+                          "display_decimals": 2
+                        },
+                        "deposit_amount": {
+                          "amount": "-1234.56",
+                          "currency": "usd",
+                          "decimals": 2,
+                          "display_decimals": 2
+                        },
+                        "deposit_percentage": null,
+                        "invoice_ids": [
+                          "invoice_ids"
+                        ],
+                        "payment_url": null,
+                        "sent_at": "2026-01-01T12:00:00.000Z",
+                        "signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                        "signer_email": null,
+                        "signer_name": "Dana Whitfield"
                       },
-                      "quote_amount_remaining": {
-                        "amount": "-1234.56",
-                        "currency": "usd",
-                        "decimals": 2,
-                        "display_decimals": 2
-                      },
-                      "quote_deposit_amount": {
-                        "amount": "-1234.56",
-                        "currency": "usd",
-                        "decimals": 2,
-                        "display_decimals": 2
-                      },
-                      "quote_deposit_percentage": 1.1,
-                      "quote_invoice_ids": [
-                        "quote_invoice_ids"
-                      ],
-                      "quote_payment_url": "quote_payment_url",
-                      "quote_sent_at": "2026-01-01T12:00:00.000Z",
-                      "quote_signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-                      "quote_signer_email": "quote_signer_email",
-                      "quote_signer_name": "Dana Whitfield",
                       "recipient_emails": [
                         "marcus@shinetime.example"
                       ],
@@ -289,34 +291,36 @@ import WhopSDK
                         includePlatformDefaults: true
                     )),
                     paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
-                    quoteAcceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-                    quoteAmountPaid: Nullable<Money>.value(Money(
-                        amount: "-1234.56",
-                        currency: "usd",
-                        decimals: 2,
-                        displayDecimals: 2
+                    quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
+                        acceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+                        amountPaid: Money(
+                            amount: "-1234.56",
+                            currency: "usd",
+                            decimals: 2,
+                            displayDecimals: 2
+                        ),
+                        amountRemaining: Money(
+                            amount: "-1234.56",
+                            currency: "usd",
+                            decimals: 2,
+                            displayDecimals: 2
+                        ),
+                        depositAmount: Nullable<Money>.value(Money(
+                            amount: "-1234.56",
+                            currency: "usd",
+                            decimals: 2,
+                            displayDecimals: 2
+                        )),
+                        depositPercentage: .null,
+                        invoiceIds: [
+                            "invoice_ids"
+                        ],
+                        paymentUrl: .null,
+                        sentAt: "2026-01-01T12:00:00.000Z",
+                        signatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+                        signerEmail: .null,
+                        signerName: Nullable<String>.value("Dana Whitfield")
                     )),
-                    quoteAmountRemaining: Nullable<Money>.value(Money(
-                        amount: "-1234.56",
-                        currency: "usd",
-                        decimals: 2,
-                        displayDecimals: 2
-                    )),
-                    quoteDepositAmount: Nullable<Money>.value(Money(
-                        amount: "-1234.56",
-                        currency: "usd",
-                        decimals: 2,
-                        displayDecimals: 2
-                    )),
-                    quoteDepositPercentage: Nullable<Double>.value(1.1),
-                    quoteInvoiceIds: [
-                        "quote_invoice_ids"
-                    ],
-                    quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
-                    quoteSentAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-                    quoteSignatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
-                    quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
-                    quoteSignerName: Nullable<String>.value("Dana Whitfield"),
                     recipientEmails: [
                         "marcus@shinetime.example"
                     ],
@@ -510,35 +514,37 @@ import WhopSDK
                         "include_platform_defaults": true
                       },
                       "payment_method_id": "payment_method_id",
-                      "quote_accepted_at": "quote_accepted_at",
-                      "quote_amount_paid": {
-                        "amount": "amount",
-                        "currency": "currency",
-                        "decimals": 1,
-                        "display_decimals": 1
+                      "quote": {
+                        "accepted_at": "accepted_at",
+                        "amount_paid": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        },
+                        "amount_remaining": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        },
+                        "deposit_amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        },
+                        "deposit_percentage": 1.1,
+                        "invoice_ids": [
+                          "invoice_ids",
+                          "invoice_ids"
+                        ],
+                        "payment_url": "payment_url",
+                        "sent_at": "sent_at",
+                        "signature_url": "signature_url",
+                        "signer_email": "signer_email",
+                        "signer_name": "signer_name"
                       },
-                      "quote_amount_remaining": {
-                        "amount": "amount",
-                        "currency": "currency",
-                        "decimals": 1,
-                        "display_decimals": 1
-                      },
-                      "quote_deposit_amount": {
-                        "amount": "amount",
-                        "currency": "currency",
-                        "decimals": 1,
-                        "display_decimals": 1
-                      },
-                      "quote_deposit_percentage": 1.1,
-                      "quote_invoice_ids": [
-                        "quote_invoice_ids",
-                        "quote_invoice_ids"
-                      ],
-                      "quote_payment_url": "quote_payment_url",
-                      "quote_sent_at": "quote_sent_at",
-                      "quote_signature_url": "quote_signature_url",
-                      "quote_signer_email": "quote_signer_email",
-                      "quote_signer_name": "quote_signer_name",
                       "recipient_emails": [
                         "recipient_emails",
                         "recipient_emails"
@@ -712,35 +718,37 @@ import WhopSDK
                         "include_platform_defaults": true
                       },
                       "payment_method_id": "payment_method_id",
-                      "quote_accepted_at": "quote_accepted_at",
-                      "quote_amount_paid": {
-                        "amount": "amount",
-                        "currency": "currency",
-                        "decimals": 1,
-                        "display_decimals": 1
+                      "quote": {
+                        "accepted_at": "accepted_at",
+                        "amount_paid": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        },
+                        "amount_remaining": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        },
+                        "deposit_amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        },
+                        "deposit_percentage": 1.1,
+                        "invoice_ids": [
+                          "invoice_ids",
+                          "invoice_ids"
+                        ],
+                        "payment_url": "payment_url",
+                        "sent_at": "sent_at",
+                        "signature_url": "signature_url",
+                        "signer_email": "signer_email",
+                        "signer_name": "signer_name"
                       },
-                      "quote_amount_remaining": {
-                        "amount": "amount",
-                        "currency": "currency",
-                        "decimals": 1,
-                        "display_decimals": 1
-                      },
-                      "quote_deposit_amount": {
-                        "amount": "amount",
-                        "currency": "currency",
-                        "decimals": 1,
-                        "display_decimals": 1
-                      },
-                      "quote_deposit_percentage": 1.1,
-                      "quote_invoice_ids": [
-                        "quote_invoice_ids",
-                        "quote_invoice_ids"
-                      ],
-                      "quote_payment_url": "quote_payment_url",
-                      "quote_sent_at": "quote_sent_at",
-                      "quote_signature_url": "quote_signature_url",
-                      "quote_signer_email": "quote_signer_email",
-                      "quote_signer_name": "quote_signer_name",
                       "recipient_emails": [
                         "recipient_emails",
                         "recipient_emails"
@@ -934,35 +942,37 @@ import WhopSDK
                         includePlatformDefaults: true
                     )),
                     paymentMethodId: Nullable<String>.value("payment_method_id"),
-                    quoteAcceptedAt: Nullable<String>.value("quote_accepted_at"),
-                    quoteAmountPaid: Nullable<Money>.value(Money(
-                        amount: "amount",
-                        currency: "currency",
-                        decimals: 1,
-                        displayDecimals: 1
+                    quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
+                        acceptedAt: Nullable<String>.value("accepted_at"),
+                        amountPaid: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        ),
+                        amountRemaining: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        ),
+                        depositAmount: Nullable<Money>.value(Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        )),
+                        depositPercentage: Nullable<Double>.value(1.1),
+                        invoiceIds: [
+                            "invoice_ids",
+                            "invoice_ids"
+                        ],
+                        paymentUrl: Nullable<String>.value("payment_url"),
+                        sentAt: "sent_at",
+                        signatureUrl: Nullable<String>.value("signature_url"),
+                        signerEmail: Nullable<String>.value("signer_email"),
+                        signerName: Nullable<String>.value("signer_name")
                     )),
-                    quoteAmountRemaining: Nullable<Money>.value(Money(
-                        amount: "amount",
-                        currency: "currency",
-                        decimals: 1,
-                        displayDecimals: 1
-                    )),
-                    quoteDepositAmount: Nullable<Money>.value(Money(
-                        amount: "amount",
-                        currency: "currency",
-                        decimals: 1,
-                        displayDecimals: 1
-                    )),
-                    quoteDepositPercentage: Nullable<Double>.value(1.1),
-                    quoteInvoiceIds: [
-                        "quote_invoice_ids",
-                        "quote_invoice_ids"
-                    ],
-                    quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
-                    quoteSentAt: Nullable<String>.value("quote_sent_at"),
-                    quoteSignatureUrl: Nullable<String>.value("quote_signature_url"),
-                    quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
-                    quoteSignerName: Nullable<String>.value("quote_signer_name"),
                     recipientEmails: [
                         "recipient_emails",
                         "recipient_emails"
@@ -1136,35 +1146,37 @@ import WhopSDK
                         includePlatformDefaults: true
                     )),
                     paymentMethodId: Nullable<String>.value("payment_method_id"),
-                    quoteAcceptedAt: Nullable<String>.value("quote_accepted_at"),
-                    quoteAmountPaid: Nullable<Money>.value(Money(
-                        amount: "amount",
-                        currency: "currency",
-                        decimals: 1,
-                        displayDecimals: 1
+                    quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
+                        acceptedAt: Nullable<String>.value("accepted_at"),
+                        amountPaid: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        ),
+                        amountRemaining: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        ),
+                        depositAmount: Nullable<Money>.value(Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        )),
+                        depositPercentage: Nullable<Double>.value(1.1),
+                        invoiceIds: [
+                            "invoice_ids",
+                            "invoice_ids"
+                        ],
+                        paymentUrl: Nullable<String>.value("payment_url"),
+                        sentAt: "sent_at",
+                        signatureUrl: Nullable<String>.value("signature_url"),
+                        signerEmail: Nullable<String>.value("signer_email"),
+                        signerName: Nullable<String>.value("signer_name")
                     )),
-                    quoteAmountRemaining: Nullable<Money>.value(Money(
-                        amount: "amount",
-                        currency: "currency",
-                        decimals: 1,
-                        displayDecimals: 1
-                    )),
-                    quoteDepositAmount: Nullable<Money>.value(Money(
-                        amount: "amount",
-                        currency: "currency",
-                        decimals: 1,
-                        displayDecimals: 1
-                    )),
-                    quoteDepositPercentage: Nullable<Double>.value(1.1),
-                    quoteInvoiceIds: [
-                        "quote_invoice_ids",
-                        "quote_invoice_ids"
-                    ],
-                    quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
-                    quoteSentAt: Nullable<String>.value("quote_sent_at"),
-                    quoteSignatureUrl: Nullable<String>.value("quote_signature_url"),
-                    quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
-                    quoteSignerName: Nullable<String>.value("quote_signer_name"),
                     recipientEmails: [
                         "recipient_emails",
                         "recipient_emails"
@@ -1316,34 +1328,36 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payt_xxxxxxxxxxxxxx",
-                  "quote_accepted_at": "2026-01-01T12:00:00.000Z",
-                  "quote_amount_paid": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
+                  "quote": {
+                    "accepted_at": "2026-01-01T12:00:00.000Z",
+                    "amount_paid": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "amount_remaining": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "deposit_amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "deposit_percentage": 1.1,
+                    "invoice_ids": [
+                      "invoice_ids"
+                    ],
+                    "payment_url": "payment_url",
+                    "sent_at": "2026-01-01T12:00:00.000Z",
+                    "signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                    "signer_email": "signer_email",
+                    "signer_name": "Dana Whitfield"
                   },
-                  "quote_amount_remaining": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
-                  "quote_deposit_amount": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
-                  "quote_deposit_percentage": 1.1,
-                  "quote_invoice_ids": [
-                    "quote_invoice_ids"
-                  ],
-                  "quote_payment_url": "quote_payment_url",
-                  "quote_sent_at": "2026-01-01T12:00:00.000Z",
-                  "quote_signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-                  "quote_signer_email": "quote_signer_email",
-                  "quote_signer_name": "Dana Whitfield",
                   "recipient_emails": [
                     "marcus@shinetime.example"
                   ],
@@ -1483,34 +1497,36 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
-            quoteAcceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-            quoteAmountPaid: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
+            quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
+                acceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+                amountPaid: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                amountRemaining: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                depositAmount: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
+                depositPercentage: Nullable<Double>.value(1.1),
+                invoiceIds: [
+                    "invoice_ids"
+                ],
+                paymentUrl: Nullable<String>.value("payment_url"),
+                sentAt: "2026-01-01T12:00:00.000Z",
+                signatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+                signerEmail: Nullable<String>.value("signer_email"),
+                signerName: Nullable<String>.value("Dana Whitfield")
             )),
-            quoteAmountRemaining: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
-            quoteDepositAmount: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
-            quoteDepositPercentage: Nullable<Double>.value(1.1),
-            quoteInvoiceIds: [
-                "quote_invoice_ids"
-            ],
-            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
-            quoteSentAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-            quoteSignatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
-            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
-            quoteSignerName: Nullable<String>.value("Dana Whitfield"),
             recipientEmails: [
                 "marcus@shinetime.example"
             ],
@@ -1702,35 +1718,37 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payment_method_id",
-                  "quote_accepted_at": "quote_accepted_at",
-                  "quote_amount_paid": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
+                  "quote": {
+                    "accepted_at": "accepted_at",
+                    "amount_paid": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "amount_remaining": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "deposit_amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "deposit_percentage": 1.1,
+                    "invoice_ids": [
+                      "invoice_ids",
+                      "invoice_ids"
+                    ],
+                    "payment_url": "payment_url",
+                    "sent_at": "sent_at",
+                    "signature_url": "signature_url",
+                    "signer_email": "signer_email",
+                    "signer_name": "signer_name"
                   },
-                  "quote_amount_remaining": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
-                  "quote_deposit_amount": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
-                  "quote_deposit_percentage": 1.1,
-                  "quote_invoice_ids": [
-                    "quote_invoice_ids",
-                    "quote_invoice_ids"
-                  ],
-                  "quote_payment_url": "quote_payment_url",
-                  "quote_sent_at": "quote_sent_at",
-                  "quote_signature_url": "quote_signature_url",
-                  "quote_signer_email": "quote_signer_email",
-                  "quote_signer_name": "quote_signer_name",
                   "recipient_emails": [
                     "recipient_emails",
                     "recipient_emails"
@@ -1912,35 +1930,37 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payment_method_id"),
-            quoteAcceptedAt: Nullable<String>.value("quote_accepted_at"),
-            quoteAmountPaid: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
+            quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
+                acceptedAt: Nullable<String>.value("accepted_at"),
+                amountPaid: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                amountRemaining: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                depositAmount: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
+                depositPercentage: Nullable<Double>.value(1.1),
+                invoiceIds: [
+                    "invoice_ids",
+                    "invoice_ids"
+                ],
+                paymentUrl: Nullable<String>.value("payment_url"),
+                sentAt: "sent_at",
+                signatureUrl: Nullable<String>.value("signature_url"),
+                signerEmail: Nullable<String>.value("signer_email"),
+                signerName: Nullable<String>.value("signer_name")
             )),
-            quoteAmountRemaining: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
-            quoteDepositAmount: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
-            quoteDepositPercentage: Nullable<Double>.value(1.1),
-            quoteInvoiceIds: [
-                "quote_invoice_ids",
-                "quote_invoice_ids"
-            ],
-            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
-            quoteSentAt: Nullable<String>.value("quote_sent_at"),
-            quoteSignatureUrl: Nullable<String>.value("quote_signature_url"),
-            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
-            quoteSignerName: Nullable<String>.value("quote_signer_name"),
             recipientEmails: [
                 "recipient_emails",
                 "recipient_emails"
@@ -2095,34 +2115,36 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payt_xxxxxxxxxxxxxx",
-                  "quote_accepted_at": "2026-01-01T12:00:00.000Z",
-                  "quote_amount_paid": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
+                  "quote": {
+                    "accepted_at": "2026-01-01T12:00:00.000Z",
+                    "amount_paid": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "amount_remaining": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "deposit_amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "deposit_percentage": 1.1,
+                    "invoice_ids": [
+                      "invoice_ids"
+                    ],
+                    "payment_url": "payment_url",
+                    "sent_at": "2026-01-01T12:00:00.000Z",
+                    "signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                    "signer_email": "signer_email",
+                    "signer_name": "Dana Whitfield"
                   },
-                  "quote_amount_remaining": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
-                  "quote_deposit_amount": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
-                  "quote_deposit_percentage": 1.1,
-                  "quote_invoice_ids": [
-                    "quote_invoice_ids"
-                  ],
-                  "quote_payment_url": "quote_payment_url",
-                  "quote_sent_at": "2026-01-01T12:00:00.000Z",
-                  "quote_signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-                  "quote_signer_email": "quote_signer_email",
-                  "quote_signer_name": "Dana Whitfield",
                   "recipient_emails": [
                     "marcus@shinetime.example"
                   ],
@@ -2262,34 +2284,36 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
-            quoteAcceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-            quoteAmountPaid: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
+            quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
+                acceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+                amountPaid: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                amountRemaining: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                depositAmount: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
+                depositPercentage: Nullable<Double>.value(1.1),
+                invoiceIds: [
+                    "invoice_ids"
+                ],
+                paymentUrl: Nullable<String>.value("payment_url"),
+                sentAt: "2026-01-01T12:00:00.000Z",
+                signatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+                signerEmail: Nullable<String>.value("signer_email"),
+                signerName: Nullable<String>.value("Dana Whitfield")
             )),
-            quoteAmountRemaining: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
-            quoteDepositAmount: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
-            quoteDepositPercentage: Nullable<Double>.value(1.1),
-            quoteInvoiceIds: [
-                "quote_invoice_ids"
-            ],
-            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
-            quoteSentAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-            quoteSignatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
-            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
-            quoteSignerName: Nullable<String>.value("Dana Whitfield"),
             recipientEmails: [
                 "marcus@shinetime.example"
             ],
@@ -2474,35 +2498,37 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payment_method_id",
-                  "quote_accepted_at": "quote_accepted_at",
-                  "quote_amount_paid": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
+                  "quote": {
+                    "accepted_at": "accepted_at",
+                    "amount_paid": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "amount_remaining": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "deposit_amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "deposit_percentage": 1.1,
+                    "invoice_ids": [
+                      "invoice_ids",
+                      "invoice_ids"
+                    ],
+                    "payment_url": "payment_url",
+                    "sent_at": "sent_at",
+                    "signature_url": "signature_url",
+                    "signer_email": "signer_email",
+                    "signer_name": "signer_name"
                   },
-                  "quote_amount_remaining": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
-                  "quote_deposit_amount": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
-                  "quote_deposit_percentage": 1.1,
-                  "quote_invoice_ids": [
-                    "quote_invoice_ids",
-                    "quote_invoice_ids"
-                  ],
-                  "quote_payment_url": "quote_payment_url",
-                  "quote_sent_at": "quote_sent_at",
-                  "quote_signature_url": "quote_signature_url",
-                  "quote_signer_email": "quote_signer_email",
-                  "quote_signer_name": "quote_signer_name",
                   "recipient_emails": [
                     "recipient_emails",
                     "recipient_emails"
@@ -2684,35 +2710,37 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payment_method_id"),
-            quoteAcceptedAt: Nullable<String>.value("quote_accepted_at"),
-            quoteAmountPaid: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
+            quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
+                acceptedAt: Nullable<String>.value("accepted_at"),
+                amountPaid: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                amountRemaining: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                depositAmount: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
+                depositPercentage: Nullable<Double>.value(1.1),
+                invoiceIds: [
+                    "invoice_ids",
+                    "invoice_ids"
+                ],
+                paymentUrl: Nullable<String>.value("payment_url"),
+                sentAt: "sent_at",
+                signatureUrl: Nullable<String>.value("signature_url"),
+                signerEmail: Nullable<String>.value("signer_email"),
+                signerName: Nullable<String>.value("signer_name")
             )),
-            quoteAmountRemaining: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
-            quoteDepositAmount: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
-            quoteDepositPercentage: Nullable<Double>.value(1.1),
-            quoteInvoiceIds: [
-                "quote_invoice_ids",
-                "quote_invoice_ids"
-            ],
-            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
-            quoteSentAt: Nullable<String>.value("quote_sent_at"),
-            quoteSignatureUrl: Nullable<String>.value("quote_signature_url"),
-            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
-            quoteSignerName: Nullable<String>.value("quote_signer_name"),
             recipientEmails: [
                 "recipient_emails",
                 "recipient_emails"
@@ -2913,34 +2941,36 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payt_xxxxxxxxxxxxxx",
-                  "quote_accepted_at": "2026-01-01T12:00:00.000Z",
-                  "quote_amount_paid": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
+                  "quote": {
+                    "accepted_at": "2026-01-01T12:00:00.000Z",
+                    "amount_paid": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "amount_remaining": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "deposit_amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "deposit_percentage": 1.1,
+                    "invoice_ids": [
+                      "invoice_ids"
+                    ],
+                    "payment_url": "payment_url",
+                    "sent_at": "2026-01-01T12:00:00.000Z",
+                    "signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                    "signer_email": "signer_email",
+                    "signer_name": "Dana Whitfield"
                   },
-                  "quote_amount_remaining": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
-                  "quote_deposit_amount": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
-                  "quote_deposit_percentage": 1.1,
-                  "quote_invoice_ids": [
-                    "quote_invoice_ids"
-                  ],
-                  "quote_payment_url": "quote_payment_url",
-                  "quote_sent_at": "2026-01-01T12:00:00.000Z",
-                  "quote_signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-                  "quote_signer_email": "quote_signer_email",
-                  "quote_signer_name": "Dana Whitfield",
                   "recipient_emails": [
                     "marcus@shinetime.example"
                   ],
@@ -3080,34 +3110,36 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
-            quoteAcceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-            quoteAmountPaid: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
+            quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
+                acceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+                amountPaid: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                amountRemaining: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                depositAmount: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
+                depositPercentage: Nullable<Double>.value(1.1),
+                invoiceIds: [
+                    "invoice_ids"
+                ],
+                paymentUrl: Nullable<String>.value("payment_url"),
+                sentAt: "2026-01-01T12:00:00.000Z",
+                signatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+                signerEmail: Nullable<String>.value("signer_email"),
+                signerName: Nullable<String>.value("Dana Whitfield")
             )),
-            quoteAmountRemaining: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
-            quoteDepositAmount: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
-            quoteDepositPercentage: Nullable<Double>.value(1.1),
-            quoteInvoiceIds: [
-                "quote_invoice_ids"
-            ],
-            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
-            quoteSentAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-            quoteSignatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
-            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
-            quoteSignerName: Nullable<String>.value("Dana Whitfield"),
             recipientEmails: [
                 "marcus@shinetime.example"
             ],
@@ -3293,35 +3325,37 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payment_method_id",
-                  "quote_accepted_at": "quote_accepted_at",
-                  "quote_amount_paid": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
+                  "quote": {
+                    "accepted_at": "accepted_at",
+                    "amount_paid": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "amount_remaining": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "deposit_amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "deposit_percentage": 1.1,
+                    "invoice_ids": [
+                      "invoice_ids",
+                      "invoice_ids"
+                    ],
+                    "payment_url": "payment_url",
+                    "sent_at": "sent_at",
+                    "signature_url": "signature_url",
+                    "signer_email": "signer_email",
+                    "signer_name": "signer_name"
                   },
-                  "quote_amount_remaining": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
-                  "quote_deposit_amount": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
-                  "quote_deposit_percentage": 1.1,
-                  "quote_invoice_ids": [
-                    "quote_invoice_ids",
-                    "quote_invoice_ids"
-                  ],
-                  "quote_payment_url": "quote_payment_url",
-                  "quote_sent_at": "quote_sent_at",
-                  "quote_signature_url": "quote_signature_url",
-                  "quote_signer_email": "quote_signer_email",
-                  "quote_signer_name": "quote_signer_name",
                   "recipient_emails": [
                     "recipient_emails",
                     "recipient_emails"
@@ -3503,35 +3537,37 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payment_method_id"),
-            quoteAcceptedAt: Nullable<String>.value("quote_accepted_at"),
-            quoteAmountPaid: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
+            quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
+                acceptedAt: Nullable<String>.value("accepted_at"),
+                amountPaid: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                amountRemaining: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                depositAmount: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
+                depositPercentage: Nullable<Double>.value(1.1),
+                invoiceIds: [
+                    "invoice_ids",
+                    "invoice_ids"
+                ],
+                paymentUrl: Nullable<String>.value("payment_url"),
+                sentAt: "sent_at",
+                signatureUrl: Nullable<String>.value("signature_url"),
+                signerEmail: Nullable<String>.value("signer_email"),
+                signerName: Nullable<String>.value("signer_name")
             )),
-            quoteAmountRemaining: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
-            quoteDepositAmount: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
-            quoteDepositPercentage: Nullable<Double>.value(1.1),
-            quoteInvoiceIds: [
-                "quote_invoice_ids",
-                "quote_invoice_ids"
-            ],
-            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
-            quoteSentAt: Nullable<String>.value("quote_sent_at"),
-            quoteSignatureUrl: Nullable<String>.value("quote_signature_url"),
-            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
-            quoteSignerName: Nullable<String>.value("quote_signer_name"),
             recipientEmails: [
                 "recipient_emails",
                 "recipient_emails"
@@ -3677,34 +3713,36 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payt_xxxxxxxxxxxxxx",
-                  "quote_accepted_at": "2026-01-01T12:00:00.000Z",
-                  "quote_amount_paid": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
+                  "quote": {
+                    "accepted_at": "2026-01-01T12:00:00.000Z",
+                    "amount_paid": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "amount_remaining": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "deposit_amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "deposit_percentage": 1.1,
+                    "invoice_ids": [
+                      "invoice_ids"
+                    ],
+                    "payment_url": "payment_url",
+                    "sent_at": "2026-01-01T12:00:00.000Z",
+                    "signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                    "signer_email": "signer_email",
+                    "signer_name": "Dana Whitfield"
                   },
-                  "quote_amount_remaining": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
-                  "quote_deposit_amount": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
-                  "quote_deposit_percentage": 1.1,
-                  "quote_invoice_ids": [
-                    "quote_invoice_ids"
-                  ],
-                  "quote_payment_url": "quote_payment_url",
-                  "quote_sent_at": "2026-01-01T12:00:00.000Z",
-                  "quote_signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-                  "quote_signer_email": "quote_signer_email",
-                  "quote_signer_name": "Dana Whitfield",
                   "recipient_emails": [
                     "marcus@shinetime.example"
                   ],
@@ -3844,34 +3882,36 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
-            quoteAcceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-            quoteAmountPaid: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
+            quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
+                acceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+                amountPaid: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                amountRemaining: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                depositAmount: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
+                depositPercentage: Nullable<Double>.value(1.1),
+                invoiceIds: [
+                    "invoice_ids"
+                ],
+                paymentUrl: Nullable<String>.value("payment_url"),
+                sentAt: "2026-01-01T12:00:00.000Z",
+                signatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+                signerEmail: Nullable<String>.value("signer_email"),
+                signerName: Nullable<String>.value("Dana Whitfield")
             )),
-            quoteAmountRemaining: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
-            quoteDepositAmount: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
-            quoteDepositPercentage: Nullable<Double>.value(1.1),
-            quoteInvoiceIds: [
-                "quote_invoice_ids"
-            ],
-            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
-            quoteSentAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-            quoteSignatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
-            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
-            quoteSignerName: Nullable<String>.value("Dana Whitfield"),
             recipientEmails: [
                 "marcus@shinetime.example"
             ],
@@ -4057,35 +4097,37 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payment_method_id",
-                  "quote_accepted_at": "quote_accepted_at",
-                  "quote_amount_paid": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
+                  "quote": {
+                    "accepted_at": "accepted_at",
+                    "amount_paid": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "amount_remaining": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "deposit_amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "deposit_percentage": 1.1,
+                    "invoice_ids": [
+                      "invoice_ids",
+                      "invoice_ids"
+                    ],
+                    "payment_url": "payment_url",
+                    "sent_at": "sent_at",
+                    "signature_url": "signature_url",
+                    "signer_email": "signer_email",
+                    "signer_name": "signer_name"
                   },
-                  "quote_amount_remaining": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
-                  "quote_deposit_amount": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
-                  "quote_deposit_percentage": 1.1,
-                  "quote_invoice_ids": [
-                    "quote_invoice_ids",
-                    "quote_invoice_ids"
-                  ],
-                  "quote_payment_url": "quote_payment_url",
-                  "quote_sent_at": "quote_sent_at",
-                  "quote_signature_url": "quote_signature_url",
-                  "quote_signer_email": "quote_signer_email",
-                  "quote_signer_name": "quote_signer_name",
                   "recipient_emails": [
                     "recipient_emails",
                     "recipient_emails"
@@ -4267,35 +4309,37 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payment_method_id"),
-            quoteAcceptedAt: Nullable<String>.value("quote_accepted_at"),
-            quoteAmountPaid: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
+            quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
+                acceptedAt: Nullable<String>.value("accepted_at"),
+                amountPaid: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                amountRemaining: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                depositAmount: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
+                depositPercentage: Nullable<Double>.value(1.1),
+                invoiceIds: [
+                    "invoice_ids",
+                    "invoice_ids"
+                ],
+                paymentUrl: Nullable<String>.value("payment_url"),
+                sentAt: "sent_at",
+                signatureUrl: Nullable<String>.value("signature_url"),
+                signerEmail: Nullable<String>.value("signer_email"),
+                signerName: Nullable<String>.value("signer_name")
             )),
-            quoteAmountRemaining: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
-            quoteDepositAmount: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
-            quoteDepositPercentage: Nullable<Double>.value(1.1),
-            quoteInvoiceIds: [
-                "quote_invoice_ids",
-                "quote_invoice_ids"
-            ],
-            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
-            quoteSentAt: Nullable<String>.value("quote_sent_at"),
-            quoteSignatureUrl: Nullable<String>.value("quote_signature_url"),
-            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
-            quoteSignerName: Nullable<String>.value("quote_signer_name"),
             recipientEmails: [
                 "recipient_emails",
                 "recipient_emails"
@@ -4499,34 +4543,36 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payt_xxxxxxxxxxxxxx",
-                  "quote_accepted_at": "2026-01-01T12:00:00.000Z",
-                  "quote_amount_paid": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
+                  "quote": {
+                    "accepted_at": "2026-01-01T12:00:00.000Z",
+                    "amount_paid": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "amount_remaining": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "deposit_amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "deposit_percentage": 1.1,
+                    "invoice_ids": [
+                      "invoice_ids"
+                    ],
+                    "payment_url": "payment_url",
+                    "sent_at": "2026-01-01T12:00:00.000Z",
+                    "signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                    "signer_email": "signer_email",
+                    "signer_name": "Dana Whitfield"
                   },
-                  "quote_amount_remaining": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
-                  "quote_deposit_amount": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
-                  "quote_deposit_percentage": 1.1,
-                  "quote_invoice_ids": [
-                    "quote_invoice_ids"
-                  ],
-                  "quote_payment_url": "quote_payment_url",
-                  "quote_sent_at": "2026-01-01T12:00:00.000Z",
-                  "quote_signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-                  "quote_signer_email": "quote_signer_email",
-                  "quote_signer_name": "Dana Whitfield",
                   "recipient_emails": [
                     "marcus@shinetime.example"
                   ],
@@ -4666,34 +4712,36 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
-            quoteAcceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-            quoteAmountPaid: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
+            quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
+                acceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+                amountPaid: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                amountRemaining: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                depositAmount: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
+                depositPercentage: Nullable<Double>.value(1.1),
+                invoiceIds: [
+                    "invoice_ids"
+                ],
+                paymentUrl: Nullable<String>.value("payment_url"),
+                sentAt: "2026-01-01T12:00:00.000Z",
+                signatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+                signerEmail: Nullable<String>.value("signer_email"),
+                signerName: Nullable<String>.value("Dana Whitfield")
             )),
-            quoteAmountRemaining: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
-            quoteDepositAmount: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
-            quoteDepositPercentage: Nullable<Double>.value(1.1),
-            quoteInvoiceIds: [
-                "quote_invoice_ids"
-            ],
-            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
-            quoteSentAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-            quoteSignatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
-            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
-            quoteSignerName: Nullable<String>.value("Dana Whitfield"),
             recipientEmails: [
                 "marcus@shinetime.example"
             ],
@@ -4879,35 +4927,37 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payment_method_id",
-                  "quote_accepted_at": "quote_accepted_at",
-                  "quote_amount_paid": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
+                  "quote": {
+                    "accepted_at": "accepted_at",
+                    "amount_paid": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "amount_remaining": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "deposit_amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "deposit_percentage": 1.1,
+                    "invoice_ids": [
+                      "invoice_ids",
+                      "invoice_ids"
+                    ],
+                    "payment_url": "payment_url",
+                    "sent_at": "sent_at",
+                    "signature_url": "signature_url",
+                    "signer_email": "signer_email",
+                    "signer_name": "signer_name"
                   },
-                  "quote_amount_remaining": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
-                  "quote_deposit_amount": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
-                  "quote_deposit_percentage": 1.1,
-                  "quote_invoice_ids": [
-                    "quote_invoice_ids",
-                    "quote_invoice_ids"
-                  ],
-                  "quote_payment_url": "quote_payment_url",
-                  "quote_sent_at": "quote_sent_at",
-                  "quote_signature_url": "quote_signature_url",
-                  "quote_signer_email": "quote_signer_email",
-                  "quote_signer_name": "quote_signer_name",
                   "recipient_emails": [
                     "recipient_emails",
                     "recipient_emails"
@@ -5089,35 +5139,37 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payment_method_id"),
-            quoteAcceptedAt: Nullable<String>.value("quote_accepted_at"),
-            quoteAmountPaid: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
+            quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
+                acceptedAt: Nullable<String>.value("accepted_at"),
+                amountPaid: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                amountRemaining: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                depositAmount: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
+                depositPercentage: Nullable<Double>.value(1.1),
+                invoiceIds: [
+                    "invoice_ids",
+                    "invoice_ids"
+                ],
+                paymentUrl: Nullable<String>.value("payment_url"),
+                sentAt: "sent_at",
+                signatureUrl: Nullable<String>.value("signature_url"),
+                signerEmail: Nullable<String>.value("signer_email"),
+                signerName: Nullable<String>.value("signer_name")
             )),
-            quoteAmountRemaining: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
-            quoteDepositAmount: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
-            quoteDepositPercentage: Nullable<Double>.value(1.1),
-            quoteInvoiceIds: [
-                "quote_invoice_ids",
-                "quote_invoice_ids"
-            ],
-            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
-            quoteSentAt: Nullable<String>.value("quote_sent_at"),
-            quoteSignatureUrl: Nullable<String>.value("quote_signature_url"),
-            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
-            quoteSignerName: Nullable<String>.value("quote_signer_name"),
             recipientEmails: [
                 "recipient_emails",
                 "recipient_emails"
@@ -5263,34 +5315,36 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payt_xxxxxxxxxxxxxx",
-                  "quote_accepted_at": "2026-01-01T12:00:00.000Z",
-                  "quote_amount_paid": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
+                  "quote": {
+                    "accepted_at": "2026-01-01T12:00:00.000Z",
+                    "amount_paid": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "amount_remaining": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "deposit_amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "deposit_percentage": 1.1,
+                    "invoice_ids": [
+                      "invoice_ids"
+                    ],
+                    "payment_url": "payment_url",
+                    "sent_at": "2026-01-01T12:00:00.000Z",
+                    "signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                    "signer_email": "signer_email",
+                    "signer_name": "Dana Whitfield"
                   },
-                  "quote_amount_remaining": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
-                  "quote_deposit_amount": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
-                  "quote_deposit_percentage": 1.1,
-                  "quote_invoice_ids": [
-                    "quote_invoice_ids"
-                  ],
-                  "quote_payment_url": "quote_payment_url",
-                  "quote_sent_at": "2026-01-01T12:00:00.000Z",
-                  "quote_signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-                  "quote_signer_email": "quote_signer_email",
-                  "quote_signer_name": "Dana Whitfield",
                   "recipient_emails": [
                     "marcus@shinetime.example"
                   ],
@@ -5430,34 +5484,36 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
-            quoteAcceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-            quoteAmountPaid: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
+            quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
+                acceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+                amountPaid: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                amountRemaining: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                depositAmount: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
+                depositPercentage: Nullable<Double>.value(1.1),
+                invoiceIds: [
+                    "invoice_ids"
+                ],
+                paymentUrl: Nullable<String>.value("payment_url"),
+                sentAt: "2026-01-01T12:00:00.000Z",
+                signatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+                signerEmail: Nullable<String>.value("signer_email"),
+                signerName: Nullable<String>.value("Dana Whitfield")
             )),
-            quoteAmountRemaining: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
-            quoteDepositAmount: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
-            quoteDepositPercentage: Nullable<Double>.value(1.1),
-            quoteInvoiceIds: [
-                "quote_invoice_ids"
-            ],
-            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
-            quoteSentAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-            quoteSignatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
-            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
-            quoteSignerName: Nullable<String>.value("Dana Whitfield"),
             recipientEmails: [
                 "marcus@shinetime.example"
             ],
@@ -5642,35 +5698,37 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payment_method_id",
-                  "quote_accepted_at": "quote_accepted_at",
-                  "quote_amount_paid": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
+                  "quote": {
+                    "accepted_at": "accepted_at",
+                    "amount_paid": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "amount_remaining": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "deposit_amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "deposit_percentage": 1.1,
+                    "invoice_ids": [
+                      "invoice_ids",
+                      "invoice_ids"
+                    ],
+                    "payment_url": "payment_url",
+                    "sent_at": "sent_at",
+                    "signature_url": "signature_url",
+                    "signer_email": "signer_email",
+                    "signer_name": "signer_name"
                   },
-                  "quote_amount_remaining": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
-                  "quote_deposit_amount": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
-                  "quote_deposit_percentage": 1.1,
-                  "quote_invoice_ids": [
-                    "quote_invoice_ids",
-                    "quote_invoice_ids"
-                  ],
-                  "quote_payment_url": "quote_payment_url",
-                  "quote_sent_at": "quote_sent_at",
-                  "quote_signature_url": "quote_signature_url",
-                  "quote_signer_email": "quote_signer_email",
-                  "quote_signer_name": "quote_signer_name",
                   "recipient_emails": [
                     "recipient_emails",
                     "recipient_emails"
@@ -5852,35 +5910,37 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payment_method_id"),
-            quoteAcceptedAt: Nullable<String>.value("quote_accepted_at"),
-            quoteAmountPaid: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
+            quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
+                acceptedAt: Nullable<String>.value("accepted_at"),
+                amountPaid: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                amountRemaining: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                depositAmount: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
+                depositPercentage: Nullable<Double>.value(1.1),
+                invoiceIds: [
+                    "invoice_ids",
+                    "invoice_ids"
+                ],
+                paymentUrl: Nullable<String>.value("payment_url"),
+                sentAt: "sent_at",
+                signatureUrl: Nullable<String>.value("signature_url"),
+                signerEmail: Nullable<String>.value("signer_email"),
+                signerName: Nullable<String>.value("signer_name")
             )),
-            quoteAmountRemaining: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
-            quoteDepositAmount: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
-            quoteDepositPercentage: Nullable<Double>.value(1.1),
-            quoteInvoiceIds: [
-                "quote_invoice_ids",
-                "quote_invoice_ids"
-            ],
-            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
-            quoteSentAt: Nullable<String>.value("quote_sent_at"),
-            quoteSignatureUrl: Nullable<String>.value("quote_signature_url"),
-            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
-            quoteSignerName: Nullable<String>.value("quote_signer_name"),
             recipientEmails: [
                 "recipient_emails",
                 "recipient_emails"
@@ -6025,34 +6085,36 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payt_xxxxxxxxxxxxxx",
-                  "quote_accepted_at": "2026-01-01T12:00:00.000Z",
-                  "quote_amount_paid": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
+                  "quote": {
+                    "accepted_at": "2026-01-01T12:00:00.000Z",
+                    "amount_paid": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "amount_remaining": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "deposit_amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "deposit_percentage": 1.1,
+                    "invoice_ids": [
+                      "invoice_ids"
+                    ],
+                    "payment_url": "payment_url",
+                    "sent_at": "2026-01-01T12:00:00.000Z",
+                    "signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                    "signer_email": "signer_email",
+                    "signer_name": "Dana Whitfield"
                   },
-                  "quote_amount_remaining": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
-                  "quote_deposit_amount": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
-                  "quote_deposit_percentage": 1.1,
-                  "quote_invoice_ids": [
-                    "quote_invoice_ids"
-                  ],
-                  "quote_payment_url": "quote_payment_url",
-                  "quote_sent_at": "2026-01-01T12:00:00.000Z",
-                  "quote_signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-                  "quote_signer_email": "quote_signer_email",
-                  "quote_signer_name": "Dana Whitfield",
                   "recipient_emails": [
                     "marcus@shinetime.example"
                   ],
@@ -6192,34 +6254,36 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
-            quoteAcceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-            quoteAmountPaid: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
+            quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
+                acceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+                amountPaid: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                amountRemaining: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                depositAmount: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
+                depositPercentage: Nullable<Double>.value(1.1),
+                invoiceIds: [
+                    "invoice_ids"
+                ],
+                paymentUrl: Nullable<String>.value("payment_url"),
+                sentAt: "2026-01-01T12:00:00.000Z",
+                signatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+                signerEmail: Nullable<String>.value("signer_email"),
+                signerName: Nullable<String>.value("Dana Whitfield")
             )),
-            quoteAmountRemaining: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
-            quoteDepositAmount: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
-            quoteDepositPercentage: Nullable<Double>.value(1.1),
-            quoteInvoiceIds: [
-                "quote_invoice_ids"
-            ],
-            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
-            quoteSentAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-            quoteSignatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
-            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
-            quoteSignerName: Nullable<String>.value("Dana Whitfield"),
             recipientEmails: [
                 "marcus@shinetime.example"
             ],
@@ -6405,35 +6469,37 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payment_method_id",
-                  "quote_accepted_at": "quote_accepted_at",
-                  "quote_amount_paid": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
+                  "quote": {
+                    "accepted_at": "accepted_at",
+                    "amount_paid": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "amount_remaining": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "deposit_amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "deposit_percentage": 1.1,
+                    "invoice_ids": [
+                      "invoice_ids",
+                      "invoice_ids"
+                    ],
+                    "payment_url": "payment_url",
+                    "sent_at": "sent_at",
+                    "signature_url": "signature_url",
+                    "signer_email": "signer_email",
+                    "signer_name": "signer_name"
                   },
-                  "quote_amount_remaining": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
-                  "quote_deposit_amount": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
-                  "quote_deposit_percentage": 1.1,
-                  "quote_invoice_ids": [
-                    "quote_invoice_ids",
-                    "quote_invoice_ids"
-                  ],
-                  "quote_payment_url": "quote_payment_url",
-                  "quote_sent_at": "quote_sent_at",
-                  "quote_signature_url": "quote_signature_url",
-                  "quote_signer_email": "quote_signer_email",
-                  "quote_signer_name": "quote_signer_name",
                   "recipient_emails": [
                     "recipient_emails",
                     "recipient_emails"
@@ -6615,35 +6681,37 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payment_method_id"),
-            quoteAcceptedAt: Nullable<String>.value("quote_accepted_at"),
-            quoteAmountPaid: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
+            quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
+                acceptedAt: Nullable<String>.value("accepted_at"),
+                amountPaid: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                amountRemaining: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                depositAmount: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
+                depositPercentage: Nullable<Double>.value(1.1),
+                invoiceIds: [
+                    "invoice_ids",
+                    "invoice_ids"
+                ],
+                paymentUrl: Nullable<String>.value("payment_url"),
+                sentAt: "sent_at",
+                signatureUrl: Nullable<String>.value("signature_url"),
+                signerEmail: Nullable<String>.value("signer_email"),
+                signerName: Nullable<String>.value("signer_name")
             )),
-            quoteAmountRemaining: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
-            quoteDepositAmount: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
-            quoteDepositPercentage: Nullable<Double>.value(1.1),
-            quoteInvoiceIds: [
-                "quote_invoice_ids",
-                "quote_invoice_ids"
-            ],
-            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
-            quoteSentAt: Nullable<String>.value("quote_sent_at"),
-            quoteSignatureUrl: Nullable<String>.value("quote_signature_url"),
-            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
-            quoteSignerName: Nullable<String>.value("quote_signer_name"),
             recipientEmails: [
                 "recipient_emails",
                 "recipient_emails"
@@ -6789,34 +6857,36 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payt_xxxxxxxxxxxxxx",
-                  "quote_accepted_at": "2026-01-01T12:00:00.000Z",
-                  "quote_amount_paid": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
+                  "quote": {
+                    "accepted_at": "2026-01-01T12:00:00.000Z",
+                    "amount_paid": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "amount_remaining": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "deposit_amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "deposit_percentage": 1.1,
+                    "invoice_ids": [
+                      "invoice_ids"
+                    ],
+                    "payment_url": "payment_url",
+                    "sent_at": "2026-01-01T12:00:00.000Z",
+                    "signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                    "signer_email": "signer_email",
+                    "signer_name": "Dana Whitfield"
                   },
-                  "quote_amount_remaining": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
-                  "quote_deposit_amount": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
-                  "quote_deposit_percentage": 1.1,
-                  "quote_invoice_ids": [
-                    "quote_invoice_ids"
-                  ],
-                  "quote_payment_url": "quote_payment_url",
-                  "quote_sent_at": "2026-01-01T12:00:00.000Z",
-                  "quote_signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-                  "quote_signer_email": "quote_signer_email",
-                  "quote_signer_name": "Dana Whitfield",
                   "recipient_emails": [
                     "marcus@shinetime.example"
                   ],
@@ -6956,34 +7026,36 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
-            quoteAcceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-            quoteAmountPaid: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
+            quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
+                acceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+                amountPaid: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                amountRemaining: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                depositAmount: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
+                depositPercentage: Nullable<Double>.value(1.1),
+                invoiceIds: [
+                    "invoice_ids"
+                ],
+                paymentUrl: Nullable<String>.value("payment_url"),
+                sentAt: "2026-01-01T12:00:00.000Z",
+                signatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+                signerEmail: Nullable<String>.value("signer_email"),
+                signerName: Nullable<String>.value("Dana Whitfield")
             )),
-            quoteAmountRemaining: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
-            quoteDepositAmount: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
-            quoteDepositPercentage: Nullable<Double>.value(1.1),
-            quoteInvoiceIds: [
-                "quote_invoice_ids"
-            ],
-            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
-            quoteSentAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-            quoteSignatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
-            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
-            quoteSignerName: Nullable<String>.value("Dana Whitfield"),
             recipientEmails: [
                 "marcus@shinetime.example"
             ],
@@ -7168,35 +7240,37 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payment_method_id",
-                  "quote_accepted_at": "quote_accepted_at",
-                  "quote_amount_paid": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
+                  "quote": {
+                    "accepted_at": "accepted_at",
+                    "amount_paid": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "amount_remaining": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "deposit_amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "deposit_percentage": 1.1,
+                    "invoice_ids": [
+                      "invoice_ids",
+                      "invoice_ids"
+                    ],
+                    "payment_url": "payment_url",
+                    "sent_at": "sent_at",
+                    "signature_url": "signature_url",
+                    "signer_email": "signer_email",
+                    "signer_name": "signer_name"
                   },
-                  "quote_amount_remaining": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
-                  "quote_deposit_amount": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
-                  "quote_deposit_percentage": 1.1,
-                  "quote_invoice_ids": [
-                    "quote_invoice_ids",
-                    "quote_invoice_ids"
-                  ],
-                  "quote_payment_url": "quote_payment_url",
-                  "quote_sent_at": "quote_sent_at",
-                  "quote_signature_url": "quote_signature_url",
-                  "quote_signer_email": "quote_signer_email",
-                  "quote_signer_name": "quote_signer_name",
                   "recipient_emails": [
                     "recipient_emails",
                     "recipient_emails"
@@ -7378,35 +7452,37 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payment_method_id"),
-            quoteAcceptedAt: Nullable<String>.value("quote_accepted_at"),
-            quoteAmountPaid: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
+            quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
+                acceptedAt: Nullable<String>.value("accepted_at"),
+                amountPaid: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                amountRemaining: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                depositAmount: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
+                depositPercentage: Nullable<Double>.value(1.1),
+                invoiceIds: [
+                    "invoice_ids",
+                    "invoice_ids"
+                ],
+                paymentUrl: Nullable<String>.value("payment_url"),
+                sentAt: "sent_at",
+                signatureUrl: Nullable<String>.value("signature_url"),
+                signerEmail: Nullable<String>.value("signer_email"),
+                signerName: Nullable<String>.value("signer_name")
             )),
-            quoteAmountRemaining: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
-            quoteDepositAmount: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
-            quoteDepositPercentage: Nullable<Double>.value(1.1),
-            quoteInvoiceIds: [
-                "quote_invoice_ids",
-                "quote_invoice_ids"
-            ],
-            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
-            quoteSentAt: Nullable<String>.value("quote_sent_at"),
-            quoteSignatureUrl: Nullable<String>.value("quote_signature_url"),
-            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
-            quoteSignerName: Nullable<String>.value("quote_signer_name"),
             recipientEmails: [
                 "recipient_emails",
                 "recipient_emails"
@@ -7551,34 +7627,36 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payt_xxxxxxxxxxxxxx",
-                  "quote_accepted_at": "2026-01-01T12:00:00.000Z",
-                  "quote_amount_paid": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
+                  "quote": {
+                    "accepted_at": "2026-01-01T12:00:00.000Z",
+                    "amount_paid": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "amount_remaining": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "deposit_amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "deposit_percentage": 1.1,
+                    "invoice_ids": [
+                      "invoice_ids"
+                    ],
+                    "payment_url": "payment_url",
+                    "sent_at": "2026-01-01T12:00:00.000Z",
+                    "signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                    "signer_email": "signer_email",
+                    "signer_name": "Dana Whitfield"
                   },
-                  "quote_amount_remaining": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
-                  "quote_deposit_amount": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
-                  "quote_deposit_percentage": 1.1,
-                  "quote_invoice_ids": [
-                    "quote_invoice_ids"
-                  ],
-                  "quote_payment_url": "quote_payment_url",
-                  "quote_sent_at": "2026-01-01T12:00:00.000Z",
-                  "quote_signature_url": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-                  "quote_signer_email": "quote_signer_email",
-                  "quote_signer_name": "Dana Whitfield",
                   "recipient_emails": [
                     "marcus@shinetime.example"
                   ],
@@ -7718,34 +7796,36 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
-            quoteAcceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-            quoteAmountPaid: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
+            quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
+                acceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+                amountPaid: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                amountRemaining: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                depositAmount: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
+                depositPercentage: Nullable<Double>.value(1.1),
+                invoiceIds: [
+                    "invoice_ids"
+                ],
+                paymentUrl: Nullable<String>.value("payment_url"),
+                sentAt: "2026-01-01T12:00:00.000Z",
+                signatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+                signerEmail: Nullable<String>.value("signer_email"),
+                signerName: Nullable<String>.value("Dana Whitfield")
             )),
-            quoteAmountRemaining: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
-            quoteDepositAmount: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
-            quoteDepositPercentage: Nullable<Double>.value(1.1),
-            quoteInvoiceIds: [
-                "quote_invoice_ids"
-            ],
-            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
-            quoteSentAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-            quoteSignatureUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
-            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
-            quoteSignerName: Nullable<String>.value("Dana Whitfield"),
             recipientEmails: [
                 "marcus@shinetime.example"
             ],
@@ -7930,35 +8010,37 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payment_method_id",
-                  "quote_accepted_at": "quote_accepted_at",
-                  "quote_amount_paid": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
+                  "quote": {
+                    "accepted_at": "accepted_at",
+                    "amount_paid": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "amount_remaining": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "deposit_amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "deposit_percentage": 1.1,
+                    "invoice_ids": [
+                      "invoice_ids",
+                      "invoice_ids"
+                    ],
+                    "payment_url": "payment_url",
+                    "sent_at": "sent_at",
+                    "signature_url": "signature_url",
+                    "signer_email": "signer_email",
+                    "signer_name": "signer_name"
                   },
-                  "quote_amount_remaining": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
-                  "quote_deposit_amount": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
-                  "quote_deposit_percentage": 1.1,
-                  "quote_invoice_ids": [
-                    "quote_invoice_ids",
-                    "quote_invoice_ids"
-                  ],
-                  "quote_payment_url": "quote_payment_url",
-                  "quote_sent_at": "quote_sent_at",
-                  "quote_signature_url": "quote_signature_url",
-                  "quote_signer_email": "quote_signer_email",
-                  "quote_signer_name": "quote_signer_name",
                   "recipient_emails": [
                     "recipient_emails",
                     "recipient_emails"
@@ -8140,35 +8222,37 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payment_method_id"),
-            quoteAcceptedAt: Nullable<String>.value("quote_accepted_at"),
-            quoteAmountPaid: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
+            quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
+                acceptedAt: Nullable<String>.value("accepted_at"),
+                amountPaid: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                amountRemaining: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                depositAmount: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
+                depositPercentage: Nullable<Double>.value(1.1),
+                invoiceIds: [
+                    "invoice_ids",
+                    "invoice_ids"
+                ],
+                paymentUrl: Nullable<String>.value("payment_url"),
+                sentAt: "sent_at",
+                signatureUrl: Nullable<String>.value("signature_url"),
+                signerEmail: Nullable<String>.value("signer_email"),
+                signerName: Nullable<String>.value("signer_name")
             )),
-            quoteAmountRemaining: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
-            quoteDepositAmount: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
-            quoteDepositPercentage: Nullable<Double>.value(1.1),
-            quoteInvoiceIds: [
-                "quote_invoice_ids",
-                "quote_invoice_ids"
-            ],
-            quotePaymentUrl: Nullable<String>.value("quote_payment_url"),
-            quoteSentAt: Nullable<String>.value("quote_sent_at"),
-            quoteSignatureUrl: Nullable<String>.value("quote_signature_url"),
-            quoteSignerEmail: Nullable<String>.value("quote_signer_email"),
-            quoteSignerName: Nullable<String>.value("quote_signer_name"),
             recipientEmails: [
                 "recipient_emails",
                 "recipient_emails"

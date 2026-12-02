@@ -38,27 +38,8 @@ public struct Invoice: Codable, Hashable, Sendable {
     /// The payment methods the customer can choose from when paying through the invoice's checkout link. It takes precedence over the invoice's variants and the account. `null` when the invoice uses its variants' payment methods.
     public let paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>
     public let paymentMethodId: Nullable<String>
-    /// When the customer accepted and signed the quote, as an ISO 8601 timestamp. An edit to the draft clears it, unless the edit changes only `recipient_emails`. `null` when the quote was not accepted.
-    public let quoteAcceptedAt: Nullable<String>
-    /// How much of the quote its paid invoices in `quote_invoice_ids` cover, before tax. `null` when the invoice was never sent as a quote.
-    public let quoteAmountPaid: Nullable<Money>
-    /// How much of the quote is not yet billed: its line items before tax, minus every invoice in `quote_invoice_ids`. `null` when the invoice was never sent as a quote.
-    public let quoteAmountRemaining: Nullable<Money>
-    /// How much is billed as a deposit when the customer signs, before tax. `null` when the quote has no deposit.
-    public let quoteDepositAmount: Nullable<Money>
-    /// The share of the quote billed as a deposit when the customer signs, such as `30` for 30%. `null` when the deposit is a fixed amount or there is none.
-    public let quoteDepositPercentage: Nullable<Double>
-    public let quoteInvoiceIds: [String]
-    /// Where the customer pays the next unpaid invoice in `quote_invoice_ids`. Only returned when the quote is read with its customer `token`. `null` otherwise, and when nothing is waiting to be paid.
-    public let quotePaymentUrl: Nullable<String>
-    /// When the draft was last emailed to its recipients as a quote, as an ISO 8601 timestamp. A quote stays a draft and cannot be paid. It is not issued on its `due_at`. `null` when the invoice was never sent as a quote.
-    public let quoteSentAt: Nullable<String>
-    /// A link to the signature the customer drew, as a PNG image with a transparent background. The link expires after a short time. `null` when the quote was not accepted, and for a credential without the member:basic:read permission.
-    public let quoteSignatureUrl: Nullable<String>
-    /// The email address of the Whop user who signed the quote. `null` when the quote was not accepted, when the signer was not signed in to Whop, and without the member:email:read permission.
-    public let quoteSignerEmail: Nullable<String>
-    /// The full name the customer typed to sign the quote. `null` when the quote was not accepted, and for a credential without the member:basic:read permission.
-    public let quoteSignerName: Nullable<String>
+    /// The quote this draft was emailed as: when it was sent and signed, its deposit, and the invoices that bill it. `null` until the draft is first sent with `send_as` set to `quote`. That send also sets the deposit, so an invoice without a quote has no deposit.
+    public let quote: Nullable<InvoiceQuote>
     public let recipientEmails: [String]
     /// When the invoice's saved payment method will be charged, as an ISO 8601 timestamp. It is the `charge_at` the invoice was sent or issued with. Without one, it is `due_at` when an invoice with a `payment_method_id` is sent or issued before it is due. On a draft, it is the `charge_at` of its scheduled send. `null` otherwise, once the charge starts, and once the invoice is paid, void, or uncollectible.
     public let scheduledChargeAt: Nullable<String>
@@ -111,17 +92,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         paidAt: Nullable<String>,
         paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>,
         paymentMethodId: Nullable<String>,
-        quoteAcceptedAt: Nullable<String>,
-        quoteAmountPaid: Nullable<Money>,
-        quoteAmountRemaining: Nullable<Money>,
-        quoteDepositAmount: Nullable<Money>,
-        quoteDepositPercentage: Nullable<Double>,
-        quoteInvoiceIds: [String],
-        quotePaymentUrl: Nullable<String>,
-        quoteSentAt: Nullable<String>,
-        quoteSignatureUrl: Nullable<String>,
-        quoteSignerEmail: Nullable<String>,
-        quoteSignerName: Nullable<String>,
+        quote: Nullable<InvoiceQuote>,
         recipientEmails: [String],
         scheduledChargeAt: Nullable<String>,
         scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>,
@@ -165,17 +136,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         self.paidAt = paidAt
         self.paymentMethodConfiguration = paymentMethodConfiguration
         self.paymentMethodId = paymentMethodId
-        self.quoteAcceptedAt = quoteAcceptedAt
-        self.quoteAmountPaid = quoteAmountPaid
-        self.quoteAmountRemaining = quoteAmountRemaining
-        self.quoteDepositAmount = quoteDepositAmount
-        self.quoteDepositPercentage = quoteDepositPercentage
-        self.quoteInvoiceIds = quoteInvoiceIds
-        self.quotePaymentUrl = quotePaymentUrl
-        self.quoteSentAt = quoteSentAt
-        self.quoteSignatureUrl = quoteSignatureUrl
-        self.quoteSignerEmail = quoteSignerEmail
-        self.quoteSignerName = quoteSignerName
+        self.quote = quote
         self.recipientEmails = recipientEmails
         self.scheduledChargeAt = scheduledChargeAt
         self.scheduledCollectionMethod = scheduledCollectionMethod
@@ -222,17 +183,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         self.paidAt = try container.decode(Nullable<String>.self, forKey: .paidAt)
         self.paymentMethodConfiguration = try container.decode(Nullable<CheckoutSessionPaymentMethodConfiguration>.self, forKey: .paymentMethodConfiguration)
         self.paymentMethodId = try container.decode(Nullable<String>.self, forKey: .paymentMethodId)
-        self.quoteAcceptedAt = try container.decode(Nullable<String>.self, forKey: .quoteAcceptedAt)
-        self.quoteAmountPaid = try container.decode(Nullable<Money>.self, forKey: .quoteAmountPaid)
-        self.quoteAmountRemaining = try container.decode(Nullable<Money>.self, forKey: .quoteAmountRemaining)
-        self.quoteDepositAmount = try container.decode(Nullable<Money>.self, forKey: .quoteDepositAmount)
-        self.quoteDepositPercentage = try container.decode(Nullable<Double>.self, forKey: .quoteDepositPercentage)
-        self.quoteInvoiceIds = try container.decode([String].self, forKey: .quoteInvoiceIds)
-        self.quotePaymentUrl = try container.decode(Nullable<String>.self, forKey: .quotePaymentUrl)
-        self.quoteSentAt = try container.decode(Nullable<String>.self, forKey: .quoteSentAt)
-        self.quoteSignatureUrl = try container.decode(Nullable<String>.self, forKey: .quoteSignatureUrl)
-        self.quoteSignerEmail = try container.decode(Nullable<String>.self, forKey: .quoteSignerEmail)
-        self.quoteSignerName = try container.decode(Nullable<String>.self, forKey: .quoteSignerName)
+        self.quote = try container.decode(Nullable<InvoiceQuote>.self, forKey: .quote)
         self.recipientEmails = try container.decode([String].self, forKey: .recipientEmails)
         self.scheduledChargeAt = try container.decode(Nullable<String>.self, forKey: .scheduledChargeAt)
         self.scheduledCollectionMethod = try container.decode(Nullable<InvoiceScheduledCollectionMethod>.self, forKey: .scheduledCollectionMethod)
@@ -280,17 +231,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         try container.encode(self.paidAt, forKey: .paidAt)
         try container.encode(self.paymentMethodConfiguration, forKey: .paymentMethodConfiguration)
         try container.encode(self.paymentMethodId, forKey: .paymentMethodId)
-        try container.encode(self.quoteAcceptedAt, forKey: .quoteAcceptedAt)
-        try container.encode(self.quoteAmountPaid, forKey: .quoteAmountPaid)
-        try container.encode(self.quoteAmountRemaining, forKey: .quoteAmountRemaining)
-        try container.encode(self.quoteDepositAmount, forKey: .quoteDepositAmount)
-        try container.encode(self.quoteDepositPercentage, forKey: .quoteDepositPercentage)
-        try container.encode(self.quoteInvoiceIds, forKey: .quoteInvoiceIds)
-        try container.encode(self.quotePaymentUrl, forKey: .quotePaymentUrl)
-        try container.encode(self.quoteSentAt, forKey: .quoteSentAt)
-        try container.encode(self.quoteSignatureUrl, forKey: .quoteSignatureUrl)
-        try container.encode(self.quoteSignerEmail, forKey: .quoteSignerEmail)
-        try container.encode(self.quoteSignerName, forKey: .quoteSignerName)
+        try container.encode(self.quote, forKey: .quote)
         try container.encode(self.recipientEmails, forKey: .recipientEmails)
         try container.encode(self.scheduledChargeAt, forKey: .scheduledChargeAt)
         try container.encode(self.scheduledCollectionMethod, forKey: .scheduledCollectionMethod)
@@ -336,17 +277,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         case paidAt = "paid_at"
         case paymentMethodConfiguration = "payment_method_configuration"
         case paymentMethodId = "payment_method_id"
-        case quoteAcceptedAt = "quote_accepted_at"
-        case quoteAmountPaid = "quote_amount_paid"
-        case quoteAmountRemaining = "quote_amount_remaining"
-        case quoteDepositAmount = "quote_deposit_amount"
-        case quoteDepositPercentage = "quote_deposit_percentage"
-        case quoteInvoiceIds = "quote_invoice_ids"
-        case quotePaymentUrl = "quote_payment_url"
-        case quoteSentAt = "quote_sent_at"
-        case quoteSignatureUrl = "quote_signature_url"
-        case quoteSignerEmail = "quote_signer_email"
-        case quoteSignerName = "quote_signer_name"
+        case quote
         case recipientEmails = "recipient_emails"
         case scheduledChargeAt = "scheduled_charge_at"
         case scheduledCollectionMethod = "scheduled_collection_method"
