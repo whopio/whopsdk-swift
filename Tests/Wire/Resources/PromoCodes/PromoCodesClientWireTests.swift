@@ -422,10 +422,7 @@ import WhopSDK
             request: .init(
                 accountId: "biz_xxxxxxxxxxxxxx",
                 amountOff: 25,
-                baseCurrency: .usd,
                 code: "AFFILIATE25",
-                newUsersOnly: true,
-                promoDurationMonths: 3,
                 promoType: .percentage
             ),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
@@ -536,10 +533,7 @@ import WhopSDK
             request: .init(
                 accountId: "account_id",
                 amountOff: 1.1,
-                baseCurrency: .usd,
                 code: "code",
-                newUsersOnly: true,
-                promoDurationMonths: 1,
                 promoType: .percentage
             ),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)

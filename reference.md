@@ -36705,10 +36705,7 @@ private func main() async throws {
     _ = try await client.promoCodes.create(request: .init(
         accountId: "biz_xxxxxxxxxxxxxx",
         amountOff: 25,
-        baseCurrency: .usd,
         code: "AFFILIATE25",
-        newUsersOnly: true,
-        promoDurationMonths: 3,
         promoType: .percentage
     ))
 }

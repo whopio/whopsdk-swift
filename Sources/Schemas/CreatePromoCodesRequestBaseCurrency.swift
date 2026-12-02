@@ -1,5 +1,6 @@
 import Foundation
 
+/// Defaults to the currency of the account's country, or `usd`.
 public enum CreatePromoCodesRequestBaseCurrency: String, Codable, Hashable, CaseIterable, Sendable {
     case usd
     case sgd
