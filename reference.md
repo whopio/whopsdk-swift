@@ -6859,7 +6859,7 @@ try await main()
 <dl>
 <dd>
 
-**businessType:** `String?` — Only return apps whose `product_category` sits under this business type in Whop's business taxonomy, such as `services`. An unknown business type is rejected.
+**businessType:** `String?` — Only return apps whose `product_category` sits under this business type in Whop's business taxonomy, such as `services`. A blueprint whose `product_category` sits under several is returned under its account's `business_type` when that is one of them. An unknown business type is rejected.
     
 </dd>
 </dl>
