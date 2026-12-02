@@ -605,6 +605,8 @@ Sources/Schemas/AppListItem.swift
 Sources/Schemas/AppListItemAppType.swift
 Sources/Schemas/AppListItemStatus.swift
 Sources/Schemas/AppMarketplaceStatus.swift
+Sources/Schemas/AppMigratedFromWebsite.swift
+Sources/Schemas/AppMigratedFromWebsiteStatus.swift
 Sources/Schemas/AppOauthClientType.swift
 Sources/Schemas/AppOauthClientTypes.swift
 Sources/Schemas/AppOrder.swift

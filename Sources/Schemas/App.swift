@@ -55,6 +55,8 @@ public struct App: Codable, Hashable, Sendable {
     public let isWhopApp: Bool
     /// Approval status of the app's product listing on the Whop app store, or `null` when the app has no associated product.
     public let marketplaceStatus: Nullable<AppMarketplaceStatus>
+    /// The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. `null` when there is none, once the website has a published build, or when the caller lacks the `developer:manage_builds` permission on the app's account.
+    public let migratedFromWebsite: Nullable<AppMigratedFromWebsite>
     /// Display name shown on the app store and in experience navigation.
     public let name: String
     /// How the app authenticates at the OAuth token endpoint.
@@ -127,6 +129,7 @@ public struct App: Codable, Hashable, Sendable {
         isAppStoreListed: Bool,
         isWhopApp: Bool,
         marketplaceStatus: Nullable<AppMarketplaceStatus>,
+        migratedFromWebsite: Nullable<AppMigratedFromWebsite>,
         name: String,
         oauthClientType: AppOauthClientType,
         openapiPath: Nullable<String>,
@@ -178,6 +181,7 @@ public struct App: Codable, Hashable, Sendable {
         self.isAppStoreListed = isAppStoreListed
         self.isWhopApp = isWhopApp
         self.marketplaceStatus = marketplaceStatus
+        self.migratedFromWebsite = migratedFromWebsite
         self.name = name
         self.oauthClientType = oauthClientType
         self.openapiPath = openapiPath
@@ -232,6 +236,7 @@ public struct App: Codable, Hashable, Sendable {
         self.isAppStoreListed = try container.decode(Bool.self, forKey: .isAppStoreListed)
         self.isWhopApp = try container.decode(Bool.self, forKey: .isWhopApp)
         self.marketplaceStatus = try container.decode(Nullable<AppMarketplaceStatus>.self, forKey: .marketplaceStatus)
+        self.migratedFromWebsite = try container.decode(Nullable<AppMigratedFromWebsite>.self, forKey: .migratedFromWebsite)
         self.name = try container.decode(String.self, forKey: .name)
         self.oauthClientType = try container.decode(AppOauthClientType.self, forKey: .oauthClientType)
         self.openapiPath = try container.decode(Nullable<String>.self, forKey: .openapiPath)
@@ -287,6 +292,7 @@ public struct App: Codable, Hashable, Sendable {
         try container.encode(self.isAppStoreListed, forKey: .isAppStoreListed)
         try container.encode(self.isWhopApp, forKey: .isWhopApp)
         try container.encode(self.marketplaceStatus, forKey: .marketplaceStatus)
+        try container.encode(self.migratedFromWebsite, forKey: .migratedFromWebsite)
         try container.encode(self.name, forKey: .name)
         try container.encode(self.oauthClientType, forKey: .oauthClientType)
         try container.encode(self.openapiPath, forKey: .openapiPath)
@@ -340,6 +346,7 @@ public struct App: Codable, Hashable, Sendable {
         case isAppStoreListed = "is_app_store_listed"
         case isWhopApp = "is_whop_app"
         case marketplaceStatus = "marketplace_status"
+        case migratedFromWebsite = "migrated_from_website"
         case name
         case oauthClientType = "oauth_client_type"
         case openapiPath = "openapi_path"

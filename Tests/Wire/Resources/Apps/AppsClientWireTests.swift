@@ -66,6 +66,12 @@ import WhopSDK
                       },
                       "id": "app_xxxxxxxxxxxxxx",
                       "is_whop_app": false,
+                      "migrated_from_website": {
+                        "load_ms": null,
+                        "source_load_ms": null,
+                        "source_url": "source_url",
+                        "status": "building"
+                      },
                       "name": "Shine Time Booking",
                       "openapi_path": "/openapi.json",
                       "origin": "https://whopappdomain0000001.apps.whop.com",
@@ -152,6 +158,12 @@ import WhopSDK
                     ),
                     id: "app_xxxxxxxxxxxxxx",
                     isWhopApp: false,
+                    migratedFromWebsite: Nullable<AppMigratedFromWebsite>.value(AppMigratedFromWebsite(
+                        loadMs: .null,
+                        sourceLoadMs: .null,
+                        sourceUrl: "source_url",
+                        status: AppMigratedFromWebsiteStatus.building
+                    )),
                     name: "Shine Time Booking",
                     openapiPath: Nullable<String>.value("/openapi.json"),
                     origin: Nullable<String>.value("https://whopappdomain0000001.apps.whop.com"),
@@ -241,6 +253,12 @@ import WhopSDK
                       },
                       "id": "id",
                       "is_whop_app": true,
+                      "migrated_from_website": {
+                        "load_ms": 1,
+                        "source_load_ms": 1,
+                        "source_url": "source_url",
+                        "status": "building"
+                      },
                       "name": "name",
                       "openapi_path": "openapi_path",
                       "origin": "origin",
@@ -309,6 +327,12 @@ import WhopSDK
                       },
                       "id": "id",
                       "is_whop_app": true,
+                      "migrated_from_website": {
+                        "load_ms": 1,
+                        "source_load_ms": 1,
+                        "source_url": "source_url",
+                        "status": "building"
+                      },
                       "name": "name",
                       "openapi_path": "openapi_path",
                       "origin": "origin",
@@ -397,6 +421,12 @@ import WhopSDK
                     ),
                     id: "id",
                     isWhopApp: true,
+                    migratedFromWebsite: Nullable<AppMigratedFromWebsite>.value(AppMigratedFromWebsite(
+                        loadMs: Nullable<Int>.value(1),
+                        sourceLoadMs: Nullable<Int>.value(1),
+                        sourceUrl: "source_url",
+                        status: AppMigratedFromWebsiteStatus.building
+                    )),
                     name: "name",
                     openapiPath: Nullable<String>.value("openapi_path"),
                     origin: Nullable<String>.value("origin"),
@@ -465,6 +495,12 @@ import WhopSDK
                     ),
                     id: "id",
                     isWhopApp: true,
+                    migratedFromWebsite: Nullable<AppMigratedFromWebsite>.value(AppMigratedFromWebsite(
+                        loadMs: Nullable<Int>.value(1),
+                        sourceLoadMs: Nullable<Int>.value(1),
+                        sourceUrl: "source_url",
+                        status: AppMigratedFromWebsiteStatus.building
+                    )),
                     name: "name",
                     openapiPath: Nullable<String>.value("openapi_path"),
                     origin: Nullable<String>.value("origin"),
@@ -582,6 +618,12 @@ import WhopSDK
                   "is_app_store_listed": false,
                   "is_whop_app": false,
                   "marketplace_status": "not_available",
+                  "migrated_from_website": {
+                    "load_ms": 1,
+                    "source_load_ms": 1,
+                    "source_url": "source_url",
+                    "status": "building"
+                  },
                   "name": "Shine Time Booking",
                   "oauth_client_type": "public",
                   "openapi_path": "/openapi.json",
@@ -733,6 +775,12 @@ import WhopSDK
             isAppStoreListed: false,
             isWhopApp: false,
             marketplaceStatus: Nullable<AppMarketplaceStatus>.value(AppMarketplaceStatus.notAvailable),
+            migratedFromWebsite: Nullable<AppMigratedFromWebsite>.value(AppMigratedFromWebsite(
+                loadMs: Nullable<Int>.value(1),
+                sourceLoadMs: Nullable<Int>.value(1),
+                sourceUrl: "source_url",
+                status: AppMigratedFromWebsiteStatus.building
+            )),
             name: "Shine Time Booking",
             oauthClientType: AppOauthClientType.public,
             openapiPath: Nullable<String>.value("/openapi.json"),
@@ -891,6 +939,12 @@ import WhopSDK
                   "is_app_store_listed": true,
                   "is_whop_app": true,
                   "marketplace_status": "not_available",
+                  "migrated_from_website": {
+                    "load_ms": 1,
+                    "source_load_ms": 1,
+                    "source_url": "source_url",
+                    "status": "building"
+                  },
                   "name": "name",
                   "oauth_client_type": "public",
                   "openapi_path": "openapi_path",
@@ -1057,6 +1111,12 @@ import WhopSDK
             isAppStoreListed: true,
             isWhopApp: true,
             marketplaceStatus: Nullable<AppMarketplaceStatus>.value(AppMarketplaceStatus.notAvailable),
+            migratedFromWebsite: Nullable<AppMigratedFromWebsite>.value(AppMigratedFromWebsite(
+                loadMs: Nullable<Int>.value(1),
+                sourceLoadMs: Nullable<Int>.value(1),
+                sourceUrl: "source_url",
+                status: AppMigratedFromWebsiteStatus.building
+            )),
             name: "name",
             oauthClientType: AppOauthClientType.public,
             openapiPath: Nullable<String>.value("openapi_path"),
@@ -1226,6 +1286,12 @@ import WhopSDK
                   "is_app_store_listed": false,
                   "is_whop_app": false,
                   "marketplace_status": "not_available",
+                  "migrated_from_website": {
+                    "load_ms": 1,
+                    "source_load_ms": 1,
+                    "source_url": "source_url",
+                    "status": "building"
+                  },
                   "name": "Shine Time Booking",
                   "oauth_client_type": "public",
                   "openapi_path": "/openapi.json",
@@ -1377,6 +1443,12 @@ import WhopSDK
             isAppStoreListed: false,
             isWhopApp: false,
             marketplaceStatus: Nullable<AppMarketplaceStatus>.value(AppMarketplaceStatus.notAvailable),
+            migratedFromWebsite: Nullable<AppMigratedFromWebsite>.value(AppMigratedFromWebsite(
+                loadMs: Nullable<Int>.value(1),
+                sourceLoadMs: Nullable<Int>.value(1),
+                sourceUrl: "source_url",
+                status: AppMigratedFromWebsiteStatus.building
+            )),
             name: "Shine Time Booking",
             oauthClientType: AppOauthClientType.public,
             openapiPath: Nullable<String>.value("/openapi.json"),
@@ -1535,6 +1607,12 @@ import WhopSDK
                   "is_app_store_listed": true,
                   "is_whop_app": true,
                   "marketplace_status": "not_available",
+                  "migrated_from_website": {
+                    "load_ms": 1,
+                    "source_load_ms": 1,
+                    "source_url": "source_url",
+                    "status": "building"
+                  },
                   "name": "name",
                   "oauth_client_type": "public",
                   "openapi_path": "openapi_path",
@@ -1701,6 +1779,12 @@ import WhopSDK
             isAppStoreListed: true,
             isWhopApp: true,
             marketplaceStatus: Nullable<AppMarketplaceStatus>.value(AppMarketplaceStatus.notAvailable),
+            migratedFromWebsite: Nullable<AppMigratedFromWebsite>.value(AppMigratedFromWebsite(
+                loadMs: Nullable<Int>.value(1),
+                sourceLoadMs: Nullable<Int>.value(1),
+                sourceUrl: "source_url",
+                status: AppMigratedFromWebsiteStatus.building
+            )),
             name: "name",
             oauthClientType: AppOauthClientType.public,
             openapiPath: Nullable<String>.value("openapi_path"),
@@ -1926,6 +2010,12 @@ import WhopSDK
                   "is_app_store_listed": false,
                   "is_whop_app": false,
                   "marketplace_status": "not_available",
+                  "migrated_from_website": {
+                    "load_ms": 1,
+                    "source_load_ms": 1,
+                    "source_url": "source_url",
+                    "status": "building"
+                  },
                   "name": "Shine Time Booking",
                   "oauth_client_type": "public",
                   "openapi_path": "/openapi.json",
@@ -2077,6 +2167,12 @@ import WhopSDK
             isAppStoreListed: false,
             isWhopApp: false,
             marketplaceStatus: Nullable<AppMarketplaceStatus>.value(AppMarketplaceStatus.notAvailable),
+            migratedFromWebsite: Nullable<AppMigratedFromWebsite>.value(AppMigratedFromWebsite(
+                loadMs: Nullable<Int>.value(1),
+                sourceLoadMs: Nullable<Int>.value(1),
+                sourceUrl: "source_url",
+                status: AppMigratedFromWebsiteStatus.building
+            )),
             name: "Shine Time Booking",
             oauthClientType: AppOauthClientType.public,
             openapiPath: Nullable<String>.value("/openapi.json"),
@@ -2236,6 +2332,12 @@ import WhopSDK
                   "is_app_store_listed": true,
                   "is_whop_app": true,
                   "marketplace_status": "not_available",
+                  "migrated_from_website": {
+                    "load_ms": 1,
+                    "source_load_ms": 1,
+                    "source_url": "source_url",
+                    "status": "building"
+                  },
                   "name": "name",
                   "oauth_client_type": "public",
                   "openapi_path": "openapi_path",
@@ -2402,6 +2504,12 @@ import WhopSDK
             isAppStoreListed: true,
             isWhopApp: true,
             marketplaceStatus: Nullable<AppMarketplaceStatus>.value(AppMarketplaceStatus.notAvailable),
+            migratedFromWebsite: Nullable<AppMigratedFromWebsite>.value(AppMigratedFromWebsite(
+                loadMs: Nullable<Int>.value(1),
+                sourceLoadMs: Nullable<Int>.value(1),
+                sourceUrl: "source_url",
+                status: AppMigratedFromWebsiteStatus.building
+            )),
             name: "name",
             oauthClientType: AppOauthClientType.public,
             openapiPath: Nullable<String>.value("openapi_path"),
@@ -2852,6 +2960,12 @@ import WhopSDK
                   "is_app_store_listed": false,
                   "is_whop_app": false,
                   "marketplace_status": "not_available",
+                  "migrated_from_website": {
+                    "load_ms": 1,
+                    "source_load_ms": 1,
+                    "source_url": "source_url",
+                    "status": "building"
+                  },
                   "name": "Shine Time Booking",
                   "oauth_client_type": "public",
                   "openapi_path": "/openapi.json",
@@ -3003,6 +3117,12 @@ import WhopSDK
             isAppStoreListed: false,
             isWhopApp: false,
             marketplaceStatus: Nullable<AppMarketplaceStatus>.value(AppMarketplaceStatus.notAvailable),
+            migratedFromWebsite: Nullable<AppMigratedFromWebsite>.value(AppMigratedFromWebsite(
+                loadMs: Nullable<Int>.value(1),
+                sourceLoadMs: Nullable<Int>.value(1),
+                sourceUrl: "source_url",
+                status: AppMigratedFromWebsiteStatus.building
+            )),
             name: "Shine Time Booking",
             oauthClientType: AppOauthClientType.public,
             openapiPath: Nullable<String>.value("/openapi.json"),
@@ -3168,6 +3288,12 @@ import WhopSDK
                   "is_app_store_listed": true,
                   "is_whop_app": true,
                   "marketplace_status": "not_available",
+                  "migrated_from_website": {
+                    "load_ms": 1,
+                    "source_load_ms": 1,
+                    "source_url": "source_url",
+                    "status": "building"
+                  },
                   "name": "name",
                   "oauth_client_type": "public",
                   "openapi_path": "openapi_path",
@@ -3334,6 +3460,12 @@ import WhopSDK
             isAppStoreListed: true,
             isWhopApp: true,
             marketplaceStatus: Nullable<AppMarketplaceStatus>.value(AppMarketplaceStatus.notAvailable),
+            migratedFromWebsite: Nullable<AppMigratedFromWebsite>.value(AppMigratedFromWebsite(
+                loadMs: Nullable<Int>.value(1),
+                sourceLoadMs: Nullable<Int>.value(1),
+                sourceUrl: "source_url",
+                status: AppMigratedFromWebsiteStatus.building
+            )),
             name: "name",
             oauthClientType: AppOauthClientType.public,
             openapiPath: Nullable<String>.value("openapi_path"),
