@@ -2,6 +2,9 @@ import Foundation
 
 /// The object that shows the ad group's ads. Required in a `physical` campaign.
 public enum UpdateAdGroupsRequestMedium: String, Codable, Hashable, CaseIterable, Sendable {
-    case blimp
     case billboard
+    case screen
+    case poster
+    case bus
+    case truck
 }
