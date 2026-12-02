@@ -48,8 +48,9 @@ public final class BusinessesClient: Sendable {
     /// - Parameter tier: Filter to referrals from a single tier: first, second, or blueprint.
     /// - Parameter businessPrefixQuery: Case-insensitive business-name prefix, or an exact `biz_` account ID. Surrounding whitespace is ignored; blank values apply no filter.
     /// - Parameter earningPartnerId: Only the referrals this team member made, plus the ones they were added to as a deal participant. User ID, prefixed `user_`. Requires `referring_account_id`.
+    /// - Parameter earningPartnerIds: Only the referrals these team members made, plus the ones they were added to as deal participants. User IDs, prefixed `user_`. Repeat the parameter for each one. Combines with `earning_partner_id`, up to 20 in all. With more than one, each referral's earnings read at the caller's own share, not a team member's cut. Requires `referring_account_id`.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func list(referringAccountId: String? = nil, advanceStatus: ListBusinessesRequestAdvanceStatus? = nil, status: ListBusinessesRequestStatus? = nil, hasEarnings: Bool? = nil, countedInNetworkVolume: Bool? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, includeTotalCount: Bool? = nil, order: ListBusinessesRequestOrder? = nil, direction: ListBusinessesRequestDirection? = nil, createdBefore: String? = nil, createdAfter: String? = nil, firstSaleBefore: String? = nil, firstSaleAfter: String? = nil, referredUserId: String? = nil, referredUsername: String? = nil, tier: ListBusinessesRequestTier? = nil, businessPrefixQuery: String? = nil, earningPartnerId: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListBusinessesResponse {
+    public func list(referringAccountId: String? = nil, advanceStatus: ListBusinessesRequestAdvanceStatus? = nil, status: ListBusinessesRequestStatus? = nil, hasEarnings: Bool? = nil, countedInNetworkVolume: Bool? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, includeTotalCount: Bool? = nil, order: ListBusinessesRequestOrder? = nil, direction: ListBusinessesRequestDirection? = nil, createdBefore: String? = nil, createdAfter: String? = nil, firstSaleBefore: String? = nil, firstSaleAfter: String? = nil, referredUserId: String? = nil, referredUsername: String? = nil, tier: ListBusinessesRequestTier? = nil, businessPrefixQuery: String? = nil, earningPartnerId: String? = nil, earningPartnerIds: [String]? = nil, requestOptions: RequestOptions? = nil) async throws -> ListBusinessesResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/partners/businesses",
@@ -74,7 +75,8 @@ public final class BusinessesClient: Sendable {
                 "referred_username": referredUsername.map { .string($0) }, 
                 "tier": tier.map { .string($0.rawValue) }, 
                 "business_prefix_query": businessPrefixQuery.map { .string($0) }, 
-                "earning_partner_id": earningPartnerId.map { .string($0) }
+                "earning_partner_id": earningPartnerId.map { .string($0) }, 
+                "earning_partner_ids": earningPartnerIds.map { .stringArray($0) }
             ],
             requestOptions: requestOptions,
             responseType: ListBusinessesResponse.self
