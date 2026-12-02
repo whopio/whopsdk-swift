@@ -325,25 +325,60 @@ import WhopSDK
                       "experiment_id": "experiment_id",
                       "id": "id",
                       "preview": {
-                        "type": "website_ab_test",
-                        "app_id": "app_id",
-                        "base_build_id": "base_build_id",
-                        "changed_resources": [
-                          {
-                            "id": "id",
-                            "resource_type": "variant"
+                        "type": "checkout_change",
+                        "control": {
+                          "branding": {
+                            "background_color": "background_color",
+                            "background_text_color": "background_text_color",
+                            "border_style": "rounded",
+                            "button_color": "button_color",
+                            "button_radius": "button_radius",
+                            "button_text_color": "button_text_color",
+                            "container_radius": "container_radius",
+                            "font_family": "system",
+                            "font_url": "font_url",
+                            "input_radius": "input_radius",
+                            "resolved_font_family": "resolved_font_family"
                           },
-                          {
-                            "id": "id",
-                            "resource_type": "variant"
+                          "payment_method_configuration": {
+                            "disabled": [
+                              "disabled",
+                              "disabled"
+                            ],
+                            "enabled": [
+                              "enabled",
+                              "enabled"
+                            ],
+                            "include_platform_defaults": true
                           }
-                        ],
-                        "draft_build_id": "draft_build_id",
-                        "page_paths": [
-                          "page_paths",
-                          "page_paths"
-                        ],
-                        "traffic_percent": 1
+                        },
+                        "plan_id": "plan_id",
+                        "treatment": {
+                          "branding": {
+                            "background_color": "background_color",
+                            "background_text_color": "background_text_color",
+                            "border_style": "rounded",
+                            "button_color": "button_color",
+                            "button_radius": "button_radius",
+                            "button_text_color": "button_text_color",
+                            "container_radius": "container_radius",
+                            "font_family": "system",
+                            "font_url": "font_url",
+                            "input_radius": "input_radius",
+                            "resolved_font_family": "resolved_font_family"
+                          },
+                          "payment_method_configuration": {
+                            "disabled": [
+                              "disabled",
+                              "disabled"
+                            ],
+                            "enabled": [
+                              "enabled",
+                              "enabled"
+                            ],
+                            "include_platform_defaults": true
+                          }
+                        }
                       },
                       "reasoning": "reasoning",
                       "run_by_user_id": "run_by_user_id",
@@ -409,25 +444,60 @@ import WhopSDK
                       "experiment_id": "experiment_id",
                       "id": "id",
                       "preview": {
-                        "type": "website_ab_test",
-                        "app_id": "app_id",
-                        "base_build_id": "base_build_id",
-                        "changed_resources": [
-                          {
-                            "id": "id",
-                            "resource_type": "variant"
+                        "type": "checkout_change",
+                        "control": {
+                          "branding": {
+                            "background_color": "background_color",
+                            "background_text_color": "background_text_color",
+                            "border_style": "rounded",
+                            "button_color": "button_color",
+                            "button_radius": "button_radius",
+                            "button_text_color": "button_text_color",
+                            "container_radius": "container_radius",
+                            "font_family": "system",
+                            "font_url": "font_url",
+                            "input_radius": "input_radius",
+                            "resolved_font_family": "resolved_font_family"
                           },
-                          {
-                            "id": "id",
-                            "resource_type": "variant"
+                          "payment_method_configuration": {
+                            "disabled": [
+                              "disabled",
+                              "disabled"
+                            ],
+                            "enabled": [
+                              "enabled",
+                              "enabled"
+                            ],
+                            "include_platform_defaults": true
                           }
-                        ],
-                        "draft_build_id": "draft_build_id",
-                        "page_paths": [
-                          "page_paths",
-                          "page_paths"
-                        ],
-                        "traffic_percent": 1
+                        },
+                        "plan_id": "plan_id",
+                        "treatment": {
+                          "branding": {
+                            "background_color": "background_color",
+                            "background_text_color": "background_text_color",
+                            "border_style": "rounded",
+                            "button_color": "button_color",
+                            "button_radius": "button_radius",
+                            "button_text_color": "button_text_color",
+                            "container_radius": "container_radius",
+                            "font_family": "system",
+                            "font_url": "font_url",
+                            "input_radius": "input_radius",
+                            "resolved_font_family": "resolved_font_family"
+                          },
+                          "payment_method_configuration": {
+                            "disabled": [
+                              "disabled",
+                              "disabled"
+                            ],
+                            "enabled": [
+                              "enabled",
+                              "enabled"
+                            ],
+                            "include_platform_defaults": true
+                          }
+                        }
                       },
                       "reasoning": "reasoning",
                       "run_by_user_id": "run_by_user_id",
@@ -510,28 +580,63 @@ import WhopSDK
                     createdAt: "created_at",
                     experimentId: Nullable<String>.value("experiment_id"),
                     id: "id",
-                    preview: Nullable<RecommendedActionPreview>.value(RecommendedActionPreview.websiteAbTest(
+                    preview: Nullable<RecommendedActionPreview>.value(RecommendedActionPreview.checkoutChange(
                         .init(
-                            appId: "app_id",
-                            baseBuildId: "base_build_id",
-                            changedResources: [
-                                RecommendedActionChangedResource(
-                                    id: "id",
-                                    resourceType: RecommendedActionChangedResourceResourceType.variant
-                                ),
-                                RecommendedActionChangedResource(
-                                    id: "id",
-                                    resourceType: RecommendedActionChangedResourceResourceType.variant
-                                )
-                            ],
-                            draftBuildId: "draft_build_id",
-                            pagePaths: [
-                                "page_paths",
-                                "page_paths"
-                            ],
-                            trafficPercent: 1,
+                            control: RecommendedActionCheckoutPreviewSide(
+                                branding: Nullable<CheckoutSessionBranding>.value(CheckoutSessionBranding(
+                                    backgroundColor: Nullable<String>.value("background_color"),
+                                    backgroundTextColor: Nullable<String>.value("background_text_color"),
+                                    borderStyle: Nullable<CheckoutSessionBrandingBorderStyle>.value(CheckoutSessionBrandingBorderStyle.rounded),
+                                    buttonColor: Nullable<String>.value("button_color"),
+                                    buttonRadius: Nullable<String>.value("button_radius"),
+                                    buttonTextColor: Nullable<String>.value("button_text_color"),
+                                    containerRadius: Nullable<String>.value("container_radius"),
+                                    fontFamily: Nullable<CheckoutSessionBrandingFontFamily>.value(CheckoutSessionBrandingFontFamily.system),
+                                    fontUrl: Nullable<String>.value("font_url"),
+                                    inputRadius: Nullable<String>.value("input_radius"),
+                                    resolvedFontFamily: Nullable<String>.value("resolved_font_family")
+                                )),
+                                paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>.value(CheckoutSessionPaymentMethodConfiguration(
+                                    disabled: [
+                                        "disabled",
+                                        "disabled"
+                                    ],
+                                    enabled: [
+                                        "enabled",
+                                        "enabled"
+                                    ],
+                                    includePlatformDefaults: true
+                                ))
+                            ),
+                            planId: "plan_id",
+                            treatment: RecommendedActionCheckoutPreviewSide(
+                                branding: Nullable<CheckoutSessionBranding>.value(CheckoutSessionBranding(
+                                    backgroundColor: Nullable<String>.value("background_color"),
+                                    backgroundTextColor: Nullable<String>.value("background_text_color"),
+                                    borderStyle: Nullable<CheckoutSessionBrandingBorderStyle>.value(CheckoutSessionBrandingBorderStyle.rounded),
+                                    buttonColor: Nullable<String>.value("button_color"),
+                                    buttonRadius: Nullable<String>.value("button_radius"),
+                                    buttonTextColor: Nullable<String>.value("button_text_color"),
+                                    containerRadius: Nullable<String>.value("container_radius"),
+                                    fontFamily: Nullable<CheckoutSessionBrandingFontFamily>.value(CheckoutSessionBrandingFontFamily.system),
+                                    fontUrl: Nullable<String>.value("font_url"),
+                                    inputRadius: Nullable<String>.value("input_radius"),
+                                    resolvedFontFamily: Nullable<String>.value("resolved_font_family")
+                                )),
+                                paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>.value(CheckoutSessionPaymentMethodConfiguration(
+                                    disabled: [
+                                        "disabled",
+                                        "disabled"
+                                    ],
+                                    enabled: [
+                                        "enabled",
+                                        "enabled"
+                                    ],
+                                    includePlatformDefaults: true
+                                ))
+                            ),
                             additionalProperties: [
-                                "type": JSONValue.string("website_ab_test")
+                                "type": JSONValue.string("checkout_change")
                             ]
                         )
                     )),
@@ -606,28 +711,63 @@ import WhopSDK
                     createdAt: "created_at",
                     experimentId: Nullable<String>.value("experiment_id"),
                     id: "id",
-                    preview: Nullable<RecommendedActionPreview>.value(RecommendedActionPreview.websiteAbTest(
+                    preview: Nullable<RecommendedActionPreview>.value(RecommendedActionPreview.checkoutChange(
                         .init(
-                            appId: "app_id",
-                            baseBuildId: "base_build_id",
-                            changedResources: [
-                                RecommendedActionChangedResource(
-                                    id: "id",
-                                    resourceType: RecommendedActionChangedResourceResourceType.variant
-                                ),
-                                RecommendedActionChangedResource(
-                                    id: "id",
-                                    resourceType: RecommendedActionChangedResourceResourceType.variant
-                                )
-                            ],
-                            draftBuildId: "draft_build_id",
-                            pagePaths: [
-                                "page_paths",
-                                "page_paths"
-                            ],
-                            trafficPercent: 1,
+                            control: RecommendedActionCheckoutPreviewSide(
+                                branding: Nullable<CheckoutSessionBranding>.value(CheckoutSessionBranding(
+                                    backgroundColor: Nullable<String>.value("background_color"),
+                                    backgroundTextColor: Nullable<String>.value("background_text_color"),
+                                    borderStyle: Nullable<CheckoutSessionBrandingBorderStyle>.value(CheckoutSessionBrandingBorderStyle.rounded),
+                                    buttonColor: Nullable<String>.value("button_color"),
+                                    buttonRadius: Nullable<String>.value("button_radius"),
+                                    buttonTextColor: Nullable<String>.value("button_text_color"),
+                                    containerRadius: Nullable<String>.value("container_radius"),
+                                    fontFamily: Nullable<CheckoutSessionBrandingFontFamily>.value(CheckoutSessionBrandingFontFamily.system),
+                                    fontUrl: Nullable<String>.value("font_url"),
+                                    inputRadius: Nullable<String>.value("input_radius"),
+                                    resolvedFontFamily: Nullable<String>.value("resolved_font_family")
+                                )),
+                                paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>.value(CheckoutSessionPaymentMethodConfiguration(
+                                    disabled: [
+                                        "disabled",
+                                        "disabled"
+                                    ],
+                                    enabled: [
+                                        "enabled",
+                                        "enabled"
+                                    ],
+                                    includePlatformDefaults: true
+                                ))
+                            ),
+                            planId: "plan_id",
+                            treatment: RecommendedActionCheckoutPreviewSide(
+                                branding: Nullable<CheckoutSessionBranding>.value(CheckoutSessionBranding(
+                                    backgroundColor: Nullable<String>.value("background_color"),
+                                    backgroundTextColor: Nullable<String>.value("background_text_color"),
+                                    borderStyle: Nullable<CheckoutSessionBrandingBorderStyle>.value(CheckoutSessionBrandingBorderStyle.rounded),
+                                    buttonColor: Nullable<String>.value("button_color"),
+                                    buttonRadius: Nullable<String>.value("button_radius"),
+                                    buttonTextColor: Nullable<String>.value("button_text_color"),
+                                    containerRadius: Nullable<String>.value("container_radius"),
+                                    fontFamily: Nullable<CheckoutSessionBrandingFontFamily>.value(CheckoutSessionBrandingFontFamily.system),
+                                    fontUrl: Nullable<String>.value("font_url"),
+                                    inputRadius: Nullable<String>.value("input_radius"),
+                                    resolvedFontFamily: Nullable<String>.value("resolved_font_family")
+                                )),
+                                paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>.value(CheckoutSessionPaymentMethodConfiguration(
+                                    disabled: [
+                                        "disabled",
+                                        "disabled"
+                                    ],
+                                    enabled: [
+                                        "enabled",
+                                        "enabled"
+                                    ],
+                                    includePlatformDefaults: true
+                                ))
+                            ),
                             additionalProperties: [
-                                "type": JSONValue.string("website_ab_test")
+                                "type": JSONValue.string("checkout_change")
                             ]
                         )
                     )),
@@ -1012,25 +1152,60 @@ import WhopSDK
                   "experiment_id": "experiment_id",
                   "id": "id",
                   "preview": {
-                    "type": "website_ab_test",
-                    "app_id": "app_id",
-                    "base_build_id": "base_build_id",
-                    "changed_resources": [
-                      {
-                        "id": "id",
-                        "resource_type": "variant"
+                    "type": "checkout_change",
+                    "control": {
+                      "branding": {
+                        "background_color": "background_color",
+                        "background_text_color": "background_text_color",
+                        "border_style": "rounded",
+                        "button_color": "button_color",
+                        "button_radius": "button_radius",
+                        "button_text_color": "button_text_color",
+                        "container_radius": "container_radius",
+                        "font_family": "system",
+                        "font_url": "font_url",
+                        "input_radius": "input_radius",
+                        "resolved_font_family": "resolved_font_family"
                       },
-                      {
-                        "id": "id",
-                        "resource_type": "variant"
+                      "payment_method_configuration": {
+                        "disabled": [
+                          "disabled",
+                          "disabled"
+                        ],
+                        "enabled": [
+                          "enabled",
+                          "enabled"
+                        ],
+                        "include_platform_defaults": true
                       }
-                    ],
-                    "draft_build_id": "draft_build_id",
-                    "page_paths": [
-                      "page_paths",
-                      "page_paths"
-                    ],
-                    "traffic_percent": 1
+                    },
+                    "plan_id": "plan_id",
+                    "treatment": {
+                      "branding": {
+                        "background_color": "background_color",
+                        "background_text_color": "background_text_color",
+                        "border_style": "rounded",
+                        "button_color": "button_color",
+                        "button_radius": "button_radius",
+                        "button_text_color": "button_text_color",
+                        "container_radius": "container_radius",
+                        "font_family": "system",
+                        "font_url": "font_url",
+                        "input_radius": "input_radius",
+                        "resolved_font_family": "resolved_font_family"
+                      },
+                      "payment_method_configuration": {
+                        "disabled": [
+                          "disabled",
+                          "disabled"
+                        ],
+                        "enabled": [
+                          "enabled",
+                          "enabled"
+                        ],
+                        "include_platform_defaults": true
+                      }
+                    }
                   },
                   "reasoning": "reasoning",
                   "run_by_user_id": "run_by_user_id",
@@ -1103,28 +1278,63 @@ import WhopSDK
             createdAt: "created_at",
             experimentId: Nullable<String>.value("experiment_id"),
             id: "id",
-            preview: Nullable<RecommendedActionPreview>.value(RecommendedActionPreview.websiteAbTest(
+            preview: Nullable<RecommendedActionPreview>.value(RecommendedActionPreview.checkoutChange(
                 .init(
-                    appId: "app_id",
-                    baseBuildId: "base_build_id",
-                    changedResources: [
-                        RecommendedActionChangedResource(
-                            id: "id",
-                            resourceType: RecommendedActionChangedResourceResourceType.variant
-                        ),
-                        RecommendedActionChangedResource(
-                            id: "id",
-                            resourceType: RecommendedActionChangedResourceResourceType.variant
-                        )
-                    ],
-                    draftBuildId: "draft_build_id",
-                    pagePaths: [
-                        "page_paths",
-                        "page_paths"
-                    ],
-                    trafficPercent: 1,
+                    control: RecommendedActionCheckoutPreviewSide(
+                        branding: Nullable<CheckoutSessionBranding>.value(CheckoutSessionBranding(
+                            backgroundColor: Nullable<String>.value("background_color"),
+                            backgroundTextColor: Nullable<String>.value("background_text_color"),
+                            borderStyle: Nullable<CheckoutSessionBrandingBorderStyle>.value(CheckoutSessionBrandingBorderStyle.rounded),
+                            buttonColor: Nullable<String>.value("button_color"),
+                            buttonRadius: Nullable<String>.value("button_radius"),
+                            buttonTextColor: Nullable<String>.value("button_text_color"),
+                            containerRadius: Nullable<String>.value("container_radius"),
+                            fontFamily: Nullable<CheckoutSessionBrandingFontFamily>.value(CheckoutSessionBrandingFontFamily.system),
+                            fontUrl: Nullable<String>.value("font_url"),
+                            inputRadius: Nullable<String>.value("input_radius"),
+                            resolvedFontFamily: Nullable<String>.value("resolved_font_family")
+                        )),
+                        paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>.value(CheckoutSessionPaymentMethodConfiguration(
+                            disabled: [
+                                "disabled",
+                                "disabled"
+                            ],
+                            enabled: [
+                                "enabled",
+                                "enabled"
+                            ],
+                            includePlatformDefaults: true
+                        ))
+                    ),
+                    planId: "plan_id",
+                    treatment: RecommendedActionCheckoutPreviewSide(
+                        branding: Nullable<CheckoutSessionBranding>.value(CheckoutSessionBranding(
+                            backgroundColor: Nullable<String>.value("background_color"),
+                            backgroundTextColor: Nullable<String>.value("background_text_color"),
+                            borderStyle: Nullable<CheckoutSessionBrandingBorderStyle>.value(CheckoutSessionBrandingBorderStyle.rounded),
+                            buttonColor: Nullable<String>.value("button_color"),
+                            buttonRadius: Nullable<String>.value("button_radius"),
+                            buttonTextColor: Nullable<String>.value("button_text_color"),
+                            containerRadius: Nullable<String>.value("container_radius"),
+                            fontFamily: Nullable<CheckoutSessionBrandingFontFamily>.value(CheckoutSessionBrandingFontFamily.system),
+                            fontUrl: Nullable<String>.value("font_url"),
+                            inputRadius: Nullable<String>.value("input_radius"),
+                            resolvedFontFamily: Nullable<String>.value("resolved_font_family")
+                        )),
+                        paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>.value(CheckoutSessionPaymentMethodConfiguration(
+                            disabled: [
+                                "disabled",
+                                "disabled"
+                            ],
+                            enabled: [
+                                "enabled",
+                                "enabled"
+                            ],
+                            includePlatformDefaults: true
+                        ))
+                    ),
                     additionalProperties: [
-                        "type": JSONValue.string("website_ab_test")
+                        "type": JSONValue.string("checkout_change")
                     ]
                 )
             )),
@@ -1212,20 +1422,56 @@ import WhopSDK
                   "experiment_id": "experiment_id",
                   "id": "reca_xxxxxxxxxxxxxx",
                   "preview": {
-                    "app_id": "app_xxxxxxxxxxxxxx",
-                    "base_build_id": "apbu_xxxxxxxxxxxxxx",
-                    "changed_resources": [
-                      {
-                        "id": "plan_xxxxxxxxxxxxxx",
-                        "resource_type": "variant"
+                    "control": {
+                      "branding": {
+                        "background_color": null,
+                        "background_text_color": null,
+                        "border_style": null,
+                        "button_color": null,
+                        "button_radius": null,
+                        "button_text_color": null,
+                        "container_radius": null,
+                        "font_family": null,
+                        "font_url": null,
+                        "input_radius": null,
+                        "resolved_font_family": null
+                      },
+                      "payment_method_configuration": {
+                        "disabled": [
+                          "card"
+                        ],
+                        "enabled": [
+                          "card"
+                        ],
+                        "include_platform_defaults": true
                       }
-                    ],
-                    "draft_build_id": "apbu_xxxxxxxxxxxxxx",
-                    "page_paths": [
-                      "/"
-                    ],
-                    "traffic_percent": 50,
-                    "type": "website_ab_test"
+                    },
+                    "plan_id": "plan_id",
+                    "treatment": {
+                      "branding": {
+                        "background_color": null,
+                        "background_text_color": null,
+                        "border_style": null,
+                        "button_color": null,
+                        "button_radius": null,
+                        "button_text_color": null,
+                        "container_radius": null,
+                        "font_family": null,
+                        "font_url": null,
+                        "input_radius": null,
+                        "resolved_font_family": null
+                      },
+                      "payment_method_configuration": {
+                        "disabled": [
+                          "card"
+                        ],
+                        "enabled": [
+                          "card"
+                        ],
+                        "include_platform_defaults": true
+                      }
+                    },
+                    "type": "checkout_change"
                   },
                   "reasoning": "Visitors who reach your pricing section buy, but most leave the home page before they scroll to it.",
                   "run_by_user_id": "user_xxxxxxxxxxxxxx",
@@ -1276,23 +1522,59 @@ import WhopSDK
             createdAt: "2026-01-01T12:00:00.000Z",
             experimentId: Nullable<String>.value("experiment_id"),
             id: "reca_xxxxxxxxxxxxxx",
-            preview: Nullable<RecommendedActionPreview>.value(RecommendedActionPreview.websiteAbTest(
+            preview: Nullable<RecommendedActionPreview>.value(RecommendedActionPreview.checkoutChange(
                 .init(
-                    appId: "app_xxxxxxxxxxxxxx",
-                    baseBuildId: "apbu_xxxxxxxxxxxxxx",
-                    changedResources: [
-                        RecommendedActionChangedResource(
-                            id: "plan_xxxxxxxxxxxxxx",
-                            resourceType: RecommendedActionChangedResourceResourceType.variant
-                        )
-                    ],
-                    draftBuildId: "apbu_xxxxxxxxxxxxxx",
-                    pagePaths: [
-                        "/"
-                    ],
-                    trafficPercent: 50,
+                    control: RecommendedActionCheckoutPreviewSide(
+                        branding: Nullable<CheckoutSessionBranding>.value(CheckoutSessionBranding(
+                            backgroundColor: .null,
+                            backgroundTextColor: .null,
+                            borderStyle: .null,
+                            buttonColor: .null,
+                            buttonRadius: .null,
+                            buttonTextColor: .null,
+                            containerRadius: .null,
+                            fontFamily: .null,
+                            fontUrl: .null,
+                            inputRadius: .null,
+                            resolvedFontFamily: .null
+                        )),
+                        paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>.value(CheckoutSessionPaymentMethodConfiguration(
+                            disabled: [
+                                "card"
+                            ],
+                            enabled: [
+                                "card"
+                            ],
+                            includePlatformDefaults: true
+                        ))
+                    ),
+                    planId: "plan_id",
+                    treatment: RecommendedActionCheckoutPreviewSide(
+                        branding: Nullable<CheckoutSessionBranding>.value(CheckoutSessionBranding(
+                            backgroundColor: .null,
+                            backgroundTextColor: .null,
+                            borderStyle: .null,
+                            buttonColor: .null,
+                            buttonRadius: .null,
+                            buttonTextColor: .null,
+                            containerRadius: .null,
+                            fontFamily: .null,
+                            fontUrl: .null,
+                            inputRadius: .null,
+                            resolvedFontFamily: .null
+                        )),
+                        paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>.value(CheckoutSessionPaymentMethodConfiguration(
+                            disabled: [
+                                "card"
+                            ],
+                            enabled: [
+                                "card"
+                            ],
+                            includePlatformDefaults: true
+                        ))
+                    ),
                     additionalProperties: [
-                        "type": JSONValue.string("website_ab_test")
+                        "type": JSONValue.string("checkout_change")
                     ]
                 )
             )),
@@ -1357,25 +1639,60 @@ import WhopSDK
                   "experiment_id": "experiment_id",
                   "id": "id",
                   "preview": {
-                    "type": "website_ab_test",
-                    "app_id": "app_id",
-                    "base_build_id": "base_build_id",
-                    "changed_resources": [
-                      {
-                        "id": "id",
-                        "resource_type": "variant"
+                    "type": "checkout_change",
+                    "control": {
+                      "branding": {
+                        "background_color": "background_color",
+                        "background_text_color": "background_text_color",
+                        "border_style": "rounded",
+                        "button_color": "button_color",
+                        "button_radius": "button_radius",
+                        "button_text_color": "button_text_color",
+                        "container_radius": "container_radius",
+                        "font_family": "system",
+                        "font_url": "font_url",
+                        "input_radius": "input_radius",
+                        "resolved_font_family": "resolved_font_family"
                       },
-                      {
-                        "id": "id",
-                        "resource_type": "variant"
+                      "payment_method_configuration": {
+                        "disabled": [
+                          "disabled",
+                          "disabled"
+                        ],
+                        "enabled": [
+                          "enabled",
+                          "enabled"
+                        ],
+                        "include_platform_defaults": true
                       }
-                    ],
-                    "draft_build_id": "draft_build_id",
-                    "page_paths": [
-                      "page_paths",
-                      "page_paths"
-                    ],
-                    "traffic_percent": 1
+                    },
+                    "plan_id": "plan_id",
+                    "treatment": {
+                      "branding": {
+                        "background_color": "background_color",
+                        "background_text_color": "background_text_color",
+                        "border_style": "rounded",
+                        "button_color": "button_color",
+                        "button_radius": "button_radius",
+                        "button_text_color": "button_text_color",
+                        "container_radius": "container_radius",
+                        "font_family": "system",
+                        "font_url": "font_url",
+                        "input_radius": "input_radius",
+                        "resolved_font_family": "resolved_font_family"
+                      },
+                      "payment_method_configuration": {
+                        "disabled": [
+                          "disabled",
+                          "disabled"
+                        ],
+                        "enabled": [
+                          "enabled",
+                          "enabled"
+                        ],
+                        "include_platform_defaults": true
+                      }
+                    }
                   },
                   "reasoning": "reasoning",
                   "run_by_user_id": "run_by_user_id",
@@ -1448,28 +1765,63 @@ import WhopSDK
             createdAt: "created_at",
             experimentId: Nullable<String>.value("experiment_id"),
             id: "id",
-            preview: Nullable<RecommendedActionPreview>.value(RecommendedActionPreview.websiteAbTest(
+            preview: Nullable<RecommendedActionPreview>.value(RecommendedActionPreview.checkoutChange(
                 .init(
-                    appId: "app_id",
-                    baseBuildId: "base_build_id",
-                    changedResources: [
-                        RecommendedActionChangedResource(
-                            id: "id",
-                            resourceType: RecommendedActionChangedResourceResourceType.variant
-                        ),
-                        RecommendedActionChangedResource(
-                            id: "id",
-                            resourceType: RecommendedActionChangedResourceResourceType.variant
-                        )
-                    ],
-                    draftBuildId: "draft_build_id",
-                    pagePaths: [
-                        "page_paths",
-                        "page_paths"
-                    ],
-                    trafficPercent: 1,
+                    control: RecommendedActionCheckoutPreviewSide(
+                        branding: Nullable<CheckoutSessionBranding>.value(CheckoutSessionBranding(
+                            backgroundColor: Nullable<String>.value("background_color"),
+                            backgroundTextColor: Nullable<String>.value("background_text_color"),
+                            borderStyle: Nullable<CheckoutSessionBrandingBorderStyle>.value(CheckoutSessionBrandingBorderStyle.rounded),
+                            buttonColor: Nullable<String>.value("button_color"),
+                            buttonRadius: Nullable<String>.value("button_radius"),
+                            buttonTextColor: Nullable<String>.value("button_text_color"),
+                            containerRadius: Nullable<String>.value("container_radius"),
+                            fontFamily: Nullable<CheckoutSessionBrandingFontFamily>.value(CheckoutSessionBrandingFontFamily.system),
+                            fontUrl: Nullable<String>.value("font_url"),
+                            inputRadius: Nullable<String>.value("input_radius"),
+                            resolvedFontFamily: Nullable<String>.value("resolved_font_family")
+                        )),
+                        paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>.value(CheckoutSessionPaymentMethodConfiguration(
+                            disabled: [
+                                "disabled",
+                                "disabled"
+                            ],
+                            enabled: [
+                                "enabled",
+                                "enabled"
+                            ],
+                            includePlatformDefaults: true
+                        ))
+                    ),
+                    planId: "plan_id",
+                    treatment: RecommendedActionCheckoutPreviewSide(
+                        branding: Nullable<CheckoutSessionBranding>.value(CheckoutSessionBranding(
+                            backgroundColor: Nullable<String>.value("background_color"),
+                            backgroundTextColor: Nullable<String>.value("background_text_color"),
+                            borderStyle: Nullable<CheckoutSessionBrandingBorderStyle>.value(CheckoutSessionBrandingBorderStyle.rounded),
+                            buttonColor: Nullable<String>.value("button_color"),
+                            buttonRadius: Nullable<String>.value("button_radius"),
+                            buttonTextColor: Nullable<String>.value("button_text_color"),
+                            containerRadius: Nullable<String>.value("container_radius"),
+                            fontFamily: Nullable<CheckoutSessionBrandingFontFamily>.value(CheckoutSessionBrandingFontFamily.system),
+                            fontUrl: Nullable<String>.value("font_url"),
+                            inputRadius: Nullable<String>.value("input_radius"),
+                            resolvedFontFamily: Nullable<String>.value("resolved_font_family")
+                        )),
+                        paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>.value(CheckoutSessionPaymentMethodConfiguration(
+                            disabled: [
+                                "disabled",
+                                "disabled"
+                            ],
+                            enabled: [
+                                "enabled",
+                                "enabled"
+                            ],
+                            includePlatformDefaults: true
+                        ))
+                    ),
                     additionalProperties: [
-                        "type": JSONValue.string("website_ab_test")
+                        "type": JSONValue.string("checkout_change")
                     ]
                 )
             )),
@@ -1859,25 +2211,60 @@ import WhopSDK
                   "experiment_id": "experiment_id",
                   "id": "id",
                   "preview": {
-                    "type": "website_ab_test",
-                    "app_id": "app_id",
-                    "base_build_id": "base_build_id",
-                    "changed_resources": [
-                      {
-                        "id": "id",
-                        "resource_type": "variant"
+                    "type": "checkout_change",
+                    "control": {
+                      "branding": {
+                        "background_color": "background_color",
+                        "background_text_color": "background_text_color",
+                        "border_style": "rounded",
+                        "button_color": "button_color",
+                        "button_radius": "button_radius",
+                        "button_text_color": "button_text_color",
+                        "container_radius": "container_radius",
+                        "font_family": "system",
+                        "font_url": "font_url",
+                        "input_radius": "input_radius",
+                        "resolved_font_family": "resolved_font_family"
                       },
-                      {
-                        "id": "id",
-                        "resource_type": "variant"
+                      "payment_method_configuration": {
+                        "disabled": [
+                          "disabled",
+                          "disabled"
+                        ],
+                        "enabled": [
+                          "enabled",
+                          "enabled"
+                        ],
+                        "include_platform_defaults": true
                       }
-                    ],
-                    "draft_build_id": "draft_build_id",
-                    "page_paths": [
-                      "page_paths",
-                      "page_paths"
-                    ],
-                    "traffic_percent": 1
+                    },
+                    "plan_id": "plan_id",
+                    "treatment": {
+                      "branding": {
+                        "background_color": "background_color",
+                        "background_text_color": "background_text_color",
+                        "border_style": "rounded",
+                        "button_color": "button_color",
+                        "button_radius": "button_radius",
+                        "button_text_color": "button_text_color",
+                        "container_radius": "container_radius",
+                        "font_family": "system",
+                        "font_url": "font_url",
+                        "input_radius": "input_radius",
+                        "resolved_font_family": "resolved_font_family"
+                      },
+                      "payment_method_configuration": {
+                        "disabled": [
+                          "disabled",
+                          "disabled"
+                        ],
+                        "enabled": [
+                          "enabled",
+                          "enabled"
+                        ],
+                        "include_platform_defaults": true
+                      }
+                    }
                   },
                   "reasoning": "reasoning",
                   "run_by_user_id": "run_by_user_id",
@@ -1950,28 +2337,63 @@ import WhopSDK
             createdAt: "created_at",
             experimentId: Nullable<String>.value("experiment_id"),
             id: "id",
-            preview: Nullable<RecommendedActionPreview>.value(RecommendedActionPreview.websiteAbTest(
+            preview: Nullable<RecommendedActionPreview>.value(RecommendedActionPreview.checkoutChange(
                 .init(
-                    appId: "app_id",
-                    baseBuildId: "base_build_id",
-                    changedResources: [
-                        RecommendedActionChangedResource(
-                            id: "id",
-                            resourceType: RecommendedActionChangedResourceResourceType.variant
-                        ),
-                        RecommendedActionChangedResource(
-                            id: "id",
-                            resourceType: RecommendedActionChangedResourceResourceType.variant
-                        )
-                    ],
-                    draftBuildId: "draft_build_id",
-                    pagePaths: [
-                        "page_paths",
-                        "page_paths"
-                    ],
-                    trafficPercent: 1,
+                    control: RecommendedActionCheckoutPreviewSide(
+                        branding: Nullable<CheckoutSessionBranding>.value(CheckoutSessionBranding(
+                            backgroundColor: Nullable<String>.value("background_color"),
+                            backgroundTextColor: Nullable<String>.value("background_text_color"),
+                            borderStyle: Nullable<CheckoutSessionBrandingBorderStyle>.value(CheckoutSessionBrandingBorderStyle.rounded),
+                            buttonColor: Nullable<String>.value("button_color"),
+                            buttonRadius: Nullable<String>.value("button_radius"),
+                            buttonTextColor: Nullable<String>.value("button_text_color"),
+                            containerRadius: Nullable<String>.value("container_radius"),
+                            fontFamily: Nullable<CheckoutSessionBrandingFontFamily>.value(CheckoutSessionBrandingFontFamily.system),
+                            fontUrl: Nullable<String>.value("font_url"),
+                            inputRadius: Nullable<String>.value("input_radius"),
+                            resolvedFontFamily: Nullable<String>.value("resolved_font_family")
+                        )),
+                        paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>.value(CheckoutSessionPaymentMethodConfiguration(
+                            disabled: [
+                                "disabled",
+                                "disabled"
+                            ],
+                            enabled: [
+                                "enabled",
+                                "enabled"
+                            ],
+                            includePlatformDefaults: true
+                        ))
+                    ),
+                    planId: "plan_id",
+                    treatment: RecommendedActionCheckoutPreviewSide(
+                        branding: Nullable<CheckoutSessionBranding>.value(CheckoutSessionBranding(
+                            backgroundColor: Nullable<String>.value("background_color"),
+                            backgroundTextColor: Nullable<String>.value("background_text_color"),
+                            borderStyle: Nullable<CheckoutSessionBrandingBorderStyle>.value(CheckoutSessionBrandingBorderStyle.rounded),
+                            buttonColor: Nullable<String>.value("button_color"),
+                            buttonRadius: Nullable<String>.value("button_radius"),
+                            buttonTextColor: Nullable<String>.value("button_text_color"),
+                            containerRadius: Nullable<String>.value("container_radius"),
+                            fontFamily: Nullable<CheckoutSessionBrandingFontFamily>.value(CheckoutSessionBrandingFontFamily.system),
+                            fontUrl: Nullable<String>.value("font_url"),
+                            inputRadius: Nullable<String>.value("input_radius"),
+                            resolvedFontFamily: Nullable<String>.value("resolved_font_family")
+                        )),
+                        paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>.value(CheckoutSessionPaymentMethodConfiguration(
+                            disabled: [
+                                "disabled",
+                                "disabled"
+                            ],
+                            enabled: [
+                                "enabled",
+                                "enabled"
+                            ],
+                            includePlatformDefaults: true
+                        ))
+                    ),
                     additionalProperties: [
-                        "type": JSONValue.string("website_ab_test")
+                        "type": JSONValue.string("checkout_change")
                     ]
                 )
             )),
@@ -2351,25 +2773,60 @@ import WhopSDK
                   "experiment_id": "experiment_id",
                   "id": "id",
                   "preview": {
-                    "type": "website_ab_test",
-                    "app_id": "app_id",
-                    "base_build_id": "base_build_id",
-                    "changed_resources": [
-                      {
-                        "id": "id",
-                        "resource_type": "variant"
+                    "type": "checkout_change",
+                    "control": {
+                      "branding": {
+                        "background_color": "background_color",
+                        "background_text_color": "background_text_color",
+                        "border_style": "rounded",
+                        "button_color": "button_color",
+                        "button_radius": "button_radius",
+                        "button_text_color": "button_text_color",
+                        "container_radius": "container_radius",
+                        "font_family": "system",
+                        "font_url": "font_url",
+                        "input_radius": "input_radius",
+                        "resolved_font_family": "resolved_font_family"
                       },
-                      {
-                        "id": "id",
-                        "resource_type": "variant"
+                      "payment_method_configuration": {
+                        "disabled": [
+                          "disabled",
+                          "disabled"
+                        ],
+                        "enabled": [
+                          "enabled",
+                          "enabled"
+                        ],
+                        "include_platform_defaults": true
                       }
-                    ],
-                    "draft_build_id": "draft_build_id",
-                    "page_paths": [
-                      "page_paths",
-                      "page_paths"
-                    ],
-                    "traffic_percent": 1
+                    },
+                    "plan_id": "plan_id",
+                    "treatment": {
+                      "branding": {
+                        "background_color": "background_color",
+                        "background_text_color": "background_text_color",
+                        "border_style": "rounded",
+                        "button_color": "button_color",
+                        "button_radius": "button_radius",
+                        "button_text_color": "button_text_color",
+                        "container_radius": "container_radius",
+                        "font_family": "system",
+                        "font_url": "font_url",
+                        "input_radius": "input_radius",
+                        "resolved_font_family": "resolved_font_family"
+                      },
+                      "payment_method_configuration": {
+                        "disabled": [
+                          "disabled",
+                          "disabled"
+                        ],
+                        "enabled": [
+                          "enabled",
+                          "enabled"
+                        ],
+                        "include_platform_defaults": true
+                      }
+                    }
                   },
                   "reasoning": "reasoning",
                   "run_by_user_id": "run_by_user_id",
@@ -2442,28 +2899,63 @@ import WhopSDK
             createdAt: "created_at",
             experimentId: Nullable<String>.value("experiment_id"),
             id: "id",
-            preview: Nullable<RecommendedActionPreview>.value(RecommendedActionPreview.websiteAbTest(
+            preview: Nullable<RecommendedActionPreview>.value(RecommendedActionPreview.checkoutChange(
                 .init(
-                    appId: "app_id",
-                    baseBuildId: "base_build_id",
-                    changedResources: [
-                        RecommendedActionChangedResource(
-                            id: "id",
-                            resourceType: RecommendedActionChangedResourceResourceType.variant
-                        ),
-                        RecommendedActionChangedResource(
-                            id: "id",
-                            resourceType: RecommendedActionChangedResourceResourceType.variant
-                        )
-                    ],
-                    draftBuildId: "draft_build_id",
-                    pagePaths: [
-                        "page_paths",
-                        "page_paths"
-                    ],
-                    trafficPercent: 1,
+                    control: RecommendedActionCheckoutPreviewSide(
+                        branding: Nullable<CheckoutSessionBranding>.value(CheckoutSessionBranding(
+                            backgroundColor: Nullable<String>.value("background_color"),
+                            backgroundTextColor: Nullable<String>.value("background_text_color"),
+                            borderStyle: Nullable<CheckoutSessionBrandingBorderStyle>.value(CheckoutSessionBrandingBorderStyle.rounded),
+                            buttonColor: Nullable<String>.value("button_color"),
+                            buttonRadius: Nullable<String>.value("button_radius"),
+                            buttonTextColor: Nullable<String>.value("button_text_color"),
+                            containerRadius: Nullable<String>.value("container_radius"),
+                            fontFamily: Nullable<CheckoutSessionBrandingFontFamily>.value(CheckoutSessionBrandingFontFamily.system),
+                            fontUrl: Nullable<String>.value("font_url"),
+                            inputRadius: Nullable<String>.value("input_radius"),
+                            resolvedFontFamily: Nullable<String>.value("resolved_font_family")
+                        )),
+                        paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>.value(CheckoutSessionPaymentMethodConfiguration(
+                            disabled: [
+                                "disabled",
+                                "disabled"
+                            ],
+                            enabled: [
+                                "enabled",
+                                "enabled"
+                            ],
+                            includePlatformDefaults: true
+                        ))
+                    ),
+                    planId: "plan_id",
+                    treatment: RecommendedActionCheckoutPreviewSide(
+                        branding: Nullable<CheckoutSessionBranding>.value(CheckoutSessionBranding(
+                            backgroundColor: Nullable<String>.value("background_color"),
+                            backgroundTextColor: Nullable<String>.value("background_text_color"),
+                            borderStyle: Nullable<CheckoutSessionBrandingBorderStyle>.value(CheckoutSessionBrandingBorderStyle.rounded),
+                            buttonColor: Nullable<String>.value("button_color"),
+                            buttonRadius: Nullable<String>.value("button_radius"),
+                            buttonTextColor: Nullable<String>.value("button_text_color"),
+                            containerRadius: Nullable<String>.value("container_radius"),
+                            fontFamily: Nullable<CheckoutSessionBrandingFontFamily>.value(CheckoutSessionBrandingFontFamily.system),
+                            fontUrl: Nullable<String>.value("font_url"),
+                            inputRadius: Nullable<String>.value("input_radius"),
+                            resolvedFontFamily: Nullable<String>.value("resolved_font_family")
+                        )),
+                        paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>.value(CheckoutSessionPaymentMethodConfiguration(
+                            disabled: [
+                                "disabled",
+                                "disabled"
+                            ],
+                            enabled: [
+                                "enabled",
+                                "enabled"
+                            ],
+                            includePlatformDefaults: true
+                        ))
+                    ),
                     additionalProperties: [
-                        "type": JSONValue.string("website_ab_test")
+                        "type": JSONValue.string("checkout_change")
                     ]
                 )
             )),

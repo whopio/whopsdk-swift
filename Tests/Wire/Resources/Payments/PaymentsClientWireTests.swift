@@ -5803,6 +5803,174 @@ import WhopSDK
         try #require(response == expectedResponse)
     }
 
+    @Test func attachBuyer1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "account": {
+                    "id": "biz_xxxxxxxxxxxxxx",
+                    "title": "Shine Time Auto Detailing"
+                  },
+                  "auto_capture_at": "auto_capture_at",
+                  "capture_expires_at": "2026-01-01T12:00:00.000Z",
+                  "id": "pay_xxxxxxxxxxxxxx",
+                  "last_payment_error": {
+                    "code": "processing_error",
+                    "decline_code": "insufficient_funds",
+                    "message": "Your card was declined."
+                  },
+                  "next_action": {
+                    "data": {
+                      "expires_at": "2026-01-01T12:00:00.000Z"
+                    },
+                    "render": [
+                      "inline"
+                    ],
+                    "type": "await_confirmation"
+                  },
+                  "object": "payment_status",
+                  "processing_details": {
+                    "expected_by": "2026-01-01T12:00:00.000Z"
+                  },
+                  "return_url": "https://shinetime.example/checkout/done",
+                  "status": "requires_confirmation"
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = PaymentStatus(
+            account: Nullable<AccountSummary>.value(AccountSummary(
+                id: "biz_xxxxxxxxxxxxxx",
+                title: "Shine Time Auto Detailing"
+            )),
+            autoCaptureAt: Nullable<String>.value("auto_capture_at"),
+            captureExpiresAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            id: "pay_xxxxxxxxxxxxxx",
+            lastPaymentError: Nullable<PaymentLastPaymentError>.value(PaymentLastPaymentError(
+                code: Nullable<String>.value("processing_error"),
+                declineCode: Nullable<PaymentLastPaymentErrorDeclineCode>.value(PaymentLastPaymentErrorDeclineCode.insufficientFunds),
+                message: Nullable<String>.value("Your card was declined.")
+            )),
+            nextAction: Nullable<PaymentNextAction>.value(PaymentNextAction.awaitConfirmation(
+                .init(
+                    data: PaymentNextActionAwaitConfirmationData(
+                        expiresAt: "2026-01-01T12:00:00.000Z"
+                    ),
+                    render: [
+                        PaymentNextActionAwaitConfirmationRenderItem.inline
+                    ],
+                    additionalProperties: [
+                        "type": JSONValue.string("await_confirmation")
+                    ]
+                )
+            )),
+            object: "payment_status",
+            processingDetails: Nullable<PaymentProcessingDetails>.value(PaymentProcessingDetails(
+                expectedBy: Nullable<String>.value("2026-01-01T12:00:00.000Z")
+            )),
+            returnUrl: Nullable<String>.value("https://shinetime.example/checkout/done"),
+            status: PaymentStatusStatus.requiresConfirmation
+        )
+        let response = try await client.payments.attachBuyer(
+            id: "id",
+            request: .init(),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func attachBuyer2() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "account": {
+                    "id": "id",
+                    "title": "title"
+                  },
+                  "auto_capture_at": "auto_capture_at",
+                  "capture_expires_at": "capture_expires_at",
+                  "id": "id",
+                  "last_payment_error": {
+                    "code": "code",
+                    "decline_code": "insufficient_funds",
+                    "message": "message"
+                  },
+                  "next_action": {
+                    "type": "await_confirmation",
+                    "data": {
+                      "expires_at": "expires_at"
+                    },
+                    "render": [
+                      "inline",
+                      "inline"
+                    ]
+                  },
+                  "object": "object",
+                  "processing_details": {
+                    "expected_by": "expected_by"
+                  },
+                  "return_url": "return_url",
+                  "status": "requires_confirmation"
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = PaymentStatus(
+            account: Nullable<AccountSummary>.value(AccountSummary(
+                id: "id",
+                title: "title"
+            )),
+            autoCaptureAt: Nullable<String>.value("auto_capture_at"),
+            captureExpiresAt: Nullable<String>.value("capture_expires_at"),
+            id: "id",
+            lastPaymentError: Nullable<PaymentLastPaymentError>.value(PaymentLastPaymentError(
+                code: Nullable<String>.value("code"),
+                declineCode: Nullable<PaymentLastPaymentErrorDeclineCode>.value(PaymentLastPaymentErrorDeclineCode.insufficientFunds),
+                message: Nullable<String>.value("message")
+            )),
+            nextAction: Nullable<PaymentNextAction>.value(PaymentNextAction.awaitConfirmation(
+                .init(
+                    data: PaymentNextActionAwaitConfirmationData(
+                        expiresAt: "expires_at"
+                    ),
+                    render: [
+                        PaymentNextActionAwaitConfirmationRenderItem.inline,
+                        PaymentNextActionAwaitConfirmationRenderItem.inline
+                    ],
+                    additionalProperties: [
+                        "type": JSONValue.string("await_confirmation")
+                    ]
+                )
+            )),
+            object: "object",
+            processingDetails: Nullable<PaymentProcessingDetails>.value(PaymentProcessingDetails(
+                expectedBy: Nullable<String>.value("expected_by")
+            )),
+            returnUrl: Nullable<String>.value("return_url"),
+            status: PaymentStatusStatus.requiresConfirmation
+        )
+        let response = try await client.payments.attachBuyer(
+            id: "id",
+            request: .init(),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
     @Test func capture1() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(

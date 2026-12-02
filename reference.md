@@ -30804,6 +30804,166 @@ try await main()
 </dl>
 </details>
 
+## Payment Method Types
+<details><summary><code>client.paymentMethodTypes.<a href="/Sources/Resources/PaymentMethodTypes/PaymentMethodTypesClient.swift">retrieveCardPresentOnboarding</a>(accountId: String?, platform: RetrieveCardPresentOnboardingPaymentMethodTypesRequestPlatform, requestOptions: RequestOptions?) -> CardPresentOnboarding</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns whether the account can collect in-person payments with Tap to Pay on the named platform. `status` is `active` when the account can collect, and `needs_onboarding` when it is eligible but not enabled yet. It is `pending` while Whop enables card payments on the account, and `unsupported` otherwise. Tap to Pay is offered in different countries on each platform.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.paymentMethodTypes.retrieveCardPresentOnboarding(platform: .ios)
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**accountId:** `String?` — The account (`biz_`) to answer for. Defaults to the caller's own account.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**platform:** `RetrieveCardPresentOnboardingPaymentMethodTypesRequestPlatform` — The Tap to Pay platform to answer for.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.paymentMethodTypes.<a href="/Sources/Resources/PaymentMethodTypes/PaymentMethodTypesClient.swift">createCardPresentSession</a>(request: Requests.CreateCardPresentSessionPaymentMethodTypesRequest, requestOptions: RequestOptions?) -> CreateCardPresentSessionPaymentMethodTypesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates the short-lived credentials a device needs to collect in-person payments for the account. The credentials let a device collect payments for the account, so the caller must hold `payment:charge` on it. Create a new session for each reader connection.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.paymentMethodTypes.createCardPresentSession(request: .init(
+        accountId: "biz_xxxxxxxxxxxxxx",
+        platform: .ios
+    ))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Requests.CreateCardPresentSessionPaymentMethodTypesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## PaymentMethods
 <details><summary><code>client.paymentMethods.<a href="/Sources/Resources/PaymentMethods/PaymentMethodsClient.swift">list</a>(after: String?, before: String?, first: Int?, last: Int?, memberId: String?, direction: Direction?, createdBefore: Date?, createdAfter: Date?, futureUsage: FutureUsageTypes?, paymentMethodTypes: [PaymentMethodTypes]?, cardBrands: [CardBrands]?, cardFundingTypes: [CardFundingTypes]?, hasPayerDocument: Bool?, expired: Bool?, broken: Bool?, accountId: String?, requestOptions: RequestOptions?) -> ListPaymentMethodsResponse</code></summary>
 <dl>
@@ -32983,6 +33143,91 @@ try await main()
 <dd>
 
 **request:** `Requests.UpdatePaymentsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.payments.<a href="/Sources/Resources/Payments/PaymentsClient.swift">attachBuyer</a>(id: String, request: Requests.AttachBuyerPaymentsRequest, requestOptions: RequestOptions?) -> PaymentStatus</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Attaches the buyer's email address to an in-person payment after the card was tapped. When the payment is `paid`, Whop sends its order confirmation email to the buyer. When the email belongs to a Whop account, the payment and any membership move to that account. Otherwise the anonymous in-person customer takes the email, and a membership sends its `membership.activated` webhook again. The request is refused for a payment taken online, and for a payment that the buyer's card already linked to their Whop account. A retry with the same `Idempotency-Key` returns the first response. A retry with a new key sends the email again.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.payments.attachBuyer(
+        id: "id",
+        request: .init()
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The unique identifier of the payment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.AttachBuyerPaymentsRequest` 
     
 </dd>
 </dl>

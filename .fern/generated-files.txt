@@ -36,6 +36,7 @@ Sources/Requests/Requests+AppealResolutionCenterCasesRequest.swift
 Sources/Requests/Requests+ApplyPromoCodeMembershipsRequest.swift
 Sources/Requests/Requests+ApproveAllWaitlistEntriesRequest.swift
 Sources/Requests/Requests+AssignAffiliateMembershipsRequest.swift
+Sources/Requests/Requests+AttachBuyerPaymentsRequest.swift
 Sources/Requests/Requests+AttachExperiencesRequest.swift
 Sources/Requests/Requests+CalculateTaxPlansRequest.swift
 Sources/Requests/Requests+CalculateTaxVariantsRequest.swift
@@ -64,6 +65,7 @@ Sources/Requests/Requests+CreateAutomationStepsRequest.swift
 Sources/Requests/Requests+CreateAutomationsRequest.swift
 Sources/Requests/Requests+CreateBountiesRequest.swift
 Sources/Requests/Requests+CreateBountySubmissionsRequest.swift
+Sources/Requests/Requests+CreateCardPresentSessionPaymentMethodTypesRequest.swift
 Sources/Requests/Requests+CreateCardsRequest.swift
 Sources/Requests/Requests+CreateCashbackRulesRequest.swift
 Sources/Requests/Requests+CreateChannelMembersRequest.swift
@@ -312,6 +314,7 @@ Sources/Resources/Partners/Businesses/BusinessesClient.swift
 Sources/Resources/Partners/Businesses/Earnings/EarningsClient.swift
 Sources/Resources/Partners/PartnersClient.swift
 Sources/Resources/PaymentMethodDomains/PaymentMethodDomainsClient.swift
+Sources/Resources/PaymentMethodTypes/PaymentMethodTypesClient.swift
 Sources/Resources/PaymentMethods/PaymentMethodsClient.swift
 Sources/Resources/PaymentQuotes/PaymentQuotesClient.swift
 Sources/Resources/PaymentRules/PaymentRulesClient.swift
@@ -721,6 +724,13 @@ Sources/Schemas/CaptureSpecVideoStabilizationMode.swift
 Sources/Schemas/CardBrands.swift
 Sources/Schemas/CardFundingTypes.swift
 Sources/Schemas/CardIssuingTransactionStatus.swift
+Sources/Schemas/CardPresentOnboarding.swift
+Sources/Schemas/CardPresentOnboardingAndroid.swift
+Sources/Schemas/CardPresentOnboardingAndroidObject.swift
+Sources/Schemas/CardPresentOnboardingAndroidStatus.swift
+Sources/Schemas/CardPresentOnboardingIos.swift
+Sources/Schemas/CardPresentOnboardingIosObject.swift
+Sources/Schemas/CardPresentOnboardingIosStatus.swift
 Sources/Schemas/CardSurchargePreferences.swift
 Sources/Schemas/CardTransaction.swift
 Sources/Schemas/CardTransactionLegacy.swift
@@ -766,6 +776,9 @@ Sources/Schemas/CheckoutConfigurationVariantThreeDsLevel.swift
 Sources/Schemas/CheckoutConfigurationVariantVisibility.swift
 Sources/Schemas/CheckoutFonts.swift
 Sources/Schemas/CheckoutModes.swift
+Sources/Schemas/CheckoutSessionBranding.swift
+Sources/Schemas/CheckoutSessionBrandingBorderStyle.swift
+Sources/Schemas/CheckoutSessionBrandingFontFamily.swift
 Sources/Schemas/CheckoutSessionPaymentMethodConfiguration.swift
 Sources/Schemas/CheckoutShapes.swift
 Sources/Schemas/ClaimClaimLinksResponse.swift
@@ -893,6 +906,10 @@ Sources/Schemas/CreateBountiesRequestFrequency.swift
 Sources/Schemas/CreateBountySubmissionsRequestDeliverable.swift
 Sources/Schemas/CreateBountySubmissionsRequestDeliverableType.swift
 Sources/Schemas/CreateBountySubmissionsRequestMetadata.swift
+Sources/Schemas/CreateCardPresentSessionPaymentMethodTypesRequestPlatform.swift
+Sources/Schemas/CreateCardPresentSessionPaymentMethodTypesResponse.swift
+Sources/Schemas/CreateCardPresentSessionPaymentMethodTypesResponseObject.swift
+Sources/Schemas/CreateCardPresentSessionPaymentMethodTypesResponseType.swift
 Sources/Schemas/CreateCardsRequestBilling.swift
 Sources/Schemas/CreateCardsRequestCardholder.swift
 Sources/Schemas/CreateCardsRequestKind.swift
@@ -908,6 +925,8 @@ Sources/Schemas/CreateCardsResponseStatus.swift
 Sources/Schemas/CreateCardsResponseType.swift
 Sources/Schemas/CreateChannelsRequestIcon.swift
 Sources/Schemas/CreateChannelsRequestKind.swift
+Sources/Schemas/CreateCheckoutConfigurationsRequestCheckoutStyling.swift
+Sources/Schemas/CreateCheckoutConfigurationsRequestCheckoutStylingBorderStyle.swift
 Sources/Schemas/CreateCheckoutConfigurationsRequestMode.swift
 Sources/Schemas/CreateCheckoutConfigurationsRequestPaymentMethodConfiguration.swift
 Sources/Schemas/CreateCheckoutConfigurationsRequestThreeDsLevel.swift
@@ -2577,6 +2596,9 @@ Sources/Schemas/PaymentMethodSepaDebitPaymentMethodIconsSquare.swift
 Sources/Schemas/PaymentMethodSepaDebitPaymentMethodIconsSquareDark.swift
 Sources/Schemas/PaymentMethodSepaDebitPaymentMethodIconsSquareLight.swift
 Sources/Schemas/PaymentMethodSepaDebitPaymentMethodSepaDebit.swift
+Sources/Schemas/PaymentMethodTypeSessionCardPresent.swift
+Sources/Schemas/PaymentMethodTypeSessionCardPresentReader.swift
+Sources/Schemas/PaymentMethodTypeSessionCardPresentReaderPlatform.swift
 Sources/Schemas/PaymentMethodTypes.swift
 Sources/Schemas/PaymentMethodUsBankAccountPaymentMethod.swift
 Sources/Schemas/PaymentMethodUsBankAccountPaymentMethodIcons.swift
@@ -3203,6 +3225,8 @@ Sources/Schemas/RecommendActionsUsersResponse.swift
 Sources/Schemas/RecommendedAction.swift
 Sources/Schemas/RecommendedActionChangedResource.swift
 Sources/Schemas/RecommendedActionChangedResourceResourceType.swift
+Sources/Schemas/RecommendedActionCheckoutChangePreview.swift
+Sources/Schemas/RecommendedActionCheckoutPreviewSide.swift
 Sources/Schemas/RecommendedActionPreview.swift
 Sources/Schemas/RecommendedActionStat.swift
 Sources/Schemas/RecommendedActionStatDirection.swift
@@ -3333,6 +3357,7 @@ Sources/Schemas/RetrieveBusinessesResponseSecondTierPartner.swift
 Sources/Schemas/RetrieveBusinessesResponseSecondTierPartnerProfilePicture.swift
 Sources/Schemas/RetrieveBusinessesResponseStatus.swift
 Sources/Schemas/RetrieveBusinessesResponseVolumeUsd.swift
+Sources/Schemas/RetrieveCardPresentOnboardingPaymentMethodTypesRequestPlatform.swift
 Sources/Schemas/RetrieveCardsResponse.swift
 Sources/Schemas/RetrieveCardsResponseBilling.swift
 Sources/Schemas/RetrieveCardsResponseDigitalWalletsItem.swift
@@ -4186,6 +4211,7 @@ Tests/Wire/Resources/Partners/Businesses/BusinessesClientWireTests.swift
 Tests/Wire/Resources/Partners/Businesses/Earnings/EarningsClientWireTests.swift
 Tests/Wire/Resources/Partners/PartnersClientWireTests.swift
 Tests/Wire/Resources/PaymentMethodDomains/PaymentMethodDomainsClientWireTests.swift
+Tests/Wire/Resources/PaymentMethodTypes/PaymentMethodTypesClientWireTests.swift
 Tests/Wire/Resources/PaymentMethods/PaymentMethodsClientWireTests.swift
 Tests/Wire/Resources/PaymentQuotes/PaymentQuotesClientWireTests.swift
 Tests/Wire/Resources/PaymentRules/PaymentRulesClientWireTests.swift

@@ -68,6 +68,7 @@ public final class Whop: Sendable {
     public let partnerReferralRequests: PartnerReferralRequestsClient
     public let partners: PartnersClient
     public let paymentMethodDomains: PaymentMethodDomainsClient
+    public let paymentMethodTypes: PaymentMethodTypesClient
     public let paymentMethods: PaymentMethodsClient
     public let paymentQuotes: PaymentQuotesClient
     public let paymentRules: PaymentRulesClient
@@ -278,6 +279,7 @@ public final class Whop: Sendable {
         self.partnerReferralRequests = PartnerReferralRequestsClient(config: config)
         self.partners = PartnersClient(config: config)
         self.paymentMethodDomains = PaymentMethodDomainsClient(config: config)
+        self.paymentMethodTypes = PaymentMethodTypesClient(config: config)
         self.paymentMethods = PaymentMethodsClient(config: config)
         self.paymentQuotes = PaymentQuotesClient(config: config)
         self.paymentRules = PaymentRulesClient(config: config)

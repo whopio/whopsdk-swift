@@ -5,4 +5,6 @@ public enum ExperimentResourceReferenceObject: String, Codable, Hashable, CaseIt
     case appBuild = "app_build"
     case product
     case plan
+    case account
+    case checkoutConfiguration = "checkout_configuration"
 }

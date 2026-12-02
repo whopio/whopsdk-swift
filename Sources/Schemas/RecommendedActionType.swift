@@ -7,4 +7,5 @@ public enum RecommendedActionType: String, Codable, Hashable, CaseIterable, Send
     case improveLandingPage = "improve_landing_page"
     case fixBrokenWebsite = "fix_broken_website"
     case cloneAndAbTestSite = "clone_and_ab_test_site"
+    case optimizeCheckout = "optimize_checkout"
 }

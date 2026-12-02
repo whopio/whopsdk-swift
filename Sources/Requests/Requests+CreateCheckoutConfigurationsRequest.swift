@@ -6,6 +6,8 @@ extension Requests {
         public let accountId: String?
         /// Affiliate code to apply to the checkout.
         public let affiliateCode: Nullable<String>?
+        /// Checkout appearance over the variant's and account's: hex colors, a font key and a corner shape.
+        public let checkoutStyling: Nullable<CreateCheckoutConfigurationsRequestCheckoutStyling>?
         /// Currency used for setup-mode payment method availability.
         public let currency: Nullable<String>?
         /// Custom key-value metadata copied to payments and memberships.
@@ -28,6 +30,7 @@ extension Requests {
         public init(
             accountId: String? = nil,
             affiliateCode: Nullable<String>? = nil,
+            checkoutStyling: Nullable<CreateCheckoutConfigurationsRequestCheckoutStyling>? = nil,
             currency: Nullable<String>? = nil,
             metadata: Nullable<[String: JSONValue]>? = nil,
             mode: CreateCheckoutConfigurationsRequestMode? = nil,
@@ -40,6 +43,7 @@ extension Requests {
         ) {
             self.accountId = accountId
             self.affiliateCode = affiliateCode
+            self.checkoutStyling = checkoutStyling
             self.currency = currency
             self.metadata = metadata
             self.mode = mode
@@ -55,6 +59,7 @@ extension Requests {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.accountId = try container.decodeIfPresent(String.self, forKey: .accountId)
             self.affiliateCode = try container.decodeNullableIfPresent(String.self, forKey: .affiliateCode)
+            self.checkoutStyling = try container.decodeNullableIfPresent(CreateCheckoutConfigurationsRequestCheckoutStyling.self, forKey: .checkoutStyling)
             self.currency = try container.decodeNullableIfPresent(String.self, forKey: .currency)
             self.metadata = try container.decodeNullableIfPresent([String: JSONValue].self, forKey: .metadata)
             self.mode = try container.decodeIfPresent(CreateCheckoutConfigurationsRequestMode.self, forKey: .mode)
@@ -71,6 +76,7 @@ extension Requests {
             try encoder.encodeAdditionalProperties(self.additionalProperties)
             try container.encodeIfPresent(self.accountId, forKey: .accountId)
             try container.encodeNullableIfPresent(self.affiliateCode, forKey: .affiliateCode)
+            try container.encodeNullableIfPresent(self.checkoutStyling, forKey: .checkoutStyling)
             try container.encodeNullableIfPresent(self.currency, forKey: .currency)
             try container.encodeNullableIfPresent(self.metadata, forKey: .metadata)
             try container.encodeIfPresent(self.mode, forKey: .mode)
@@ -85,6 +91,7 @@ extension Requests {
         enum CodingKeys: String, CodingKey, CaseIterable {
             case accountId = "account_id"
             case affiliateCode = "affiliate_code"
+            case checkoutStyling = "checkout_styling"
             case currency
             case metadata
             case mode
