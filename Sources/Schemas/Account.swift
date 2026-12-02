@@ -38,6 +38,8 @@ public struct Account: Codable, Hashable, Sendable {
     public let directReportsCount: Int?
     /// Whether Whop assembles and files dispute evidence for this account. Enabling it opts the account into the success fee charged on disputes it wins.
     public let disputeFighterEnabled: Bool
+    /// Share of the account's paid receipts that were disputed, as a percentage (`1.0` is 1%). Computed only on `list` for callers with `stats:read` on the account, and `null` otherwise.
+    public let disputeRate: Nullable<Double>
     /// Whether Economic Intelligence is on for the account. It turns off automatically when its committed period ends. While it is off, the account can't activate an experiment or run a recommendation.
     public let economicIntelligence: Bool
     /// Account owner email address.
@@ -178,6 +180,7 @@ public struct Account: Codable, Hashable, Sendable {
         description: Nullable<String>,
         directReportsCount: Int? = nil,
         disputeFighterEnabled: Bool,
+        disputeRate: Nullable<Double>,
         economicIntelligence: Bool,
         email: Nullable<String>,
         eula: Nullable<File>,
@@ -261,6 +264,7 @@ public struct Account: Codable, Hashable, Sendable {
         self.description = description
         self.directReportsCount = directReportsCount
         self.disputeFighterEnabled = disputeFighterEnabled
+        self.disputeRate = disputeRate
         self.economicIntelligence = economicIntelligence
         self.email = email
         self.eula = eula
@@ -347,6 +351,7 @@ public struct Account: Codable, Hashable, Sendable {
         self.description = try container.decode(Nullable<String>.self, forKey: .description)
         self.directReportsCount = try container.decodeIfPresent(Int.self, forKey: .directReportsCount)
         self.disputeFighterEnabled = try container.decode(Bool.self, forKey: .disputeFighterEnabled)
+        self.disputeRate = try container.decode(Nullable<Double>.self, forKey: .disputeRate)
         self.economicIntelligence = try container.decode(Bool.self, forKey: .economicIntelligence)
         self.email = try container.decode(Nullable<String>.self, forKey: .email)
         self.eula = try container.decode(Nullable<File>.self, forKey: .eula)
@@ -434,6 +439,7 @@ public struct Account: Codable, Hashable, Sendable {
         try container.encode(self.description, forKey: .description)
         try container.encodeIfPresent(self.directReportsCount, forKey: .directReportsCount)
         try container.encode(self.disputeFighterEnabled, forKey: .disputeFighterEnabled)
+        try container.encode(self.disputeRate, forKey: .disputeRate)
         try container.encode(self.economicIntelligence, forKey: .economicIntelligence)
         try container.encode(self.email, forKey: .email)
         try container.encode(self.eula, forKey: .eula)
@@ -519,6 +525,7 @@ public struct Account: Codable, Hashable, Sendable {
         case description
         case directReportsCount = "direct_reports_count"
         case disputeFighterEnabled = "dispute_fighter_enabled"
+        case disputeRate = "dispute_rate"
         case economicIntelligence = "economic_intelligence"
         case email
         case eula

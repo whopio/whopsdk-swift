@@ -130,6 +130,7 @@ import WhopSDK
                       "description": "Mobile ceramic coating, paint correction, and interior detailing across the Austin metro.",
                       "direct_reports_count": 0,
                       "dispute_fighter_enabled": false,
+                      "dispute_rate": 0,
                       "economic_intelligence": false,
                       "email": "marcus@shinetime.example",
                       "eula": {
@@ -815,6 +816,7 @@ import WhopSDK
                     description: Nullable<String>.value("Mobile ceramic coating, paint correction, and interior detailing across the Austin metro."),
                     directReportsCount: Optional(0),
                     disputeFighterEnabled: false,
+                    disputeRate: Nullable<Double>.value(0),
                     economicIntelligence: false,
                     email: Nullable<String>.value("marcus@shinetime.example"),
                     eula: Nullable<File>.value(File(
@@ -1541,6 +1543,7 @@ import WhopSDK
                       "description": "description",
                       "direct_reports_count": 1,
                       "dispute_fighter_enabled": true,
+                      "dispute_rate": 1.1,
                       "economic_intelligence": true,
                       "email": "email",
                       "eula": {
@@ -2322,6 +2325,7 @@ import WhopSDK
                       "description": "description",
                       "direct_reports_count": 1,
                       "dispute_fighter_enabled": true,
+                      "dispute_rate": 1.1,
                       "economic_intelligence": true,
                       "email": "email",
                       "eula": {
@@ -3125,6 +3129,7 @@ import WhopSDK
                     description: Nullable<String>.value("description"),
                     directReportsCount: Optional(1),
                     disputeFighterEnabled: true,
+                    disputeRate: Nullable<Double>.value(1.1),
                     economicIntelligence: true,
                     email: Nullable<String>.value("email"),
                     eula: Nullable<File>.value(File(
@@ -3930,6 +3935,7 @@ import WhopSDK
                     description: Nullable<String>.value("description"),
                     directReportsCount: Optional(1),
                     disputeFighterEnabled: true,
+                    disputeRate: Nullable<Double>.value(1.1),
                     economicIntelligence: true,
                     email: Nullable<String>.value("email"),
                     eula: Nullable<File>.value(File(
@@ -4709,6 +4715,7 @@ import WhopSDK
                   "description": "Mobile ceramic coating, paint correction, and interior detailing across the Austin metro.",
                   "direct_reports_count": 0,
                   "dispute_fighter_enabled": false,
+                  "dispute_rate": 0,
                   "economic_intelligence": false,
                   "email": "marcus@shinetime.example",
                   "eula": {
@@ -5385,6 +5392,7 @@ import WhopSDK
             description: Nullable<String>.value("Mobile ceramic coating, paint correction, and interior detailing across the Austin metro."),
             directReportsCount: Optional(0),
             disputeFighterEnabled: false,
+            disputeRate: Nullable<Double>.value(0),
             economicIntelligence: false,
             email: Nullable<String>.value("marcus@shinetime.example"),
             eula: Nullable<File>.value(File(
@@ -6104,6 +6112,7 @@ import WhopSDK
                   "description": "description",
                   "direct_reports_count": 1,
                   "dispute_fighter_enabled": true,
+                  "dispute_rate": 1.1,
                   "economic_intelligence": true,
                   "email": "email",
                   "eula": {
@@ -6960,6 +6969,7 @@ import WhopSDK
             description: Nullable<String>.value("description"),
             directReportsCount: Optional(1),
             disputeFighterEnabled: true,
+            disputeRate: Nullable<Double>.value(1.1),
             economicIntelligence: true,
             email: Nullable<String>.value("email"),
             eula: Nullable<File>.value(File(
@@ -7797,6 +7807,7 @@ import WhopSDK
                   "description": "Mobile ceramic coating, paint correction, and interior detailing across the Austin metro.",
                   "direct_reports_count": 0,
                   "dispute_fighter_enabled": false,
+                  "dispute_rate": 0,
                   "economic_intelligence": false,
                   "email": "marcus@shinetime.example",
                   "eula": {
@@ -8473,6 +8484,7 @@ import WhopSDK
             description: Nullable<String>.value("Mobile ceramic coating, paint correction, and interior detailing across the Austin metro."),
             directReportsCount: Optional(0),
             disputeFighterEnabled: false,
+            disputeRate: Nullable<Double>.value(0),
             economicIntelligence: false,
             email: Nullable<String>.value("marcus@shinetime.example"),
             eula: Nullable<File>.value(File(
@@ -9189,6 +9201,7 @@ import WhopSDK
                   "description": "description",
                   "direct_reports_count": 1,
                   "dispute_fighter_enabled": true,
+                  "dispute_rate": 1.1,
                   "economic_intelligence": true,
                   "email": "email",
                   "eula": {
@@ -10045,6 +10058,7 @@ import WhopSDK
             description: Nullable<String>.value("description"),
             directReportsCount: Optional(1),
             disputeFighterEnabled: true,
+            disputeRate: Nullable<Double>.value(1.1),
             economicIntelligence: true,
             email: Nullable<String>.value("email"),
             eula: Nullable<File>.value(File(
@@ -10995,6 +11009,7 @@ import WhopSDK
                   "description": "Mobile ceramic coating, paint correction, and interior detailing across the Austin metro.",
                   "direct_reports_count": 0,
                   "dispute_fighter_enabled": false,
+                  "dispute_rate": 0,
                   "economic_intelligence": false,
                   "email": "marcus@shinetime.example",
                   "eula": {
@@ -11671,6 +11686,7 @@ import WhopSDK
             description: Nullable<String>.value("Mobile ceramic coating, paint correction, and interior detailing across the Austin metro."),
             directReportsCount: Optional(0),
             disputeFighterEnabled: false,
+            disputeRate: Nullable<Double>.value(0),
             economicIntelligence: false,
             email: Nullable<String>.value("marcus@shinetime.example"),
             eula: Nullable<File>.value(File(
@@ -12390,6 +12406,7 @@ import WhopSDK
                   "description": "description",
                   "direct_reports_count": 1,
                   "dispute_fighter_enabled": true,
+                  "dispute_rate": 1.1,
                   "economic_intelligence": true,
                   "email": "email",
                   "eula": {
@@ -13246,6 +13263,7 @@ import WhopSDK
             description: Nullable<String>.value("description"),
             directReportsCount: Optional(1),
             disputeFighterEnabled: true,
+            disputeRate: Nullable<Double>.value(1.1),
             economicIntelligence: true,
             email: Nullable<String>.value("email"),
             eula: Nullable<File>.value(File(
@@ -14139,6 +14157,7 @@ import WhopSDK
                   "description": "Mobile ceramic coating, paint correction, and interior detailing across the Austin metro.",
                   "direct_reports_count": 0,
                   "dispute_fighter_enabled": false,
+                  "dispute_rate": 0,
                   "economic_intelligence": false,
                   "email": "marcus@shinetime.example",
                   "eula": {
@@ -14815,6 +14834,7 @@ import WhopSDK
             description: Nullable<String>.value("Mobile ceramic coating, paint correction, and interior detailing across the Austin metro."),
             directReportsCount: Optional(0),
             disputeFighterEnabled: false,
+            disputeRate: Nullable<Double>.value(0),
             economicIntelligence: false,
             email: Nullable<String>.value("marcus@shinetime.example"),
             eula: Nullable<File>.value(File(
@@ -15535,6 +15555,7 @@ import WhopSDK
                   "description": "description",
                   "direct_reports_count": 1,
                   "dispute_fighter_enabled": true,
+                  "dispute_rate": 1.1,
                   "economic_intelligence": true,
                   "email": "email",
                   "eula": {
@@ -16391,6 +16412,7 @@ import WhopSDK
             description: Nullable<String>.value("description"),
             directReportsCount: Optional(1),
             disputeFighterEnabled: true,
+            disputeRate: Nullable<Double>.value(1.1),
             economicIntelligence: true,
             email: Nullable<String>.value("email"),
             eula: Nullable<File>.value(File(
@@ -17428,6 +17450,7 @@ import WhopSDK
                   "description": "Mobile ceramic coating, paint correction, and interior detailing across the Austin metro.",
                   "direct_reports_count": 0,
                   "dispute_fighter_enabled": false,
+                  "dispute_rate": 0,
                   "economic_intelligence": false,
                   "email": "marcus@shinetime.example",
                   "eula": {
@@ -18104,6 +18127,7 @@ import WhopSDK
             description: Nullable<String>.value("Mobile ceramic coating, paint correction, and interior detailing across the Austin metro."),
             directReportsCount: Optional(0),
             disputeFighterEnabled: false,
+            disputeRate: Nullable<Double>.value(0),
             economicIntelligence: false,
             email: Nullable<String>.value("marcus@shinetime.example"),
             eula: Nullable<File>.value(File(
@@ -18823,6 +18847,7 @@ import WhopSDK
                   "description": "description",
                   "direct_reports_count": 1,
                   "dispute_fighter_enabled": true,
+                  "dispute_rate": 1.1,
                   "economic_intelligence": true,
                   "email": "email",
                   "eula": {
@@ -19679,6 +19704,7 @@ import WhopSDK
             description: Nullable<String>.value("description"),
             directReportsCount: Optional(1),
             disputeFighterEnabled: true,
+            disputeRate: Nullable<Double>.value(1.1),
             economicIntelligence: true,
             email: Nullable<String>.value("email"),
             eula: Nullable<File>.value(File(

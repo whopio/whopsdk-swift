@@ -41,7 +41,7 @@ public final class AccountsClient: Sendable {
     /// - Parameter after: Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     /// - Parameter last: Number of results to return from the end of the range.
     /// - Parameter before: Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
-    /// - Parameter order: The field to sort accounts by. `volume` requires `stats:read` on the parent account.
+    /// - Parameter order: The field to sort accounts by. `volume` and `dispute_rate` require `stats:read` on the parent account, and `dispute_rate` requires `parent_account_id`.
     /// - Parameter direction: Sort direction.
     /// - Parameter status: Return only accounts with this status: `active` (includes accounts that have not entered payments review) or `suspended`.
     /// - Parameter query: Free-text filter on account title or ID. `%` and `_` match literally.
