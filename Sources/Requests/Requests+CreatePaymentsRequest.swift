@@ -36,6 +36,8 @@ extension Requests {
         public let lineItems: [CreatePaymentsRequestLineItemsItem]?
         /// The member to charge, prefixed `mber_`. Required with `payment_method_id` unless `confirmation_token` is provided. With a `paypal` `payment_method` it names the buyer instead of `email`, and must belong to a user; omit both to take the buyer from the PayPal account that approves.
         public let memberId: Nullable<String>?
+        /// The order to add this payment to as a one-time add-on, prefixed `mem_`. Only with `member_id` and `payment_method_id`. The membership must belong to the member and be `active`, `trialing` or `completed`. A membership that renews, expires or has no items is not supported yet. Every variant must be one-time, in stock, not free, without `expiration_days`, and priced in the membership's currency. The membership's first paid payment must be less than 24 hours old. Once the payment is paid, each item becomes a line on the membership. An item whose variant the membership already has adds to that line's quantity. The membership's status, renewal dates and payment method do not change. When `shipping_address` is left out, the payment ships to the address of the membership's last paid payment. Cannot be combined with `promo_code`, `promo_code_id`, `affiliate_code` or `quote_id`.
+        public let membershipId: Nullable<String>?
         /// Custom metadata to attach to the payment.
         public let metadata: Nullable<[String: Nullable<String>]>?
         /// Whether the buyer is absent from your checkout and can't authenticate. Pass true when you charge the card without the buyer, such as a renewal on your own schedule. Pass false when the buyer is present, such as a one-click upsell right after checkout: the charge is processed as a customer-initiated card-on-file payment, and if the issuer asks the buyer to authenticate, the payment's status is `requires_action` with a `next_action` to send them to, after which they return to `return_url`. From API version 2026-10-07-1 it defaults to false when `return_url` is provided and to true otherwise; before that version it defaults to true. A saved Apple Pay, Google Pay or PayPal payment method is always charged with `off_session` true. Ignored unless `member_id` and `payment_method_id` are provided.
@@ -75,6 +77,7 @@ extension Requests {
             ipAddress: Nullable<String>? = nil,
             lineItems: [CreatePaymentsRequestLineItemsItem]? = nil,
             memberId: Nullable<String>? = nil,
+            membershipId: Nullable<String>? = nil,
             metadata: Nullable<[String: Nullable<String>]>? = nil,
             offSession: Nullable<Bool>? = nil,
             paymentMethod: Nullable<CreatePaymentsRequestPaymentMethod>? = nil,
@@ -103,6 +106,7 @@ extension Requests {
             self.ipAddress = ipAddress
             self.lineItems = lineItems
             self.memberId = memberId
+            self.membershipId = membershipId
             self.metadata = metadata
             self.offSession = offSession
             self.paymentMethod = paymentMethod
@@ -134,6 +138,7 @@ extension Requests {
             self.ipAddress = try container.decodeNullableIfPresent(String.self, forKey: .ipAddress)
             self.lineItems = try container.decodeIfPresent([CreatePaymentsRequestLineItemsItem].self, forKey: .lineItems)
             self.memberId = try container.decodeNullableIfPresent(String.self, forKey: .memberId)
+            self.membershipId = try container.decodeNullableIfPresent(String.self, forKey: .membershipId)
             self.metadata = try container.decodeNullableIfPresent([String: Nullable<String>].self, forKey: .metadata)
             self.offSession = try container.decodeNullableIfPresent(Bool.self, forKey: .offSession)
             self.paymentMethod = try container.decodeNullableIfPresent(CreatePaymentsRequestPaymentMethod.self, forKey: .paymentMethod)
@@ -166,6 +171,7 @@ extension Requests {
             try container.encodeNullableIfPresent(self.ipAddress, forKey: .ipAddress)
             try container.encodeIfPresent(self.lineItems, forKey: .lineItems)
             try container.encodeNullableIfPresent(self.memberId, forKey: .memberId)
+            try container.encodeNullableIfPresent(self.membershipId, forKey: .membershipId)
             try container.encodeNullableIfPresent(self.metadata, forKey: .metadata)
             try container.encodeNullableIfPresent(self.offSession, forKey: .offSession)
             try container.encodeNullableIfPresent(self.paymentMethod, forKey: .paymentMethod)
@@ -196,6 +202,7 @@ extension Requests {
             case ipAddress = "ip_address"
             case lineItems = "line_items"
             case memberId = "member_id"
+            case membershipId = "membership_id"
             case metadata
             case offSession = "off_session"
             case paymentMethod = "payment_method"

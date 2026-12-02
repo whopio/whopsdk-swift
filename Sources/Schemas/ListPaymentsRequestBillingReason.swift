@@ -7,4 +7,5 @@ public enum ListPaymentsRequestBillingReason: String, Codable, Hashable, CaseIte
     case oneTime = "one_time"
     case manual
     case subscription
+    case addOn = "add_on"
 }
