@@ -30,6 +30,8 @@ public struct Account: Codable, Hashable, Sendable {
     public let createdAt: String
     /// Distinct customers with a paid receipt at the account in the last 30 days, refreshed every few hours. Computed only on `retrieve` for callers with `stats:read` on the account; `null` otherwise, and when the count is unavailable.
     public let customersL30D: Nullable<Int>
+    /// When the account was deleted, as an ISO 8601 timestamp. `null` when the account is not deleted.
+    public let deletedAt: Nullable<String>
     /// Account promotional description.
     public let description: Nullable<String>
     /// How many team members report to the business directly, with no manager above them. Present on single-account reads.
@@ -172,6 +174,7 @@ public struct Account: Codable, Hashable, Sendable {
         country: Nullable<String>,
         createdAt: String,
         customersL30D: Nullable<Int>,
+        deletedAt: Nullable<String>,
         description: Nullable<String>,
         directReportsCount: Int? = nil,
         disputeFighterEnabled: Bool,
@@ -254,6 +257,7 @@ public struct Account: Codable, Hashable, Sendable {
         self.country = country
         self.createdAt = createdAt
         self.customersL30D = customersL30D
+        self.deletedAt = deletedAt
         self.description = description
         self.directReportsCount = directReportsCount
         self.disputeFighterEnabled = disputeFighterEnabled
@@ -339,6 +343,7 @@ public struct Account: Codable, Hashable, Sendable {
         self.country = try container.decode(Nullable<String>.self, forKey: .country)
         self.createdAt = try container.decode(String.self, forKey: .createdAt)
         self.customersL30D = try container.decode(Nullable<Int>.self, forKey: .customersL30D)
+        self.deletedAt = try container.decode(Nullable<String>.self, forKey: .deletedAt)
         self.description = try container.decode(Nullable<String>.self, forKey: .description)
         self.directReportsCount = try container.decodeIfPresent(Int.self, forKey: .directReportsCount)
         self.disputeFighterEnabled = try container.decode(Bool.self, forKey: .disputeFighterEnabled)
@@ -425,6 +430,7 @@ public struct Account: Codable, Hashable, Sendable {
         try container.encode(self.country, forKey: .country)
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.customersL30D, forKey: .customersL30D)
+        try container.encode(self.deletedAt, forKey: .deletedAt)
         try container.encode(self.description, forKey: .description)
         try container.encodeIfPresent(self.directReportsCount, forKey: .directReportsCount)
         try container.encode(self.disputeFighterEnabled, forKey: .disputeFighterEnabled)
@@ -509,6 +515,7 @@ public struct Account: Codable, Hashable, Sendable {
         case country
         case createdAt = "created_at"
         case customersL30D = "customers_l30d"
+        case deletedAt = "deleted_at"
         case description
         case directReportsCount = "direct_reports_count"
         case disputeFighterEnabled = "dispute_fighter_enabled"
