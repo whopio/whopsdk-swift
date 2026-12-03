@@ -23,6 +23,8 @@ public enum ListFinancialActivityRequestLineTypesItem: String, Codable, Hashable
     case balanceReservationReversal = "balance_reservation_reversal"
     case billingPercentageFee = "billing_percentage_fee"
     case buyerFee = "buyer_fee"
+    case capitalFunding = "capital_funding"
+    case capitalFundingReversal = "capital_funding_reversal"
     case capitalWithholding = "capital_withholding"
     case capitalWithholdingReversal = "capital_withholding_reversal"
     case cardInterchange = "card_interchange"
