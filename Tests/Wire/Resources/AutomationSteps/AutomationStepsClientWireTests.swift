@@ -858,12 +858,12 @@ import WhopSDK
                 #"""
                 {
                   "action_type": "email",
-                  "html": "<html><body><p>Hi there</p><table role=\"presentation\" data-whop-footer width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:32px 0 0;border-top:1px solid #e6e6e6;\">\n<tr><td style=\"padding:20px 16px;text-align:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;line-height:18px;color:#6f6f6f;\">\n<p style=\"margin:0 0 8px;\">You&#39;re receiving this because you bought from Shine Time Auto Detailing. <a href=\"{{whop_unsubscribe_url}}\" style=\"color:#6f6f6f;text-decoration:underline;\">Unsubscribe from Shine Time Auto Detailing marketing communications</a>.</p>\n<p style=\"margin:0 0 8px;\">Problem with your order? <a href=\"https://whop.com/@me/settings/resolution-center/\" style=\"color:#6f6f6f;text-decoration:underline;\">Open a case in the Resolution Center</a>.</p>\n<p style=\"margin:0;font-weight:600;color:#9a9a9a;\">Sent with Whop</p>\n<!--whop:open-pixel-->\n</td></tr>\n</table>\n\n</body></html>",
+                  "html": "<html><body><p>Hi there</p><table role=\"presentation\" data-whop-footer width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:32px 0 0;border-top:1px solid #e6e6e6;\">\n<tr><td style=\"padding:20px 16px;text-align:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;line-height:18px;color:#6f6f6f;\">\n<p style=\"margin:0;\">You&#39;re receiving this because you&#39;re a member of Shine Time Auto Detailing on <a href=\"https://whop.com\" style=\"color:#6f6f6f;text-decoration:underline;\">Whop</a>. <a href=\"{{whop_unsubscribe_url}}\" style=\"color:#6f6f6f;text-decoration:underline;\">Unsubscribe</a></p>\n<!--whop:open-pixel-->\n</td></tr>\n</table>\n\n</body></html>",
                   "outcome": "sent",
                   "preheader": "preheader",
                   "reason": "reason",
                   "subject": "How is your ceramic coating?",
-                  "text": "Hi there\n\n--\nYou're receiving this because you bought from Shine Time Auto Detailing. Unsubscribe from Shine Time Auto Detailing marketing communications: {{whop_unsubscribe_url}}\nProblem with your order? Open a case in the Resolution Center: https://whop.com/@me/settings/resolution-center/\nSent with Whop"
+                  "text": "Hi there\n\n--\nYou're receiving this because you're a member of Shine Time Auto Detailing on Whop (https://whop.com). Unsubscribe: {{whop_unsubscribe_url}}"
                 }
                 """#.utf8
             )
@@ -875,12 +875,12 @@ import WhopSDK
         )
         let expectedResponse = AutomationStepPreview(
             actionType: AutomationStepPreviewActionType.email,
-            html: Nullable<String>.value("<html><body><p>Hi there</p><table role=\"presentation\" data-whop-footer width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:32px 0 0;border-top:1px solid #e6e6e6;\">\n<tr><td style=\"padding:20px 16px;text-align:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;line-height:18px;color:#6f6f6f;\">\n<p style=\"margin:0 0 8px;\">You&#39;re receiving this because you bought from Shine Time Auto Detailing. <a href=\"{{whop_unsubscribe_url}}\" style=\"color:#6f6f6f;text-decoration:underline;\">Unsubscribe from Shine Time Auto Detailing marketing communications</a>.</p>\n<p style=\"margin:0 0 8px;\">Problem with your order? <a href=\"https://whop.com/@me/settings/resolution-center/\" style=\"color:#6f6f6f;text-decoration:underline;\">Open a case in the Resolution Center</a>.</p>\n<p style=\"margin:0;font-weight:600;color:#9a9a9a;\">Sent with Whop</p>\n<!--whop:open-pixel-->\n</td></tr>\n</table>\n\n</body></html>"),
+            html: Nullable<String>.value("<html><body><p>Hi there</p><table role=\"presentation\" data-whop-footer width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:32px 0 0;border-top:1px solid #e6e6e6;\">\n<tr><td style=\"padding:20px 16px;text-align:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;line-height:18px;color:#6f6f6f;\">\n<p style=\"margin:0;\">You&#39;re receiving this because you&#39;re a member of Shine Time Auto Detailing on <a href=\"https://whop.com\" style=\"color:#6f6f6f;text-decoration:underline;\">Whop</a>. <a href=\"{{whop_unsubscribe_url}}\" style=\"color:#6f6f6f;text-decoration:underline;\">Unsubscribe</a></p>\n<!--whop:open-pixel-->\n</td></tr>\n</table>\n\n</body></html>"),
             outcome: AutomationStepPreviewOutcome.sent,
             preheader: Nullable<String>.value("preheader"),
             reason: Nullable<String>.value("reason"),
             subject: Nullable<String>.value("How is your ceramic coating?"),
-            text: Nullable<String>.value("Hi there\n\n--\nYou're receiving this because you bought from Shine Time Auto Detailing. Unsubscribe from Shine Time Auto Detailing marketing communications: {{whop_unsubscribe_url}}\nProblem with your order? Open a case in the Resolution Center: https://whop.com/@me/settings/resolution-center/\nSent with Whop")
+            text: Nullable<String>.value("Hi there\n\n--\nYou're receiving this because you're a member of Shine Time Auto Detailing on Whop (https://whop.com). Unsubscribe: {{whop_unsubscribe_url}}")
         )
         let response = try await client.automationSteps.preview(
             id: "id",
