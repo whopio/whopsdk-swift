@@ -66,6 +66,8 @@ import WhopSDK
                       },
                       "id": "app_xxxxxxxxxxxxxx",
                       "is_whop_app": false,
+                      "localized_description": "Let members book a mobile detailing appointment without leaving your whop.",
+                      "localized_name": "Shine Time Booking",
                       "migrated_from_website": {
                         "load_ms": null,
                         "source_load_ms": null,
@@ -158,6 +160,8 @@ import WhopSDK
                     ),
                     id: "app_xxxxxxxxxxxxxx",
                     isWhopApp: false,
+                    localizedDescription: Nullable<String>.value("Let members book a mobile detailing appointment without leaving your whop."),
+                    localizedName: "Shine Time Booking",
                     migratedFromWebsite: Nullable<AppMigratedFromWebsite>.value(AppMigratedFromWebsite(
                         loadMs: .null,
                         sourceLoadMs: .null,
@@ -253,6 +257,8 @@ import WhopSDK
                       },
                       "id": "id",
                       "is_whop_app": true,
+                      "localized_description": "localized_description",
+                      "localized_name": "localized_name",
                       "migrated_from_website": {
                         "load_ms": 1,
                         "source_load_ms": 1,
@@ -327,6 +333,8 @@ import WhopSDK
                       },
                       "id": "id",
                       "is_whop_app": true,
+                      "localized_description": "localized_description",
+                      "localized_name": "localized_name",
                       "migrated_from_website": {
                         "load_ms": 1,
                         "source_load_ms": 1,
@@ -421,6 +429,8 @@ import WhopSDK
                     ),
                     id: "id",
                     isWhopApp: true,
+                    localizedDescription: Nullable<String>.value("localized_description"),
+                    localizedName: "localized_name",
                     migratedFromWebsite: Nullable<AppMigratedFromWebsite>.value(AppMigratedFromWebsite(
                         loadMs: Nullable<Int>.value(1),
                         sourceLoadMs: Nullable<Int>.value(1),
@@ -495,6 +505,8 @@ import WhopSDK
                     ),
                     id: "id",
                     isWhopApp: true,
+                    localizedDescription: Nullable<String>.value("localized_description"),
+                    localizedName: "localized_name",
                     migratedFromWebsite: Nullable<AppMigratedFromWebsite>.value(AppMigratedFromWebsite(
                         loadMs: Nullable<Int>.value(1),
                         sourceLoadMs: Nullable<Int>.value(1),
@@ -617,6 +629,8 @@ import WhopSDK
                   "imported_from_url": "https://shinetime.example",
                   "is_app_store_listed": false,
                   "is_whop_app": false,
+                  "localized_description": "Let members book a mobile detailing appointment without leaving your whop.",
+                  "localized_name": "Shine Time Booking",
                   "marketplace_status": "not_available",
                   "migrated_from_website": {
                     "load_ms": 1,
@@ -774,6 +788,8 @@ import WhopSDK
             importedFromUrl: Nullable<String>.value("https://shinetime.example"),
             isAppStoreListed: false,
             isWhopApp: false,
+            localizedDescription: Nullable<String>.value("Let members book a mobile detailing appointment without leaving your whop."),
+            localizedName: "Shine Time Booking",
             marketplaceStatus: Nullable<AppMarketplaceStatus>.value(AppMarketplaceStatus.notAvailable),
             migratedFromWebsite: Nullable<AppMigratedFromWebsite>.value(AppMigratedFromWebsite(
                 loadMs: Nullable<Int>.value(1),
@@ -938,6 +954,8 @@ import WhopSDK
                   "imported_from_url": "imported_from_url",
                   "is_app_store_listed": true,
                   "is_whop_app": true,
+                  "localized_description": "localized_description",
+                  "localized_name": "localized_name",
                   "marketplace_status": "not_available",
                   "migrated_from_website": {
                     "load_ms": 1,
@@ -1110,6 +1128,8 @@ import WhopSDK
             importedFromUrl: Nullable<String>.value("imported_from_url"),
             isAppStoreListed: true,
             isWhopApp: true,
+            localizedDescription: Nullable<String>.value("localized_description"),
+            localizedName: "localized_name",
             marketplaceStatus: Nullable<AppMarketplaceStatus>.value(AppMarketplaceStatus.notAvailable),
             migratedFromWebsite: Nullable<AppMigratedFromWebsite>.value(AppMigratedFromWebsite(
                 loadMs: Nullable<Int>.value(1),
@@ -1285,6 +1305,8 @@ import WhopSDK
                   "imported_from_url": "https://shinetime.example",
                   "is_app_store_listed": false,
                   "is_whop_app": false,
+                  "localized_description": "Let members book a mobile detailing appointment without leaving your whop.",
+                  "localized_name": "Shine Time Booking",
                   "marketplace_status": "not_available",
                   "migrated_from_website": {
                     "load_ms": 1,
@@ -1442,6 +1464,8 @@ import WhopSDK
             importedFromUrl: Nullable<String>.value("https://shinetime.example"),
             isAppStoreListed: false,
             isWhopApp: false,
+            localizedDescription: Nullable<String>.value("Let members book a mobile detailing appointment without leaving your whop."),
+            localizedName: "Shine Time Booking",
             marketplaceStatus: Nullable<AppMarketplaceStatus>.value(AppMarketplaceStatus.notAvailable),
             migratedFromWebsite: Nullable<AppMigratedFromWebsite>.value(AppMigratedFromWebsite(
                 loadMs: Nullable<Int>.value(1),
@@ -1606,6 +1630,8 @@ import WhopSDK
                   "imported_from_url": "imported_from_url",
                   "is_app_store_listed": true,
                   "is_whop_app": true,
+                  "localized_description": "localized_description",
+                  "localized_name": "localized_name",
                   "marketplace_status": "not_available",
                   "migrated_from_website": {
                     "load_ms": 1,
@@ -1778,6 +1804,8 @@ import WhopSDK
             importedFromUrl: Nullable<String>.value("imported_from_url"),
             isAppStoreListed: true,
             isWhopApp: true,
+            localizedDescription: Nullable<String>.value("localized_description"),
+            localizedName: "localized_name",
             marketplaceStatus: Nullable<AppMarketplaceStatus>.value(AppMarketplaceStatus.notAvailable),
             migratedFromWebsite: Nullable<AppMigratedFromWebsite>.value(AppMigratedFromWebsite(
                 loadMs: Nullable<Int>.value(1),
@@ -2009,6 +2037,8 @@ import WhopSDK
                   "imported_from_url": "https://shinetime.example",
                   "is_app_store_listed": false,
                   "is_whop_app": false,
+                  "localized_description": "Let members book a mobile detailing appointment without leaving your whop.",
+                  "localized_name": "Shine Time Booking",
                   "marketplace_status": "not_available",
                   "migrated_from_website": {
                     "load_ms": 1,
@@ -2166,6 +2196,8 @@ import WhopSDK
             importedFromUrl: Nullable<String>.value("https://shinetime.example"),
             isAppStoreListed: false,
             isWhopApp: false,
+            localizedDescription: Nullable<String>.value("Let members book a mobile detailing appointment without leaving your whop."),
+            localizedName: "Shine Time Booking",
             marketplaceStatus: Nullable<AppMarketplaceStatus>.value(AppMarketplaceStatus.notAvailable),
             migratedFromWebsite: Nullable<AppMigratedFromWebsite>.value(AppMigratedFromWebsite(
                 loadMs: Nullable<Int>.value(1),
@@ -2331,6 +2363,8 @@ import WhopSDK
                   "imported_from_url": "imported_from_url",
                   "is_app_store_listed": true,
                   "is_whop_app": true,
+                  "localized_description": "localized_description",
+                  "localized_name": "localized_name",
                   "marketplace_status": "not_available",
                   "migrated_from_website": {
                     "load_ms": 1,
@@ -2503,6 +2537,8 @@ import WhopSDK
             importedFromUrl: Nullable<String>.value("imported_from_url"),
             isAppStoreListed: true,
             isWhopApp: true,
+            localizedDescription: Nullable<String>.value("localized_description"),
+            localizedName: "localized_name",
             marketplaceStatus: Nullable<AppMarketplaceStatus>.value(AppMarketplaceStatus.notAvailable),
             migratedFromWebsite: Nullable<AppMigratedFromWebsite>.value(AppMigratedFromWebsite(
                 loadMs: Nullable<Int>.value(1),
@@ -2959,6 +2995,8 @@ import WhopSDK
                   "imported_from_url": "https://shinetime.example",
                   "is_app_store_listed": false,
                   "is_whop_app": false,
+                  "localized_description": "Let members book a mobile detailing appointment without leaving your whop.",
+                  "localized_name": "Shine Time Booking",
                   "marketplace_status": "not_available",
                   "migrated_from_website": {
                     "load_ms": 1,
@@ -3116,6 +3154,8 @@ import WhopSDK
             importedFromUrl: Nullable<String>.value("https://shinetime.example"),
             isAppStoreListed: false,
             isWhopApp: false,
+            localizedDescription: Nullable<String>.value("Let members book a mobile detailing appointment without leaving your whop."),
+            localizedName: "Shine Time Booking",
             marketplaceStatus: Nullable<AppMarketplaceStatus>.value(AppMarketplaceStatus.notAvailable),
             migratedFromWebsite: Nullable<AppMigratedFromWebsite>.value(AppMigratedFromWebsite(
                 loadMs: Nullable<Int>.value(1),
@@ -3287,6 +3327,8 @@ import WhopSDK
                   "imported_from_url": "imported_from_url",
                   "is_app_store_listed": true,
                   "is_whop_app": true,
+                  "localized_description": "localized_description",
+                  "localized_name": "localized_name",
                   "marketplace_status": "not_available",
                   "migrated_from_website": {
                     "load_ms": 1,
@@ -3459,6 +3501,8 @@ import WhopSDK
             importedFromUrl: Nullable<String>.value("imported_from_url"),
             isAppStoreListed: true,
             isWhopApp: true,
+            localizedDescription: Nullable<String>.value("localized_description"),
+            localizedName: "localized_name",
             marketplaceStatus: Nullable<AppMarketplaceStatus>.value(AppMarketplaceStatus.notAvailable),
             migratedFromWebsite: Nullable<AppMigratedFromWebsite>.value(AppMigratedFromWebsite(
                 loadMs: Nullable<Int>.value(1),

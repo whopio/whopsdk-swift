@@ -53,6 +53,10 @@ public struct App: Codable, Hashable, Sendable {
     public let isAppStoreListed: Bool
     /// Whether Whop publishes this app.
     public let isWhopApp: Bool
+    /// The description to show a reader, in the language of the request when Whop has a current translation of `description` in that language. Otherwise the same as `description`.
+    public let localizedDescription: Nullable<String>
+    /// The name to show a reader, in the language of the request when Whop has a current translation of `name` in that language. Otherwise the same as `name`.
+    public let localizedName: String
     /// Approval status of the app's product listing on the Whop app store, or `null` when the app has no associated product.
     public let marketplaceStatus: Nullable<AppMarketplaceStatus>
     /// The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. `null` when there is none, once the website has a published build, or when the caller lacks the `developer:manage_builds` permission on the app's account.
@@ -128,6 +132,8 @@ public struct App: Codable, Hashable, Sendable {
         importedFromUrl: Nullable<String>,
         isAppStoreListed: Bool,
         isWhopApp: Bool,
+        localizedDescription: Nullable<String>,
+        localizedName: String,
         marketplaceStatus: Nullable<AppMarketplaceStatus>,
         migratedFromWebsite: Nullable<AppMigratedFromWebsite>,
         name: String,
@@ -180,6 +186,8 @@ public struct App: Codable, Hashable, Sendable {
         self.importedFromUrl = importedFromUrl
         self.isAppStoreListed = isAppStoreListed
         self.isWhopApp = isWhopApp
+        self.localizedDescription = localizedDescription
+        self.localizedName = localizedName
         self.marketplaceStatus = marketplaceStatus
         self.migratedFromWebsite = migratedFromWebsite
         self.name = name
@@ -235,6 +243,8 @@ public struct App: Codable, Hashable, Sendable {
         self.importedFromUrl = try container.decode(Nullable<String>.self, forKey: .importedFromUrl)
         self.isAppStoreListed = try container.decode(Bool.self, forKey: .isAppStoreListed)
         self.isWhopApp = try container.decode(Bool.self, forKey: .isWhopApp)
+        self.localizedDescription = try container.decode(Nullable<String>.self, forKey: .localizedDescription)
+        self.localizedName = try container.decode(String.self, forKey: .localizedName)
         self.marketplaceStatus = try container.decode(Nullable<AppMarketplaceStatus>.self, forKey: .marketplaceStatus)
         self.migratedFromWebsite = try container.decode(Nullable<AppMigratedFromWebsite>.self, forKey: .migratedFromWebsite)
         self.name = try container.decode(String.self, forKey: .name)
@@ -291,6 +301,8 @@ public struct App: Codable, Hashable, Sendable {
         try container.encode(self.importedFromUrl, forKey: .importedFromUrl)
         try container.encode(self.isAppStoreListed, forKey: .isAppStoreListed)
         try container.encode(self.isWhopApp, forKey: .isWhopApp)
+        try container.encode(self.localizedDescription, forKey: .localizedDescription)
+        try container.encode(self.localizedName, forKey: .localizedName)
         try container.encode(self.marketplaceStatus, forKey: .marketplaceStatus)
         try container.encode(self.migratedFromWebsite, forKey: .migratedFromWebsite)
         try container.encode(self.name, forKey: .name)
@@ -345,6 +357,8 @@ public struct App: Codable, Hashable, Sendable {
         case importedFromUrl = "imported_from_url"
         case isAppStoreListed = "is_app_store_listed"
         case isWhopApp = "is_whop_app"
+        case localizedDescription = "localized_description"
+        case localizedName = "localized_name"
         case marketplaceStatus = "marketplace_status"
         case migratedFromWebsite = "migrated_from_website"
         case name

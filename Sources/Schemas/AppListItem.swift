@@ -40,6 +40,10 @@ public struct AppListItem: Codable, Hashable, Sendable {
     public let id: String
     /// Whether Whop publishes this app.
     public let isWhopApp: Bool
+    /// The description to show a reader, in the language of the request when Whop has a current translation of `description` in that language. Otherwise the same as `description`.
+    public let localizedDescription: Nullable<String>
+    /// The name to show a reader, in the language of the request when Whop has a current translation of `name` in that language. Otherwise the same as `name`.
+    public let localizedName: String
     /// The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. `null` when there is none, once the website has a published build, or when the caller lacks the `developer:manage_builds` permission on the app's account.
     public let migratedFromWebsite: Nullable<AppMigratedFromWebsite>
     /// Display name shown on the app store and in experience navigation.
@@ -85,6 +89,8 @@ public struct AppListItem: Codable, Hashable, Sendable {
         icon: AppIcon,
         id: String,
         isWhopApp: Bool,
+        localizedDescription: Nullable<String>,
+        localizedName: String,
         migratedFromWebsite: Nullable<AppMigratedFromWebsite>,
         name: String,
         openapiPath: Nullable<String>,
@@ -117,6 +123,8 @@ public struct AppListItem: Codable, Hashable, Sendable {
         self.icon = icon
         self.id = id
         self.isWhopApp = isWhopApp
+        self.localizedDescription = localizedDescription
+        self.localizedName = localizedName
         self.migratedFromWebsite = migratedFromWebsite
         self.name = name
         self.openapiPath = openapiPath
@@ -152,6 +160,8 @@ public struct AppListItem: Codable, Hashable, Sendable {
         self.icon = try container.decode(AppIcon.self, forKey: .icon)
         self.id = try container.decode(String.self, forKey: .id)
         self.isWhopApp = try container.decode(Bool.self, forKey: .isWhopApp)
+        self.localizedDescription = try container.decode(Nullable<String>.self, forKey: .localizedDescription)
+        self.localizedName = try container.decode(String.self, forKey: .localizedName)
         self.migratedFromWebsite = try container.decode(Nullable<AppMigratedFromWebsite>.self, forKey: .migratedFromWebsite)
         self.name = try container.decode(String.self, forKey: .name)
         self.openapiPath = try container.decode(Nullable<String>.self, forKey: .openapiPath)
@@ -188,6 +198,8 @@ public struct AppListItem: Codable, Hashable, Sendable {
         try container.encode(self.icon, forKey: .icon)
         try container.encode(self.id, forKey: .id)
         try container.encode(self.isWhopApp, forKey: .isWhopApp)
+        try container.encode(self.localizedDescription, forKey: .localizedDescription)
+        try container.encode(self.localizedName, forKey: .localizedName)
         try container.encode(self.migratedFromWebsite, forKey: .migratedFromWebsite)
         try container.encode(self.name, forKey: .name)
         try container.encode(self.openapiPath, forKey: .openapiPath)
@@ -222,6 +234,8 @@ public struct AppListItem: Codable, Hashable, Sendable {
         case icon
         case id
         case isWhopApp = "is_whop_app"
+        case localizedDescription = "localized_description"
+        case localizedName = "localized_name"
         case migratedFromWebsite = "migrated_from_website"
         case name
         case openapiPath = "openapi_path"
