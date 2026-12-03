@@ -85,6 +85,16 @@
     "type": "[ListMembershipsRequestStatusesItem]"
   },
   {
+    "path": "Sources/Resources/Messages/MessagesClient.swift",
+    "field": "kind",
+    "type": "[SearchMessagesRequestKindItem]"
+  },
+  {
+    "path": "Sources/Resources/Messages/MessagesClient.swift",
+    "field": "content_types",
+    "type": "[SearchMessagesRequestContentTypesItem]"
+  },
+  {
     "path": "Sources/Resources/Partners/Businesses/Earnings/EarningsClient.swift",
     "field": "income_source",
     "type": "[ListEarningsRequestIncomeSourceItem]"

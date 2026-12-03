@@ -16,6 +16,8 @@ struct QueryInputCoverageTests {
             ("Sources/Resources/Invoices/InvoicesClient.swift:statuses", "statuses", .unknown(ListInvoicesRequestStatusesItem.allCases), ListInvoicesRequestStatusesItem.allCases.map(\.rawValue)),
             ("Sources/Resources/Members/MembersClient.swift:most_recent_actions", "most_recent_actions", .unknown(ListMembersRequestMostRecentActionsItem.allCases), ListMembersRequestMostRecentActionsItem.allCases.map(\.rawValue)),
             ("Sources/Resources/Memberships/MembershipsClient.swift:statuses", "statuses", .unknown(ListMembershipsRequestStatusesItem.allCases), ListMembershipsRequestStatusesItem.allCases.map(\.rawValue)),
+            ("Sources/Resources/Messages/MessagesClient.swift:content_types", "content_types", .unknown(SearchMessagesRequestContentTypesItem.allCases), SearchMessagesRequestContentTypesItem.allCases.map(\.rawValue)),
+            ("Sources/Resources/Messages/MessagesClient.swift:kind", "kind", .unknown(SearchMessagesRequestKindItem.allCases), SearchMessagesRequestKindItem.allCases.map(\.rawValue)),
             ("Sources/Resources/Partners/Businesses/Earnings/EarningsClient.swift:income_source", "income_source", .unknown(ListEarningsRequestIncomeSourceItem.allCases), ListEarningsRequestIncomeSourceItem.allCases.map(\.rawValue)),
             ("Sources/Resources/PaymentMethods/PaymentMethodsClient.swift:payment_method_types", "payment_method_types", .unknown(PaymentMethodTypes.allCases), PaymentMethodTypes.allCases.map(\.rawValue)),
             ("Sources/Resources/PaymentMethods/PaymentMethodsClient.swift:card_brands", "card_brands", .unknown(CardBrands.allCases), CardBrands.allCases.map(\.rawValue)),

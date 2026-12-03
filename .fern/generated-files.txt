@@ -3545,6 +3545,13 @@ Sources/Schemas/SearchAccountsRequestDirection.swift
 Sources/Schemas/SearchAccountsRequestOrder.swift
 Sources/Schemas/SearchAccountsResponse.swift
 Sources/Schemas/SearchAccountsResponsePageInfo.swift
+Sources/Schemas/SearchMessagesRequestContentTypesItem.swift
+Sources/Schemas/SearchMessagesRequestDirection.swift
+Sources/Schemas/SearchMessagesRequestKindItem.swift
+Sources/Schemas/SearchMessagesRequestMessageType.swift
+Sources/Schemas/SearchMessagesRequestOrder.swift
+Sources/Schemas/SearchMessagesResponse.swift
+Sources/Schemas/SearchMessagesResponsePageInfo.swift
 Sources/Schemas/SearchRecord.swift
 Sources/Schemas/SearchRecordAccount.swift
 Sources/Schemas/SearchRecordAffiliate.swift

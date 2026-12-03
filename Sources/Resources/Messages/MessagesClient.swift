@@ -105,6 +105,68 @@ public final class MessagesClient: Sendable {
         )
     }
 
+    /// Search messages in chats and direct messages accessible to the authenticated user. Select the channel kinds to search with the kind filter. Results use the same message fields as channel history. An account filter includes only chat messages and direct messages belonging to that account. Use a channel filter to search within one chat. Support chats are not included. Search indexes can take time to reflect changes. Changes to chat membership can take up to 60 seconds to affect search access. Pages can contain fewer than `first` messages, or no messages, even when `has_next_page` is `true`. Continue with `end_cursor` and the same filters while `has_next_page` is `true`.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import WhopSDK
+    ///
+    /// private func main() async throws {
+    ///     let client = Whop(
+    ///         baseURL: "https://api.whop.com/api/v1",
+    ///         token: "<token>"
+    ///     )
+    ///
+    ///     _ = try await client.messages.search()
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter kind: Channel kinds to search. Required unless `channel_id` or `experience_id` identifies the kind. `private` includes direct messages and groups. `community` includes chats.
+    /// - Parameter query: Text to search for. Omit to filter accessible messages.
+    /// - Parameter accountId: Account ID, prefixed `biz_`. Limits chat messages and direct messages to this account.
+    /// - Parameter experienceId: Experience ID, prefixed `exp_`. Limits messages to this experience and excludes direct messages.
+    /// - Parameter channelId: Channel ID. Search messages in this channel only.
+    /// - Parameter authorUserId: User ID of the message author, prefixed `user_`.
+    /// - Parameter mentionedUserIds: Return messages that mention any of these user IDs.
+    /// - Parameter contentTypes: Return messages with any of these attachment or content types.
+    /// - Parameter pinned: Filter messages by whether they are pinned.
+    /// - Parameter messageType: Message type to search. System messages are excluded from search.
+    /// - Parameter createdAfter: Return messages created after this ISO 8601 timestamp.
+    /// - Parameter createdBefore: Return messages created before this ISO 8601 timestamp.
+    /// - Parameter order: How to sort messages.
+    /// - Parameter direction: Sort direction.
+    /// - Parameter first: Number of results to return from the start of the range.
+    /// - Parameter after: Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func search(kind: [SearchMessagesRequestKindItem]? = nil, query: String? = nil, accountId: String? = nil, experienceId: String? = nil, channelId: String? = nil, authorUserId: String? = nil, mentionedUserIds: [String]? = nil, contentTypes: [SearchMessagesRequestContentTypesItem]? = nil, pinned: Bool? = nil, messageType: SearchMessagesRequestMessageType? = nil, createdAfter: String? = nil, createdBefore: String? = nil, order: SearchMessagesRequestOrder? = nil, direction: SearchMessagesRequestDirection? = nil, first: Int? = nil, after: String? = nil, requestOptions: RequestOptions? = nil) async throws -> SearchMessagesResponse {
+        return try await httpClient.performRequest(
+            method: .get,
+            path: "/messages/search",
+            queryParams: [
+                "kind": kind.map { .unknown($0) }, 
+                "query": query.map { .string($0) }, 
+                "account_id": accountId.map { .string($0) }, 
+                "experience_id": experienceId.map { .string($0) }, 
+                "channel_id": channelId.map { .string($0) }, 
+                "author_user_id": authorUserId.map { .string($0) }, 
+                "mentioned_user_ids": mentionedUserIds.map { .stringArray($0) }, 
+                "content_types": contentTypes.map { .unknown($0) }, 
+                "pinned": pinned.map { .bool($0) }, 
+                "message_type": messageType.map { .string($0.rawValue) }, 
+                "created_after": createdAfter.map { .string($0) }, 
+                "created_before": createdBefore.map { .string($0) }, 
+                "order": order.map { .string($0.rawValue) }, 
+                "direction": direction.map { .string($0.rawValue) }, 
+                "first": first.map { .int($0) }, 
+                "after": after.map { .string($0) }
+            ],
+            requestOptions: requestOptions,
+            responseType: SearchMessagesResponse.self
+        )
+    }
+
     /// Retrieves a live message from an accessible channel. Use list synchronization to retrieve deletion entries.
     ///
     /// ```swift

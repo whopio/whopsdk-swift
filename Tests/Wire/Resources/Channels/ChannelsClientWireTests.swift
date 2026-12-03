@@ -211,7 +211,7 @@ import WhopSDK
                         "replying_to_message_id": null,
                         "replying_to_user_id": null,
                         "updated_at": "2026-01-01T12:00:00.000Z",
-                        "view_count": null
+                        "view_count": 0
                       },
                       "last_message_at": "2026-01-01T12:00:00.000Z",
                       "last_message_id": "post_xxxxxxxxxxxxxxxxxxxxxx",
@@ -510,7 +510,7 @@ import WhopSDK
                         replyingToMessageId: .null,
                         replyingToUserId: .null,
                         updatedAt: "2026-01-01T12:00:00.000Z",
-                        viewCount: .null
+                        viewCount: Nullable<Int>.value(0)
                     ))),
                     lastMessageAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                     lastMessageId: Nullable<String>.value("post_xxxxxxxxxxxxxxxxxxxxxx"),
