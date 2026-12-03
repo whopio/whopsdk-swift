@@ -159,37 +159,4 @@ public final class VerificationsClient: Sendable {
             responseType: UpdateVerificationsResponse.self
         )
     }
-
-    /// Generates a short-lived link to download one image that a person sent for an individual verification. Ask for `front`, `back`, or `selfie`. The link always downloads the document that passed the check, whatever its type.
-    ///
-    /// ```swift
-    /// import Foundation
-    /// import WhopSDK
-    ///
-    /// private func main() async throws {
-    ///     let client = Whop(
-    ///         baseURL: "https://api.whop.com/api/v1",
-    ///         token: "<token>"
-    ///     )
-    ///
-    ///     _ = try await client.verifications.generateDocumentUrl(
-    ///         id: "id",
-    ///         request: .init(document: .front)
-    ///     )
-    /// }
-    ///
-    /// try await main()
-    /// ```
-    ///
-    /// - Parameter id: Verification profile ID, prefixed `idpf_`.
-    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func generateDocumentUrl(id: String, request: Requests.GenerateDocumentUrlVerificationsRequest, requestOptions: RequestOptions? = nil) async throws -> GenerateDocumentUrlVerificationsResponse {
-        return try await httpClient.performRequest(
-            method: .post,
-            path: "/verifications/\(id)/generate_document_url",
-            body: request,
-            requestOptions: requestOptions,
-            responseType: GenerateDocumentUrlVerificationsResponse.self
-        )
-    }
 }

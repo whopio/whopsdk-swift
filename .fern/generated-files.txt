@@ -129,7 +129,6 @@ Sources/Requests/Requests+DuplicateExperiencesRequest.swift
 Sources/Requests/Requests+EndExperimentsRequest.swift
 Sources/Requests/Requests+ExtendMembershipsRequest.swift
 Sources/Requests/Requests+FormCompanyAccountsRequest.swift
-Sources/Requests/Requests+GenerateDocumentUrlVerificationsRequest.swift
 Sources/Requests/Requests+GenerateMediaRequest.swift
 Sources/Requests/Requests+GeneratePdfInvoicesRequest.swift
 Sources/Requests/Requests+HideChannelsRequest.swift
@@ -1472,9 +1471,6 @@ Sources/Schemas/FunnelConfidenceInterval.swift
 Sources/Schemas/FunnelStep.swift
 Sources/Schemas/FunnelStepResult.swift
 Sources/Schemas/FutureUsageTypes.swift
-Sources/Schemas/GenerateDocumentUrlVerificationsRequestDocument.swift
-Sources/Schemas/GenerateDocumentUrlVerificationsResponse.swift
-Sources/Schemas/GenerateDocumentUrlVerificationsResponseDocument.swift
 Sources/Schemas/GenerateMediaRequestAdVideo.swift
 Sources/Schemas/GenerateMediaRequestResolution.swift
 Sources/Schemas/GenerateMediaRequestType.swift
