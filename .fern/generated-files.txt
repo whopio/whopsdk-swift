@@ -2937,6 +2937,7 @@ Sources/Schemas/PostEventsCreatedPayloadApiVersion.swift
 Sources/Schemas/PostEventsCreatedPayloadData.swift
 Sources/Schemas/PostEventsCreatedPayloadDataEventsItem.swift
 Sources/Schemas/PostEventsCreatedPayloadDataEventsItemContext.swift
+Sources/Schemas/PostEventsCreatedPayloadDataEventsItemRelated.swift
 Sources/Schemas/PostEventsCreatedPayloadDataEventsItemUser.swift
 Sources/Schemas/PostEventsCreatedPayloadType.swift
 Sources/Schemas/PostExportCompletedPayload.swift

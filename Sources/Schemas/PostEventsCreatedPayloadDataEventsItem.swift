@@ -15,6 +15,8 @@ public struct PostEventsCreatedPayloadDataEventsItem: Codable, Hashable, Sendabl
     public let productId: Nullable<String>?
     /// The page that linked to `url`.
     public let referrerUrl: Nullable<String>?
+    /// Records the event relates to. Left out when the event has none.
+    public let related: PostEventsCreatedPayloadDataEventsItemRelated?
     /// The page title.
     public let title: Nullable<String>?
     /// The page the event happened on.
@@ -38,6 +40,7 @@ public struct PostEventsCreatedPayloadDataEventsItem: Codable, Hashable, Sendabl
         id: String,
         productId: Nullable<String>? = nil,
         referrerUrl: Nullable<String>? = nil,
+        related: PostEventsCreatedPayloadDataEventsItemRelated? = nil,
         title: Nullable<String>? = nil,
         url: Nullable<String>? = nil,
         user: PostEventsCreatedPayloadDataEventsItemUser,
@@ -53,6 +56,7 @@ public struct PostEventsCreatedPayloadDataEventsItem: Codable, Hashable, Sendabl
         self.id = id
         self.productId = productId
         self.referrerUrl = referrerUrl
+        self.related = related
         self.title = title
         self.url = url
         self.user = user
@@ -71,6 +75,7 @@ public struct PostEventsCreatedPayloadDataEventsItem: Codable, Hashable, Sendabl
         self.id = try container.decode(String.self, forKey: .id)
         self.productId = try container.decodeNullableIfPresent(String.self, forKey: .productId)
         self.referrerUrl = try container.decodeNullableIfPresent(String.self, forKey: .referrerUrl)
+        self.related = try container.decodeIfPresent(PostEventsCreatedPayloadDataEventsItemRelated.self, forKey: .related)
         self.title = try container.decodeNullableIfPresent(String.self, forKey: .title)
         self.url = try container.decodeNullableIfPresent(String.self, forKey: .url)
         self.user = try container.decode(PostEventsCreatedPayloadDataEventsItemUser.self, forKey: .user)
@@ -90,6 +95,7 @@ public struct PostEventsCreatedPayloadDataEventsItem: Codable, Hashable, Sendabl
         try container.encode(self.id, forKey: .id)
         try container.encodeNullableIfPresent(self.productId, forKey: .productId)
         try container.encodeNullableIfPresent(self.referrerUrl, forKey: .referrerUrl)
+        try container.encodeIfPresent(self.related, forKey: .related)
         try container.encodeNullableIfPresent(self.title, forKey: .title)
         try container.encodeNullableIfPresent(self.url, forKey: .url)
         try container.encode(self.user, forKey: .user)
@@ -107,6 +113,7 @@ public struct PostEventsCreatedPayloadDataEventsItem: Codable, Hashable, Sendabl
         case id
         case productId = "product_id"
         case referrerUrl = "referrer_url"
+        case related
         case title
         case url
         case user

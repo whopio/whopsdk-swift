@@ -76,6 +76,30 @@ import WhopSDK
                           "id": "adaud_xxxxxxxxxxxxxx",
                           "title": "Austin ceramic coating leads"
                         },
+                        "line_items": [
+                          {
+                            "discount_amount": {
+                              "amount": "-1234.56",
+                              "currency": "usd",
+                              "decimals": 2,
+                              "display_decimals": 2
+                            },
+                            "id": "li_xxxxxxxxxxxxxx",
+                            "label": "Credit card surcharge",
+                            "product_id": "prod_xxxxxxxxxxxxxx",
+                            "product_title": "Credit card surcharge",
+                            "quantity": 1,
+                            "sku": null,
+                            "subtotal": {
+                              "amount": "-1234.56",
+                              "currency": "usd",
+                              "decimals": 2,
+                              "display_decimals": 2
+                            },
+                            "variant_id": "plan_xxxxxxxxxxxxxx",
+                            "variant_title": "Credit card surcharge"
+                          }
+                        ],
                         "payment": {
                           "card_brand": "visa",
                           "card_last4": "4242",
@@ -223,6 +247,30 @@ import WhopSDK
                             id: Optional("adaud_xxxxxxxxxxxxxx"),
                             title: Optional(Nullable<String>.value("Austin ceramic coating leads"))
                         ))),
+                        lineItems: Optional([
+                            ReceiptLineItem(
+                                discountAmount: Nullable<Money>.value(Money(
+                                    amount: "-1234.56",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    displayDecimals: 2
+                                )),
+                                id: Nullable<String>.value("li_xxxxxxxxxxxxxx"),
+                                label: Nullable<String>.value("Credit card surcharge"),
+                                productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
+                                productTitle: Nullable<String>.value("Credit card surcharge"),
+                                quantity: 1,
+                                sku: .null,
+                                subtotal: Nullable<Money>.value(Money(
+                                    amount: "-1234.56",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    displayDecimals: 2
+                                )),
+                                variantId: Nullable<String>.value("plan_xxxxxxxxxxxxxx"),
+                                variantTitle: Nullable<String>.value("Credit card surcharge")
+                            )
+                        ]),
                         payment: Optional(Nullable<ListEventsResponseDataItemRelatedPayment>.value(ListEventsResponseDataItemRelatedPayment(
                             cardBrand: Optional(Nullable<String>.value("visa")),
                             cardLast4: Optional(Nullable<String>.value("4242")),
@@ -386,6 +434,32 @@ import WhopSDK
                           "source_type": null,
                           "title": null
                         },
+                        "line_items": [
+                          {
+                            "discount_amount": null,
+                            "id": "id",
+                            "label": "label",
+                            "product_id": "product_id",
+                            "product_title": "product_title",
+                            "quantity": 1.1,
+                            "sku": "sku",
+                            "subtotal": null,
+                            "variant_id": "variant_id",
+                            "variant_title": "variant_title"
+                          },
+                          {
+                            "discount_amount": null,
+                            "id": "id",
+                            "label": "label",
+                            "product_id": "product_id",
+                            "product_title": "product_title",
+                            "quantity": 1.1,
+                            "sku": "sku",
+                            "subtotal": null,
+                            "variant_id": "variant_id",
+                            "variant_title": "variant_title"
+                          }
+                        ],
                         "payment": {
                           "card_brand": null,
                           "card_last4": null,
@@ -507,6 +581,32 @@ import WhopSDK
                           "source_type": null,
                           "title": null
                         },
+                        "line_items": [
+                          {
+                            "discount_amount": null,
+                            "id": "id",
+                            "label": "label",
+                            "product_id": "product_id",
+                            "product_title": "product_title",
+                            "quantity": 1.1,
+                            "sku": "sku",
+                            "subtotal": null,
+                            "variant_id": "variant_id",
+                            "variant_title": "variant_title"
+                          },
+                          {
+                            "discount_amount": null,
+                            "id": "id",
+                            "label": "label",
+                            "product_id": "product_id",
+                            "product_title": "product_title",
+                            "quantity": 1.1,
+                            "sku": "sku",
+                            "subtotal": null,
+                            "variant_id": "variant_id",
+                            "variant_title": "variant_title"
+                          }
+                        ],
                         "payment": {
                           "card_brand": null,
                           "card_last4": null,
@@ -646,6 +746,32 @@ import WhopSDK
                             sourceType: Optional(.null),
                             title: Optional(.null)
                         ))),
+                        lineItems: Optional([
+                            ReceiptLineItem(
+                                discountAmount: .null,
+                                id: Nullable<String>.value("id"),
+                                label: Nullable<String>.value("label"),
+                                productId: Nullable<String>.value("product_id"),
+                                productTitle: Nullable<String>.value("product_title"),
+                                quantity: 1.1,
+                                sku: Nullable<String>.value("sku"),
+                                subtotal: .null,
+                                variantId: Nullable<String>.value("variant_id"),
+                                variantTitle: Nullable<String>.value("variant_title")
+                            ),
+                            ReceiptLineItem(
+                                discountAmount: .null,
+                                id: Nullable<String>.value("id"),
+                                label: Nullable<String>.value("label"),
+                                productId: Nullable<String>.value("product_id"),
+                                productTitle: Nullable<String>.value("product_title"),
+                                quantity: 1.1,
+                                sku: Nullable<String>.value("sku"),
+                                subtotal: .null,
+                                variantId: Nullable<String>.value("variant_id"),
+                                variantTitle: Nullable<String>.value("variant_title")
+                            )
+                        ]),
                         payment: Optional(Nullable<ListEventsResponseDataItemRelatedPayment>.value(ListEventsResponseDataItemRelatedPayment(
                             cardBrand: Optional(.null),
                             cardLast4: Optional(.null),
@@ -767,6 +893,32 @@ import WhopSDK
                             sourceType: Optional(.null),
                             title: Optional(.null)
                         ))),
+                        lineItems: Optional([
+                            ReceiptLineItem(
+                                discountAmount: .null,
+                                id: Nullable<String>.value("id"),
+                                label: Nullable<String>.value("label"),
+                                productId: Nullable<String>.value("product_id"),
+                                productTitle: Nullable<String>.value("product_title"),
+                                quantity: 1.1,
+                                sku: Nullable<String>.value("sku"),
+                                subtotal: .null,
+                                variantId: Nullable<String>.value("variant_id"),
+                                variantTitle: Nullable<String>.value("variant_title")
+                            ),
+                            ReceiptLineItem(
+                                discountAmount: .null,
+                                id: Nullable<String>.value("id"),
+                                label: Nullable<String>.value("label"),
+                                productId: Nullable<String>.value("product_id"),
+                                productTitle: Nullable<String>.value("product_title"),
+                                quantity: 1.1,
+                                sku: Nullable<String>.value("sku"),
+                                subtotal: .null,
+                                variantId: Nullable<String>.value("variant_id"),
+                                variantTitle: Nullable<String>.value("variant_title")
+                            )
+                        ]),
                         payment: Optional(Nullable<ListEventsResponseDataItemRelatedPayment>.value(ListEventsResponseDataItemRelatedPayment(
                             cardBrand: Optional(.null),
                             cardLast4: Optional(.null),

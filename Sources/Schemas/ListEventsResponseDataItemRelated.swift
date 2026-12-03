@@ -12,6 +12,8 @@ public struct ListEventsResponseDataItemRelated: Codable, Hashable, Sendable {
     public let app: Nullable<ListEventsResponseDataItemRelatedApp>?
     /// The saved audience this event came from. Present on the identify events an audience ingest writes for each of its members.
     public let audience: Nullable<ListEventsResponseDataItemRelatedAudience>?
+    /// On a `checkout_started` event, the cart: one entry per item, shaped like a payment's line items. Amounts are before tax and fees.
+    public let lineItems: [ReceiptLineItem]?
     public let payment: Nullable<ListEventsResponseDataItemRelatedPayment>?
     public let product: Nullable<ListEventsResponseDataItemRelatedProduct>?
     public let user: Nullable<ListEventsResponseDataItemRelatedUser>?
@@ -26,6 +28,7 @@ public struct ListEventsResponseDataItemRelated: Codable, Hashable, Sendable {
         adGroup: Nullable<ListEventsResponseDataItemRelatedAdGroup>? = nil,
         app: Nullable<ListEventsResponseDataItemRelatedApp>? = nil,
         audience: Nullable<ListEventsResponseDataItemRelatedAudience>? = nil,
+        lineItems: [ReceiptLineItem]? = nil,
         payment: Nullable<ListEventsResponseDataItemRelatedPayment>? = nil,
         product: Nullable<ListEventsResponseDataItemRelatedProduct>? = nil,
         user: Nullable<ListEventsResponseDataItemRelatedUser>? = nil,
@@ -38,6 +41,7 @@ public struct ListEventsResponseDataItemRelated: Codable, Hashable, Sendable {
         self.adGroup = adGroup
         self.app = app
         self.audience = audience
+        self.lineItems = lineItems
         self.payment = payment
         self.product = product
         self.user = user
@@ -53,6 +57,7 @@ public struct ListEventsResponseDataItemRelated: Codable, Hashable, Sendable {
         self.adGroup = try container.decodeNullableIfPresent(ListEventsResponseDataItemRelatedAdGroup.self, forKey: .adGroup)
         self.app = try container.decodeNullableIfPresent(ListEventsResponseDataItemRelatedApp.self, forKey: .app)
         self.audience = try container.decodeNullableIfPresent(ListEventsResponseDataItemRelatedAudience.self, forKey: .audience)
+        self.lineItems = try container.decodeIfPresent([ReceiptLineItem].self, forKey: .lineItems)
         self.payment = try container.decodeNullableIfPresent(ListEventsResponseDataItemRelatedPayment.self, forKey: .payment)
         self.product = try container.decodeNullableIfPresent(ListEventsResponseDataItemRelatedProduct.self, forKey: .product)
         self.user = try container.decodeNullableIfPresent(ListEventsResponseDataItemRelatedUser.self, forKey: .user)
@@ -69,6 +74,7 @@ public struct ListEventsResponseDataItemRelated: Codable, Hashable, Sendable {
         try container.encodeNullableIfPresent(self.adGroup, forKey: .adGroup)
         try container.encodeNullableIfPresent(self.app, forKey: .app)
         try container.encodeNullableIfPresent(self.audience, forKey: .audience)
+        try container.encodeIfPresent(self.lineItems, forKey: .lineItems)
         try container.encodeNullableIfPresent(self.payment, forKey: .payment)
         try container.encodeNullableIfPresent(self.product, forKey: .product)
         try container.encodeNullableIfPresent(self.user, forKey: .user)
@@ -83,6 +89,7 @@ public struct ListEventsResponseDataItemRelated: Codable, Hashable, Sendable {
         case adGroup = "ad_group"
         case app
         case audience
+        case lineItems = "line_items"
         case payment
         case product
         case user
