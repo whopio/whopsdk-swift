@@ -36589,7 +36589,19 @@ private func main() async throws {
         token: "<token>"
     )
 
-    _ = try await client.products.create(request: .init(title: "Interior Deep Clean"))
+    _ = try await client.products.create(request: .init(
+        dimensions: .value(CreateProductsRequestDimensions(
+            height: 2,
+            length: 6.5,
+            unit: .in,
+            width: 4
+        )),
+        title: "Detailing brush",
+        weight: .value(CreateProductsRequestWeight(
+            unit: .oz,
+            value: 8
+        ))
+    ))
 }
 
 try await main()
@@ -36813,7 +36825,10 @@ private func main() async throws {
 
     _ = try await client.products.update(
         id: "id",
-        request: .init()
+        request: .init(weight: .value(UpdateProductsRequestWeight(
+            unit: .kg,
+            value: 0.25
+        )))
     )
 }
 

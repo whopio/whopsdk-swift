@@ -92,7 +92,19 @@ public final class ProductsClient: Sendable {
     ///         token: "<token>"
     ///     )
     ///
-    ///     _ = try await client.products.create(request: .init(title: "Interior Deep Clean"))
+    ///     _ = try await client.products.create(request: .init(
+    ///         dimensions: .value(CreateProductsRequestDimensions(
+    ///             height: 2,
+    ///             length: 6.5,
+    ///             unit: .in,
+    ///             width: 4
+    ///         )),
+    ///         title: "Detailing brush",
+    ///         weight: .value(CreateProductsRequestWeight(
+    ///             unit: .oz,
+    ///             value: 8
+    ///         ))
+    ///     ))
     /// }
     ///
     /// try await main()
@@ -181,7 +193,10 @@ public final class ProductsClient: Sendable {
     ///
     ///     _ = try await client.products.update(
     ///         id: "id",
-    ///         request: .init()
+    ///         request: .init(weight: .value(UpdateProductsRequestWeight(
+    ///             unit: .kg,
+    ///             value: 0.25
+    ///         )))
     ///     )
     /// }
     ///

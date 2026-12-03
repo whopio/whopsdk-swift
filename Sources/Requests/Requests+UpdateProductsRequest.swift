@@ -6,6 +6,8 @@ extension Requests {
         public let bannerImage: Nullable<UpdateProductsRequestBannerImage>?
         /// A written description displayed on the product page. Maximum 1,500 characters.
         public let description: Nullable<String>?
+        /// Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them.
+        public let dimensions: Nullable<UpdateProductsRequestDimensions>?
         /// Images or videos displayed in the product gallery, in display order. Replaces the existing gallery. Send an empty array to clear it; omit or pass null to leave it unchanged. A banner image does not populate the gallery.
         public let galleryImages: Nullable<[UpdateProductsRequestGalleryImagesItem]>?
         /// A short marketing headline for the product page. Maximum 80 characters.
@@ -22,12 +24,15 @@ extension Requests {
         public let title: String?
         /// Whether the product is visible to customers.
         public let visibility: String?
+        /// Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
+        public let weight: Nullable<UpdateProductsRequestWeight>?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
         public init(
             bannerImage: Nullable<UpdateProductsRequestBannerImage>? = nil,
             description: Nullable<String>? = nil,
+            dimensions: Nullable<UpdateProductsRequestDimensions>? = nil,
             galleryImages: Nullable<[UpdateProductsRequestGalleryImagesItem]>? = nil,
             headline: Nullable<String>? = nil,
             labels: Nullable<[String]>? = nil,
@@ -36,10 +41,12 @@ extension Requests {
             sendWelcomeMessage: Nullable<Bool>? = nil,
             title: String? = nil,
             visibility: String? = nil,
+            weight: Nullable<UpdateProductsRequestWeight>? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.bannerImage = bannerImage
             self.description = description
+            self.dimensions = dimensions
             self.galleryImages = galleryImages
             self.headline = headline
             self.labels = labels
@@ -48,6 +55,7 @@ extension Requests {
             self.sendWelcomeMessage = sendWelcomeMessage
             self.title = title
             self.visibility = visibility
+            self.weight = weight
             self.additionalProperties = additionalProperties
         }
 
@@ -55,6 +63,7 @@ extension Requests {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.bannerImage = try container.decodeNullableIfPresent(UpdateProductsRequestBannerImage.self, forKey: .bannerImage)
             self.description = try container.decodeNullableIfPresent(String.self, forKey: .description)
+            self.dimensions = try container.decodeNullableIfPresent(UpdateProductsRequestDimensions.self, forKey: .dimensions)
             self.galleryImages = try container.decodeNullableIfPresent([UpdateProductsRequestGalleryImagesItem].self, forKey: .galleryImages)
             self.headline = try container.decodeNullableIfPresent(String.self, forKey: .headline)
             self.labels = try container.decodeNullableIfPresent([String].self, forKey: .labels)
@@ -63,6 +72,7 @@ extension Requests {
             self.sendWelcomeMessage = try container.decodeNullableIfPresent(Bool.self, forKey: .sendWelcomeMessage)
             self.title = try container.decodeIfPresent(String.self, forKey: .title)
             self.visibility = try container.decodeIfPresent(String.self, forKey: .visibility)
+            self.weight = try container.decodeNullableIfPresent(UpdateProductsRequestWeight.self, forKey: .weight)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
 
@@ -71,6 +81,7 @@ extension Requests {
             try encoder.encodeAdditionalProperties(self.additionalProperties)
             try container.encodeNullableIfPresent(self.bannerImage, forKey: .bannerImage)
             try container.encodeNullableIfPresent(self.description, forKey: .description)
+            try container.encodeNullableIfPresent(self.dimensions, forKey: .dimensions)
             try container.encodeNullableIfPresent(self.galleryImages, forKey: .galleryImages)
             try container.encodeNullableIfPresent(self.headline, forKey: .headline)
             try container.encodeNullableIfPresent(self.labels, forKey: .labels)
@@ -79,12 +90,14 @@ extension Requests {
             try container.encodeNullableIfPresent(self.sendWelcomeMessage, forKey: .sendWelcomeMessage)
             try container.encodeIfPresent(self.title, forKey: .title)
             try container.encodeIfPresent(self.visibility, forKey: .visibility)
+            try container.encodeNullableIfPresent(self.weight, forKey: .weight)
         }
 
         /// Keys for encoding/decoding struct properties.
         enum CodingKeys: String, CodingKey, CaseIterable {
             case bannerImage = "banner_image"
             case description
+            case dimensions
             case galleryImages = "gallery_images"
             case headline
             case labels
@@ -93,6 +106,7 @@ extension Requests {
             case sendWelcomeMessage = "send_welcome_message"
             case title
             case visibility
+            case weight
         }
     }
 }

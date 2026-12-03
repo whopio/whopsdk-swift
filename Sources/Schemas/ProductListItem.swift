@@ -5,12 +5,16 @@ public struct ProductListItem: Codable, Hashable, Sendable {
     public let account: Nullable<[String: JSONValue]>
     /// Average star rating across published reviews for this product, from `1.0` to `5.0`. Returns `0.0` when no published-review rating is available.
     public let averageReviewRating: Double
+    /// Whether checkout collects a shipping address, so the product ships physically. Fulfillment apps use it to skip digital items in mixed carts.
+    public let collectShippingAddress: Bool
     /// When the product was created, as an ISO 8601 timestamp.
     public let createdAt: String
     /// Buyable variant to show and check out with. The configured default when that variant is buyable, otherwise the first buyable variant in product-page order. `null` when none is buyable.
     public let defaultVariant: Nullable<ProductPublicVariant>
     /// Written description displayed on the product page. `null` if none is set.
     public let description: Nullable<String>
+    /// Dimensions of one item, excluding packaging, in the supplied unit. `null` if no dimensions are set.
+    public let dimensions: Nullable<ProductDimensions>
     public let experiences: [ProductExperience]
     /// External identifier stored on the product for your own reference.
     public let externalIdentifier: Nullable<String>
@@ -40,15 +44,19 @@ public struct ProductListItem: Codable, Hashable, Sendable {
     public let verified: Bool
     /// Whether the product is publicly visible, hidden, or archived.
     public let visibility: Nullable<String>
+    /// Weight of one item, excluding packaging, in the supplied unit. `null` if no weight is set.
+    public let weight: Nullable<ProductWeight>
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
     public init(
         account: Nullable<[String: JSONValue]>,
         averageReviewRating: Double,
+        collectShippingAddress: Bool,
         createdAt: String,
         defaultVariant: Nullable<ProductPublicVariant>,
         description: Nullable<String>,
+        dimensions: Nullable<ProductDimensions>,
         experiences: [ProductExperience],
         externalIdentifier: Nullable<String>,
         galleryImages: [ProductGalleryImage],
@@ -65,13 +73,16 @@ public struct ProductListItem: Codable, Hashable, Sendable {
         variantAttributes: Nullable<[String: JSONValue]>,
         verified: Bool,
         visibility: Nullable<String>,
+        weight: Nullable<ProductWeight>,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.account = account
         self.averageReviewRating = averageReviewRating
+        self.collectShippingAddress = collectShippingAddress
         self.createdAt = createdAt
         self.defaultVariant = defaultVariant
         self.description = description
+        self.dimensions = dimensions
         self.experiences = experiences
         self.externalIdentifier = externalIdentifier
         self.galleryImages = galleryImages
@@ -88,6 +99,7 @@ public struct ProductListItem: Codable, Hashable, Sendable {
         self.variantAttributes = variantAttributes
         self.verified = verified
         self.visibility = visibility
+        self.weight = weight
         self.additionalProperties = additionalProperties
     }
 
@@ -95,9 +107,11 @@ public struct ProductListItem: Codable, Hashable, Sendable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.account = try container.decode(Nullable<[String: JSONValue]>.self, forKey: .account)
         self.averageReviewRating = try container.decode(Double.self, forKey: .averageReviewRating)
+        self.collectShippingAddress = try container.decode(Bool.self, forKey: .collectShippingAddress)
         self.createdAt = try container.decode(String.self, forKey: .createdAt)
         self.defaultVariant = try container.decode(Nullable<ProductPublicVariant>.self, forKey: .defaultVariant)
         self.description = try container.decode(Nullable<String>.self, forKey: .description)
+        self.dimensions = try container.decode(Nullable<ProductDimensions>.self, forKey: .dimensions)
         self.experiences = try container.decode([ProductExperience].self, forKey: .experiences)
         self.externalIdentifier = try container.decode(Nullable<String>.self, forKey: .externalIdentifier)
         self.galleryImages = try container.decode([ProductGalleryImage].self, forKey: .galleryImages)
@@ -114,6 +128,7 @@ public struct ProductListItem: Codable, Hashable, Sendable {
         self.variantAttributes = try container.decode(Nullable<[String: JSONValue]>.self, forKey: .variantAttributes)
         self.verified = try container.decode(Bool.self, forKey: .verified)
         self.visibility = try container.decode(Nullable<String>.self, forKey: .visibility)
+        self.weight = try container.decode(Nullable<ProductWeight>.self, forKey: .weight)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -122,9 +137,11 @@ public struct ProductListItem: Codable, Hashable, Sendable {
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.account, forKey: .account)
         try container.encode(self.averageReviewRating, forKey: .averageReviewRating)
+        try container.encode(self.collectShippingAddress, forKey: .collectShippingAddress)
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.defaultVariant, forKey: .defaultVariant)
         try container.encode(self.description, forKey: .description)
+        try container.encode(self.dimensions, forKey: .dimensions)
         try container.encode(self.experiences, forKey: .experiences)
         try container.encode(self.externalIdentifier, forKey: .externalIdentifier)
         try container.encode(self.galleryImages, forKey: .galleryImages)
@@ -141,15 +158,18 @@ public struct ProductListItem: Codable, Hashable, Sendable {
         try container.encode(self.variantAttributes, forKey: .variantAttributes)
         try container.encode(self.verified, forKey: .verified)
         try container.encode(self.visibility, forKey: .visibility)
+        try container.encode(self.weight, forKey: .weight)
     }
 
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
         case account
         case averageReviewRating = "average_review_rating"
+        case collectShippingAddress = "collect_shipping_address"
         case createdAt = "created_at"
         case defaultVariant = "default_variant"
         case description
+        case dimensions
         case experiences
         case externalIdentifier = "external_identifier"
         case galleryImages = "gallery_images"
@@ -166,5 +186,6 @@ public struct ProductListItem: Codable, Hashable, Sendable {
         case variantAttributes = "variant_attributes"
         case verified
         case visibility
+        case weight
     }
 }

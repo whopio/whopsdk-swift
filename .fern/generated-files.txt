@@ -1123,9 +1123,13 @@ Sources/Schemas/CreatePlansRequestImage.swift
 Sources/Schemas/CreatePlansRequestPaymentMethodConfiguration.swift
 Sources/Schemas/CreatePlansRequestThreeDsLevel.swift
 Sources/Schemas/CreateProductsRequestCustomCta.swift
+Sources/Schemas/CreateProductsRequestDimensions.swift
+Sources/Schemas/CreateProductsRequestDimensionsUnit.swift
 Sources/Schemas/CreateProductsRequestGalleryImagesItem.swift
 Sources/Schemas/CreateProductsRequestGlobalAffiliateStatus.swift
 Sources/Schemas/CreateProductsRequestMemberAffiliateStatus.swift
+Sources/Schemas/CreateProductsRequestWeight.swift
+Sources/Schemas/CreateProductsRequestWeightUnit.swift
 Sources/Schemas/CreatePromoCodesRequestBaseCurrency.swift
 Sources/Schemas/CreatePromoCodesRequestPromoType.swift
 Sources/Schemas/CreateQuotePayoutsRequestSpeed.swift
@@ -3172,6 +3176,8 @@ Sources/Schemas/ProductAffiliate.swift
 Sources/Schemas/ProductAffiliateStatus.swift
 Sources/Schemas/ProductAffiliateUser.swift
 Sources/Schemas/ProductCustomCta.swift
+Sources/Schemas/ProductDimensions.swift
+Sources/Schemas/ProductDimensionsUnit.swift
 Sources/Schemas/ProductExperience.swift
 Sources/Schemas/ProductExperienceApp.swift
 Sources/Schemas/ProductGalleryImage.swift
@@ -3188,6 +3194,8 @@ Sources/Schemas/ProductPublicVariant.swift
 Sources/Schemas/ProductPublicVariantBillingType.swift
 Sources/Schemas/ProductPublicVariantVisibility.swift
 Sources/Schemas/ProductTaxCodeProductTypes.swift
+Sources/Schemas/ProductWeight.swift
+Sources/Schemas/ProductWeightUnit.swift
 Sources/Schemas/PromoCode.swift
 Sources/Schemas/PromoCodeAffiliate.swift
 Sources/Schemas/PromoCodeAffiliateUser.swift
@@ -4022,7 +4030,11 @@ Sources/Schemas/UpdatePreferencesResponseMerchantOfRecord.swift
 Sources/Schemas/UpdatePreferencesResponsePreferredSettlementCurrency.swift
 Sources/Schemas/UpdatePreferencesResponseSubscriptionFailureBehavior.swift
 Sources/Schemas/UpdateProductsRequestBannerImage.swift
+Sources/Schemas/UpdateProductsRequestDimensions.swift
+Sources/Schemas/UpdateProductsRequestDimensionsUnit.swift
 Sources/Schemas/UpdateProductsRequestGalleryImagesItem.swift
+Sources/Schemas/UpdateProductsRequestWeight.swift
+Sources/Schemas/UpdateProductsRequestWeightUnit.swift
 Sources/Schemas/UpdateRecommendedActionsRequestWorkflow.swift
 Sources/Schemas/UpdateRecommendedActionsRequestWorkflowStepsItem.swift
 Sources/Schemas/UpdateRecommendedActionsRequestWorkflowStepsItemStatus.swift

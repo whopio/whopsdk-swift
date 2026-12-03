@@ -17,6 +17,7 @@ import WhopSDK
                         "title": "Shine Time Auto Detailing"
                       },
                       "average_review_rating": 0,
+                      "collect_shipping_address": false,
                       "created_at": "2026-01-01T12:00:00.000Z",
                       "default_variant": {
                         "billing_period": 30,
@@ -41,6 +42,12 @@ import WhopSDK
                         "visibility": "visible"
                       },
                       "description": "A cotton tee for Unlimited Wash Club members.",
+                      "dimensions": {
+                        "height": 2,
+                        "length": 6.5,
+                        "unit": "mm",
+                        "width": 4
+                      },
                       "experiences": [
                         {
                           "app": {
@@ -88,7 +95,11 @@ import WhopSDK
                         ]
                       },
                       "verified": false,
-                      "visibility": "visible"
+                      "visibility": "visible",
+                      "weight": {
+                        "unit": "g",
+                        "value": 8
+                      }
                     }
                   ],
                   "page_info": {
@@ -117,6 +128,7 @@ import WhopSDK
                         "title": JSONValue.string("Shine Time Auto Detailing")
                     ]),
                     averageReviewRating: 0,
+                    collectShippingAddress: false,
                     createdAt: "2026-01-01T12:00:00.000Z",
                     defaultVariant: Nullable<ProductPublicVariant>.value(ProductPublicVariant(
                         billingPeriod: Nullable<Double>.value(30),
@@ -141,6 +153,12 @@ import WhopSDK
                         visibility: ProductPublicVariantVisibility.visible
                     )),
                     description: Nullable<String>.value("A cotton tee for Unlimited Wash Club members."),
+                    dimensions: Nullable<ProductDimensions>.value(ProductDimensions(
+                        height: 2,
+                        length: 6.5,
+                        unit: ProductDimensionsUnit.mm,
+                        width: 4
+                    )),
                     experiences: [
                         ProductExperience(
                             app: ProductExperienceApp(
@@ -188,7 +206,11 @@ import WhopSDK
                         ])
                     ]),
                     verified: false,
-                    visibility: Nullable<String>.value("visible")
+                    visibility: Nullable<String>.value("visible"),
+                    weight: Nullable<ProductWeight>.value(ProductWeight(
+                        unit: ProductWeightUnit.g,
+                        value: 8
+                    ))
                 )
             ],
             pageInfo: ListProductsResponsePageInfo(
@@ -226,6 +248,7 @@ import WhopSDK
                         }
                       },
                       "average_review_rating": 1.1,
+                      "collect_shipping_address": true,
                       "created_at": "created_at",
                       "default_variant": {
                         "billing_period": 1.1,
@@ -250,6 +273,12 @@ import WhopSDK
                         "visibility": "visible"
                       },
                       "description": "description",
+                      "dimensions": {
+                        "height": 1.1,
+                        "length": 1.1,
+                        "unit": "mm",
+                        "width": 1.1
+                      },
                       "experiences": [
                         {
                           "app": {
@@ -312,7 +341,11 @@ import WhopSDK
                         }
                       },
                       "verified": true,
-                      "visibility": "visibility"
+                      "visibility": "visibility",
+                      "weight": {
+                        "unit": "g",
+                        "value": 1.1
+                      }
                     },
                     {
                       "account": {
@@ -321,6 +354,7 @@ import WhopSDK
                         }
                       },
                       "average_review_rating": 1.1,
+                      "collect_shipping_address": true,
                       "created_at": "created_at",
                       "default_variant": {
                         "billing_period": 1.1,
@@ -345,6 +379,12 @@ import WhopSDK
                         "visibility": "visible"
                       },
                       "description": "description",
+                      "dimensions": {
+                        "height": 1.1,
+                        "length": 1.1,
+                        "unit": "mm",
+                        "width": 1.1
+                      },
                       "experiences": [
                         {
                           "app": {
@@ -407,7 +447,11 @@ import WhopSDK
                         }
                       },
                       "verified": true,
-                      "visibility": "visibility"
+                      "visibility": "visibility",
+                      "weight": {
+                        "unit": "g",
+                        "value": 1.1
+                      }
                     }
                   ],
                   "page_info": {
@@ -438,6 +482,7 @@ import WhopSDK
                         )
                     ]),
                     averageReviewRating: 1.1,
+                    collectShippingAddress: true,
                     createdAt: "created_at",
                     defaultVariant: Nullable<ProductPublicVariant>.value(ProductPublicVariant(
                         billingPeriod: Nullable<Double>.value(1.1),
@@ -462,6 +507,12 @@ import WhopSDK
                         visibility: ProductPublicVariantVisibility.visible
                     )),
                     description: Nullable<String>.value("description"),
+                    dimensions: Nullable<ProductDimensions>.value(ProductDimensions(
+                        height: 1.1,
+                        length: 1.1,
+                        unit: ProductDimensionsUnit.mm,
+                        width: 1.1
+                    )),
                     experiences: [
                         ProductExperience(
                             app: ProductExperienceApp(
@@ -528,7 +579,11 @@ import WhopSDK
                         )
                     ]),
                     verified: true,
-                    visibility: Nullable<String>.value("visibility")
+                    visibility: Nullable<String>.value("visibility"),
+                    weight: Nullable<ProductWeight>.value(ProductWeight(
+                        unit: ProductWeightUnit.g,
+                        value: 1.1
+                    ))
                 ),
                 ProductListItem(
                     account: Nullable<[String: JSONValue]>.value([
@@ -539,6 +594,7 @@ import WhopSDK
                         )
                     ]),
                     averageReviewRating: 1.1,
+                    collectShippingAddress: true,
                     createdAt: "created_at",
                     defaultVariant: Nullable<ProductPublicVariant>.value(ProductPublicVariant(
                         billingPeriod: Nullable<Double>.value(1.1),
@@ -563,6 +619,12 @@ import WhopSDK
                         visibility: ProductPublicVariantVisibility.visible
                     )),
                     description: Nullable<String>.value("description"),
+                    dimensions: Nullable<ProductDimensions>.value(ProductDimensions(
+                        height: 1.1,
+                        length: 1.1,
+                        unit: ProductDimensionsUnit.mm,
+                        width: 1.1
+                    )),
                     experiences: [
                         ProductExperience(
                             app: ProductExperienceApp(
@@ -629,7 +691,11 @@ import WhopSDK
                         )
                     ]),
                     verified: true,
-                    visibility: Nullable<String>.value("visibility")
+                    visibility: Nullable<String>.value("visibility"),
+                    weight: Nullable<ProductWeight>.value(ProductWeight(
+                        unit: ProductWeightUnit.g,
+                        value: 1.1
+                    ))
                 )
             ],
             pageInfo: ListProductsResponsePageInfo(
@@ -657,6 +723,7 @@ import WhopSDK
                     "title": "Shine Time Auto Detailing"
                   },
                   "average_review_rating": 0,
+                  "collect_shipping_address": false,
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_cta": "get_access",
                   "custom_cta_url": "https://shinetime.example/book",
@@ -684,6 +751,12 @@ import WhopSDK
                     "visibility": "visible"
                   },
                   "description": "Full interior extraction, leather conditioning, and an ozone odor treatment.",
+                  "dimensions": {
+                    "height": 2,
+                    "length": 6.5,
+                    "unit": "mm",
+                    "width": 4
+                  },
                   "experiences": [
                     {
                       "app": {
@@ -836,7 +909,11 @@ import WhopSDK
                     }
                   ],
                   "verified": false,
-                  "visibility": "visible"
+                  "visibility": "visible",
+                  "weight": {
+                    "unit": "g",
+                    "value": 8
+                  }
                 }
                 """#.utf8
             )
@@ -853,6 +930,7 @@ import WhopSDK
                 "title": JSONValue.string("Shine Time Auto Detailing")
             ]),
             averageReviewRating: 0,
+            collectShippingAddress: false,
             createdAt: "2026-01-01T12:00:00.000Z",
             customCta: Nullable<ProductCustomCta>.value(ProductCustomCta.getAccess),
             customCtaUrl: Nullable<String>.value("https://shinetime.example/book"),
@@ -880,6 +958,12 @@ import WhopSDK
                 visibility: ProductPublicVariantVisibility.visible
             )),
             description: Nullable<String>.value("Full interior extraction, leather conditioning, and an ozone odor treatment."),
+            dimensions: Nullable<ProductDimensions>.value(ProductDimensions(
+                height: 2,
+                length: 6.5,
+                unit: ProductDimensionsUnit.mm,
+                width: 4
+            )),
             experiences: [
                 ProductExperience(
                     app: ProductExperienceApp(
@@ -1032,10 +1116,26 @@ import WhopSDK
                 )
             ]),
             verified: false,
-            visibility: Nullable<String>.value("visible")
+            visibility: Nullable<String>.value("visible"),
+            weight: Nullable<ProductWeight>.value(ProductWeight(
+                unit: ProductWeightUnit.g,
+                value: 8
+            ))
         )
         let response = try await client.products.create(
-            request: .init(title: "Interior Deep Clean"),
+            request: .init(
+                dimensions: .value(CreateProductsRequestDimensions(
+                    height: 2,
+                    length: 6.5,
+                    unit: .in,
+                    width: 4
+                )),
+                title: "Detailing brush",
+                weight: .value(CreateProductsRequestWeight(
+                    unit: .oz,
+                    value: 8
+                ))
+            ),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -1053,6 +1153,7 @@ import WhopSDK
                     }
                   },
                   "average_review_rating": 1.1,
+                  "collect_shipping_address": true,
                   "created_at": "created_at",
                   "custom_cta": "get_access",
                   "custom_cta_url": "custom_cta_url",
@@ -1080,6 +1181,12 @@ import WhopSDK
                     "visibility": "visible"
                   },
                   "description": "description",
+                  "dimensions": {
+                    "height": 1.1,
+                    "length": 1.1,
+                    "unit": "mm",
+                    "width": 1.1
+                  },
                   "experiences": [
                     {
                       "app": {
@@ -1347,7 +1454,11 @@ import WhopSDK
                     }
                   ],
                   "verified": true,
-                  "visibility": "visibility"
+                  "visibility": "visibility",
+                  "weight": {
+                    "unit": "g",
+                    "value": 1.1
+                  }
                 }
                 """#.utf8
             )
@@ -1366,6 +1477,7 @@ import WhopSDK
                 )
             ]),
             averageReviewRating: 1.1,
+            collectShippingAddress: true,
             createdAt: "created_at",
             customCta: Nullable<ProductCustomCta>.value(ProductCustomCta.getAccess),
             customCtaUrl: Nullable<String>.value("custom_cta_url"),
@@ -1393,6 +1505,12 @@ import WhopSDK
                 visibility: ProductPublicVariantVisibility.visible
             )),
             description: Nullable<String>.value("description"),
+            dimensions: Nullable<ProductDimensions>.value(ProductDimensions(
+                height: 1.1,
+                length: 1.1,
+                unit: ProductDimensionsUnit.mm,
+                width: 1.1
+            )),
             experiences: [
                 ProductExperience(
                     app: ProductExperienceApp(
@@ -1692,7 +1810,11 @@ import WhopSDK
                 )
             ]),
             verified: true,
-            visibility: Nullable<String>.value("visibility")
+            visibility: Nullable<String>.value("visibility"),
+            weight: Nullable<ProductWeight>.value(ProductWeight(
+                unit: ProductWeightUnit.g,
+                value: 1.1
+            ))
         )
         let response = try await client.products.create(
             request: .init(title: "title"),
@@ -1713,6 +1835,7 @@ import WhopSDK
                     "title": "Shine Time Auto Detailing"
                   },
                   "average_review_rating": 0,
+                  "collect_shipping_address": false,
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_cta": "get_access",
                   "custom_cta_url": "https://shinetime.example/book",
@@ -1740,6 +1863,12 @@ import WhopSDK
                     "visibility": "visible"
                   },
                   "description": "Full interior extraction, leather conditioning, and an ozone odor treatment.",
+                  "dimensions": {
+                    "height": 2,
+                    "length": 6.5,
+                    "unit": "mm",
+                    "width": 4
+                  },
                   "experiences": [
                     {
                       "app": {
@@ -1892,7 +2021,11 @@ import WhopSDK
                     }
                   ],
                   "verified": false,
-                  "visibility": "visible"
+                  "visibility": "visible",
+                  "weight": {
+                    "unit": "g",
+                    "value": 8
+                  }
                 }
                 """#.utf8
             )
@@ -1909,6 +2042,7 @@ import WhopSDK
                 "title": JSONValue.string("Shine Time Auto Detailing")
             ]),
             averageReviewRating: 0,
+            collectShippingAddress: false,
             createdAt: "2026-01-01T12:00:00.000Z",
             customCta: Nullable<ProductCustomCta>.value(ProductCustomCta.getAccess),
             customCtaUrl: Nullable<String>.value("https://shinetime.example/book"),
@@ -1936,6 +2070,12 @@ import WhopSDK
                 visibility: ProductPublicVariantVisibility.visible
             )),
             description: Nullable<String>.value("Full interior extraction, leather conditioning, and an ozone odor treatment."),
+            dimensions: Nullable<ProductDimensions>.value(ProductDimensions(
+                height: 2,
+                length: 6.5,
+                unit: ProductDimensionsUnit.mm,
+                width: 4
+            )),
             experiences: [
                 ProductExperience(
                     app: ProductExperienceApp(
@@ -2088,7 +2228,11 @@ import WhopSDK
                 )
             ]),
             verified: false,
-            visibility: Nullable<String>.value("visible")
+            visibility: Nullable<String>.value("visible"),
+            weight: Nullable<ProductWeight>.value(ProductWeight(
+                unit: ProductWeightUnit.g,
+                value: 8
+            ))
         )
         let response = try await client.products.retrieve(
             id: "id",
@@ -2109,6 +2253,7 @@ import WhopSDK
                     }
                   },
                   "average_review_rating": 1.1,
+                  "collect_shipping_address": true,
                   "created_at": "created_at",
                   "custom_cta": "get_access",
                   "custom_cta_url": "custom_cta_url",
@@ -2136,6 +2281,12 @@ import WhopSDK
                     "visibility": "visible"
                   },
                   "description": "description",
+                  "dimensions": {
+                    "height": 1.1,
+                    "length": 1.1,
+                    "unit": "mm",
+                    "width": 1.1
+                  },
                   "experiences": [
                     {
                       "app": {
@@ -2403,7 +2554,11 @@ import WhopSDK
                     }
                   ],
                   "verified": true,
-                  "visibility": "visibility"
+                  "visibility": "visibility",
+                  "weight": {
+                    "unit": "g",
+                    "value": 1.1
+                  }
                 }
                 """#.utf8
             )
@@ -2422,6 +2577,7 @@ import WhopSDK
                 )
             ]),
             averageReviewRating: 1.1,
+            collectShippingAddress: true,
             createdAt: "created_at",
             customCta: Nullable<ProductCustomCta>.value(ProductCustomCta.getAccess),
             customCtaUrl: Nullable<String>.value("custom_cta_url"),
@@ -2449,6 +2605,12 @@ import WhopSDK
                 visibility: ProductPublicVariantVisibility.visible
             )),
             description: Nullable<String>.value("description"),
+            dimensions: Nullable<ProductDimensions>.value(ProductDimensions(
+                height: 1.1,
+                length: 1.1,
+                unit: ProductDimensionsUnit.mm,
+                width: 1.1
+            )),
             experiences: [
                 ProductExperience(
                     app: ProductExperienceApp(
@@ -2748,7 +2910,11 @@ import WhopSDK
                 )
             ]),
             verified: true,
-            visibility: Nullable<String>.value("visibility")
+            visibility: Nullable<String>.value("visibility"),
+            weight: Nullable<ProductWeight>.value(ProductWeight(
+                unit: ProductWeightUnit.g,
+                value: 1.1
+            ))
         )
         let response = try await client.products.retrieve(
             id: "id",
@@ -2825,6 +2991,7 @@ import WhopSDK
                     "title": "Shine Time Auto Detailing"
                   },
                   "average_review_rating": 0,
+                  "collect_shipping_address": false,
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_cta": "get_access",
                   "custom_cta_url": "https://shinetime.example/book",
@@ -2852,6 +3019,12 @@ import WhopSDK
                     "visibility": "visible"
                   },
                   "description": "Full interior extraction, leather conditioning, and an ozone odor treatment.",
+                  "dimensions": {
+                    "height": 2,
+                    "length": 6.5,
+                    "unit": "mm",
+                    "width": 4
+                  },
                   "experiences": [
                     {
                       "app": {
@@ -3004,7 +3177,11 @@ import WhopSDK
                     }
                   ],
                   "verified": false,
-                  "visibility": "visible"
+                  "visibility": "visible",
+                  "weight": {
+                    "unit": "g",
+                    "value": 8
+                  }
                 }
                 """#.utf8
             )
@@ -3021,6 +3198,7 @@ import WhopSDK
                 "title": JSONValue.string("Shine Time Auto Detailing")
             ]),
             averageReviewRating: 0,
+            collectShippingAddress: false,
             createdAt: "2026-01-01T12:00:00.000Z",
             customCta: Nullable<ProductCustomCta>.value(ProductCustomCta.getAccess),
             customCtaUrl: Nullable<String>.value("https://shinetime.example/book"),
@@ -3048,6 +3226,12 @@ import WhopSDK
                 visibility: ProductPublicVariantVisibility.visible
             )),
             description: Nullable<String>.value("Full interior extraction, leather conditioning, and an ozone odor treatment."),
+            dimensions: Nullable<ProductDimensions>.value(ProductDimensions(
+                height: 2,
+                length: 6.5,
+                unit: ProductDimensionsUnit.mm,
+                width: 4
+            )),
             experiences: [
                 ProductExperience(
                     app: ProductExperienceApp(
@@ -3200,11 +3384,18 @@ import WhopSDK
                 )
             ]),
             verified: false,
-            visibility: Nullable<String>.value("visible")
+            visibility: Nullable<String>.value("visible"),
+            weight: Nullable<ProductWeight>.value(ProductWeight(
+                unit: ProductWeightUnit.g,
+                value: 8
+            ))
         )
         let response = try await client.products.update(
             id: "id",
-            request: .init(),
+            request: .init(weight: .value(UpdateProductsRequestWeight(
+                unit: .kg,
+                value: 0.25
+            ))),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -3222,6 +3413,7 @@ import WhopSDK
                     }
                   },
                   "average_review_rating": 1.1,
+                  "collect_shipping_address": true,
                   "created_at": "created_at",
                   "custom_cta": "get_access",
                   "custom_cta_url": "custom_cta_url",
@@ -3249,6 +3441,12 @@ import WhopSDK
                     "visibility": "visible"
                   },
                   "description": "description",
+                  "dimensions": {
+                    "height": 1.1,
+                    "length": 1.1,
+                    "unit": "mm",
+                    "width": 1.1
+                  },
                   "experiences": [
                     {
                       "app": {
@@ -3516,7 +3714,11 @@ import WhopSDK
                     }
                   ],
                   "verified": true,
-                  "visibility": "visibility"
+                  "visibility": "visibility",
+                  "weight": {
+                    "unit": "g",
+                    "value": 1.1
+                  }
                 }
                 """#.utf8
             )
@@ -3535,6 +3737,7 @@ import WhopSDK
                 )
             ]),
             averageReviewRating: 1.1,
+            collectShippingAddress: true,
             createdAt: "created_at",
             customCta: Nullable<ProductCustomCta>.value(ProductCustomCta.getAccess),
             customCtaUrl: Nullable<String>.value("custom_cta_url"),
@@ -3562,6 +3765,12 @@ import WhopSDK
                 visibility: ProductPublicVariantVisibility.visible
             )),
             description: Nullable<String>.value("description"),
+            dimensions: Nullable<ProductDimensions>.value(ProductDimensions(
+                height: 1.1,
+                length: 1.1,
+                unit: ProductDimensionsUnit.mm,
+                width: 1.1
+            )),
             experiences: [
                 ProductExperience(
                     app: ProductExperienceApp(
@@ -3861,7 +4070,11 @@ import WhopSDK
                 )
             ]),
             verified: true,
-            visibility: Nullable<String>.value("visibility")
+            visibility: Nullable<String>.value("visibility"),
+            weight: Nullable<ProductWeight>.value(ProductWeight(
+                unit: ProductWeightUnit.g,
+                value: 1.1
+            ))
         )
         let response = try await client.products.update(
             id: "id",
@@ -3883,6 +4096,7 @@ import WhopSDK
                     "title": "Shine Time Auto Detailing"
                   },
                   "average_review_rating": 0,
+                  "collect_shipping_address": false,
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_cta": "get_access",
                   "custom_cta_url": "https://shinetime.example/book",
@@ -3910,6 +4124,12 @@ import WhopSDK
                     "visibility": "visible"
                   },
                   "description": "Full interior extraction, leather conditioning, and an ozone odor treatment.",
+                  "dimensions": {
+                    "height": 2,
+                    "length": 6.5,
+                    "unit": "mm",
+                    "width": 4
+                  },
                   "experiences": [
                     {
                       "app": {
@@ -4062,7 +4282,11 @@ import WhopSDK
                     }
                   ],
                   "verified": false,
-                  "visibility": "visible"
+                  "visibility": "visible",
+                  "weight": {
+                    "unit": "g",
+                    "value": 8
+                  }
                 }
                 """#.utf8
             )
@@ -4079,6 +4303,7 @@ import WhopSDK
                 "title": JSONValue.string("Shine Time Auto Detailing")
             ]),
             averageReviewRating: 0,
+            collectShippingAddress: false,
             createdAt: "2026-01-01T12:00:00.000Z",
             customCta: Nullable<ProductCustomCta>.value(ProductCustomCta.getAccess),
             customCtaUrl: Nullable<String>.value("https://shinetime.example/book"),
@@ -4106,6 +4331,12 @@ import WhopSDK
                 visibility: ProductPublicVariantVisibility.visible
             )),
             description: Nullable<String>.value("Full interior extraction, leather conditioning, and an ozone odor treatment."),
+            dimensions: Nullable<ProductDimensions>.value(ProductDimensions(
+                height: 2,
+                length: 6.5,
+                unit: ProductDimensionsUnit.mm,
+                width: 4
+            )),
             experiences: [
                 ProductExperience(
                     app: ProductExperienceApp(
@@ -4258,7 +4489,11 @@ import WhopSDK
                 )
             ]),
             verified: false,
-            visibility: Nullable<String>.value("visible")
+            visibility: Nullable<String>.value("visible"),
+            weight: Nullable<ProductWeight>.value(ProductWeight(
+                unit: ProductWeightUnit.g,
+                value: 8
+            ))
         )
         let response = try await client.products.publish(
             id: "id",
@@ -4279,6 +4514,7 @@ import WhopSDK
                     }
                   },
                   "average_review_rating": 1.1,
+                  "collect_shipping_address": true,
                   "created_at": "created_at",
                   "custom_cta": "get_access",
                   "custom_cta_url": "custom_cta_url",
@@ -4306,6 +4542,12 @@ import WhopSDK
                     "visibility": "visible"
                   },
                   "description": "description",
+                  "dimensions": {
+                    "height": 1.1,
+                    "length": 1.1,
+                    "unit": "mm",
+                    "width": 1.1
+                  },
                   "experiences": [
                     {
                       "app": {
@@ -4573,7 +4815,11 @@ import WhopSDK
                     }
                   ],
                   "verified": true,
-                  "visibility": "visibility"
+                  "visibility": "visibility",
+                  "weight": {
+                    "unit": "g",
+                    "value": 1.1
+                  }
                 }
                 """#.utf8
             )
@@ -4592,6 +4838,7 @@ import WhopSDK
                 )
             ]),
             averageReviewRating: 1.1,
+            collectShippingAddress: true,
             createdAt: "created_at",
             customCta: Nullable<ProductCustomCta>.value(ProductCustomCta.getAccess),
             customCtaUrl: Nullable<String>.value("custom_cta_url"),
@@ -4619,6 +4866,12 @@ import WhopSDK
                 visibility: ProductPublicVariantVisibility.visible
             )),
             description: Nullable<String>.value("description"),
+            dimensions: Nullable<ProductDimensions>.value(ProductDimensions(
+                height: 1.1,
+                length: 1.1,
+                unit: ProductDimensionsUnit.mm,
+                width: 1.1
+            )),
             experiences: [
                 ProductExperience(
                     app: ProductExperienceApp(
@@ -4918,7 +5171,11 @@ import WhopSDK
                 )
             ]),
             verified: true,
-            visibility: Nullable<String>.value("visibility")
+            visibility: Nullable<String>.value("visibility"),
+            weight: Nullable<ProductWeight>.value(ProductWeight(
+                unit: ProductWeightUnit.g,
+                value: 1.1
+            ))
         )
         let response = try await client.products.publish(
             id: "id",
@@ -4939,6 +5196,7 @@ import WhopSDK
                     "title": "Shine Time Auto Detailing"
                   },
                   "average_review_rating": 0,
+                  "collect_shipping_address": false,
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_cta": "get_access",
                   "custom_cta_url": "https://shinetime.example/book",
@@ -4966,6 +5224,12 @@ import WhopSDK
                     "visibility": "visible"
                   },
                   "description": "Full interior extraction, leather conditioning, and an ozone odor treatment.",
+                  "dimensions": {
+                    "height": 2,
+                    "length": 6.5,
+                    "unit": "mm",
+                    "width": 4
+                  },
                   "experiences": [
                     {
                       "app": {
@@ -5118,7 +5382,11 @@ import WhopSDK
                     }
                   ],
                   "verified": false,
-                  "visibility": "visible"
+                  "visibility": "visible",
+                  "weight": {
+                    "unit": "g",
+                    "value": 8
+                  }
                 }
                 """#.utf8
             )
@@ -5135,6 +5403,7 @@ import WhopSDK
                 "title": JSONValue.string("Shine Time Auto Detailing")
             ]),
             averageReviewRating: 0,
+            collectShippingAddress: false,
             createdAt: "2026-01-01T12:00:00.000Z",
             customCta: Nullable<ProductCustomCta>.value(ProductCustomCta.getAccess),
             customCtaUrl: Nullable<String>.value("https://shinetime.example/book"),
@@ -5162,6 +5431,12 @@ import WhopSDK
                 visibility: ProductPublicVariantVisibility.visible
             )),
             description: Nullable<String>.value("Full interior extraction, leather conditioning, and an ozone odor treatment."),
+            dimensions: Nullable<ProductDimensions>.value(ProductDimensions(
+                height: 2,
+                length: 6.5,
+                unit: ProductDimensionsUnit.mm,
+                width: 4
+            )),
             experiences: [
                 ProductExperience(
                     app: ProductExperienceApp(
@@ -5314,7 +5589,11 @@ import WhopSDK
                 )
             ]),
             verified: false,
-            visibility: Nullable<String>.value("visible")
+            visibility: Nullable<String>.value("visible"),
+            weight: Nullable<ProductWeight>.value(ProductWeight(
+                unit: ProductWeightUnit.g,
+                value: 8
+            ))
         )
         let response = try await client.products.unpublish(
             id: "id",
@@ -5335,6 +5614,7 @@ import WhopSDK
                     }
                   },
                   "average_review_rating": 1.1,
+                  "collect_shipping_address": true,
                   "created_at": "created_at",
                   "custom_cta": "get_access",
                   "custom_cta_url": "custom_cta_url",
@@ -5362,6 +5642,12 @@ import WhopSDK
                     "visibility": "visible"
                   },
                   "description": "description",
+                  "dimensions": {
+                    "height": 1.1,
+                    "length": 1.1,
+                    "unit": "mm",
+                    "width": 1.1
+                  },
                   "experiences": [
                     {
                       "app": {
@@ -5629,7 +5915,11 @@ import WhopSDK
                     }
                   ],
                   "verified": true,
-                  "visibility": "visibility"
+                  "visibility": "visibility",
+                  "weight": {
+                    "unit": "g",
+                    "value": 1.1
+                  }
                 }
                 """#.utf8
             )
@@ -5648,6 +5938,7 @@ import WhopSDK
                 )
             ]),
             averageReviewRating: 1.1,
+            collectShippingAddress: true,
             createdAt: "created_at",
             customCta: Nullable<ProductCustomCta>.value(ProductCustomCta.getAccess),
             customCtaUrl: Nullable<String>.value("custom_cta_url"),
@@ -5675,6 +5966,12 @@ import WhopSDK
                 visibility: ProductPublicVariantVisibility.visible
             )),
             description: Nullable<String>.value("description"),
+            dimensions: Nullable<ProductDimensions>.value(ProductDimensions(
+                height: 1.1,
+                length: 1.1,
+                unit: ProductDimensionsUnit.mm,
+                width: 1.1
+            )),
             experiences: [
                 ProductExperience(
                     app: ProductExperienceApp(
@@ -5974,7 +6271,11 @@ import WhopSDK
                 )
             ]),
             verified: true,
-            visibility: Nullable<String>.value("visibility")
+            visibility: Nullable<String>.value("visibility"),
+            weight: Nullable<ProductWeight>.value(ProductWeight(
+                unit: ProductWeightUnit.g,
+                value: 1.1
+            ))
         )
         let response = try await client.products.unpublish(
             id: "id",

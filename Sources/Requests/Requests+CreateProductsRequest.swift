@@ -14,6 +14,8 @@ extension Requests {
         public let customStatementDescriptor: Nullable<String>?
         /// A written description displayed on the product page. Maximum 1,500 characters.
         public let description: Nullable<String>?
+        /// Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them.
+        public let dimensions: Nullable<CreateProductsRequestDimensions>?
         /// Images or videos displayed in the product gallery, in display order. Replaces the existing gallery. Send an empty array to clear it; omit or pass null to leave it unchanged. A banner image does not populate the gallery.
         public let galleryImages: Nullable<[CreateProductsRequestGalleryImagesItem]>?
         /// The commission rate affiliates earn.
@@ -42,6 +44,8 @@ extension Requests {
         public let title: String
         /// Whether the product is visible to customers.
         public let visibility: String?
+        /// Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
+        public let weight: Nullable<CreateProductsRequestWeight>?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
@@ -52,6 +56,7 @@ extension Requests {
             customCtaUrl: Nullable<String>? = nil,
             customStatementDescriptor: Nullable<String>? = nil,
             description: Nullable<String>? = nil,
+            dimensions: Nullable<CreateProductsRequestDimensions>? = nil,
             galleryImages: Nullable<[CreateProductsRequestGalleryImagesItem]>? = nil,
             globalAffiliatePercentage: Nullable<Double>? = nil,
             globalAffiliateStatus: CreateProductsRequestGlobalAffiliateStatus? = nil,
@@ -66,6 +71,7 @@ extension Requests {
             sendWelcomeMessage: Nullable<Bool>? = nil,
             title: String,
             visibility: String? = nil,
+            weight: Nullable<CreateProductsRequestWeight>? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.accountId = accountId
@@ -74,6 +80,7 @@ extension Requests {
             self.customCtaUrl = customCtaUrl
             self.customStatementDescriptor = customStatementDescriptor
             self.description = description
+            self.dimensions = dimensions
             self.galleryImages = galleryImages
             self.globalAffiliatePercentage = globalAffiliatePercentage
             self.globalAffiliateStatus = globalAffiliateStatus
@@ -88,6 +95,7 @@ extension Requests {
             self.sendWelcomeMessage = sendWelcomeMessage
             self.title = title
             self.visibility = visibility
+            self.weight = weight
             self.additionalProperties = additionalProperties
         }
 
@@ -99,6 +107,7 @@ extension Requests {
             self.customCtaUrl = try container.decodeNullableIfPresent(String.self, forKey: .customCtaUrl)
             self.customStatementDescriptor = try container.decodeNullableIfPresent(String.self, forKey: .customStatementDescriptor)
             self.description = try container.decodeNullableIfPresent(String.self, forKey: .description)
+            self.dimensions = try container.decodeNullableIfPresent(CreateProductsRequestDimensions.self, forKey: .dimensions)
             self.galleryImages = try container.decodeNullableIfPresent([CreateProductsRequestGalleryImagesItem].self, forKey: .galleryImages)
             self.globalAffiliatePercentage = try container.decodeNullableIfPresent(Double.self, forKey: .globalAffiliatePercentage)
             self.globalAffiliateStatus = try container.decodeIfPresent(CreateProductsRequestGlobalAffiliateStatus.self, forKey: .globalAffiliateStatus)
@@ -113,6 +122,7 @@ extension Requests {
             self.sendWelcomeMessage = try container.decodeNullableIfPresent(Bool.self, forKey: .sendWelcomeMessage)
             self.title = try container.decode(String.self, forKey: .title)
             self.visibility = try container.decodeIfPresent(String.self, forKey: .visibility)
+            self.weight = try container.decodeNullableIfPresent(CreateProductsRequestWeight.self, forKey: .weight)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
 
@@ -125,6 +135,7 @@ extension Requests {
             try container.encodeNullableIfPresent(self.customCtaUrl, forKey: .customCtaUrl)
             try container.encodeNullableIfPresent(self.customStatementDescriptor, forKey: .customStatementDescriptor)
             try container.encodeNullableIfPresent(self.description, forKey: .description)
+            try container.encodeNullableIfPresent(self.dimensions, forKey: .dimensions)
             try container.encodeNullableIfPresent(self.galleryImages, forKey: .galleryImages)
             try container.encodeNullableIfPresent(self.globalAffiliatePercentage, forKey: .globalAffiliatePercentage)
             try container.encodeIfPresent(self.globalAffiliateStatus, forKey: .globalAffiliateStatus)
@@ -139,6 +150,7 @@ extension Requests {
             try container.encodeNullableIfPresent(self.sendWelcomeMessage, forKey: .sendWelcomeMessage)
             try container.encode(self.title, forKey: .title)
             try container.encodeIfPresent(self.visibility, forKey: .visibility)
+            try container.encodeNullableIfPresent(self.weight, forKey: .weight)
         }
 
         /// Keys for encoding/decoding struct properties.
@@ -149,6 +161,7 @@ extension Requests {
             case customCtaUrl = "custom_cta_url"
             case customStatementDescriptor = "custom_statement_descriptor"
             case description
+            case dimensions
             case galleryImages = "gallery_images"
             case globalAffiliatePercentage = "global_affiliate_percentage"
             case globalAffiliateStatus = "global_affiliate_status"
@@ -163,6 +176,7 @@ extension Requests {
             case sendWelcomeMessage = "send_welcome_message"
             case title
             case visibility
+            case weight
         }
     }
 }
