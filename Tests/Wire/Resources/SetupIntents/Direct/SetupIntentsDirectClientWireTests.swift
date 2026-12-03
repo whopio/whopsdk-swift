@@ -28,6 +28,7 @@ import WhopSDK
                       "exp_month": 10,
                       "exp_year": 2031,
                       "issuer_identification_number": "41111111",
+                      "issuing_country": "US",
                       "last4": "4242",
                       "network_transaction_id": "016153570198200"
                     },
@@ -122,6 +123,7 @@ import WhopSDK
                     expMonth: Nullable<Double>.value(10),
                     expYear: Nullable<Double>.value(2031),
                     issuerIdentificationNumber: Nullable<String>.value("41111111"),
+                    issuingCountry: Nullable<String>.value("US"),
                     last4: Nullable<String>.value("4242"),
                     networkTransactionId: Nullable<String>.value("016153570198200")
                 )),
@@ -235,6 +237,7 @@ import WhopSDK
                       "exp_month": 1.1,
                       "exp_year": 1.1,
                       "issuer_identification_number": "issuer_identification_number",
+                      "issuing_country": "issuing_country",
                       "last4": "last4",
                       "network_transaction_id": "network_transaction_id"
                     },
@@ -336,6 +339,7 @@ import WhopSDK
                     expMonth: Nullable<Double>.value(1.1),
                     expYear: Nullable<Double>.value(1.1),
                     issuerIdentificationNumber: Nullable<String>.value("issuer_identification_number"),
+                    issuingCountry: Nullable<String>.value("issuing_country"),
                     last4: Nullable<String>.value("last4"),
                     networkTransactionId: Nullable<String>.value("network_transaction_id")
                 )),

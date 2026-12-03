@@ -17,7 +17,7 @@ public struct SetupIntent: Codable, Hashable, Sendable {
     public let memberId: Nullable<String>
     /// Your own key-value data attached when the setup intent was created.
     public let metadata: Nullable<[String: JSONValue]>
-    /// The method behind this setup shaped for display: a buyer-facing name, the standard icon set, and the card's brand, last four, issuer identification number, expiry, and network transaction id when it was a card. Null until a method was collected.
+    /// The method behind this setup, shaped for display with a buyer-facing name and the standard icon set. A card also carries its brand, last four, issuer identification number, issuing country, expiry, and network transaction id. Null until a method was collected.
     public let paymentInstrument: Nullable<PaymentInstrument>
     /// The saved payment method, prefixed `payt_`, ready to charge with Create Payment. Null until the setup has `succeeded`.
     public let paymentMethodId: Nullable<String>
