@@ -32,7 +32,7 @@ public final class ExperimentsClient: Sendable {
     /// - Parameter after: Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     /// - Parameter last: Number of results to return from the end of the range.
     /// - Parameter before: Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
-    /// - Parameter order: The field to sort experiments by. `lift` puts the experiment whose primary measure moved the most first. With `account_id=global` it is the only order allowed.
+    /// - Parameter order: The field to sort experiments by. `lift` puts the experiment whose primary measure moved the most first. With `account_id=global` only `lift` and `created_at` are allowed.
     /// - Parameter direction: Sort direction.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
     public func list(accountId: String? = nil, relatedResource: ExperimentResourceReference? = nil, status: ListExperimentsRequestStatus? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, order: ListExperimentsRequestOrder? = nil, direction: ListExperimentsRequestDirection? = nil, requestOptions: RequestOptions? = nil) async throws -> ListExperimentsResponse {
