@@ -207,6 +207,7 @@ import WhopSDK
                             "value": "❤️"
                           }
                         ],
+                        "reply_count": 0,
                         "replying_to_message_id": null,
                         "replying_to_user_id": null,
                         "updated_at": "2026-01-01T12:00:00.000Z",
@@ -505,6 +506,7 @@ import WhopSDK
                                 value: Nullable<String>.value("❤️")
                             )
                         ],
+                        replyCount: 0,
                         replyingToMessageId: .null,
                         replyingToUserId: .null,
                         updatedAt: "2026-01-01T12:00:00.000Z",
@@ -933,6 +935,7 @@ import WhopSDK
                             "value": "value"
                           }
                         ],
+                        "reply_count": 1,
                         "replying_to_message": {
                           "attachments": [],
                           "author": null,
@@ -959,6 +962,7 @@ import WhopSDK
                           "plain_content": "plain_content",
                           "poll": null,
                           "reaction_counts": [],
+                          "reply_count": 1,
                           "replying_to_message": null,
                           "replying_to_message_id": "replying_to_message_id",
                           "replying_to_user_id": "replying_to_user_id",
@@ -1405,6 +1409,7 @@ import WhopSDK
                             "value": "value"
                           }
                         ],
+                        "reply_count": 1,
                         "replying_to_message": {
                           "attachments": [],
                           "author": null,
@@ -1431,6 +1436,7 @@ import WhopSDK
                           "plain_content": "plain_content",
                           "poll": null,
                           "reaction_counts": [],
+                          "reply_count": 1,
                           "replying_to_message": null,
                           "replying_to_message_id": "replying_to_message_id",
                           "replying_to_user_id": "replying_to_user_id",
@@ -1903,6 +1909,7 @@ import WhopSDK
                                 value: Nullable<String>.value("value")
                             )
                         ],
+                        replyCount: 1,
                         replyingToMessage: Optional(Nullable<ChatMessage>.value(ChatMessage(
                             attachments: [],
                             author: .null,
@@ -1929,6 +1936,7 @@ import WhopSDK
                             plainContent: Nullable<String>.value("plain_content"),
                             poll: .null,
                             reactionCounts: [],
+                            replyCount: 1,
                             replyingToMessage: Optional(.null),
                             replyingToMessageId: Nullable<String>.value("replying_to_message_id"),
                             replyingToUserId: Nullable<String>.value("replying_to_user_id"),
@@ -2381,6 +2389,7 @@ import WhopSDK
                                 value: Nullable<String>.value("value")
                             )
                         ],
+                        replyCount: 1,
                         replyingToMessage: Optional(Nullable<ChatMessage>.value(ChatMessage(
                             attachments: [],
                             author: .null,
@@ -2407,6 +2416,7 @@ import WhopSDK
                             plainContent: Nullable<String>.value("plain_content"),
                             poll: .null,
                             reactionCounts: [],
+                            replyCount: 1,
                             replyingToMessage: Optional(.null),
                             replyingToMessageId: Nullable<String>.value("replying_to_message_id"),
                             replyingToUserId: Nullable<String>.value("replying_to_user_id"),

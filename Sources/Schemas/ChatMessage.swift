@@ -31,6 +31,8 @@ public struct ChatMessage: Codable, Hashable, Sendable {
     public let plainContent: Nullable<String>
     public let poll: Nullable<ChatMessagePoll>
     public let reactionCounts: [MessageReactionCount]
+    /// Number of direct replies in the same channel, excluding deleted replies. Zero for a deleted message.
+    public let replyCount: Int
     /// The replied-to message. Omitted unless `include_replying_to_message=true`. Includes all message fields except `replying_to_message`. `null` when this message is deleted or no same-channel target exists.
     public let replyingToMessage: Nullable<ChatMessage>?
     public let replyingToMessageId: Nullable<String>
@@ -66,6 +68,7 @@ public struct ChatMessage: Codable, Hashable, Sendable {
         plainContent: Nullable<String>,
         poll: Nullable<ChatMessagePoll>,
         reactionCounts: [MessageReactionCount],
+        replyCount: Int,
         replyingToMessage: Nullable<ChatMessage>? = nil,
         replyingToMessageId: Nullable<String>,
         replyingToUserId: Nullable<String>,
@@ -95,6 +98,7 @@ public struct ChatMessage: Codable, Hashable, Sendable {
         self.plainContent = plainContent
         self.poll = poll
         self.reactionCounts = reactionCounts
+        self.replyCount = replyCount
         self.replyingToMessage = replyingToMessage
         self.replyingToMessageId = replyingToMessageId
         self.replyingToUserId = replyingToUserId
@@ -127,6 +131,7 @@ public struct ChatMessage: Codable, Hashable, Sendable {
         self.plainContent = try container.decode(Nullable<String>.self, forKey: .plainContent)
         self.poll = try container.decode(Nullable<ChatMessagePoll>.self, forKey: .poll)
         self.reactionCounts = try container.decode([MessageReactionCount].self, forKey: .reactionCounts)
+        self.replyCount = try container.decode(Int.self, forKey: .replyCount)
         self.replyingToMessage = try container.decodeNullableIfPresent(ChatMessage.self, forKey: .replyingToMessage)
         self.replyingToMessageId = try container.decode(Nullable<String>.self, forKey: .replyingToMessageId)
         self.replyingToUserId = try container.decode(Nullable<String>.self, forKey: .replyingToUserId)
@@ -160,6 +165,7 @@ public struct ChatMessage: Codable, Hashable, Sendable {
         try container.encode(self.plainContent, forKey: .plainContent)
         try container.encode(self.poll, forKey: .poll)
         try container.encode(self.reactionCounts, forKey: .reactionCounts)
+        try container.encode(self.replyCount, forKey: .replyCount)
         try container.encodeNullableIfPresent(self.replyingToMessage, forKey: .replyingToMessage)
         try container.encode(self.replyingToMessageId, forKey: .replyingToMessageId)
         try container.encode(self.replyingToUserId, forKey: .replyingToUserId)
@@ -191,6 +197,7 @@ public struct ChatMessage: Codable, Hashable, Sendable {
         case plainContent = "plain_content"
         case poll
         case reactionCounts = "reaction_counts"
+        case replyCount = "reply_count"
         case replyingToMessage = "replying_to_message"
         case replyingToMessageId = "replying_to_message_id"
         case replyingToUserId = "replying_to_user_id"
