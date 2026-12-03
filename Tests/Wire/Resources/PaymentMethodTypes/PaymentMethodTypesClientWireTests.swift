@@ -85,6 +85,88 @@ import WhopSDK
         try #require(response == expectedResponse)
     }
 
+    @Test func requestCardPresentOnboarding1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "object": "card_present_onboarding",
+                  "status": "unsupported",
+                  "supported_countries": [
+                    "GB"
+                  ],
+                  "platform": "android"
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = CardPresentOnboarding.android(
+            .init(
+                object: CardPresentOnboardingAndroidObject.cardPresentOnboarding,
+                status: CardPresentOnboardingAndroidStatus.unsupported,
+                supportedCountries: [
+                    "GB"
+                ],
+                additionalProperties: [
+                    "platform": JSONValue.string("android")
+                ]
+            )
+        )
+        let response = try await client.paymentMethodTypes.requestCardPresentOnboarding(
+            request: .init(platform: .ios),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func requestCardPresentOnboarding2() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "platform": "android",
+                  "object": "card_present_onboarding",
+                  "status": "unsupported",
+                  "supported_countries": [
+                    "supported_countries",
+                    "supported_countries"
+                  ]
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = CardPresentOnboarding.android(
+            .init(
+                object: CardPresentOnboardingAndroidObject.cardPresentOnboarding,
+                status: CardPresentOnboardingAndroidStatus.unsupported,
+                supportedCountries: [
+                    "supported_countries",
+                    "supported_countries"
+                ],
+                additionalProperties: [
+                    "platform": JSONValue.string("android")
+                ]
+            )
+        )
+        let response = try await client.paymentMethodTypes.requestCardPresentOnboarding(
+            request: .init(platform: .ios),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
     @Test func createCardPresentSession1() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(

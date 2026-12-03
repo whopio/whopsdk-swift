@@ -157,6 +157,7 @@ Sources/Requests/Requests+ReplayWebhooksRequest.swift
 Sources/Requests/Requests+ReplyResolutionCenterCasesRequest.swift
 Sources/Requests/Requests+ReportIssuesAdsRequest.swift
 Sources/Requests/Requests+ReportStatsAdsRequest.swift
+Sources/Requests/Requests+RequestCardPresentOnboardingPaymentMethodTypesRequest.swift
 Sources/Requests/Requests+RequestInfoResolutionCenterCasesRequest.swift
 Sources/Requests/Requests+ResendInviteBusinessesRequest.swift
 Sources/Requests/Requests+ResolveChannelsRequest.swift
@@ -3266,6 +3267,7 @@ Sources/Schemas/ReportIssuesAdsRequestIssuesItemReason.swift
 Sources/Schemas/ReportIssuesAdsResponse.swift
 Sources/Schemas/ReportStatsAdsRequestImpressions.swift
 Sources/Schemas/ReportStatsAdsRequestSpend.swift
+Sources/Schemas/RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform.swift
 Sources/Schemas/RequestInfoResolutionCenterCasesRequestAttachmentsItem.swift
 Sources/Schemas/ResendInviteBusinessesResponse.swift
 Sources/Schemas/ResendInviteBusinessesResponseAccount.swift

@@ -41,6 +41,35 @@ public final class PaymentMethodTypesClient: Sendable {
         )
     }
 
+    /// Requests in-person payments with Tap to Pay for the account, and returns the onboarding state. Whop checks the payment account that the account collects on before it records the request. When the account is eligible, the request enables Tap to Pay, so the returned state moves past `needs_onboarding`. A repeated request returns the current state. Requires the `payout:account:update` scope, because the request changes how the account takes money. A retry with the same `Idempotency-Key` returns the first response, including a refusal. After you fix the cause of a refusal, send the request again with a new key.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import WhopSDK
+    ///
+    /// private func main() async throws {
+    ///     let client = Whop(
+    ///         baseURL: "https://api.whop.com/api/v1",
+    ///         token: "<token>"
+    ///     )
+    ///
+    ///     _ = try await client.paymentMethodTypes.requestCardPresentOnboarding(request: .init(platform: .ios))
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func requestCardPresentOnboarding(request: Requests.RequestCardPresentOnboardingPaymentMethodTypesRequest, requestOptions: RequestOptions? = nil) async throws -> CardPresentOnboarding {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/payment_method_types/card_present/onboarding",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: CardPresentOnboarding.self
+        )
+    }
+
     /// Creates the short-lived credentials a device needs to collect in-person payments for the account. The credentials let a device collect payments for the account, so the caller must hold `payment:charge` on it. Create a new session for each reader connection.
     ///
     /// ```swift
