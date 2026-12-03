@@ -4,6 +4,187 @@ import Testing
 
 @Suite(.serialized)
 struct LiveReadParityTests {
+    @Test("stats.reports.build: watchBuild and waitForBuild take build's parameters, then their options")
+    func statsReportsBuildSignatures() {
+        let resource = Whop(baseURL: "https://live-parity.invalid", token: "parity-token").stats.reports
+        let read: (String, BuildReportsRequestMode?, String?, String?, String?, String?, String?, String?, BuildReportsRequestCompareTo?, String?, String?, BuildReportsRequestAggregation?, String?, String?, BuildReportsRequestDirection?, Int?, String?, RequestOptions?) async throws -> BuildReportsResponse = resource.build(metrics:mode:accountId:accountIds:userId:period:from:to:compareTo:breakdownBy:window:aggregation:interval:order:direction:first:after:requestOptions:)
+        let watch: (String, BuildReportsRequestMode?, String?, String?, String?, String?, String?, String?, BuildReportsRequestCompareTo?, String?, String?, BuildReportsRequestAggregation?, String?, String?, BuildReportsRequestDirection?, Int?, String?, RequestOptions?, TimeInterval, LiveRead.OnDisconnect?) -> AsyncThrowingStream<BuildReportsResponse, any Error> =
+            resource.watchBuild(metrics:mode:accountId:accountIds:userId:period:from:to:compareTo:breakdownBy:window:aggregation:interval:order:direction:first:after:requestOptions:maxBackoff:onDisconnect:)
+        let waitFor: (
+            String, BuildReportsRequestMode?, String?, String?, String?, String?, String?, String?, BuildReportsRequestCompareTo?, String?, String?, BuildReportsRequestAggregation?, String?, String?, BuildReportsRequestDirection?, Int?, String?, RequestOptions?,
+            @escaping @Sendable (BuildReportsResponse) -> Bool,
+            (@Sendable (BuildReportsResponse) -> Bool)?,
+            TimeInterval?,
+            TimeInterval,
+            LiveRead.OnDisconnect?
+        ) async throws -> BuildReportsResponse = resource.waitForBuild(metrics:mode:accountId:accountIds:userId:period:from:to:compareTo:breakdownBy:window:aggregation:interval:order:direction:first:after:requestOptions:until:failWhen:timeout:maxBackoff:onDisconnect:)
+        let calls = { () async throws in
+            _ = try await resource.build(metrics: "metrics 1/2")
+            _ = resource.watchBuild(metrics: "metrics 1/2")
+            _ = try await resource.waitForBuild(metrics: "metrics 1/2", until: { _ in true })
+        }
+        _ = (read, watch, waitFor, calls)
+    }
+
+    @Test("stats.reports.build: watchBuild and waitForBuild send the request build sends, asking for the event stream")
+    func statsReportsBuildRequests() async throws {
+        let recorder = LiveParityRecorder()
+        let resource = Whop(baseURL: recorder.baseURL, token: "parity-token", urlSession: recorder.session).stats.reports
+
+        await #expect(throws: WhopSDKError.self) {
+            _ = try await resource.build(
+                metrics: "metrics 1/2",
+                mode: BuildReportsRequestMode(rawValue: "global")!,
+                accountId: "account_id 1/2",
+                accountIds: "account_ids 1/2",
+                userId: "user_id 1/2",
+                period: "period 1/2",
+                from: "from 1/2",
+                to: "to 1/2",
+                compareTo: BuildReportsRequestCompareTo(rawValue: "previous_period")!,
+                breakdownBy: "breakdown_by 1/2",
+                window: "window 1/2",
+                aggregation: BuildReportsRequestAggregation(rawValue: "sum")!,
+                interval: "interval 1/2",
+                order: "order 1/2",
+                direction: BuildReportsRequestDirection(rawValue: "desc")!,
+                first: 7,
+                after: "after 1/2",
+                requestOptions: LiveParityRecorder.requestOptions
+            )
+        }
+        await #expect(throws: WhopSDKError.self) {
+            for try await _ in resource.watchBuild(
+                metrics: "metrics 1/2",
+                mode: BuildReportsRequestMode(rawValue: "global")!,
+                accountId: "account_id 1/2",
+                accountIds: "account_ids 1/2",
+                userId: "user_id 1/2",
+                period: "period 1/2",
+                from: "from 1/2",
+                to: "to 1/2",
+                compareTo: BuildReportsRequestCompareTo(rawValue: "previous_period")!,
+                breakdownBy: "breakdown_by 1/2",
+                window: "window 1/2",
+                aggregation: BuildReportsRequestAggregation(rawValue: "sum")!,
+                interval: "interval 1/2",
+                order: "order 1/2",
+                direction: BuildReportsRequestDirection(rawValue: "desc")!,
+                first: 7,
+                after: "after 1/2",
+                requestOptions: LiveParityRecorder.requestOptions
+            ) {}
+        }
+        await #expect(throws: WhopSDKError.self) {
+            _ = try await resource.waitForBuild(
+                metrics: "metrics 1/2",
+                mode: BuildReportsRequestMode(rawValue: "global")!,
+                accountId: "account_id 1/2",
+                accountIds: "account_ids 1/2",
+                userId: "user_id 1/2",
+                period: "period 1/2",
+                from: "from 1/2",
+                to: "to 1/2",
+                compareTo: BuildReportsRequestCompareTo(rawValue: "previous_period")!,
+                breakdownBy: "breakdown_by 1/2",
+                window: "window 1/2",
+                aggregation: BuildReportsRequestAggregation(rawValue: "sum")!,
+                interval: "interval 1/2",
+                order: "order 1/2",
+                direction: BuildReportsRequestDirection(rawValue: "desc")!,
+                first: 7,
+                after: "after 1/2",
+                requestOptions: LiveParityRecorder.requestOptions,
+                until: { _ in true }
+            )
+        }
+
+        try recorder.expectStreamedTheRead(times: 2)
+    }
+
+    @Test("stats.timeSeries.build: watchBuild and waitForBuild take build's parameters, then their options")
+    func statsTimeSeriesBuildSignatures() {
+        let resource = Whop(baseURL: "https://live-parity.invalid", token: "parity-token").stats.timeSeries
+        let read: (String, BuildTimeSeriesRequestMode?, String?, String?, String?, String?, String?, String?, BuildTimeSeriesRequestCompareTo?, String?, String?, BuildTimeSeriesRequestInterval, RequestOptions?) async throws -> BuildTimeSeriesResponse = resource.build(metrics:mode:accountId:accountIds:userId:period:from:to:compareTo:breakdownBy:window:interval:requestOptions:)
+        let watch: (String, BuildTimeSeriesRequestMode?, String?, String?, String?, String?, String?, String?, BuildTimeSeriesRequestCompareTo?, String?, String?, BuildTimeSeriesRequestInterval, RequestOptions?, TimeInterval, LiveRead.OnDisconnect?) -> AsyncThrowingStream<BuildTimeSeriesResponse, any Error> =
+            resource.watchBuild(metrics:mode:accountId:accountIds:userId:period:from:to:compareTo:breakdownBy:window:interval:requestOptions:maxBackoff:onDisconnect:)
+        let waitFor: (
+            String, BuildTimeSeriesRequestMode?, String?, String?, String?, String?, String?, String?, BuildTimeSeriesRequestCompareTo?, String?, String?, BuildTimeSeriesRequestInterval, RequestOptions?,
+            @escaping @Sendable (BuildTimeSeriesResponse) -> Bool,
+            (@Sendable (BuildTimeSeriesResponse) -> Bool)?,
+            TimeInterval?,
+            TimeInterval,
+            LiveRead.OnDisconnect?
+        ) async throws -> BuildTimeSeriesResponse = resource.waitForBuild(metrics:mode:accountId:accountIds:userId:period:from:to:compareTo:breakdownBy:window:interval:requestOptions:until:failWhen:timeout:maxBackoff:onDisconnect:)
+        let calls = { () async throws in
+            _ = try await resource.build(metrics: "metrics 1/2", interval: BuildTimeSeriesRequestInterval(rawValue: "hour")!)
+            _ = resource.watchBuild(metrics: "metrics 1/2", interval: BuildTimeSeriesRequestInterval(rawValue: "hour")!)
+            _ = try await resource.waitForBuild(metrics: "metrics 1/2", interval: BuildTimeSeriesRequestInterval(rawValue: "hour")!, until: { _ in true })
+        }
+        _ = (read, watch, waitFor, calls)
+    }
+
+    @Test("stats.timeSeries.build: watchBuild and waitForBuild send the request build sends, asking for the event stream")
+    func statsTimeSeriesBuildRequests() async throws {
+        let recorder = LiveParityRecorder()
+        let resource = Whop(baseURL: recorder.baseURL, token: "parity-token", urlSession: recorder.session).stats.timeSeries
+
+        await #expect(throws: WhopSDKError.self) {
+            _ = try await resource.build(
+                metrics: "metrics 1/2",
+                mode: BuildTimeSeriesRequestMode(rawValue: "global")!,
+                accountId: "account_id 1/2",
+                accountIds: "account_ids 1/2",
+                userId: "user_id 1/2",
+                period: "period 1/2",
+                from: "from 1/2",
+                to: "to 1/2",
+                compareTo: BuildTimeSeriesRequestCompareTo(rawValue: "previous_period")!,
+                breakdownBy: "breakdown_by 1/2",
+                window: "window 1/2",
+                interval: BuildTimeSeriesRequestInterval(rawValue: "hour")!,
+                requestOptions: LiveParityRecorder.requestOptions
+            )
+        }
+        await #expect(throws: WhopSDKError.self) {
+            for try await _ in resource.watchBuild(
+                metrics: "metrics 1/2",
+                mode: BuildTimeSeriesRequestMode(rawValue: "global")!,
+                accountId: "account_id 1/2",
+                accountIds: "account_ids 1/2",
+                userId: "user_id 1/2",
+                period: "period 1/2",
+                from: "from 1/2",
+                to: "to 1/2",
+                compareTo: BuildTimeSeriesRequestCompareTo(rawValue: "previous_period")!,
+                breakdownBy: "breakdown_by 1/2",
+                window: "window 1/2",
+                interval: BuildTimeSeriesRequestInterval(rawValue: "hour")!,
+                requestOptions: LiveParityRecorder.requestOptions
+            ) {}
+        }
+        await #expect(throws: WhopSDKError.self) {
+            _ = try await resource.waitForBuild(
+                metrics: "metrics 1/2",
+                mode: BuildTimeSeriesRequestMode(rawValue: "global")!,
+                accountId: "account_id 1/2",
+                accountIds: "account_ids 1/2",
+                userId: "user_id 1/2",
+                period: "period 1/2",
+                from: "from 1/2",
+                to: "to 1/2",
+                compareTo: BuildTimeSeriesRequestCompareTo(rawValue: "previous_period")!,
+                breakdownBy: "breakdown_by 1/2",
+                window: "window 1/2",
+                interval: BuildTimeSeriesRequestInterval(rawValue: "hour")!,
+                requestOptions: LiveParityRecorder.requestOptions,
+                until: { _ in true }
+            )
+        }
+
+        try recorder.expectStreamedTheRead(times: 2)
+    }
+
     @Test("stats.timeSeries.retrieve: watch and waitFor take retrieve's parameters, then their options")
     func statsTimeSeriesRetrieveSignatures() {
         let resource = Whop(baseURL: "https://live-parity.invalid", token: "parity-token").stats.timeSeries

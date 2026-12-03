@@ -1,7 +1,7 @@
 import Foundation
 
 public struct ListStatsResponse: Codable, Hashable, Sendable {
-    /// The available metrics.
+    /// The metrics, sorted by key.
     public let data: [ListStatsResponseDataItem]
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]

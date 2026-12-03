@@ -35,6 +35,7 @@ public final class ChannelsClient: Sendable {
     /// - Parameter kind: Channel kinds to return. Combine `private` and `support`, or pass `community` alone. `private` includes one-to-one and group direct messages.
     /// - Parameter supportRole: Which support channels to return. `customer` returns support chats you opened, including when `account_id` is set. `staff` returns the support inbox of the account in `account_id`, and requires permission to read that account's support chats. Applies only to `support` channels.
     /// - Parameter accountId: Filter channels by their owning account, prefixed `biz_`. Applies to private, community and support channels.
+    /// - Parameter externalId: Return only the channel with this `external_id`. Requires `account_id`.
     /// - Parameter query: Return only channels whose name contains this text. Private and support channels also match a member's username or name. `%` and `_` match literally.
     /// - Parameter status: Return only support channels with this resolution. Requires `kind` to be `support` alone.
     /// - Parameter awaitingReply: `true` returns unresolved support channels whose last message came from the customer; `false` returns the other support channels. Other channel kinds are returned either way.
@@ -51,7 +52,7 @@ public final class ChannelsClient: Sendable {
     /// - Parameter createdBefore: Return only channels created before this ISO 8601 timestamp.
     /// - Parameter createdAfter: Return only channels created after this ISO 8601 timestamp.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func list(first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, includeTotalCount: Bool? = nil, kind: [ListChannelsRequestKindItem]? = nil, supportRole: ListChannelsRequestSupportRole? = nil, accountId: String? = nil, query: String? = nil, status: ListChannelsRequestStatus? = nil, awaitingReply: Bool? = nil, unread: Bool? = nil, pinned: Bool? = nil, viewed: Bool? = nil, requested: Bool? = nil, order: ListChannelsRequestOrder? = nil, includeMembers: Nullable<ListChannelsRequestIncludeMembers>? = nil, includeLastMessage: Bool? = nil, direction: ListChannelsRequestDirection? = nil, includeDeleted: Bool? = nil, updatedAfter: String? = nil, createdBefore: String? = nil, createdAfter: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListChannelsResponse {
+    public func list(first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, includeTotalCount: Bool? = nil, kind: [ListChannelsRequestKindItem]? = nil, supportRole: ListChannelsRequestSupportRole? = nil, accountId: String? = nil, externalId: String? = nil, query: String? = nil, status: ListChannelsRequestStatus? = nil, awaitingReply: Bool? = nil, unread: Bool? = nil, pinned: Bool? = nil, viewed: Bool? = nil, requested: Bool? = nil, order: ListChannelsRequestOrder? = nil, includeMembers: Nullable<ListChannelsRequestIncludeMembers>? = nil, includeLastMessage: Bool? = nil, direction: ListChannelsRequestDirection? = nil, includeDeleted: Bool? = nil, updatedAfter: String? = nil, createdBefore: String? = nil, createdAfter: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListChannelsResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/channels",
@@ -64,6 +65,7 @@ public final class ChannelsClient: Sendable {
                 "kind": kind.map { .unknown($0) }, 
                 "support_role": supportRole.map { .string($0.rawValue) }, 
                 "account_id": accountId.map { .string($0) }, 
+                "external_id": externalId.map { .string($0) }, 
                 "query": query.map { .string($0) }, 
                 "status": status.map { .string($0.rawValue) }, 
                 "awaiting_reply": awaitingReply.map { .bool($0) }, 

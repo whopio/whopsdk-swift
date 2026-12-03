@@ -11,22 +11,27 @@ import WhopSDK
                 {
                   "data": [
                     {
-                      "breakdowns": [
-                        "result_type"
+                      "aggregations": [
+                        "sum"
                       ],
-                      "description": "The average wait from a runner claiming and keeping an ad campaign to its first result of the kind it is set to get, by the day it was claimed. Campaigns set to get no result are left out. breakdown_by=result_type splits it by that kind. Campaigns with no result yet are left out, so a recent day's average can still rise. The total is the average over every campaign in the range.",
-                      "key": "ad_xxxxxxxxxxxxxx_average_result_seconds",
+                      "cumulative_windows": [
+                        "cumulative_windows"
+                      ],
+                      "description": "Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named.",
+                      "intervals": [
+                        "week"
+                      ],
+                      "key": "network_volume_usd",
                       "modes": [
                         "global"
                       ],
-                      "name": "Average seconds to an ad campaign getting a first result",
                       "properties": [
-                        "runner_ids"
+                        {
+                          "description": "Business type of the account, such as `education`.",
+                          "key": "business_type"
+                        }
                       ],
-                      "unit": "count",
-                      "windows": [
-                        "7d"
-                      ]
+                      "unit": "count"
                     }
                   ]
                 }
@@ -41,22 +46,27 @@ import WhopSDK
         let expectedResponse = ListStatsResponse(
             data: [
                 ListStatsResponseDataItem(
-                    breakdowns: Optional([
-                        "result_type"
-                    ]),
-                    description: "The average wait from a runner claiming and keeping an ad campaign to its first result of the kind it is set to get, by the day it was claimed. Campaigns set to get no result are left out. breakdown_by=result_type splits it by that kind. Campaigns with no result yet are left out, so a recent day's average can still rise. The total is the average over every campaign in the range.",
-                    key: "ad_xxxxxxxxxxxxxx_average_result_seconds",
-                    modes: Optional([
-                        "global"
-                    ]),
-                    name: "Average seconds to an ad campaign getting a first result",
-                    properties: [
-                        "runner_ids"
+                    aggregations: [
+                        ListStatsResponseDataItemAggregationsItem.sum
                     ],
-                    unit: ListStatsResponseDataItemUnit.count,
-                    windows: Optional([
-                        "7d"
-                    ])
+                    cumulativeWindows: [
+                        "cumulative_windows"
+                    ],
+                    description: Nullable<String>.value("Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named."),
+                    intervals: [
+                        "week"
+                    ],
+                    key: "network_volume_usd",
+                    modes: [
+                        "global"
+                    ],
+                    properties: [
+                        ListStatsResponseDataItemPropertiesItem(
+                            description: Nullable<String>.value("Business type of the account, such as `education`."),
+                            key: "business_type"
+                        )
+                    ],
+                    unit: ListStatsResponseDataItemUnit.count
                 )
             ]
         )
@@ -72,48 +82,66 @@ import WhopSDK
                 {
                   "data": [
                     {
-                      "breakdowns": [
-                        "breakdowns",
-                        "breakdowns"
+                      "aggregations": [
+                        "sum",
+                        "sum"
+                      ],
+                      "cumulative_windows": [
+                        "cumulative_windows",
+                        "cumulative_windows"
                       ],
                       "description": "description",
+                      "intervals": [
+                        "intervals",
+                        "intervals"
+                      ],
                       "key": "key",
                       "modes": [
                         "modes",
                         "modes"
                       ],
-                      "name": "name",
                       "properties": [
-                        "properties",
-                        "properties"
+                        {
+                          "description": "description",
+                          "key": "key"
+                        },
+                        {
+                          "description": "description",
+                          "key": "key"
+                        }
                       ],
-                      "unit": "count",
-                      "windows": [
-                        "windows",
-                        "windows"
-                      ]
+                      "unit": "count"
                     },
                     {
-                      "breakdowns": [
-                        "breakdowns",
-                        "breakdowns"
+                      "aggregations": [
+                        "sum",
+                        "sum"
+                      ],
+                      "cumulative_windows": [
+                        "cumulative_windows",
+                        "cumulative_windows"
                       ],
                       "description": "description",
+                      "intervals": [
+                        "intervals",
+                        "intervals"
+                      ],
                       "key": "key",
                       "modes": [
                         "modes",
                         "modes"
                       ],
-                      "name": "name",
                       "properties": [
-                        "properties",
-                        "properties"
+                        {
+                          "description": "description",
+                          "key": "key"
+                        },
+                        {
+                          "description": "description",
+                          "key": "key"
+                        }
                       ],
-                      "unit": "count",
-                      "windows": [
-                        "windows",
-                        "windows"
-                      ]
+                      "unit": "count"
                     }
                   ]
                 }
@@ -128,48 +156,66 @@ import WhopSDK
         let expectedResponse = ListStatsResponse(
             data: [
                 ListStatsResponseDataItem(
-                    breakdowns: Optional([
-                        "breakdowns",
-                        "breakdowns"
-                    ]),
-                    description: "description",
+                    aggregations: [
+                        ListStatsResponseDataItemAggregationsItem.sum,
+                        ListStatsResponseDataItemAggregationsItem.sum
+                    ],
+                    cumulativeWindows: [
+                        "cumulative_windows",
+                        "cumulative_windows"
+                    ],
+                    description: Nullable<String>.value("description"),
+                    intervals: [
+                        "intervals",
+                        "intervals"
+                    ],
                     key: "key",
-                    modes: Optional([
+                    modes: [
                         "modes",
                         "modes"
-                    ]),
-                    name: "name",
-                    properties: [
-                        "properties",
-                        "properties"
                     ],
-                    unit: ListStatsResponseDataItemUnit.count,
-                    windows: Optional([
-                        "windows",
-                        "windows"
-                    ])
+                    properties: [
+                        ListStatsResponseDataItemPropertiesItem(
+                            description: Nullable<String>.value("description"),
+                            key: "key"
+                        ),
+                        ListStatsResponseDataItemPropertiesItem(
+                            description: Nullable<String>.value("description"),
+                            key: "key"
+                        )
+                    ],
+                    unit: ListStatsResponseDataItemUnit.count
                 ),
                 ListStatsResponseDataItem(
-                    breakdowns: Optional([
-                        "breakdowns",
-                        "breakdowns"
-                    ]),
-                    description: "description",
+                    aggregations: [
+                        ListStatsResponseDataItemAggregationsItem.sum,
+                        ListStatsResponseDataItemAggregationsItem.sum
+                    ],
+                    cumulativeWindows: [
+                        "cumulative_windows",
+                        "cumulative_windows"
+                    ],
+                    description: Nullable<String>.value("description"),
+                    intervals: [
+                        "intervals",
+                        "intervals"
+                    ],
                     key: "key",
-                    modes: Optional([
+                    modes: [
                         "modes",
                         "modes"
-                    ]),
-                    name: "name",
-                    properties: [
-                        "properties",
-                        "properties"
                     ],
-                    unit: ListStatsResponseDataItemUnit.count,
-                    windows: Optional([
-                        "windows",
-                        "windows"
-                    ])
+                    properties: [
+                        ListStatsResponseDataItemPropertiesItem(
+                            description: Nullable<String>.value("description"),
+                            key: "key"
+                        ),
+                        ListStatsResponseDataItemPropertiesItem(
+                            description: Nullable<String>.value("description"),
+                            key: "key"
+                        )
+                    ],
+                    unit: ListStatsResponseDataItemUnit.count
                 )
             ]
         )

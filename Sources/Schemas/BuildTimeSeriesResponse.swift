@@ -1,13 +1,12 @@
 import Foundation
 
-public struct ListTimeSeriesResponse: Codable, Hashable, Sendable {
-    /// The available metrics.
-    public let data: [ListTimeSeriesResponseDataItem]
+public struct BuildTimeSeriesResponse: Codable, Hashable, Sendable {
+    public let data: StatsTimeSeries
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
     public init(
-        data: [ListTimeSeriesResponseDataItem],
+        data: StatsTimeSeries,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.data = data
@@ -16,7 +15,7 @@ public struct ListTimeSeriesResponse: Codable, Hashable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.decode([ListTimeSeriesResponseDataItem].self, forKey: .data)
+        self.data = try container.decode(StatsTimeSeries.self, forKey: .data)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 

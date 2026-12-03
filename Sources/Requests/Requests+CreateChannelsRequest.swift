@@ -6,6 +6,8 @@ extension Requests {
         public let accountId: String?
         /// Customer ID, prefixed `user_`. Support channels only; requires support management permission. Omit to open your own support conversation.
         public let customerUserId: String?
+        /// Your own identifier for the channel, for any channel kind. It must be unique among the account's live channels, and it requires an owning account. If a live channel on the account already has it, that channel is returned with status `200`. Another kind of channel with it returns `409`.
+        public let externalId: String?
         /// Channel icon as a file reference, for community channels and private channels with two or more participant IDs. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo. Used only when a channel is created.
         public let icon: CreateChannelsRequestIcon?
         /// Channel kind. `private` is a one-to-one or group conversation, `community` creates a Chat experience on the account, and `support` opens a conversation between the account and a customer.
@@ -26,6 +28,7 @@ extension Requests {
         public init(
             accountId: String? = nil,
             customerUserId: String? = nil,
+            externalId: String? = nil,
             icon: CreateChannelsRequestIcon? = nil,
             kind: CreateChannelsRequestKind,
             name: String? = nil,
@@ -37,6 +40,7 @@ extension Requests {
         ) {
             self.accountId = accountId
             self.customerUserId = customerUserId
+            self.externalId = externalId
             self.icon = icon
             self.kind = kind
             self.name = name
@@ -51,6 +55,7 @@ extension Requests {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.accountId = try container.decodeIfPresent(String.self, forKey: .accountId)
             self.customerUserId = try container.decodeIfPresent(String.self, forKey: .customerUserId)
+            self.externalId = try container.decodeIfPresent(String.self, forKey: .externalId)
             self.icon = try container.decodeIfPresent(CreateChannelsRequestIcon.self, forKey: .icon)
             self.kind = try container.decode(CreateChannelsRequestKind.self, forKey: .kind)
             self.name = try container.decodeIfPresent(String.self, forKey: .name)
@@ -66,6 +71,7 @@ extension Requests {
             try encoder.encodeAdditionalProperties(self.additionalProperties)
             try container.encodeIfPresent(self.accountId, forKey: .accountId)
             try container.encodeIfPresent(self.customerUserId, forKey: .customerUserId)
+            try container.encodeIfPresent(self.externalId, forKey: .externalId)
             try container.encodeIfPresent(self.icon, forKey: .icon)
             try container.encode(self.kind, forKey: .kind)
             try container.encodeIfPresent(self.name, forKey: .name)
@@ -79,6 +85,7 @@ extension Requests {
         enum CodingKeys: String, CodingKey, CaseIterable {
             case accountId = "account_id"
             case customerUserId = "customer_user_id"
+            case externalId = "external_id"
             case icon
             case kind
             case name

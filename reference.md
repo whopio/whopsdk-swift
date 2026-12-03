@@ -12213,7 +12213,7 @@ try await main()
 </details>
 
 ## Channels
-<details><summary><code>client.channels.<a href="/Sources/Resources/Channels/ChannelsClient.swift">list</a>(first: Int?, after: String?, last: Int?, before: String?, includeTotalCount: Bool?, kind: [ListChannelsRequestKindItem]?, supportRole: ListChannelsRequestSupportRole?, accountId: String?, query: String?, status: ListChannelsRequestStatus?, awaitingReply: Bool?, unread: Bool?, pinned: Bool?, viewed: Bool?, requested: Bool?, order: ListChannelsRequestOrder?, includeMembers: Nullable&lt;ListChannelsRequestIncludeMembers&gt;?, includeLastMessage: Bool?, direction: ListChannelsRequestDirection?, includeDeleted: Bool?, updatedAfter: String?, createdBefore: String?, createdAfter: String?, requestOptions: RequestOptions?) -> ListChannelsResponse</code></summary>
+<details><summary><code>client.channels.<a href="/Sources/Resources/Channels/ChannelsClient.swift">list</a>(first: Int?, after: String?, last: Int?, before: String?, includeTotalCount: Bool?, kind: [ListChannelsRequestKindItem]?, supportRole: ListChannelsRequestSupportRole?, accountId: String?, externalId: String?, query: String?, status: ListChannelsRequestStatus?, awaitingReply: Bool?, unread: Bool?, pinned: Bool?, viewed: Bool?, requested: Bool?, order: ListChannelsRequestOrder?, includeMembers: Nullable&lt;ListChannelsRequestIncludeMembers&gt;?, includeLastMessage: Bool?, direction: ListChannelsRequestDirection?, includeDeleted: Bool?, updatedAfter: String?, createdBefore: String?, createdAfter: String?, requestOptions: RequestOptions?) -> ListChannelsResponse</code></summary>
 <dl>
 <dd>
 
@@ -12326,6 +12326,14 @@ try await main()
 <dd>
 
 **accountId:** `String?` — Filter channels by their owning account, prefixed `biz_`. Applies to private, community and support channels.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**externalId:** `String?` — Return only the channel with this `external_id`. Requires `account_id`.
     
 </dd>
 </dl>
@@ -41796,7 +41804,7 @@ try await main()
 <dl>
 <dd>
 
-Deprecated. Lists every metric without saying which ones you can chart. List chartable metrics with `GET /stats/time_series`, and aggregates that are not bucketed over time with `GET /stats/reports`.
+Lists the metrics that `GET /stats/time_series` and `GET /stats/reports` read, with the unit, intervals, aggregations, properties and modes of each.
 </dd>
 </dl>
 </dd>
@@ -51545,7 +51553,7 @@ try await main()
 </details>
 
 ## Stats Reports
-<details><summary><code>client.stats.reports.<a href="/Sources/Resources/Stats/Reports/ReportsClient.swift">list</a>(requestOptions: RequestOptions?) -> ListReportsResponse</code></summary>
+<details><summary><code>client.stats.reports.<a href="/Sources/Resources/Stats/Reports/ReportsClient.swift">build</a>(metrics: String, mode: BuildReportsRequestMode?, accountId: String?, accountIds: String?, userId: String?, period: String?, from: String?, to: String?, compareTo: BuildReportsRequestCompareTo?, breakdownBy: String?, window: String?, aggregation: BuildReportsRequestAggregation?, interval: String?, order: String?, direction: BuildReportsRequestDirection?, first: Int?, after: String?, requestOptions: RequestOptions?) -> BuildReportsResponse</code></summary>
 <dl>
 <dd>
 
@@ -51557,7 +51565,7 @@ try await main()
 <dl>
 <dd>
 
-Lists every report: the aggregates that are not bucketed over time, with the breakdowns and columns each one accepts. Use it to discover what a report can return before you retrieve it. For a bucketed series, use `GET /stats/time_series`.
+Builds a report of the metrics you name, with one value for each metric over the period. With `breakdown_by`, each period has one row for each value of the property, ranked by `order`. To get a value for each interval, use `GET /stats/time_series`.
 </dd>
 </dl>
 </dd>
@@ -51581,7 +51589,7 @@ private func main() async throws {
         token: "<token>"
     )
 
-    _ = try await client.stats.reports.list()
+    _ = try await client.stats.reports.build(metrics: "metrics")
 }
 
 try await main()
@@ -51595,6 +51603,161 @@ try await main()
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**metrics:** `String` 
+
+Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+
+| Metric | Description |
+| --- | --- |
+| `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
+| `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mode:** `BuildReportsRequestMode?` — Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**accountId:** `String?` — Account to read, prefixed `biz_`. Defaults to the account of your credential.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**accountIds:** `String?` — Comma-separated accounts to read together, 1 to 50, each prefixed `biz_`. Use it in place of `account_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**userId:** `String?` — User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**period:** `String?` — Period to read, up to now. Use a number of days such as `30d`, or `mtd`, `qtd` or `ytd`. Defaults to `30d`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**from:** `String?` — Start of the period, as an ISO 8601 date or timestamp. Use it with `to` in place of `period`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**to:** `String?` — End of the period, as an ISO 8601 date or timestamp. The period stops before this time.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**compareTo:** `BuildReportsRequestCompareTo?` — Adds a second period. `previous_period` is the period of the same length before. `previous_year` is the same period one year before.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**breakdownBy:** `String?` 
+
+Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.
+
+| Property | Description |
+| --- | --- |
+| `account_country` | Country of the account. |
+| `business_type` | Business type of the account, such as `education`. |
+| `customer_country` | Country of the customer who paid. |
+| `industry_type` | Industry type of the account. Each industry type is in one business type. |
+| `member` | Member of the team of a partner organization, prefixed `mber_`. |
+| `product_category` | Category of the product that was sold. |
+| `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**window:** `String?` — Trailing span that each value includes, such as `30d`. Each metric must have the window.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**aggregation:** `BuildReportsRequestAggregation?` — How each metric becomes one value over the period. Defaults to the first aggregation of each metric.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**interval:** `String?` — Interval that `aggregation=average` divides by, such as `day`. Required with `average`. Not used with other aggregations.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**order:** `String?` — Metric that ranks the rows, by its value in the first period. Defaults to the first metric.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**direction:** `BuildReportsRequestDirection?` — Direction of the ranking. Defaults to `desc`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first:** `Int?` — Number of results to return from the start of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**after:** `String?` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -51976,7 +52139,7 @@ try await main()
 </details>
 
 ## Stats TimeSeries
-<details><summary><code>client.stats.timeSeries.<a href="/Sources/Resources/Stats/TimeSeries/TimeSeriesClient.swift">list</a>(requestOptions: RequestOptions?) -> ListTimeSeriesResponse</code></summary>
+<details><summary><code>client.stats.timeSeries.<a href="/Sources/Resources/Stats/TimeSeries/TimeSeriesClient.swift">build</a>(metrics: String, mode: BuildTimeSeriesRequestMode?, accountId: String?, accountIds: String?, userId: String?, period: String?, from: String?, to: String?, compareTo: BuildTimeSeriesRequestCompareTo?, breakdownBy: String?, window: String?, interval: BuildTimeSeriesRequestInterval, requestOptions: RequestOptions?) -> BuildTimeSeriesResponse</code></summary>
 <dl>
 <dd>
 
@@ -51988,7 +52151,7 @@ try await main()
 <dl>
 <dd>
 
-Lists the metrics you can chart over time, with the unit each reports and the properties you can filter or break it down by. Aggregates that are not bucketed over time are reports, listed at `GET /stats/reports`.
+Builds a time series of the metrics you name. Each period has one row for each interval. With `breakdown_by`, each period has one row for each interval and value of the property. To get one value for each metric over the period, use `GET /stats/reports`.
 </dd>
 </dl>
 </dd>
@@ -52012,7 +52175,10 @@ private func main() async throws {
         token: "<token>"
     )
 
-    _ = try await client.stats.timeSeries.list()
+    _ = try await client.stats.timeSeries.build(
+        metrics: "metrics",
+        interval: .hour
+    )
 }
 
 try await main()
@@ -52026,6 +52192,121 @@ try await main()
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**metrics:** `String` 
+
+Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+
+| Metric | Description |
+| --- | --- |
+| `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
+| `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mode:** `BuildTimeSeriesRequestMode?` — Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**accountId:** `String?` — Account to read, prefixed `biz_`. Defaults to the account of your credential.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**accountIds:** `String?` — Comma-separated accounts to read together, 1 to 50, each prefixed `biz_`. Use it in place of `account_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**userId:** `String?` — User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**period:** `String?` — Period to read, up to now. Use a number of days such as `30d`, or `mtd`, `qtd` or `ytd`. Defaults to `30d`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**from:** `String?` — Start of the period, as an ISO 8601 date or timestamp. Use it with `to` in place of `period`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**to:** `String?` — End of the period, as an ISO 8601 date or timestamp. The period stops before this time.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**compareTo:** `BuildTimeSeriesRequestCompareTo?` — Adds a second period. `previous_period` is the period of the same length before. `previous_year` is the same period one year before.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**breakdownBy:** `String?` 
+
+Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.
+
+| Property | Description |
+| --- | --- |
+| `account_country` | Country of the account. |
+| `business_type` | Business type of the account, such as `education`. |
+| `customer_country` | Country of the customer who paid. |
+| `industry_type` | Industry type of the account. Each industry type is in one business type. |
+| `member` | Member of the team of a partner organization, prefixed `mber_`. |
+| `product_category` | Category of the product that was sold. |
+| `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**window:** `String?` — Trailing span that each value includes, such as `30d`. Each metric must have the window.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**interval:** `BuildTimeSeriesRequestInterval` — Length of each row of the series. Each metric must have the interval.
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -52115,7 +52396,7 @@ try await main()
 <dl>
 <dd>
 
-**metric:** `String` — The metric to retrieve, for example net_revenue. Use GET /stats/time_series to see every metric key. The metric sets the unit and the properties you can filter or break down by.
+**metric:** `String` — The metric to retrieve, for example `net_revenue`. The Stats overview lists every metric key. The metric sets the unit and the properties you can filter or break down by.
     
 </dd>
 </dl>

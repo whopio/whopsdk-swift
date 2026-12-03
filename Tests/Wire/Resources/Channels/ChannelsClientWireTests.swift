@@ -20,6 +20,7 @@ import WhopSDK
                       "created_at": "2026-01-01T12:00:00.000Z",
                       "deleted_at": "deleted_at",
                       "experience_id": "exp_xxxxxxxxxxxxxx",
+                      "external_id": "external_id",
                       "icon": {
                         "blurhash": null,
                         "content_type": "application/pdf",
@@ -319,6 +320,7 @@ import WhopSDK
                     createdAt: "2026-01-01T12:00:00.000Z",
                     deletedAt: Nullable<String>.value("deleted_at"),
                     experienceId: Nullable<String>.value("exp_xxxxxxxxxxxxxx"),
+                    externalId: Nullable<String>.value("external_id"),
                     icon: Nullable<File>.value(File(
                         blurhash: .null,
                         contentType: Nullable<String>.value("application/pdf"),
@@ -624,6 +626,7 @@ import WhopSDK
                       "created_at": "created_at",
                       "deleted_at": "deleted_at",
                       "experience_id": "experience_id",
+                      "external_id": "external_id",
                       "icon": {
                         "blurhash": "blurhash",
                         "content_type": "content_type",
@@ -1098,6 +1101,7 @@ import WhopSDK
                       "created_at": "created_at",
                       "deleted_at": "deleted_at",
                       "experience_id": "experience_id",
+                      "external_id": "external_id",
                       "icon": {
                         "blurhash": "blurhash",
                         "content_type": "content_type",
@@ -1592,6 +1596,7 @@ import WhopSDK
                     createdAt: "created_at",
                     deletedAt: Nullable<String>.value("deleted_at"),
                     experienceId: Nullable<String>.value("experience_id"),
+                    externalId: Nullable<String>.value("external_id"),
                     icon: Nullable<File>.value(File(
                         blurhash: Nullable<String>.value("blurhash"),
                         contentType: Nullable<String>.value("content_type"),
@@ -2072,6 +2077,7 @@ import WhopSDK
                     createdAt: "created_at",
                     deletedAt: Nullable<String>.value("deleted_at"),
                     experienceId: Nullable<String>.value("experience_id"),
+                    externalId: Nullable<String>.value("external_id"),
                     icon: Nullable<File>.value(File(
                         blurhash: Nullable<String>.value("blurhash"),
                         contentType: Nullable<String>.value("content_type"),
@@ -2571,6 +2577,7 @@ import WhopSDK
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "deleted_at": "deleted_at",
                   "experience_id": "experience_id",
+                  "external_id": "external_id",
                   "icon": {
                     "blurhash": "blurhash",
                     "content_type": "application/pdf",
@@ -2670,6 +2677,7 @@ import WhopSDK
             createdAt: "2026-01-01T12:00:00.000Z",
             deletedAt: Nullable<String>.value("deleted_at"),
             experienceId: Nullable<String>.value("experience_id"),
+            externalId: Nullable<String>.value("external_id"),
             icon: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("blurhash"),
                 contentType: Nullable<String>.value("application/pdf"),
@@ -2773,6 +2781,7 @@ import WhopSDK
                   "created_at": "created_at",
                   "deleted_at": "deleted_at",
                   "experience_id": "experience_id",
+                  "external_id": "external_id",
                   "icon": {
                     "blurhash": "blurhash",
                     "content_type": "content_type",
@@ -2882,6 +2891,7 @@ import WhopSDK
             createdAt: "created_at",
             deletedAt: Nullable<String>.value("deleted_at"),
             experienceId: Nullable<String>.value("experience_id"),
+            externalId: Nullable<String>.value("external_id"),
             icon: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("blurhash"),
                 contentType: Nullable<String>.value("content_type"),
@@ -2997,6 +3007,7 @@ import WhopSDK
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "deleted_at": "deleted_at",
                   "experience_id": "experience_id",
+                  "external_id": "external_id",
                   "icon": {
                     "blurhash": "blurhash",
                     "content_type": "application/pdf",
@@ -3096,6 +3107,7 @@ import WhopSDK
             createdAt: "2026-01-01T12:00:00.000Z",
             deletedAt: Nullable<String>.value("deleted_at"),
             experienceId: Nullable<String>.value("experience_id"),
+            externalId: Nullable<String>.value("external_id"),
             icon: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("blurhash"),
                 contentType: Nullable<String>.value("application/pdf"),
@@ -3199,6 +3211,7 @@ import WhopSDK
                   "created_at": "created_at",
                   "deleted_at": "deleted_at",
                   "experience_id": "experience_id",
+                  "external_id": "external_id",
                   "icon": {
                     "blurhash": "blurhash",
                     "content_type": "content_type",
@@ -3308,6 +3321,7 @@ import WhopSDK
             createdAt: "created_at",
             deletedAt: Nullable<String>.value("deleted_at"),
             experienceId: Nullable<String>.value("experience_id"),
+            externalId: Nullable<String>.value("external_id"),
             icon: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("blurhash"),
                 contentType: Nullable<String>.value("content_type"),
@@ -3423,6 +3437,7 @@ import WhopSDK
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "deleted_at": "deleted_at",
                   "experience_id": "experience_id",
+                  "external_id": "external_id",
                   "icon": {
                     "blurhash": "blurhash",
                     "content_type": "application/pdf",
@@ -3522,6 +3537,7 @@ import WhopSDK
             createdAt: "2026-01-01T12:00:00.000Z",
             deletedAt: Nullable<String>.value("deleted_at"),
             experienceId: Nullable<String>.value("experience_id"),
+            externalId: Nullable<String>.value("external_id"),
             icon: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("blurhash"),
                 contentType: Nullable<String>.value("application/pdf"),
@@ -3626,6 +3642,7 @@ import WhopSDK
                   "created_at": "created_at",
                   "deleted_at": "deleted_at",
                   "experience_id": "experience_id",
+                  "external_id": "external_id",
                   "icon": {
                     "blurhash": "blurhash",
                     "content_type": "content_type",
@@ -3735,6 +3752,7 @@ import WhopSDK
             createdAt: "created_at",
             deletedAt: Nullable<String>.value("deleted_at"),
             experienceId: Nullable<String>.value("experience_id"),
+            externalId: Nullable<String>.value("external_id"),
             icon: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("blurhash"),
                 contentType: Nullable<String>.value("content_type"),
@@ -4459,6 +4477,7 @@ import WhopSDK
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "deleted_at": "deleted_at",
                   "experience_id": "experience_id",
+                  "external_id": "external_id",
                   "icon": {
                     "blurhash": "blurhash",
                     "content_type": "application/pdf",
@@ -4558,6 +4577,7 @@ import WhopSDK
             createdAt: "2026-01-01T12:00:00.000Z",
             deletedAt: Nullable<String>.value("deleted_at"),
             experienceId: Nullable<String>.value("experience_id"),
+            externalId: Nullable<String>.value("external_id"),
             icon: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("blurhash"),
                 contentType: Nullable<String>.value("application/pdf"),
@@ -4662,6 +4682,7 @@ import WhopSDK
                   "created_at": "created_at",
                   "deleted_at": "deleted_at",
                   "experience_id": "experience_id",
+                  "external_id": "external_id",
                   "icon": {
                     "blurhash": "blurhash",
                     "content_type": "content_type",
@@ -4771,6 +4792,7 @@ import WhopSDK
             createdAt: "created_at",
             deletedAt: Nullable<String>.value("deleted_at"),
             experienceId: Nullable<String>.value("experience_id"),
+            externalId: Nullable<String>.value("external_id"),
             icon: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("blurhash"),
                 contentType: Nullable<String>.value("content_type"),
@@ -4887,6 +4909,7 @@ import WhopSDK
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "deleted_at": "deleted_at",
                   "experience_id": "experience_id",
+                  "external_id": "external_id",
                   "icon": {
                     "blurhash": "blurhash",
                     "content_type": "application/pdf",
@@ -4986,6 +5009,7 @@ import WhopSDK
             createdAt: "2026-01-01T12:00:00.000Z",
             deletedAt: Nullable<String>.value("deleted_at"),
             experienceId: Nullable<String>.value("experience_id"),
+            externalId: Nullable<String>.value("external_id"),
             icon: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("blurhash"),
                 contentType: Nullable<String>.value("application/pdf"),
@@ -5090,6 +5114,7 @@ import WhopSDK
                   "created_at": "created_at",
                   "deleted_at": "deleted_at",
                   "experience_id": "experience_id",
+                  "external_id": "external_id",
                   "icon": {
                     "blurhash": "blurhash",
                     "content_type": "content_type",
@@ -5199,6 +5224,7 @@ import WhopSDK
             createdAt: "created_at",
             deletedAt: Nullable<String>.value("deleted_at"),
             experienceId: Nullable<String>.value("experience_id"),
+            externalId: Nullable<String>.value("external_id"),
             icon: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("blurhash"),
                 contentType: Nullable<String>.value("content_type"),

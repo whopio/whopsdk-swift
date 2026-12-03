@@ -1,6 +1,101 @@
 import Foundation
 
 extension TimeSeriesClient {
+    /// `build`'s answer now and each time it changes, until the read stops being live (see `LiveRead`).
+    /// Cancelling the task iterating it ends it and closes its connection.
+    public func watchBuild(
+        metrics: String,
+        mode: BuildTimeSeriesRequestMode? = nil,
+        accountId: String? = nil,
+        accountIds: String? = nil,
+        userId: String? = nil,
+        period: String? = nil,
+        from: String? = nil,
+        to: String? = nil,
+        compareTo: BuildTimeSeriesRequestCompareTo? = nil,
+        breakdownBy: String? = nil,
+        window: String? = nil,
+        interval: BuildTimeSeriesRequestInterval,
+        requestOptions: RequestOptions? = nil,
+        maxBackoff: TimeInterval = LiveRead.defaultMaxBackoff,
+        onDisconnect: LiveRead.OnDisconnect? = nil
+    ) -> AsyncThrowingStream<BuildTimeSeriesResponse, any Error> {
+        LiveRead.watch(
+            self,
+            requestOptions: requestOptions,
+            maxBackoff: maxBackoff,
+            onDisconnect: onDisconnect,
+            rebuild: { TimeSeriesClient(config: $0) }
+        ) { client, requestOptions in
+            try await client.build(
+                metrics: metrics,
+                mode: mode,
+                accountId: accountId,
+                accountIds: accountIds,
+                userId: userId,
+                period: period,
+                from: from,
+                to: to,
+                compareTo: compareTo,
+                breakdownBy: breakdownBy,
+                window: window,
+                interval: interval,
+                requestOptions: requestOptions
+            )
+        }
+    }
+
+    /// The first of `build`'s answers that `until` accepts, the current one included (see `LiveRead`).
+    /// Throws `LiveRead.WaitForFailedError` on the first answer `failWhen` accepts, checked first, and
+    /// `LiveRead.WaitForTimeoutError` once `timeout` seconds pass (`nil` waits indefinitely).
+    public func waitForBuild(
+        metrics: String,
+        mode: BuildTimeSeriesRequestMode? = nil,
+        accountId: String? = nil,
+        accountIds: String? = nil,
+        userId: String? = nil,
+        period: String? = nil,
+        from: String? = nil,
+        to: String? = nil,
+        compareTo: BuildTimeSeriesRequestCompareTo? = nil,
+        breakdownBy: String? = nil,
+        window: String? = nil,
+        interval: BuildTimeSeriesRequestInterval,
+        requestOptions: RequestOptions? = nil,
+        until: @escaping @Sendable (BuildTimeSeriesResponse) -> Bool,
+        failWhen: (@Sendable (BuildTimeSeriesResponse) -> Bool)? = nil,
+        timeout: TimeInterval? = LiveRead.defaultWaitForTimeout,
+        maxBackoff: TimeInterval = LiveRead.defaultMaxBackoff,
+        onDisconnect: LiveRead.OnDisconnect? = nil
+    ) async throws -> BuildTimeSeriesResponse {
+        try await LiveRead.waitFor(
+            self,
+            requestOptions: requestOptions,
+            until: until,
+            failWhen: failWhen,
+            timeout: timeout,
+            maxBackoff: maxBackoff,
+            onDisconnect: onDisconnect,
+            rebuild: { TimeSeriesClient(config: $0) }
+        ) { client, requestOptions in
+            try await client.build(
+                metrics: metrics,
+                mode: mode,
+                accountId: accountId,
+                accountIds: accountIds,
+                userId: userId,
+                period: period,
+                from: from,
+                to: to,
+                compareTo: compareTo,
+                breakdownBy: breakdownBy,
+                window: window,
+                interval: interval,
+                requestOptions: requestOptions
+            )
+        }
+    }
+
     /// `retrieve`'s answer now and each time it changes, until the read stops being live (see `LiveRead`).
     /// Cancelling the task iterating it ends it and closes its connection.
     public func watch(

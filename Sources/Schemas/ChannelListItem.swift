@@ -9,6 +9,8 @@ public struct ChannelListItem: Codable, Hashable, Sendable {
     /// When the channel was deleted or removed from your channel list, as an ISO 8601 timestamp. Null for a live channel.
     public let deletedAt: Nullable<String>
     public let experienceId: Nullable<String>
+    /// Your own identifier for the channel, set when it was created or updated. Null when no identifier is set.
+    public let externalId: Nullable<String>
     /// The channel icon. Community channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. Null for one-to-one private channels or when no image is set.
     public let icon: Nullable<File>
     /// Existing public channel ID, preserved across REST and chat clients.
@@ -39,6 +41,7 @@ public struct ChannelListItem: Codable, Hashable, Sendable {
         createdAt: String,
         deletedAt: Nullable<String>,
         experienceId: Nullable<String>,
+        externalId: Nullable<String>,
         icon: Nullable<File>,
         id: String,
         kind: ChannelListItemKind,
@@ -60,6 +63,7 @@ public struct ChannelListItem: Codable, Hashable, Sendable {
         self.createdAt = createdAt
         self.deletedAt = deletedAt
         self.experienceId = experienceId
+        self.externalId = externalId
         self.icon = icon
         self.id = id
         self.kind = kind
@@ -84,6 +88,7 @@ public struct ChannelListItem: Codable, Hashable, Sendable {
         self.createdAt = try container.decode(String.self, forKey: .createdAt)
         self.deletedAt = try container.decode(Nullable<String>.self, forKey: .deletedAt)
         self.experienceId = try container.decode(Nullable<String>.self, forKey: .experienceId)
+        self.externalId = try container.decode(Nullable<String>.self, forKey: .externalId)
         self.icon = try container.decode(Nullable<File>.self, forKey: .icon)
         self.id = try container.decode(String.self, forKey: .id)
         self.kind = try container.decode(ChannelListItemKind.self, forKey: .kind)
@@ -109,6 +114,7 @@ public struct ChannelListItem: Codable, Hashable, Sendable {
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.deletedAt, forKey: .deletedAt)
         try container.encode(self.experienceId, forKey: .experienceId)
+        try container.encode(self.externalId, forKey: .externalId)
         try container.encode(self.icon, forKey: .icon)
         try container.encode(self.id, forKey: .id)
         try container.encode(self.kind, forKey: .kind)
@@ -132,6 +138,7 @@ public struct ChannelListItem: Codable, Hashable, Sendable {
         case createdAt = "created_at"
         case deletedAt = "deleted_at"
         case experienceId = "experience_id"
+        case externalId = "external_id"
         case icon
         case id
         case kind

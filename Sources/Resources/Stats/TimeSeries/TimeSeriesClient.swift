@@ -7,7 +7,7 @@ public final class TimeSeriesClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Lists the metrics you can chart over time, with the unit each reports and the properties you can filter or break it down by. Aggregates that are not bucketed over time are reports, listed at `GET /stats/reports`.
+    /// Builds a time series of the metrics you name. Each period has one row for each interval. With `breakdown_by`, each period has one row for each interval and value of the property. To get one value for each metric over the period, use `GET /stats/reports`.
     ///
     /// ```swift
     /// import Foundation
@@ -19,19 +19,63 @@ public final class TimeSeriesClient: Sendable {
     ///         token: "<token>"
     ///     )
     ///
-    ///     _ = try await client.stats.timeSeries.list()
+    ///     _ = try await client.stats.timeSeries.build(
+    ///         metrics: "metrics",
+    ///         interval: .hour
+    ///     )
     /// }
     ///
     /// try await main()
     /// ```
     ///
+    /// - Parameter metrics: Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+    /// 
+    /// | Metric | Description |
+    /// | --- | --- |
+    /// | `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
+    /// | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
+    /// - Parameter mode: Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
+    /// - Parameter accountId: Account to read, prefixed `biz_`. Defaults to the account of your credential.
+    /// - Parameter accountIds: Comma-separated accounts to read together, 1 to 50, each prefixed `biz_`. Use it in place of `account_id`.
+    /// - Parameter userId: User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`.
+    /// - Parameter period: Period to read, up to now. Use a number of days such as `30d`, or `mtd`, `qtd` or `ytd`. Defaults to `30d`.
+    /// - Parameter from: Start of the period, as an ISO 8601 date or timestamp. Use it with `to` in place of `period`.
+    /// - Parameter to: End of the period, as an ISO 8601 date or timestamp. The period stops before this time.
+    /// - Parameter compareTo: Adds a second period. `previous_period` is the period of the same length before. `previous_year` is the same period one year before.
+    /// - Parameter breakdownBy: Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.
+    /// 
+    /// | Property | Description |
+    /// | --- | --- |
+    /// | `account_country` | Country of the account. |
+    /// | `business_type` | Business type of the account, such as `education`. |
+    /// | `customer_country` | Country of the customer who paid. |
+    /// | `industry_type` | Industry type of the account. Each industry type is in one business type. |
+    /// | `member` | Member of the team of a partner organization, prefixed `mber_`. |
+    /// | `product_category` | Category of the product that was sold. |
+    /// | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
+    /// - Parameter window: Trailing span that each value includes, such as `30d`. Each metric must have the window.
+    /// - Parameter interval: Length of each row of the series. Each metric must have the interval.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func list(requestOptions: RequestOptions? = nil) async throws -> ListTimeSeriesResponse {
+    public func build(metrics: String, mode: BuildTimeSeriesRequestMode? = nil, accountId: String? = nil, accountIds: String? = nil, userId: String? = nil, period: String? = nil, from: String? = nil, to: String? = nil, compareTo: BuildTimeSeriesRequestCompareTo? = nil, breakdownBy: String? = nil, window: String? = nil, interval: BuildTimeSeriesRequestInterval, requestOptions: RequestOptions? = nil) async throws -> BuildTimeSeriesResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/stats/time_series",
+            queryParams: [
+                "metrics": .string(metrics), 
+                "mode": mode.map { .string($0.rawValue) }, 
+                "account_id": accountId.map { .string($0) }, 
+                "account_ids": accountIds.map { .string($0) }, 
+                "user_id": userId.map { .string($0) }, 
+                "period": period.map { .string($0) }, 
+                "from": from.map { .string($0) }, 
+                "to": to.map { .string($0) }, 
+                "compare_to": compareTo.map { .string($0.rawValue) }, 
+                "breakdown_by": breakdownBy.map { .string($0) }, 
+                "window": window.map { .string($0) }, 
+                "interval": .string(interval.rawValue)
+            ],
             requestOptions: requestOptions,
-            responseType: ListTimeSeriesResponse.self
+            responseType: BuildTimeSeriesResponse.self
         )
     }
 
@@ -72,7 +116,7 @@ public final class TimeSeriesClient: Sendable {
     /// try await main()
     /// ```
     ///
-    /// - Parameter metric: The metric to retrieve, for example net_revenue. Use GET /stats/time_series to see every metric key. The metric sets the unit and the properties you can filter or break down by.
+    /// - Parameter metric: The metric to retrieve, for example `net_revenue`. The Stats overview lists every metric key. The metric sets the unit and the properties you can filter or break down by.
     /// - Parameter accountId: Account this query concerns, prefixed `biz_`, or `platform` for all of Whop.
     /// - Parameter userId: The user this query concerns, for example user_AbC123. Available on metrics that support user subjects, such as account_balance.
     /// - Parameter from: Start of the range — a date (YYYY-MM-DD), expanded to the start of that day, or an ISO 8601 timestamp (for example 2026-07-16T16:37:00Z), used exactly.

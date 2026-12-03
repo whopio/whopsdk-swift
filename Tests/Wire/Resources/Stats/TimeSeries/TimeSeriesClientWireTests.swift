@@ -3,32 +3,38 @@ import Testing
 import WhopSDK
 
 @Suite("TimeSeriesClient Wire Tests") struct TimeSeriesClientWireTests {
-    @Test func list1() async throws -> Void {
+    @Test func build1() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(
             body: Foundation.Data(
                 #"""
                 {
-                  "data": [
-                    {
-                      "breakdowns": [
-                        "result_type"
-                      ],
-                      "description": "The average wait from a runner claiming and keeping an ad campaign to its first result of the kind it is set to get, by the day it was claimed. Campaigns set to get no result are left out. breakdown_by=result_type splits it by that kind. Campaigns with no result yet are left out, so a recent day's average can still rise. The total is the average over every campaign in the range.",
-                      "key": "ad_xxxxxxxxxxxxxx_average_result_seconds",
-                      "modes": [
-                        "global"
-                      ],
-                      "name": "Average seconds to an ad campaign getting a first result",
-                      "properties": [
-                        "runner_ids"
-                      ],
-                      "unit": "count",
-                      "windows": [
-                        "7d"
-                      ]
-                    }
-                  ]
+                  "data": {
+                    "breakdown_by": "source",
+                    "columns": [
+                      {
+                        "key": "network_volume_usd",
+                        "type": "property"
+                      }
+                    ],
+                    "data_as_of": "2026-01-01T12:00:00.000Z",
+                    "interval": "day",
+                    "periods": [
+                      {
+                        "period": {
+                          "from": "2026-01-01T12:00:00.000Z",
+                          "key": "30d",
+                          "time_zone": "Etc/UTC",
+                          "to": "2026-01-01T12:00:00.000Z"
+                        },
+                        "rows": [
+                          {
+                            "interval_start": "2026-01-01T12:00:00.000Z"
+                          }
+                        ]
+                      }
+                    ]
+                  }
                 }
                 """#.utf8
             )
@@ -38,84 +44,101 @@ import WhopSDK
             token: "<token>",
             urlSession: stub.urlSession
         )
-        let expectedResponse = ListTimeSeriesResponse(
-            data: [
-                ListTimeSeriesResponseDataItem(
-                    breakdowns: Optional([
-                        "result_type"
-                    ]),
-                    description: "The average wait from a runner claiming and keeping an ad campaign to its first result of the kind it is set to get, by the day it was claimed. Campaigns set to get no result are left out. breakdown_by=result_type splits it by that kind. Campaigns with no result yet are left out, so a recent day's average can still rise. The total is the average over every campaign in the range.",
-                    key: "ad_xxxxxxxxxxxxxx_average_result_seconds",
-                    modes: Optional([
-                        "global"
-                    ]),
-                    name: "Average seconds to an ad campaign getting a first result",
-                    properties: [
-                        "runner_ids"
-                    ],
-                    unit: ListTimeSeriesResponseDataItemUnit.count,
-                    windows: Optional([
-                        "7d"
-                    ])
-                )
-            ]
+        let expectedResponse = BuildTimeSeriesResponse(
+            data: StatsTimeSeries(
+                breakdownBy: Nullable<String>.value("source"),
+                columns: [
+                    StatsColumn(
+                        key: "network_volume_usd",
+                        type: StatsColumnType.property
+                    )
+                ],
+                dataAsOf: "2026-01-01T12:00:00.000Z",
+                interval: "day",
+                periods: [
+                    StatsTimeSeriesPeriodsItem(
+                        period: StatsPeriod(
+                            from: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+                            key: Nullable<String>.value("30d"),
+                            timeZone: "Etc/UTC",
+                            to: "2026-01-01T12:00:00.000Z"
+                        ),
+                        rows: [
+                            StatsTimeSeriesPeriodsItemRowsItem(
+                                intervalStart: "2026-01-01T12:00:00.000Z"
+                            )
+                        ]
+                    )
+                ]
+            )
         )
-        let response = try await client.stats.timeSeries.list(requestOptions: RequestOptions(additionalHeaders: stub.headers))
+        let response = try await client.stats.timeSeries.build(
+            metrics: "metrics",
+            interval: .hour,
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
         try #require(response == expectedResponse)
     }
 
-    @Test func list2() async throws -> Void {
+    @Test func build2() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(
             body: Foundation.Data(
                 #"""
                 {
-                  "data": [
-                    {
-                      "breakdowns": [
-                        "breakdowns",
-                        "breakdowns"
-                      ],
-                      "description": "description",
-                      "key": "key",
-                      "modes": [
-                        "modes",
-                        "modes"
-                      ],
-                      "name": "name",
-                      "properties": [
-                        "properties",
-                        "properties"
-                      ],
-                      "unit": "count",
-                      "windows": [
-                        "windows",
-                        "windows"
-                      ]
-                    },
-                    {
-                      "breakdowns": [
-                        "breakdowns",
-                        "breakdowns"
-                      ],
-                      "description": "description",
-                      "key": "key",
-                      "modes": [
-                        "modes",
-                        "modes"
-                      ],
-                      "name": "name",
-                      "properties": [
-                        "properties",
-                        "properties"
-                      ],
-                      "unit": "count",
-                      "windows": [
-                        "windows",
-                        "windows"
-                      ]
-                    }
-                  ]
+                  "data": {
+                    "breakdown_by": "breakdown_by",
+                    "columns": [
+                      {
+                        "aggregation": "sum",
+                        "key": "key",
+                        "type": "property",
+                        "unit": "count"
+                      },
+                      {
+                        "aggregation": "sum",
+                        "key": "key",
+                        "type": "property",
+                        "unit": "count"
+                      }
+                    ],
+                    "data_as_of": "data_as_of",
+                    "interval": "interval",
+                    "periods": [
+                      {
+                        "period": {
+                          "from": "from",
+                          "key": "key",
+                          "time_zone": "time_zone",
+                          "to": "to"
+                        },
+                        "rows": [
+                          {
+                            "interval_start": "interval_start"
+                          },
+                          {
+                            "interval_start": "interval_start"
+                          }
+                        ]
+                      },
+                      {
+                        "period": {
+                          "from": "from",
+                          "key": "key",
+                          "time_zone": "time_zone",
+                          "to": "to"
+                        },
+                        "rows": [
+                          {
+                            "interval_start": "interval_start"
+                          },
+                          {
+                            "interval_start": "interval_start"
+                          }
+                        ]
+                      }
+                    ]
+                  }
                 }
                 """#.utf8
             )
@@ -125,55 +148,66 @@ import WhopSDK
             token: "<token>",
             urlSession: stub.urlSession
         )
-        let expectedResponse = ListTimeSeriesResponse(
-            data: [
-                ListTimeSeriesResponseDataItem(
-                    breakdowns: Optional([
-                        "breakdowns",
-                        "breakdowns"
-                    ]),
-                    description: "description",
-                    key: "key",
-                    modes: Optional([
-                        "modes",
-                        "modes"
-                    ]),
-                    name: "name",
-                    properties: [
-                        "properties",
-                        "properties"
-                    ],
-                    unit: ListTimeSeriesResponseDataItemUnit.count,
-                    windows: Optional([
-                        "windows",
-                        "windows"
-                    ])
-                ),
-                ListTimeSeriesResponseDataItem(
-                    breakdowns: Optional([
-                        "breakdowns",
-                        "breakdowns"
-                    ]),
-                    description: "description",
-                    key: "key",
-                    modes: Optional([
-                        "modes",
-                        "modes"
-                    ]),
-                    name: "name",
-                    properties: [
-                        "properties",
-                        "properties"
-                    ],
-                    unit: ListTimeSeriesResponseDataItemUnit.count,
-                    windows: Optional([
-                        "windows",
-                        "windows"
-                    ])
-                )
-            ]
+        let expectedResponse = BuildTimeSeriesResponse(
+            data: StatsTimeSeries(
+                breakdownBy: Nullable<String>.value("breakdown_by"),
+                columns: [
+                    StatsColumn(
+                        aggregation: Optional(Nullable<StatsColumnAggregation>.value(StatsColumnAggregation.sum)),
+                        key: "key",
+                        type: StatsColumnType.property,
+                        unit: Optional(StatsColumnUnit.count)
+                    ),
+                    StatsColumn(
+                        aggregation: Optional(Nullable<StatsColumnAggregation>.value(StatsColumnAggregation.sum)),
+                        key: "key",
+                        type: StatsColumnType.property,
+                        unit: Optional(StatsColumnUnit.count)
+                    )
+                ],
+                dataAsOf: "data_as_of",
+                interval: "interval",
+                periods: [
+                    StatsTimeSeriesPeriodsItem(
+                        period: StatsPeriod(
+                            from: Nullable<String>.value("from"),
+                            key: Nullable<String>.value("key"),
+                            timeZone: "time_zone",
+                            to: "to"
+                        ),
+                        rows: [
+                            StatsTimeSeriesPeriodsItemRowsItem(
+                                intervalStart: "interval_start"
+                            ),
+                            StatsTimeSeriesPeriodsItemRowsItem(
+                                intervalStart: "interval_start"
+                            )
+                        ]
+                    ),
+                    StatsTimeSeriesPeriodsItem(
+                        period: StatsPeriod(
+                            from: Nullable<String>.value("from"),
+                            key: Nullable<String>.value("key"),
+                            timeZone: "time_zone",
+                            to: "to"
+                        ),
+                        rows: [
+                            StatsTimeSeriesPeriodsItemRowsItem(
+                                intervalStart: "interval_start"
+                            ),
+                            StatsTimeSeriesPeriodsItemRowsItem(
+                                intervalStart: "interval_start"
+                            )
+                        ]
+                    )
+                ]
+            )
         )
-        let response = try await client.stats.timeSeries.list(requestOptions: RequestOptions(additionalHeaders: stub.headers))
+        let response = try await client.stats.timeSeries.build(
+            metrics: "metrics",
+            interval: .hour,
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
         try #require(response == expectedResponse)
     }
 

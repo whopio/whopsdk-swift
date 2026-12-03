@@ -3,35 +3,52 @@ import Testing
 import WhopSDK
 
 @Suite("ReportsClient Wire Tests") struct ReportsClientWireTests {
-    @Test func list1() async throws -> Void {
+    @Test func build1() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(
             body: Foundation.Data(
                 #"""
                 {
-                  "data": [
-                    {
-                      "breakdowns": [
-                        "revenue_line"
-                      ],
-                      "columns": [
-                        {
-                          "available_on": [
-                            "industry_type"
-                          ],
-                          "default": true,
-                          "key": "revenue_line",
-                          "name": "Revenue line",
-                          "type": "property"
-                        }
-                      ],
-                      "description": "Payments across all of Whop, by business type, industry type, product category, account country or customer country.",
-                      "key": "platform_trends",
-                      "path": "/api/v1/stats/reports/platform_trends",
-                      "window_field": "paid_at",
-                      "window_kind": "range"
-                    }
-                  ]
+                  "data": {
+                    "breakdown_by": "source",
+                    "columns": [
+                      {
+                        "key": "network_volume_usd",
+                        "type": "property"
+                      }
+                    ],
+                    "data_as_of": "2026-01-01T12:00:00.000Z",
+                    "periods": [
+                      {
+                        "period": {
+                          "from": "2026-01-01T12:00:00.000Z",
+                          "key": "30d",
+                          "time_zone": "Etc/UTC",
+                          "to": "2026-01-01T12:00:00.000Z"
+                        },
+                        "rows": [
+                          {
+                            "network_volume_usd": {
+                              "amount": "300.00",
+                              "currency": "usd",
+                              "decimals": 2,
+                              "display_decimals": 2
+                            },
+                            "source": {
+                              "id": "payments",
+                              "name": "Payments"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "page_info": {
+                    "end_cursor": "end_cursor",
+                    "has_next_page": false,
+                    "has_previous_page": false,
+                    "start_cursor": "MQ"
+                  }
                 }
                 """#.utf8
             )
@@ -41,157 +58,135 @@ import WhopSDK
             token: "<token>",
             urlSession: stub.urlSession
         )
-        let expectedResponse = ListReportsResponse(
-            data: [
-                ListReportsResponseDataItem(
-                    breakdowns: [
-                        "revenue_line"
-                    ],
-                    columns: [
-                        ListReportsResponseDataItemColumnsItem(
-                            availableOn: Optional([
-                                "industry_type"
-                            ]),
-                            default: Optional(true),
-                            key: "revenue_line",
-                            name: "Revenue line",
-                            type: ListReportsResponseDataItemColumnsItemType.property
-                        )
-                    ],
-                    description: "Payments across all of Whop, by business type, industry type, product category, account country or customer country.",
-                    key: "platform_trends",
-                    path: "/api/v1/stats/reports/platform_trends",
-                    windowField: Nullable<String>.value("paid_at"),
-                    windowKind: ListReportsResponseDataItemWindowKind.range
-                )
-            ]
+        let expectedResponse = BuildReportsResponse(
+            data: StatsReport(
+                breakdownBy: Nullable<String>.value("source"),
+                columns: [
+                    StatsColumn(
+                        key: "network_volume_usd",
+                        type: StatsColumnType.property
+                    )
+                ],
+                dataAsOf: "2026-01-01T12:00:00.000Z",
+                periods: [
+                    StatsReportPeriodsItem(
+                        period: StatsPeriod(
+                            from: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+                            key: Nullable<String>.value("30d"),
+                            timeZone: "Etc/UTC",
+                            to: "2026-01-01T12:00:00.000Z"
+                        ),
+                        rows: [
+                            [
+                                "network_volume_usd": Nullable<StatsReportValue>.value(StatsReportValue.money(
+                                    Money(
+                                        amount: "300.00",
+                                        currency: "usd",
+                                        decimals: 2,
+                                        displayDecimals: 2
+                                    )
+                                )), 
+                                "source": Nullable<StatsReportValue>.value(StatsReportValue.statsPropertyValue(
+                                    StatsPropertyValue(
+                                        id: "payments",
+                                        name: Nullable<String>.value("Payments")
+                                    )
+                                ))
+                            ]
+                        ]
+                    )
+                ]
+            ),
+            pageInfo: StatsPageInfo(
+                endCursor: Nullable<String>.value("end_cursor"),
+                hasNextPage: false,
+                hasPreviousPage: false,
+                startCursor: Nullable<String>.value("MQ")
+            )
         )
-        let response = try await client.stats.reports.list(requestOptions: RequestOptions(additionalHeaders: stub.headers))
+        let response = try await client.stats.reports.build(
+            metrics: "metrics",
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
         try #require(response == expectedResponse)
     }
 
-    @Test func list2() async throws -> Void {
+    @Test func build2() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(
             body: Foundation.Data(
                 #"""
                 {
-                  "data": [
-                    {
-                      "breakdowns": [
-                        "breakdowns",
-                        "breakdowns"
-                      ],
-                      "columns": [
-                        {
-                          "aggregate": "sum",
-                          "available_on": [
-                            "available_on",
-                            "available_on"
-                          ],
-                          "breakdowns": [
-                            "breakdowns",
-                            "breakdowns"
-                          ],
-                          "default": true,
+                  "data": {
+                    "breakdown_by": "breakdown_by",
+                    "columns": [
+                      {
+                        "aggregation": "sum",
+                        "key": "key",
+                        "type": "property",
+                        "unit": "count"
+                      },
+                      {
+                        "aggregation": "sum",
+                        "key": "key",
+                        "type": "property",
+                        "unit": "count"
+                      }
+                    ],
+                    "data_as_of": "data_as_of",
+                    "periods": [
+                      {
+                        "period": {
+                          "from": "from",
                           "key": "key",
-                          "name": "name",
-                          "set": "fixed",
-                          "type": "property",
-                          "unit": "money",
-                          "weight": "weight",
-                          "windows": [
-                            "windows",
-                            "windows"
-                          ]
+                          "time_zone": "time_zone",
+                          "to": "to"
                         },
-                        {
-                          "aggregate": "sum",
-                          "available_on": [
-                            "available_on",
-                            "available_on"
-                          ],
-                          "breakdowns": [
-                            "breakdowns",
-                            "breakdowns"
-                          ],
-                          "default": true,
+                        "rows": [
+                          {
+                            "rows": {
+                              "id": "id",
+                              "name": "name"
+                            }
+                          },
+                          {
+                            "rows": {
+                              "id": "id",
+                              "name": "name"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "period": {
+                          "from": "from",
                           "key": "key",
-                          "name": "name",
-                          "set": "fixed",
-                          "type": "property",
-                          "unit": "money",
-                          "weight": "weight",
-                          "windows": [
-                            "windows",
-                            "windows"
-                          ]
-                        }
-                      ],
-                      "description": "description",
-                      "key": "key",
-                      "path": "path",
-                      "window_field": "window_field",
-                      "window_kind": "range"
-                    },
-                    {
-                      "breakdowns": [
-                        "breakdowns",
-                        "breakdowns"
-                      ],
-                      "columns": [
-                        {
-                          "aggregate": "sum",
-                          "available_on": [
-                            "available_on",
-                            "available_on"
-                          ],
-                          "breakdowns": [
-                            "breakdowns",
-                            "breakdowns"
-                          ],
-                          "default": true,
-                          "key": "key",
-                          "name": "name",
-                          "set": "fixed",
-                          "type": "property",
-                          "unit": "money",
-                          "weight": "weight",
-                          "windows": [
-                            "windows",
-                            "windows"
-                          ]
+                          "time_zone": "time_zone",
+                          "to": "to"
                         },
-                        {
-                          "aggregate": "sum",
-                          "available_on": [
-                            "available_on",
-                            "available_on"
-                          ],
-                          "breakdowns": [
-                            "breakdowns",
-                            "breakdowns"
-                          ],
-                          "default": true,
-                          "key": "key",
-                          "name": "name",
-                          "set": "fixed",
-                          "type": "property",
-                          "unit": "money",
-                          "weight": "weight",
-                          "windows": [
-                            "windows",
-                            "windows"
-                          ]
-                        }
-                      ],
-                      "description": "description",
-                      "key": "key",
-                      "path": "path",
-                      "window_field": "window_field",
-                      "window_kind": "range"
-                    }
-                  ]
+                        "rows": [
+                          {
+                            "rows": {
+                              "id": "id",
+                              "name": "name"
+                            }
+                          },
+                          {
+                            "rows": {
+                              "id": "id",
+                              "name": "name"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "page_info": {
+                    "end_cursor": "end_cursor",
+                    "has_next_page": true,
+                    "has_previous_page": true,
+                    "start_cursor": "start_cursor"
+                  }
                 }
                 """#.utf8
             )
@@ -201,125 +196,90 @@ import WhopSDK
             token: "<token>",
             urlSession: stub.urlSession
         )
-        let expectedResponse = ListReportsResponse(
-            data: [
-                ListReportsResponseDataItem(
-                    breakdowns: [
-                        "breakdowns",
-                        "breakdowns"
-                    ],
-                    columns: [
-                        ListReportsResponseDataItemColumnsItem(
-                            aggregate: Optional(ListReportsResponseDataItemColumnsItemAggregate.sum),
-                            availableOn: Optional([
-                                "available_on",
-                                "available_on"
-                            ]),
-                            breakdowns: Optional(Nullable<[String]>.value([
-                                "breakdowns",
-                                "breakdowns"
-                            ])),
-                            default: Optional(true),
-                            key: "key",
-                            name: "name",
-                            set: Optional(ListReportsResponseDataItemColumnsItemSet.fixed),
-                            type: ListReportsResponseDataItemColumnsItemType.property,
-                            unit: Optional(ListReportsResponseDataItemColumnsItemUnit.money),
-                            weight: Optional(Nullable<String>.value("weight")),
-                            windows: Optional(Nullable<[String]>.value([
-                                "windows",
-                                "windows"
-                            ]))
+        let expectedResponse = BuildReportsResponse(
+            data: StatsReport(
+                breakdownBy: Nullable<String>.value("breakdown_by"),
+                columns: [
+                    StatsColumn(
+                        aggregation: Optional(Nullable<StatsColumnAggregation>.value(StatsColumnAggregation.sum)),
+                        key: "key",
+                        type: StatsColumnType.property,
+                        unit: Optional(StatsColumnUnit.count)
+                    ),
+                    StatsColumn(
+                        aggregation: Optional(Nullable<StatsColumnAggregation>.value(StatsColumnAggregation.sum)),
+                        key: "key",
+                        type: StatsColumnType.property,
+                        unit: Optional(StatsColumnUnit.count)
+                    )
+                ],
+                dataAsOf: "data_as_of",
+                periods: [
+                    StatsReportPeriodsItem(
+                        period: StatsPeriod(
+                            from: Nullable<String>.value("from"),
+                            key: Nullable<String>.value("key"),
+                            timeZone: "time_zone",
+                            to: "to"
                         ),
-                        ListReportsResponseDataItemColumnsItem(
-                            aggregate: Optional(ListReportsResponseDataItemColumnsItemAggregate.sum),
-                            availableOn: Optional([
-                                "available_on",
-                                "available_on"
-                            ]),
-                            breakdowns: Optional(Nullable<[String]>.value([
-                                "breakdowns",
-                                "breakdowns"
-                            ])),
-                            default: Optional(true),
-                            key: "key",
-                            name: "name",
-                            set: Optional(ListReportsResponseDataItemColumnsItemSet.fixed),
-                            type: ListReportsResponseDataItemColumnsItemType.property,
-                            unit: Optional(ListReportsResponseDataItemColumnsItemUnit.money),
-                            weight: Optional(Nullable<String>.value("weight")),
-                            windows: Optional(Nullable<[String]>.value([
-                                "windows",
-                                "windows"
-                            ]))
-                        )
-                    ],
-                    description: "description",
-                    key: "key",
-                    path: "path",
-                    windowField: Nullable<String>.value("window_field"),
-                    windowKind: ListReportsResponseDataItemWindowKind.range
-                ),
-                ListReportsResponseDataItem(
-                    breakdowns: [
-                        "breakdowns",
-                        "breakdowns"
-                    ],
-                    columns: [
-                        ListReportsResponseDataItemColumnsItem(
-                            aggregate: Optional(ListReportsResponseDataItemColumnsItemAggregate.sum),
-                            availableOn: Optional([
-                                "available_on",
-                                "available_on"
-                            ]),
-                            breakdowns: Optional(Nullable<[String]>.value([
-                                "breakdowns",
-                                "breakdowns"
-                            ])),
-                            default: Optional(true),
-                            key: "key",
-                            name: "name",
-                            set: Optional(ListReportsResponseDataItemColumnsItemSet.fixed),
-                            type: ListReportsResponseDataItemColumnsItemType.property,
-                            unit: Optional(ListReportsResponseDataItemColumnsItemUnit.money),
-                            weight: Optional(Nullable<String>.value("weight")),
-                            windows: Optional(Nullable<[String]>.value([
-                                "windows",
-                                "windows"
-                            ]))
+                        rows: [
+                            [
+                                "rows": Nullable<StatsReportValue>.value(StatsReportValue.statsPropertyValue(
+                                    StatsPropertyValue(
+                                        id: "id",
+                                        name: Nullable<String>.value("name")
+                                    )
+                                ))
+                            ],
+                            [
+                                "rows": Nullable<StatsReportValue>.value(StatsReportValue.statsPropertyValue(
+                                    StatsPropertyValue(
+                                        id: "id",
+                                        name: Nullable<String>.value("name")
+                                    )
+                                ))
+                            ]
+                        ]
+                    ),
+                    StatsReportPeriodsItem(
+                        period: StatsPeriod(
+                            from: Nullable<String>.value("from"),
+                            key: Nullable<String>.value("key"),
+                            timeZone: "time_zone",
+                            to: "to"
                         ),
-                        ListReportsResponseDataItemColumnsItem(
-                            aggregate: Optional(ListReportsResponseDataItemColumnsItemAggregate.sum),
-                            availableOn: Optional([
-                                "available_on",
-                                "available_on"
-                            ]),
-                            breakdowns: Optional(Nullable<[String]>.value([
-                                "breakdowns",
-                                "breakdowns"
-                            ])),
-                            default: Optional(true),
-                            key: "key",
-                            name: "name",
-                            set: Optional(ListReportsResponseDataItemColumnsItemSet.fixed),
-                            type: ListReportsResponseDataItemColumnsItemType.property,
-                            unit: Optional(ListReportsResponseDataItemColumnsItemUnit.money),
-                            weight: Optional(Nullable<String>.value("weight")),
-                            windows: Optional(Nullable<[String]>.value([
-                                "windows",
-                                "windows"
-                            ]))
-                        )
-                    ],
-                    description: "description",
-                    key: "key",
-                    path: "path",
-                    windowField: Nullable<String>.value("window_field"),
-                    windowKind: ListReportsResponseDataItemWindowKind.range
-                )
-            ]
+                        rows: [
+                            [
+                                "rows": Nullable<StatsReportValue>.value(StatsReportValue.statsPropertyValue(
+                                    StatsPropertyValue(
+                                        id: "id",
+                                        name: Nullable<String>.value("name")
+                                    )
+                                ))
+                            ],
+                            [
+                                "rows": Nullable<StatsReportValue>.value(StatsReportValue.statsPropertyValue(
+                                    StatsPropertyValue(
+                                        id: "id",
+                                        name: Nullable<String>.value("name")
+                                    )
+                                ))
+                            ]
+                        ]
+                    )
+                ]
+            ),
+            pageInfo: StatsPageInfo(
+                endCursor: Nullable<String>.value("end_cursor"),
+                hasNextPage: true,
+                hasPreviousPage: true,
+                startCursor: Nullable<String>.value("start_cursor")
+            )
         )
-        let response = try await client.stats.reports.list(requestOptions: RequestOptions(additionalHeaders: stub.headers))
+        let response = try await client.stats.reports.build(
+            metrics: "metrics",
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
         try #require(response == expectedResponse)
     }
 
