@@ -34,8 +34,6 @@ public struct Account: Codable, Hashable, Sendable {
     public let deletedAt: Nullable<String>
     /// Account promotional description.
     public let description: Nullable<String>
-    /// How many team members report to the business directly, with no manager above them. Present on single-account reads.
-    public let directReportsCount: Int?
     /// Whether Whop assembles and files dispute evidence for this account. Enabling it opts the account into the success fee charged on disputes it wins.
     public let disputeFighterEnabled: Bool
     /// Share of the account's paid receipts that were disputed, as a percentage (`1.0` is 1%). Computed only on `list` for callers with `stats:read` on the account, and `null` otherwise.
@@ -96,6 +94,8 @@ public struct Account: Codable, Hashable, Sendable {
     public let productTaxCode: Nullable<[String: JSONValue]>
     /// DEPRECATED: Use the `GET /economic_intelligence?account_id={account_id}` endpoint instead.
     public let recommendedActions: Nullable<[AccountRecommendedAction]>
+    /// How many team members report to the business, directly and at every level. Present on single-account reads.
+    public let reports: TeamReports?
     /// Whether authorized users must enable two-factor authentication.
     public let require2Fa: Bool
     public let requiredActions: Nullable<[AccountRequiredAction]>
@@ -178,7 +178,6 @@ public struct Account: Codable, Hashable, Sendable {
         customersL30D: Nullable<Int>,
         deletedAt: Nullable<String>,
         description: Nullable<String>,
-        directReportsCount: Int? = nil,
         disputeFighterEnabled: Bool,
         disputeRate: Nullable<Double>,
         economicIntelligence: Bool,
@@ -210,6 +209,7 @@ public struct Account: Codable, Hashable, Sendable {
         privacyPolicy: Nullable<File>,
         productTaxCode: Nullable<[String: JSONValue]>,
         recommendedActions: Nullable<[AccountRecommendedAction]>,
+        reports: TeamReports? = nil,
         require2Fa: Bool,
         requiredActions: Nullable<[AccountRequiredAction]>,
         returnPolicy: Nullable<File>,
@@ -262,7 +262,6 @@ public struct Account: Codable, Hashable, Sendable {
         self.customersL30D = customersL30D
         self.deletedAt = deletedAt
         self.description = description
-        self.directReportsCount = directReportsCount
         self.disputeFighterEnabled = disputeFighterEnabled
         self.disputeRate = disputeRate
         self.economicIntelligence = economicIntelligence
@@ -294,6 +293,7 @@ public struct Account: Codable, Hashable, Sendable {
         self.privacyPolicy = privacyPolicy
         self.productTaxCode = productTaxCode
         self.recommendedActions = recommendedActions
+        self.reports = reports
         self.require2Fa = require2Fa
         self.requiredActions = requiredActions
         self.returnPolicy = returnPolicy
@@ -349,7 +349,6 @@ public struct Account: Codable, Hashable, Sendable {
         self.customersL30D = try container.decode(Nullable<Int>.self, forKey: .customersL30D)
         self.deletedAt = try container.decode(Nullable<String>.self, forKey: .deletedAt)
         self.description = try container.decode(Nullable<String>.self, forKey: .description)
-        self.directReportsCount = try container.decodeIfPresent(Int.self, forKey: .directReportsCount)
         self.disputeFighterEnabled = try container.decode(Bool.self, forKey: .disputeFighterEnabled)
         self.disputeRate = try container.decode(Nullable<Double>.self, forKey: .disputeRate)
         self.economicIntelligence = try container.decode(Bool.self, forKey: .economicIntelligence)
@@ -381,6 +380,7 @@ public struct Account: Codable, Hashable, Sendable {
         self.privacyPolicy = try container.decode(Nullable<File>.self, forKey: .privacyPolicy)
         self.productTaxCode = try container.decode(Nullable<[String: JSONValue]>.self, forKey: .productTaxCode)
         self.recommendedActions = try container.decode(Nullable<[AccountRecommendedAction]>.self, forKey: .recommendedActions)
+        self.reports = try container.decodeIfPresent(TeamReports.self, forKey: .reports)
         self.require2Fa = try container.decode(Bool.self, forKey: .require2Fa)
         self.requiredActions = try container.decode(Nullable<[AccountRequiredAction]>.self, forKey: .requiredActions)
         self.returnPolicy = try container.decode(Nullable<File>.self, forKey: .returnPolicy)
@@ -437,7 +437,6 @@ public struct Account: Codable, Hashable, Sendable {
         try container.encode(self.customersL30D, forKey: .customersL30D)
         try container.encode(self.deletedAt, forKey: .deletedAt)
         try container.encode(self.description, forKey: .description)
-        try container.encodeIfPresent(self.directReportsCount, forKey: .directReportsCount)
         try container.encode(self.disputeFighterEnabled, forKey: .disputeFighterEnabled)
         try container.encode(self.disputeRate, forKey: .disputeRate)
         try container.encode(self.economicIntelligence, forKey: .economicIntelligence)
@@ -469,6 +468,7 @@ public struct Account: Codable, Hashable, Sendable {
         try container.encode(self.privacyPolicy, forKey: .privacyPolicy)
         try container.encode(self.productTaxCode, forKey: .productTaxCode)
         try container.encode(self.recommendedActions, forKey: .recommendedActions)
+        try container.encodeIfPresent(self.reports, forKey: .reports)
         try container.encode(self.require2Fa, forKey: .require2Fa)
         try container.encode(self.requiredActions, forKey: .requiredActions)
         try container.encode(self.returnPolicy, forKey: .returnPolicy)
@@ -523,7 +523,6 @@ public struct Account: Codable, Hashable, Sendable {
         case customersL30D = "customers_l30d"
         case deletedAt = "deleted_at"
         case description
-        case directReportsCount = "direct_reports_count"
         case disputeFighterEnabled = "dispute_fighter_enabled"
         case disputeRate = "dispute_rate"
         case economicIntelligence = "economic_intelligence"
@@ -555,6 +554,7 @@ public struct Account: Codable, Hashable, Sendable {
         case privacyPolicy = "privacy_policy"
         case productTaxCode = "product_tax_code"
         case recommendedActions = "recommended_actions"
+        case reports
         case require2Fa = "require_2fa"
         case requiredActions = "required_actions"
         case returnPolicy = "return_policy"

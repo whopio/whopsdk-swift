@@ -32,12 +32,15 @@ import WhopSDK
                         "name": "community-moderators"
                       },
                       "created_at": "2026-01-01T12:00:00.000Z",
-                      "direct_reports_count": 0,
                       "email": "marcus@shinetime.example",
                       "id": "ausr_xxxxxxxxxxxxxx",
                       "is_agent": false,
                       "is_partner": false,
                       "legal_name": "legal_name",
+                      "reports": {
+                        "direct_count": 0,
+                        "total_count": 0
+                      },
                       "reports_to_chain": [
                         {
                           "id": "ausr_xxxxxxxxxxxxxx",
@@ -117,12 +120,15 @@ import WhopSDK
                         name: "community-moderators"
                     )),
                     createdAt: "2026-01-01T12:00:00.000Z",
-                    directReportsCount: Nullable<Int>.value(0),
                     email: Nullable<String>.value("marcus@shinetime.example"),
                     id: "ausr_xxxxxxxxxxxxxx",
                     isAgent: false,
                     isPartner: false,
                     legalName: Nullable<String>.value("legal_name"),
+                    reports: Nullable<TeamReports>.value(TeamReports(
+                        directCount: 0,
+                        totalCount: 0
+                    )),
                     reportsToChain: Nullable<[TeamMemberManager]>.value([
                         TeamMemberManager(
                             id: "ausr_xxxxxxxxxxxxxx",
@@ -199,12 +205,15 @@ import WhopSDK
                         "name": "name"
                       },
                       "created_at": "created_at",
-                      "direct_reports_count": 1,
                       "email": "email",
                       "id": "id",
                       "is_agent": true,
                       "is_partner": true,
                       "legal_name": "legal_name",
+                      "reports": {
+                        "direct_count": 1,
+                        "total_count": 1
+                      },
                       "reports_to_chain": [
                         {
                           "id": "id",
@@ -289,12 +298,15 @@ import WhopSDK
                         "name": "name"
                       },
                       "created_at": "created_at",
-                      "direct_reports_count": 1,
                       "email": "email",
                       "id": "id",
                       "is_agent": true,
                       "is_partner": true,
                       "legal_name": "legal_name",
+                      "reports": {
+                        "direct_count": 1,
+                        "total_count": 1
+                      },
                       "reports_to_chain": [
                         {
                           "id": "id",
@@ -397,12 +409,15 @@ import WhopSDK
                         name: "name"
                     )),
                     createdAt: "created_at",
-                    directReportsCount: Nullable<Int>.value(1),
                     email: Nullable<String>.value("email"),
                     id: "id",
                     isAgent: true,
                     isPartner: true,
                     legalName: Nullable<String>.value("legal_name"),
+                    reports: Nullable<TeamReports>.value(TeamReports(
+                        directCount: 1,
+                        totalCount: 1
+                    )),
                     reportsToChain: Nullable<[TeamMemberManager]>.value([
                         TeamMemberManager(
                             id: "id",
@@ -487,12 +502,15 @@ import WhopSDK
                         name: "name"
                     )),
                     createdAt: "created_at",
-                    directReportsCount: Nullable<Int>.value(1),
                     email: Nullable<String>.value("email"),
                     id: "id",
                     isAgent: true,
                     isPartner: true,
                     legalName: Nullable<String>.value("legal_name"),
+                    reports: Nullable<TeamReports>.value(TeamReports(
+                        directCount: 1,
+                        totalCount: 1
+                    )),
                     reportsToChain: Nullable<[TeamMemberManager]>.value([
                         TeamMemberManager(
                             id: "id",
@@ -598,12 +616,15 @@ import WhopSDK
                     "name": "community-moderators"
                   },
                   "created_at": "2026-01-01T12:00:00.000Z",
-                  "direct_reports_count": 0,
                   "email": "marcus@shinetime.example",
                   "id": "ausr_xxxxxxxxxxxxxx",
                   "is_agent": false,
                   "is_partner": false,
                   "legal_name": "legal_name",
+                  "reports": {
+                    "direct_count": 0,
+                    "total_count": 0
+                  },
                   "reports_to_chain": [
                     {
                       "id": "ausr_xxxxxxxxxxxxxx",
@@ -673,12 +694,15 @@ import WhopSDK
                 name: "community-moderators"
             )),
             createdAt: "2026-01-01T12:00:00.000Z",
-            directReportsCount: Nullable<Int>.value(0),
             email: Nullable<String>.value("marcus@shinetime.example"),
             id: "ausr_xxxxxxxxxxxxxx",
             isAgent: false,
             isPartner: false,
             legalName: Nullable<String>.value("legal_name"),
+            reports: Nullable<TeamReports>.value(TeamReports(
+                directCount: 0,
+                totalCount: 0
+            )),
             reportsToChain: Nullable<[TeamMemberManager]>.value([
                 TeamMemberManager(
                     id: "ausr_xxxxxxxxxxxxxx",
@@ -752,12 +776,15 @@ import WhopSDK
                     "name": "name"
                   },
                   "created_at": "created_at",
-                  "direct_reports_count": 1,
                   "email": "email",
                   "id": "id",
                   "is_agent": true,
                   "is_partner": true,
                   "legal_name": "legal_name",
+                  "reports": {
+                    "direct_count": 1,
+                    "total_count": 1
+                  },
                   "reports_to_chain": [
                     {
                       "id": "id",
@@ -850,12 +877,15 @@ import WhopSDK
                 name: "name"
             )),
             createdAt: "created_at",
-            directReportsCount: Nullable<Int>.value(1),
             email: Nullable<String>.value("email"),
             id: "id",
             isAgent: true,
             isPartner: true,
             legalName: Nullable<String>.value("legal_name"),
+            reports: Nullable<TeamReports>.value(TeamReports(
+                directCount: 1,
+                totalCount: 1
+            )),
             reportsToChain: Nullable<[TeamMemberManager]>.value([
                 TeamMemberManager(
                     id: "id",
@@ -959,12 +989,15 @@ import WhopSDK
                     "name": "community-moderators"
                   },
                   "created_at": "2026-01-01T12:00:00.000Z",
-                  "direct_reports_count": 0,
                   "email": "marcus@shinetime.example",
                   "id": "ausr_xxxxxxxxxxxxxx",
                   "is_agent": false,
                   "is_partner": false,
                   "legal_name": "legal_name",
+                  "reports": {
+                    "direct_count": 0,
+                    "total_count": 0
+                  },
                   "reports_to_chain": [
                     {
                       "id": "ausr_xxxxxxxxxxxxxx",
@@ -1034,12 +1067,15 @@ import WhopSDK
                 name: "community-moderators"
             )),
             createdAt: "2026-01-01T12:00:00.000Z",
-            directReportsCount: Nullable<Int>.value(0),
             email: Nullable<String>.value("marcus@shinetime.example"),
             id: "ausr_xxxxxxxxxxxxxx",
             isAgent: false,
             isPartner: false,
             legalName: Nullable<String>.value("legal_name"),
+            reports: Nullable<TeamReports>.value(TeamReports(
+                directCount: 0,
+                totalCount: 0
+            )),
             reportsToChain: Nullable<[TeamMemberManager]>.value([
                 TeamMemberManager(
                     id: "ausr_xxxxxxxxxxxxxx",
@@ -1109,12 +1145,15 @@ import WhopSDK
                     "name": "name"
                   },
                   "created_at": "created_at",
-                  "direct_reports_count": 1,
                   "email": "email",
                   "id": "id",
                   "is_agent": true,
                   "is_partner": true,
                   "legal_name": "legal_name",
+                  "reports": {
+                    "direct_count": 1,
+                    "total_count": 1
+                  },
                   "reports_to_chain": [
                     {
                       "id": "id",
@@ -1207,12 +1246,15 @@ import WhopSDK
                 name: "name"
             )),
             createdAt: "created_at",
-            directReportsCount: Nullable<Int>.value(1),
             email: Nullable<String>.value("email"),
             id: "id",
             isAgent: true,
             isPartner: true,
             legalName: Nullable<String>.value("legal_name"),
+            reports: Nullable<TeamReports>.value(TeamReports(
+                directCount: 1,
+                totalCount: 1
+            )),
             reportsToChain: Nullable<[TeamMemberManager]>.value([
                 TeamMemberManager(
                     id: "id",
@@ -1365,12 +1407,15 @@ import WhopSDK
                     "name": "community-moderators"
                   },
                   "created_at": "2026-01-01T12:00:00.000Z",
-                  "direct_reports_count": 0,
                   "email": "marcus@shinetime.example",
                   "id": "ausr_xxxxxxxxxxxxxx",
                   "is_agent": false,
                   "is_partner": false,
                   "legal_name": "legal_name",
+                  "reports": {
+                    "direct_count": 0,
+                    "total_count": 0
+                  },
                   "reports_to_chain": [
                     {
                       "id": "ausr_xxxxxxxxxxxxxx",
@@ -1440,12 +1485,15 @@ import WhopSDK
                 name: "community-moderators"
             )),
             createdAt: "2026-01-01T12:00:00.000Z",
-            directReportsCount: Nullable<Int>.value(0),
             email: Nullable<String>.value("marcus@shinetime.example"),
             id: "ausr_xxxxxxxxxxxxxx",
             isAgent: false,
             isPartner: false,
             legalName: Nullable<String>.value("legal_name"),
+            reports: Nullable<TeamReports>.value(TeamReports(
+                directCount: 0,
+                totalCount: 0
+            )),
             reportsToChain: Nullable<[TeamMemberManager]>.value([
                 TeamMemberManager(
                     id: "ausr_xxxxxxxxxxxxxx",
@@ -1516,12 +1564,15 @@ import WhopSDK
                     "name": "name"
                   },
                   "created_at": "created_at",
-                  "direct_reports_count": 1,
                   "email": "email",
                   "id": "id",
                   "is_agent": true,
                   "is_partner": true,
                   "legal_name": "legal_name",
+                  "reports": {
+                    "direct_count": 1,
+                    "total_count": 1
+                  },
                   "reports_to_chain": [
                     {
                       "id": "id",
@@ -1614,12 +1665,15 @@ import WhopSDK
                 name: "name"
             )),
             createdAt: "created_at",
-            directReportsCount: Nullable<Int>.value(1),
             email: Nullable<String>.value("email"),
             id: "id",
             isAgent: true,
             isPartner: true,
             legalName: Nullable<String>.value("legal_name"),
+            reports: Nullable<TeamReports>.value(TeamReports(
+                directCount: 1,
+                totalCount: 1
+            )),
             reportsToChain: Nullable<[TeamMemberManager]>.value([
                 TeamMemberManager(
                     id: "id",

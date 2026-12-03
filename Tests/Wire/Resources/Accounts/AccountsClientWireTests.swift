@@ -128,7 +128,6 @@ import WhopSDK
                       "customers_l30d": 1,
                       "deleted_at": "2026-01-01T12:00:00.000Z",
                       "description": "Mobile ceramic coating, paint correction, and interior detailing across the Austin metro.",
-                      "direct_reports_count": 0,
                       "dispute_fighter_enabled": false,
                       "dispute_rate": 0,
                       "economic_intelligence": false,
@@ -352,6 +351,10 @@ import WhopSDK
                           "title": "title"
                         }
                       ],
+                      "reports": {
+                        "direct_count": 0,
+                        "total_count": 0
+                      },
                       "require_2fa": false,
                       "required_actions": [
                         {
@@ -814,7 +817,6 @@ import WhopSDK
                     customersL30D: Nullable<Int>.value(1),
                     deletedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                     description: Nullable<String>.value("Mobile ceramic coating, paint correction, and interior detailing across the Austin metro."),
-                    directReportsCount: Optional(0),
                     disputeFighterEnabled: false,
                     disputeRate: Nullable<Double>.value(0),
                     economicIntelligence: false,
@@ -1038,6 +1040,10 @@ import WhopSDK
                             title: "title"
                         )
                     ]),
+                    reports: Optional(TeamReports(
+                        directCount: 0,
+                        totalCount: 0
+                    )),
                     require2Fa: false,
                     requiredActions: Nullable<[AccountRequiredAction]>.value([
                         AccountRequiredAction(
@@ -1541,7 +1547,6 @@ import WhopSDK
                       "customers_l30d": 1,
                       "deleted_at": "deleted_at",
                       "description": "description",
-                      "direct_reports_count": 1,
                       "dispute_fighter_enabled": true,
                       "dispute_rate": 1.1,
                       "economic_intelligence": true,
@@ -1814,6 +1819,10 @@ import WhopSDK
                           "title": "title"
                         }
                       ],
+                      "reports": {
+                        "direct_count": 1,
+                        "total_count": 1
+                      },
                       "require_2fa": true,
                       "required_actions": [
                         {
@@ -2323,7 +2332,6 @@ import WhopSDK
                       "customers_l30d": 1,
                       "deleted_at": "deleted_at",
                       "description": "description",
-                      "direct_reports_count": 1,
                       "dispute_fighter_enabled": true,
                       "dispute_rate": 1.1,
                       "economic_intelligence": true,
@@ -2596,6 +2604,10 @@ import WhopSDK
                           "title": "title"
                         }
                       ],
+                      "reports": {
+                        "direct_count": 1,
+                        "total_count": 1
+                      },
                       "require_2fa": true,
                       "required_actions": [
                         {
@@ -3127,7 +3139,6 @@ import WhopSDK
                     customersL30D: Nullable<Int>.value(1),
                     deletedAt: Nullable<String>.value("deleted_at"),
                     description: Nullable<String>.value("description"),
-                    directReportsCount: Optional(1),
                     disputeFighterEnabled: true,
                     disputeRate: Nullable<Double>.value(1.1),
                     economicIntelligence: true,
@@ -3412,6 +3423,10 @@ import WhopSDK
                             title: "title"
                         )
                     ]),
+                    reports: Optional(TeamReports(
+                        directCount: 1,
+                        totalCount: 1
+                    )),
                     require2Fa: true,
                     requiredActions: Nullable<[AccountRequiredAction]>.value([
                         AccountRequiredAction(
@@ -3933,7 +3948,6 @@ import WhopSDK
                     customersL30D: Nullable<Int>.value(1),
                     deletedAt: Nullable<String>.value("deleted_at"),
                     description: Nullable<String>.value("description"),
-                    directReportsCount: Optional(1),
                     disputeFighterEnabled: true,
                     disputeRate: Nullable<Double>.value(1.1),
                     economicIntelligence: true,
@@ -4218,6 +4232,10 @@ import WhopSDK
                             title: "title"
                         )
                     ]),
+                    reports: Optional(TeamReports(
+                        directCount: 1,
+                        totalCount: 1
+                    )),
                     require2Fa: true,
                     requiredActions: Nullable<[AccountRequiredAction]>.value([
                         AccountRequiredAction(
@@ -4713,7 +4731,6 @@ import WhopSDK
                   "customers_l30d": 1,
                   "deleted_at": "2026-01-01T12:00:00.000Z",
                   "description": "Mobile ceramic coating, paint correction, and interior detailing across the Austin metro.",
-                  "direct_reports_count": 0,
                   "dispute_fighter_enabled": false,
                   "dispute_rate": 0,
                   "economic_intelligence": false,
@@ -4937,6 +4954,10 @@ import WhopSDK
                       "title": "title"
                     }
                   ],
+                  "reports": {
+                    "direct_count": 0,
+                    "total_count": 0
+                  },
                   "require_2fa": false,
                   "required_actions": [
                     {
@@ -5390,7 +5411,6 @@ import WhopSDK
             customersL30D: Nullable<Int>.value(1),
             deletedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             description: Nullable<String>.value("Mobile ceramic coating, paint correction, and interior detailing across the Austin metro."),
-            directReportsCount: Optional(0),
             disputeFighterEnabled: false,
             disputeRate: Nullable<Double>.value(0),
             economicIntelligence: false,
@@ -5614,6 +5634,10 @@ import WhopSDK
                     title: "title"
                 )
             ]),
+            reports: Optional(TeamReports(
+                directCount: 0,
+                totalCount: 0
+            )),
             require2Fa: false,
             requiredActions: Nullable<[AccountRequiredAction]>.value([
                 AccountRequiredAction(
@@ -6110,7 +6134,6 @@ import WhopSDK
                   "customers_l30d": 1,
                   "deleted_at": "deleted_at",
                   "description": "description",
-                  "direct_reports_count": 1,
                   "dispute_fighter_enabled": true,
                   "dispute_rate": 1.1,
                   "economic_intelligence": true,
@@ -6383,6 +6406,10 @@ import WhopSDK
                       "title": "title"
                     }
                   ],
+                  "reports": {
+                    "direct_count": 1,
+                    "total_count": 1
+                  },
                   "require_2fa": true,
                   "required_actions": [
                     {
@@ -6967,7 +6994,6 @@ import WhopSDK
             customersL30D: Nullable<Int>.value(1),
             deletedAt: Nullable<String>.value("deleted_at"),
             description: Nullable<String>.value("description"),
-            directReportsCount: Optional(1),
             disputeFighterEnabled: true,
             disputeRate: Nullable<Double>.value(1.1),
             economicIntelligence: true,
@@ -7252,6 +7278,10 @@ import WhopSDK
                     title: "title"
                 )
             ]),
+            reports: Optional(TeamReports(
+                directCount: 1,
+                totalCount: 1
+            )),
             require2Fa: true,
             requiredActions: Nullable<[AccountRequiredAction]>.value([
                 AccountRequiredAction(
@@ -7805,7 +7835,6 @@ import WhopSDK
                   "customers_l30d": 1,
                   "deleted_at": "2026-01-01T12:00:00.000Z",
                   "description": "Mobile ceramic coating, paint correction, and interior detailing across the Austin metro.",
-                  "direct_reports_count": 0,
                   "dispute_fighter_enabled": false,
                   "dispute_rate": 0,
                   "economic_intelligence": false,
@@ -8029,6 +8058,10 @@ import WhopSDK
                       "title": "title"
                     }
                   ],
+                  "reports": {
+                    "direct_count": 0,
+                    "total_count": 0
+                  },
                   "require_2fa": false,
                   "required_actions": [
                     {
@@ -8482,7 +8515,6 @@ import WhopSDK
             customersL30D: Nullable<Int>.value(1),
             deletedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             description: Nullable<String>.value("Mobile ceramic coating, paint correction, and interior detailing across the Austin metro."),
-            directReportsCount: Optional(0),
             disputeFighterEnabled: false,
             disputeRate: Nullable<Double>.value(0),
             economicIntelligence: false,
@@ -8706,6 +8738,10 @@ import WhopSDK
                     title: "title"
                 )
             ]),
+            reports: Optional(TeamReports(
+                directCount: 0,
+                totalCount: 0
+            )),
             require2Fa: false,
             requiredActions: Nullable<[AccountRequiredAction]>.value([
                 AccountRequiredAction(
@@ -9199,7 +9235,6 @@ import WhopSDK
                   "customers_l30d": 1,
                   "deleted_at": "deleted_at",
                   "description": "description",
-                  "direct_reports_count": 1,
                   "dispute_fighter_enabled": true,
                   "dispute_rate": 1.1,
                   "economic_intelligence": true,
@@ -9472,6 +9507,10 @@ import WhopSDK
                       "title": "title"
                     }
                   ],
+                  "reports": {
+                    "direct_count": 1,
+                    "total_count": 1
+                  },
                   "require_2fa": true,
                   "required_actions": [
                     {
@@ -10056,7 +10095,6 @@ import WhopSDK
             customersL30D: Nullable<Int>.value(1),
             deletedAt: Nullable<String>.value("deleted_at"),
             description: Nullable<String>.value("description"),
-            directReportsCount: Optional(1),
             disputeFighterEnabled: true,
             disputeRate: Nullable<Double>.value(1.1),
             economicIntelligence: true,
@@ -10341,6 +10379,10 @@ import WhopSDK
                     title: "title"
                 )
             ]),
+            reports: Optional(TeamReports(
+                directCount: 1,
+                totalCount: 1
+            )),
             require2Fa: true,
             requiredActions: Nullable<[AccountRequiredAction]>.value([
                 AccountRequiredAction(
@@ -11007,7 +11049,6 @@ import WhopSDK
                   "customers_l30d": 1,
                   "deleted_at": "2026-01-01T12:00:00.000Z",
                   "description": "Mobile ceramic coating, paint correction, and interior detailing across the Austin metro.",
-                  "direct_reports_count": 0,
                   "dispute_fighter_enabled": false,
                   "dispute_rate": 0,
                   "economic_intelligence": false,
@@ -11231,6 +11272,10 @@ import WhopSDK
                       "title": "title"
                     }
                   ],
+                  "reports": {
+                    "direct_count": 0,
+                    "total_count": 0
+                  },
                   "require_2fa": false,
                   "required_actions": [
                     {
@@ -11684,7 +11729,6 @@ import WhopSDK
             customersL30D: Nullable<Int>.value(1),
             deletedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             description: Nullable<String>.value("Mobile ceramic coating, paint correction, and interior detailing across the Austin metro."),
-            directReportsCount: Optional(0),
             disputeFighterEnabled: false,
             disputeRate: Nullable<Double>.value(0),
             economicIntelligence: false,
@@ -11908,6 +11952,10 @@ import WhopSDK
                     title: "title"
                 )
             ]),
+            reports: Optional(TeamReports(
+                directCount: 0,
+                totalCount: 0
+            )),
             require2Fa: false,
             requiredActions: Nullable<[AccountRequiredAction]>.value([
                 AccountRequiredAction(
@@ -12404,7 +12452,6 @@ import WhopSDK
                   "customers_l30d": 1,
                   "deleted_at": "deleted_at",
                   "description": "description",
-                  "direct_reports_count": 1,
                   "dispute_fighter_enabled": true,
                   "dispute_rate": 1.1,
                   "economic_intelligence": true,
@@ -12677,6 +12724,10 @@ import WhopSDK
                       "title": "title"
                     }
                   ],
+                  "reports": {
+                    "direct_count": 1,
+                    "total_count": 1
+                  },
                   "require_2fa": true,
                   "required_actions": [
                     {
@@ -13261,7 +13312,6 @@ import WhopSDK
             customersL30D: Nullable<Int>.value(1),
             deletedAt: Nullable<String>.value("deleted_at"),
             description: Nullable<String>.value("description"),
-            directReportsCount: Optional(1),
             disputeFighterEnabled: true,
             disputeRate: Nullable<Double>.value(1.1),
             economicIntelligence: true,
@@ -13546,6 +13596,10 @@ import WhopSDK
                     title: "title"
                 )
             ]),
+            reports: Optional(TeamReports(
+                directCount: 1,
+                totalCount: 1
+            )),
             require2Fa: true,
             requiredActions: Nullable<[AccountRequiredAction]>.value([
                 AccountRequiredAction(
@@ -14155,7 +14209,6 @@ import WhopSDK
                   "customers_l30d": 1,
                   "deleted_at": "2026-01-01T12:00:00.000Z",
                   "description": "Mobile ceramic coating, paint correction, and interior detailing across the Austin metro.",
-                  "direct_reports_count": 0,
                   "dispute_fighter_enabled": false,
                   "dispute_rate": 0,
                   "economic_intelligence": false,
@@ -14379,6 +14432,10 @@ import WhopSDK
                       "title": "title"
                     }
                   ],
+                  "reports": {
+                    "direct_count": 0,
+                    "total_count": 0
+                  },
                   "require_2fa": false,
                   "required_actions": [
                     {
@@ -14832,7 +14889,6 @@ import WhopSDK
             customersL30D: Nullable<Int>.value(1),
             deletedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             description: Nullable<String>.value("Mobile ceramic coating, paint correction, and interior detailing across the Austin metro."),
-            directReportsCount: Optional(0),
             disputeFighterEnabled: false,
             disputeRate: Nullable<Double>.value(0),
             economicIntelligence: false,
@@ -15056,6 +15112,10 @@ import WhopSDK
                     title: "title"
                 )
             ]),
+            reports: Optional(TeamReports(
+                directCount: 0,
+                totalCount: 0
+            )),
             require2Fa: false,
             requiredActions: Nullable<[AccountRequiredAction]>.value([
                 AccountRequiredAction(
@@ -15553,7 +15613,6 @@ import WhopSDK
                   "customers_l30d": 1,
                   "deleted_at": "deleted_at",
                   "description": "description",
-                  "direct_reports_count": 1,
                   "dispute_fighter_enabled": true,
                   "dispute_rate": 1.1,
                   "economic_intelligence": true,
@@ -15826,6 +15885,10 @@ import WhopSDK
                       "title": "title"
                     }
                   ],
+                  "reports": {
+                    "direct_count": 1,
+                    "total_count": 1
+                  },
                   "require_2fa": true,
                   "required_actions": [
                     {
@@ -16410,7 +16473,6 @@ import WhopSDK
             customersL30D: Nullable<Int>.value(1),
             deletedAt: Nullable<String>.value("deleted_at"),
             description: Nullable<String>.value("description"),
-            directReportsCount: Optional(1),
             disputeFighterEnabled: true,
             disputeRate: Nullable<Double>.value(1.1),
             economicIntelligence: true,
@@ -16695,6 +16757,10 @@ import WhopSDK
                     title: "title"
                 )
             ]),
+            reports: Optional(TeamReports(
+                directCount: 1,
+                totalCount: 1
+            )),
             require2Fa: true,
             requiredActions: Nullable<[AccountRequiredAction]>.value([
                 AccountRequiredAction(
@@ -17448,7 +17514,6 @@ import WhopSDK
                   "customers_l30d": 1,
                   "deleted_at": "2026-01-01T12:00:00.000Z",
                   "description": "Mobile ceramic coating, paint correction, and interior detailing across the Austin metro.",
-                  "direct_reports_count": 0,
                   "dispute_fighter_enabled": false,
                   "dispute_rate": 0,
                   "economic_intelligence": false,
@@ -17672,6 +17737,10 @@ import WhopSDK
                       "title": "title"
                     }
                   ],
+                  "reports": {
+                    "direct_count": 0,
+                    "total_count": 0
+                  },
                   "require_2fa": false,
                   "required_actions": [
                     {
@@ -18125,7 +18194,6 @@ import WhopSDK
             customersL30D: Nullable<Int>.value(1),
             deletedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             description: Nullable<String>.value("Mobile ceramic coating, paint correction, and interior detailing across the Austin metro."),
-            directReportsCount: Optional(0),
             disputeFighterEnabled: false,
             disputeRate: Nullable<Double>.value(0),
             economicIntelligence: false,
@@ -18349,6 +18417,10 @@ import WhopSDK
                     title: "title"
                 )
             ]),
+            reports: Optional(TeamReports(
+                directCount: 0,
+                totalCount: 0
+            )),
             require2Fa: false,
             requiredActions: Nullable<[AccountRequiredAction]>.value([
                 AccountRequiredAction(
@@ -18845,7 +18917,6 @@ import WhopSDK
                   "customers_l30d": 1,
                   "deleted_at": "deleted_at",
                   "description": "description",
-                  "direct_reports_count": 1,
                   "dispute_fighter_enabled": true,
                   "dispute_rate": 1.1,
                   "economic_intelligence": true,
@@ -19118,6 +19189,10 @@ import WhopSDK
                       "title": "title"
                     }
                   ],
+                  "reports": {
+                    "direct_count": 1,
+                    "total_count": 1
+                  },
                   "require_2fa": true,
                   "required_actions": [
                     {
@@ -19702,7 +19777,6 @@ import WhopSDK
             customersL30D: Nullable<Int>.value(1),
             deletedAt: Nullable<String>.value("deleted_at"),
             description: Nullable<String>.value("description"),
-            directReportsCount: Optional(1),
             disputeFighterEnabled: true,
             disputeRate: Nullable<Double>.value(1.1),
             economicIntelligence: true,
@@ -19987,6 +20061,10 @@ import WhopSDK
                     title: "title"
                 )
             ]),
+            reports: Optional(TeamReports(
+                directCount: 1,
+                totalCount: 1
+            )),
             require2Fa: true,
             requiredActions: Nullable<[AccountRequiredAction]>.value([
                 AccountRequiredAction(

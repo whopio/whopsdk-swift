@@ -3686,6 +3686,7 @@ Sources/Schemas/TeamMemberAuthorizedRole.swift
 Sources/Schemas/TeamMemberManager.swift
 Sources/Schemas/TeamMemberRole.swift
 Sources/Schemas/TeamMemberStatus.swift
+Sources/Schemas/TeamReports.swift
 Sources/Schemas/TestWebhooksResponse.swift
 Sources/Schemas/TooManyRequestsErrorBody.swift
 Sources/Schemas/TooManyRequestsErrorBodyError.swift

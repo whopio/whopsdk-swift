@@ -7,8 +7,6 @@ public struct TeamMember: Codable, Hashable, Sendable {
     public let authorizedRole: Nullable<TeamMemberAuthorizedRole>
     /// When the member joined the team or the invite was sent, as an ISO 8601 timestamp. A member who was a customer first keeps the date they were given their role.
     public let createdAt: String
-    /// How many team members report directly to this member. `null` for invites.
-    public let directReportsCount: Nullable<Int>
     /// The member's email address. For an invite to an email with no Whop account yet, this is the invited address. Otherwise it is `null` unless the caller holds the `company:authorized_user:email:read` scope.
     public let email: Nullable<String>
     /// Team member ID. Accepted members have an ID starting with `ausr_` or `mber_`, and pending invites one starting with `ausri_`. Treat it as opaque: both member prefixes are accepted wherever a team member ID is.
@@ -19,6 +17,8 @@ public struct TeamMember: Codable, Hashable, Sendable {
     public let isPartner: Bool
     /// The first and last name on the member's approved identity verification, set only when the member has no profile name. Returned to the account's own API key when listing or retrieving a partner account's team members. `null` when the member has a profile name or no approved verification, for invites, on write responses, and for other callers.
     public let legalName: Nullable<String>
+    /// How many team members report to this member, directly and at every level. `null` for invites.
+    public let reports: Nullable<TeamReports>
     public let reportsToChain: Nullable<[TeamMemberManager]>
     /// The ID of the team member this member reports to, starting with `ausr_` or `mber_`; treat it as opaque. `null` when the member reports to the business directly, and for invites.
     public let reportsToId: Nullable<String>
@@ -39,12 +39,12 @@ public struct TeamMember: Codable, Hashable, Sendable {
         account: AccountParent,
         authorizedRole: Nullable<TeamMemberAuthorizedRole>,
         createdAt: String,
-        directReportsCount: Nullable<Int>,
         email: Nullable<String>,
         id: String,
         isAgent: Bool,
         isPartner: Bool,
         legalName: Nullable<String>,
+        reports: Nullable<TeamReports>,
         reportsToChain: Nullable<[TeamMemberManager]>,
         reportsToId: Nullable<String>,
         role: TeamMemberRole,
@@ -57,12 +57,12 @@ public struct TeamMember: Codable, Hashable, Sendable {
         self.account = account
         self.authorizedRole = authorizedRole
         self.createdAt = createdAt
-        self.directReportsCount = directReportsCount
         self.email = email
         self.id = id
         self.isAgent = isAgent
         self.isPartner = isPartner
         self.legalName = legalName
+        self.reports = reports
         self.reportsToChain = reportsToChain
         self.reportsToId = reportsToId
         self.role = role
@@ -78,12 +78,12 @@ public struct TeamMember: Codable, Hashable, Sendable {
         self.account = try container.decode(AccountParent.self, forKey: .account)
         self.authorizedRole = try container.decode(Nullable<TeamMemberAuthorizedRole>.self, forKey: .authorizedRole)
         self.createdAt = try container.decode(String.self, forKey: .createdAt)
-        self.directReportsCount = try container.decode(Nullable<Int>.self, forKey: .directReportsCount)
         self.email = try container.decode(Nullable<String>.self, forKey: .email)
         self.id = try container.decode(String.self, forKey: .id)
         self.isAgent = try container.decode(Bool.self, forKey: .isAgent)
         self.isPartner = try container.decode(Bool.self, forKey: .isPartner)
         self.legalName = try container.decode(Nullable<String>.self, forKey: .legalName)
+        self.reports = try container.decode(Nullable<TeamReports>.self, forKey: .reports)
         self.reportsToChain = try container.decode(Nullable<[TeamMemberManager]>.self, forKey: .reportsToChain)
         self.reportsToId = try container.decode(Nullable<String>.self, forKey: .reportsToId)
         self.role = try container.decode(TeamMemberRole.self, forKey: .role)
@@ -100,12 +100,12 @@ public struct TeamMember: Codable, Hashable, Sendable {
         try container.encode(self.account, forKey: .account)
         try container.encode(self.authorizedRole, forKey: .authorizedRole)
         try container.encode(self.createdAt, forKey: .createdAt)
-        try container.encode(self.directReportsCount, forKey: .directReportsCount)
         try container.encode(self.email, forKey: .email)
         try container.encode(self.id, forKey: .id)
         try container.encode(self.isAgent, forKey: .isAgent)
         try container.encode(self.isPartner, forKey: .isPartner)
         try container.encode(self.legalName, forKey: .legalName)
+        try container.encode(self.reports, forKey: .reports)
         try container.encode(self.reportsToChain, forKey: .reportsToChain)
         try container.encode(self.reportsToId, forKey: .reportsToId)
         try container.encode(self.role, forKey: .role)
@@ -120,12 +120,12 @@ public struct TeamMember: Codable, Hashable, Sendable {
         case account
         case authorizedRole = "authorized_role"
         case createdAt = "created_at"
-        case directReportsCount = "direct_reports_count"
         case email
         case id
         case isAgent = "is_agent"
         case isPartner = "is_partner"
         case legalName = "legal_name"
+        case reports
         case reportsToChain = "reports_to_chain"
         case reportsToId = "reports_to_id"
         case role
