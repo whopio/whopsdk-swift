@@ -1,6 +1,8 @@
 import Foundation
 
 public struct RetrieveFinancialReportsResponse: Codable, Hashable, Sendable {
+    /// Balances that make up the account total, each with its opening value, movements and closing value in USD. Set only on `balance_activity` reports in USD with no `line_types` or `direction` filter. The opening and closing values add up to `beginning_balance` and `ending_balance`. A balance with no value and no movement in the report is left out.
+    public let balances: [RetrieveFinancialReportsResponseBalancesItem]?
     public let beginningBalance: Nullable<Double>?
     /// Cashflow currencies ordered by volume in the requested period. Includes lifetime currencies unless `period_only_currencies` is true.
     public let currencies: [String]?
@@ -18,6 +20,7 @@ public struct RetrieveFinancialReportsResponse: Codable, Hashable, Sendable {
     public let additionalProperties: [String: JSONValue]
 
     public init(
+        balances: [RetrieveFinancialReportsResponseBalancesItem]? = nil,
         beginningBalance: Nullable<Double>? = nil,
         currencies: [String]? = nil,
         endingBalance: Nullable<Double>? = nil,
@@ -29,6 +32,7 @@ public struct RetrieveFinancialReportsResponse: Codable, Hashable, Sendable {
         total: Double,
         additionalProperties: [String: JSONValue] = .init()
     ) {
+        self.balances = balances
         self.beginningBalance = beginningBalance
         self.currencies = currencies
         self.endingBalance = endingBalance
@@ -43,6 +47,7 @@ public struct RetrieveFinancialReportsResponse: Codable, Hashable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.balances = try container.decodeIfPresent([RetrieveFinancialReportsResponseBalancesItem].self, forKey: .balances)
         self.beginningBalance = try container.decodeNullableIfPresent(Double.self, forKey: .beginningBalance)
         self.currencies = try container.decodeIfPresent([String].self, forKey: .currencies)
         self.endingBalance = try container.decodeNullableIfPresent(Double.self, forKey: .endingBalance)
@@ -58,6 +63,7 @@ public struct RetrieveFinancialReportsResponse: Codable, Hashable, Sendable {
     public func encode(to encoder: Encoder) throws -> Void {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
+        try container.encodeIfPresent(self.balances, forKey: .balances)
         try container.encodeNullableIfPresent(self.beginningBalance, forKey: .beginningBalance)
         try container.encodeIfPresent(self.currencies, forKey: .currencies)
         try container.encodeNullableIfPresent(self.endingBalance, forKey: .endingBalance)
@@ -71,6 +77,7 @@ public struct RetrieveFinancialReportsResponse: Codable, Hashable, Sendable {
 
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
+        case balances
         case beginningBalance = "beginning_balance"
         case currencies
         case endingBalance = "ending_balance"

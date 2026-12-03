@@ -9,6 +9,54 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "balances": [
+                    {
+                      "balance": "main",
+                      "closing_balance": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "closing_units": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "currency": "usd",
+                      "movements": [
+                        {
+                          "amount": {
+                            "amount": "-1234.56",
+                            "currency": "usd",
+                            "decimals": 2,
+                            "display_decimals": 2
+                          },
+                          "counterpart_balance": null,
+                          "line_category": "payment_gross",
+                          "units": {
+                            "amount": "-1234.56",
+                            "currency": "usd",
+                            "decimals": 2,
+                            "display_decimals": 2
+                          }
+                        }
+                      ],
+                      "opening_balance": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "opening_units": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      }
+                    }
+                  ],
                   "beginning_balance": 11480.02,
                   "currencies": [
                     "usd"
@@ -75,6 +123,54 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = RetrieveFinancialReportsResponse(
+            balances: Optional([
+                RetrieveFinancialReportsResponseBalancesItem(
+                    balance: RetrieveFinancialReportsResponseBalancesItemBalance.main,
+                    closingBalance: Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    ),
+                    closingUnits: Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    ),
+                    currency: "usd",
+                    movements: [
+                        RetrieveFinancialReportsResponseBalancesItemMovementsItem(
+                            amount: Money(
+                                amount: "-1234.56",
+                                currency: "usd",
+                                decimals: 2,
+                                displayDecimals: 2
+                            ),
+                            counterpartBalance: .null,
+                            lineCategory: "payment_gross",
+                            units: Money(
+                                amount: "-1234.56",
+                                currency: "usd",
+                                decimals: 2,
+                                displayDecimals: 2
+                            )
+                        )
+                    ],
+                    openingBalance: Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    ),
+                    openingUnits: Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )
+                )
+            ]),
             beginningBalance: Optional(Nullable<Double>.value(11480.02)),
             currencies: Optional([
                 "usd"
@@ -146,6 +242,132 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "balances": [
+                    {
+                      "balance": "main",
+                      "closing_balance": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "closing_units": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "currency": "currency",
+                      "movements": [
+                        {
+                          "amount": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
+                          "counterpart_balance": "main",
+                          "line_category": "line_category",
+                          "units": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          }
+                        },
+                        {
+                          "amount": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
+                          "counterpart_balance": "main",
+                          "line_category": "line_category",
+                          "units": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          }
+                        }
+                      ],
+                      "opening_balance": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "opening_units": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      }
+                    },
+                    {
+                      "balance": "main",
+                      "closing_balance": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "closing_units": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "currency": "currency",
+                      "movements": [
+                        {
+                          "amount": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
+                          "counterpart_balance": "main",
+                          "line_category": "line_category",
+                          "units": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          }
+                        },
+                        {
+                          "amount": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
+                          "counterpart_balance": "main",
+                          "line_category": "line_category",
+                          "units": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          }
+                        }
+                      ],
+                      "opening_balance": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "opening_units": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      }
+                    }
+                  ],
                   "beginning_balance": 1.1,
                   "currencies": [
                     "currencies",
@@ -236,6 +458,132 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = RetrieveFinancialReportsResponse(
+            balances: Optional([
+                RetrieveFinancialReportsResponseBalancesItem(
+                    balance: RetrieveFinancialReportsResponseBalancesItemBalance.main,
+                    closingBalance: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    ),
+                    closingUnits: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    ),
+                    currency: "currency",
+                    movements: [
+                        RetrieveFinancialReportsResponseBalancesItemMovementsItem(
+                            amount: Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            ),
+                            counterpartBalance: Nullable<RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance>.value(RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance.main),
+                            lineCategory: "line_category",
+                            units: Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )
+                        ),
+                        RetrieveFinancialReportsResponseBalancesItemMovementsItem(
+                            amount: Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            ),
+                            counterpartBalance: Nullable<RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance>.value(RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance.main),
+                            lineCategory: "line_category",
+                            units: Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )
+                        )
+                    ],
+                    openingBalance: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    ),
+                    openingUnits: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )
+                ),
+                RetrieveFinancialReportsResponseBalancesItem(
+                    balance: RetrieveFinancialReportsResponseBalancesItemBalance.main,
+                    closingBalance: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    ),
+                    closingUnits: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    ),
+                    currency: "currency",
+                    movements: [
+                        RetrieveFinancialReportsResponseBalancesItemMovementsItem(
+                            amount: Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            ),
+                            counterpartBalance: Nullable<RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance>.value(RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance.main),
+                            lineCategory: "line_category",
+                            units: Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )
+                        ),
+                        RetrieveFinancialReportsResponseBalancesItemMovementsItem(
+                            amount: Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            ),
+                            counterpartBalance: Nullable<RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance>.value(RetrieveFinancialReportsResponseBalancesItemMovementsItemCounterpartBalance.main),
+                            lineCategory: "line_category",
+                            units: Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )
+                        )
+                    ],
+                    openingBalance: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    ),
+                    openingUnits: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )
+                )
+            ]),
             beginningBalance: Optional(Nullable<Double>.value(1.1)),
             currencies: Optional([
                 "currencies",
