@@ -131,6 +131,7 @@ Sources/Requests/Requests+ExtendMembershipsRequest.swift
 Sources/Requests/Requests+FormCompanyAccountsRequest.swift
 Sources/Requests/Requests+GenerateMediaRequest.swift
 Sources/Requests/Requests+GeneratePdfInvoicesRequest.swift
+Sources/Requests/Requests+GenerateRecommendedActionsRequest.swift
 Sources/Requests/Requests+HideChannelsRequest.swift
 Sources/Requests/Requests+IdentityAccessTokensRequest.swift
 Sources/Requests/Requests+InviteMembershipsRequest.swift

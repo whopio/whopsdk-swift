@@ -53,6 +53,34 @@ public final class RecommendedActionsClient: Sendable {
         )
     }
 
+    /// Dismisses all of the account's ready actions and generates new ones considering the prompt. Refused while the account has no ready action.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import WhopSDK
+    ///
+    /// private func main() async throws {
+    ///     let client = Whop(
+    ///         baseURL: "https://api.whop.com/api/v1",
+    ///         token: "<token>"
+    ///     )
+    ///
+    ///     _ = try await client.recommendedActions.generate(request: .init(accountId: "biz_xxxxxxxxxxxxxx"))
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func generate(request: Requests.GenerateRecommendedActionsRequest, requestOptions: RequestOptions? = nil) async throws -> Void {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/recommended_actions/generate",
+            body: request,
+            requestOptions: requestOptions
+        )
+    }
+
     /// Retrieves one recommended action.
     ///
     /// ```swift

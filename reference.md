@@ -38085,6 +38085,80 @@ try await main()
 </dl>
 </details>
 
+<details><summary><code>client.recommendedActions.<a href="/Sources/Resources/RecommendedActions/RecommendedActionsClient.swift">generate</a>(request: Requests.GenerateRecommendedActionsRequest, requestOptions: RequestOptions?) -> Void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Dismisses all of the account's ready actions and generates new ones considering the prompt. Refused while the account has no ready action.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.recommendedActions.generate(request: .init(accountId: "biz_xxxxxxxxxxxxxx"))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Requests.GenerateRecommendedActionsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.recommendedActions.<a href="/Sources/Resources/RecommendedActions/RecommendedActionsClient.swift">retrieve</a>(id: String, requestOptions: RequestOptions?) -> RecommendedAction</code></summary>
 <dl>
 <dd>
