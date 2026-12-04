@@ -11,10 +11,10 @@ public struct ListStatsResponseDataItem: Codable, Hashable, Sendable {
     public let description: Nullable<String>
     /// Intervals of a time series of the metric. Empty when the metric has no time series.
     public let intervals: [String]
+    /// Whether a time series or report of the metric can get live updates. A read that also names a metric that is not live gets no live updates. With `breakdown_by` or the `average` aggregation, a live update reads the values again after a change.
+    public let isLive: Bool
     /// Key of the metric. Pass it in `metrics`.
     public let key: String
-    /// Whether a time series or report of the metric can get live updates. A read that also names a metric that is not live gets no live updates. With `breakdown_by` or the `average` aggregation, a live update reads the values again after a change.
-    public let live: Bool
     /// Params that each value of `mode` takes to name whose figures a read covers.
     public let modeParams: [ListStatsResponseDataItemModeParamsItem]
     /// Values of `mode` that the metric takes.
@@ -32,8 +32,8 @@ public struct ListStatsResponseDataItem: Codable, Hashable, Sendable {
         cumulativeWindows: [String],
         description: Nullable<String>,
         intervals: [String],
+        isLive: Bool,
         key: String,
-        live: Bool,
         modeParams: [ListStatsResponseDataItemModeParamsItem],
         modes: [String],
         properties: [ListStatsResponseDataItemPropertiesItem],
@@ -45,8 +45,8 @@ public struct ListStatsResponseDataItem: Codable, Hashable, Sendable {
         self.cumulativeWindows = cumulativeWindows
         self.description = description
         self.intervals = intervals
+        self.isLive = isLive
         self.key = key
-        self.live = live
         self.modeParams = modeParams
         self.modes = modes
         self.properties = properties
@@ -61,8 +61,8 @@ public struct ListStatsResponseDataItem: Codable, Hashable, Sendable {
         self.cumulativeWindows = try container.decode([String].self, forKey: .cumulativeWindows)
         self.description = try container.decode(Nullable<String>.self, forKey: .description)
         self.intervals = try container.decode([String].self, forKey: .intervals)
+        self.isLive = try container.decode(Bool.self, forKey: .isLive)
         self.key = try container.decode(String.self, forKey: .key)
-        self.live = try container.decode(Bool.self, forKey: .live)
         self.modeParams = try container.decode([ListStatsResponseDataItemModeParamsItem].self, forKey: .modeParams)
         self.modes = try container.decode([String].self, forKey: .modes)
         self.properties = try container.decode([ListStatsResponseDataItemPropertiesItem].self, forKey: .properties)
@@ -78,8 +78,8 @@ public struct ListStatsResponseDataItem: Codable, Hashable, Sendable {
         try container.encode(self.cumulativeWindows, forKey: .cumulativeWindows)
         try container.encode(self.description, forKey: .description)
         try container.encode(self.intervals, forKey: .intervals)
+        try container.encode(self.isLive, forKey: .isLive)
         try container.encode(self.key, forKey: .key)
-        try container.encode(self.live, forKey: .live)
         try container.encode(self.modeParams, forKey: .modeParams)
         try container.encode(self.modes, forKey: .modes)
         try container.encode(self.properties, forKey: .properties)
@@ -93,8 +93,8 @@ public struct ListStatsResponseDataItem: Codable, Hashable, Sendable {
         case cumulativeWindows = "cumulative_windows"
         case description
         case intervals
+        case isLive = "is_live"
         case key
-        case live
         case modeParams = "mode_params"
         case modes
         case properties

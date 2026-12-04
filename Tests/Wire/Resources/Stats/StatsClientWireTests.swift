@@ -30,8 +30,8 @@ import WhopSDK
                       "intervals": [
                         "week"
                       ],
+                      "is_live": true,
                       "key": "gross_profit_usd",
-                      "live": true,
                       "mode_params": [
                         {
                           "mode": "global",
@@ -89,8 +89,8 @@ import WhopSDK
                     intervals: [
                         "week"
                     ],
+                    isLive: true,
                     key: "gross_profit_usd",
-                    live: true,
                     modeParams: [
                         ListStatsResponseDataItemModeParamsItem(
                             mode: ListStatsResponseDataItemModeParamsItemMode.global,
@@ -161,8 +161,8 @@ import WhopSDK
                         "intervals",
                         "intervals"
                       ],
+                      "is_live": true,
                       "key": "key",
-                      "live": true,
                       "mode_params": [
                         {
                           "mode": "global",
@@ -243,8 +243,8 @@ import WhopSDK
                         "intervals",
                         "intervals"
                       ],
+                      "is_live": true,
                       "key": "key",
-                      "live": true,
                       "mode_params": [
                         {
                           "mode": "global",
@@ -337,8 +337,8 @@ import WhopSDK
                         "intervals",
                         "intervals"
                     ],
+                    isLive: true,
                     key: "key",
-                    live: true,
                     modeParams: [
                         ListStatsResponseDataItemModeParamsItem(
                             mode: ListStatsResponseDataItemModeParamsItemMode.global,
@@ -419,8 +419,8 @@ import WhopSDK
                         "intervals",
                         "intervals"
                     ],
+                    isLive: true,
                     key: "key",
-                    live: true,
                     modeParams: [
                         ListStatsResponseDataItemModeParamsItem(
                             mode: ListStatsResponseDataItemModeParamsItemMode.global,
