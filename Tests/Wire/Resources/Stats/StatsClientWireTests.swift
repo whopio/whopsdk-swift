@@ -31,13 +31,28 @@ import WhopSDK
                         "week"
                       ],
                       "key": "gross_profit_usd",
+                      "live": true,
+                      "mode_params": [
+                        {
+                          "mode": "global",
+                          "params": [
+                            "account_id"
+                          ]
+                        }
+                      ],
                       "modes": [
                         "global"
                       ],
                       "properties": [
                         {
-                          "description": "Business type of the account, such as `education`.",
-                          "key": "business_type"
+                          "breakdown_modes": [
+                            "public"
+                          ],
+                          "description": "Member of the team of a partner organization, prefixed `mber_`.",
+                          "key": "member",
+                          "modes": [
+                            "public"
+                          ]
                         }
                       ],
                       "unit": "count"
@@ -75,13 +90,28 @@ import WhopSDK
                         "week"
                     ],
                     key: "gross_profit_usd",
+                    live: true,
+                    modeParams: [
+                        ListStatsResponseDataItemModeParamsItem(
+                            mode: ListStatsResponseDataItemModeParamsItemMode.global,
+                            params: [
+                                ListStatsResponseDataItemModeParamsItemParamsItem.accountId
+                            ]
+                        )
+                    ],
                     modes: [
                         "global"
                     ],
                     properties: [
                         ListStatsResponseDataItemPropertiesItem(
-                            description: Nullable<String>.value("Business type of the account, such as `education`."),
-                            key: "business_type"
+                            breakdownModes: [
+                                "public"
+                            ],
+                            description: Nullable<String>.value("Member of the team of a partner organization, prefixed `mber_`."),
+                            key: "member",
+                            modes: [
+                                "public"
+                            ]
                         )
                     ],
                     unit: ListStatsResponseDataItemUnit.count
@@ -132,18 +162,51 @@ import WhopSDK
                         "intervals"
                       ],
                       "key": "key",
+                      "live": true,
+                      "mode_params": [
+                        {
+                          "mode": "global",
+                          "params": [
+                            "account_id",
+                            "account_id"
+                          ]
+                        },
+                        {
+                          "mode": "global",
+                          "params": [
+                            "account_id",
+                            "account_id"
+                          ]
+                        }
+                      ],
                       "modes": [
                         "modes",
                         "modes"
                       ],
                       "properties": [
                         {
+                          "breakdown_modes": [
+                            "breakdown_modes",
+                            "breakdown_modes"
+                          ],
                           "description": "description",
-                          "key": "key"
+                          "key": "key",
+                          "modes": [
+                            "modes",
+                            "modes"
+                          ]
                         },
                         {
+                          "breakdown_modes": [
+                            "breakdown_modes",
+                            "breakdown_modes"
+                          ],
                           "description": "description",
-                          "key": "key"
+                          "key": "key",
+                          "modes": [
+                            "modes",
+                            "modes"
+                          ]
                         }
                       ],
                       "unit": "count"
@@ -181,18 +244,51 @@ import WhopSDK
                         "intervals"
                       ],
                       "key": "key",
+                      "live": true,
+                      "mode_params": [
+                        {
+                          "mode": "global",
+                          "params": [
+                            "account_id",
+                            "account_id"
+                          ]
+                        },
+                        {
+                          "mode": "global",
+                          "params": [
+                            "account_id",
+                            "account_id"
+                          ]
+                        }
+                      ],
                       "modes": [
                         "modes",
                         "modes"
                       ],
                       "properties": [
                         {
+                          "breakdown_modes": [
+                            "breakdown_modes",
+                            "breakdown_modes"
+                          ],
                           "description": "description",
-                          "key": "key"
+                          "key": "key",
+                          "modes": [
+                            "modes",
+                            "modes"
+                          ]
                         },
                         {
+                          "breakdown_modes": [
+                            "breakdown_modes",
+                            "breakdown_modes"
+                          ],
                           "description": "description",
-                          "key": "key"
+                          "key": "key",
+                          "modes": [
+                            "modes",
+                            "modes"
+                          ]
                         }
                       ],
                       "unit": "count"
@@ -242,18 +338,51 @@ import WhopSDK
                         "intervals"
                     ],
                     key: "key",
+                    live: true,
+                    modeParams: [
+                        ListStatsResponseDataItemModeParamsItem(
+                            mode: ListStatsResponseDataItemModeParamsItemMode.global,
+                            params: [
+                                ListStatsResponseDataItemModeParamsItemParamsItem.accountId,
+                                ListStatsResponseDataItemModeParamsItemParamsItem.accountId
+                            ]
+                        ),
+                        ListStatsResponseDataItemModeParamsItem(
+                            mode: ListStatsResponseDataItemModeParamsItemMode.global,
+                            params: [
+                                ListStatsResponseDataItemModeParamsItemParamsItem.accountId,
+                                ListStatsResponseDataItemModeParamsItemParamsItem.accountId
+                            ]
+                        )
+                    ],
                     modes: [
                         "modes",
                         "modes"
                     ],
                     properties: [
                         ListStatsResponseDataItemPropertiesItem(
+                            breakdownModes: [
+                                "breakdown_modes",
+                                "breakdown_modes"
+                            ],
                             description: Nullable<String>.value("description"),
-                            key: "key"
+                            key: "key",
+                            modes: [
+                                "modes",
+                                "modes"
+                            ]
                         ),
                         ListStatsResponseDataItemPropertiesItem(
+                            breakdownModes: [
+                                "breakdown_modes",
+                                "breakdown_modes"
+                            ],
                             description: Nullable<String>.value("description"),
-                            key: "key"
+                            key: "key",
+                            modes: [
+                                "modes",
+                                "modes"
+                            ]
                         )
                     ],
                     unit: ListStatsResponseDataItemUnit.count
@@ -291,18 +420,51 @@ import WhopSDK
                         "intervals"
                     ],
                     key: "key",
+                    live: true,
+                    modeParams: [
+                        ListStatsResponseDataItemModeParamsItem(
+                            mode: ListStatsResponseDataItemModeParamsItemMode.global,
+                            params: [
+                                ListStatsResponseDataItemModeParamsItemParamsItem.accountId,
+                                ListStatsResponseDataItemModeParamsItemParamsItem.accountId
+                            ]
+                        ),
+                        ListStatsResponseDataItemModeParamsItem(
+                            mode: ListStatsResponseDataItemModeParamsItemMode.global,
+                            params: [
+                                ListStatsResponseDataItemModeParamsItemParamsItem.accountId,
+                                ListStatsResponseDataItemModeParamsItemParamsItem.accountId
+                            ]
+                        )
+                    ],
                     modes: [
                         "modes",
                         "modes"
                     ],
                     properties: [
                         ListStatsResponseDataItemPropertiesItem(
+                            breakdownModes: [
+                                "breakdown_modes",
+                                "breakdown_modes"
+                            ],
                             description: Nullable<String>.value("description"),
-                            key: "key"
+                            key: "key",
+                            modes: [
+                                "modes",
+                                "modes"
+                            ]
                         ),
                         ListStatsResponseDataItemPropertiesItem(
+                            breakdownModes: [
+                                "breakdown_modes",
+                                "breakdown_modes"
+                            ],
                             description: Nullable<String>.value("description"),
-                            key: "key"
+                            key: "key",
+                            modes: [
+                                "modes",
+                                "modes"
+                            ]
                         )
                     ],
                     unit: ListStatsResponseDataItemUnit.count
