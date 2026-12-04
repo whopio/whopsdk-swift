@@ -344,6 +344,7 @@ Sources/Resources/SetupIntents/Direct/SetupIntentsDirectClient.swift
 Sources/Resources/SetupIntents/SetupIntentsClient.swift
 Sources/Resources/Shipments/ShipmentsClient.swift
 Sources/Resources/SocialAccounts/SocialAccountsClient.swift
+Sources/Resources/Stats/Cohorts/CohortsClient.swift
 Sources/Resources/Stats/Reports/ReportsClient.swift
 Sources/Resources/Stats/StatsClient.swift
 Sources/Resources/Stats/TimeSeries/TimeSeriesClient.swift
@@ -687,6 +688,9 @@ Sources/Schemas/BountySubmissionLivestreamFeed.swift
 Sources/Schemas/BountySubmissionLivestreamFeedRecordingStatus.swift
 Sources/Schemas/BountySubmissionStatus.swift
 Sources/Schemas/BountyTypes.swift
+Sources/Schemas/BuildCohortsRequestInterval.swift
+Sources/Schemas/BuildCohortsRequestMode.swift
+Sources/Schemas/BuildCohortsResponse.swift
 Sources/Schemas/BuildReportsRequestAggregation.swift
 Sources/Schemas/BuildReportsRequestCompareTo.swift
 Sources/Schemas/BuildReportsRequestDirection.swift
@@ -1939,6 +1943,7 @@ Sources/Schemas/ListMembersRequestMembershipStatus.swift
 Sources/Schemas/ListMembersRequestMostRecentActionsItem.swift
 Sources/Schemas/ListMembersRequestOrder.swift
 Sources/Schemas/ListMembersRequestStatus.swift
+Sources/Schemas/ListMembersRequestSupportStatus.swift
 Sources/Schemas/ListMembersResponse.swift
 Sources/Schemas/ListMembersResponsePageInfo.swift
 Sources/Schemas/ListMembershipsRequestDirection.swift
@@ -2140,6 +2145,8 @@ Sources/Schemas/ListSocialAccountsResponsePageInfo.swift
 Sources/Schemas/ListStatsResponse.swift
 Sources/Schemas/ListStatsResponseDataItem.swift
 Sources/Schemas/ListStatsResponseDataItemAggregationsItem.swift
+Sources/Schemas/ListStatsResponseDataItemCohortAnchorsItem.swift
+Sources/Schemas/ListStatsResponseDataItemCohortAnchorsItemMode.swift
 Sources/Schemas/ListStatsResponseDataItemPropertiesItem.swift
 Sources/Schemas/ListStatsResponseDataItemUnit.swift
 Sources/Schemas/ListSubmissionsRequestDirection.swift
@@ -3630,6 +3637,9 @@ Sources/Schemas/SocialAccountParent.swift
 Sources/Schemas/SocialAccountParentPlatform.swift
 Sources/Schemas/SocialAccountPlatform.swift
 Sources/Schemas/SpecificFeeOrigins.swift
+Sources/Schemas/StatsCohorts.swift
+Sources/Schemas/StatsCohortsCohortsItem.swift
+Sources/Schemas/StatsCohortsCohortsItemPointsItem.swift
 Sources/Schemas/StatsColumn.swift
 Sources/Schemas/StatsColumnAggregation.swift
 Sources/Schemas/StatsColumnType.swift
@@ -4279,6 +4289,7 @@ Tests/Wire/Resources/SetupIntents/Direct/SetupIntentsDirectClientWireTests.swift
 Tests/Wire/Resources/SetupIntents/SetupIntentsClientWireTests.swift
 Tests/Wire/Resources/Shipments/ShipmentsClientWireTests.swift
 Tests/Wire/Resources/SocialAccounts/SocialAccountsClientWireTests.swift
+Tests/Wire/Resources/Stats/Cohorts/CohortsClientWireTests.swift
 Tests/Wire/Resources/Stats/Reports/ReportsClientWireTests.swift
 Tests/Wire/Resources/Stats/StatsClientWireTests.swift
 Tests/Wire/Resources/Stats/TimeSeries/TimeSeriesClientWireTests.swift

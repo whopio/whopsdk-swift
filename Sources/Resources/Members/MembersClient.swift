@@ -58,6 +58,7 @@ public final class MembersClient: Sendable {
     /// - Parameter affiliateId: Only return members this affiliate referred, prefixed `aff_`. Requires `affiliate:basic:read` and sorts by `created_at` only. Unknown IDs match nothing.
     /// - Parameter buyerAccountIds: Only return members bought by these accounts, prefixed `biz_`. Unknown IDs match nothing.
     /// - Parameter metadata: JSON-encoded object of key and value pairs. Only returns members whose own metadata holds every pair with exactly that value, for example `{"utm_source":"twitter"}`. Takes up to 5 keys. Only the account's newest 50,000 members are searched, and a search that takes over 5 seconds returns a 400. Stored numbers and true or false values match their text. Nested query keys such as `metadata[utm_source]=twitter` also work.
+    /// - Parameter supportStatus: Only return customers whose support chat with the account is in this state. `needs_reply` means the customer wrote last and the chat is unresolved. `responded` means the team wrote last and the chat is unresolved. `resolved` means the chat was resolved. Combines with the other filters. Requires `support_chat:read`.
     /// - Parameter query: Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.
     /// - Parameter createdAfter: Only members who joined after this ISO 8601 timestamp.
     /// - Parameter createdBefore: Only members who joined before this ISO 8601 timestamp.
@@ -69,7 +70,7 @@ public final class MembersClient: Sendable {
     /// - Parameter before: Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
     /// - Parameter includeTotalCount: Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func list(accountId: String? = nil, accessLevel: ListMembersRequestAccessLevel? = nil, status: ListMembersRequestStatus? = nil, userIds: [String]? = nil, mostRecentActions: [ListMembersRequestMostRecentActionsItem]? = nil, membershipStatus: ListMembersRequestMembershipStatus? = nil, productIds: [String]? = nil, variantIds: [String]? = nil, promoCodeIds: [String]? = nil, affiliateId: String? = nil, buyerAccountIds: [String]? = nil, metadata: String? = nil, query: String? = nil, createdAfter: String? = nil, createdBefore: String? = nil, order: ListMembersRequestOrder? = nil, direction: ListMembersRequestDirection? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, includeTotalCount: Bool? = nil, requestOptions: RequestOptions? = nil) async throws -> ListMembersResponse {
+    public func list(accountId: String? = nil, accessLevel: ListMembersRequestAccessLevel? = nil, status: ListMembersRequestStatus? = nil, userIds: [String]? = nil, mostRecentActions: [ListMembersRequestMostRecentActionsItem]? = nil, membershipStatus: ListMembersRequestMembershipStatus? = nil, productIds: [String]? = nil, variantIds: [String]? = nil, promoCodeIds: [String]? = nil, affiliateId: String? = nil, buyerAccountIds: [String]? = nil, metadata: String? = nil, supportStatus: ListMembersRequestSupportStatus? = nil, query: String? = nil, createdAfter: String? = nil, createdBefore: String? = nil, order: ListMembersRequestOrder? = nil, direction: ListMembersRequestDirection? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, includeTotalCount: Bool? = nil, requestOptions: RequestOptions? = nil) async throws -> ListMembersResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/members",
@@ -86,6 +87,7 @@ public final class MembersClient: Sendable {
                 "affiliate_id": affiliateId.map { .string($0) }, 
                 "buyer_account_ids": buyerAccountIds.map { .stringArray($0) }, 
                 "metadata": metadata.map { .string($0) }, 
+                "support_status": supportStatus.map { .string($0.rawValue) }, 
                 "query": query.map { .string($0) }, 
                 "created_after": createdAfter.map { .string($0) }, 
                 "created_before": createdBefore.map { .string($0) }, 

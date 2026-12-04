@@ -1,17 +1,19 @@
 import Foundation
 
 public final class StatsClient: Sendable {
+    public let cohorts: CohortsClient
     public let reports: ReportsClient
     public let timeSeries: TimeSeriesClient
     private let httpClient: HTTPClient
 
     init(config: ClientConfig) {
+        self.cohorts = CohortsClient(config: config)
         self.reports = ReportsClient(config: config)
         self.timeSeries = TimeSeriesClient(config: config)
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Lists the metrics that `GET /stats/time_series` and `GET /stats/reports` read, with the unit, intervals, aggregations, properties and modes of each.
+    /// Lists the metrics that `GET /stats/time_series`, `GET /stats/reports` and `GET /stats/cohorts` read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
     ///
     /// ```swift
     /// import Foundation

@@ -14,6 +14,15 @@ import WhopSDK
                       "aggregations": [
                         "sum"
                       ],
+                      "cohort_anchors": [
+                        {
+                          "anchor": "first_network_volume_usd",
+                          "intervals": [
+                            "week"
+                          ],
+                          "mode": "global"
+                        }
+                      ],
                       "cumulative_windows": [
                         "cumulative_windows"
                       ],
@@ -48,6 +57,15 @@ import WhopSDK
                 ListStatsResponseDataItem(
                     aggregations: [
                         ListStatsResponseDataItemAggregationsItem.sum
+                    ],
+                    cohortAnchors: [
+                        ListStatsResponseDataItemCohortAnchorsItem(
+                            anchor: "first_network_volume_usd",
+                            intervals: [
+                                "week"
+                            ],
+                            mode: ListStatsResponseDataItemCohortAnchorsItemMode.global
+                        )
                     ],
                     cumulativeWindows: [
                         "cumulative_windows"
@@ -86,6 +104,24 @@ import WhopSDK
                         "sum",
                         "sum"
                       ],
+                      "cohort_anchors": [
+                        {
+                          "anchor": "anchor",
+                          "intervals": [
+                            "intervals",
+                            "intervals"
+                          ],
+                          "mode": "global"
+                        },
+                        {
+                          "anchor": "anchor",
+                          "intervals": [
+                            "intervals",
+                            "intervals"
+                          ],
+                          "mode": "global"
+                        }
+                      ],
                       "cumulative_windows": [
                         "cumulative_windows",
                         "cumulative_windows"
@@ -116,6 +152,24 @@ import WhopSDK
                       "aggregations": [
                         "sum",
                         "sum"
+                      ],
+                      "cohort_anchors": [
+                        {
+                          "anchor": "anchor",
+                          "intervals": [
+                            "intervals",
+                            "intervals"
+                          ],
+                          "mode": "global"
+                        },
+                        {
+                          "anchor": "anchor",
+                          "intervals": [
+                            "intervals",
+                            "intervals"
+                          ],
+                          "mode": "global"
+                        }
                       ],
                       "cumulative_windows": [
                         "cumulative_windows",
@@ -160,6 +214,24 @@ import WhopSDK
                         ListStatsResponseDataItemAggregationsItem.sum,
                         ListStatsResponseDataItemAggregationsItem.sum
                     ],
+                    cohortAnchors: [
+                        ListStatsResponseDataItemCohortAnchorsItem(
+                            anchor: "anchor",
+                            intervals: [
+                                "intervals",
+                                "intervals"
+                            ],
+                            mode: ListStatsResponseDataItemCohortAnchorsItemMode.global
+                        ),
+                        ListStatsResponseDataItemCohortAnchorsItem(
+                            anchor: "anchor",
+                            intervals: [
+                                "intervals",
+                                "intervals"
+                            ],
+                            mode: ListStatsResponseDataItemCohortAnchorsItemMode.global
+                        )
+                    ],
                     cumulativeWindows: [
                         "cumulative_windows",
                         "cumulative_windows"
@@ -190,6 +262,24 @@ import WhopSDK
                     aggregations: [
                         ListStatsResponseDataItemAggregationsItem.sum,
                         ListStatsResponseDataItemAggregationsItem.sum
+                    ],
+                    cohortAnchors: [
+                        ListStatsResponseDataItemCohortAnchorsItem(
+                            anchor: "anchor",
+                            intervals: [
+                                "intervals",
+                                "intervals"
+                            ],
+                            mode: ListStatsResponseDataItemCohortAnchorsItemMode.global
+                        ),
+                        ListStatsResponseDataItemCohortAnchorsItem(
+                            anchor: "anchor",
+                            intervals: [
+                                "intervals",
+                                "intervals"
+                            ],
+                            mode: ListStatsResponseDataItemCohortAnchorsItemMode.global
+                        )
                     ],
                     cumulativeWindows: [
                         "cumulative_windows",

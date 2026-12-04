@@ -4,6 +4,83 @@ import Testing
 
 @Suite(.serialized)
 struct LiveReadParityTests {
+    @Test("stats.cohorts.build: watchBuild and waitForBuild take build's parameters, then their options")
+    func statsCohortsBuildSignatures() {
+        let resource = Whop(baseURL: "https://live-parity.invalid", token: "parity-token").stats.cohorts
+        let read: (String, BuildCohortsRequestMode?, String?, String?, String?, String?, String?, String, BuildCohortsRequestInterval, String?, RequestOptions?) async throws -> BuildCohortsResponse = resource.build(metrics:mode:accountId:userId:period:from:to:anchor:interval:ages:requestOptions:)
+        let watch: (String, BuildCohortsRequestMode?, String?, String?, String?, String?, String?, String, BuildCohortsRequestInterval, String?, RequestOptions?, TimeInterval, LiveRead.OnDisconnect?) -> AsyncThrowingStream<BuildCohortsResponse, any Error> =
+            resource.watchBuild(metrics:mode:accountId:userId:period:from:to:anchor:interval:ages:requestOptions:maxBackoff:onDisconnect:)
+        let waitFor: (
+            String, BuildCohortsRequestMode?, String?, String?, String?, String?, String?, String, BuildCohortsRequestInterval, String?, RequestOptions?,
+            @escaping @Sendable (BuildCohortsResponse) -> Bool,
+            (@Sendable (BuildCohortsResponse) -> Bool)?,
+            TimeInterval?,
+            TimeInterval,
+            LiveRead.OnDisconnect?
+        ) async throws -> BuildCohortsResponse = resource.waitForBuild(metrics:mode:accountId:userId:period:from:to:anchor:interval:ages:requestOptions:until:failWhen:timeout:maxBackoff:onDisconnect:)
+        let calls = { () async throws in
+            _ = try await resource.build(metrics: "metrics 1/2", anchor: "anchor 1/2", interval: BuildCohortsRequestInterval(rawValue: "day")!)
+            _ = resource.watchBuild(metrics: "metrics 1/2", anchor: "anchor 1/2", interval: BuildCohortsRequestInterval(rawValue: "day")!)
+            _ = try await resource.waitForBuild(metrics: "metrics 1/2", anchor: "anchor 1/2", interval: BuildCohortsRequestInterval(rawValue: "day")!, until: { _ in true })
+        }
+        _ = (read, watch, waitFor, calls)
+    }
+
+    @Test("stats.cohorts.build: watchBuild and waitForBuild send the request build sends, asking for the event stream")
+    func statsCohortsBuildRequests() async throws {
+        let recorder = LiveParityRecorder()
+        let resource = Whop(baseURL: recorder.baseURL, token: "parity-token", urlSession: recorder.session).stats.cohorts
+
+        await #expect(throws: WhopSDKError.self) {
+            _ = try await resource.build(
+                metrics: "metrics 1/2",
+                mode: BuildCohortsRequestMode(rawValue: "global")!,
+                accountId: "account_id 1/2",
+                userId: "user_id 1/2",
+                period: "period 1/2",
+                from: "from 1/2",
+                to: "to 1/2",
+                anchor: "anchor 1/2",
+                interval: BuildCohortsRequestInterval(rawValue: "day")!,
+                ages: "ages 1/2",
+                requestOptions: LiveParityRecorder.requestOptions
+            )
+        }
+        await #expect(throws: WhopSDKError.self) {
+            for try await _ in resource.watchBuild(
+                metrics: "metrics 1/2",
+                mode: BuildCohortsRequestMode(rawValue: "global")!,
+                accountId: "account_id 1/2",
+                userId: "user_id 1/2",
+                period: "period 1/2",
+                from: "from 1/2",
+                to: "to 1/2",
+                anchor: "anchor 1/2",
+                interval: BuildCohortsRequestInterval(rawValue: "day")!,
+                ages: "ages 1/2",
+                requestOptions: LiveParityRecorder.requestOptions
+            ) {}
+        }
+        await #expect(throws: WhopSDKError.self) {
+            _ = try await resource.waitForBuild(
+                metrics: "metrics 1/2",
+                mode: BuildCohortsRequestMode(rawValue: "global")!,
+                accountId: "account_id 1/2",
+                userId: "user_id 1/2",
+                period: "period 1/2",
+                from: "from 1/2",
+                to: "to 1/2",
+                anchor: "anchor 1/2",
+                interval: BuildCohortsRequestInterval(rawValue: "day")!,
+                ages: "ages 1/2",
+                requestOptions: LiveParityRecorder.requestOptions,
+                until: { _ in true }
+            )
+        }
+
+        try recorder.expectStreamedTheRead(times: 2)
+    }
+
     @Test("stats.reports.build: watchBuild and waitForBuild take build's parameters, then their options")
     func statsReportsBuildSignatures() {
         let resource = Whop(baseURL: "https://live-parity.invalid", token: "parity-token").stats.reports

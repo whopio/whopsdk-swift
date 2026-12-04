@@ -3,6 +3,8 @@ import Foundation
 public struct ListStatsResponseDataItem: Codable, Hashable, Sendable {
     /// Aggregations of the metric over a period. The first is the default. Empty when the metric has one value for the full period.
     public let aggregations: [ListStatsResponseDataItemAggregationsItem]
+    /// Cohorts that `GET /stats/cohorts` builds from the metric. Empty when it builds none.
+    public let cohortAnchors: [ListStatsResponseDataItemCohortAnchorsItem]
     /// Values of `window` that the metric takes. Empty when it takes none.
     public let cumulativeWindows: [String]
     /// What the metric measures.
@@ -22,6 +24,7 @@ public struct ListStatsResponseDataItem: Codable, Hashable, Sendable {
 
     public init(
         aggregations: [ListStatsResponseDataItemAggregationsItem],
+        cohortAnchors: [ListStatsResponseDataItemCohortAnchorsItem],
         cumulativeWindows: [String],
         description: Nullable<String>,
         intervals: [String],
@@ -32,6 +35,7 @@ public struct ListStatsResponseDataItem: Codable, Hashable, Sendable {
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.aggregations = aggregations
+        self.cohortAnchors = cohortAnchors
         self.cumulativeWindows = cumulativeWindows
         self.description = description
         self.intervals = intervals
@@ -45,6 +49,7 @@ public struct ListStatsResponseDataItem: Codable, Hashable, Sendable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.aggregations = try container.decode([ListStatsResponseDataItemAggregationsItem].self, forKey: .aggregations)
+        self.cohortAnchors = try container.decode([ListStatsResponseDataItemCohortAnchorsItem].self, forKey: .cohortAnchors)
         self.cumulativeWindows = try container.decode([String].self, forKey: .cumulativeWindows)
         self.description = try container.decode(Nullable<String>.self, forKey: .description)
         self.intervals = try container.decode([String].self, forKey: .intervals)
@@ -59,6 +64,7 @@ public struct ListStatsResponseDataItem: Codable, Hashable, Sendable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.aggregations, forKey: .aggregations)
+        try container.encode(self.cohortAnchors, forKey: .cohortAnchors)
         try container.encode(self.cumulativeWindows, forKey: .cumulativeWindows)
         try container.encode(self.description, forKey: .description)
         try container.encode(self.intervals, forKey: .intervals)
@@ -71,6 +77,7 @@ public struct ListStatsResponseDataItem: Codable, Hashable, Sendable {
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
         case aggregations
+        case cohortAnchors = "cohort_anchors"
         case cumulativeWindows = "cumulative_windows"
         case description
         case intervals
