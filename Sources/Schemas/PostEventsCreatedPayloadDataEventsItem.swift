@@ -19,7 +19,7 @@ public struct PostEventsCreatedPayloadDataEventsItem: Codable, Hashable, Sendabl
     public let related: PostEventsCreatedPayloadDataEventsItemRelated?
     /// The page title.
     public let title: Nullable<String>?
-    /// The page the event happened on.
+    /// The page the event happened on. On `checkout_started`, a link that reopens the cart on any device.
     public let url: Nullable<String>?
     /// Who the event was about, as far as the page knew. Keys the event did not carry are left out.
     public let user: PostEventsCreatedPayloadDataEventsItemUser
