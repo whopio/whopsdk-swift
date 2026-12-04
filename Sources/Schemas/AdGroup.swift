@@ -95,7 +95,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
     public let linkClicks: Double
     /// The object that shows the ad group's ads. `null` outside a `physical` campaign.
     public let medium: Nullable<AdGroupMedium>
-    /// When the ad group next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule`: Whop pauses the ad group, and runners must not deliver it. `null` when it has no schedule.
+    /// When the ad group next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule` and Whop pauses the ad group. `null` when it has no schedule.
     public let nextScheduleChangeAt: Nullable<String>
     /// USD value of pixel-attributed purchases.
     public let purchaseValue: Double

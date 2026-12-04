@@ -85,7 +85,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
     public let leads: Double
     /// Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform.
     public let linkClicks: Double
-    /// When the campaign next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule`: Whop pauses the campaign, and runners must not deliver it. `null` when it has no schedule.
+    /// When the campaign next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule` and Whop pauses the campaign. `null` when it has no schedule.
     public let nextScheduleChangeAt: Nullable<String>
     /// The goal the campaign optimizes toward. `awareness` optimizes for impressions. `engagement` appears only on campaigns created before it was retired.
     public let objective: Nullable<AdCampaignObjective>

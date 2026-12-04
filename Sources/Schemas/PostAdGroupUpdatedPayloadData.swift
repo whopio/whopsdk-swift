@@ -39,7 +39,7 @@ public struct PostAdGroupUpdatedPayloadData: Codable, Hashable, Sendable {
     public let learningProgress: Nullable<AdGroupLearningProgress>
     /// The object that shows the ad group's ads. `null` outside a `physical` campaign.
     public let medium: Nullable<PostAdGroupUpdatedPayloadDataMedium>
-    /// When the ad group next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule`: Whop pauses the ad group, and runners must not deliver it. `null` when it has no schedule.
+    /// When the ad group next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule` and Whop pauses the ad group. `null` when it has no schedule.
     public let nextScheduleChangeAt: Nullable<String>
     /// Locations targeted and excluded.
     public let regions: AdGroupRegions

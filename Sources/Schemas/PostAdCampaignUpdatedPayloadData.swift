@@ -29,7 +29,7 @@ public struct PostAdCampaignUpdatedPayloadData: Codable, Hashable, Sendable {
     /// Unique identifier for the ad campaign, prefixed `adcamp_`.
     public let id: String
     public let issues: [AdPlatformIssue]
-    /// When the campaign next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule`: Whop pauses the campaign, and runners must not deliver it. `null` when it has no schedule.
+    /// When the campaign next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule` and Whop pauses the campaign. `null` when it has no schedule.
     public let nextScheduleChangeAt: Nullable<String>
     /// The goal the campaign optimizes toward. `awareness` optimizes for impressions. `engagement` appears only on campaigns created before it was retired.
     public let objective: Nullable<PostAdCampaignUpdatedPayloadDataObjective>
