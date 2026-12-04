@@ -91,6 +91,9 @@ import WhopSDK
                     "support_email": "support_email",
                     "support_url": "support_url"
                   },
+                  "dispute_alert_auto_refund_locked": false,
+                  "dispute_alert_auto_refund_minimum_usd": 500,
+                  "dispute_alert_auto_refund_threshold_usd": 500,
                   "dispute_fighter_enabled": false,
                   "economic_intelligence": false,
                   "economic_intelligence_auto_renew": false,
@@ -241,6 +244,9 @@ import WhopSDK
                 supportEmail: Nullable<String>.value("support_email"),
                 supportUrl: Nullable<String>.value("support_url")
             )),
+            disputeAlertAutoRefundLocked: false,
+            disputeAlertAutoRefundMinimumUsd: 500,
+            disputeAlertAutoRefundThresholdUsd: 500,
             disputeFighterEnabled: false,
             economicIntelligence: false,
             economicIntelligenceAutoRenew: false,
@@ -417,6 +423,9 @@ import WhopSDK
                     "support_email": "support_email",
                     "support_url": "support_url"
                   },
+                  "dispute_alert_auto_refund_locked": true,
+                  "dispute_alert_auto_refund_minimum_usd": 1,
+                  "dispute_alert_auto_refund_threshold_usd": 1,
                   "dispute_fighter_enabled": true,
                   "economic_intelligence": true,
                   "economic_intelligence_auto_renew": true,
@@ -607,6 +616,9 @@ import WhopSDK
                 supportEmail: Nullable<String>.value("support_email"),
                 supportUrl: Nullable<String>.value("support_url")
             )),
+            disputeAlertAutoRefundLocked: true,
+            disputeAlertAutoRefundMinimumUsd: 1,
+            disputeAlertAutoRefundThresholdUsd: 1,
             disputeFighterEnabled: true,
             economicIntelligence: true,
             economicIntelligenceAutoRenew: true,
@@ -779,6 +791,9 @@ import WhopSDK
                     "support_email": "support_email",
                     "support_url": "support_url"
                   },
+                  "dispute_alert_auto_refund_locked": false,
+                  "dispute_alert_auto_refund_minimum_usd": 500,
+                  "dispute_alert_auto_refund_threshold_usd": 500,
                   "dispute_fighter_enabled": false,
                   "economic_intelligence": false,
                   "economic_intelligence_auto_renew": false,
@@ -929,6 +944,9 @@ import WhopSDK
                 supportEmail: Nullable<String>.value("support_email"),
                 supportUrl: Nullable<String>.value("support_url")
             )),
+            disputeAlertAutoRefundLocked: false,
+            disputeAlertAutoRefundMinimumUsd: 500,
+            disputeAlertAutoRefundThresholdUsd: 500,
             disputeFighterEnabled: false,
             economicIntelligence: false,
             economicIntelligenceAutoRenew: false,
@@ -1106,6 +1124,9 @@ import WhopSDK
                     "support_email": "support_email",
                     "support_url": "support_url"
                   },
+                  "dispute_alert_auto_refund_locked": true,
+                  "dispute_alert_auto_refund_minimum_usd": 1,
+                  "dispute_alert_auto_refund_threshold_usd": 1,
                   "dispute_fighter_enabled": true,
                   "economic_intelligence": true,
                   "economic_intelligence_auto_renew": true,
@@ -1296,6 +1317,9 @@ import WhopSDK
                 supportEmail: Nullable<String>.value("support_email"),
                 supportUrl: Nullable<String>.value("support_url")
             )),
+            disputeAlertAutoRefundLocked: true,
+            disputeAlertAutoRefundMinimumUsd: 1,
+            disputeAlertAutoRefundThresholdUsd: 1,
             disputeFighterEnabled: true,
             economicIntelligence: true,
             economicIntelligenceAutoRenew: true,

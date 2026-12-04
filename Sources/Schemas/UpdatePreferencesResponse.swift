@@ -29,6 +29,12 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
     public let coversSubaccountNegativeBalances: Nullable<Bool>
     /// The saved customer tracking settings for the hosted tracking page and Element, with defaults applied. `null` until set; tracking is off unless `enabled` is `true`.
     public let customerTracking: Nullable<CustomerTrackingPreferences>
+    /// Whether Whop has locked `dispute_alert_auto_refund_threshold_usd`, so the account cannot change it.
+    public let disputeAlertAutoRefundLocked: Bool
+    /// The lowest `dispute_alert_auto_refund_threshold_usd` the account can set. It is higher for accounts under 60 days old.
+    public let disputeAlertAutoRefundMinimumUsd: Int
+    /// Dispute alerts on payments up to this amount in USD are refunded automatically. Equals `dispute_alert_auto_refund_minimum_usd` until the account sets its own.
+    public let disputeAlertAutoRefundThresholdUsd: Int
     /// Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins.
     public let disputeFighterEnabled: Bool
     /// Whether Economic Intelligence is on for the account. It turns off automatically at `economic_intelligence_ends_at`.
@@ -87,6 +93,9 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
         cardsNotifications: Bool,
         coversSubaccountNegativeBalances: Nullable<Bool>,
         customerTracking: Nullable<CustomerTrackingPreferences>,
+        disputeAlertAutoRefundLocked: Bool,
+        disputeAlertAutoRefundMinimumUsd: Int,
+        disputeAlertAutoRefundThresholdUsd: Int,
         disputeFighterEnabled: Bool,
         economicIntelligence: Bool,
         economicIntelligenceAutoRenew: Bool,
@@ -123,6 +132,9 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
         self.cardsNotifications = cardsNotifications
         self.coversSubaccountNegativeBalances = coversSubaccountNegativeBalances
         self.customerTracking = customerTracking
+        self.disputeAlertAutoRefundLocked = disputeAlertAutoRefundLocked
+        self.disputeAlertAutoRefundMinimumUsd = disputeAlertAutoRefundMinimumUsd
+        self.disputeAlertAutoRefundThresholdUsd = disputeAlertAutoRefundThresholdUsd
         self.disputeFighterEnabled = disputeFighterEnabled
         self.economicIntelligence = economicIntelligence
         self.economicIntelligenceAutoRenew = economicIntelligenceAutoRenew
@@ -162,6 +174,9 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
         self.cardsNotifications = try container.decode(Bool.self, forKey: .cardsNotifications)
         self.coversSubaccountNegativeBalances = try container.decode(Nullable<Bool>.self, forKey: .coversSubaccountNegativeBalances)
         self.customerTracking = try container.decode(Nullable<CustomerTrackingPreferences>.self, forKey: .customerTracking)
+        self.disputeAlertAutoRefundLocked = try container.decode(Bool.self, forKey: .disputeAlertAutoRefundLocked)
+        self.disputeAlertAutoRefundMinimumUsd = try container.decode(Int.self, forKey: .disputeAlertAutoRefundMinimumUsd)
+        self.disputeAlertAutoRefundThresholdUsd = try container.decode(Int.self, forKey: .disputeAlertAutoRefundThresholdUsd)
         self.disputeFighterEnabled = try container.decode(Bool.self, forKey: .disputeFighterEnabled)
         self.economicIntelligence = try container.decode(Bool.self, forKey: .economicIntelligence)
         self.economicIntelligenceAutoRenew = try container.decode(Bool.self, forKey: .economicIntelligenceAutoRenew)
@@ -202,6 +217,9 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
         try container.encode(self.cardsNotifications, forKey: .cardsNotifications)
         try container.encode(self.coversSubaccountNegativeBalances, forKey: .coversSubaccountNegativeBalances)
         try container.encode(self.customerTracking, forKey: .customerTracking)
+        try container.encode(self.disputeAlertAutoRefundLocked, forKey: .disputeAlertAutoRefundLocked)
+        try container.encode(self.disputeAlertAutoRefundMinimumUsd, forKey: .disputeAlertAutoRefundMinimumUsd)
+        try container.encode(self.disputeAlertAutoRefundThresholdUsd, forKey: .disputeAlertAutoRefundThresholdUsd)
         try container.encode(self.disputeFighterEnabled, forKey: .disputeFighterEnabled)
         try container.encode(self.economicIntelligence, forKey: .economicIntelligence)
         try container.encode(self.economicIntelligenceAutoRenew, forKey: .economicIntelligenceAutoRenew)
@@ -240,6 +258,9 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
         case cardsNotifications = "cards_notifications"
         case coversSubaccountNegativeBalances = "covers_subaccount_negative_balances"
         case customerTracking = "customer_tracking"
+        case disputeAlertAutoRefundLocked = "dispute_alert_auto_refund_locked"
+        case disputeAlertAutoRefundMinimumUsd = "dispute_alert_auto_refund_minimum_usd"
+        case disputeAlertAutoRefundThresholdUsd = "dispute_alert_auto_refund_threshold_usd"
         case disputeFighterEnabled = "dispute_fighter_enabled"
         case economicIntelligence = "economic_intelligence"
         case economicIntelligenceAutoRenew = "economic_intelligence_auto_renew"
