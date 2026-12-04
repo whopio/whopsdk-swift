@@ -64,6 +64,8 @@ public struct AdCampaign: Codable, Hashable, Sendable {
     public let customEventCounts: [String: JSONValue]
     /// Conversion value attributed to each custom event, keyed by event name like custom_event_counts. Sums the value passed to whop.track, normalized to USD; events fired without a value contribute 0.
     public let customEventValues: [String: JSONValue]
+    /// Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the campaign off outside these hours and on again inside them. Days it doesn't run are omitted. `null` when it runs at every hour.
+    public let deliverySchedule: Nullable<AdGroupDeliverySchedule>
     /// Whether the campaign's ads are delivering right now, and if not, why. Content review is in_review; a campaign waiting to start is processing. Account billing failures set payment_failed without changing the configured status. Successful payment retry clears that block and recalculates delivery. When several states apply at once, the highest-precedence one is returned.
     public let deliveryStatus: AdCampaignDeliveryStatus
     /// The cost per result, in USD, the advertiser wants this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set.
@@ -83,6 +85,8 @@ public struct AdCampaign: Codable, Hashable, Sendable {
     public let leads: Double
     /// Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform.
     public let linkClicks: Double
+    /// When the campaign next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule`: Whop pauses the campaign, and runners must not deliver it. `null` when it has no schedule.
+    public let nextScheduleChangeAt: Nullable<String>
     /// The goal the campaign optimizes toward. `awareness` optimizes for impressions. `engagement` appears only on campaigns created before it was retired.
     public let objective: Nullable<AdCampaignObjective>
     /// USD value of pixel-attributed purchases.
@@ -168,6 +172,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
         customConversions: Double,
         customEventCounts: [String: JSONValue],
         customEventValues: [String: JSONValue],
+        deliverySchedule: Nullable<AdGroupDeliverySchedule>,
         deliveryStatus: AdCampaignDeliveryStatus,
         desiredCostPerResult: Nullable<Double>? = nil,
         endsAt: Nullable<String>,
@@ -178,6 +183,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
         leadValue: Double,
         leads: Double,
         linkClicks: Double,
+        nextScheduleChangeAt: Nullable<String>,
         objective: Nullable<AdCampaignObjective>,
         purchaseValue: Double,
         purchases: Double,
@@ -237,6 +243,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
         self.customConversions = customConversions
         self.customEventCounts = customEventCounts
         self.customEventValues = customEventValues
+        self.deliverySchedule = deliverySchedule
         self.deliveryStatus = deliveryStatus
         self.desiredCostPerResult = desiredCostPerResult
         self.endsAt = endsAt
@@ -247,6 +254,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
         self.leadValue = leadValue
         self.leads = leads
         self.linkClicks = linkClicks
+        self.nextScheduleChangeAt = nextScheduleChangeAt
         self.objective = objective
         self.purchaseValue = purchaseValue
         self.purchases = purchases
@@ -309,6 +317,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
         self.customConversions = try container.decode(Double.self, forKey: .customConversions)
         self.customEventCounts = try container.decode([String: JSONValue].self, forKey: .customEventCounts)
         self.customEventValues = try container.decode([String: JSONValue].self, forKey: .customEventValues)
+        self.deliverySchedule = try container.decode(Nullable<AdGroupDeliverySchedule>.self, forKey: .deliverySchedule)
         self.deliveryStatus = try container.decode(AdCampaignDeliveryStatus.self, forKey: .deliveryStatus)
         self.desiredCostPerResult = try container.decodeNullableIfPresent(Double.self, forKey: .desiredCostPerResult)
         self.endsAt = try container.decode(Nullable<String>.self, forKey: .endsAt)
@@ -319,6 +328,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
         self.leadValue = try container.decode(Double.self, forKey: .leadValue)
         self.leads = try container.decode(Double.self, forKey: .leads)
         self.linkClicks = try container.decode(Double.self, forKey: .linkClicks)
+        self.nextScheduleChangeAt = try container.decode(Nullable<String>.self, forKey: .nextScheduleChangeAt)
         self.objective = try container.decode(Nullable<AdCampaignObjective>.self, forKey: .objective)
         self.purchaseValue = try container.decode(Double.self, forKey: .purchaseValue)
         self.purchases = try container.decode(Double.self, forKey: .purchases)
@@ -382,6 +392,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
         try container.encode(self.customConversions, forKey: .customConversions)
         try container.encode(self.customEventCounts, forKey: .customEventCounts)
         try container.encode(self.customEventValues, forKey: .customEventValues)
+        try container.encode(self.deliverySchedule, forKey: .deliverySchedule)
         try container.encode(self.deliveryStatus, forKey: .deliveryStatus)
         try container.encodeNullableIfPresent(self.desiredCostPerResult, forKey: .desiredCostPerResult)
         try container.encode(self.endsAt, forKey: .endsAt)
@@ -392,6 +403,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
         try container.encode(self.leadValue, forKey: .leadValue)
         try container.encode(self.leads, forKey: .leads)
         try container.encode(self.linkClicks, forKey: .linkClicks)
+        try container.encode(self.nextScheduleChangeAt, forKey: .nextScheduleChangeAt)
         try container.encode(self.objective, forKey: .objective)
         try container.encode(self.purchaseValue, forKey: .purchaseValue)
         try container.encode(self.purchases, forKey: .purchases)
@@ -453,6 +465,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
         case customConversions = "custom_conversions"
         case customEventCounts = "custom_event_counts"
         case customEventValues = "custom_event_values"
+        case deliverySchedule = "delivery_schedule"
         case deliveryStatus = "delivery_status"
         case desiredCostPerResult = "desired_cost_per_result"
         case endsAt = "ends_at"
@@ -463,6 +476,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
         case leadValue = "lead_value"
         case leads
         case linkClicks = "link_clicks"
+        case nextScheduleChangeAt = "next_schedule_change_at"
         case objective
         case purchaseValue = "purchase_value"
         case purchases

@@ -18,7 +18,7 @@ public struct PostAdGroupUpdatedPayloadData: Codable, Hashable, Sendable {
     public let conversionEvent: Nullable<ConversionEvent>
     /// When the ad group was created, as an ISO 8601 timestamp.
     public let createdAt: String
-    /// Hours the ad group delivers in each week, keyed by day. Days it doesn't deliver are omitted. `null` when it delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.
+    /// Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the ad group off outside these hours and on again inside them. Days it doesn't run are omitted. `null` when it runs at every hour.
     public let deliverySchedule: Nullable<AdGroupDeliverySchedule>
     /// Whether ads in this ad group are delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned.
     public let deliveryStatus: PostAdGroupUpdatedPayloadDataDeliveryStatus
@@ -39,6 +39,8 @@ public struct PostAdGroupUpdatedPayloadData: Codable, Hashable, Sendable {
     public let learningProgress: Nullable<AdGroupLearningProgress>
     /// The object that shows the ad group's ads. `null` outside a `physical` campaign.
     public let medium: Nullable<PostAdGroupUpdatedPayloadDataMedium>
+    /// When the ad group next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule`: Whop pauses the ad group, and runners must not deliver it. `null` when it has no schedule.
+    public let nextScheduleChangeAt: Nullable<String>
     /// Locations targeted and excluded.
     public let regions: AdGroupRegions
     /// When the ad group starts delivering, as an ISO 8601 timestamp. `null` when it starts as soon as it's active.
@@ -74,6 +76,7 @@ public struct PostAdGroupUpdatedPayloadData: Codable, Hashable, Sendable {
         languages: [String],
         learningProgress: Nullable<AdGroupLearningProgress>,
         medium: Nullable<PostAdGroupUpdatedPayloadDataMedium>,
+        nextScheduleChangeAt: Nullable<String>,
         regions: AdGroupRegions,
         startsAt: Nullable<String>,
         status: PostAdGroupUpdatedPayloadDataStatus,
@@ -102,6 +105,7 @@ public struct PostAdGroupUpdatedPayloadData: Codable, Hashable, Sendable {
         self.languages = languages
         self.learningProgress = learningProgress
         self.medium = medium
+        self.nextScheduleChangeAt = nextScheduleChangeAt
         self.regions = regions
         self.startsAt = startsAt
         self.status = status
@@ -133,6 +137,7 @@ public struct PostAdGroupUpdatedPayloadData: Codable, Hashable, Sendable {
         self.languages = try container.decode([String].self, forKey: .languages)
         self.learningProgress = try container.decode(Nullable<AdGroupLearningProgress>.self, forKey: .learningProgress)
         self.medium = try container.decode(Nullable<PostAdGroupUpdatedPayloadDataMedium>.self, forKey: .medium)
+        self.nextScheduleChangeAt = try container.decode(Nullable<String>.self, forKey: .nextScheduleChangeAt)
         self.regions = try container.decode(AdGroupRegions.self, forKey: .regions)
         self.startsAt = try container.decode(Nullable<String>.self, forKey: .startsAt)
         self.status = try container.decode(PostAdGroupUpdatedPayloadDataStatus.self, forKey: .status)
@@ -165,6 +170,7 @@ public struct PostAdGroupUpdatedPayloadData: Codable, Hashable, Sendable {
         try container.encode(self.languages, forKey: .languages)
         try container.encode(self.learningProgress, forKey: .learningProgress)
         try container.encode(self.medium, forKey: .medium)
+        try container.encode(self.nextScheduleChangeAt, forKey: .nextScheduleChangeAt)
         try container.encode(self.regions, forKey: .regions)
         try container.encode(self.startsAt, forKey: .startsAt)
         try container.encode(self.status, forKey: .status)
@@ -195,6 +201,7 @@ public struct PostAdGroupUpdatedPayloadData: Codable, Hashable, Sendable {
         case languages
         case learningProgress = "learning_progress"
         case medium
+        case nextScheduleChangeAt = "next_schedule_change_at"
         case regions
         case startsAt = "starts_at"
         case status

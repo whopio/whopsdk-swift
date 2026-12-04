@@ -13,5 +13,6 @@ public enum PostAdCampaignUpdatedPayloadDataDeliveryStatus: String, Codable, Has
     case issues
     case scheduled
     case completed
+    case offSchedule = "off_schedule"
     case active
 }

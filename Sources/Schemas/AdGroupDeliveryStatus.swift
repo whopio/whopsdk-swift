@@ -11,6 +11,7 @@ public enum AdGroupDeliveryStatus: String, Codable, Hashable, CaseIterable, Send
     case issues
     case scheduled
     case completed
+    case offSchedule = "off_schedule"
     case learning
     case active
 }

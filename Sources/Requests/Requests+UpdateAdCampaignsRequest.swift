@@ -12,6 +12,8 @@ extension Requests {
         public let budgetType: UpdateAdCampaignsRequestBudgetType?
         /// Accepted only when it matches the campaign's current type, so a read can be sent back unchanged. The type is fixed at creation.
         public let campaignType: UpdateAdCampaignsRequestCampaignType?
+        /// Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.
+        public let deliverySchedule: Nullable<UpdateAdCampaignsRequestDeliverySchedule>?
         /// The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` clears it.
         public let desiredCostPerResult: Nullable<Double>?
         /// When the campaign stops delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget.
@@ -33,6 +35,7 @@ extension Requests {
             budgetOptimization: UpdateAdCampaignsRequestBudgetOptimization? = nil,
             budgetType: UpdateAdCampaignsRequestBudgetType? = nil,
             campaignType: UpdateAdCampaignsRequestCampaignType? = nil,
+            deliverySchedule: Nullable<UpdateAdCampaignsRequestDeliverySchedule>? = nil,
             desiredCostPerResult: Nullable<Double>? = nil,
             endsAt: String? = nil,
             specialAdCategories: [UpdateAdCampaignsRequestSpecialAdCategoriesItem]? = nil,
@@ -46,6 +49,7 @@ extension Requests {
             self.budgetOptimization = budgetOptimization
             self.budgetType = budgetType
             self.campaignType = campaignType
+            self.deliverySchedule = deliverySchedule
             self.desiredCostPerResult = desiredCostPerResult
             self.endsAt = endsAt
             self.specialAdCategories = specialAdCategories
@@ -62,6 +66,7 @@ extension Requests {
             self.budgetOptimization = try container.decodeIfPresent(UpdateAdCampaignsRequestBudgetOptimization.self, forKey: .budgetOptimization)
             self.budgetType = try container.decodeIfPresent(UpdateAdCampaignsRequestBudgetType.self, forKey: .budgetType)
             self.campaignType = try container.decodeIfPresent(UpdateAdCampaignsRequestCampaignType.self, forKey: .campaignType)
+            self.deliverySchedule = try container.decodeNullableIfPresent(UpdateAdCampaignsRequestDeliverySchedule.self, forKey: .deliverySchedule)
             self.desiredCostPerResult = try container.decodeNullableIfPresent(Double.self, forKey: .desiredCostPerResult)
             self.endsAt = try container.decodeIfPresent(String.self, forKey: .endsAt)
             self.specialAdCategories = try container.decodeIfPresent([UpdateAdCampaignsRequestSpecialAdCategoriesItem].self, forKey: .specialAdCategories)
@@ -79,6 +84,7 @@ extension Requests {
             try container.encodeIfPresent(self.budgetOptimization, forKey: .budgetOptimization)
             try container.encodeIfPresent(self.budgetType, forKey: .budgetType)
             try container.encodeIfPresent(self.campaignType, forKey: .campaignType)
+            try container.encodeNullableIfPresent(self.deliverySchedule, forKey: .deliverySchedule)
             try container.encodeNullableIfPresent(self.desiredCostPerResult, forKey: .desiredCostPerResult)
             try container.encodeIfPresent(self.endsAt, forKey: .endsAt)
             try container.encodeIfPresent(self.specialAdCategories, forKey: .specialAdCategories)
@@ -94,6 +100,7 @@ extension Requests {
             case budgetOptimization = "budget_optimization"
             case budgetType = "budget_type"
             case campaignType = "campaign_type"
+            case deliverySchedule = "delivery_schedule"
             case desiredCostPerResult = "desired_cost_per_result"
             case endsAt = "ends_at"
             case specialAdCategories = "special_ad_categories"

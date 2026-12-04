@@ -13,5 +13,6 @@ public enum PostAdCampaignPaymentFailedPayloadDataDeliveryStatus: String, Codabl
     case issues
     case scheduled
     case completed
+    case offSchedule = "off_schedule"
     case active
 }

@@ -64,7 +64,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
     public let customEventCounts: [String: JSONValue]
     /// Conversion value attributed to each custom event, keyed by event name like custom_event_counts. Sums the value passed to whop.track, normalized to USD; events fired without a value contribute 0.
     public let customEventValues: [String: JSONValue]
-    /// Hours the ad group delivers in each week, keyed by day. Days it doesn't deliver are omitted. `null` when it delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.
+    /// Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the ad group off outside these hours and on again inside them. Days it doesn't run are omitted. `null` when it runs at every hour.
     public let deliverySchedule: Nullable<AdGroupDeliverySchedule>
     /// Whether ads in this ad group are delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned.
     public let deliveryStatus: AdGroupDeliveryStatus
@@ -95,6 +95,8 @@ public struct AdGroup: Codable, Hashable, Sendable {
     public let linkClicks: Double
     /// The object that shows the ad group's ads. `null` outside a `physical` campaign.
     public let medium: Nullable<AdGroupMedium>
+    /// When the ad group next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule`: Whop pauses the ad group, and runners must not deliver it. `null` when it has no schedule.
+    public let nextScheduleChangeAt: Nullable<String>
     /// USD value of pixel-attributed purchases.
     public let purchaseValue: Double
     /// Whop pixel-attributed purchases, last-click.
@@ -192,6 +194,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
         learningProgress: Nullable<AdGroupLearningProgress>,
         linkClicks: Double,
         medium: Nullable<AdGroupMedium>,
+        nextScheduleChangeAt: Nullable<String>,
         purchaseValue: Double,
         purchases: Double,
         reach: Double,
@@ -265,6 +268,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
         self.learningProgress = learningProgress
         self.linkClicks = linkClicks
         self.medium = medium
+        self.nextScheduleChangeAt = nextScheduleChangeAt
         self.purchaseValue = purchaseValue
         self.purchases = purchases
         self.reach = reach
@@ -341,6 +345,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
         self.learningProgress = try container.decode(Nullable<AdGroupLearningProgress>.self, forKey: .learningProgress)
         self.linkClicks = try container.decode(Double.self, forKey: .linkClicks)
         self.medium = try container.decode(Nullable<AdGroupMedium>.self, forKey: .medium)
+        self.nextScheduleChangeAt = try container.decode(Nullable<String>.self, forKey: .nextScheduleChangeAt)
         self.purchaseValue = try container.decode(Double.self, forKey: .purchaseValue)
         self.purchases = try container.decode(Double.self, forKey: .purchases)
         self.reach = try container.decode(Double.self, forKey: .reach)
@@ -418,6 +423,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
         try container.encode(self.learningProgress, forKey: .learningProgress)
         try container.encode(self.linkClicks, forKey: .linkClicks)
         try container.encode(self.medium, forKey: .medium)
+        try container.encode(self.nextScheduleChangeAt, forKey: .nextScheduleChangeAt)
         try container.encode(self.purchaseValue, forKey: .purchaseValue)
         try container.encode(self.purchases, forKey: .purchases)
         try container.encode(self.reach, forKey: .reach)
@@ -493,6 +499,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
         case learningProgress = "learning_progress"
         case linkClicks = "link_clicks"
         case medium
+        case nextScheduleChangeAt = "next_schedule_change_at"
         case purchaseValue = "purchase_value"
         case purchases
         case reach

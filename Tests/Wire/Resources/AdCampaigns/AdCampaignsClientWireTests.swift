@@ -65,6 +65,50 @@ import WhopSDK
                         "gift_card_purchased": 750,
                         "quote_requested": 0
                       },
+                      "delivery_schedule": {
+                        "friday": [
+                          {
+                            "end": "12:00",
+                            "start": "10:00"
+                          }
+                        ],
+                        "monday": [
+                          {
+                            "end": "12:00",
+                            "start": "10:00"
+                          }
+                        ],
+                        "saturday": [
+                          {
+                            "end": "12:00",
+                            "start": "10:00"
+                          }
+                        ],
+                        "sunday": [
+                          {
+                            "end": "12:00",
+                            "start": "10:00"
+                          }
+                        ],
+                        "thursday": [
+                          {
+                            "end": "12:00",
+                            "start": "10:00"
+                          }
+                        ],
+                        "tuesday": [
+                          {
+                            "end": "12:00",
+                            "start": "10:00"
+                          }
+                        ],
+                        "wednesday": [
+                          {
+                            "end": "12:00",
+                            "start": "10:00"
+                          }
+                        ]
+                      },
                       "delivery_status": "payment_failed",
                       "desired_cost_per_result": 4.5,
                       "ends_at": "2026-01-01T12:00:00.000Z",
@@ -84,6 +128,7 @@ import WhopSDK
                       "lead_value": 3960,
                       "leads": 132,
                       "link_clicks": 4400,
+                      "next_schedule_change_at": "next_schedule_change_at",
                       "objective": "awareness",
                       "purchase_value": 7920,
                       "purchases": 44,
@@ -185,6 +230,50 @@ import WhopSDK
                         "gift_card_purchased": JSONValue.number(750), 
                         "quote_requested": JSONValue.number(0)
                     ],
+                    deliverySchedule: Nullable<AdGroupDeliverySchedule>.value(AdGroupDeliverySchedule(
+                        friday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "12:00",
+                                start: "10:00"
+                            )
+                        ]),
+                        monday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "12:00",
+                                start: "10:00"
+                            )
+                        ]),
+                        saturday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "12:00",
+                                start: "10:00"
+                            )
+                        ]),
+                        sunday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "12:00",
+                                start: "10:00"
+                            )
+                        ]),
+                        thursday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "12:00",
+                                start: "10:00"
+                            )
+                        ]),
+                        tuesday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "12:00",
+                                start: "10:00"
+                            )
+                        ]),
+                        wednesday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "12:00",
+                                start: "10:00"
+                            )
+                        ])
+                    )),
                     deliveryStatus: AdCampaignDeliveryStatus.paymentFailed,
                     desiredCostPerResult: Optional(Nullable<Double>.value(4.5)),
                     endsAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -204,6 +293,7 @@ import WhopSDK
                     leadValue: 3960,
                     leads: 132,
                     linkClicks: 4400,
+                    nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
                     objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
                     purchaseValue: 7920,
                     purchases: 44,
@@ -319,6 +409,78 @@ import WhopSDK
                           "key": "value"
                         }
                       },
+                      "delivery_schedule": {
+                        "friday": [
+                          {
+                            "end": "end",
+                            "start": "start"
+                          },
+                          {
+                            "end": "end",
+                            "start": "start"
+                          }
+                        ],
+                        "monday": [
+                          {
+                            "end": "end",
+                            "start": "start"
+                          },
+                          {
+                            "end": "end",
+                            "start": "start"
+                          }
+                        ],
+                        "saturday": [
+                          {
+                            "end": "end",
+                            "start": "start"
+                          },
+                          {
+                            "end": "end",
+                            "start": "start"
+                          }
+                        ],
+                        "sunday": [
+                          {
+                            "end": "end",
+                            "start": "start"
+                          },
+                          {
+                            "end": "end",
+                            "start": "start"
+                          }
+                        ],
+                        "thursday": [
+                          {
+                            "end": "end",
+                            "start": "start"
+                          },
+                          {
+                            "end": "end",
+                            "start": "start"
+                          }
+                        ],
+                        "tuesday": [
+                          {
+                            "end": "end",
+                            "start": "start"
+                          },
+                          {
+                            "end": "end",
+                            "start": "start"
+                          }
+                        ],
+                        "wednesday": [
+                          {
+                            "end": "end",
+                            "start": "start"
+                          },
+                          {
+                            "end": "end",
+                            "start": "start"
+                          }
+                        ]
+                      },
                       "delivery_status": "payment_failed",
                       "desired_cost_per_result": 1.1,
                       "ends_at": "ends_at",
@@ -346,6 +508,7 @@ import WhopSDK
                       "lead_value": 1.1,
                       "leads": 1.1,
                       "link_clicks": 1.1,
+                      "next_schedule_change_at": "next_schedule_change_at",
                       "objective": "awareness",
                       "purchase_value": 1.1,
                       "purchases": 1.1,
@@ -443,6 +606,78 @@ import WhopSDK
                           "key": "value"
                         }
                       },
+                      "delivery_schedule": {
+                        "friday": [
+                          {
+                            "end": "end",
+                            "start": "start"
+                          },
+                          {
+                            "end": "end",
+                            "start": "start"
+                          }
+                        ],
+                        "monday": [
+                          {
+                            "end": "end",
+                            "start": "start"
+                          },
+                          {
+                            "end": "end",
+                            "start": "start"
+                          }
+                        ],
+                        "saturday": [
+                          {
+                            "end": "end",
+                            "start": "start"
+                          },
+                          {
+                            "end": "end",
+                            "start": "start"
+                          }
+                        ],
+                        "sunday": [
+                          {
+                            "end": "end",
+                            "start": "start"
+                          },
+                          {
+                            "end": "end",
+                            "start": "start"
+                          }
+                        ],
+                        "thursday": [
+                          {
+                            "end": "end",
+                            "start": "start"
+                          },
+                          {
+                            "end": "end",
+                            "start": "start"
+                          }
+                        ],
+                        "tuesday": [
+                          {
+                            "end": "end",
+                            "start": "start"
+                          },
+                          {
+                            "end": "end",
+                            "start": "start"
+                          }
+                        ],
+                        "wednesday": [
+                          {
+                            "end": "end",
+                            "start": "start"
+                          },
+                          {
+                            "end": "end",
+                            "start": "start"
+                          }
+                        ]
+                      },
                       "delivery_status": "payment_failed",
                       "desired_cost_per_result": 1.1,
                       "ends_at": "ends_at",
@@ -470,6 +705,7 @@ import WhopSDK
                       "lead_value": 1.1,
                       "leads": 1.1,
                       "link_clicks": 1.1,
+                      "next_schedule_change_at": "next_schedule_change_at",
                       "objective": "awareness",
                       "purchase_value": 1.1,
                       "purchases": 1.1,
@@ -589,6 +825,78 @@ import WhopSDK
                             ]
                         )
                     ],
+                    deliverySchedule: Nullable<AdGroupDeliverySchedule>.value(AdGroupDeliverySchedule(
+                        friday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            ),
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            )
+                        ]),
+                        monday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            ),
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            )
+                        ]),
+                        saturday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            ),
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            )
+                        ]),
+                        sunday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            ),
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            )
+                        ]),
+                        thursday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            ),
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            )
+                        ]),
+                        tuesday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            ),
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            )
+                        ]),
+                        wednesday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            ),
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            )
+                        ])
+                    )),
                     deliveryStatus: AdCampaignDeliveryStatus.paymentFailed,
                     desiredCostPerResult: Optional(Nullable<Double>.value(1.1)),
                     endsAt: Nullable<String>.value("ends_at"),
@@ -616,6 +924,7 @@ import WhopSDK
                     leadValue: 1.1,
                     leads: 1.1,
                     linkClicks: 1.1,
+                    nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
                     objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
                     purchaseValue: 1.1,
                     purchases: 1.1,
@@ -717,6 +1026,78 @@ import WhopSDK
                             ]
                         )
                     ],
+                    deliverySchedule: Nullable<AdGroupDeliverySchedule>.value(AdGroupDeliverySchedule(
+                        friday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            ),
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            )
+                        ]),
+                        monday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            ),
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            )
+                        ]),
+                        saturday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            ),
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            )
+                        ]),
+                        sunday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            ),
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            )
+                        ]),
+                        thursday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            ),
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            )
+                        ]),
+                        tuesday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            ),
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            )
+                        ]),
+                        wednesday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            ),
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            )
+                        ])
+                    )),
                     deliveryStatus: AdCampaignDeliveryStatus.paymentFailed,
                     desiredCostPerResult: Optional(Nullable<Double>.value(1.1)),
                     endsAt: Nullable<String>.value("ends_at"),
@@ -744,6 +1125,7 @@ import WhopSDK
                     leadValue: 1.1,
                     leads: 1.1,
                     linkClicks: 1.1,
+                    nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
                     objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
                     purchaseValue: 1.1,
                     purchases: 1.1,
@@ -845,6 +1227,50 @@ import WhopSDK
                     "gift_card_purchased": 750,
                     "quote_requested": 0
                   },
+                  "delivery_schedule": {
+                    "friday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "monday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "saturday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "sunday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "thursday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "tuesday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "wednesday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ]
+                  },
                   "delivery_status": "payment_failed",
                   "desired_cost_per_result": 4.5,
                   "ends_at": "2026-01-01T12:00:00.000Z",
@@ -864,6 +1290,7 @@ import WhopSDK
                   "lead_value": 3960,
                   "leads": 132,
                   "link_clicks": 4400,
+                  "next_schedule_change_at": "next_schedule_change_at",
                   "objective": "awareness",
                   "purchase_value": 7920,
                   "purchases": 44,
@@ -955,6 +1382,50 @@ import WhopSDK
                 "gift_card_purchased": JSONValue.number(750), 
                 "quote_requested": JSONValue.number(0)
             ],
+            deliverySchedule: Nullable<AdGroupDeliverySchedule>.value(AdGroupDeliverySchedule(
+                friday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                monday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                saturday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                sunday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                thursday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                tuesday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                wednesday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ])
+            )),
             deliveryStatus: AdCampaignDeliveryStatus.paymentFailed,
             desiredCostPerResult: Optional(Nullable<Double>.value(4.5)),
             endsAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -974,6 +1445,7 @@ import WhopSDK
             leadValue: 3960,
             leads: 132,
             linkClicks: 4400,
+            nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
             objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
             purchaseValue: 7920,
             purchases: 44,
@@ -1085,6 +1557,78 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "delivery_schedule": {
+                    "friday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "monday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "saturday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "sunday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "thursday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "tuesday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "wednesday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ]
+                  },
                   "delivery_status": "payment_failed",
                   "desired_cost_per_result": 1.1,
                   "ends_at": "ends_at",
@@ -1112,6 +1656,7 @@ import WhopSDK
                   "lead_value": 1.1,
                   "leads": 1.1,
                   "link_clicks": 1.1,
+                  "next_schedule_change_at": "next_schedule_change_at",
                   "objective": "awareness",
                   "purchase_value": 1.1,
                   "purchases": 1.1,
@@ -1221,6 +1766,78 @@ import WhopSDK
                     ]
                 )
             ],
+            deliverySchedule: Nullable<AdGroupDeliverySchedule>.value(AdGroupDeliverySchedule(
+                friday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                monday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                saturday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                sunday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                thursday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                tuesday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                wednesday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ])
+            )),
             deliveryStatus: AdCampaignDeliveryStatus.paymentFailed,
             desiredCostPerResult: Optional(Nullable<Double>.value(1.1)),
             endsAt: Nullable<String>.value("ends_at"),
@@ -1248,6 +1865,7 @@ import WhopSDK
             leadValue: 1.1,
             leads: 1.1,
             linkClicks: 1.1,
+            nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
             objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
             purchaseValue: 1.1,
             purchases: 1.1,
@@ -1347,6 +1965,50 @@ import WhopSDK
                     "gift_card_purchased": 750,
                     "quote_requested": 0
                   },
+                  "delivery_schedule": {
+                    "friday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "monday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "saturday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "sunday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "thursday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "tuesday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "wednesday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ]
+                  },
                   "delivery_status": "payment_failed",
                   "desired_cost_per_result": 4.5,
                   "ends_at": "2026-01-01T12:00:00.000Z",
@@ -1366,6 +2028,7 @@ import WhopSDK
                   "lead_value": 3960,
                   "leads": 132,
                   "link_clicks": 4400,
+                  "next_schedule_change_at": "next_schedule_change_at",
                   "objective": "awareness",
                   "purchase_value": 7920,
                   "purchases": 44,
@@ -1457,6 +2120,50 @@ import WhopSDK
                 "gift_card_purchased": JSONValue.number(750), 
                 "quote_requested": JSONValue.number(0)
             ],
+            deliverySchedule: Nullable<AdGroupDeliverySchedule>.value(AdGroupDeliverySchedule(
+                friday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                monday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                saturday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                sunday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                thursday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                tuesday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                wednesday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ])
+            )),
             deliveryStatus: AdCampaignDeliveryStatus.paymentFailed,
             desiredCostPerResult: Optional(Nullable<Double>.value(4.5)),
             endsAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -1476,6 +2183,7 @@ import WhopSDK
             leadValue: 3960,
             leads: 132,
             linkClicks: 4400,
+            nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
             objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
             purchaseValue: 7920,
             purchases: 44,
@@ -1584,6 +2292,78 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "delivery_schedule": {
+                    "friday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "monday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "saturday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "sunday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "thursday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "tuesday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "wednesday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ]
+                  },
                   "delivery_status": "payment_failed",
                   "desired_cost_per_result": 1.1,
                   "ends_at": "ends_at",
@@ -1611,6 +2391,7 @@ import WhopSDK
                   "lead_value": 1.1,
                   "leads": 1.1,
                   "link_clicks": 1.1,
+                  "next_schedule_change_at": "next_schedule_change_at",
                   "objective": "awareness",
                   "purchase_value": 1.1,
                   "purchases": 1.1,
@@ -1720,6 +2501,78 @@ import WhopSDK
                     ]
                 )
             ],
+            deliverySchedule: Nullable<AdGroupDeliverySchedule>.value(AdGroupDeliverySchedule(
+                friday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                monday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                saturday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                sunday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                thursday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                tuesday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                wednesday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ])
+            )),
             deliveryStatus: AdCampaignDeliveryStatus.paymentFailed,
             desiredCostPerResult: Optional(Nullable<Double>.value(1.1)),
             endsAt: Nullable<String>.value("ends_at"),
@@ -1747,6 +2600,7 @@ import WhopSDK
             leadValue: 1.1,
             leads: 1.1,
             linkClicks: 1.1,
+            nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
             objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
             purchaseValue: 1.1,
             purchases: 1.1,
@@ -1899,6 +2753,50 @@ import WhopSDK
                     "gift_card_purchased": 750,
                     "quote_requested": 0
                   },
+                  "delivery_schedule": {
+                    "friday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "monday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "saturday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "sunday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "thursday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "tuesday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "wednesday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ]
+                  },
                   "delivery_status": "payment_failed",
                   "desired_cost_per_result": 4.5,
                   "ends_at": "2026-01-01T12:00:00.000Z",
@@ -1918,6 +2816,7 @@ import WhopSDK
                   "lead_value": 3960,
                   "leads": 132,
                   "link_clicks": 4400,
+                  "next_schedule_change_at": "next_schedule_change_at",
                   "objective": "awareness",
                   "purchase_value": 7920,
                   "purchases": 44,
@@ -2009,6 +2908,50 @@ import WhopSDK
                 "gift_card_purchased": JSONValue.number(750), 
                 "quote_requested": JSONValue.number(0)
             ],
+            deliverySchedule: Nullable<AdGroupDeliverySchedule>.value(AdGroupDeliverySchedule(
+                friday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                monday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                saturday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                sunday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                thursday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                tuesday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                wednesday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ])
+            )),
             deliveryStatus: AdCampaignDeliveryStatus.paymentFailed,
             desiredCostPerResult: Optional(Nullable<Double>.value(4.5)),
             endsAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -2028,6 +2971,7 @@ import WhopSDK
             leadValue: 3960,
             leads: 132,
             linkClicks: 4400,
+            nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
             objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
             purchaseValue: 7920,
             purchases: 44,
@@ -2137,6 +3081,78 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "delivery_schedule": {
+                    "friday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "monday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "saturday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "sunday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "thursday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "tuesday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "wednesday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ]
+                  },
                   "delivery_status": "payment_failed",
                   "desired_cost_per_result": 1.1,
                   "ends_at": "ends_at",
@@ -2164,6 +3180,7 @@ import WhopSDK
                   "lead_value": 1.1,
                   "leads": 1.1,
                   "link_clicks": 1.1,
+                  "next_schedule_change_at": "next_schedule_change_at",
                   "objective": "awareness",
                   "purchase_value": 1.1,
                   "purchases": 1.1,
@@ -2273,6 +3290,78 @@ import WhopSDK
                     ]
                 )
             ],
+            deliverySchedule: Nullable<AdGroupDeliverySchedule>.value(AdGroupDeliverySchedule(
+                friday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                monday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                saturday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                sunday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                thursday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                tuesday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                wednesday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ])
+            )),
             deliveryStatus: AdCampaignDeliveryStatus.paymentFailed,
             desiredCostPerResult: Optional(Nullable<Double>.value(1.1)),
             endsAt: Nullable<String>.value("ends_at"),
@@ -2300,6 +3389,7 @@ import WhopSDK
             leadValue: 1.1,
             leads: 1.1,
             linkClicks: 1.1,
+            nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
             objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
             purchaseValue: 1.1,
             purchases: 1.1,
@@ -2397,6 +3487,50 @@ import WhopSDK
                     "gift_card_purchased": 750,
                     "quote_requested": 0
                   },
+                  "delivery_schedule": {
+                    "friday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "monday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "saturday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "sunday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "thursday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "tuesday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "wednesday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ]
+                  },
                   "delivery_status": "payment_failed",
                   "desired_cost_per_result": 4.5,
                   "ends_at": "2026-01-01T12:00:00.000Z",
@@ -2416,6 +3550,7 @@ import WhopSDK
                   "lead_value": 3960,
                   "leads": 132,
                   "link_clicks": 4400,
+                  "next_schedule_change_at": "next_schedule_change_at",
                   "objective": "awareness",
                   "purchase_value": 7920,
                   "purchases": 44,
@@ -2507,6 +3642,50 @@ import WhopSDK
                 "gift_card_purchased": JSONValue.number(750), 
                 "quote_requested": JSONValue.number(0)
             ],
+            deliverySchedule: Nullable<AdGroupDeliverySchedule>.value(AdGroupDeliverySchedule(
+                friday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                monday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                saturday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                sunday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                thursday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                tuesday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                wednesday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ])
+            )),
             deliveryStatus: AdCampaignDeliveryStatus.paymentFailed,
             desiredCostPerResult: Optional(Nullable<Double>.value(4.5)),
             endsAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -2526,6 +3705,7 @@ import WhopSDK
             leadValue: 3960,
             leads: 132,
             linkClicks: 4400,
+            nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
             objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
             purchaseValue: 7920,
             purchases: 44,
@@ -2634,6 +3814,78 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "delivery_schedule": {
+                    "friday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "monday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "saturday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "sunday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "thursday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "tuesday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "wednesday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ]
+                  },
                   "delivery_status": "payment_failed",
                   "desired_cost_per_result": 1.1,
                   "ends_at": "ends_at",
@@ -2661,6 +3913,7 @@ import WhopSDK
                   "lead_value": 1.1,
                   "leads": 1.1,
                   "link_clicks": 1.1,
+                  "next_schedule_change_at": "next_schedule_change_at",
                   "objective": "awareness",
                   "purchase_value": 1.1,
                   "purchases": 1.1,
@@ -2770,6 +4023,78 @@ import WhopSDK
                     ]
                 )
             ],
+            deliverySchedule: Nullable<AdGroupDeliverySchedule>.value(AdGroupDeliverySchedule(
+                friday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                monday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                saturday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                sunday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                thursday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                tuesday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                wednesday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ])
+            )),
             deliveryStatus: AdCampaignDeliveryStatus.paymentFailed,
             desiredCostPerResult: Optional(Nullable<Double>.value(1.1)),
             endsAt: Nullable<String>.value("ends_at"),
@@ -2797,6 +4122,7 @@ import WhopSDK
             leadValue: 1.1,
             leads: 1.1,
             linkClicks: 1.1,
+            nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
             objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
             purchaseValue: 1.1,
             purchases: 1.1,
@@ -2895,6 +4221,50 @@ import WhopSDK
                         "gift_card_purchased": 750,
                         "quote_requested": 0
                       },
+                      "delivery_schedule": {
+                        "friday": [
+                          {
+                            "end": "12:00",
+                            "start": "10:00"
+                          }
+                        ],
+                        "monday": [
+                          {
+                            "end": "12:00",
+                            "start": "10:00"
+                          }
+                        ],
+                        "saturday": [
+                          {
+                            "end": "12:00",
+                            "start": "10:00"
+                          }
+                        ],
+                        "sunday": [
+                          {
+                            "end": "12:00",
+                            "start": "10:00"
+                          }
+                        ],
+                        "thursday": [
+                          {
+                            "end": "12:00",
+                            "start": "10:00"
+                          }
+                        ],
+                        "tuesday": [
+                          {
+                            "end": "12:00",
+                            "start": "10:00"
+                          }
+                        ],
+                        "wednesday": [
+                          {
+                            "end": "12:00",
+                            "start": "10:00"
+                          }
+                        ]
+                      },
                       "delivery_status": "payment_failed",
                       "desired_cost_per_result": 4.5,
                       "ends_at": "2026-01-01T12:00:00.000Z",
@@ -2914,6 +4284,7 @@ import WhopSDK
                       "lead_value": 3960,
                       "leads": 132,
                       "link_clicks": 4400,
+                      "next_schedule_change_at": "next_schedule_change_at",
                       "objective": "awareness",
                       "purchase_value": 7920,
                       "purchases": 44,
@@ -3009,6 +4380,50 @@ import WhopSDK
                         "gift_card_purchased": JSONValue.number(750), 
                         "quote_requested": JSONValue.number(0)
                     ],
+                    deliverySchedule: Nullable<AdGroupDeliverySchedule>.value(AdGroupDeliverySchedule(
+                        friday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "12:00",
+                                start: "10:00"
+                            )
+                        ]),
+                        monday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "12:00",
+                                start: "10:00"
+                            )
+                        ]),
+                        saturday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "12:00",
+                                start: "10:00"
+                            )
+                        ]),
+                        sunday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "12:00",
+                                start: "10:00"
+                            )
+                        ]),
+                        thursday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "12:00",
+                                start: "10:00"
+                            )
+                        ]),
+                        tuesday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "12:00",
+                                start: "10:00"
+                            )
+                        ]),
+                        wednesday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "12:00",
+                                start: "10:00"
+                            )
+                        ])
+                    )),
                     deliveryStatus: AdCampaignDeliveryStatus.paymentFailed,
                     desiredCostPerResult: Optional(Nullable<Double>.value(4.5)),
                     endsAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -3028,6 +4443,7 @@ import WhopSDK
                     leadValue: 3960,
                     leads: 132,
                     linkClicks: 4400,
+                    nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
                     objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
                     purchaseValue: 7920,
                     purchases: 44,
@@ -3141,6 +4557,78 @@ import WhopSDK
                           "key": "value"
                         }
                       },
+                      "delivery_schedule": {
+                        "friday": [
+                          {
+                            "end": "end",
+                            "start": "start"
+                          },
+                          {
+                            "end": "end",
+                            "start": "start"
+                          }
+                        ],
+                        "monday": [
+                          {
+                            "end": "end",
+                            "start": "start"
+                          },
+                          {
+                            "end": "end",
+                            "start": "start"
+                          }
+                        ],
+                        "saturday": [
+                          {
+                            "end": "end",
+                            "start": "start"
+                          },
+                          {
+                            "end": "end",
+                            "start": "start"
+                          }
+                        ],
+                        "sunday": [
+                          {
+                            "end": "end",
+                            "start": "start"
+                          },
+                          {
+                            "end": "end",
+                            "start": "start"
+                          }
+                        ],
+                        "thursday": [
+                          {
+                            "end": "end",
+                            "start": "start"
+                          },
+                          {
+                            "end": "end",
+                            "start": "start"
+                          }
+                        ],
+                        "tuesday": [
+                          {
+                            "end": "end",
+                            "start": "start"
+                          },
+                          {
+                            "end": "end",
+                            "start": "start"
+                          }
+                        ],
+                        "wednesday": [
+                          {
+                            "end": "end",
+                            "start": "start"
+                          },
+                          {
+                            "end": "end",
+                            "start": "start"
+                          }
+                        ]
+                      },
                       "delivery_status": "payment_failed",
                       "desired_cost_per_result": 1.1,
                       "ends_at": "ends_at",
@@ -3168,6 +4656,7 @@ import WhopSDK
                       "lead_value": 1.1,
                       "leads": 1.1,
                       "link_clicks": 1.1,
+                      "next_schedule_change_at": "next_schedule_change_at",
                       "objective": "awareness",
                       "purchase_value": 1.1,
                       "purchases": 1.1,
@@ -3265,6 +4754,78 @@ import WhopSDK
                           "key": "value"
                         }
                       },
+                      "delivery_schedule": {
+                        "friday": [
+                          {
+                            "end": "end",
+                            "start": "start"
+                          },
+                          {
+                            "end": "end",
+                            "start": "start"
+                          }
+                        ],
+                        "monday": [
+                          {
+                            "end": "end",
+                            "start": "start"
+                          },
+                          {
+                            "end": "end",
+                            "start": "start"
+                          }
+                        ],
+                        "saturday": [
+                          {
+                            "end": "end",
+                            "start": "start"
+                          },
+                          {
+                            "end": "end",
+                            "start": "start"
+                          }
+                        ],
+                        "sunday": [
+                          {
+                            "end": "end",
+                            "start": "start"
+                          },
+                          {
+                            "end": "end",
+                            "start": "start"
+                          }
+                        ],
+                        "thursday": [
+                          {
+                            "end": "end",
+                            "start": "start"
+                          },
+                          {
+                            "end": "end",
+                            "start": "start"
+                          }
+                        ],
+                        "tuesday": [
+                          {
+                            "end": "end",
+                            "start": "start"
+                          },
+                          {
+                            "end": "end",
+                            "start": "start"
+                          }
+                        ],
+                        "wednesday": [
+                          {
+                            "end": "end",
+                            "start": "start"
+                          },
+                          {
+                            "end": "end",
+                            "start": "start"
+                          }
+                        ]
+                      },
                       "delivery_status": "payment_failed",
                       "desired_cost_per_result": 1.1,
                       "ends_at": "ends_at",
@@ -3292,6 +4853,7 @@ import WhopSDK
                       "lead_value": 1.1,
                       "leads": 1.1,
                       "link_clicks": 1.1,
+                      "next_schedule_change_at": "next_schedule_change_at",
                       "objective": "awareness",
                       "purchase_value": 1.1,
                       "purchases": 1.1,
@@ -3405,6 +4967,78 @@ import WhopSDK
                             ]
                         )
                     ],
+                    deliverySchedule: Nullable<AdGroupDeliverySchedule>.value(AdGroupDeliverySchedule(
+                        friday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            ),
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            )
+                        ]),
+                        monday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            ),
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            )
+                        ]),
+                        saturday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            ),
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            )
+                        ]),
+                        sunday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            ),
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            )
+                        ]),
+                        thursday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            ),
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            )
+                        ]),
+                        tuesday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            ),
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            )
+                        ]),
+                        wednesday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            ),
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            )
+                        ])
+                    )),
                     deliveryStatus: AdCampaignDeliveryStatus.paymentFailed,
                     desiredCostPerResult: Optional(Nullable<Double>.value(1.1)),
                     endsAt: Nullable<String>.value("ends_at"),
@@ -3432,6 +5066,7 @@ import WhopSDK
                     leadValue: 1.1,
                     leads: 1.1,
                     linkClicks: 1.1,
+                    nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
                     objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
                     purchaseValue: 1.1,
                     purchases: 1.1,
@@ -3533,6 +5168,78 @@ import WhopSDK
                             ]
                         )
                     ],
+                    deliverySchedule: Nullable<AdGroupDeliverySchedule>.value(AdGroupDeliverySchedule(
+                        friday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            ),
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            )
+                        ]),
+                        monday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            ),
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            )
+                        ]),
+                        saturday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            ),
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            )
+                        ]),
+                        sunday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            ),
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            )
+                        ]),
+                        thursday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            ),
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            )
+                        ]),
+                        tuesday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            ),
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            )
+                        ]),
+                        wednesday: Optional([
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            ),
+                            AdGroupDeliveryWindow(
+                                end: "end",
+                                start: "start"
+                            )
+                        ])
+                    )),
                     deliveryStatus: AdCampaignDeliveryStatus.paymentFailed,
                     desiredCostPerResult: Optional(Nullable<Double>.value(1.1)),
                     endsAt: Nullable<String>.value("ends_at"),
@@ -3560,6 +5267,7 @@ import WhopSDK
                     leadValue: 1.1,
                     leads: 1.1,
                     linkClicks: 1.1,
+                    nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
                     objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
                     purchaseValue: 1.1,
                     purchases: 1.1,
@@ -3659,6 +5367,50 @@ import WhopSDK
                     "gift_card_purchased": 750,
                     "quote_requested": 0
                   },
+                  "delivery_schedule": {
+                    "friday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "monday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "saturday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "sunday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "thursday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "tuesday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "wednesday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ]
+                  },
                   "delivery_status": "payment_failed",
                   "desired_cost_per_result": 4.5,
                   "ends_at": "2026-01-01T12:00:00.000Z",
@@ -3678,6 +5430,7 @@ import WhopSDK
                   "lead_value": 3960,
                   "leads": 132,
                   "link_clicks": 4400,
+                  "next_schedule_change_at": "next_schedule_change_at",
                   "objective": "awareness",
                   "purchase_value": 7920,
                   "purchases": 44,
@@ -3769,6 +5522,50 @@ import WhopSDK
                 "gift_card_purchased": JSONValue.number(750), 
                 "quote_requested": JSONValue.number(0)
             ],
+            deliverySchedule: Nullable<AdGroupDeliverySchedule>.value(AdGroupDeliverySchedule(
+                friday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                monday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                saturday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                sunday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                thursday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                tuesday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                wednesday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ])
+            )),
             deliveryStatus: AdCampaignDeliveryStatus.paymentFailed,
             desiredCostPerResult: Optional(Nullable<Double>.value(4.5)),
             endsAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -3788,6 +5585,7 @@ import WhopSDK
             leadValue: 3960,
             leads: 132,
             linkClicks: 4400,
+            nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
             objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
             purchaseValue: 7920,
             purchases: 44,
@@ -3896,6 +5694,78 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "delivery_schedule": {
+                    "friday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "monday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "saturday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "sunday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "thursday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "tuesday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "wednesday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ]
+                  },
                   "delivery_status": "payment_failed",
                   "desired_cost_per_result": 1.1,
                   "ends_at": "ends_at",
@@ -3923,6 +5793,7 @@ import WhopSDK
                   "lead_value": 1.1,
                   "leads": 1.1,
                   "link_clicks": 1.1,
+                  "next_schedule_change_at": "next_schedule_change_at",
                   "objective": "awareness",
                   "purchase_value": 1.1,
                   "purchases": 1.1,
@@ -4032,6 +5903,78 @@ import WhopSDK
                     ]
                 )
             ],
+            deliverySchedule: Nullable<AdGroupDeliverySchedule>.value(AdGroupDeliverySchedule(
+                friday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                monday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                saturday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                sunday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                thursday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                tuesday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                wednesday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ])
+            )),
             deliveryStatus: AdCampaignDeliveryStatus.paymentFailed,
             desiredCostPerResult: Optional(Nullable<Double>.value(1.1)),
             endsAt: Nullable<String>.value("ends_at"),
@@ -4059,6 +6002,7 @@ import WhopSDK
             leadValue: 1.1,
             leads: 1.1,
             linkClicks: 1.1,
+            nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
             objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
             purchaseValue: 1.1,
             purchases: 1.1,
@@ -4155,6 +6099,50 @@ import WhopSDK
                     "gift_card_purchased": 750,
                     "quote_requested": 0
                   },
+                  "delivery_schedule": {
+                    "friday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "monday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "saturday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "sunday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "thursday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "tuesday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ],
+                    "wednesday": [
+                      {
+                        "end": "12:00",
+                        "start": "10:00"
+                      }
+                    ]
+                  },
                   "delivery_status": "payment_failed",
                   "desired_cost_per_result": 4.5,
                   "ends_at": "2026-01-01T12:00:00.000Z",
@@ -4174,6 +6162,7 @@ import WhopSDK
                   "lead_value": 3960,
                   "leads": 132,
                   "link_clicks": 4400,
+                  "next_schedule_change_at": "next_schedule_change_at",
                   "objective": "awareness",
                   "purchase_value": 7920,
                   "purchases": 44,
@@ -4265,6 +6254,50 @@ import WhopSDK
                 "gift_card_purchased": JSONValue.number(750), 
                 "quote_requested": JSONValue.number(0)
             ],
+            deliverySchedule: Nullable<AdGroupDeliverySchedule>.value(AdGroupDeliverySchedule(
+                friday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                monday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                saturday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                sunday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                thursday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                tuesday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ]),
+                wednesday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "12:00",
+                        start: "10:00"
+                    )
+                ])
+            )),
             deliveryStatus: AdCampaignDeliveryStatus.paymentFailed,
             desiredCostPerResult: Optional(Nullable<Double>.value(4.5)),
             endsAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -4284,6 +6317,7 @@ import WhopSDK
             leadValue: 3960,
             leads: 132,
             linkClicks: 4400,
+            nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
             objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
             purchaseValue: 7920,
             purchases: 44,
@@ -4392,6 +6426,78 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "delivery_schedule": {
+                    "friday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "monday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "saturday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "sunday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "thursday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "tuesday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ],
+                    "wednesday": [
+                      {
+                        "end": "end",
+                        "start": "start"
+                      },
+                      {
+                        "end": "end",
+                        "start": "start"
+                      }
+                    ]
+                  },
                   "delivery_status": "payment_failed",
                   "desired_cost_per_result": 1.1,
                   "ends_at": "ends_at",
@@ -4419,6 +6525,7 @@ import WhopSDK
                   "lead_value": 1.1,
                   "leads": 1.1,
                   "link_clicks": 1.1,
+                  "next_schedule_change_at": "next_schedule_change_at",
                   "objective": "awareness",
                   "purchase_value": 1.1,
                   "purchases": 1.1,
@@ -4528,6 +6635,78 @@ import WhopSDK
                     ]
                 )
             ],
+            deliverySchedule: Nullable<AdGroupDeliverySchedule>.value(AdGroupDeliverySchedule(
+                friday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                monday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                saturday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                sunday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                thursday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                tuesday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ]),
+                wednesday: Optional([
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    ),
+                    AdGroupDeliveryWindow(
+                        end: "end",
+                        start: "start"
+                    )
+                ])
+            )),
             deliveryStatus: AdCampaignDeliveryStatus.paymentFailed,
             desiredCostPerResult: Optional(Nullable<Double>.value(1.1)),
             endsAt: Nullable<String>.value("ends_at"),
@@ -4555,6 +6734,7 @@ import WhopSDK
             leadValue: 1.1,
             leads: 1.1,
             linkClicks: 1.1,
+            nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
             objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
             purchaseValue: 1.1,
             purchases: 1.1,

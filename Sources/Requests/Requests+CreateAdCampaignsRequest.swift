@@ -14,6 +14,8 @@ extension Requests {
         public let budgetType: CreateAdCampaignsRequestBudgetType?
         /// The type of campaign. Defaults to `standard`. It can't change after the campaign is created.
         public let campaignType: CreateAdCampaignsRequestCampaignType?
+        /// Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.
+        public let deliverySchedule: Nullable<CreateAdCampaignsRequestDeliverySchedule>?
         /// The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. Omit or send `null` for no target.
         public let desiredCostPerResult: Nullable<Double>?
         /// When the campaign stops delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget.
@@ -36,6 +38,7 @@ extension Requests {
             budgetOptimization: CreateAdCampaignsRequestBudgetOptimization? = nil,
             budgetType: CreateAdCampaignsRequestBudgetType? = nil,
             campaignType: CreateAdCampaignsRequestCampaignType? = nil,
+            deliverySchedule: Nullable<CreateAdCampaignsRequestDeliverySchedule>? = nil,
             desiredCostPerResult: Nullable<Double>? = nil,
             endsAt: String? = nil,
             objective: CreateAdCampaignsRequestObjective,
@@ -50,6 +53,7 @@ extension Requests {
             self.budgetOptimization = budgetOptimization
             self.budgetType = budgetType
             self.campaignType = campaignType
+            self.deliverySchedule = deliverySchedule
             self.desiredCostPerResult = desiredCostPerResult
             self.endsAt = endsAt
             self.objective = objective
@@ -67,6 +71,7 @@ extension Requests {
             self.budgetOptimization = try container.decodeIfPresent(CreateAdCampaignsRequestBudgetOptimization.self, forKey: .budgetOptimization)
             self.budgetType = try container.decodeIfPresent(CreateAdCampaignsRequestBudgetType.self, forKey: .budgetType)
             self.campaignType = try container.decodeIfPresent(CreateAdCampaignsRequestCampaignType.self, forKey: .campaignType)
+            self.deliverySchedule = try container.decodeNullableIfPresent(CreateAdCampaignsRequestDeliverySchedule.self, forKey: .deliverySchedule)
             self.desiredCostPerResult = try container.decodeNullableIfPresent(Double.self, forKey: .desiredCostPerResult)
             self.endsAt = try container.decodeIfPresent(String.self, forKey: .endsAt)
             self.objective = try container.decode(CreateAdCampaignsRequestObjective.self, forKey: .objective)
@@ -85,6 +90,7 @@ extension Requests {
             try container.encodeIfPresent(self.budgetOptimization, forKey: .budgetOptimization)
             try container.encodeIfPresent(self.budgetType, forKey: .budgetType)
             try container.encodeIfPresent(self.campaignType, forKey: .campaignType)
+            try container.encodeNullableIfPresent(self.deliverySchedule, forKey: .deliverySchedule)
             try container.encodeNullableIfPresent(self.desiredCostPerResult, forKey: .desiredCostPerResult)
             try container.encodeIfPresent(self.endsAt, forKey: .endsAt)
             try container.encode(self.objective, forKey: .objective)
@@ -101,6 +107,7 @@ extension Requests {
             case budgetOptimization = "budget_optimization"
             case budgetType = "budget_type"
             case campaignType = "campaign_type"
+            case deliverySchedule = "delivery_schedule"
             case desiredCostPerResult = "desired_cost_per_result"
             case endsAt = "ends_at"
             case objective

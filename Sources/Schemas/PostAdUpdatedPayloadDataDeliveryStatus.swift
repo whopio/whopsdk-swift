@@ -10,6 +10,7 @@ public enum PostAdUpdatedPayloadDataDeliveryStatus: String, Codable, Hashable, C
     case reviseContent = "revise_content"
     case issues
     case scheduled
+    case offSchedule = "off_schedule"
     case learning
     case active
 }

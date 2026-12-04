@@ -13,5 +13,6 @@ public enum AdCampaignDeliveryStatus: String, Codable, Hashable, CaseIterable, S
     case issues
     case scheduled
     case completed
+    case offSchedule = "off_schedule"
     case active
 }

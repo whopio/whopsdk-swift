@@ -18,6 +18,8 @@ public struct PostAdCampaignUpdatedPayloadData: Codable, Hashable, Sendable {
     public let campaignType: PostAdCampaignUpdatedPayloadDataCampaignType
     /// When the campaign was created, as an ISO 8601 timestamp.
     public let createdAt: String
+    /// Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the campaign off outside these hours and on again inside them. Days it doesn't run are omitted. `null` when it runs at every hour.
+    public let deliverySchedule: Nullable<AdGroupDeliverySchedule>
     /// Whether the campaign's ads are delivering right now, and if not, why. Content review is in_review; a campaign waiting to start is processing. Account billing failures set payment_failed without changing the configured status. Successful payment retry clears that block and recalculates delivery. When several states apply at once, the highest-precedence one is returned.
     public let deliveryStatus: PostAdCampaignUpdatedPayloadDataDeliveryStatus
     /// The cost per result, in USD, the advertiser wants this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set.
@@ -27,6 +29,8 @@ public struct PostAdCampaignUpdatedPayloadData: Codable, Hashable, Sendable {
     /// Unique identifier for the ad campaign, prefixed `adcamp_`.
     public let id: String
     public let issues: [AdPlatformIssue]
+    /// When the campaign next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule`: Whop pauses the campaign, and runners must not deliver it. `null` when it has no schedule.
+    public let nextScheduleChangeAt: Nullable<String>
     /// The goal the campaign optimizes toward. `awareness` optimizes for impressions. `engagement` appears only on campaigns created before it was retired.
     public let objective: Nullable<PostAdCampaignUpdatedPayloadDataObjective>
     public let specialAdCategories: [PostAdCampaignUpdatedPayloadDataSpecialAdCategoriesItem]
@@ -55,11 +59,13 @@ public struct PostAdCampaignUpdatedPayloadData: Codable, Hashable, Sendable {
         budgetType: Nullable<PostAdCampaignUpdatedPayloadDataBudgetType>,
         campaignType: PostAdCampaignUpdatedPayloadDataCampaignType,
         createdAt: String,
+        deliverySchedule: Nullable<AdGroupDeliverySchedule>,
         deliveryStatus: PostAdCampaignUpdatedPayloadDataDeliveryStatus,
         desiredCostPerResult: Nullable<Double>? = nil,
         endsAt: Nullable<String>,
         id: String,
         issues: [AdPlatformIssue],
+        nextScheduleChangeAt: Nullable<String>,
         objective: Nullable<PostAdCampaignUpdatedPayloadDataObjective>,
         specialAdCategories: [PostAdCampaignUpdatedPayloadDataSpecialAdCategoriesItem],
         startsAt: Nullable<String>,
@@ -79,11 +85,13 @@ public struct PostAdCampaignUpdatedPayloadData: Codable, Hashable, Sendable {
         self.budgetType = budgetType
         self.campaignType = campaignType
         self.createdAt = createdAt
+        self.deliverySchedule = deliverySchedule
         self.deliveryStatus = deliveryStatus
         self.desiredCostPerResult = desiredCostPerResult
         self.endsAt = endsAt
         self.id = id
         self.issues = issues
+        self.nextScheduleChangeAt = nextScheduleChangeAt
         self.objective = objective
         self.specialAdCategories = specialAdCategories
         self.startsAt = startsAt
@@ -106,11 +114,13 @@ public struct PostAdCampaignUpdatedPayloadData: Codable, Hashable, Sendable {
         self.budgetType = try container.decode(Nullable<PostAdCampaignUpdatedPayloadDataBudgetType>.self, forKey: .budgetType)
         self.campaignType = try container.decode(PostAdCampaignUpdatedPayloadDataCampaignType.self, forKey: .campaignType)
         self.createdAt = try container.decode(String.self, forKey: .createdAt)
+        self.deliverySchedule = try container.decode(Nullable<AdGroupDeliverySchedule>.self, forKey: .deliverySchedule)
         self.deliveryStatus = try container.decode(PostAdCampaignUpdatedPayloadDataDeliveryStatus.self, forKey: .deliveryStatus)
         self.desiredCostPerResult = try container.decodeNullableIfPresent(Double.self, forKey: .desiredCostPerResult)
         self.endsAt = try container.decode(Nullable<String>.self, forKey: .endsAt)
         self.id = try container.decode(String.self, forKey: .id)
         self.issues = try container.decode([AdPlatformIssue].self, forKey: .issues)
+        self.nextScheduleChangeAt = try container.decode(Nullable<String>.self, forKey: .nextScheduleChangeAt)
         self.objective = try container.decode(Nullable<PostAdCampaignUpdatedPayloadDataObjective>.self, forKey: .objective)
         self.specialAdCategories = try container.decode([PostAdCampaignUpdatedPayloadDataSpecialAdCategoriesItem].self, forKey: .specialAdCategories)
         self.startsAt = try container.decode(Nullable<String>.self, forKey: .startsAt)
@@ -134,11 +144,13 @@ public struct PostAdCampaignUpdatedPayloadData: Codable, Hashable, Sendable {
         try container.encode(self.budgetType, forKey: .budgetType)
         try container.encode(self.campaignType, forKey: .campaignType)
         try container.encode(self.createdAt, forKey: .createdAt)
+        try container.encode(self.deliverySchedule, forKey: .deliverySchedule)
         try container.encode(self.deliveryStatus, forKey: .deliveryStatus)
         try container.encodeNullableIfPresent(self.desiredCostPerResult, forKey: .desiredCostPerResult)
         try container.encode(self.endsAt, forKey: .endsAt)
         try container.encode(self.id, forKey: .id)
         try container.encode(self.issues, forKey: .issues)
+        try container.encode(self.nextScheduleChangeAt, forKey: .nextScheduleChangeAt)
         try container.encode(self.objective, forKey: .objective)
         try container.encode(self.specialAdCategories, forKey: .specialAdCategories)
         try container.encode(self.startsAt, forKey: .startsAt)
@@ -160,11 +172,13 @@ public struct PostAdCampaignUpdatedPayloadData: Codable, Hashable, Sendable {
         case budgetType = "budget_type"
         case campaignType = "campaign_type"
         case createdAt = "created_at"
+        case deliverySchedule = "delivery_schedule"
         case deliveryStatus = "delivery_status"
         case desiredCostPerResult = "desired_cost_per_result"
         case endsAt = "ends_at"
         case id
         case issues
+        case nextScheduleChangeAt = "next_schedule_change_at"
         case objective
         case specialAdCategories = "special_ad_categories"
         case startsAt = "starts_at"

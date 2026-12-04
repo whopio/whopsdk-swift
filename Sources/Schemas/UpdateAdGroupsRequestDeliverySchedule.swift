@@ -1,20 +1,20 @@
 import Foundation
 
-/// Hours the ad group delivers in each week, keyed by day. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't deliver. The schedule is replaced as a whole. `null` delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.
+/// Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Can't be set while the ad group's campaign runs on its own schedule.
 public struct UpdateAdGroupsRequestDeliverySchedule: Codable, Hashable, Sendable {
-    /// Windows the ad group delivers in on Friday.
+    /// Windows the ad group runs in on Friday.
     public let friday: [UpdateAdGroupsRequestDeliveryScheduleFridayItem]?
-    /// Windows the ad group delivers in on Monday.
+    /// Windows the ad group runs in on Monday.
     public let monday: [UpdateAdGroupsRequestDeliveryScheduleMondayItem]?
-    /// Windows the ad group delivers in on Saturday.
+    /// Windows the ad group runs in on Saturday.
     public let saturday: [UpdateAdGroupsRequestDeliveryScheduleSaturdayItem]?
-    /// Windows the ad group delivers in on Sunday.
+    /// Windows the ad group runs in on Sunday.
     public let sunday: [UpdateAdGroupsRequestDeliveryScheduleSundayItem]?
-    /// Windows the ad group delivers in on Thursday.
+    /// Windows the ad group runs in on Thursday.
     public let thursday: [UpdateAdGroupsRequestDeliveryScheduleThursdayItem]?
-    /// Windows the ad group delivers in on Tuesday.
+    /// Windows the ad group runs in on Tuesday.
     public let tuesday: [UpdateAdGroupsRequestDeliveryScheduleTuesdayItem]?
-    /// Windows the ad group delivers in on Wednesday.
+    /// Windows the ad group runs in on Wednesday.
     public let wednesday: [UpdateAdGroupsRequestDeliveryScheduleWednesdayItem]?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
