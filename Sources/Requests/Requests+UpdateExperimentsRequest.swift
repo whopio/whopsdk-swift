@@ -9,6 +9,8 @@ extension Requests {
         public let hypothesis: Nullable<String>?
         /// Resource owned by the account that this experiment is bound to, such as an app or product. `null` when unbound. Fixed once the experiment first activates.
         public let relatedResource: ExperimentResourceReference?
+        /// Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies. Must be empty for a `beforeafter` experiment.
+        public let targetingRules: [UpdateExperimentsRequestTargetingRulesItem]?
         /// Grow treatment allocation. Pass every existing treatment with an equal-or-higher weight; append new names to add arms. Weights never decrease and arms are never removed. Omit to leave unchanged.
         public let variants: [UpdateExperimentsRequestVariantsItem]?
         /// Additional properties that are not explicitly defined in the schema
@@ -19,6 +21,7 @@ extension Requests {
             decisionMode: Nullable<UpdateExperimentsRequestDecisionMode>? = nil,
             hypothesis: Nullable<String>? = nil,
             relatedResource: ExperimentResourceReference? = nil,
+            targetingRules: [UpdateExperimentsRequestTargetingRulesItem]? = nil,
             variants: [UpdateExperimentsRequestVariantsItem]? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
@@ -26,6 +29,7 @@ extension Requests {
             self.decisionMode = decisionMode
             self.hypothesis = hypothesis
             self.relatedResource = relatedResource
+            self.targetingRules = targetingRules
             self.variants = variants
             self.additionalProperties = additionalProperties
         }
@@ -36,6 +40,7 @@ extension Requests {
             self.decisionMode = try container.decodeNullableIfPresent(UpdateExperimentsRequestDecisionMode.self, forKey: .decisionMode)
             self.hypothesis = try container.decodeNullableIfPresent(String.self, forKey: .hypothesis)
             self.relatedResource = try container.decodeIfPresent(ExperimentResourceReference.self, forKey: .relatedResource)
+            self.targetingRules = try container.decodeIfPresent([UpdateExperimentsRequestTargetingRulesItem].self, forKey: .targetingRules)
             self.variants = try container.decodeIfPresent([UpdateExperimentsRequestVariantsItem].self, forKey: .variants)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
@@ -47,6 +52,7 @@ extension Requests {
             try container.encodeNullableIfPresent(self.decisionMode, forKey: .decisionMode)
             try container.encodeNullableIfPresent(self.hypothesis, forKey: .hypothesis)
             try container.encodeIfPresent(self.relatedResource, forKey: .relatedResource)
+            try container.encodeIfPresent(self.targetingRules, forKey: .targetingRules)
             try container.encodeIfPresent(self.variants, forKey: .variants)
         }
 
@@ -56,6 +62,7 @@ extension Requests {
             case decisionMode = "decision_mode"
             case hypothesis
             case relatedResource = "related_resource"
+            case targetingRules = "targeting_rules"
             case variants
         }
     }

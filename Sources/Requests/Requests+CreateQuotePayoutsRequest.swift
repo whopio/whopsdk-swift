@@ -10,7 +10,7 @@ extension Requests {
         public let currency: String?
         /// A saved card of the account, prefixed `payt_`, to quote paying this payout from. The quote's `amount` is the card charge, `fee` adds the estimated card fees to the payout fee, and `net_amount` is what the recipient receives. Send `recipient_amount` instead of `amount` to quote the charge that delivers a set amount.
         public let paymentMethodId: String?
-        /// The saved payout method to quote (a potk_ identifier).
+        /// The saved payout method to quote (a potk_ identifier), or `default` for the account's default payout method. The request fails with 400 when the account has no default.
         public let payoutMethodId: String
         /// Whether the parent platform covers the payout fee instead of the account being paid out.
         public let platformCoversFees: Bool?

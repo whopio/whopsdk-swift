@@ -40,6 +40,8 @@ public struct Experiment: Codable, Hashable, Sendable {
     public let status: ExperimentStatus
     /// The measures the experiment sets out to move, as the stats API reads them. `null` when there are none.
     public let targetStats: Nullable<[ExperimentStat]>?
+    /// Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies.
+    public let targetingRules: [ExperimentTargetingRulesItem]
     public let updatedAt: Nullable<Date>
     /// Treatment arms. Users outside every arm's allocation form the implicit `control` group. Weights only ever grow and arms are never removed, so a user moves from control into a treatment at most once.
     public let variants: [ExperimentVariantsItem]
@@ -69,6 +71,7 @@ public struct Experiment: Codable, Hashable, Sendable {
         startedAt: Nullable<String>? = nil,
         status: ExperimentStatus,
         targetStats: Nullable<[ExperimentStat]>? = nil,
+        targetingRules: [ExperimentTargetingRulesItem],
         updatedAt: Nullable<Date>,
         variants: [ExperimentVariantsItem],
         winningArm: Nullable<String>? = nil,
@@ -94,6 +97,7 @@ public struct Experiment: Codable, Hashable, Sendable {
         self.startedAt = startedAt
         self.status = status
         self.targetStats = targetStats
+        self.targetingRules = targetingRules
         self.updatedAt = updatedAt
         self.variants = variants
         self.winningArm = winningArm
@@ -122,6 +126,7 @@ public struct Experiment: Codable, Hashable, Sendable {
         self.startedAt = try container.decodeNullableIfPresent(String.self, forKey: .startedAt)
         self.status = try container.decode(ExperimentStatus.self, forKey: .status)
         self.targetStats = try container.decodeNullableIfPresent([ExperimentStat].self, forKey: .targetStats)
+        self.targetingRules = try container.decode([ExperimentTargetingRulesItem].self, forKey: .targetingRules)
         self.updatedAt = try container.decode(Nullable<Date>.self, forKey: .updatedAt)
         self.variants = try container.decode([ExperimentVariantsItem].self, forKey: .variants)
         self.winningArm = try container.decodeNullableIfPresent(String.self, forKey: .winningArm)
@@ -151,6 +156,7 @@ public struct Experiment: Codable, Hashable, Sendable {
         try container.encodeNullableIfPresent(self.startedAt, forKey: .startedAt)
         try container.encode(self.status, forKey: .status)
         try container.encodeNullableIfPresent(self.targetStats, forKey: .targetStats)
+        try container.encode(self.targetingRules, forKey: .targetingRules)
         try container.encode(self.updatedAt, forKey: .updatedAt)
         try container.encode(self.variants, forKey: .variants)
         try container.encodeNullableIfPresent(self.winningArm, forKey: .winningArm)
@@ -178,6 +184,7 @@ public struct Experiment: Codable, Hashable, Sendable {
         case startedAt = "started_at"
         case status
         case targetStats = "target_stats"
+        case targetingRules = "targeting_rules"
         case updatedAt = "updated_at"
         case variants
         case winningArm = "winning_arm"

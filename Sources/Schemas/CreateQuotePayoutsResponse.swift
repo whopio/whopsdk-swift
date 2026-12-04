@@ -22,6 +22,8 @@ public struct CreateQuotePayoutsResponse: Codable, Hashable, Sendable {
     /// Amount remaining after fees.
     public let netAmount: Money
     public let object: CreateQuotePayoutsResponseObject
+    /// The payout method the quote is for: the one you passed, or the account's default when you omit it.
+    public let payoutMethodId: String
     /// Server-signed quote token to submit to POST /payouts.
     public let quoteToken: String
     /// An optional payout method to connect for estimated savings. The quote still uses the requested saved method.
@@ -43,6 +45,7 @@ public struct CreateQuotePayoutsResponse: Codable, Hashable, Sendable {
         marketExchangeRateAt: Nullable<Date>,
         netAmount: Money,
         object: CreateQuotePayoutsResponseObject,
+        payoutMethodId: String,
         quoteToken: String,
         recommendedMethod: Nullable<CreateQuotePayoutsResponseRecommendedMethod>,
         serverTime: Date,
@@ -59,6 +62,7 @@ public struct CreateQuotePayoutsResponse: Codable, Hashable, Sendable {
         self.marketExchangeRateAt = marketExchangeRateAt
         self.netAmount = netAmount
         self.object = object
+        self.payoutMethodId = payoutMethodId
         self.quoteToken = quoteToken
         self.recommendedMethod = recommendedMethod
         self.serverTime = serverTime
@@ -78,6 +82,7 @@ public struct CreateQuotePayoutsResponse: Codable, Hashable, Sendable {
         self.marketExchangeRateAt = try container.decode(Nullable<Date>.self, forKey: .marketExchangeRateAt)
         self.netAmount = try container.decode(Money.self, forKey: .netAmount)
         self.object = try container.decode(CreateQuotePayoutsResponseObject.self, forKey: .object)
+        self.payoutMethodId = try container.decode(String.self, forKey: .payoutMethodId)
         self.quoteToken = try container.decode(String.self, forKey: .quoteToken)
         self.recommendedMethod = try container.decode(Nullable<CreateQuotePayoutsResponseRecommendedMethod>.self, forKey: .recommendedMethod)
         self.serverTime = try container.decode(Date.self, forKey: .serverTime)
@@ -98,6 +103,7 @@ public struct CreateQuotePayoutsResponse: Codable, Hashable, Sendable {
         try container.encode(self.marketExchangeRateAt, forKey: .marketExchangeRateAt)
         try container.encode(self.netAmount, forKey: .netAmount)
         try container.encode(self.object, forKey: .object)
+        try container.encode(self.payoutMethodId, forKey: .payoutMethodId)
         try container.encode(self.quoteToken, forKey: .quoteToken)
         try container.encode(self.recommendedMethod, forKey: .recommendedMethod)
         try container.encode(self.serverTime, forKey: .serverTime)
@@ -116,6 +122,7 @@ public struct CreateQuotePayoutsResponse: Codable, Hashable, Sendable {
         case marketExchangeRateAt = "market_exchange_rate_at"
         case netAmount = "net_amount"
         case object
+        case payoutMethodId = "payout_method_id"
         case quoteToken = "quote_token"
         case recommendedMethod = "recommended_method"
         case serverTime = "server_time"

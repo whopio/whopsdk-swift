@@ -66,7 +66,7 @@ public final class ShipmentsClient: Sendable {
         )
     }
 
-    /// Attaches a carrier tracking number to a payment and begins tracking it.
+    /// Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
     ///
     /// ```swift
     /// import Foundation
@@ -159,7 +159,7 @@ public final class ShipmentsClient: Sendable {
         )
     }
 
-    /// Updates a shipment's tracking number and re-tracks it with the carrier.
+    /// Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
     ///
     /// ```swift
     /// import Foundation

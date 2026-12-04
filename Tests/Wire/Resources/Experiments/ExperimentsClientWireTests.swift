@@ -45,6 +45,11 @@ import WhopSDK
                           }
                         }
                       ],
+                      "targeting_rules": [
+                        {
+                          "conditions": []
+                        }
+                      ],
                       "updated_at": "2026-01-01T12:00:00Z",
                       "variants": [
                         {
@@ -109,6 +114,11 @@ import WhopSDK
                             ]
                         )
                     ])),
+                    targetingRules: [
+                        ExperimentTargetingRulesItem(
+                            conditions: []
+                        )
+                    ],
                     updatedAt: Nullable<Date>.value(try! Date("2026-01-01T12:00:00Z", strategy: .iso8601)),
                     variants: [
                         ExperimentVariantsItem(
@@ -183,6 +193,52 @@ import WhopSDK
                           "params": {
                             "params": "params"
                           }
+                        }
+                      ],
+                      "targeting_rules": [
+                        {
+                          "conditions": [
+                            {
+                              "field": "field",
+                              "operator": "any",
+                              "type": "user_id",
+                              "value": {
+                                "key": "value"
+                              }
+                            },
+                            {
+                              "field": "field",
+                              "operator": "any",
+                              "type": "user_id",
+                              "value": {
+                                "key": "value"
+                              }
+                            }
+                          ],
+                          "pass_percentage": 100,
+                          "type": "include"
+                        },
+                        {
+                          "conditions": [
+                            {
+                              "field": "field",
+                              "operator": "any",
+                              "type": "user_id",
+                              "value": {
+                                "key": "value"
+                              }
+                            },
+                            {
+                              "field": "field",
+                              "operator": "any",
+                              "type": "user_id",
+                              "value": {
+                                "key": "value"
+                              }
+                            }
+                          ],
+                          "pass_percentage": 100,
+                          "type": "include"
                         }
                       ],
                       "updated_at": "2024-01-15T09:30:00Z",
@@ -272,6 +328,52 @@ import WhopSDK
                           "params": {
                             "params": "params"
                           }
+                        }
+                      ],
+                      "targeting_rules": [
+                        {
+                          "conditions": [
+                            {
+                              "field": "field",
+                              "operator": "any",
+                              "type": "user_id",
+                              "value": {
+                                "key": "value"
+                              }
+                            },
+                            {
+                              "field": "field",
+                              "operator": "any",
+                              "type": "user_id",
+                              "value": {
+                                "key": "value"
+                              }
+                            }
+                          ],
+                          "pass_percentage": 100,
+                          "type": "include"
+                        },
+                        {
+                          "conditions": [
+                            {
+                              "field": "field",
+                              "operator": "any",
+                              "type": "user_id",
+                              "value": {
+                                "key": "value"
+                              }
+                            },
+                            {
+                              "field": "field",
+                              "operator": "any",
+                              "type": "user_id",
+                              "value": {
+                                "key": "value"
+                              }
+                            }
+                          ],
+                          "pass_percentage": 100,
+                          "type": "include"
                         }
                       ],
                       "updated_at": "2024-01-15T09:30:00Z",
@@ -381,6 +483,60 @@ import WhopSDK
                             ]
                         )
                     ])),
+                    targetingRules: [
+                        ExperimentTargetingRulesItem(
+                            conditions: [
+                                ExperimentTargetingRulesItemConditionsItem(
+                                    field: Optional(Nullable<String>.value("field")),
+                                    operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                                    type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                                    value: JSONValue.object(
+                                        [
+                                            "key": JSONValue.string("value")
+                                        ]
+                                    )
+                                ),
+                                ExperimentTargetingRulesItemConditionsItem(
+                                    field: Optional(Nullable<String>.value("field")),
+                                    operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                                    type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                                    value: JSONValue.object(
+                                        [
+                                            "key": JSONValue.string("value")
+                                        ]
+                                    )
+                                )
+                            ],
+                            passPercentage: Optional(100),
+                            type: Optional(ExperimentTargetingRulesItemType.include)
+                        ),
+                        ExperimentTargetingRulesItem(
+                            conditions: [
+                                ExperimentTargetingRulesItemConditionsItem(
+                                    field: Optional(Nullable<String>.value("field")),
+                                    operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                                    type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                                    value: JSONValue.object(
+                                        [
+                                            "key": JSONValue.string("value")
+                                        ]
+                                    )
+                                ),
+                                ExperimentTargetingRulesItemConditionsItem(
+                                    field: Optional(Nullable<String>.value("field")),
+                                    operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                                    type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                                    value: JSONValue.object(
+                                        [
+                                            "key": JSONValue.string("value")
+                                        ]
+                                    )
+                                )
+                            ],
+                            passPercentage: Optional(100),
+                            type: Optional(ExperimentTargetingRulesItemType.include)
+                        )
+                    ],
                     updatedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
                     variants: [
                         ExperimentVariantsItem(
@@ -470,6 +626,60 @@ import WhopSDK
                             ]
                         )
                     ])),
+                    targetingRules: [
+                        ExperimentTargetingRulesItem(
+                            conditions: [
+                                ExperimentTargetingRulesItemConditionsItem(
+                                    field: Optional(Nullable<String>.value("field")),
+                                    operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                                    type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                                    value: JSONValue.object(
+                                        [
+                                            "key": JSONValue.string("value")
+                                        ]
+                                    )
+                                ),
+                                ExperimentTargetingRulesItemConditionsItem(
+                                    field: Optional(Nullable<String>.value("field")),
+                                    operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                                    type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                                    value: JSONValue.object(
+                                        [
+                                            "key": JSONValue.string("value")
+                                        ]
+                                    )
+                                )
+                            ],
+                            passPercentage: Optional(100),
+                            type: Optional(ExperimentTargetingRulesItemType.include)
+                        ),
+                        ExperimentTargetingRulesItem(
+                            conditions: [
+                                ExperimentTargetingRulesItemConditionsItem(
+                                    field: Optional(Nullable<String>.value("field")),
+                                    operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                                    type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                                    value: JSONValue.object(
+                                        [
+                                            "key": JSONValue.string("value")
+                                        ]
+                                    )
+                                ),
+                                ExperimentTargetingRulesItemConditionsItem(
+                                    field: Optional(Nullable<String>.value("field")),
+                                    operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                                    type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                                    value: JSONValue.object(
+                                        [
+                                            "key": JSONValue.string("value")
+                                        ]
+                                    )
+                                )
+                            ],
+                            passPercentage: Optional(100),
+                            type: Optional(ExperimentTargetingRulesItemType.include)
+                        )
+                    ],
                     updatedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
                     variants: [
                         ExperimentVariantsItem(
@@ -568,6 +778,13 @@ import WhopSDK
                       }
                     }
                   ],
+                  "targeting_rules": [
+                    {
+                      "conditions": [],
+                      "pass_percentage": 1.1,
+                      "type": "include"
+                    }
+                  ],
                   "updated_at": "2026-01-01T12:00:00Z",
                   "variants": [
                     {
@@ -635,6 +852,13 @@ import WhopSDK
                     ]
                 )
             ])),
+            targetingRules: [
+                ExperimentTargetingRulesItem(
+                    conditions: [],
+                    passPercentage: Optional(1.1),
+                    type: Optional(ExperimentTargetingRulesItemType.include)
+                )
+            ],
             updatedAt: Nullable<Date>.value(try! Date("2026-01-01T12:00:00Z", strategy: .iso8601)),
             variants: [
                 ExperimentVariantsItem(
@@ -715,6 +939,52 @@ import WhopSDK
                       "params": {
                         "params": "params"
                       }
+                    }
+                  ],
+                  "targeting_rules": [
+                    {
+                      "conditions": [
+                        {
+                          "field": "field",
+                          "operator": "any",
+                          "type": "user_id",
+                          "value": {
+                            "key": "value"
+                          }
+                        },
+                        {
+                          "field": "field",
+                          "operator": "any",
+                          "type": "user_id",
+                          "value": {
+                            "key": "value"
+                          }
+                        }
+                      ],
+                      "pass_percentage": 100,
+                      "type": "include"
+                    },
+                    {
+                      "conditions": [
+                        {
+                          "field": "field",
+                          "operator": "any",
+                          "type": "user_id",
+                          "value": {
+                            "key": "value"
+                          }
+                        },
+                        {
+                          "field": "field",
+                          "operator": "any",
+                          "type": "user_id",
+                          "value": {
+                            "key": "value"
+                          }
+                        }
+                      ],
+                      "pass_percentage": 100,
+                      "type": "include"
                     }
                   ],
                   "updated_at": "2024-01-15T09:30:00Z",
@@ -814,6 +1084,60 @@ import WhopSDK
                     ]
                 )
             ])),
+            targetingRules: [
+                ExperimentTargetingRulesItem(
+                    conditions: [
+                        ExperimentTargetingRulesItemConditionsItem(
+                            field: Optional(Nullable<String>.value("field")),
+                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                            value: JSONValue.object(
+                                [
+                                    "key": JSONValue.string("value")
+                                ]
+                            )
+                        ),
+                        ExperimentTargetingRulesItemConditionsItem(
+                            field: Optional(Nullable<String>.value("field")),
+                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                            value: JSONValue.object(
+                                [
+                                    "key": JSONValue.string("value")
+                                ]
+                            )
+                        )
+                    ],
+                    passPercentage: Optional(100),
+                    type: Optional(ExperimentTargetingRulesItemType.include)
+                ),
+                ExperimentTargetingRulesItem(
+                    conditions: [
+                        ExperimentTargetingRulesItemConditionsItem(
+                            field: Optional(Nullable<String>.value("field")),
+                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                            value: JSONValue.object(
+                                [
+                                    "key": JSONValue.string("value")
+                                ]
+                            )
+                        ),
+                        ExperimentTargetingRulesItemConditionsItem(
+                            field: Optional(Nullable<String>.value("field")),
+                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                            value: JSONValue.object(
+                                [
+                                    "key": JSONValue.string("value")
+                                ]
+                            )
+                        )
+                    ],
+                    passPercentage: Optional(100),
+                    type: Optional(ExperimentTargetingRulesItemType.include)
+                )
+            ],
             updatedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
             variants: [
                 ExperimentVariantsItem(
@@ -992,6 +1316,13 @@ import WhopSDK
                       }
                     }
                   ],
+                  "targeting_rules": [
+                    {
+                      "conditions": [],
+                      "pass_percentage": 1.1,
+                      "type": "include"
+                    }
+                  ],
                   "updated_at": "2026-01-01T12:00:00Z",
                   "variants": [
                     {
@@ -1059,6 +1390,13 @@ import WhopSDK
                     ]
                 )
             ])),
+            targetingRules: [
+                ExperimentTargetingRulesItem(
+                    conditions: [],
+                    passPercentage: Optional(1.1),
+                    type: Optional(ExperimentTargetingRulesItemType.include)
+                )
+            ],
             updatedAt: Nullable<Date>.value(try! Date("2026-01-01T12:00:00Z", strategy: .iso8601)),
             variants: [
                 ExperimentVariantsItem(
@@ -1136,6 +1474,52 @@ import WhopSDK
                       "params": {
                         "params": "params"
                       }
+                    }
+                  ],
+                  "targeting_rules": [
+                    {
+                      "conditions": [
+                        {
+                          "field": "field",
+                          "operator": "any",
+                          "type": "user_id",
+                          "value": {
+                            "key": "value"
+                          }
+                        },
+                        {
+                          "field": "field",
+                          "operator": "any",
+                          "type": "user_id",
+                          "value": {
+                            "key": "value"
+                          }
+                        }
+                      ],
+                      "pass_percentage": 100,
+                      "type": "include"
+                    },
+                    {
+                      "conditions": [
+                        {
+                          "field": "field",
+                          "operator": "any",
+                          "type": "user_id",
+                          "value": {
+                            "key": "value"
+                          }
+                        },
+                        {
+                          "field": "field",
+                          "operator": "any",
+                          "type": "user_id",
+                          "value": {
+                            "key": "value"
+                          }
+                        }
+                      ],
+                      "pass_percentage": 100,
+                      "type": "include"
                     }
                   ],
                   "updated_at": "2024-01-15T09:30:00Z",
@@ -1235,6 +1619,60 @@ import WhopSDK
                     ]
                 )
             ])),
+            targetingRules: [
+                ExperimentTargetingRulesItem(
+                    conditions: [
+                        ExperimentTargetingRulesItemConditionsItem(
+                            field: Optional(Nullable<String>.value("field")),
+                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                            value: JSONValue.object(
+                                [
+                                    "key": JSONValue.string("value")
+                                ]
+                            )
+                        ),
+                        ExperimentTargetingRulesItemConditionsItem(
+                            field: Optional(Nullable<String>.value("field")),
+                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                            value: JSONValue.object(
+                                [
+                                    "key": JSONValue.string("value")
+                                ]
+                            )
+                        )
+                    ],
+                    passPercentage: Optional(100),
+                    type: Optional(ExperimentTargetingRulesItemType.include)
+                ),
+                ExperimentTargetingRulesItem(
+                    conditions: [
+                        ExperimentTargetingRulesItemConditionsItem(
+                            field: Optional(Nullable<String>.value("field")),
+                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                            value: JSONValue.object(
+                                [
+                                    "key": JSONValue.string("value")
+                                ]
+                            )
+                        ),
+                        ExperimentTargetingRulesItemConditionsItem(
+                            field: Optional(Nullable<String>.value("field")),
+                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                            value: JSONValue.object(
+                                [
+                                    "key": JSONValue.string("value")
+                                ]
+                            )
+                        )
+                    ],
+                    passPercentage: Optional(100),
+                    type: Optional(ExperimentTargetingRulesItemType.include)
+                )
+            ],
             updatedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
             variants: [
                 ExperimentVariantsItem(
@@ -1328,6 +1766,13 @@ import WhopSDK
                       }
                     }
                   ],
+                  "targeting_rules": [
+                    {
+                      "conditions": [],
+                      "pass_percentage": 1.1,
+                      "type": "include"
+                    }
+                  ],
                   "updated_at": "2026-01-01T12:00:00Z",
                   "variants": [
                     {
@@ -1395,6 +1840,13 @@ import WhopSDK
                     ]
                 )
             ])),
+            targetingRules: [
+                ExperimentTargetingRulesItem(
+                    conditions: [],
+                    passPercentage: Optional(1.1),
+                    type: Optional(ExperimentTargetingRulesItemType.include)
+                )
+            ],
             updatedAt: Nullable<Date>.value(try! Date("2026-01-01T12:00:00Z", strategy: .iso8601)),
             variants: [
                 ExperimentVariantsItem(
@@ -1473,6 +1925,52 @@ import WhopSDK
                       "params": {
                         "params": "params"
                       }
+                    }
+                  ],
+                  "targeting_rules": [
+                    {
+                      "conditions": [
+                        {
+                          "field": "field",
+                          "operator": "any",
+                          "type": "user_id",
+                          "value": {
+                            "key": "value"
+                          }
+                        },
+                        {
+                          "field": "field",
+                          "operator": "any",
+                          "type": "user_id",
+                          "value": {
+                            "key": "value"
+                          }
+                        }
+                      ],
+                      "pass_percentage": 100,
+                      "type": "include"
+                    },
+                    {
+                      "conditions": [
+                        {
+                          "field": "field",
+                          "operator": "any",
+                          "type": "user_id",
+                          "value": {
+                            "key": "value"
+                          }
+                        },
+                        {
+                          "field": "field",
+                          "operator": "any",
+                          "type": "user_id",
+                          "value": {
+                            "key": "value"
+                          }
+                        }
+                      ],
+                      "pass_percentage": 100,
+                      "type": "include"
                     }
                   ],
                   "updated_at": "2024-01-15T09:30:00Z",
@@ -1572,6 +2070,60 @@ import WhopSDK
                     ]
                 )
             ])),
+            targetingRules: [
+                ExperimentTargetingRulesItem(
+                    conditions: [
+                        ExperimentTargetingRulesItemConditionsItem(
+                            field: Optional(Nullable<String>.value("field")),
+                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                            value: JSONValue.object(
+                                [
+                                    "key": JSONValue.string("value")
+                                ]
+                            )
+                        ),
+                        ExperimentTargetingRulesItemConditionsItem(
+                            field: Optional(Nullable<String>.value("field")),
+                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                            value: JSONValue.object(
+                                [
+                                    "key": JSONValue.string("value")
+                                ]
+                            )
+                        )
+                    ],
+                    passPercentage: Optional(100),
+                    type: Optional(ExperimentTargetingRulesItemType.include)
+                ),
+                ExperimentTargetingRulesItem(
+                    conditions: [
+                        ExperimentTargetingRulesItemConditionsItem(
+                            field: Optional(Nullable<String>.value("field")),
+                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                            value: JSONValue.object(
+                                [
+                                    "key": JSONValue.string("value")
+                                ]
+                            )
+                        ),
+                        ExperimentTargetingRulesItemConditionsItem(
+                            field: Optional(Nullable<String>.value("field")),
+                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                            value: JSONValue.object(
+                                [
+                                    "key": JSONValue.string("value")
+                                ]
+                            )
+                        )
+                    ],
+                    passPercentage: Optional(100),
+                    type: Optional(ExperimentTargetingRulesItemType.include)
+                )
+            ],
             updatedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
             variants: [
                 ExperimentVariantsItem(
@@ -1666,6 +2218,13 @@ import WhopSDK
                       }
                     }
                   ],
+                  "targeting_rules": [
+                    {
+                      "conditions": [],
+                      "pass_percentage": 1.1,
+                      "type": "include"
+                    }
+                  ],
                   "updated_at": "2026-01-01T12:00:00Z",
                   "variants": [
                     {
@@ -1733,6 +2292,13 @@ import WhopSDK
                     ]
                 )
             ])),
+            targetingRules: [
+                ExperimentTargetingRulesItem(
+                    conditions: [],
+                    passPercentage: Optional(1.1),
+                    type: Optional(ExperimentTargetingRulesItemType.include)
+                )
+            ],
             updatedAt: Nullable<Date>.value(try! Date("2026-01-01T12:00:00Z", strategy: .iso8601)),
             variants: [
                 ExperimentVariantsItem(
@@ -1811,6 +2377,52 @@ import WhopSDK
                       "params": {
                         "params": "params"
                       }
+                    }
+                  ],
+                  "targeting_rules": [
+                    {
+                      "conditions": [
+                        {
+                          "field": "field",
+                          "operator": "any",
+                          "type": "user_id",
+                          "value": {
+                            "key": "value"
+                          }
+                        },
+                        {
+                          "field": "field",
+                          "operator": "any",
+                          "type": "user_id",
+                          "value": {
+                            "key": "value"
+                          }
+                        }
+                      ],
+                      "pass_percentage": 100,
+                      "type": "include"
+                    },
+                    {
+                      "conditions": [
+                        {
+                          "field": "field",
+                          "operator": "any",
+                          "type": "user_id",
+                          "value": {
+                            "key": "value"
+                          }
+                        },
+                        {
+                          "field": "field",
+                          "operator": "any",
+                          "type": "user_id",
+                          "value": {
+                            "key": "value"
+                          }
+                        }
+                      ],
+                      "pass_percentage": 100,
+                      "type": "include"
                     }
                   ],
                   "updated_at": "2024-01-15T09:30:00Z",
@@ -1910,6 +2522,60 @@ import WhopSDK
                     ]
                 )
             ])),
+            targetingRules: [
+                ExperimentTargetingRulesItem(
+                    conditions: [
+                        ExperimentTargetingRulesItemConditionsItem(
+                            field: Optional(Nullable<String>.value("field")),
+                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                            value: JSONValue.object(
+                                [
+                                    "key": JSONValue.string("value")
+                                ]
+                            )
+                        ),
+                        ExperimentTargetingRulesItemConditionsItem(
+                            field: Optional(Nullable<String>.value("field")),
+                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                            value: JSONValue.object(
+                                [
+                                    "key": JSONValue.string("value")
+                                ]
+                            )
+                        )
+                    ],
+                    passPercentage: Optional(100),
+                    type: Optional(ExperimentTargetingRulesItemType.include)
+                ),
+                ExperimentTargetingRulesItem(
+                    conditions: [
+                        ExperimentTargetingRulesItemConditionsItem(
+                            field: Optional(Nullable<String>.value("field")),
+                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                            value: JSONValue.object(
+                                [
+                                    "key": JSONValue.string("value")
+                                ]
+                            )
+                        ),
+                        ExperimentTargetingRulesItemConditionsItem(
+                            field: Optional(Nullable<String>.value("field")),
+                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                            value: JSONValue.object(
+                                [
+                                    "key": JSONValue.string("value")
+                                ]
+                            )
+                        )
+                    ],
+                    passPercentage: Optional(100),
+                    type: Optional(ExperimentTargetingRulesItemType.include)
+                )
+            ],
             updatedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
             variants: [
                 ExperimentVariantsItem(
@@ -2004,6 +2670,13 @@ import WhopSDK
                       }
                     }
                   ],
+                  "targeting_rules": [
+                    {
+                      "conditions": [],
+                      "pass_percentage": 1.1,
+                      "type": "include"
+                    }
+                  ],
                   "updated_at": "2026-01-01T12:00:00Z",
                   "variants": [
                     {
@@ -2071,6 +2744,13 @@ import WhopSDK
                     ]
                 )
             ])),
+            targetingRules: [
+                ExperimentTargetingRulesItem(
+                    conditions: [],
+                    passPercentage: Optional(1.1),
+                    type: Optional(ExperimentTargetingRulesItemType.include)
+                )
+            ],
             updatedAt: Nullable<Date>.value(try! Date("2026-01-01T12:00:00Z", strategy: .iso8601)),
             variants: [
                 ExperimentVariantsItem(
@@ -2149,6 +2829,52 @@ import WhopSDK
                       "params": {
                         "params": "params"
                       }
+                    }
+                  ],
+                  "targeting_rules": [
+                    {
+                      "conditions": [
+                        {
+                          "field": "field",
+                          "operator": "any",
+                          "type": "user_id",
+                          "value": {
+                            "key": "value"
+                          }
+                        },
+                        {
+                          "field": "field",
+                          "operator": "any",
+                          "type": "user_id",
+                          "value": {
+                            "key": "value"
+                          }
+                        }
+                      ],
+                      "pass_percentage": 100,
+                      "type": "include"
+                    },
+                    {
+                      "conditions": [
+                        {
+                          "field": "field",
+                          "operator": "any",
+                          "type": "user_id",
+                          "value": {
+                            "key": "value"
+                          }
+                        },
+                        {
+                          "field": "field",
+                          "operator": "any",
+                          "type": "user_id",
+                          "value": {
+                            "key": "value"
+                          }
+                        }
+                      ],
+                      "pass_percentage": 100,
+                      "type": "include"
                     }
                   ],
                   "updated_at": "2024-01-15T09:30:00Z",
@@ -2248,6 +2974,60 @@ import WhopSDK
                     ]
                 )
             ])),
+            targetingRules: [
+                ExperimentTargetingRulesItem(
+                    conditions: [
+                        ExperimentTargetingRulesItemConditionsItem(
+                            field: Optional(Nullable<String>.value("field")),
+                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                            value: JSONValue.object(
+                                [
+                                    "key": JSONValue.string("value")
+                                ]
+                            )
+                        ),
+                        ExperimentTargetingRulesItemConditionsItem(
+                            field: Optional(Nullable<String>.value("field")),
+                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                            value: JSONValue.object(
+                                [
+                                    "key": JSONValue.string("value")
+                                ]
+                            )
+                        )
+                    ],
+                    passPercentage: Optional(100),
+                    type: Optional(ExperimentTargetingRulesItemType.include)
+                ),
+                ExperimentTargetingRulesItem(
+                    conditions: [
+                        ExperimentTargetingRulesItemConditionsItem(
+                            field: Optional(Nullable<String>.value("field")),
+                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                            value: JSONValue.object(
+                                [
+                                    "key": JSONValue.string("value")
+                                ]
+                            )
+                        ),
+                        ExperimentTargetingRulesItemConditionsItem(
+                            field: Optional(Nullable<String>.value("field")),
+                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                            value: JSONValue.object(
+                                [
+                                    "key": JSONValue.string("value")
+                                ]
+                            )
+                        )
+                    ],
+                    passPercentage: Optional(100),
+                    type: Optional(ExperimentTargetingRulesItemType.include)
+                )
+            ],
             updatedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
             variants: [
                 ExperimentVariantsItem(
@@ -2342,6 +3122,13 @@ import WhopSDK
                       }
                     }
                   ],
+                  "targeting_rules": [
+                    {
+                      "conditions": [],
+                      "pass_percentage": 1.1,
+                      "type": "include"
+                    }
+                  ],
                   "updated_at": "2026-01-01T12:00:00Z",
                   "variants": [
                     {
@@ -2409,6 +3196,13 @@ import WhopSDK
                     ]
                 )
             ])),
+            targetingRules: [
+                ExperimentTargetingRulesItem(
+                    conditions: [],
+                    passPercentage: Optional(1.1),
+                    type: Optional(ExperimentTargetingRulesItemType.include)
+                )
+            ],
             updatedAt: Nullable<Date>.value(try! Date("2026-01-01T12:00:00Z", strategy: .iso8601)),
             variants: [
                 ExperimentVariantsItem(
@@ -2486,6 +3280,52 @@ import WhopSDK
                       "params": {
                         "params": "params"
                       }
+                    }
+                  ],
+                  "targeting_rules": [
+                    {
+                      "conditions": [
+                        {
+                          "field": "field",
+                          "operator": "any",
+                          "type": "user_id",
+                          "value": {
+                            "key": "value"
+                          }
+                        },
+                        {
+                          "field": "field",
+                          "operator": "any",
+                          "type": "user_id",
+                          "value": {
+                            "key": "value"
+                          }
+                        }
+                      ],
+                      "pass_percentage": 100,
+                      "type": "include"
+                    },
+                    {
+                      "conditions": [
+                        {
+                          "field": "field",
+                          "operator": "any",
+                          "type": "user_id",
+                          "value": {
+                            "key": "value"
+                          }
+                        },
+                        {
+                          "field": "field",
+                          "operator": "any",
+                          "type": "user_id",
+                          "value": {
+                            "key": "value"
+                          }
+                        }
+                      ],
+                      "pass_percentage": 100,
+                      "type": "include"
                     }
                   ],
                   "updated_at": "2024-01-15T09:30:00Z",
@@ -2585,6 +3425,60 @@ import WhopSDK
                     ]
                 )
             ])),
+            targetingRules: [
+                ExperimentTargetingRulesItem(
+                    conditions: [
+                        ExperimentTargetingRulesItemConditionsItem(
+                            field: Optional(Nullable<String>.value("field")),
+                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                            value: JSONValue.object(
+                                [
+                                    "key": JSONValue.string("value")
+                                ]
+                            )
+                        ),
+                        ExperimentTargetingRulesItemConditionsItem(
+                            field: Optional(Nullable<String>.value("field")),
+                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                            value: JSONValue.object(
+                                [
+                                    "key": JSONValue.string("value")
+                                ]
+                            )
+                        )
+                    ],
+                    passPercentage: Optional(100),
+                    type: Optional(ExperimentTargetingRulesItemType.include)
+                ),
+                ExperimentTargetingRulesItem(
+                    conditions: [
+                        ExperimentTargetingRulesItemConditionsItem(
+                            field: Optional(Nullable<String>.value("field")),
+                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                            value: JSONValue.object(
+                                [
+                                    "key": JSONValue.string("value")
+                                ]
+                            )
+                        ),
+                        ExperimentTargetingRulesItemConditionsItem(
+                            field: Optional(Nullable<String>.value("field")),
+                            operator: ExperimentTargetingRulesItemConditionsItemOperator.any,
+                            type: ExperimentTargetingRulesItemConditionsItemType.userId,
+                            value: JSONValue.object(
+                                [
+                                    "key": JSONValue.string("value")
+                                ]
+                            )
+                        )
+                    ],
+                    passPercentage: Optional(100),
+                    type: Optional(ExperimentTargetingRulesItemType.include)
+                )
+            ],
             updatedAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
             variants: [
                 ExperimentVariantsItem(

@@ -179,6 +179,101 @@ struct LiveReadParityTests {
         try recorder.expectStreamedTheRead(times: 2)
     }
 
+    @Test("stats.reports.platformTrends: watchPlatformTrends and waitForPlatformTrends take platformTrends's parameters, then their options")
+    func statsReportsPlatformTrendsSignatures() {
+        let resource = Whop(baseURL: "https://live-parity.invalid", token: "parity-token").stats.reports
+        let read: (PlatformTrendsReportsRequestBreakdownBy?, String?, String?, String?, PlatformTrendsReportsRequestOrder?, PlatformTrendsReportsRequestDirection?, String?, String?, String?, String?, String?, String?, String?, Int?, String?, PlatformTrendsReportsRequestMode?, RequestOptions?) async throws -> PlatformTrendsReportsResponse = resource.platformTrends(breakdownBy:columns:windows:timeZone:order:direction:convertTo:businessType:industryType:productCategory:accountCountry:customerCountry:blueprint:first:after:mode:requestOptions:)
+        let watch: (PlatformTrendsReportsRequestBreakdownBy?, String?, String?, String?, PlatformTrendsReportsRequestOrder?, PlatformTrendsReportsRequestDirection?, String?, String?, String?, String?, String?, String?, String?, Int?, String?, PlatformTrendsReportsRequestMode?, RequestOptions?, TimeInterval, LiveRead.OnDisconnect?) -> AsyncThrowingStream<PlatformTrendsReportsResponse, any Error> =
+            resource.watchPlatformTrends(breakdownBy:columns:windows:timeZone:order:direction:convertTo:businessType:industryType:productCategory:accountCountry:customerCountry:blueprint:first:after:mode:requestOptions:maxBackoff:onDisconnect:)
+        let waitFor: (
+            PlatformTrendsReportsRequestBreakdownBy?, String?, String?, String?, PlatformTrendsReportsRequestOrder?, PlatformTrendsReportsRequestDirection?, String?, String?, String?, String?, String?, String?, String?, Int?, String?, PlatformTrendsReportsRequestMode?, RequestOptions?,
+            @escaping @Sendable (PlatformTrendsReportsResponse) -> Bool,
+            (@Sendable (PlatformTrendsReportsResponse) -> Bool)?,
+            TimeInterval?,
+            TimeInterval,
+            LiveRead.OnDisconnect?
+        ) async throws -> PlatformTrendsReportsResponse = resource.waitForPlatformTrends(breakdownBy:columns:windows:timeZone:order:direction:convertTo:businessType:industryType:productCategory:accountCountry:customerCountry:blueprint:first:after:mode:requestOptions:until:failWhen:timeout:maxBackoff:onDisconnect:)
+        let calls = { () async throws in
+            _ = try await resource.platformTrends()
+            _ = resource.watchPlatformTrends()
+            _ = try await resource.waitForPlatformTrends(until: { _ in true })
+        }
+        _ = (read, watch, waitFor, calls)
+    }
+
+    @Test("stats.reports.platformTrends: watchPlatformTrends and waitForPlatformTrends send the request platformTrends sends, asking for the event stream and patches")
+    func statsReportsPlatformTrendsRequests() async throws {
+        let recorder = LiveParityRecorder()
+        let resource = Whop(baseURL: recorder.baseURL, token: "parity-token", urlSession: recorder.session).stats.reports
+
+        await #expect(throws: WhopSDKError.self) {
+            _ = try await resource.platformTrends(
+                breakdownBy: PlatformTrendsReportsRequestBreakdownBy(rawValue: "business_type")!,
+                columns: "columns 1/2",
+                windows: "windows 1/2",
+                timeZone: "time_zone 1/2",
+                order: PlatformTrendsReportsRequestOrder(rawValue: "gross_revenue")!,
+                direction: PlatformTrendsReportsRequestDirection(rawValue: "asc")!,
+                convertTo: "convert_to 1/2",
+                businessType: "business_type 1/2",
+                industryType: "industry_type 1/2",
+                productCategory: "product_category 1/2",
+                accountCountry: "account_country 1/2",
+                customerCountry: "customer_country 1/2",
+                blueprint: "blueprint 1/2",
+                first: 7,
+                after: "after 1/2",
+                mode: PlatformTrendsReportsRequestMode(rawValue: "global")!,
+                requestOptions: LiveParityRecorder.requestOptions
+            )
+        }
+        await #expect(throws: WhopSDKError.self) {
+            for try await _ in resource.watchPlatformTrends(
+                breakdownBy: PlatformTrendsReportsRequestBreakdownBy(rawValue: "business_type")!,
+                columns: "columns 1/2",
+                windows: "windows 1/2",
+                timeZone: "time_zone 1/2",
+                order: PlatformTrendsReportsRequestOrder(rawValue: "gross_revenue")!,
+                direction: PlatformTrendsReportsRequestDirection(rawValue: "asc")!,
+                convertTo: "convert_to 1/2",
+                businessType: "business_type 1/2",
+                industryType: "industry_type 1/2",
+                productCategory: "product_category 1/2",
+                accountCountry: "account_country 1/2",
+                customerCountry: "customer_country 1/2",
+                blueprint: "blueprint 1/2",
+                first: 7,
+                after: "after 1/2",
+                mode: PlatformTrendsReportsRequestMode(rawValue: "global")!,
+                requestOptions: LiveParityRecorder.requestOptions
+            ) {}
+        }
+        await #expect(throws: WhopSDKError.self) {
+            _ = try await resource.waitForPlatformTrends(
+                breakdownBy: PlatformTrendsReportsRequestBreakdownBy(rawValue: "business_type")!,
+                columns: "columns 1/2",
+                windows: "windows 1/2",
+                timeZone: "time_zone 1/2",
+                order: PlatformTrendsReportsRequestOrder(rawValue: "gross_revenue")!,
+                direction: PlatformTrendsReportsRequestDirection(rawValue: "asc")!,
+                convertTo: "convert_to 1/2",
+                businessType: "business_type 1/2",
+                industryType: "industry_type 1/2",
+                productCategory: "product_category 1/2",
+                accountCountry: "account_country 1/2",
+                customerCountry: "customer_country 1/2",
+                blueprint: "blueprint 1/2",
+                first: 7,
+                after: "after 1/2",
+                mode: PlatformTrendsReportsRequestMode(rawValue: "global")!,
+                requestOptions: LiveParityRecorder.requestOptions,
+                until: { _ in true }
+            )
+        }
+
+        try recorder.expectStreamedTheRead(times: 2)
+    }
+
     @Test("stats.timeSeries.build: watchBuild and waitForBuild take build's parameters, then their options")
     func statsTimeSeriesBuildSignatures() {
         let resource = Whop(baseURL: "https://live-parity.invalid", token: "parity-token").stats.timeSeries

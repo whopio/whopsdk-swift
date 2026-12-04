@@ -23,6 +23,8 @@ extension Requests {
         public let relatedResource: ExperimentResourceReference?
         /// The measures the experiment sets out to move, as the stats API reads them. Only an account's experiment takes them.
         public let targetStats: [ExperimentStat]?
+        /// Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies. Must be empty for a `beforeafter` experiment.
+        public let targetingRules: [CreateExperimentsRequestTargetingRulesItem]?
         /// Treatment arms to create. Users outside every arm form the implicit `control` group. Required unless `feature_flag_only` is `true`.
         public let variants: [CreateExperimentsRequestVariantsItem]?
         /// Additional properties that are not explicitly defined in the schema
@@ -40,6 +42,7 @@ extension Requests {
             name: String? = nil,
             relatedResource: ExperimentResourceReference? = nil,
             targetStats: [ExperimentStat]? = nil,
+            targetingRules: [CreateExperimentsRequestTargetingRulesItem]? = nil,
             variants: [CreateExperimentsRequestVariantsItem]? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
@@ -54,6 +57,7 @@ extension Requests {
             self.name = name
             self.relatedResource = relatedResource
             self.targetStats = targetStats
+            self.targetingRules = targetingRules
             self.variants = variants
             self.additionalProperties = additionalProperties
         }
@@ -71,6 +75,7 @@ extension Requests {
             self.name = try container.decodeIfPresent(String.self, forKey: .name)
             self.relatedResource = try container.decodeIfPresent(ExperimentResourceReference.self, forKey: .relatedResource)
             self.targetStats = try container.decodeIfPresent([ExperimentStat].self, forKey: .targetStats)
+            self.targetingRules = try container.decodeIfPresent([CreateExperimentsRequestTargetingRulesItem].self, forKey: .targetingRules)
             self.variants = try container.decodeIfPresent([CreateExperimentsRequestVariantsItem].self, forKey: .variants)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
@@ -89,6 +94,7 @@ extension Requests {
             try container.encodeIfPresent(self.name, forKey: .name)
             try container.encodeIfPresent(self.relatedResource, forKey: .relatedResource)
             try container.encodeIfPresent(self.targetStats, forKey: .targetStats)
+            try container.encodeIfPresent(self.targetingRules, forKey: .targetingRules)
             try container.encodeIfPresent(self.variants, forKey: .variants)
         }
 
@@ -105,6 +111,7 @@ extension Requests {
             case name
             case relatedResource = "related_resource"
             case targetStats = "target_stats"
+            case targetingRules = "targeting_rules"
             case variants
         }
     }

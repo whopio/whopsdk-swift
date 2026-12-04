@@ -771,6 +771,7 @@ import WhopSDK
                     "display_decimals": 2
                   },
                   "object": "payout_quote",
+                  "payout_method_id": "potk_xxxxxxxxxxxxxx",
                   "quote_token": "signed-payout-quote",
                   "recommended_method": {
                     "country": "AE",
@@ -852,6 +853,7 @@ import WhopSDK
                 displayDecimals: 2
             ),
             object: CreateQuotePayoutsResponseObject.payoutQuote,
+            payoutMethodId: "potk_xxxxxxxxxxxxxx",
             quoteToken: "signed-payout-quote",
             recommendedMethod: Nullable<CreateQuotePayoutsResponseRecommendedMethod>.value(CreateQuotePayoutsResponseRecommendedMethod(
                 country: "AE",
@@ -937,6 +939,7 @@ import WhopSDK
                     "display_decimals": 1
                   },
                   "object": "payout_quote",
+                  "payout_method_id": "payout_method_id",
                   "quote_token": "quote_token",
                   "recommended_method": {
                     "country": "country",
@@ -1018,6 +1021,7 @@ import WhopSDK
                 displayDecimals: 1
             ),
             object: CreateQuotePayoutsResponseObject.payoutQuote,
+            payoutMethodId: "payout_method_id",
             quoteToken: "quote_token",
             recommendedMethod: Nullable<CreateQuotePayoutsResponseRecommendedMethod>.value(CreateQuotePayoutsResponseRecommendedMethod(
                 country: "country",
