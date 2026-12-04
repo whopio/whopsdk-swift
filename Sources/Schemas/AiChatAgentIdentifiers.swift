@@ -5,4 +5,5 @@ public enum AiChatAgentIdentifiers: String, Codable, Hashable, CaseIterable, Sen
     case general
     case support
     case automationEditor = "automation_editor"
+    case customerAgent = "customer_agent"
 }
