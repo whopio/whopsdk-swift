@@ -44,6 +44,7 @@ public enum ListFinancialActivityRequestLineTypesItem: String, Codable, Hashable
     case currencyConversionOutgoing = "currency_conversion_outgoing"
     case disputeAlertFee = "dispute_alert_fee"
     case disputeHoldAdjustment = "dispute_hold_adjustment"
+    case disputeInsuranceFee = "dispute_insurance_fee"
     case disputeRepresentmentFee = "dispute_representment_fee"
     case economicIntelligencePercentageFee = "economic_intelligence_percentage_fee"
     case externalCardLoadDeposit = "external_card_load_deposit"

@@ -88,6 +88,7 @@ public enum RetrieveFinancialReportsResponseRowsItemLineCategory: String, Codabl
     case disputeHold = "dispute_hold"
     case disputeHoldAdjustment = "dispute_hold_adjustment"
     case disputeHoldBlocked = "dispute_hold_blocked"
+    case disputeInsuranceFee = "dispute_insurance_fee"
     case disputeManagementFee = "dispute_management_fee"
     case disputePayableClearing = "dispute_payable_clearing"
     case disputePayableReversal = "dispute_payable_reversal"

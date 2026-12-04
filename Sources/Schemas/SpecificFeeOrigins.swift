@@ -35,6 +35,7 @@ public enum SpecificFeeOrigins: String, Codable, Hashable, CaseIterable, Sendabl
     case revsharePercentageFee = "revshare_percentage_fee"
     case applicationFee = "application_fee"
     case highRiskMerchantFee = "high_risk_merchant_fee"
+    case disputeInsuranceFee = "dispute_insurance_fee"
     case economicIntelligencePercentageFee = "economic_intelligence_percentage_fee"
     case paymentReturnFee = "payment_return_fee"
 }
