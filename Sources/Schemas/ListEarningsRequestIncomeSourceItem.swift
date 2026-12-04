@@ -11,4 +11,5 @@ public enum ListEarningsRequestIncomeSourceItem: String, Codable, Hashable, Case
     case partnerReward = "partner_reward"
     case verifiedPartnerReferralPayback = "verified_partner_referral_payback"
     case commissionAdvance = "commission_advance"
+    case invest
 }
