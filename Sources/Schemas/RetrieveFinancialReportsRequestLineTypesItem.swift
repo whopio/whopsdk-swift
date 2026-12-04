@@ -144,6 +144,8 @@ public enum RetrieveFinancialReportsRequestLineTypesItem: String, Codable, Hasha
     case softwareRentalTransaction = "software_rental_transaction"
     case stripeDomesticProcessingFee = "stripe_domestic_processing_fee"
     case stripeInternationalProcessingFee = "stripe_international_processing_fee"
+    case subaccountNegativeBalanceSettlementIncoming = "subaccount_negative_balance_settlement_incoming"
+    case subaccountNegativeBalanceSettlementOutgoing = "subaccount_negative_balance_settlement_outgoing"
     case swapFee = "swap_fee"
     case threeDsFixedFee = "three_ds_fixed_fee"
     case topup

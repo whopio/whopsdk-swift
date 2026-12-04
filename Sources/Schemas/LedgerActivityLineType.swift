@@ -177,6 +177,8 @@ public enum LedgerActivityLineType: String, Codable, Hashable, CaseIterable, Sen
     case levelsRebate = "levels_rebate"
     case marketingExpense = "marketing_expense"
     case platformBalanceTransferOutgoing = "platform_balance_transfer_outgoing"
+    case subaccountNegativeBalanceSettlementOutgoing = "subaccount_negative_balance_settlement_outgoing"
+    case subaccountNegativeBalanceSettlementIncoming = "subaccount_negative_balance_settlement_incoming"
     case platformBalanceTransferIncoming = "platform_balance_transfer_incoming"
     case internalBalanceTransferOutgoing = "internal_balance_transfer_outgoing"
     case internalBalanceTransferIncoming = "internal_balance_transfer_incoming"
