@@ -9,7 +9,7 @@ public enum RetrieveFinancialReportsResponseRowsItemGrouping: String, Codable, H
     case badDebt = "bad_debt"
     case balance
     case capital
-    case cardSpend = "card_spend"
+    case cards
     case clawbacks
     case crypto
     case deposits
@@ -18,7 +18,7 @@ public enum RetrieveFinancialReportsResponseRowsItemGrouping: String, Codable, H
     case fx
     case invest
     case legacy
-    case levelsPoints = "levels_points"
+    case levels
     case misc
     case operationalCosts = "operational_costs"
     case other
