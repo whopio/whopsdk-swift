@@ -28,12 +28,14 @@ final class LiveParityRecorder: @unchecked Sendable {
         "https://\(host)/api/v1"
     }
 
-    /// The read sent first, then `times` streamed requests: each the read's, but for `Accept: text/event-stream`.
+    /// The read sent first, then `times` streamed requests: each the read's, but for `Accept: text/event-stream`
+    /// and the JSON Patch preference (`Prefer`).
     func expectStreamedTheRead(times: Int) throws {
         let requests = LiveParityProtocol.requests(to: host)
         try #require(requests.count == times + 1)
         let read = requests[0]
         #expect(read.value(forHTTPHeaderField: "Accept") != LiveRead.eventStream)
+        #expect(read.value(forHTTPHeaderField: "Prefer") == nil)
         for streamed in requests.dropFirst() {
             #expect(streamed.httpMethod == read.httpMethod)
             #expect(streamed.url == read.url)
@@ -41,6 +43,7 @@ final class LiveParityRecorder: @unchecked Sendable {
             #expect(streamed.timeoutInterval == read.timeoutInterval)
             #expect(Self.headers(of: streamed) == Self.headers(of: read))
             #expect(streamed.value(forHTTPHeaderField: "Accept") == LiveRead.eventStream)
+            #expect(streamed.value(forHTTPHeaderField: "Prefer") == LiveRead.patchPreference)
         }
         #expect(read.url?.query?.contains("live_parity=1/2") == true)
         #expect(Self.headers(of: read)["x-live-parity"] == "a b/c")
@@ -51,7 +54,7 @@ final class LiveParityRecorder: @unchecked Sendable {
         Dictionary(
             (request.allHTTPHeaderFields ?? [:]).map { ($0.key.lowercased(), $0.value) },
             uniquingKeysWith: { first, _ in first }
-        ).filter { $0.key != "accept" }
+        ).filter { $0.key != "accept" && $0.key != "prefer" }
     }
 }
 

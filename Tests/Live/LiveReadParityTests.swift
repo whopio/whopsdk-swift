@@ -26,7 +26,7 @@ struct LiveReadParityTests {
         _ = (read, watch, waitFor, calls)
     }
 
-    @Test("stats.cohorts.build: watchBuild and waitForBuild send the request build sends, asking for the event stream")
+    @Test("stats.cohorts.build: watchBuild and waitForBuild send the request build sends, asking for the event stream and patches")
     func statsCohortsBuildRequests() async throws {
         let recorder = LiveParityRecorder()
         let resource = Whop(baseURL: recorder.baseURL, token: "parity-token", urlSession: recorder.session).stats.cohorts
@@ -103,7 +103,7 @@ struct LiveReadParityTests {
         _ = (read, watch, waitFor, calls)
     }
 
-    @Test("stats.reports.build: watchBuild and waitForBuild send the request build sends, asking for the event stream")
+    @Test("stats.reports.build: watchBuild and waitForBuild send the request build sends, asking for the event stream and patches")
     func statsReportsBuildRequests() async throws {
         let recorder = LiveParityRecorder()
         let resource = Whop(baseURL: recorder.baseURL, token: "parity-token", urlSession: recorder.session).stats.reports
@@ -201,7 +201,7 @@ struct LiveReadParityTests {
         _ = (read, watch, waitFor, calls)
     }
 
-    @Test("stats.timeSeries.build: watchBuild and waitForBuild send the request build sends, asking for the event stream")
+    @Test("stats.timeSeries.build: watchBuild and waitForBuild send the request build sends, asking for the event stream and patches")
     func statsTimeSeriesBuildRequests() async throws {
         let recorder = LiveParityRecorder()
         let resource = Whop(baseURL: recorder.baseURL, token: "parity-token", urlSession: recorder.session).stats.timeSeries
@@ -284,7 +284,7 @@ struct LiveReadParityTests {
         _ = (read, watch, waitFor, calls)
     }
 
-    @Test("stats.timeSeries.retrieve: watch and waitFor send the request retrieve sends, asking for the event stream")
+    @Test("stats.timeSeries.retrieve: watch and waitFor send the request retrieve sends, asking for the event stream and patches")
     func statsTimeSeriesRetrieveRequests() async throws {
         let recorder = LiveParityRecorder()
         let resource = Whop(baseURL: recorder.baseURL, token: "parity-token", urlSession: recorder.session).stats.timeSeries

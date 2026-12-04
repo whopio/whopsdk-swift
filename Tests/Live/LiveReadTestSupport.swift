@@ -12,8 +12,16 @@ struct LiveStatusError: Error, Equatable {
 
 struct LiveWaitTimedOut: Error {}
 
-func liveSnapshot(_ data: String) -> String {
-    "event: stream.snapshot\ndata: \(data)\n\n"
+func liveSnapshot(_ data: String, id: Int? = nil) -> String {
+    "\(id.map { "id: \($0)\n" } ?? "")event: stream.snapshot\ndata: \(data)\n\n"
+}
+
+func livePatch(_ id: Int?, _ operations: String) -> String {
+    "\(id.map { "id: \($0)\n" } ?? "")event: stream.patch\ndata: \(operations)\n\n"
+}
+
+func liveJSON(_ text: String) throws -> JSONValue {
+    try JSONDecoder().decode(JSONValue.self, from: Data(text.utf8))
 }
 
 func liveClosed(_ reason: String, _ status: Int?) -> String {
@@ -267,6 +275,18 @@ func liveSession(
     requestFailures: LiveRequestFailures? = nil,
     onDisconnect: LiveRead.OnDisconnect? = nil
 ) -> LiveReadSession<Int> {
+    liveSession(of: Int.self, transport, clock, maxBackoff: maxBackoff, requestFailures: requestFailures, onDisconnect: onDisconnect)
+}
+
+/// A live read of an `Answer` decoded from each answer's JSON, over `transport`, on `clock`, with every jitter at its midpoint.
+func liveSession<Answer: Decodable & Sendable>(
+    of _: Answer.Type,
+    _ transport: FakeLiveTransport,
+    _ clock: LiveManualClock,
+    maxBackoff: TimeInterval = LiveRead.defaultMaxBackoff,
+    requestFailures: LiveRequestFailures? = nil,
+    onDisconnect: LiveRead.OnDisconnect? = nil
+) -> LiveReadSession<Answer> {
     LiveReadSession(
         policy: LiveReadPolicy(maxBackoff: maxBackoff),
         onDisconnect: onDisconnect,
@@ -277,7 +297,7 @@ func liveSession(
             },
             answer: { status, _, body in
                 guard (200 ..< 300).contains(status) else { throw LiveStatusError(status: status) }
-                return try JSONDecoder().decode(Int.self, from: body)
+                return try JSONDecoder().decode(Answer.self, from: body)
             },
             session: Networking.URLSession(configuration: .ephemeral)
         ),
@@ -290,8 +310,8 @@ func liveSession(
     )
 }
 
-func liveRun(_ session: LiveReadSession<Int>) -> (Task<Void, any Error>, LiveReceived<Int>) {
-    let received = LiveReceived<Int>()
+func liveRun<Answer: Sendable>(_ session: LiveReadSession<Answer>) -> (Task<Void, any Error>, LiveReceived<Answer>) {
+    let received = LiveReceived<Answer>()
     let task = Task {
         try await session.run { answer in
             received.append(answer)

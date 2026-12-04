@@ -108,15 +108,15 @@ private final class CallerSessionDelegate: NSObject, URLSessionTaskDelegate, @un
     }
 }
 
-private func probe(_ value: Int) -> String {
-    liveSnapshot(#"{"value":\#(value),"event":"stream.snapshot"}"#)
+private func probe(_ value: Int, id: Int? = nil) -> String {
+    liveSnapshot(#"{"value":\#(value),"event":"stream.snapshot"}"#, id: id)
 }
 
 /// The live runtime against a real HTTP server on 127.0.0.1, through URLSession: what it sends, what it
 /// reads, and that stopping it closes the socket.
 @Suite(.serialized)
 struct LiveReadServerTests {
-    @Test("watch sends the read's request asking for the event stream and yields each snapshot as the read's answer type")
+    @Test("watch sends the read's request asking for the event stream and patches, and yields each snapshot as the read's answer type")
     func snapshots() async throws {
         let server = try LocalEventServer { connection in
             connection.startEventStream()
@@ -138,8 +138,112 @@ struct LiveReadServerTests {
         #expect(head.hasPrefix("GET /probes/gmv?since=2026-11-01 HTTP/1.1\r\n"))
         let lines = head.lowercased().split(separator: "\r\n").map(String.init)
         #expect(lines.contains("accept: text/event-stream"))
+        #expect(lines.contains(#"prefer: stream-patch="application/json-patch+json""#))
         #expect(lines.contains("authorization: bearer probe-token"))
         #expect(!lines.contains { $0.hasPrefix(LiveReadExchangeProtocol.header.lowercased()) })
+    }
+
+    @Test("watch asks every connection for patches and keeps any preference the read sends")
+    func asksForPatches() async throws {
+        let attempts = LiveReceived<Int>()
+        let server = try LocalEventServer { connection in
+            attempts.append(1)
+            connection.startEventStream()
+            connection.send(probe(attempts.values.count))
+            connection.send(liveClosed(attempts.values.count == 1 ? "reconnect" : "not_live", nil))
+            connection.endStream()
+        }
+        defer { server.stop() }
+
+        var values: [Int] = []
+        for try await answer in probeClient(server).watch(
+            name: "gmv",
+            requestOptions: RequestOptions(additionalHeaders: ["Prefer": "respond-async"]),
+            maxBackoff: 0.05
+        ) {
+            values.append(answer.value)
+        }
+
+        #expect(values == [1, 2])
+        let prefers = server.requestHeads.map { head in
+            head.split(separator: "\r\n").filter { $0.lowercased().hasPrefix("prefer:") }.map(String.init)
+        }
+        #expect(prefers.count == 2)
+        #expect(prefers.allSatisfy { $0.map { $0.lowercased() } == [#"prefer: respond-async, stream-patch="application/json-patch+json""#] })
+    }
+
+    @Test("watch applies each patch a server sends and yields the whole answer as the read's answer type, a snapshot mid-stream replacing it")
+    func patches() async throws {
+        let server = try LocalEventServer { connection in
+            connection.startEventStream(preferenceApplied: LiveRead.patchPreference)
+            connection.send(probe(1, id: 1))
+            connection.send(livePatch(2, #"[{"op":"replace","path":"/value","value":2}]"#))
+            connection.send(": keep-alive\n\n")
+            connection.send(livePatch(
+                3,
+                #"""
+                [{"op":"test","path":"/value","value":2},\#
+                {"op":"copy","from":"/value","path":"/copied"},\#
+                {"op":"add","path":"/added","value":3},\#
+                {"op":"move","from":"/added","path":"/value"},\#
+                {"op":"remove","path":"/copied"}]
+                """#
+            ))
+            connection.send(probe(10, id: 4))
+            connection.send(livePatch(5, #"[{"op":"replace","path":"/value","value":11}]"#))
+            connection.send(liveClosed("not_live", 200))
+            connection.endStream()
+        }
+        defer { server.stop() }
+        let disconnects = LiveReceived<String>()
+
+        var values: [Int] = []
+        for try await answer in probeClient(server).watch(name: "gmv", onDisconnect: { disconnects.append("\($0)") }) {
+            values.append(answer.value)
+        }
+
+        #expect(values == [1, 2, 3, 10, 11])
+        #expect(disconnects.values.isEmpty)
+        #expect(server.requestHeads.count == 1)
+    }
+
+    @Test(
+        "a patch out of sync with its answer drops the connection, and the reconnect starts from a fresh snapshot",
+        arguments: [
+            ("an id gap", livePatch(3, #"[{"op":"replace","path":"/value","value":2}]"#)),
+            ("a patch that does not apply", livePatch(2, #"[{"op":"remove","path":"/missing"}]"#)),
+        ]
+    )
+    func outOfSync(name _: String, patch: String) async throws {
+        let attempts = LiveReceived<Int>()
+        let closes = LiveReceived<Bool>()
+        let server = try LocalEventServer { connection in
+            attempts.append(1)
+            connection.startEventStream(preferenceApplied: LiveRead.patchPreference)
+            if attempts.values.count == 1 {
+                connection.send(probe(1, id: 1))
+                connection.send(patch)
+                closes.append(connection.waitForClientToClose(timeout: 30))
+            } else {
+                connection.send(probe(5, id: 1))
+                connection.send(liveClosed("not_live", 200))
+                connection.endStream()
+            }
+        }
+        defer { server.stop() }
+        let disconnects = LiveReceived<String>()
+
+        var values: [Int] = []
+        for try await answer in probeClient(server).watch(name: "gmv", maxBackoff: 0.05, onDisconnect: {
+            disconnects.append(String(describing: type(of: $0)))
+        }) {
+            values.append(answer.value)
+        }
+
+        #expect(values == [1, 5])
+        #expect(disconnects.values == ["StreamOutOfSyncError"])
+        #expect(server.requestHeads.count == 2)
+        try await liveEventually { closes.values == [true] }
     }
 
     @Test("cancelling the task iterating watch ends it promptly and closes the connection")

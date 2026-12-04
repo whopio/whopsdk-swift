@@ -43,6 +43,15 @@ import Foundation
 ///   the `URLError` the connection failed with: a reconnect would meet the same certificate.
 /// - a success that is not an event stream is the read's one answer: it is yielded, then it ends.
 ///
+/// Each connection asks for changes as JSON Patch (`Prefer: stream-patch="application/json-patch+json"`,
+/// added to any `Prefer` the read sends). A server that honors it sends the answer as a `stream.snapshot`,
+/// then each change as a `stream.patch`: an RFC 6902 operations array that applies to the answer the event
+/// before it built, its SSE `id` one past that event's. `watch` applies each one (`JSONPatch`) and decodes
+/// and yields the whole patched answer, as it does a snapshot; a snapshot may still come at any time and
+/// replaces the answer. A server that does not honor the preference sends snapshots alone. A patch whose id
+/// does not follow the event before it, whose data is not JSON, or that cannot be applied is a drop:
+/// `onDisconnect` gets `LiveRead.StreamOutOfSyncError`, then it reconnects for a fresh snapshot.
+///
 /// Reconnects back off: the first waits a random 0 to 1 second (at most `maxBackoff`), each after it
 /// 1 second doubling up to `maxBackoff`, plus up to 25% jitter. The count starts over only after a
 /// connection that stayed open at least 30 seconds, since every connection opens with an answer.
@@ -64,7 +73,10 @@ public enum LiveRead {
 
     static let eventStream = "text/event-stream"
     static let snapshotEvent = "stream.snapshot"
+    static let patchEvent = "stream.patch"
     static let closedEvent = "stream.closed"
+    /// The preference each connection sends: changes as JSON Patch where the server supports them.
+    static let patchPreference = #"stream-patch="application/json-patch+json""#
 
     /// The stream closed for good: `not_live` with the status the read now answers, or `unreadable`.
     public struct StreamClosedError: Error, Equatable {
@@ -78,6 +90,23 @@ public enum LiveRead {
     /// What `onDisconnect` gets when a connection received nothing, keep-alives included, for `idleTimeout` seconds.
     public struct StreamIdleError: Error, Equatable {
         public let idleTimeout: TimeInterval
+    }
+
+    /// What `onDisconnect` gets when a `stream.patch` event does not follow the event before it, is not
+    /// JSON, or cannot be applied to the answer it follows; the read reconnects for a fresh snapshot.
+    public struct StreamOutOfSyncError: Error, CustomStringConvertible {
+        public let message: String
+        /// Why the patch could not be applied or read, when that is why.
+        public let error: (any Error)?
+
+        init(_ message: String, error: (any Error)? = nil) {
+            self.message = message
+            self.error = error
+        }
+
+        public var description: String {
+            error.map { "\(message): \($0)" } ?? message
+        }
     }
 
     /// `waitFor` saw no answer `until` accepts within `timeout` seconds.

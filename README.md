@@ -60,6 +60,7 @@ for try await series in stats.watch(metric: "gmv_usd", from: "2026-11-01", to: "
 ```
 
 `watch` reconnects after a dropped connection and ends when the read stops being live.
+It asks the API to send only what changed and applies it, so each answer is still the whole answer.
 Cancel the task that iterates it to stop it and close its connection.
 `waitFor` returns the first answer its `until` accepts:
 

@@ -17,8 +17,29 @@ struct ServerSentEventParserTests {
     @Test("comments and unknown fields are skipped")
     func commentsAndUnknownFields() {
         var parser = ServerSentEventParser()
-        let events = parser.feed(Data(":\n: keep-alive\nid: 7\nretry: 100\nevent: stream.closed\ndata: {}\n\n".utf8))
+        let events = parser.feed(Data(":\n: keep-alive\nretry: 100\nevent: stream.closed\ndata: {}\n\n".utf8))
         #expect(events == [ServerSentEvent(name: "stream.closed", data: "{}")])
+    }
+
+    @Test("an event carries the stream's last id, which an event without an id field keeps")
+    func lastEventID() {
+        var parser = ServerSentEventParser()
+        let events = parser.feed(Data("id: 1\nevent: stream.snapshot\ndata: a\n\nevent: stream.patch\ndata: b\n\nid: 3\ndata: c\n\nid\ndata: d\n\n".utf8))
+        #expect(events == [
+            ServerSentEvent(name: "stream.snapshot", data: "a", id: "1"),
+            ServerSentEvent(name: "stream.patch", data: "b", id: "1"),
+            ServerSentEvent(name: "message", data: "c", id: "3"),
+            ServerSentEvent(name: "message", data: "d", id: ""),
+        ])
+    }
+
+    @Test("an id field holding a null is ignored")
+    func idWithANull() {
+        var parser = ServerSentEventParser()
+        #expect(parser.feed(Data("id: 2\ndata: a\n\nid: 3\0\ndata: b\n\n".utf8)) == [
+            ServerSentEvent(name: "message", data: "a", id: "2"),
+            ServerSentEvent(name: "message", data: "b", id: "2"),
+        ])
     }
 
     @Test("every line ending ends a line", arguments: ["\r\n", "\r", "\n"])
@@ -512,6 +533,20 @@ struct LiveReadSessionTests {
         #expect(transport.requests.count == 1)
     }
 
+    @Test("a patched answer that does not decode fails the read, as a snapshot that does not decode does")
+    func undecodablePatchedAnswer() async throws {
+        let transport = FakeLiveTransport()
+        let (task, received) = liveRun(liveSession(transport, LiveManualClock()))
+        try await transport.connection(0).send(
+            liveSnapshot("1", id: 1) + livePatch(2, #"[{"op":"replace","path":"","value":2}]"#)
+                + livePatch(3, #"[{"op":"replace","path":"","value":"not a number"}]"#)
+        )
+
+        await #expect(throws: DecodingError.self) { try await task.value }
+        #expect(received.values == [1, 2])
+        #expect(transport.requests.count == 1)
+    }
+
     @Test("cancelling closes the connection and ends without reconnecting or reporting a drop")
     func cancelWhileConnected() async throws {
         let transport = FakeLiveTransport()
@@ -540,6 +575,151 @@ struct LiveReadSessionTests {
         task.cancel()
         await #expect(throws: CancellationError.self) { try await task.value }
         #expect(transport.requests.count == 1)
+    }
+}
+
+/// A snapshot whose answer is one point, at `timestamp`, worth 1.5, and whose SSE id is `id`.
+func livePointSnapshot(_ id: Int, timestamp: Int? = nil) -> String {
+    liveSnapshot(#"{"data":{"points":[{"timestamp":\#(timestamp ?? id),"value":1.5}]},"event":"stream.snapshot"}"#, id: id)
+}
+
+/// The answer of one point at `timestamp`, worth `value`.
+func livePoint(_ timestamp: Int, _ value: Double = 1.5) throws -> JSONValue {
+    try liveJSON(#"{"data":{"points":[{"timestamp":\#(timestamp),"value":\#(value)}]}}"#)
+}
+
+@Suite(.serialized)
+struct LiveReadPatchSessionTests {
+    @Test("yields each patch's whole answer, as a snapshot would")
+    func patches() async throws {
+        let transport = FakeLiveTransport()
+        let (task, received) = liveRun(liveSession(of: JSONValue.self, transport, LiveManualClock()))
+        try await transport.connection(0).send(
+            livePointSnapshot(1)
+                + livePatch(2, #"[{"op":"replace","path":"/data/points/0/value","value":2.5}]"#)
+                + ": keep-alive\n\n"
+                + livePatch(3, #"[{"op":"add","path":"/data/points/-","value":{"timestamp":3,"value":4}}]"#)
+                + liveClosed("not_live", 200)
+        )
+
+        try await task.value
+        #expect(try received.values == [
+            livePoint(1),
+            livePoint(1, 2.5),
+            liveJSON(#"{"data":{"points":[{"timestamp":1,"value":2.5},{"timestamp":3,"value":4}]}}"#),
+        ])
+        #expect(transport.requests.count == 1)
+    }
+
+    @Test("applies every operation: add, remove, replace, move, copy and test")
+    func everyOperation() async throws {
+        let transport = FakeLiveTransport()
+        let (task, received) = liveRun(liveSession(of: JSONValue.self, transport, LiveManualClock()))
+        try await transport.connection(0).send(
+            livePointSnapshot(1)
+                + livePatch(
+                    2,
+                    #"""
+                    [{"op":"test","path":"/data/points/0/timestamp","value":1},\#
+                    {"op":"copy","from":"/data/points/0","path":"/data/points/-"},\#
+                    {"op":"replace","path":"/data/points/1/timestamp","value":2},\#
+                    {"op":"add","path":"/data/total","value":3},\#
+                    {"op":"move","from":"/data/total","path":"/data/sum"},\#
+                    {"op":"remove","path":"/data/points/0"}]
+                    """#
+                )
+                + liveClosed("not_live", 200)
+        )
+
+        try await task.value
+        #expect(try received.values.last == liveJSON(#"{"data":{"points":[{"timestamp":2,"value":1.5}],"sum":3}}"#))
+    }
+
+    @Test("takes a snapshot mid-stream as the whole answer, and applies the patches after it to it")
+    func snapshotMidStream() async throws {
+        let transport = FakeLiveTransport()
+        let (task, received) = liveRun(liveSession(of: JSONValue.self, transport, LiveManualClock()))
+        try await transport.connection(0).send(
+            livePointSnapshot(1)
+                + livePatch(2, #"[{"op":"replace","path":"/data/points/0/value","value":2}]"#)
+                + livePointSnapshot(3)
+                + livePatch(4, #"[{"op":"replace","path":"/data/points/0/value","value":9}]"#)
+                + liveClosed("not_live", 200)
+        )
+
+        try await task.value
+        #expect(try received.values == [livePoint(1), livePoint(1, 2), livePoint(3), livePoint(3, 9)])
+    }
+
+    @Test(
+        "reconnects for a fresh snapshot when a patch is out of sync",
+        arguments: [
+            ("skips an id", livePointSnapshot(1) + livePatch(3, #"[{"op":"replace","path":"/data/points/0/value","value":2}]"#)),
+            ("repeats an id", livePointSnapshot(1) + livePatch(1, #"[{"op":"replace","path":"/data/points/0/value","value":2}]"#)),
+            ("has no id", livePointSnapshot(1) + livePatch(nil, #"[{"op":"remove","path":"/data"}]"#)),
+            ("comes before any snapshot", livePatch(1, #"[{"op":"replace","path":"/data/points/0/value","value":2}]"#)),
+            ("is not JSON", livePointSnapshot(1) + "id: 2\nevent: stream.patch\ndata: [{\n\n"),
+        ]
+    )
+    func outOfSync(name _: String, frames: String) async throws {
+        let (received, drops) = try await reconnectsAfter(frames)
+
+        #expect(try received.last == livePoint(5))
+        #expect(try !received.contains(livePoint(1, 2)))
+        #expect(drops.count == 1)
+        #expect(drops.first is LiveRead.StreamOutOfSyncError)
+    }
+
+    @Test(
+        "reconnects for a fresh snapshot when a patch does not apply",
+        arguments: [
+            ("a path that does not exist", #"[{"op":"remove","path":"/data/missing"}]"#),
+            ("a test that fails", #"[{"op":"test","path":"/data/points/0/timestamp","value":2}]"#),
+            ("data that is not an array of operations", #"{"op":"remove","path":"/data"}"#),
+        ]
+    )
+    func doesNotApply(name _: String, operations: String) async throws {
+        let (received, drops) = try await reconnectsAfter(livePointSnapshot(1) + livePatch(2, operations))
+
+        #expect(try received == [livePoint(1), livePoint(5)])
+        #expect(drops.count == 1)
+        let drop = try #require(drops.first as? LiveRead.StreamOutOfSyncError)
+        #expect(drop.error is JSONPatchError)
+    }
+
+    @Test("keeps working with a server that never honors the preference, whatever its snapshots' ids")
+    func neverNegotiated() async throws {
+        let transport = FakeLiveTransport()
+        let drops = LiveReceived<any Error>()
+        let (task, received) = liveRun(liveSession(of: JSONValue.self, transport, LiveManualClock()) { drops.append($0) })
+        try await transport.connection(0).send(
+            livePointSnapshot(100) + livePointSnapshot(250) + ": keep-alive\n\n" + livePointSnapshot(240) + liveClosed("not_live", 200)
+        )
+
+        try await task.value
+        #expect(try received.values == [livePoint(100), livePoint(250), livePoint(240)])
+        #expect(drops.values.isEmpty)
+        #expect(transport.requests.count == 1)
+    }
+
+    /// Runs a read whose first connection sends `frames` and holds, and whose second sends a snapshot at 5
+    /// and ends; returns its answers and drops once the first connection was closed.
+    private func reconnectsAfter(_ frames: String) async throws -> ([JSONValue], [any Error]) {
+        let transport = FakeLiveTransport()
+        let clock = LiveManualClock()
+        let drops = LiveReceived<any Error>()
+        let (task, received) = liveRun(liveSession(of: JSONValue.self, transport, clock) { drops.append($0) })
+        let first = try await transport.connection(0)
+        first.send(frames)
+
+        try await liveEventually { clock.pendingDeadlines == [0.5] }
+        #expect(first.isCancelled)
+        clock.advance(by: 0.5)
+        try await transport.connection(1).send(livePointSnapshot(5) + liveClosed("not_live", 200))
+
+        try await task.value
+        #expect(transport.requests.count == 2)
+        return (received.values, drops.values)
     }
 }
 
@@ -636,6 +816,25 @@ struct LiveReadWaitForTests {
 
         clock.advance(by: 30)
         await #expect(throws: LiveRead.WaitForTimeoutError(timeout: 30)) { try await waiting.value }
+        try await liveEventually { connection.isCancelled }
+    }
+
+    @Test("waitFor matches a patched answer and closes its connection")
+    func matchesAPatchedAnswer() async throws {
+        let transport = FakeLiveTransport()
+        let expected = try livePoint(1, 7)
+        let waiting = Task {
+            try await LiveRead.first(
+                liveSession(of: JSONValue.self, transport, LiveManualClock()),
+                until: { $0 == expected },
+                failWhen: nil,
+                timeout: nil
+            )
+        }
+        let connection = try await transport.connection(0)
+        connection.send(livePointSnapshot(1) + livePatch(2, #"[{"op":"replace","path":"/data/points/0/value","value":7}]"#))
+
+        #expect(try await waiting.value == expected)
         try await liveEventually { connection.isCancelled }
     }
 

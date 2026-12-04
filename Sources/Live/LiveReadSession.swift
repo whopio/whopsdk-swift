@@ -155,11 +155,16 @@ struct LiveReadSession<Answer: Sendable>: Sendable {
         }
         streamOpened = environment.now()
         var parser = ServerSentEventParser()
+        var current: LiveReadDocument?
         while let chunk = try await chunks.next() {
             for event in parser.feed(chunk) {
                 switch event.name {
-                case LiveRead.snapshotEvent:
-                    let answer = try await exchange.answer(status, ["Content-Type": "application/json"], LiveRead.snapshotAnswer(event.data))
+                case LiveRead.snapshotEvent, LiveRead.patchEvent:
+                    let document = try event.name == LiveRead.patchEvent
+                        ? LiveReadDocument.patched(current, by: event)
+                        : LiveReadDocument(snapshot: event)
+                    let answer = try await exchange.answer(status, ["Content-Type": "application/json"], document.body)
+                    current = document
                     guard try yield(answer) else { return .ended }
                 case LiveRead.closedEvent:
                     let closed = LiveReadClose(data: event.data)
@@ -215,6 +220,64 @@ struct LiveReadClose: Equatable {
         default:
             return .reconnect
         }
+    }
+}
+
+/// The answer a connection's events built so far, as the JSON the read decodes, and the SSE id of the event that built it.
+struct LiveReadDocument {
+    private static let maxSafeInteger = 9_007_199_254_740_991
+
+    let body: Data
+    let id: String?
+    /// `body` as JSON, once a patch has needed it.
+    private let json: JSONValue?
+
+    init(snapshot: ServerSentEvent) {
+        body = LiveRead.snapshotAnswer(snapshot.data)
+        id = snapshot.id
+        json = nil
+    }
+
+    private init(json: JSONValue, id: String?) throws {
+        body = try JSONEncoder().encode(json)
+        self.id = id
+        self.json = json
+    }
+
+    /// The answer `patch` makes of `current`, which its id must follow by one. A patch that cannot make
+    /// one throws `LiveRead.StreamOutOfSyncError` as a drop, so the read reconnects for a fresh snapshot.
+    static func patched(_ current: LiveReadDocument?, by patch: ServerSentEvent) throws -> LiveReadDocument {
+        let operations: JSONValue
+        do {
+            operations = try JSONDecoder().decode(JSONValue.self, from: Data(patch.data.utf8))
+        } catch {
+            throw outOfSync("The stream sent a stream.patch whose data is not JSON", error)
+        }
+        guard let current else { throw outOfSync("The stream sent a stream.patch before any answer") }
+        guard follows(patch.id, current.id) else {
+            throw outOfSync("The stream sent a stream.patch with id \(patch.id ?? "(none)") after the event with id \(current.id ?? "(none)")")
+        }
+        do {
+            let answer = try current.json ?? JSONDecoder().decode(JSONValue.self, from: current.body)
+            return try LiveReadDocument(json: JSONPatch.apply(operations, to: answer), id: patch.id)
+        } catch {
+            throw outOfSync("The stream sent a stream.patch that does not apply to its answer", error)
+        }
+    }
+
+    /// Whether `id` is the decimal number one past `previous`, both at most 2^53 - 1.
+    private static func follows(_ id: String?, _ previous: String?) -> Bool {
+        guard let id = id.flatMap(sequenceNumber), let previous = previous.flatMap(sequenceNumber) else { return false }
+        return id - 1 == previous
+    }
+
+    private static func sequenceNumber(_ text: String) -> Int? {
+        guard !text.isEmpty, text.utf8.allSatisfy({ (UInt8(ascii: "0") ... UInt8(ascii: "9")).contains($0) }) else { return nil }
+        return Int(text).flatMap { $0 <= maxSafeInteger ? $0 : nil }
+    }
+
+    private static func outOfSync(_ message: String, _ error: (any Error)? = nil) -> LiveReadDrop {
+        LiveReadDrop(cause: LiveRead.StreamOutOfSyncError(message, error: error))
     }
 }
 

@@ -18,8 +18,10 @@ final class LocalEventServer: @unchecked Sendable {
             self.head = head
         }
 
-        func startEventStream() {
-            write("HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nCache-Control: no-cache\r\nTransfer-Encoding: chunked\r\n\r\n")
+        /// Answers with an event stream; with `preferenceApplied`, as a server that honors that preference answers.
+        func startEventStream(preferenceApplied: String? = nil) {
+            let applied = preferenceApplied.map { "Preference-Applied: \($0)\r\nVary: Prefer\r\n" } ?? ""
+            write("HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nCache-Control: no-cache\r\n\(applied)Transfer-Encoding: chunked\r\n\r\n")
         }
 
         func send(_ text: String) {

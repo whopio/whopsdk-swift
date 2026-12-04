@@ -47,6 +47,8 @@ struct LiveReadExchange<Answer: Sendable>: @unchecked Sendable {
                     _ = try await read(client, options.value)
                 }
                 request.setValue(LiveRead.eventStream, forHTTPHeaderField: "Accept")
+                let prefer = request.value(forHTTPHeaderField: "Prefer").flatMap { $0.isEmpty ? nil : $0 }
+                request.setValue(prefer.map { "\($0), \(LiveRead.patchPreference)" } ?? LiveRead.patchPreference, forHTTPHeaderField: "Prefer")
                 return request
             },
             answer: { status, headers, body in

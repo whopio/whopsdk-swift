@@ -3,6 +3,14 @@ import Foundation
 struct ServerSentEvent: Equatable {
     let name: String
     let data: String
+    /// The stream's last event id as the event was dispatched: an event without an `id` field keeps the one before it.
+    let id: String?
+
+    init(name: String, data: String, id: String? = nil) {
+        self.name = name
+        self.data = data
+        self.id = id
+    }
 }
 
 struct ServerSentEventParser {
@@ -13,6 +21,7 @@ struct ServerSentEventParser {
     private var line: [UInt8] = []
     private var name = ""
     private var data: [String] = []
+    private var lastEventID: String?
     private var followsCarriageReturn = false
     private var startsStream = true
 
@@ -54,6 +63,7 @@ struct ServerSentEventParser {
         switch field {
         case "event": name = String(value)
         case "data": data.append(String(value))
+        case "id" where !value.contains("\0"): lastEventID = String(value)
         default: break
         }
         return nil
@@ -65,6 +75,6 @@ struct ServerSentEventParser {
             data = []
         }
         guard !data.isEmpty else { return nil }
-        return ServerSentEvent(name: name.isEmpty ? "message" : name, data: data.joined(separator: "\n"))
+        return ServerSentEvent(name: name.isEmpty ? "message" : name, data: data.joined(separator: "\n"), id: lastEventID)
     }
 }
