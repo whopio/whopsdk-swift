@@ -3289,8 +3289,7 @@ Sources/Schemas/RecommendedActionStat.swift
 Sources/Schemas/RecommendedActionStatDirection.swift
 Sources/Schemas/RecommendedActionStatus.swift
 Sources/Schemas/RecommendedActionType.swift
-Sources/Schemas/RecommendedActionWebsiteAbTestPreview.swift
-Sources/Schemas/RecommendedActionWebsiteChangePreview.swift
+Sources/Schemas/RecommendedActionWebsitePreview.swift
 Sources/Schemas/RecommendedActionWorkflow.swift
 Sources/Schemas/RecommendedActionWorkflowStep.swift
 Sources/Schemas/RecommendedActionWorkflowStepStatus.swift

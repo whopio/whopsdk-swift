@@ -1,6 +1,6 @@
 import Foundation
 
-public struct RecommendedActionWebsiteChangePreview: Codable, Hashable, Sendable {
+public struct RecommendedActionWebsitePreview: Codable, Hashable, Sendable {
     /// App ID of the website, prefixed `app_`.
     public let appId: String
     /// App build ID of the live build the draft was made from, prefixed `apbu_`. `null` when the website has no live build.
@@ -9,6 +9,8 @@ public struct RecommendedActionWebsiteChangePreview: Codable, Hashable, Sendable
     /// App build ID of the drafted build, prefixed `apbu_`.
     public let draftBuildId: String
     public let pagePaths: [String]
+    /// Percentage of visitors who see the drafted build during the test, such as `50`. `null` when running the action publishes the drafted build to every visitor.
+    public let trafficPercent: Nullable<Int>
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -18,6 +20,7 @@ public struct RecommendedActionWebsiteChangePreview: Codable, Hashable, Sendable
         changedResources: [RecommendedActionChangedResource],
         draftBuildId: String,
         pagePaths: [String],
+        trafficPercent: Nullable<Int>,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.appId = appId
@@ -25,6 +28,7 @@ public struct RecommendedActionWebsiteChangePreview: Codable, Hashable, Sendable
         self.changedResources = changedResources
         self.draftBuildId = draftBuildId
         self.pagePaths = pagePaths
+        self.trafficPercent = trafficPercent
         self.additionalProperties = additionalProperties
     }
 
@@ -35,6 +39,7 @@ public struct RecommendedActionWebsiteChangePreview: Codable, Hashable, Sendable
         self.changedResources = try container.decode([RecommendedActionChangedResource].self, forKey: .changedResources)
         self.draftBuildId = try container.decode(String.self, forKey: .draftBuildId)
         self.pagePaths = try container.decode([String].self, forKey: .pagePaths)
+        self.trafficPercent = try container.decode(Nullable<Int>.self, forKey: .trafficPercent)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -46,6 +51,7 @@ public struct RecommendedActionWebsiteChangePreview: Codable, Hashable, Sendable
         try container.encode(self.changedResources, forKey: .changedResources)
         try container.encode(self.draftBuildId, forKey: .draftBuildId)
         try container.encode(self.pagePaths, forKey: .pagePaths)
+        try container.encode(self.trafficPercent, forKey: .trafficPercent)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -55,5 +61,6 @@ public struct RecommendedActionWebsiteChangePreview: Codable, Hashable, Sendable
         case changedResources = "changed_resources"
         case draftBuildId = "draft_build_id"
         case pagePaths = "page_paths"
+        case trafficPercent = "traffic_percent"
     }
 }

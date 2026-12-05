@@ -1,47 +1,31 @@
 import Foundation
 
-/// The change a recommended action makes when it runs, to show before running it. `type` picks the shape. New types can be added, so skip a preview whose `type` you do not know.
+/// The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. New shapes can be added, so skip a preview you do not recognize.
 public enum RecommendedActionPreview: Codable, Hashable, Sendable {
-    case checkoutChange(RecommendedActionCheckoutChangePreview)
-    case websiteAbTest(RecommendedActionWebsiteAbTestPreview)
-    case websiteChange(RecommendedActionWebsiteChangePreview)
+    case recommendedActionWebsitePreview(RecommendedActionWebsitePreview)
+    case recommendedActionCheckoutChangePreview(RecommendedActionCheckoutChangePreview)
 
     public init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        let discriminant = try container.decode(String.self, forKey: .type)
-        switch discriminant {
-        case "checkout_change":
-            self = .checkoutChange(try RecommendedActionCheckoutChangePreview(from: decoder))
-        case "website_ab_test":
-            self = .websiteAbTest(try RecommendedActionWebsiteAbTestPreview(from: decoder))
-        case "website_change":
-            self = .websiteChange(try RecommendedActionWebsiteChangePreview(from: decoder))
-        default:
-            throw DecodingError.dataCorrupted(
-                DecodingError.Context(
-                    codingPath: decoder.codingPath,
-                    debugDescription: "Unknown shape discriminant value: \(discriminant)"
-                )
+        let container = try decoder.singleValueContainer()
+        if let value = try? container.decode(RecommendedActionWebsitePreview.self) {
+            self = .recommendedActionWebsitePreview(value)
+        } else if let value = try? container.decode(RecommendedActionCheckoutChangePreview.self) {
+            self = .recommendedActionCheckoutChangePreview(value)
+        } else {
+            throw DecodingError.dataCorruptedError(
+                in: container,
+                debugDescription: "Unexpected value."
             )
         }
     }
 
     public func encode(to encoder: Encoder) throws -> Void {
-        var container = encoder.container(keyedBy: CodingKeys.self)
+        var container = encoder.singleValueContainer()
         switch self {
-        case .checkoutChange(let data):
-            try container.encode("checkout_change", forKey: .type)
-            try data.encode(to: encoder)
-        case .websiteAbTest(let data):
-            try container.encode("website_ab_test", forKey: .type)
-            try data.encode(to: encoder)
-        case .websiteChange(let data):
-            try container.encode("website_change", forKey: .type)
-            try data.encode(to: encoder)
+        case .recommendedActionWebsitePreview(let value):
+            try container.encode(value)
+        case .recommendedActionCheckoutChangePreview(let value):
+            try container.encode(value)
         }
-    }
-
-    enum CodingKeys: String, CodingKey, CaseIterable {
-        case type
     }
 }
