@@ -1,14 +1,37 @@
 #!/usr/bin/env bash
 # whopsdk-swift's CI, in the swift:6.1-noble container its tests are written against (Linux
 # Foundation). .github/workflows/ci.yml runs it, and so does whop-monorepo's SDK pipeline over every
-# build it delivers. The compiler's job caps are for the CI runner's memory.
+# build it delivers. The compiler's job caps are for the CI runner's memory. Given `repair` it only
+# repairs the generated tests, which must happen before anything builds them; the pipeline's strict
+# build, which runs in a job of its own, needs that too.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+
+part="${1:-all}"
+case "$part" in
+  all | repair) ;;
+  *)
+    echo "::error::Scripts/ci.sh runs repair, or all of it given nothing, not $part"
+    exit 2
+    ;;
+esac
+
+# Repairs of proven generator test examples, and enum cases named after the self keyword escaped in
+# the generated tests: Tests/ alone, before anything builds them.
+repair_tests() {
+  python3 Scripts/repair-generated-tests.py
+  python3 Scripts/factor-generated-tests.py
+  python3 Scripts/escape-self-cases.py
+}
 
 # The guards and the test repairs are Python, which the container lacks.
 if ! command -v python3 >/dev/null; then
   apt-get update -qq
   apt-get install -y --no-install-recommends python3
+fi
+if [ "$part" = repair ]; then
+  repair_tests
+  exit 0
 fi
 
 # The wire fixes survived the delivery: each file still carries its marker.
@@ -41,11 +64,5 @@ python3 Scripts/check-query-inputs.py
 python3 -m unittest discover -s Scripts -p 'test_*.py'
 
 swift build --jobs 2
-
-# Repairs of proven generator test examples, and enum cases named after the self keyword escaped in
-# the generated tests: Tests/ alone, before swift test.
-python3 Scripts/repair-generated-tests.py
-python3 Scripts/factor-generated-tests.py
-python3 Scripts/escape-self-cases.py
-
+repair_tests
 swift test --jobs 1
