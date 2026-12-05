@@ -24,10 +24,18 @@ repair_tests() {
   python3 Scripts/escape-self-cases.py
 }
 
-# The guards and the test repairs are Python, which the container lacks.
+echo "Scripts/ci.sh: started at $(date -u +%T)"
+
+# The guards and the test repairs are Python, which the container lacks. apt's update stalled two
+# runs for an hour, silently, so each of its requests gets a bounded wait and a few retries, each apt
+# command at most 5 minutes, and the update prints what it fetches.
 if ! command -v python3 >/dev/null; then
-  apt-get update -qq
-  apt-get install -y --no-install-recommends python3
+  apt=(timeout 300 apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30)
+  echo "Scripts/ci.sh: updating apt's package lists at $(date -u +%T)"
+  "${apt[@]}" update -q
+  echo "Scripts/ci.sh: installing python3 at $(date -u +%T)"
+  "${apt[@]}" install -y --no-install-recommends python3
+  echo "Scripts/ci.sh: installed python3 at $(date -u +%T)"
 fi
 if [ "$part" = repair ]; then
   repair_tests
