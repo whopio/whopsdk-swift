@@ -45,6 +45,7 @@ Sources/Requests/Requests+CapturePaymentsRequest.swift
 Sources/Requests/Requests+ChallengePasskeysRequest.swift
 Sources/Requests/Requests+ChargeInvoicesRequest.swift
 Sources/Requests/Requests+CompleteFilesRequest.swift
+Sources/Requests/Requests+ConfirmImportsRequest.swift
 Sources/Requests/Requests+ConnectExternalAccountsRequest.swift
 Sources/Requests/Requests+ConnectSocialAccountsRequest.swift
 Sources/Requests/Requests+CreateAccessTokensRequest.swift
@@ -88,6 +89,7 @@ Sources/Requests/Requests+CreateFeedbackSubmissionsRequest.swift
 Sources/Requests/Requests+CreateFilesRequest.swift
 Sources/Requests/Requests+CreateFinancingApplicationsRequest.swift
 Sources/Requests/Requests+CreateForumPostsRequest.swift
+Sources/Requests/Requests+CreateImportsRequest.swift
 Sources/Requests/Requests+CreateInvoicesRequest.swift
 Sources/Requests/Requests+CreateMembersRequest.swift
 Sources/Requests/Requests+CreateMessagesRequest.swift
@@ -297,6 +299,7 @@ Sources/Resources/FinancingApplications/FinancingApplicationsClient.swift
 Sources/Resources/ForumPosts/ForumPostsClient.swift
 Sources/Resources/Forums/ForumsClient.swift
 Sources/Resources/IdentityProfiles/IdentityProfilesClient.swift
+Sources/Resources/Imports/ImportsClient.swift
 Sources/Resources/Invoices/InvoicesClient.swift
 Sources/Resources/Invoices/Sends/SendsClient.swift
 Sources/Resources/LedgerAccounts/LedgerAccountsClient.swift
@@ -812,6 +815,7 @@ Sources/Schemas/CompanyTokenTransactionMember.swift
 Sources/Schemas/CompanyTokenTransactionTypes.swift
 Sources/Schemas/CompanyTokenTransactionUser.swift
 Sources/Schemas/CompleteFilesRequestMultipartPartsItem.swift
+Sources/Schemas/ConfirmImportsRequestTypesItem.swift
 Sources/Schemas/ConfirmationToken.swift
 Sources/Schemas/ConfirmationTokenStatus.swift
 Sources/Schemas/ConnectExternalAccountsRequestPlatform.swift
@@ -1044,6 +1048,8 @@ Sources/Schemas/CreateFilesRequestVisibility.swift
 Sources/Schemas/CreateForumPostsRequestAttachmentsItem.swift
 Sources/Schemas/CreateForumPostsRequestPoll.swift
 Sources/Schemas/CreateForumPostsRequestPollOptionsItem.swift
+Sources/Schemas/CreateImportsRequestSource.swift
+Sources/Schemas/CreateImportsRequestTypesItem.swift
 Sources/Schemas/CreateInvoicesRequestBillingAddress.swift
 Sources/Schemas/CreateInvoicesRequestItemsItem.swift
 Sources/Schemas/CreateInvoicesRequestItemsItemVariant.swift
@@ -1529,6 +1535,16 @@ Sources/Schemas/IdentityProfileListItemVerificationsItem.swift
 Sources/Schemas/IdentityProfilePersonalAddress.swift
 Sources/Schemas/IdentityProfileStatuses.swift
 Sources/Schemas/IdentityProfileVerificationsItem.swift
+Sources/Schemas/Import.swift
+Sources/Schemas/ImportCount.swift
+Sources/Schemas/ImportCountType.swift
+Sources/Schemas/ImportFailure.swift
+Sources/Schemas/ImportFailureType.swift
+Sources/Schemas/ImportPreview.swift
+Sources/Schemas/ImportPreviewType.swift
+Sources/Schemas/ImportSource.swift
+Sources/Schemas/ImportStatus.swift
+Sources/Schemas/ImportTypesItem.swift
 Sources/Schemas/IndustryTypeReference.swift
 Sources/Schemas/InternalServerErrorBody.swift
 Sources/Schemas/InternalServerErrorBodyError.swift
@@ -1941,6 +1957,10 @@ Sources/Schemas/ListFinancingProvidersResponsePageInfo.swift
 Sources/Schemas/ListForumPostsResponse.swift
 Sources/Schemas/ListForumsResponse.swift
 Sources/Schemas/ListIdentityProfileResponse.swift
+Sources/Schemas/ListImportsRequestDirection.swift
+Sources/Schemas/ListImportsRequestOrder.swift
+Sources/Schemas/ListImportsResponse.swift
+Sources/Schemas/ListImportsResponsePageInfo.swift
 Sources/Schemas/ListInvoicesRequestDirection.swift
 Sources/Schemas/ListInvoicesRequestOrder.swift
 Sources/Schemas/ListInvoicesRequestStatus.swift
@@ -4276,6 +4296,7 @@ Tests/Wire/Resources/FinancingApplications/FinancingApplicationsClientWireTests.
 Tests/Wire/Resources/ForumPosts/ForumPostsClientWireTests.swift
 Tests/Wire/Resources/Forums/ForumsClientWireTests.swift
 Tests/Wire/Resources/IdentityProfiles/IdentityProfilesClientWireTests.swift
+Tests/Wire/Resources/Imports/ImportsClientWireTests.swift
 Tests/Wire/Resources/Invoices/InvoicesClientWireTests.swift
 Tests/Wire/Resources/Invoices/Sends/SendsClientWireTests.swift
 Tests/Wire/Resources/LedgerAccounts/LedgerAccountsClientWireTests.swift

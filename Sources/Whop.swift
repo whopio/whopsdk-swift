@@ -57,6 +57,7 @@ public final class Whop: Sendable {
     public let forumPosts: ForumPostsClient
     public let forums: ForumsClient
     public let identityProfiles: IdentityProfilesClient
+    public let imports: ImportsClient
     public let invoices: InvoicesClient
     public let ledgerAccounts: LedgerAccountsClient
     public let livestreams: LivestreamsClient
@@ -268,6 +269,7 @@ public final class Whop: Sendable {
         self.forumPosts = ForumPostsClient(config: config)
         self.forums = ForumsClient(config: config)
         self.identityProfiles = IdentityProfilesClient(config: config)
+        self.imports = ImportsClient(config: config)
         self.invoices = InvoicesClient(config: config)
         self.ledgerAccounts = LedgerAccountsClient(config: config)
         self.livestreams = LivestreamsClient(config: config)
