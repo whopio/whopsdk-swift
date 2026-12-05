@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # whopsdk-swift's CI, in the swift:6.1-noble container its tests are written against (Linux
 # Foundation). .github/workflows/ci.yml runs it, and so does whop-monorepo's SDK pipeline over every
-# build it delivers. The compiler's job caps are for the CI runner's memory. Given `repair` it only
-# repairs the generated tests, which must happen before anything builds them; the pipeline's strict
-# build, which runs in a job of its own, needs that too.
+# build it delivers. The compiler's job caps, 2 for the build and 1 for the tests, are for the memory
+# of the runner whopsdk-swift's own workflows use; SWIFT_BUILD_JOBS and SWIFT_TEST_JOBS raise them on
+# a larger one. Given `repair` it only repairs the generated tests, which must happen before anything
+# builds them; the pipeline's strict build, which runs in a job of its own, needs that too.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -71,6 +72,6 @@ PATCHES
 python3 Scripts/check-query-inputs.py
 python3 -m unittest discover -s Scripts -p 'test_*.py'
 
-swift build --jobs 2
+swift build --jobs "${SWIFT_BUILD_JOBS:-2}"
 repair_tests
-swift test --jobs 1
+swift test --jobs "${SWIFT_TEST_JOBS:-1}"
