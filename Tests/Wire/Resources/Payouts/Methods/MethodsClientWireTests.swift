@@ -73,6 +73,13 @@ import WhopSDK
                     }
                   ],
                   "limits": {
+                    "card_deposit": {
+                      "daily_amount_remaining": 49999,
+                      "error_code": "amount_too_high",
+                      "error_message": "error_message",
+                      "max_amount": 21295.13,
+                      "resets_at": "2026-01-01T12:00:00Z"
+                    },
                     "currency": "usd",
                     "instant": {
                       "daily_amount_remaining": 9999,
@@ -168,6 +175,13 @@ import WhopSDK
                 )
             ],
             limits: Optional(ListMethodsResponseLimits(
+                cardDeposit: Nullable<ListMethodsResponseLimitsCardDeposit>.value(ListMethodsResponseLimitsCardDeposit(
+                    dailyAmountRemaining: Nullable<Float>.value(49999),
+                    errorCode: Nullable<ListMethodsResponseLimitsCardDepositErrorCode>.value(ListMethodsResponseLimitsCardDepositErrorCode.amountTooHigh),
+                    errorMessage: Nullable<String>.value("error_message"),
+                    maxAmount: 21295.13,
+                    resetsAt: Nullable<Date>.value(try! Date("2026-01-01T12:00:00Z", strategy: .iso8601))
+                )),
                 currency: "usd",
                 instant: ListMethodsResponseLimitsInstant(
                     dailyAmountRemaining: Nullable<Float>.value(9999),
@@ -325,6 +339,13 @@ import WhopSDK
                     }
                   ],
                   "limits": {
+                    "card_deposit": {
+                      "daily_amount_remaining": 1.1,
+                      "error_code": "amount_too_high",
+                      "error_message": "error_message",
+                      "max_amount": 1.1,
+                      "resets_at": "2024-01-15T09:30:00Z"
+                    },
                     "currency": "currency",
                     "instant": {
                       "daily_amount_remaining": 1.1,
@@ -481,6 +502,13 @@ import WhopSDK
                 )
             ],
             limits: Optional(ListMethodsResponseLimits(
+                cardDeposit: Nullable<ListMethodsResponseLimitsCardDeposit>.value(ListMethodsResponseLimitsCardDeposit(
+                    dailyAmountRemaining: Nullable<Float>.value(1.1),
+                    errorCode: Nullable<ListMethodsResponseLimitsCardDepositErrorCode>.value(ListMethodsResponseLimitsCardDepositErrorCode.amountTooHigh),
+                    errorMessage: Nullable<String>.value("error_message"),
+                    maxAmount: 1.1,
+                    resetsAt: Nullable<Date>.value(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601))
+                )),
                 currency: "currency",
                 instant: ListMethodsResponseLimitsInstant(
                     dailyAmountRemaining: Nullable<Float>.value(1.1),
