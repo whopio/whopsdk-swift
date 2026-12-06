@@ -18,7 +18,7 @@ extension Requests {
         public let metadata: Nullable<[String: JSONValue]>?
         /// The unique identifier of the tax classification code. See the available [product categories](https://docs.numeral.com/essentials/product-categories).
         public let productTaxCodeId: Nullable<String>?
-        /// Whether to send an automated welcome message via support chat when a user joins this product.
+        /// Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
         public let sendWelcomeMessage: Nullable<Bool>?
         /// The display name of the product. Maximum 80 characters.
         public let title: String?
