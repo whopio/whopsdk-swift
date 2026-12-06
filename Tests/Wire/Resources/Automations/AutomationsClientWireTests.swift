@@ -34,6 +34,9 @@ import WhopSDK
                       "status": "active",
                       "total_enrollments_count": 0,
                       "trigger_event": "payment.succeeded",
+                      "trigger_filter": {
+                        "key": "value"
+                      },
                       "updated_at": "2026-01-01T12:00:00.000Z"
                     }
                   ],
@@ -78,6 +81,9 @@ import WhopSDK
                     status: AutomationStatus.active,
                     totalEnrollmentsCount: 0,
                     triggerEvent: Nullable<AutomationTriggerEvent>.value(AutomationTriggerEvent.paymentSucceeded),
+                    triggerFilter: Nullable<[String: JSONValue]>.value([
+                        "key": JSONValue.string("value")
+                    ]),
                     updatedAt: "2026-01-01T12:00:00.000Z"
                 )
             ],
@@ -124,6 +130,11 @@ import WhopSDK
                       "status": "active",
                       "total_enrollments_count": 1,
                       "trigger_event": "payment.succeeded",
+                      "trigger_filter": {
+                        "trigger_filter": {
+                          "key": "value"
+                        }
+                      },
                       "updated_at": "updated_at"
                     },
                     {
@@ -151,6 +162,11 @@ import WhopSDK
                       "status": "active",
                       "total_enrollments_count": 1,
                       "trigger_event": "payment.succeeded",
+                      "trigger_filter": {
+                        "trigger_filter": {
+                          "key": "value"
+                        }
+                      },
                       "updated_at": "updated_at"
                     }
                   ],
@@ -196,6 +212,13 @@ import WhopSDK
                     status: AutomationStatus.active,
                     totalEnrollmentsCount: 1,
                     triggerEvent: Nullable<AutomationTriggerEvent>.value(AutomationTriggerEvent.paymentSucceeded),
+                    triggerFilter: Nullable<[String: JSONValue]>.value([
+                        "trigger_filter": JSONValue.object(
+                            [
+                                "key": JSONValue.string("value")
+                            ]
+                        )
+                    ]),
                     updatedAt: "updated_at"
                 ),
                 Automation(
@@ -223,6 +246,13 @@ import WhopSDK
                     status: AutomationStatus.active,
                     totalEnrollmentsCount: 1,
                     triggerEvent: Nullable<AutomationTriggerEvent>.value(AutomationTriggerEvent.paymentSucceeded),
+                    triggerFilter: Nullable<[String: JSONValue]>.value([
+                        "trigger_filter": JSONValue.object(
+                            [
+                                "key": JSONValue.string("value")
+                            ]
+                        )
+                    ]),
                     updatedAt: "updated_at"
                 )
             ],
@@ -266,6 +296,9 @@ import WhopSDK
                   "status": "active",
                   "total_enrollments_count": 0,
                   "trigger_event": "payment.succeeded",
+                  "trigger_filter": {
+                    "key": "value"
+                  },
                   "updated_at": "2026-01-01T12:00:00.000Z"
                 }
                 """#.utf8
@@ -300,6 +333,9 @@ import WhopSDK
             status: AutomationStatus.active,
             totalEnrollmentsCount: 0,
             triggerEvent: Nullable<AutomationTriggerEvent>.value(AutomationTriggerEvent.paymentSucceeded),
+            triggerFilter: Nullable<[String: JSONValue]>.value([
+                "key": JSONValue.string("value")
+            ]),
             updatedAt: "2026-01-01T12:00:00.000Z"
         )
         let response = try await client.automations.create(
@@ -339,6 +375,11 @@ import WhopSDK
                   "status": "active",
                   "total_enrollments_count": 1,
                   "trigger_event": "payment.succeeded",
+                  "trigger_filter": {
+                    "trigger_filter": {
+                      "key": "value"
+                    }
+                  },
                   "updated_at": "updated_at"
                 }
                 """#.utf8
@@ -374,6 +415,13 @@ import WhopSDK
             status: AutomationStatus.active,
             totalEnrollmentsCount: 1,
             triggerEvent: Nullable<AutomationTriggerEvent>.value(AutomationTriggerEvent.paymentSucceeded),
+            triggerFilter: Nullable<[String: JSONValue]>.value([
+                "trigger_filter": JSONValue.object(
+                    [
+                        "key": JSONValue.string("value")
+                    ]
+                )
+            ]),
             updatedAt: "updated_at"
         )
         let response = try await client.automations.create(
@@ -412,6 +460,9 @@ import WhopSDK
                   "status": "active",
                   "total_enrollments_count": 0,
                   "trigger_event": "payment.succeeded",
+                  "trigger_filter": {
+                    "key": "value"
+                  },
                   "updated_at": "2026-01-01T12:00:00.000Z"
                 }
                 """#.utf8
@@ -446,6 +497,9 @@ import WhopSDK
             status: AutomationStatus.active,
             totalEnrollmentsCount: 0,
             triggerEvent: Nullable<AutomationTriggerEvent>.value(AutomationTriggerEvent.paymentSucceeded),
+            triggerFilter: Nullable<[String: JSONValue]>.value([
+                "key": JSONValue.string("value")
+            ]),
             updatedAt: "2026-01-01T12:00:00.000Z"
         )
         let response = try await client.automations.retrieve(
@@ -485,6 +539,11 @@ import WhopSDK
                   "status": "active",
                   "total_enrollments_count": 1,
                   "trigger_event": "payment.succeeded",
+                  "trigger_filter": {
+                    "trigger_filter": {
+                      "key": "value"
+                    }
+                  },
                   "updated_at": "updated_at"
                 }
                 """#.utf8
@@ -520,6 +579,13 @@ import WhopSDK
             status: AutomationStatus.active,
             totalEnrollmentsCount: 1,
             triggerEvent: Nullable<AutomationTriggerEvent>.value(AutomationTriggerEvent.paymentSucceeded),
+            triggerFilter: Nullable<[String: JSONValue]>.value([
+                "trigger_filter": JSONValue.object(
+                    [
+                        "key": JSONValue.string("value")
+                    ]
+                )
+            ]),
             updatedAt: "updated_at"
         )
         let response = try await client.automations.retrieve(
@@ -558,6 +624,9 @@ import WhopSDK
                   "status": "active",
                   "total_enrollments_count": 0,
                   "trigger_event": "payment.succeeded",
+                  "trigger_filter": {
+                    "key": "value"
+                  },
                   "updated_at": "2026-01-01T12:00:00.000Z"
                 }
                 """#.utf8
@@ -592,6 +661,9 @@ import WhopSDK
             status: AutomationStatus.active,
             totalEnrollmentsCount: 0,
             triggerEvent: Nullable<AutomationTriggerEvent>.value(AutomationTriggerEvent.paymentSucceeded),
+            triggerFilter: Nullable<[String: JSONValue]>.value([
+                "key": JSONValue.string("value")
+            ]),
             updatedAt: "2026-01-01T12:00:00.000Z"
         )
         let response = try await client.automations.delete(
@@ -631,6 +703,11 @@ import WhopSDK
                   "status": "active",
                   "total_enrollments_count": 1,
                   "trigger_event": "payment.succeeded",
+                  "trigger_filter": {
+                    "trigger_filter": {
+                      "key": "value"
+                    }
+                  },
                   "updated_at": "updated_at"
                 }
                 """#.utf8
@@ -666,6 +743,13 @@ import WhopSDK
             status: AutomationStatus.active,
             totalEnrollmentsCount: 1,
             triggerEvent: Nullable<AutomationTriggerEvent>.value(AutomationTriggerEvent.paymentSucceeded),
+            triggerFilter: Nullable<[String: JSONValue]>.value([
+                "trigger_filter": JSONValue.object(
+                    [
+                        "key": JSONValue.string("value")
+                    ]
+                )
+            ]),
             updatedAt: "updated_at"
         )
         let response = try await client.automations.delete(
@@ -704,6 +788,9 @@ import WhopSDK
                   "status": "active",
                   "total_enrollments_count": 0,
                   "trigger_event": "payment.succeeded",
+                  "trigger_filter": {
+                    "key": "value"
+                  },
                   "updated_at": "2026-01-01T12:00:00.000Z"
                 }
                 """#.utf8
@@ -738,6 +825,9 @@ import WhopSDK
             status: AutomationStatus.active,
             totalEnrollmentsCount: 0,
             triggerEvent: Nullable<AutomationTriggerEvent>.value(AutomationTriggerEvent.paymentSucceeded),
+            triggerFilter: Nullable<[String: JSONValue]>.value([
+                "key": JSONValue.string("value")
+            ]),
             updatedAt: "2026-01-01T12:00:00.000Z"
         )
         let response = try await client.automations.update(
@@ -778,6 +868,11 @@ import WhopSDK
                   "status": "active",
                   "total_enrollments_count": 1,
                   "trigger_event": "payment.succeeded",
+                  "trigger_filter": {
+                    "trigger_filter": {
+                      "key": "value"
+                    }
+                  },
                   "updated_at": "updated_at"
                 }
                 """#.utf8
@@ -813,6 +908,13 @@ import WhopSDK
             status: AutomationStatus.active,
             totalEnrollmentsCount: 1,
             triggerEvent: Nullable<AutomationTriggerEvent>.value(AutomationTriggerEvent.paymentSucceeded),
+            triggerFilter: Nullable<[String: JSONValue]>.value([
+                "trigger_filter": JSONValue.object(
+                    [
+                        "key": JSONValue.string("value")
+                    ]
+                )
+            ]),
             updatedAt: "updated_at"
         )
         let response = try await client.automations.update(
@@ -852,6 +954,9 @@ import WhopSDK
                   "status": "active",
                   "total_enrollments_count": 0,
                   "trigger_event": "payment.succeeded",
+                  "trigger_filter": {
+                    "key": "value"
+                  },
                   "updated_at": "2026-01-01T12:00:00.000Z"
                 }
                 """#.utf8
@@ -886,6 +991,9 @@ import WhopSDK
             status: AutomationStatus.active,
             totalEnrollmentsCount: 0,
             triggerEvent: Nullable<AutomationTriggerEvent>.value(AutomationTriggerEvent.paymentSucceeded),
+            triggerFilter: Nullable<[String: JSONValue]>.value([
+                "key": JSONValue.string("value")
+            ]),
             updatedAt: "2026-01-01T12:00:00.000Z"
         )
         let response = try await client.automations.publish(
@@ -925,6 +1033,11 @@ import WhopSDK
                   "status": "active",
                   "total_enrollments_count": 1,
                   "trigger_event": "payment.succeeded",
+                  "trigger_filter": {
+                    "trigger_filter": {
+                      "key": "value"
+                    }
+                  },
                   "updated_at": "updated_at"
                 }
                 """#.utf8
@@ -960,6 +1073,13 @@ import WhopSDK
             status: AutomationStatus.active,
             totalEnrollmentsCount: 1,
             triggerEvent: Nullable<AutomationTriggerEvent>.value(AutomationTriggerEvent.paymentSucceeded),
+            triggerFilter: Nullable<[String: JSONValue]>.value([
+                "trigger_filter": JSONValue.object(
+                    [
+                        "key": JSONValue.string("value")
+                    ]
+                )
+            ]),
             updatedAt: "updated_at"
         )
         let response = try await client.automations.publish(
@@ -998,6 +1118,9 @@ import WhopSDK
                   "status": "active",
                   "total_enrollments_count": 0,
                   "trigger_event": "payment.succeeded",
+                  "trigger_filter": {
+                    "key": "value"
+                  },
                   "updated_at": "2026-01-01T12:00:00.000Z"
                 }
                 """#.utf8
@@ -1032,6 +1155,9 @@ import WhopSDK
             status: AutomationStatus.active,
             totalEnrollmentsCount: 0,
             triggerEvent: Nullable<AutomationTriggerEvent>.value(AutomationTriggerEvent.paymentSucceeded),
+            triggerFilter: Nullable<[String: JSONValue]>.value([
+                "key": JSONValue.string("value")
+            ]),
             updatedAt: "2026-01-01T12:00:00.000Z"
         )
         let response = try await client.automations.trigger(
@@ -1076,6 +1202,11 @@ import WhopSDK
                   "status": "active",
                   "total_enrollments_count": 1,
                   "trigger_event": "payment.succeeded",
+                  "trigger_filter": {
+                    "trigger_filter": {
+                      "key": "value"
+                    }
+                  },
                   "updated_at": "updated_at"
                 }
                 """#.utf8
@@ -1111,6 +1242,13 @@ import WhopSDK
             status: AutomationStatus.active,
             totalEnrollmentsCount: 1,
             triggerEvent: Nullable<AutomationTriggerEvent>.value(AutomationTriggerEvent.paymentSucceeded),
+            triggerFilter: Nullable<[String: JSONValue]>.value([
+                "trigger_filter": JSONValue.object(
+                    [
+                        "key": JSONValue.string("value")
+                    ]
+                )
+            ]),
             updatedAt: "updated_at"
         )
         let response = try await client.automations.trigger(

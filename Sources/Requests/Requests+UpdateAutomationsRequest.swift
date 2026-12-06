@@ -10,6 +10,8 @@ extension Requests {
         public let status: UpdateAutomationsRequestStatus?
         /// The webhook event that enrolls the member it's about, such as `payment.succeeded`. `null` for an automation that only `POST /automations/{id}/trigger` enrolls into. Fixed once the automation has been published.
         public let triggerEvent: Nullable<UpdateAutomationsRequestTriggerEvent>?
+        /// Webhook body fields the triggering event must match to enroll its member. `null` for every event. Each key is a dotted path into the trigger event's webhook `data`, such as `product.id`, and takes a value or a list of values. An event must match one value of every path. For `events.created`, paths go into one entry of the webhook's `events`.
+        public let triggerFilter: Nullable<[String: Nullable<UpdateAutomationsRequestTriggerFilterValue>]>?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
@@ -18,12 +20,14 @@ extension Requests {
             secrets: [String: Nullable<String>]? = nil,
             status: UpdateAutomationsRequestStatus? = nil,
             triggerEvent: Nullable<UpdateAutomationsRequestTriggerEvent>? = nil,
+            triggerFilter: Nullable<[String: Nullable<UpdateAutomationsRequestTriggerFilterValue>]>? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.name = name
             self.secrets = secrets
             self.status = status
             self.triggerEvent = triggerEvent
+            self.triggerFilter = triggerFilter
             self.additionalProperties = additionalProperties
         }
 
@@ -33,6 +37,7 @@ extension Requests {
             self.secrets = try container.decodeIfPresent([String: Nullable<String>].self, forKey: .secrets)
             self.status = try container.decodeIfPresent(UpdateAutomationsRequestStatus.self, forKey: .status)
             self.triggerEvent = try container.decodeNullableIfPresent(UpdateAutomationsRequestTriggerEvent.self, forKey: .triggerEvent)
+            self.triggerFilter = try container.decodeNullableIfPresent([String: Nullable<UpdateAutomationsRequestTriggerFilterValue>].self, forKey: .triggerFilter)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
 
@@ -43,6 +48,7 @@ extension Requests {
             try container.encodeIfPresent(self.secrets, forKey: .secrets)
             try container.encodeIfPresent(self.status, forKey: .status)
             try container.encodeNullableIfPresent(self.triggerEvent, forKey: .triggerEvent)
+            try container.encodeNullableIfPresent(self.triggerFilter, forKey: .triggerFilter)
         }
 
         /// Keys for encoding/decoding struct properties.
@@ -51,6 +57,7 @@ extension Requests {
             case secrets
             case status
             case triggerEvent = "trigger_event"
+            case triggerFilter = "trigger_filter"
         }
     }
 }

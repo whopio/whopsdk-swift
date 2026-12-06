@@ -30,6 +30,8 @@ public struct Automation: Codable, Hashable, Sendable {
     public let totalEnrollmentsCount: Int
     /// The webhook event that enrolls the member it's about, such as `payment.succeeded`. `null` for an automation that only `POST /automations/{id}/trigger` enrolls into. Fixed once the automation has been published.
     public let triggerEvent: Nullable<AutomationTriggerEvent>
+    /// Webhook body fields the triggering event must match to enroll its member. `null` for every event.
+    public let triggerFilter: Nullable<[String: JSONValue]>
     /// When the automation was last updated, as an ISO 8601 timestamp.
     public let updatedAt: String
     /// Additional properties that are not explicitly defined in the schema
@@ -51,6 +53,7 @@ public struct Automation: Codable, Hashable, Sendable {
         status: AutomationStatus,
         totalEnrollmentsCount: Int,
         triggerEvent: Nullable<AutomationTriggerEvent>,
+        triggerFilter: Nullable<[String: JSONValue]>,
         updatedAt: String,
         additionalProperties: [String: JSONValue] = .init()
     ) {
@@ -69,6 +72,7 @@ public struct Automation: Codable, Hashable, Sendable {
         self.status = status
         self.totalEnrollmentsCount = totalEnrollmentsCount
         self.triggerEvent = triggerEvent
+        self.triggerFilter = triggerFilter
         self.updatedAt = updatedAt
         self.additionalProperties = additionalProperties
     }
@@ -90,6 +94,7 @@ public struct Automation: Codable, Hashable, Sendable {
         self.status = try container.decode(AutomationStatus.self, forKey: .status)
         self.totalEnrollmentsCount = try container.decode(Int.self, forKey: .totalEnrollmentsCount)
         self.triggerEvent = try container.decode(Nullable<AutomationTriggerEvent>.self, forKey: .triggerEvent)
+        self.triggerFilter = try container.decode(Nullable<[String: JSONValue]>.self, forKey: .triggerFilter)
         self.updatedAt = try container.decode(String.self, forKey: .updatedAt)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
@@ -112,6 +117,7 @@ public struct Automation: Codable, Hashable, Sendable {
         try container.encode(self.status, forKey: .status)
         try container.encode(self.totalEnrollmentsCount, forKey: .totalEnrollmentsCount)
         try container.encode(self.triggerEvent, forKey: .triggerEvent)
+        try container.encode(self.triggerFilter, forKey: .triggerFilter)
         try container.encode(self.updatedAt, forKey: .updatedAt)
     }
 
@@ -132,6 +138,7 @@ public struct Automation: Codable, Hashable, Sendable {
         case status
         case totalEnrollmentsCount = "total_enrollments_count"
         case triggerEvent = "trigger_event"
+        case triggerFilter = "trigger_filter"
         case updatedAt = "updated_at"
     }
 }
