@@ -36,6 +36,8 @@ public struct AccountPreferences: Codable, Hashable, Sendable {
     public let disputeAlertAutoRefundThresholdUsd: Int
     /// Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins.
     public let disputeFighterEnabled: Bool
+    /// Where the account's dispute insurance stands. `inactive`: the account is not enrolled. `training`: the account is enrolled and the insurer is learning its payments, so no dispute is covered yet. `active`: fraud disputes on payments the insurer approved are covered. Set it to `training` to enroll the account and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. It cannot be set back, and only Whop moves it to `active`. `null` when dispute insurance is not available to the account.
+    public let disputeInsuranceStatus: Nullable<AccountPreferencesDisputeInsuranceStatus>
     /// Whether Economic Intelligence is on for the account. It turns off automatically at `economic_intelligence_ends_at`. While it is off, the account can't activate an experiment or run a recommendation.
     public let economicIntelligence: Bool
     /// Whether Economic Intelligence renews itself every period, with no end date. Set it to `true` to turn Economic Intelligence on. Set it to `false` to stop renewing: Economic Intelligence stays on, and its fee is charged, until the end of the current period, shown in `economic_intelligence_ends_at`. Set it back to `true` before then to keep renewing.
@@ -94,6 +96,7 @@ public struct AccountPreferences: Codable, Hashable, Sendable {
         disputeAlertAutoRefundMinimumUsd: Int,
         disputeAlertAutoRefundThresholdUsd: Int,
         disputeFighterEnabled: Bool,
+        disputeInsuranceStatus: Nullable<AccountPreferencesDisputeInsuranceStatus>,
         economicIntelligence: Bool,
         economicIntelligenceAutoRenew: Bool,
         economicIntelligenceEndsAt: Nullable<String>,
@@ -133,6 +136,7 @@ public struct AccountPreferences: Codable, Hashable, Sendable {
         self.disputeAlertAutoRefundMinimumUsd = disputeAlertAutoRefundMinimumUsd
         self.disputeAlertAutoRefundThresholdUsd = disputeAlertAutoRefundThresholdUsd
         self.disputeFighterEnabled = disputeFighterEnabled
+        self.disputeInsuranceStatus = disputeInsuranceStatus
         self.economicIntelligence = economicIntelligence
         self.economicIntelligenceAutoRenew = economicIntelligenceAutoRenew
         self.economicIntelligenceEndsAt = economicIntelligenceEndsAt
@@ -175,6 +179,7 @@ public struct AccountPreferences: Codable, Hashable, Sendable {
         self.disputeAlertAutoRefundMinimumUsd = try container.decode(Int.self, forKey: .disputeAlertAutoRefundMinimumUsd)
         self.disputeAlertAutoRefundThresholdUsd = try container.decode(Int.self, forKey: .disputeAlertAutoRefundThresholdUsd)
         self.disputeFighterEnabled = try container.decode(Bool.self, forKey: .disputeFighterEnabled)
+        self.disputeInsuranceStatus = try container.decode(Nullable<AccountPreferencesDisputeInsuranceStatus>.self, forKey: .disputeInsuranceStatus)
         self.economicIntelligence = try container.decode(Bool.self, forKey: .economicIntelligence)
         self.economicIntelligenceAutoRenew = try container.decode(Bool.self, forKey: .economicIntelligenceAutoRenew)
         self.economicIntelligenceEndsAt = try container.decode(Nullable<String>.self, forKey: .economicIntelligenceEndsAt)
@@ -218,6 +223,7 @@ public struct AccountPreferences: Codable, Hashable, Sendable {
         try container.encode(self.disputeAlertAutoRefundMinimumUsd, forKey: .disputeAlertAutoRefundMinimumUsd)
         try container.encode(self.disputeAlertAutoRefundThresholdUsd, forKey: .disputeAlertAutoRefundThresholdUsd)
         try container.encode(self.disputeFighterEnabled, forKey: .disputeFighterEnabled)
+        try container.encode(self.disputeInsuranceStatus, forKey: .disputeInsuranceStatus)
         try container.encode(self.economicIntelligence, forKey: .economicIntelligence)
         try container.encode(self.economicIntelligenceAutoRenew, forKey: .economicIntelligenceAutoRenew)
         try container.encode(self.economicIntelligenceEndsAt, forKey: .economicIntelligenceEndsAt)
@@ -259,6 +265,7 @@ public struct AccountPreferences: Codable, Hashable, Sendable {
         case disputeAlertAutoRefundMinimumUsd = "dispute_alert_auto_refund_minimum_usd"
         case disputeAlertAutoRefundThresholdUsd = "dispute_alert_auto_refund_threshold_usd"
         case disputeFighterEnabled = "dispute_fighter_enabled"
+        case disputeInsuranceStatus = "dispute_insurance_status"
         case economicIntelligence = "economic_intelligence"
         case economicIntelligenceAutoRenew = "economic_intelligence_auto_renew"
         case economicIntelligenceEndsAt = "economic_intelligence_ends_at"

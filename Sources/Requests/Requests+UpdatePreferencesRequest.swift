@@ -30,6 +30,8 @@ extension Requests {
         public let customerTracking: Nullable<UpdatePreferencesRequestCustomerTracking>?
         /// Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins. Requires the `payment:dispute` scope on your API key.
         public let disputeFighterEnabled: Bool?
+        /// Set it to `training` to enroll the account in dispute insurance and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. Any other value is rejected. Not available to all accounts yet. Whop describes the business to the insurer from what it already knows about it. Requires the `payment:dispute` scope on your API key.
+        public let disputeInsuranceStatus: UpdatePreferencesRequestDisputeInsuranceStatus?
         /// `false` stops renewing: Economic Intelligence stays on until the end of the current period, and the fee is charged until then. `true` keeps it renewing again before then, or turns it on like the `3_days` offer. Can't be combined with `economic_intelligence_duration_key`. Requires the `company:update` scope on your API key.
         public let economicIntelligenceAutoRenew: Bool?
         /// Turns on Economic Intelligence with the offer that has this `key` in `economic_intelligence_offers`, at that offer's fee. Only `3_days`, the auto-renew offer, is accepted. Any other key is rejected. Returns `403` for an account Economic Intelligence is not offered to. Requires the `company:update` scope on your API key.
@@ -74,6 +76,7 @@ extension Requests {
             coversSubaccountNegativeBalances: Bool? = nil,
             customerTracking: Nullable<UpdatePreferencesRequestCustomerTracking>? = nil,
             disputeFighterEnabled: Bool? = nil,
+            disputeInsuranceStatus: UpdatePreferencesRequestDisputeInsuranceStatus? = nil,
             economicIntelligenceAutoRenew: Bool? = nil,
             economicIntelligenceDurationKey: UpdatePreferencesRequestEconomicIntelligenceDurationKey? = nil,
             failedPaymentEmails: Bool? = nil,
@@ -103,6 +106,7 @@ extension Requests {
             self.coversSubaccountNegativeBalances = coversSubaccountNegativeBalances
             self.customerTracking = customerTracking
             self.disputeFighterEnabled = disputeFighterEnabled
+            self.disputeInsuranceStatus = disputeInsuranceStatus
             self.economicIntelligenceAutoRenew = economicIntelligenceAutoRenew
             self.economicIntelligenceDurationKey = economicIntelligenceDurationKey
             self.failedPaymentEmails = failedPaymentEmails
@@ -135,6 +139,7 @@ extension Requests {
             self.coversSubaccountNegativeBalances = try container.decodeIfPresent(Bool.self, forKey: .coversSubaccountNegativeBalances)
             self.customerTracking = try container.decodeNullableIfPresent(UpdatePreferencesRequestCustomerTracking.self, forKey: .customerTracking)
             self.disputeFighterEnabled = try container.decodeIfPresent(Bool.self, forKey: .disputeFighterEnabled)
+            self.disputeInsuranceStatus = try container.decodeIfPresent(UpdatePreferencesRequestDisputeInsuranceStatus.self, forKey: .disputeInsuranceStatus)
             self.economicIntelligenceAutoRenew = try container.decodeIfPresent(Bool.self, forKey: .economicIntelligenceAutoRenew)
             self.economicIntelligenceDurationKey = try container.decodeIfPresent(UpdatePreferencesRequestEconomicIntelligenceDurationKey.self, forKey: .economicIntelligenceDurationKey)
             self.failedPaymentEmails = try container.decodeIfPresent(Bool.self, forKey: .failedPaymentEmails)
@@ -168,6 +173,7 @@ extension Requests {
             try container.encodeIfPresent(self.coversSubaccountNegativeBalances, forKey: .coversSubaccountNegativeBalances)
             try container.encodeNullableIfPresent(self.customerTracking, forKey: .customerTracking)
             try container.encodeIfPresent(self.disputeFighterEnabled, forKey: .disputeFighterEnabled)
+            try container.encodeIfPresent(self.disputeInsuranceStatus, forKey: .disputeInsuranceStatus)
             try container.encodeIfPresent(self.economicIntelligenceAutoRenew, forKey: .economicIntelligenceAutoRenew)
             try container.encodeIfPresent(self.economicIntelligenceDurationKey, forKey: .economicIntelligenceDurationKey)
             try container.encodeIfPresent(self.failedPaymentEmails, forKey: .failedPaymentEmails)
@@ -199,6 +205,7 @@ extension Requests {
             case coversSubaccountNegativeBalances = "covers_subaccount_negative_balances"
             case customerTracking = "customer_tracking"
             case disputeFighterEnabled = "dispute_fighter_enabled"
+            case disputeInsuranceStatus = "dispute_insurance_status"
             case economicIntelligenceAutoRenew = "economic_intelligence_auto_renew"
             case economicIntelligenceDurationKey = "economic_intelligence_duration_key"
             case failedPaymentEmails = "failed_payment_emails"
