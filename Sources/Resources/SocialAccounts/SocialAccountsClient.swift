@@ -27,7 +27,7 @@ public final class SocialAccountsClient: Sendable {
     ///
     /// - Parameter accountId: The Account that the external accounts are connected to. Provide either this or user_id.
     /// - Parameter userId: The User that the external accounts are connected to. Provide either this or account_id.
-    /// - Parameter platform: Only return external accounts for the platform that is specified. An `aimerce` account is returned only with this filter, which requires the `company:manage_checkout` scope instead of `social_account:read`. A `stripe` account is also returned only with this filter, which requires the `payout:account:update` scope.
+    /// - Parameter platform: Only return external accounts for the platform that is specified. An `aimerce` account is returned only with this filter, which requires the `company:manage_checkout` scope instead of `social_account:read`. A `stripe` or `shopify` account is also returned only with this filter, which requires the `payout:account:update` scope.
     /// - Parameter trustLevel: Only return external accounts linked with this trust level, such as `oauth` for accounts connected through OAuth.
     /// - Parameter verified: Only return external accounts that are verified on the platform.
     /// - Parameter scopes: Only return external accounts that have these scopes.

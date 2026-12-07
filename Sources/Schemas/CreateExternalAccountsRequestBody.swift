@@ -4,6 +4,7 @@ public enum CreateExternalAccountsRequestBody: Codable, Hashable, Sendable {
     case aimerce(CreateAimerceExternalAccount)
     case facebook(CreateFacebookExternalAccount)
     case klaviyo(CreateKlaviyoExternalAccount)
+    case shopify(CreateShopifyExternalAccount)
     case tiktok(CreateTiktokExternalAccount)
 
     public init(from decoder: Decoder) throws {
@@ -16,6 +17,8 @@ public enum CreateExternalAccountsRequestBody: Codable, Hashable, Sendable {
             self = .facebook(try CreateFacebookExternalAccount(from: decoder))
         case "klaviyo":
             self = .klaviyo(try CreateKlaviyoExternalAccount(from: decoder))
+        case "shopify":
+            self = .shopify(try CreateShopifyExternalAccount(from: decoder))
         case "tiktok":
             self = .tiktok(try CreateTiktokExternalAccount(from: decoder))
         default:
@@ -39,6 +42,9 @@ public enum CreateExternalAccountsRequestBody: Codable, Hashable, Sendable {
             try data.encode(to: encoder)
         case .klaviyo(let data):
             try container.encode("klaviyo", forKey: .platform)
+            try data.encode(to: encoder)
+        case .shopify(let data):
+            try container.encode("shopify", forKey: .platform)
             try data.encode(to: encoder)
         case .tiktok(let data):
             try container.encode("tiktok", forKey: .platform)

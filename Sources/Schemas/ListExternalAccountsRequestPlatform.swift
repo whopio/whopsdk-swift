@@ -14,4 +14,5 @@ public enum ListExternalAccountsRequestPlatform: String, Codable, Hashable, Case
     case quickbooks
     case aimerce
     case stripe
+    case shopify
 }
