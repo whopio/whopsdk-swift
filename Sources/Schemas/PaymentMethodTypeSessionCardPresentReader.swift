@@ -1,13 +1,13 @@
 import Foundation
 
 public struct PaymentMethodTypeSessionCardPresentReader: Codable, Hashable, Sendable {
-    /// The location the reader registers against. Pass it with `secret` when the reader connects.
+    /// The location the reader registers against. Pass it with `secret` when the reader connects. Treat the value as opaque.
     public let locationId: String
-    /// The account the reader settles payments on. Pass it with `secret` when the reader connects. `null` when Whop settles the payment in the seller's country.
+    /// The account the reader settles payments on. Pass it with `secret` when the reader connects. `null` when Whop settles the payment in the seller's country. Treat the value as opaque.
     public let onBehalfOfAccount: Nullable<String>
     /// The platform the session was created for.
     public let platform: PaymentMethodTypeSessionCardPresentReaderPlatform
-    /// The short-lived secret the reader connects with. It expires after one hour. Create a new session for each reader connection.
+    /// The short-lived secret the reader connects with. It expires after one hour. Create a new session for each reader connection. Treat the value as opaque.
     public let secret: String
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]

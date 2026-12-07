@@ -175,10 +175,10 @@ import WhopSDK
                 {
                   "object": "payment_method_type_session",
                   "session": {
-                    "location_id": "tml_abc",
+                    "location_id": "reader_location",
                     "on_behalf_of_account": "on_behalf_of_account",
                     "platform": "ios",
-                    "secret": "pst_test_abc"
+                    "secret": "reader_session_secret"
                   },
                   "type": "card_present"
                 }
@@ -193,10 +193,10 @@ import WhopSDK
         let expectedResponse = CreateCardPresentSessionPaymentMethodTypesResponse(
             object: CreateCardPresentSessionPaymentMethodTypesResponseObject.paymentMethodTypeSession,
             session: PaymentMethodTypeSessionCardPresentReader(
-                locationId: "tml_abc",
+                locationId: "reader_location",
                 onBehalfOfAccount: Nullable<String>.value("on_behalf_of_account"),
                 platform: PaymentMethodTypeSessionCardPresentReaderPlatform.ios,
-                secret: "pst_test_abc"
+                secret: "reader_session_secret"
             ),
             type: CreateCardPresentSessionPaymentMethodTypesResponseType.cardPresent
         )

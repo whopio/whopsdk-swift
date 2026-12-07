@@ -1,7 +1,7 @@
 import Foundation
 
 public struct PaymentNextActionCollectCardPresentData: Codable, Hashable, Sendable {
-    /// The client secret the reader collects and confirms this payment with. Treat it as a secret.
+    /// The client secret the reader collects and confirms this payment with. Treat it as a secret, and treat the value as opaque.
     public let clientSecret: String
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
