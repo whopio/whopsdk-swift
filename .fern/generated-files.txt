@@ -3288,6 +3288,7 @@ Sources/Schemas/RecommendedActionChangedResource.swift
 Sources/Schemas/RecommendedActionChangedResourceResourceType.swift
 Sources/Schemas/RecommendedActionCheckoutChangePreview.swift
 Sources/Schemas/RecommendedActionCheckoutPreviewSide.swift
+Sources/Schemas/RecommendedActionEmailPreview.swift
 Sources/Schemas/RecommendedActionPreview.swift
 Sources/Schemas/RecommendedActionStat.swift
 Sources/Schemas/RecommendedActionStatDirection.swift
