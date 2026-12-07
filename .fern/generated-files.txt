@@ -213,6 +213,7 @@ Sources/Requests/Requests+UpdateMembershipsRequest.swift
 Sources/Requests/Requests+UpdateMessagesRequest.swift
 Sources/Requests/Requests+UpdateMethodsRequest.swift
 Sources/Requests/Requests+UpdateOverridesRequest.swift
+Sources/Requests/Requests+UpdatePartnerReferralRequestsRequest.swift
 Sources/Requests/Requests+UpdatePaymentRulesRequest.swift
 Sources/Requests/Requests+UpdatePaymentsRequest.swift
 Sources/Requests/Requests+UpdatePermissionsAppsRequest.swift

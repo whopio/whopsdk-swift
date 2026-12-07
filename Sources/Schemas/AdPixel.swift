@@ -9,7 +9,7 @@ public struct AdPixel: Codable, Hashable, Sendable {
     public let createdAt: String
     /// Why the ad platform rejected the last delivery. Null unless `status` is `errored`.
     public let errorMessage: Nullable<String>
-    /// The pixel's ID on the ad platform: a Meta pixel or dataset ID, TikTok pixel code, Google Ads customer ID, or Thrad tag ID.
+    /// The pixel's ID on Meta, TikTok, Google, Thrad, AppLovin, Taboola, or NewsBreak.
     public let externalId: String
     /// Ad pixel ID, prefixed `adpx_`.
     public let id: String

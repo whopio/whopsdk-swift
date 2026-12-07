@@ -189,6 +189,7 @@ public enum PermissionAction: String, Codable, Hashable, CaseIterable, Sendable 
     case partnerReferralRequestCreate = "partner:referral_request:create"
     case partnerReferralRequestDecline = "partner:referral_request:decline"
     case partnerReferralRequestRead = "partner:referral_request:read"
+    case partnerReferralRequestUpdate = "partner:referral_request:update"
     case paymentBasicExport = "payment:basic:export"
     case paymentBasicRead = "payment:basic:read"
     case paymentCharge = "payment:charge"

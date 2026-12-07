@@ -129,6 +129,39 @@ public final class PartnerReferralRequestsClient: Sendable {
         )
     }
 
+    /// Updates the name of one of your referral links. Only the partner who owns the link can update it. The partner must be enrolled and not suspended. Other request types return a `400`.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import WhopSDK
+    ///
+    /// private func main() async throws {
+    ///     let client = Whop(
+    ///         baseURL: "https://api.whop.com/api/v1",
+    ///         token: "<token>"
+    ///     )
+    ///
+    ///     _ = try await client.partnerReferralRequests.update(
+    ///         id: "id",
+    ///         request: .init()
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter id: Partner referral request ID, prefixed `prfr_`.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func update(id: String, request: Requests.UpdatePartnerReferralRequestsRequest, requestOptions: RequestOptions? = nil) async throws -> PartnerReferralRequest {
+        return try await httpClient.performRequest(
+            method: .patch,
+            path: "/partner_referral_requests/\(id)",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: PartnerReferralRequest.self
+        )
+    }
+
     /// Accepts a pending attribution request as the receiving user or business owner, assigning the requesting partner as that user's or business's referrer.
     ///
     /// ```swift

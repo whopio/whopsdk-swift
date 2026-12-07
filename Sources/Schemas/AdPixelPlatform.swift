@@ -6,4 +6,7 @@ public enum AdPixelPlatform: String, Codable, Hashable, CaseIterable, Sendable {
     case tiktok
     case google
     case thrad
+    case applovin
+    case taboola
+    case newsbreak
 }

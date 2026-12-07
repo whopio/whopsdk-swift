@@ -5,14 +5,18 @@ public struct PostEventsCreatedPayloadDataEventsItemContext: Codable, Hashable, 
     public let adCampaignId: Nullable<String>?
     public let adId: Nullable<String>?
     public let adSetId: Nullable<String>?
+    public let alart: Nullable<String>?
+    public let aleid: Nullable<String>?
     public let fbclid: Nullable<String>?
     public let gbraid: Nullable<String>?
     public let gclid: Nullable<String>?
     public let igSid: Nullable<String>?
     public let liFatId: Nullable<String>?
     public let msclkid: Nullable<String>?
+    public let newsbreakCid: Nullable<String>?
     public let rdtCid: Nullable<String>?
     public let sccid: Nullable<String>?
+    public let tblci: Nullable<String>?
     public let ttclid: Nullable<String>?
     public let twclid: Nullable<String>?
     public let utmCampaign: Nullable<String>?
@@ -29,14 +33,18 @@ public struct PostEventsCreatedPayloadDataEventsItemContext: Codable, Hashable, 
         adCampaignId: Nullable<String>? = nil,
         adId: Nullable<String>? = nil,
         adSetId: Nullable<String>? = nil,
+        alart: Nullable<String>? = nil,
+        aleid: Nullable<String>? = nil,
         fbclid: Nullable<String>? = nil,
         gbraid: Nullable<String>? = nil,
         gclid: Nullable<String>? = nil,
         igSid: Nullable<String>? = nil,
         liFatId: Nullable<String>? = nil,
         msclkid: Nullable<String>? = nil,
+        newsbreakCid: Nullable<String>? = nil,
         rdtCid: Nullable<String>? = nil,
         sccid: Nullable<String>? = nil,
+        tblci: Nullable<String>? = nil,
         ttclid: Nullable<String>? = nil,
         twclid: Nullable<String>? = nil,
         utmCampaign: Nullable<String>? = nil,
@@ -51,14 +59,18 @@ public struct PostEventsCreatedPayloadDataEventsItemContext: Codable, Hashable, 
         self.adCampaignId = adCampaignId
         self.adId = adId
         self.adSetId = adSetId
+        self.alart = alart
+        self.aleid = aleid
         self.fbclid = fbclid
         self.gbraid = gbraid
         self.gclid = gclid
         self.igSid = igSid
         self.liFatId = liFatId
         self.msclkid = msclkid
+        self.newsbreakCid = newsbreakCid
         self.rdtCid = rdtCid
         self.sccid = sccid
+        self.tblci = tblci
         self.ttclid = ttclid
         self.twclid = twclid
         self.utmCampaign = utmCampaign
@@ -76,14 +88,18 @@ public struct PostEventsCreatedPayloadDataEventsItemContext: Codable, Hashable, 
         self.adCampaignId = try container.decodeNullableIfPresent(String.self, forKey: .adCampaignId)
         self.adId = try container.decodeNullableIfPresent(String.self, forKey: .adId)
         self.adSetId = try container.decodeNullableIfPresent(String.self, forKey: .adSetId)
+        self.alart = try container.decodeNullableIfPresent(String.self, forKey: .alart)
+        self.aleid = try container.decodeNullableIfPresent(String.self, forKey: .aleid)
         self.fbclid = try container.decodeNullableIfPresent(String.self, forKey: .fbclid)
         self.gbraid = try container.decodeNullableIfPresent(String.self, forKey: .gbraid)
         self.gclid = try container.decodeNullableIfPresent(String.self, forKey: .gclid)
         self.igSid = try container.decodeNullableIfPresent(String.self, forKey: .igSid)
         self.liFatId = try container.decodeNullableIfPresent(String.self, forKey: .liFatId)
         self.msclkid = try container.decodeNullableIfPresent(String.self, forKey: .msclkid)
+        self.newsbreakCid = try container.decodeNullableIfPresent(String.self, forKey: .newsbreakCid)
         self.rdtCid = try container.decodeNullableIfPresent(String.self, forKey: .rdtCid)
         self.sccid = try container.decodeNullableIfPresent(String.self, forKey: .sccid)
+        self.tblci = try container.decodeNullableIfPresent(String.self, forKey: .tblci)
         self.ttclid = try container.decodeNullableIfPresent(String.self, forKey: .ttclid)
         self.twclid = try container.decodeNullableIfPresent(String.self, forKey: .twclid)
         self.utmCampaign = try container.decodeNullableIfPresent(String.self, forKey: .utmCampaign)
@@ -102,14 +118,18 @@ public struct PostEventsCreatedPayloadDataEventsItemContext: Codable, Hashable, 
         try container.encodeNullableIfPresent(self.adCampaignId, forKey: .adCampaignId)
         try container.encodeNullableIfPresent(self.adId, forKey: .adId)
         try container.encodeNullableIfPresent(self.adSetId, forKey: .adSetId)
+        try container.encodeNullableIfPresent(self.alart, forKey: .alart)
+        try container.encodeNullableIfPresent(self.aleid, forKey: .aleid)
         try container.encodeNullableIfPresent(self.fbclid, forKey: .fbclid)
         try container.encodeNullableIfPresent(self.gbraid, forKey: .gbraid)
         try container.encodeNullableIfPresent(self.gclid, forKey: .gclid)
         try container.encodeNullableIfPresent(self.igSid, forKey: .igSid)
         try container.encodeNullableIfPresent(self.liFatId, forKey: .liFatId)
         try container.encodeNullableIfPresent(self.msclkid, forKey: .msclkid)
+        try container.encodeNullableIfPresent(self.newsbreakCid, forKey: .newsbreakCid)
         try container.encodeNullableIfPresent(self.rdtCid, forKey: .rdtCid)
         try container.encodeNullableIfPresent(self.sccid, forKey: .sccid)
+        try container.encodeNullableIfPresent(self.tblci, forKey: .tblci)
         try container.encodeNullableIfPresent(self.ttclid, forKey: .ttclid)
         try container.encodeNullableIfPresent(self.twclid, forKey: .twclid)
         try container.encodeNullableIfPresent(self.utmCampaign, forKey: .utmCampaign)
@@ -126,14 +146,18 @@ public struct PostEventsCreatedPayloadDataEventsItemContext: Codable, Hashable, 
         case adCampaignId = "ad_campaign_id"
         case adId = "ad_id"
         case adSetId = "ad_set_id"
+        case alart
+        case aleid
         case fbclid
         case gbraid
         case gclid
         case igSid = "ig_sid"
         case liFatId = "li_fat_id"
         case msclkid
+        case newsbreakCid = "newsbreak_cid"
         case rdtCid = "rdt_cid"
         case sccid
+        case tblci
         case ttclid
         case twclid
         case utmCampaign = "utm_campaign"

@@ -6,4 +6,7 @@ public enum CreateAdPixelsRequestPlatform: String, Codable, Hashable, CaseIterab
     case tiktok
     case google
     case thrad
+    case applovin
+    case taboola
+    case newsbreak
 }

@@ -30403,6 +30403,91 @@ try await main()
 </dl>
 </details>
 
+<details><summary><code>client.partnerReferralRequests.<a href="/Sources/Resources/PartnerReferralRequests/PartnerReferralRequestsClient.swift">update</a>(id: String, request: Requests.UpdatePartnerReferralRequestsRequest, requestOptions: RequestOptions?) -> PartnerReferralRequest</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates the name of one of your referral links. Only the partner who owns the link can update it. The partner must be enrolled and not suspended. Other request types return a `400`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.partnerReferralRequests.update(
+        id: "id",
+        request: .init()
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Partner referral request ID, prefixed `prfr_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.UpdatePartnerReferralRequestsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.partnerReferralRequests.<a href="/Sources/Resources/PartnerReferralRequests/PartnerReferralRequestsClient.swift">accept</a>(id: String, requestOptions: RequestOptions?) -> PartnerReferralRequest</code></summary>
 <dl>
 <dd>

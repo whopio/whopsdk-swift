@@ -6,7 +6,7 @@ public enum CreatePartnerReferralRequestsRequestBody: Codable, Hashable, Sendabl
     case createPartnerReferralRequestsRequestBodyTargetUserId(CreatePartnerReferralRequestsRequestBodyTargetUserId)
     case createPartnerReferralRequestsRequestBodyTargetUsername(CreatePartnerReferralRequestsRequestBodyTargetUsername)
     case createPartnerReferralRequestsRequestBodyTargetEmail(CreatePartnerReferralRequestsRequestBodyTargetEmail)
-    /// Create your own referral link with an optional custom code and redemption limit. Without configuration, returns your oldest saved link for the selected team membership, or your personal context when `authorized_user_id` is omitted, creating a random code when none exists.
+    /// Create your own referral link with an optional name, custom code and redemption limit. Send none of them to get your oldest saved link instead. That is the link for the selected team membership, or your personal link when `authorized_user_id` is omitted. When no saved link exists, a link with a random code is created.
     case createPartnerReferralRequestsRequestBodyCode(CreatePartnerReferralRequestsRequestBodyCode)
 
     public init(from decoder: Decoder) throws {

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Create your own referral link with an optional custom code and redemption limit. Without configuration, returns your oldest saved link for the selected team membership, or your personal context when `authorized_user_id` is omitted, creating a random code when none exists.
+/// Create your own referral link with an optional name, custom code and redemption limit. Send none of them to get your oldest saved link instead. That is the link for the selected team membership, or your personal link when `authorized_user_id` is omitted. When no saved link exists, a link with a random code is created.
 public struct CreatePartnerReferralRequestsRequestBodyCode: Codable, Hashable, Sendable {
     /// The partner's team membership on the business this link is made for, prefixed `ausr_`. Omit for a personal link.
     public let authorizedUserId: String?
@@ -10,7 +10,9 @@ public struct CreatePartnerReferralRequestsRequestBodyCode: Codable, Hashable, S
     public let maxRedemptions: Nullable<Int>?
     /// The partner's member record on the business this link is made for, prefixed `mber_`, when their role there is held on their member record. Send this or `authorized_user_id`, not both.
     public let memberId: String?
-    /// Optional. Your own partner ID, prefixed `user_`; you cannot create a link for another partner.
+    /// Name of the referral link, up to 255 characters. Spaces at the start and end are removed. A name creates a new link instead of returning a saved one.
+    public let name: Nullable<String>?
+    /// Optional. Your own partner ID, prefixed `user_`. You cannot create a link for another partner.
     public let partnerId: String?
     /// Create or retrieve a reusable referral link without requesting attribution for an existing business.
     public let requestType: CreatePartnerReferralRequestsRequestBodyCodeRequestType
@@ -22,6 +24,7 @@ public struct CreatePartnerReferralRequestsRequestBodyCode: Codable, Hashable, S
         code: String? = nil,
         maxRedemptions: Nullable<Int>? = nil,
         memberId: String? = nil,
+        name: Nullable<String>? = nil,
         partnerId: String? = nil,
         requestType: CreatePartnerReferralRequestsRequestBodyCodeRequestType,
         additionalProperties: [String: JSONValue] = .init()
@@ -30,6 +33,7 @@ public struct CreatePartnerReferralRequestsRequestBodyCode: Codable, Hashable, S
         self.code = code
         self.maxRedemptions = maxRedemptions
         self.memberId = memberId
+        self.name = name
         self.partnerId = partnerId
         self.requestType = requestType
         self.additionalProperties = additionalProperties
@@ -41,6 +45,7 @@ public struct CreatePartnerReferralRequestsRequestBodyCode: Codable, Hashable, S
         self.code = try container.decodeIfPresent(String.self, forKey: .code)
         self.maxRedemptions = try container.decodeNullableIfPresent(Int.self, forKey: .maxRedemptions)
         self.memberId = try container.decodeIfPresent(String.self, forKey: .memberId)
+        self.name = try container.decodeNullableIfPresent(String.self, forKey: .name)
         self.partnerId = try container.decodeIfPresent(String.self, forKey: .partnerId)
         self.requestType = try container.decode(CreatePartnerReferralRequestsRequestBodyCodeRequestType.self, forKey: .requestType)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -53,6 +58,7 @@ public struct CreatePartnerReferralRequestsRequestBodyCode: Codable, Hashable, S
         try container.encodeIfPresent(self.code, forKey: .code)
         try container.encodeNullableIfPresent(self.maxRedemptions, forKey: .maxRedemptions)
         try container.encodeIfPresent(self.memberId, forKey: .memberId)
+        try container.encodeNullableIfPresent(self.name, forKey: .name)
         try container.encodeIfPresent(self.partnerId, forKey: .partnerId)
         try container.encode(self.requestType, forKey: .requestType)
     }
@@ -63,6 +69,7 @@ public struct CreatePartnerReferralRequestsRequestBodyCode: Codable, Hashable, S
         case code
         case maxRedemptions = "max_redemptions"
         case memberId = "member_id"
+        case name
         case partnerId = "partner_id"
         case requestType = "request_type"
     }
