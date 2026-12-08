@@ -122,6 +122,9 @@ import WhopSDK
                           "product_id": "prod_xxxxxxxxxxxxxx",
                           "product_title": "Credit card surcharge",
                           "quantity": 1,
+                          "refunded_quantity": 0,
+                          "shippable_quantity": 1,
+                          "shipped_quantity": 0,
                           "sku": null,
                           "subtotal": {
                             "amount": "-1234.56",
@@ -333,6 +336,9 @@ import WhopSDK
                             productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                             productTitle: Nullable<String>.value("Credit card surcharge"),
                             quantity: 1,
+                            refundedQuantity: 0,
+                            shippableQuantity: 1,
+                            shippedQuantity: 0,
                             sku: .null,
                             subtotal: Nullable<Money>.value(Money(
                                 amount: "-1234.56",
@@ -598,6 +604,9 @@ import WhopSDK
                           "product_id": "product_id",
                           "product_title": "product_title",
                           "quantity": 1.1,
+                          "refunded_quantity": 1.1,
+                          "shippable_quantity": 1.1,
+                          "shipped_quantity": 1.1,
                           "sku": "sku",
                           "subtotal": {
                             "amount": "amount",
@@ -620,6 +629,9 @@ import WhopSDK
                           "product_id": "product_id",
                           "product_title": "product_title",
                           "quantity": 1.1,
+                          "refunded_quantity": 1.1,
+                          "shippable_quantity": 1.1,
+                          "shipped_quantity": 1.1,
                           "sku": "sku",
                           "subtotal": {
                             "amount": "amount",
@@ -866,6 +878,9 @@ import WhopSDK
                           "product_id": "product_id",
                           "product_title": "product_title",
                           "quantity": 1.1,
+                          "refunded_quantity": 1.1,
+                          "shippable_quantity": 1.1,
+                          "shipped_quantity": 1.1,
                           "sku": "sku",
                           "subtotal": {
                             "amount": "amount",
@@ -888,6 +903,9 @@ import WhopSDK
                           "product_id": "product_id",
                           "product_title": "product_title",
                           "quantity": 1.1,
+                          "refunded_quantity": 1.1,
+                          "shippable_quantity": 1.1,
+                          "shipped_quantity": 1.1,
                           "sku": "sku",
                           "subtotal": {
                             "amount": "amount",
@@ -1156,6 +1174,9 @@ import WhopSDK
                             productId: Nullable<String>.value("product_id"),
                             productTitle: Nullable<String>.value("product_title"),
                             quantity: 1.1,
+                            refundedQuantity: 1.1,
+                            shippableQuantity: 1.1,
+                            shippedQuantity: 1.1,
                             sku: Nullable<String>.value("sku"),
                             subtotal: Nullable<Money>.value(Money(
                                 amount: "amount",
@@ -1178,6 +1199,9 @@ import WhopSDK
                             productId: Nullable<String>.value("product_id"),
                             productTitle: Nullable<String>.value("product_title"),
                             quantity: 1.1,
+                            refundedQuantity: 1.1,
+                            shippableQuantity: 1.1,
+                            shippedQuantity: 1.1,
                             sku: Nullable<String>.value("sku"),
                             subtotal: Nullable<Money>.value(Money(
                                 amount: "amount",
@@ -1428,6 +1452,9 @@ import WhopSDK
                             productId: Nullable<String>.value("product_id"),
                             productTitle: Nullable<String>.value("product_title"),
                             quantity: 1.1,
+                            refundedQuantity: 1.1,
+                            shippableQuantity: 1.1,
+                            shippedQuantity: 1.1,
                             sku: Nullable<String>.value("sku"),
                             subtotal: Nullable<Money>.value(Money(
                                 amount: "amount",
@@ -1450,6 +1477,9 @@ import WhopSDK
                             productId: Nullable<String>.value("product_id"),
                             productTitle: Nullable<String>.value("product_title"),
                             quantity: 1.1,
+                            refundedQuantity: 1.1,
+                            shippableQuantity: 1.1,
+                            shippedQuantity: 1.1,
                             sku: Nullable<String>.value("sku"),
                             subtotal: Nullable<Money>.value(Money(
                                 amount: "amount",
@@ -1770,6 +1800,9 @@ import WhopSDK
                       "product_id": "prod_xxxxxxxxxxxxxx",
                       "product_title": "Credit card surcharge",
                       "quantity": 1,
+                      "refunded_quantity": 0,
+                      "shippable_quantity": 1,
+                      "shipped_quantity": 0,
                       "sku": "sku",
                       "subtotal": {
                         "amount": "-1234.56",
@@ -1971,6 +2004,9 @@ import WhopSDK
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                     productTitle: Nullable<String>.value("Credit card surcharge"),
                     quantity: 1,
+                    refundedQuantity: 0,
+                    shippableQuantity: 1,
+                    shippedQuantity: 0,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
                         amount: "-1234.56",
@@ -2229,6 +2265,9 @@ import WhopSDK
                       "product_id": "product_id",
                       "product_title": "product_title",
                       "quantity": 1.1,
+                      "refunded_quantity": 1.1,
+                      "shippable_quantity": 1.1,
+                      "shipped_quantity": 1.1,
                       "sku": "sku",
                       "subtotal": {
                         "amount": "amount",
@@ -2251,6 +2290,9 @@ import WhopSDK
                       "product_id": "product_id",
                       "product_title": "product_title",
                       "quantity": 1.1,
+                      "refunded_quantity": 1.1,
+                      "shippable_quantity": 1.1,
+                      "shipped_quantity": 1.1,
                       "sku": "sku",
                       "subtotal": {
                         "amount": "amount",
@@ -2509,6 +2551,9 @@ import WhopSDK
                     productId: Nullable<String>.value("product_id"),
                     productTitle: Nullable<String>.value("product_title"),
                     quantity: 1.1,
+                    refundedQuantity: 1.1,
+                    shippableQuantity: 1.1,
+                    shippedQuantity: 1.1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
                         amount: "amount",
@@ -2531,6 +2576,9 @@ import WhopSDK
                     productId: Nullable<String>.value("product_id"),
                     productTitle: Nullable<String>.value("product_title"),
                     quantity: 1.1,
+                    refundedQuantity: 1.1,
+                    shippableQuantity: 1.1,
+                    shippedQuantity: 1.1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
                         amount: "amount",
@@ -2736,6 +2784,9 @@ import WhopSDK
                       "product_id": "prod_xxxxxxxxxxxxxx",
                       "product_title": "Credit card surcharge",
                       "quantity": 1,
+                      "refunded_quantity": 0,
+                      "shippable_quantity": 1,
+                      "shipped_quantity": 0,
                       "sku": "sku",
                       "subtotal": {
                         "amount": "-1234.56",
@@ -2937,6 +2988,9 @@ import WhopSDK
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                     productTitle: Nullable<String>.value("Credit card surcharge"),
                     quantity: 1,
+                    refundedQuantity: 0,
+                    shippableQuantity: 1,
+                    shippedQuantity: 0,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
                         amount: "-1234.56",
@@ -3196,6 +3250,9 @@ import WhopSDK
                       "product_id": "product_id",
                       "product_title": "product_title",
                       "quantity": 1.1,
+                      "refunded_quantity": 1.1,
+                      "shippable_quantity": 1.1,
+                      "shipped_quantity": 1.1,
                       "sku": "sku",
                       "subtotal": {
                         "amount": "amount",
@@ -3218,6 +3275,9 @@ import WhopSDK
                       "product_id": "product_id",
                       "product_title": "product_title",
                       "quantity": 1.1,
+                      "refunded_quantity": 1.1,
+                      "shippable_quantity": 1.1,
+                      "shipped_quantity": 1.1,
                       "sku": "sku",
                       "subtotal": {
                         "amount": "amount",
@@ -3476,6 +3536,9 @@ import WhopSDK
                     productId: Nullable<String>.value("product_id"),
                     productTitle: Nullable<String>.value("product_title"),
                     quantity: 1.1,
+                    refundedQuantity: 1.1,
+                    shippableQuantity: 1.1,
+                    shippedQuantity: 1.1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
                         amount: "amount",
@@ -3498,6 +3561,9 @@ import WhopSDK
                     productId: Nullable<String>.value("product_id"),
                     productTitle: Nullable<String>.value("product_title"),
                     quantity: 1.1,
+                    refundedQuantity: 1.1,
+                    shippableQuantity: 1.1,
+                    shippedQuantity: 1.1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
                         amount: "amount",
@@ -3704,6 +3770,9 @@ import WhopSDK
                       "product_id": "prod_xxxxxxxxxxxxxx",
                       "product_title": "Credit card surcharge",
                       "quantity": 1,
+                      "refunded_quantity": 0,
+                      "shippable_quantity": 1,
+                      "shipped_quantity": 0,
                       "sku": "sku",
                       "subtotal": {
                         "amount": "-1234.56",
@@ -3905,6 +3974,9 @@ import WhopSDK
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                     productTitle: Nullable<String>.value("Credit card surcharge"),
                     quantity: 1,
+                    refundedQuantity: 0,
+                    shippableQuantity: 1,
+                    shippedQuantity: 0,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
                         amount: "-1234.56",
@@ -4163,6 +4235,9 @@ import WhopSDK
                       "product_id": "product_id",
                       "product_title": "product_title",
                       "quantity": 1.1,
+                      "refunded_quantity": 1.1,
+                      "shippable_quantity": 1.1,
+                      "shipped_quantity": 1.1,
                       "sku": "sku",
                       "subtotal": {
                         "amount": "amount",
@@ -4185,6 +4260,9 @@ import WhopSDK
                       "product_id": "product_id",
                       "product_title": "product_title",
                       "quantity": 1.1,
+                      "refunded_quantity": 1.1,
+                      "shippable_quantity": 1.1,
+                      "shipped_quantity": 1.1,
                       "sku": "sku",
                       "subtotal": {
                         "amount": "amount",
@@ -4443,6 +4521,9 @@ import WhopSDK
                     productId: Nullable<String>.value("product_id"),
                     productTitle: Nullable<String>.value("product_title"),
                     quantity: 1.1,
+                    refundedQuantity: 1.1,
+                    shippableQuantity: 1.1,
+                    shippedQuantity: 1.1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
                         amount: "amount",
@@ -4465,6 +4546,9 @@ import WhopSDK
                     productId: Nullable<String>.value("product_id"),
                     productTitle: Nullable<String>.value("product_title"),
                     quantity: 1.1,
+                    refundedQuantity: 1.1,
+                    shippableQuantity: 1.1,
+                    shippedQuantity: 1.1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
                         amount: "amount",
@@ -4670,6 +4754,9 @@ import WhopSDK
                       "product_id": "prod_xxxxxxxxxxxxxx",
                       "product_title": "Credit card surcharge",
                       "quantity": 1,
+                      "refunded_quantity": 0,
+                      "shippable_quantity": 1,
+                      "shipped_quantity": 0,
                       "sku": "sku",
                       "subtotal": {
                         "amount": "-1234.56",
@@ -4871,6 +4958,9 @@ import WhopSDK
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                     productTitle: Nullable<String>.value("Credit card surcharge"),
                     quantity: 1,
+                    refundedQuantity: 0,
+                    shippableQuantity: 1,
+                    shippedQuantity: 0,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
                         amount: "-1234.56",
@@ -5129,6 +5219,9 @@ import WhopSDK
                       "product_id": "product_id",
                       "product_title": "product_title",
                       "quantity": 1.1,
+                      "refunded_quantity": 1.1,
+                      "shippable_quantity": 1.1,
+                      "shipped_quantity": 1.1,
                       "sku": "sku",
                       "subtotal": {
                         "amount": "amount",
@@ -5151,6 +5244,9 @@ import WhopSDK
                       "product_id": "product_id",
                       "product_title": "product_title",
                       "quantity": 1.1,
+                      "refunded_quantity": 1.1,
+                      "shippable_quantity": 1.1,
+                      "shipped_quantity": 1.1,
                       "sku": "sku",
                       "subtotal": {
                         "amount": "amount",
@@ -5409,6 +5505,9 @@ import WhopSDK
                     productId: Nullable<String>.value("product_id"),
                     productTitle: Nullable<String>.value("product_title"),
                     quantity: 1.1,
+                    refundedQuantity: 1.1,
+                    shippableQuantity: 1.1,
+                    shippedQuantity: 1.1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
                         amount: "amount",
@@ -5431,6 +5530,9 @@ import WhopSDK
                     productId: Nullable<String>.value("product_id"),
                     productTitle: Nullable<String>.value("product_title"),
                     quantity: 1.1,
+                    refundedQuantity: 1.1,
+                    shippableQuantity: 1.1,
+                    shippedQuantity: 1.1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
                         amount: "amount",
@@ -5636,6 +5738,9 @@ import WhopSDK
                       "product_id": "prod_xxxxxxxxxxxxxx",
                       "product_title": "Credit card surcharge",
                       "quantity": 1,
+                      "refunded_quantity": 0,
+                      "shippable_quantity": 1,
+                      "shipped_quantity": 0,
                       "sku": "sku",
                       "subtotal": {
                         "amount": "-1234.56",
@@ -5837,6 +5942,9 @@ import WhopSDK
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                     productTitle: Nullable<String>.value("Credit card surcharge"),
                     quantity: 1,
+                    refundedQuantity: 0,
+                    shippableQuantity: 1,
+                    shippedQuantity: 0,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
                         amount: "-1234.56",
@@ -6100,6 +6208,9 @@ import WhopSDK
                       "product_id": "product_id",
                       "product_title": "product_title",
                       "quantity": 1.1,
+                      "refunded_quantity": 1.1,
+                      "shippable_quantity": 1.1,
+                      "shipped_quantity": 1.1,
                       "sku": "sku",
                       "subtotal": {
                         "amount": "amount",
@@ -6122,6 +6233,9 @@ import WhopSDK
                       "product_id": "product_id",
                       "product_title": "product_title",
                       "quantity": 1.1,
+                      "refunded_quantity": 1.1,
+                      "shippable_quantity": 1.1,
+                      "shipped_quantity": 1.1,
                       "sku": "sku",
                       "subtotal": {
                         "amount": "amount",
@@ -6380,6 +6494,9 @@ import WhopSDK
                     productId: Nullable<String>.value("product_id"),
                     productTitle: Nullable<String>.value("product_title"),
                     quantity: 1.1,
+                    refundedQuantity: 1.1,
+                    shippableQuantity: 1.1,
+                    shippedQuantity: 1.1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
                         amount: "amount",
@@ -6402,6 +6519,9 @@ import WhopSDK
                     productId: Nullable<String>.value("product_id"),
                     productTitle: Nullable<String>.value("product_title"),
                     quantity: 1.1,
+                    refundedQuantity: 1.1,
+                    shippableQuantity: 1.1,
+                    shippedQuantity: 1.1,
                     sku: Nullable<String>.value("sku"),
                     subtotal: Nullable<Money>.value(Money(
                         amount: "amount",
