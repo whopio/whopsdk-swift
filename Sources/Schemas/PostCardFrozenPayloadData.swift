@@ -28,7 +28,7 @@ public struct PostCardFrozenPayloadData: Codable, Hashable, Sendable {
     public let secrets: Nullable<PostCardFrozenPayloadDataSecrets>?
     /// Total spend in the last 30 days, in cents.
     public let spentLastMonth: Nullable<Int>
-    /// The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.
+    /// The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
     public let status: Nullable<PostCardFrozenPayloadDataStatus>
     /// The card type.
     public let type: Nullable<PostCardFrozenPayloadDataType>
