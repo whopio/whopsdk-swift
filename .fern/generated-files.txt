@@ -1176,7 +1176,6 @@ Sources/Schemas/CreateResolutionCenterCasesRequestAttachmentsItem.swift
 Sources/Schemas/CreateResolutionCenterCasesRequestReason.swift
 Sources/Schemas/CreateSetupIntentsRequestPurpose.swift
 Sources/Schemas/CreateSetupIntentsRequestThreeDsLevel.swift
-Sources/Schemas/CreateShipmentsRequestLineItemsItem.swift
 Sources/Schemas/CreateShopifyExternalAccount.swift
 Sources/Schemas/CreateSocialAccountsRequestBody.swift
 Sources/Schemas/CreateSuspensionAppealsRequestSuspensionAppealSubmission.swift
@@ -3670,7 +3669,6 @@ Sources/Schemas/ShipmentCheckpoint.swift
 Sources/Schemas/ShipmentCheckpointStatus.swift
 Sources/Schemas/ShipmentLegacy.swift
 Sources/Schemas/ShipmentLegacyPayment.swift
-Sources/Schemas/ShipmentLineItem.swift
 Sources/Schemas/ShipmentListItem.swift
 Sources/Schemas/ShipmentListItemPayment.swift
 Sources/Schemas/ShipmentLookup.swift
@@ -4118,7 +4116,6 @@ Sources/Schemas/UpdateProductsRequestWeightUnit.swift
 Sources/Schemas/UpdateRecommendedActionsRequestWorkflow.swift
 Sources/Schemas/UpdateRecommendedActionsRequestWorkflowStepsItem.swift
 Sources/Schemas/UpdateRecommendedActionsRequestWorkflowStepsItemStatus.swift
-Sources/Schemas/UpdateShipmentsRequestLineItemsItem.swift
 Sources/Schemas/UpdateTeamMembersRequestRole.swift
 Sources/Schemas/UpdateUsersRequestBanner.swift
 Sources/Schemas/UpdateUsersRequestProfilePicture.swift

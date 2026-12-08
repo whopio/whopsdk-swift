@@ -10,10 +10,8 @@ public struct Shipment: Codable, Hashable, Sendable {
     public let createdAt: String
     /// Shipment ID, prefixed `ship_`.
     public let id: String
-    public let lineItems: [ShipmentLineItem]
-    /// The membership of the order this parcel ships, prefixed `mem_`. `null` when the payment has no membership.
-    public let membershipId: Nullable<String>
-    public let paymentIds: [String]
+    /// The payment this shipment fulfills, prefixed `pay_`.
+    public let paymentId: String
     /// The product bought with the payment this shipment fulfills. `null` when the payment has no product.
     public let product: Nullable<ShipmentProduct>
     /// The current delivery status of this shipment.
@@ -33,9 +31,7 @@ public struct Shipment: Codable, Hashable, Sendable {
         checkpoints: [ShipmentCheckpoint],
         createdAt: String,
         id: String,
-        lineItems: [ShipmentLineItem],
-        membershipId: Nullable<String>,
-        paymentIds: [String],
+        paymentId: String,
         product: Nullable<ShipmentProduct>,
         status: ShipmentStatus,
         trackingNumber: String,
@@ -48,9 +44,7 @@ public struct Shipment: Codable, Hashable, Sendable {
         self.checkpoints = checkpoints
         self.createdAt = createdAt
         self.id = id
-        self.lineItems = lineItems
-        self.membershipId = membershipId
-        self.paymentIds = paymentIds
+        self.paymentId = paymentId
         self.product = product
         self.status = status
         self.trackingNumber = trackingNumber
@@ -66,9 +60,7 @@ public struct Shipment: Codable, Hashable, Sendable {
         self.checkpoints = try container.decode([ShipmentCheckpoint].self, forKey: .checkpoints)
         self.createdAt = try container.decode(String.self, forKey: .createdAt)
         self.id = try container.decode(String.self, forKey: .id)
-        self.lineItems = try container.decode([ShipmentLineItem].self, forKey: .lineItems)
-        self.membershipId = try container.decode(Nullable<String>.self, forKey: .membershipId)
-        self.paymentIds = try container.decode([String].self, forKey: .paymentIds)
+        self.paymentId = try container.decode(String.self, forKey: .paymentId)
         self.product = try container.decode(Nullable<ShipmentProduct>.self, forKey: .product)
         self.status = try container.decode(ShipmentStatus.self, forKey: .status)
         self.trackingNumber = try container.decode(String.self, forKey: .trackingNumber)
@@ -85,9 +77,7 @@ public struct Shipment: Codable, Hashable, Sendable {
         try container.encode(self.checkpoints, forKey: .checkpoints)
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.id, forKey: .id)
-        try container.encode(self.lineItems, forKey: .lineItems)
-        try container.encode(self.membershipId, forKey: .membershipId)
-        try container.encode(self.paymentIds, forKey: .paymentIds)
+        try container.encode(self.paymentId, forKey: .paymentId)
         try container.encode(self.product, forKey: .product)
         try container.encode(self.status, forKey: .status)
         try container.encode(self.trackingNumber, forKey: .trackingNumber)
@@ -102,9 +92,7 @@ public struct Shipment: Codable, Hashable, Sendable {
         case checkpoints
         case createdAt = "created_at"
         case id
-        case lineItems = "line_items"
-        case membershipId = "membership_id"
-        case paymentIds = "payment_ids"
+        case paymentId = "payment_id"
         case product
         case status
         case trackingNumber = "tracking_number"

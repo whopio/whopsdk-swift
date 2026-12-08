@@ -23,7 +23,6 @@ public final class ShipmentsClient: Sendable {
     ///         paymentId: [
     ///             "pay_xxxxxxxxxxxxxx"
     ///         ],
-    ///         membershipId: "mem_xxxxxxxxxxxxxx",
     ///         userId: "me"
     ///     )
     /// }
@@ -34,7 +33,6 @@ public final class ShipmentsClient: Sendable {
     /// - Parameter accountId: The account to list shipments for. Defaults to the acting account. With `user_id`, only the user's shipments from this account.
     /// - Parameter status: Filter to shipments with this delivery status.
     /// - Parameter paymentId: Only shipments fulfilling these payments, each prefixed `pay_`. Repeat the parameter to pass several, up to 100 per request — one paginated list covers all of them.
-    /// - Parameter membershipId: Only shipments for this membership's order, prefixed `mem_`.
     /// - Parameter userId: `me` lists the shipments of the payments the authenticated user made, across all accounts, and needs a user credential. A user ID, prefixed `user_`, narrows the account's shipments to that buyer's payments.
     /// - Parameter createdBefore: Return shipments created before this ISO 8601 timestamp.
     /// - Parameter createdAfter: Return shipments created after this ISO 8601 timestamp.
@@ -45,7 +43,7 @@ public final class ShipmentsClient: Sendable {
     /// - Parameter last: Number of results to return from the end of the range.
     /// - Parameter before: Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func list(accountId: String? = nil, status: ListShipmentsRequestStatus? = nil, paymentId: [String]? = nil, membershipId: String? = nil, userId: String? = nil, createdBefore: String? = nil, createdAfter: String? = nil, order: ListShipmentsRequestOrder? = nil, direction: ListShipmentsRequestDirection? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListShipmentsResponse {
+    public func list(accountId: String? = nil, status: ListShipmentsRequestStatus? = nil, paymentId: [String]? = nil, userId: String? = nil, createdBefore: String? = nil, createdAfter: String? = nil, order: ListShipmentsRequestOrder? = nil, direction: ListShipmentsRequestDirection? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListShipmentsResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/shipments",
@@ -53,7 +51,6 @@ public final class ShipmentsClient: Sendable {
                 "account_id": accountId.map { .string($0) }, 
                 "status": status.map { .string($0.rawValue) }, 
                 "payment_id": paymentId.map { .stringArray($0) }, 
-                "membership_id": membershipId.map { .string($0) }, 
                 "user_id": userId.map { .string($0) }, 
                 "created_before": createdBefore.map { .string($0) }, 
                 "created_after": createdAfter.map { .string($0) }, 
@@ -69,7 +66,7 @@ public final class ShipmentsClient: Sendable {
         )
     }
 
-    /// Ships one box with a carrier tracking number and starts tracking it. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in `payment_ids`. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without `quantity` adds the units left to ship. A request with `quantity` leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose `id` is `null` can't be shipped.
+    /// Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
     ///
     /// ```swift
     /// import Foundation
@@ -82,11 +79,7 @@ public final class ShipmentsClient: Sendable {
     ///     )
     ///
     ///     _ = try await client.shipments.create(request: .init(
-    ///         lineItems: [
-    ///             CreateShipmentsRequestLineItemsItem(
-    ///                 lineItemId: "li_xxxxxxxxxxxxxx"
-    ///             )
-    ///         ],
+    ///         paymentId: "pay_xxxxxxxxxxxxxx",
     ///         trackingNumber: "1Z999AA10123456784"
     ///     ))
     /// }
@@ -166,7 +159,7 @@ public final class ShipmentsClient: Sendable {
         )
     }
 
-    /// Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass `line_items` to replace what the box carries.
+    /// Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
     ///
     /// ```swift
     /// import Foundation
@@ -180,7 +173,7 @@ public final class ShipmentsClient: Sendable {
     ///
     ///     _ = try await client.shipments.update(
     ///         id: "id",
-    ///         request: .init()
+    ///         request: .init(trackingNumber: "9400111899223456789012")
     ///     )
     /// }
     ///

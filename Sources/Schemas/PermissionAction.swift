@@ -180,6 +180,7 @@ public enum PermissionAction: String, Codable, Hashable, CaseIterable, Sendable 
     case partnerCommissionAdvanceAccept = "partner:commission_advance:accept"
     case partnerCommissionAdvanceUpdate = "partner:commission_advance:update"
     case partnerCreate = "partner:create"
+    case partnerDealParticipantsUpdate = "partner:deal_participants:update"
     case partnerEmailRead = "partner:email:read"
     case partnerFeesUpdate = "partner:fees:update"
     case partnerHandoff = "partner:handoff"

@@ -19,7 +19,7 @@ public struct CreateQuoteSwapsResponse: Codable, Hashable, Sendable {
     public let fromToken: [String: JSONValue]
     /// Metadata from the request.
     public let metadata: [String: JSONValue]
-    /// Mid-market exchange rate for a fiat pair, before the FX charge, as a decimal string. `rate` is after the FX charge. `null` for a crypto pair.
+    /// Mid-market exchange rate for a fiat pair, as a decimal string: the midpoint of the latest market bid and ask, or Whop's reference rate when no recent market quote is available. `rate` is the rate the swap fills at, after the FX charge. `null` for a crypto pair.
     public let midMarketRate: Nullable<String>
     public let object: CreateQuoteSwapsResponseObject
     /// Quoted exchange rate.

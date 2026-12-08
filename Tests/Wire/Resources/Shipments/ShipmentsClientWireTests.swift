@@ -23,21 +23,7 @@ import WhopSDK
                       ],
                       "created_at": "2026-01-01T12:00:00.000Z",
                       "id": "ship_xxxxxxxxxxxxxx",
-                      "line_items": [
-                        {
-                          "id": "id",
-                          "label": null,
-                          "product_id": null,
-                          "product_title": null,
-                          "quantity": 1.1,
-                          "variant_id": null,
-                          "variant_title": null
-                        }
-                      ],
-                      "membership_id": "mem_xxxxxxxxxxxxxx",
-                      "payment_ids": [
-                        "pay_xxxxxxxxxxxxxx"
-                      ],
+                      "payment_id": "pay_xxxxxxxxxxxxxx",
                       "product": {
                         "id": "prod_xxxxxxxxxxxxxx",
                         "image_url": null,
@@ -79,21 +65,7 @@ import WhopSDK
                     ],
                     createdAt: "2026-01-01T12:00:00.000Z",
                     id: "ship_xxxxxxxxxxxxxx",
-                    lineItems: [
-                        ShipmentLineItem(
-                            id: "id",
-                            label: .null,
-                            productId: .null,
-                            productTitle: .null,
-                            quantity: 1.1,
-                            variantId: .null,
-                            variantTitle: .null
-                        )
-                    ],
-                    membershipId: Nullable<String>.value("mem_xxxxxxxxxxxxxx"),
-                    paymentIds: [
-                        "pay_xxxxxxxxxxxxxx"
-                    ],
+                    paymentId: "pay_xxxxxxxxxxxxxx",
                     product: Nullable<ShipmentProduct>.value(ShipmentProduct(
                         id: "prod_xxxxxxxxxxxxxx",
                         imageUrl: .null,
@@ -116,7 +88,6 @@ import WhopSDK
             paymentId: [
                 "pay_xxxxxxxxxxxxxx"
             ],
-            membershipId: "mem_xxxxxxxxxxxxxx",
             userId: "me",
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
@@ -149,31 +120,7 @@ import WhopSDK
                       ],
                       "created_at": "created_at",
                       "id": "id",
-                      "line_items": [
-                        {
-                          "id": "id",
-                          "label": "label",
-                          "product_id": "product_id",
-                          "product_title": "product_title",
-                          "quantity": 1.1,
-                          "variant_id": "variant_id",
-                          "variant_title": "variant_title"
-                        },
-                        {
-                          "id": "id",
-                          "label": "label",
-                          "product_id": "product_id",
-                          "product_title": "product_title",
-                          "quantity": 1.1,
-                          "variant_id": "variant_id",
-                          "variant_title": "variant_title"
-                        }
-                      ],
-                      "membership_id": "membership_id",
-                      "payment_ids": [
-                        "payment_ids",
-                        "payment_ids"
-                      ],
+                      "payment_id": "payment_id",
                       "product": {
                         "id": "id",
                         "image_url": "image_url",
@@ -203,31 +150,7 @@ import WhopSDK
                       ],
                       "created_at": "created_at",
                       "id": "id",
-                      "line_items": [
-                        {
-                          "id": "id",
-                          "label": "label",
-                          "product_id": "product_id",
-                          "product_title": "product_title",
-                          "quantity": 1.1,
-                          "variant_id": "variant_id",
-                          "variant_title": "variant_title"
-                        },
-                        {
-                          "id": "id",
-                          "label": "label",
-                          "product_id": "product_id",
-                          "product_title": "product_title",
-                          "quantity": 1.1,
-                          "variant_id": "variant_id",
-                          "variant_title": "variant_title"
-                        }
-                      ],
-                      "membership_id": "membership_id",
-                      "payment_ids": [
-                        "payment_ids",
-                        "payment_ids"
-                      ],
+                      "payment_id": "payment_id",
                       "product": {
                         "id": "id",
                         "image_url": "image_url",
@@ -275,31 +198,7 @@ import WhopSDK
                     ],
                     createdAt: "created_at",
                     id: "id",
-                    lineItems: [
-                        ShipmentLineItem(
-                            id: "id",
-                            label: Nullable<String>.value("label"),
-                            productId: Nullable<String>.value("product_id"),
-                            productTitle: Nullable<String>.value("product_title"),
-                            quantity: 1.1,
-                            variantId: Nullable<String>.value("variant_id"),
-                            variantTitle: Nullable<String>.value("variant_title")
-                        ),
-                        ShipmentLineItem(
-                            id: "id",
-                            label: Nullable<String>.value("label"),
-                            productId: Nullable<String>.value("product_id"),
-                            productTitle: Nullable<String>.value("product_title"),
-                            quantity: 1.1,
-                            variantId: Nullable<String>.value("variant_id"),
-                            variantTitle: Nullable<String>.value("variant_title")
-                        )
-                    ],
-                    membershipId: Nullable<String>.value("membership_id"),
-                    paymentIds: [
-                        "payment_ids",
-                        "payment_ids"
-                    ],
+                    paymentId: "payment_id",
                     product: Nullable<ShipmentProduct>.value(ShipmentProduct(
                         id: "id",
                         imageUrl: Nullable<String>.value("image_url"),
@@ -329,31 +228,7 @@ import WhopSDK
                     ],
                     createdAt: "created_at",
                     id: "id",
-                    lineItems: [
-                        ShipmentLineItem(
-                            id: "id",
-                            label: Nullable<String>.value("label"),
-                            productId: Nullable<String>.value("product_id"),
-                            productTitle: Nullable<String>.value("product_title"),
-                            quantity: 1.1,
-                            variantId: Nullable<String>.value("variant_id"),
-                            variantTitle: Nullable<String>.value("variant_title")
-                        ),
-                        ShipmentLineItem(
-                            id: "id",
-                            label: Nullable<String>.value("label"),
-                            productId: Nullable<String>.value("product_id"),
-                            productTitle: Nullable<String>.value("product_title"),
-                            quantity: 1.1,
-                            variantId: Nullable<String>.value("variant_id"),
-                            variantTitle: Nullable<String>.value("variant_title")
-                        )
-                    ],
-                    membershipId: Nullable<String>.value("membership_id"),
-                    paymentIds: [
-                        "payment_ids",
-                        "payment_ids"
-                    ],
+                    paymentId: "payment_id",
                     product: Nullable<ShipmentProduct>.value(ShipmentProduct(
                         id: "id",
                         imageUrl: Nullable<String>.value("image_url"),
@@ -394,21 +269,7 @@ import WhopSDK
                   ],
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "id": "ship_xxxxxxxxxxxxxx",
-                  "line_items": [
-                    {
-                      "id": "id",
-                      "label": "label",
-                      "product_id": "product_id",
-                      "product_title": "product_title",
-                      "quantity": 1.1,
-                      "variant_id": "variant_id",
-                      "variant_title": "variant_title"
-                    }
-                  ],
-                  "membership_id": "mem_xxxxxxxxxxxxxx",
-                  "payment_ids": [
-                    "pay_xxxxxxxxxxxxxx"
-                  ],
+                  "payment_id": "pay_xxxxxxxxxxxxxx",
                   "product": {
                     "id": "prod_xxxxxxxxxxxxxx",
                     "image_url": "image_url",
@@ -440,21 +301,7 @@ import WhopSDK
             ],
             createdAt: "2026-01-01T12:00:00.000Z",
             id: "ship_xxxxxxxxxxxxxx",
-            lineItems: [
-                ShipmentLineItem(
-                    id: "id",
-                    label: Nullable<String>.value("label"),
-                    productId: Nullable<String>.value("product_id"),
-                    productTitle: Nullable<String>.value("product_title"),
-                    quantity: 1.1,
-                    variantId: Nullable<String>.value("variant_id"),
-                    variantTitle: Nullable<String>.value("variant_title")
-                )
-            ],
-            membershipId: Nullable<String>.value("mem_xxxxxxxxxxxxxx"),
-            paymentIds: [
-                "pay_xxxxxxxxxxxxxx"
-            ],
+            paymentId: "pay_xxxxxxxxxxxxxx",
             product: Nullable<ShipmentProduct>.value(ShipmentProduct(
                 id: "prod_xxxxxxxxxxxxxx",
                 imageUrl: Nullable<String>.value("image_url"),
@@ -467,11 +314,7 @@ import WhopSDK
         )
         let response = try await client.shipments.create(
             request: .init(
-                lineItems: [
-                    CreateShipmentsRequestLineItemsItem(
-                        lineItemId: "li_xxxxxxxxxxxxxx"
-                    )
-                ],
+                paymentId: "pay_xxxxxxxxxxxxxx",
                 trackingNumber: "1Z999AA10123456784"
             ),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
@@ -503,31 +346,7 @@ import WhopSDK
                   ],
                   "created_at": "created_at",
                   "id": "id",
-                  "line_items": [
-                    {
-                      "id": "id",
-                      "label": "label",
-                      "product_id": "product_id",
-                      "product_title": "product_title",
-                      "quantity": 1.1,
-                      "variant_id": "variant_id",
-                      "variant_title": "variant_title"
-                    },
-                    {
-                      "id": "id",
-                      "label": "label",
-                      "product_id": "product_id",
-                      "product_title": "product_title",
-                      "quantity": 1.1,
-                      "variant_id": "variant_id",
-                      "variant_title": "variant_title"
-                    }
-                  ],
-                  "membership_id": "membership_id",
-                  "payment_ids": [
-                    "payment_ids",
-                    "payment_ids"
-                  ],
+                  "payment_id": "payment_id",
                   "product": {
                     "id": "id",
                     "image_url": "image_url",
@@ -565,31 +384,7 @@ import WhopSDK
             ],
             createdAt: "created_at",
             id: "id",
-            lineItems: [
-                ShipmentLineItem(
-                    id: "id",
-                    label: Nullable<String>.value("label"),
-                    productId: Nullable<String>.value("product_id"),
-                    productTitle: Nullable<String>.value("product_title"),
-                    quantity: 1.1,
-                    variantId: Nullable<String>.value("variant_id"),
-                    variantTitle: Nullable<String>.value("variant_title")
-                ),
-                ShipmentLineItem(
-                    id: "id",
-                    label: Nullable<String>.value("label"),
-                    productId: Nullable<String>.value("product_id"),
-                    productTitle: Nullable<String>.value("product_title"),
-                    quantity: 1.1,
-                    variantId: Nullable<String>.value("variant_id"),
-                    variantTitle: Nullable<String>.value("variant_title")
-                )
-            ],
-            membershipId: Nullable<String>.value("membership_id"),
-            paymentIds: [
-                "payment_ids",
-                "payment_ids"
-            ],
+            paymentId: "payment_id",
             product: Nullable<ShipmentProduct>.value(ShipmentProduct(
                 id: "id",
                 imageUrl: Nullable<String>.value("image_url"),
@@ -602,14 +397,7 @@ import WhopSDK
         )
         let response = try await client.shipments.create(
             request: .init(
-                lineItems: [
-                    CreateShipmentsRequestLineItemsItem(
-                        lineItemId: "line_item_id"
-                    ),
-                    CreateShipmentsRequestLineItemsItem(
-                        lineItemId: "line_item_id"
-                    )
-                ],
+                paymentId: "payment_id",
                 trackingNumber: "tracking_number"
             ),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
@@ -637,21 +425,7 @@ import WhopSDK
                     ],
                     "created_at": "2026-01-01T12:00:00.000Z",
                     "id": "ship_xxxxxxxxxxxxxx",
-                    "line_items": [
-                      {
-                        "id": "id",
-                        "label": null,
-                        "product_id": null,
-                        "product_title": null,
-                        "quantity": 1.1,
-                        "variant_id": null,
-                        "variant_title": null
-                      }
-                    ],
-                    "membership_id": "mem_xxxxxxxxxxxxxx",
-                    "payment_ids": [
-                      "pay_xxxxxxxxxxxxxx"
-                    ],
+                    "payment_id": "pay_xxxxxxxxxxxxxx",
                     "product": {
                       "id": "prod_xxxxxxxxxxxxxx",
                       "image_url": "image_url",
@@ -686,21 +460,7 @@ import WhopSDK
                 ],
                 createdAt: "2026-01-01T12:00:00.000Z",
                 id: "ship_xxxxxxxxxxxxxx",
-                lineItems: [
-                    ShipmentLineItem(
-                        id: "id",
-                        label: .null,
-                        productId: .null,
-                        productTitle: .null,
-                        quantity: 1.1,
-                        variantId: .null,
-                        variantTitle: .null
-                    )
-                ],
-                membershipId: Nullable<String>.value("mem_xxxxxxxxxxxxxx"),
-                paymentIds: [
-                    "pay_xxxxxxxxxxxxxx"
-                ],
+                paymentId: "pay_xxxxxxxxxxxxxx",
                 product: Nullable<ShipmentProduct>.value(ShipmentProduct(
                     id: "prod_xxxxxxxxxxxxxx",
                     imageUrl: Nullable<String>.value("image_url"),
@@ -748,31 +508,7 @@ import WhopSDK
                     ],
                     "created_at": "created_at",
                     "id": "id",
-                    "line_items": [
-                      {
-                        "id": "id",
-                        "label": "label",
-                        "product_id": "product_id",
-                        "product_title": "product_title",
-                        "quantity": 1.1,
-                        "variant_id": "variant_id",
-                        "variant_title": "variant_title"
-                      },
-                      {
-                        "id": "id",
-                        "label": "label",
-                        "product_id": "product_id",
-                        "product_title": "product_title",
-                        "quantity": 1.1,
-                        "variant_id": "variant_id",
-                        "variant_title": "variant_title"
-                      }
-                    ],
-                    "membership_id": "membership_id",
-                    "payment_ids": [
-                      "payment_ids",
-                      "payment_ids"
-                    ],
+                    "payment_id": "payment_id",
                     "product": {
                       "id": "id",
                       "image_url": "image_url",
@@ -813,31 +549,7 @@ import WhopSDK
                 ],
                 createdAt: "created_at",
                 id: "id",
-                lineItems: [
-                    ShipmentLineItem(
-                        id: "id",
-                        label: Nullable<String>.value("label"),
-                        productId: Nullable<String>.value("product_id"),
-                        productTitle: Nullable<String>.value("product_title"),
-                        quantity: 1.1,
-                        variantId: Nullable<String>.value("variant_id"),
-                        variantTitle: Nullable<String>.value("variant_title")
-                    ),
-                    ShipmentLineItem(
-                        id: "id",
-                        label: Nullable<String>.value("label"),
-                        productId: Nullable<String>.value("product_id"),
-                        productTitle: Nullable<String>.value("product_title"),
-                        quantity: 1.1,
-                        variantId: Nullable<String>.value("variant_id"),
-                        variantTitle: Nullable<String>.value("variant_title")
-                    )
-                ],
-                membershipId: Nullable<String>.value("membership_id"),
-                paymentIds: [
-                    "payment_ids",
-                    "payment_ids"
-                ],
+                paymentId: "payment_id",
                 product: Nullable<ShipmentProduct>.value(ShipmentProduct(
                     id: "id",
                     imageUrl: Nullable<String>.value("image_url"),
@@ -877,21 +589,7 @@ import WhopSDK
                   ],
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "id": "ship_xxxxxxxxxxxxxx",
-                  "line_items": [
-                    {
-                      "id": "id",
-                      "label": "label",
-                      "product_id": "product_id",
-                      "product_title": "product_title",
-                      "quantity": 1.1,
-                      "variant_id": "variant_id",
-                      "variant_title": "variant_title"
-                    }
-                  ],
-                  "membership_id": "mem_xxxxxxxxxxxxxx",
-                  "payment_ids": [
-                    "pay_xxxxxxxxxxxxxx"
-                  ],
+                  "payment_id": "pay_xxxxxxxxxxxxxx",
                   "product": {
                     "id": "prod_xxxxxxxxxxxxxx",
                     "image_url": "image_url",
@@ -923,21 +621,7 @@ import WhopSDK
             ],
             createdAt: "2026-01-01T12:00:00.000Z",
             id: "ship_xxxxxxxxxxxxxx",
-            lineItems: [
-                ShipmentLineItem(
-                    id: "id",
-                    label: Nullable<String>.value("label"),
-                    productId: Nullable<String>.value("product_id"),
-                    productTitle: Nullable<String>.value("product_title"),
-                    quantity: 1.1,
-                    variantId: Nullable<String>.value("variant_id"),
-                    variantTitle: Nullable<String>.value("variant_title")
-                )
-            ],
-            membershipId: Nullable<String>.value("mem_xxxxxxxxxxxxxx"),
-            paymentIds: [
-                "pay_xxxxxxxxxxxxxx"
-            ],
+            paymentId: "pay_xxxxxxxxxxxxxx",
             product: Nullable<ShipmentProduct>.value(ShipmentProduct(
                 id: "prod_xxxxxxxxxxxxxx",
                 imageUrl: Nullable<String>.value("image_url"),
@@ -979,31 +663,7 @@ import WhopSDK
                   ],
                   "created_at": "created_at",
                   "id": "id",
-                  "line_items": [
-                    {
-                      "id": "id",
-                      "label": "label",
-                      "product_id": "product_id",
-                      "product_title": "product_title",
-                      "quantity": 1.1,
-                      "variant_id": "variant_id",
-                      "variant_title": "variant_title"
-                    },
-                    {
-                      "id": "id",
-                      "label": "label",
-                      "product_id": "product_id",
-                      "product_title": "product_title",
-                      "quantity": 1.1,
-                      "variant_id": "variant_id",
-                      "variant_title": "variant_title"
-                    }
-                  ],
-                  "membership_id": "membership_id",
-                  "payment_ids": [
-                    "payment_ids",
-                    "payment_ids"
-                  ],
+                  "payment_id": "payment_id",
                   "product": {
                     "id": "id",
                     "image_url": "image_url",
@@ -1041,31 +701,7 @@ import WhopSDK
             ],
             createdAt: "created_at",
             id: "id",
-            lineItems: [
-                ShipmentLineItem(
-                    id: "id",
-                    label: Nullable<String>.value("label"),
-                    productId: Nullable<String>.value("product_id"),
-                    productTitle: Nullable<String>.value("product_title"),
-                    quantity: 1.1,
-                    variantId: Nullable<String>.value("variant_id"),
-                    variantTitle: Nullable<String>.value("variant_title")
-                ),
-                ShipmentLineItem(
-                    id: "id",
-                    label: Nullable<String>.value("label"),
-                    productId: Nullable<String>.value("product_id"),
-                    productTitle: Nullable<String>.value("product_title"),
-                    quantity: 1.1,
-                    variantId: Nullable<String>.value("variant_id"),
-                    variantTitle: Nullable<String>.value("variant_title")
-                )
-            ],
-            membershipId: Nullable<String>.value("membership_id"),
-            paymentIds: [
-                "payment_ids",
-                "payment_ids"
-            ],
+            paymentId: "payment_id",
             product: Nullable<ShipmentProduct>.value(ShipmentProduct(
                 id: "id",
                 imageUrl: Nullable<String>.value("image_url"),
@@ -1101,21 +737,7 @@ import WhopSDK
                   ],
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "id": "ship_xxxxxxxxxxxxxx",
-                  "line_items": [
-                    {
-                      "id": "id",
-                      "label": "label",
-                      "product_id": "product_id",
-                      "product_title": "product_title",
-                      "quantity": 1.1,
-                      "variant_id": "variant_id",
-                      "variant_title": "variant_title"
-                    }
-                  ],
-                  "membership_id": "mem_xxxxxxxxxxxxxx",
-                  "payment_ids": [
-                    "pay_xxxxxxxxxxxxxx"
-                  ],
+                  "payment_id": "pay_xxxxxxxxxxxxxx",
                   "product": {
                     "id": "prod_xxxxxxxxxxxxxx",
                     "image_url": "image_url",
@@ -1147,21 +769,7 @@ import WhopSDK
             ],
             createdAt: "2026-01-01T12:00:00.000Z",
             id: "ship_xxxxxxxxxxxxxx",
-            lineItems: [
-                ShipmentLineItem(
-                    id: "id",
-                    label: Nullable<String>.value("label"),
-                    productId: Nullable<String>.value("product_id"),
-                    productTitle: Nullable<String>.value("product_title"),
-                    quantity: 1.1,
-                    variantId: Nullable<String>.value("variant_id"),
-                    variantTitle: Nullable<String>.value("variant_title")
-                )
-            ],
-            membershipId: Nullable<String>.value("mem_xxxxxxxxxxxxxx"),
-            paymentIds: [
-                "pay_xxxxxxxxxxxxxx"
-            ],
+            paymentId: "pay_xxxxxxxxxxxxxx",
             product: Nullable<ShipmentProduct>.value(ShipmentProduct(
                 id: "prod_xxxxxxxxxxxxxx",
                 imageUrl: Nullable<String>.value("image_url"),
@@ -1174,7 +782,7 @@ import WhopSDK
         )
         let response = try await client.shipments.update(
             id: "id",
-            request: .init(),
+            request: .init(trackingNumber: "9400111899223456789012"),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -1204,31 +812,7 @@ import WhopSDK
                   ],
                   "created_at": "created_at",
                   "id": "id",
-                  "line_items": [
-                    {
-                      "id": "id",
-                      "label": "label",
-                      "product_id": "product_id",
-                      "product_title": "product_title",
-                      "quantity": 1.1,
-                      "variant_id": "variant_id",
-                      "variant_title": "variant_title"
-                    },
-                    {
-                      "id": "id",
-                      "label": "label",
-                      "product_id": "product_id",
-                      "product_title": "product_title",
-                      "quantity": 1.1,
-                      "variant_id": "variant_id",
-                      "variant_title": "variant_title"
-                    }
-                  ],
-                  "membership_id": "membership_id",
-                  "payment_ids": [
-                    "payment_ids",
-                    "payment_ids"
-                  ],
+                  "payment_id": "payment_id",
                   "product": {
                     "id": "id",
                     "image_url": "image_url",
@@ -1266,31 +850,7 @@ import WhopSDK
             ],
             createdAt: "created_at",
             id: "id",
-            lineItems: [
-                ShipmentLineItem(
-                    id: "id",
-                    label: Nullable<String>.value("label"),
-                    productId: Nullable<String>.value("product_id"),
-                    productTitle: Nullable<String>.value("product_title"),
-                    quantity: 1.1,
-                    variantId: Nullable<String>.value("variant_id"),
-                    variantTitle: Nullable<String>.value("variant_title")
-                ),
-                ShipmentLineItem(
-                    id: "id",
-                    label: Nullable<String>.value("label"),
-                    productId: Nullable<String>.value("product_id"),
-                    productTitle: Nullable<String>.value("product_title"),
-                    quantity: 1.1,
-                    variantId: Nullable<String>.value("variant_id"),
-                    variantTitle: Nullable<String>.value("variant_title")
-                )
-            ],
-            membershipId: Nullable<String>.value("membership_id"),
-            paymentIds: [
-                "payment_ids",
-                "payment_ids"
-            ],
+            paymentId: "payment_id",
             product: Nullable<ShipmentProduct>.value(ShipmentProduct(
                 id: "id",
                 imageUrl: Nullable<String>.value("image_url"),
@@ -1303,7 +863,7 @@ import WhopSDK
         )
         let response = try await client.shipments.update(
             id: "id",
-            request: .init(),
+            request: .init(trackingNumber: "tracking_number"),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
