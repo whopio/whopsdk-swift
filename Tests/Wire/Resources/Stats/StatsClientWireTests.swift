@@ -20,7 +20,14 @@ import WhopSDK
                           "intervals": [
                             "week"
                           ],
-                          "mode": "global"
+                          "is_overlapping": false,
+                          "mode": "global",
+                          "one_value_properties": [
+                            "one_value_properties"
+                          ],
+                          "properties": [
+                            "daily_budget_band"
+                          ]
                         }
                       ],
                       "cumulative_windows": [
@@ -79,7 +86,14 @@ import WhopSDK
                             intervals: [
                                 "week"
                             ],
-                            mode: ListStatsResponseDataItemCohortAnchorsItemMode.global
+                            isOverlapping: false,
+                            mode: ListStatsResponseDataItemCohortAnchorsItemMode.global,
+                            oneValueProperties: [
+                                "one_value_properties"
+                            ],
+                            properties: [
+                                "daily_budget_band"
+                            ]
                         )
                     ],
                     cumulativeWindows: [
@@ -141,7 +155,16 @@ import WhopSDK
                             "intervals",
                             "intervals"
                           ],
-                          "mode": "global"
+                          "is_overlapping": true,
+                          "mode": "global",
+                          "one_value_properties": [
+                            "one_value_properties",
+                            "one_value_properties"
+                          ],
+                          "properties": [
+                            "properties",
+                            "properties"
+                          ]
                         },
                         {
                           "anchor": "anchor",
@@ -149,7 +172,16 @@ import WhopSDK
                             "intervals",
                             "intervals"
                           ],
-                          "mode": "global"
+                          "is_overlapping": true,
+                          "mode": "global",
+                          "one_value_properties": [
+                            "one_value_properties",
+                            "one_value_properties"
+                          ],
+                          "properties": [
+                            "properties",
+                            "properties"
+                          ]
                         }
                       ],
                       "cumulative_windows": [
@@ -223,7 +255,16 @@ import WhopSDK
                             "intervals",
                             "intervals"
                           ],
-                          "mode": "global"
+                          "is_overlapping": true,
+                          "mode": "global",
+                          "one_value_properties": [
+                            "one_value_properties",
+                            "one_value_properties"
+                          ],
+                          "properties": [
+                            "properties",
+                            "properties"
+                          ]
                         },
                         {
                           "anchor": "anchor",
@@ -231,7 +272,16 @@ import WhopSDK
                             "intervals",
                             "intervals"
                           ],
-                          "mode": "global"
+                          "is_overlapping": true,
+                          "mode": "global",
+                          "one_value_properties": [
+                            "one_value_properties",
+                            "one_value_properties"
+                          ],
+                          "properties": [
+                            "properties",
+                            "properties"
+                          ]
                         }
                       ],
                       "cumulative_windows": [
@@ -317,7 +367,16 @@ import WhopSDK
                                 "intervals",
                                 "intervals"
                             ],
-                            mode: ListStatsResponseDataItemCohortAnchorsItemMode.global
+                            isOverlapping: true,
+                            mode: ListStatsResponseDataItemCohortAnchorsItemMode.global,
+                            oneValueProperties: [
+                                "one_value_properties",
+                                "one_value_properties"
+                            ],
+                            properties: [
+                                "properties",
+                                "properties"
+                            ]
                         ),
                         ListStatsResponseDataItemCohortAnchorsItem(
                             anchor: "anchor",
@@ -325,7 +384,16 @@ import WhopSDK
                                 "intervals",
                                 "intervals"
                             ],
-                            mode: ListStatsResponseDataItemCohortAnchorsItemMode.global
+                            isOverlapping: true,
+                            mode: ListStatsResponseDataItemCohortAnchorsItemMode.global,
+                            oneValueProperties: [
+                                "one_value_properties",
+                                "one_value_properties"
+                            ],
+                            properties: [
+                                "properties",
+                                "properties"
+                            ]
                         )
                     ],
                     cumulativeWindows: [
@@ -399,7 +467,16 @@ import WhopSDK
                                 "intervals",
                                 "intervals"
                             ],
-                            mode: ListStatsResponseDataItemCohortAnchorsItemMode.global
+                            isOverlapping: true,
+                            mode: ListStatsResponseDataItemCohortAnchorsItemMode.global,
+                            oneValueProperties: [
+                                "one_value_properties",
+                                "one_value_properties"
+                            ],
+                            properties: [
+                                "properties",
+                                "properties"
+                            ]
                         ),
                         ListStatsResponseDataItemCohortAnchorsItem(
                             anchor: "anchor",
@@ -407,7 +484,16 @@ import WhopSDK
                                 "intervals",
                                 "intervals"
                             ],
-                            mode: ListStatsResponseDataItemCohortAnchorsItemMode.global
+                            isOverlapping: true,
+                            mode: ListStatsResponseDataItemCohortAnchorsItemMode.global,
+                            oneValueProperties: [
+                                "one_value_properties",
+                                "one_value_properties"
+                            ],
+                            properties: [
+                                "properties",
+                                "properties"
+                            ]
                         )
                     ],
                     cumulativeWindows: [
