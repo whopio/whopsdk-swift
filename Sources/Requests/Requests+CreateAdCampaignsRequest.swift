@@ -4,6 +4,8 @@ extension Requests {
     public struct CreateAdCampaignsRequest: Codable, Hashable, Sendable {
         /// The account to create the campaign under. Defaults to the account-scoped key's own account.
         public let accountId: String?
+        /// Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Defaults to `true`. Set to `false` to run only your own ads.
+        public let allowsOptimizations: Bool?
         /// The campaign's budget in USD, which is what it is stored and billed in. Required when budget_optimization is `ad_campaign` (or send budget_amount_local instead); omit when each ad group sets its own budget.
         public let budgetAmount: Double?
         /// The campaign's budget stated in the account's ads reporting currency (`budget_currency` on the response) instead of USD. Converted to USD at the current exchange rate and stored as budget_amount. Provide this or budget_amount, not both.
@@ -33,6 +35,7 @@ extension Requests {
 
         public init(
             accountId: String? = nil,
+            allowsOptimizations: Bool? = nil,
             budgetAmount: Double? = nil,
             budgetAmountLocal: Double? = nil,
             budgetOptimization: CreateAdCampaignsRequestBudgetOptimization? = nil,
@@ -48,6 +51,7 @@ extension Requests {
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.accountId = accountId
+            self.allowsOptimizations = allowsOptimizations
             self.budgetAmount = budgetAmount
             self.budgetAmountLocal = budgetAmountLocal
             self.budgetOptimization = budgetOptimization
@@ -66,6 +70,7 @@ extension Requests {
         public init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.accountId = try container.decodeIfPresent(String.self, forKey: .accountId)
+            self.allowsOptimizations = try container.decodeIfPresent(Bool.self, forKey: .allowsOptimizations)
             self.budgetAmount = try container.decodeIfPresent(Double.self, forKey: .budgetAmount)
             self.budgetAmountLocal = try container.decodeIfPresent(Double.self, forKey: .budgetAmountLocal)
             self.budgetOptimization = try container.decodeIfPresent(CreateAdCampaignsRequestBudgetOptimization.self, forKey: .budgetOptimization)
@@ -85,6 +90,7 @@ extension Requests {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try encoder.encodeAdditionalProperties(self.additionalProperties)
             try container.encodeIfPresent(self.accountId, forKey: .accountId)
+            try container.encodeIfPresent(self.allowsOptimizations, forKey: .allowsOptimizations)
             try container.encodeIfPresent(self.budgetAmount, forKey: .budgetAmount)
             try container.encodeIfPresent(self.budgetAmountLocal, forKey: .budgetAmountLocal)
             try container.encodeIfPresent(self.budgetOptimization, forKey: .budgetOptimization)
@@ -102,6 +108,7 @@ extension Requests {
         /// Keys for encoding/decoding struct properties.
         enum CodingKeys: String, CodingKey, CaseIterable {
             case accountId = "account_id"
+            case allowsOptimizations = "allows_optimizations"
             case budgetAmount = "budget_amount"
             case budgetAmountLocal = "budget_amount_local"
             case budgetOptimization = "budget_optimization"

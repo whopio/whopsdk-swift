@@ -8,6 +8,8 @@ public struct AdCampaign: Codable, Hashable, Sendable {
     public let addedToCartValue: Double
     /// Whop pixel-attributed add-to-cart events, last-click.
     public let addedToCarts: Double
+    /// Whether Whop's ads engine can add creatives and adjust targeting on this campaign.
+    public let allowsOptimizations: Bool
     /// The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead.
     public let budgetAmount: Nullable<Double>
     /// The same budget stated in `budget_currency` at today's exchange rate, for display in the account's ads reporting currency. `null` when `budget_amount` is.
@@ -144,6 +146,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
         accountAdsCertifications: [AdsCertification],
         addedToCartValue: Double,
         addedToCarts: Double,
+        allowsOptimizations: Bool,
         budgetAmount: Nullable<Double>,
         budgetAmountLocal: Nullable<Double>,
         budgetCurrency: String,
@@ -215,6 +218,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
         self.accountAdsCertifications = accountAdsCertifications
         self.addedToCartValue = addedToCartValue
         self.addedToCarts = addedToCarts
+        self.allowsOptimizations = allowsOptimizations
         self.budgetAmount = budgetAmount
         self.budgetAmountLocal = budgetAmountLocal
         self.budgetCurrency = budgetCurrency
@@ -289,6 +293,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
         self.accountAdsCertifications = try container.decode([AdsCertification].self, forKey: .accountAdsCertifications)
         self.addedToCartValue = try container.decode(Double.self, forKey: .addedToCartValue)
         self.addedToCarts = try container.decode(Double.self, forKey: .addedToCarts)
+        self.allowsOptimizations = try container.decode(Bool.self, forKey: .allowsOptimizations)
         self.budgetAmount = try container.decode(Nullable<Double>.self, forKey: .budgetAmount)
         self.budgetAmountLocal = try container.decode(Nullable<Double>.self, forKey: .budgetAmountLocal)
         self.budgetCurrency = try container.decode(String.self, forKey: .budgetCurrency)
@@ -364,6 +369,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
         try container.encode(self.accountAdsCertifications, forKey: .accountAdsCertifications)
         try container.encode(self.addedToCartValue, forKey: .addedToCartValue)
         try container.encode(self.addedToCarts, forKey: .addedToCarts)
+        try container.encode(self.allowsOptimizations, forKey: .allowsOptimizations)
         try container.encode(self.budgetAmount, forKey: .budgetAmount)
         try container.encode(self.budgetAmountLocal, forKey: .budgetAmountLocal)
         try container.encode(self.budgetCurrency, forKey: .budgetCurrency)
@@ -437,6 +443,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
         case accountAdsCertifications = "account_ads_certifications"
         case addedToCartValue = "added_to_cart_value"
         case addedToCarts = "added_to_carts"
+        case allowsOptimizations = "allows_optimizations"
         case budgetAmount = "budget_amount"
         case budgetAmountLocal = "budget_amount_local"
         case budgetCurrency = "budget_currency"
