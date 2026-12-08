@@ -1687,6 +1687,7 @@ Sources/Schemas/ListAdsResponse.swift
 Sources/Schemas/ListAdsResponsePageInfo.swift
 Sources/Schemas/ListAffiliatesResponse.swift
 Sources/Schemas/ListAiChatsResponse.swift
+Sources/Schemas/ListAiChatsResponsePageInfo.swift
 Sources/Schemas/ListApiKeysRequestCreatedAfter.swift
 Sources/Schemas/ListApiKeysRequestCreatedBefore.swift
 Sources/Schemas/ListApiKeysRequestDirection.swift

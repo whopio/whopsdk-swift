@@ -1,17 +1,14 @@
 import Foundation
 
-/// The connection type for AiChat.
 public struct ListAiChatsResponse: Codable, Hashable, Sendable {
-    /// A list of nodes.
     public let data: [AiChatListItem]
-    /// Information to aid in pagination.
-    public let pageInfo: PageInfo
+    public let pageInfo: ListAiChatsResponsePageInfo
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
     public init(
         data: [AiChatListItem],
-        pageInfo: PageInfo,
+        pageInfo: ListAiChatsResponsePageInfo,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.data = data
@@ -22,7 +19,7 @@ public struct ListAiChatsResponse: Codable, Hashable, Sendable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.data = try container.decode([AiChatListItem].self, forKey: .data)
-        self.pageInfo = try container.decode(PageInfo.self, forKey: .pageInfo)
+        self.pageInfo = try container.decode(ListAiChatsResponsePageInfo.self, forKey: .pageInfo)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 

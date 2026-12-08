@@ -1,6 +1,5 @@
 import Foundation
 
-/// The user who owns this AI chat conversation.
 public struct AiChatListItemUser: Codable, Hashable, Sendable {
     /// The unique identifier for the user.
     public let id: String

@@ -9,9 +9,6 @@ public final class AiChatsClient: Sendable {
 
     /// Returns a paginated list of AI chat threads for the current authenticated user.
     ///
-    /// Required permissions:
-    ///  - `ai_chat:read`
-    ///
     /// ```swift
     /// import Foundation
     /// import WhopSDK
@@ -22,31 +19,29 @@ public final class AiChatsClient: Sendable {
     ///         token: "<token>"
     ///     )
     ///
-    ///     _ = try await client.aiChats.list(
-    ///         first: 42,
-    ///         last: 42
-    ///     )
+    ///     _ = try await client.aiChats.list()
     /// }
     ///
     /// try await main()
     /// ```
     ///
-    /// - Parameter after: Returns the elements in the list that come after the specified cursor.
-    /// - Parameter before: Returns the elements in the list that come before the specified cursor.
-    /// - Parameter first: Returns the first _n_ elements from the list.
-    /// - Parameter last: Returns the last _n_ elements from the list.
+    /// - Parameter first: Number of results to return from the start of the range.
+    /// - Parameter after: Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+    /// - Parameter last: Number of results to return from the end of the range.
+    /// - Parameter before: Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    /// - Parameter agentIdentifier: Only return chats handled by this agent.
     /// - Parameter accountId: Only return chats associated with this business account.
     /// - Parameter onlyActiveCrons: When true, returns only chats with an active cron schedule
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func list(after: String? = nil, before: String? = nil, first: Int? = nil, last: Int? = nil, agentIdentifier: AiChatAgentIdentifiers? = nil, accountId: String? = nil, onlyActiveCrons: Bool? = nil, requestOptions: RequestOptions? = nil) async throws -> ListAiChatsResponse {
+    public func list(first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, agentIdentifier: AiChatAgentIdentifiers? = nil, accountId: String? = nil, onlyActiveCrons: Bool? = nil, requestOptions: RequestOptions? = nil) async throws -> ListAiChatsResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/ai_chats",
             queryParams: [
-                "after": after.map { .string($0) }, 
-                "before": before.map { .string($0) }, 
                 "first": first.map { .int($0) }, 
+                "after": after.map { .string($0) }, 
                 "last": last.map { .int($0) }, 
+                "before": before.map { .string($0) }, 
                 "agent_identifier": agentIdentifier.map { .string($0.rawValue) }, 
                 "account_id": accountId.map { .string($0) }, 
                 "only_active_crons": onlyActiveCrons.map { .bool($0) }

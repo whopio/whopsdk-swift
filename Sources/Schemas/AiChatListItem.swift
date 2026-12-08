@@ -1,6 +1,5 @@
 import Foundation
 
-/// An AI-powered chat conversation belonging to a user, with optional scheduled automation.
 public struct AiChatListItem: Codable, Hashable, Sendable {
     /// The AI agent that handles this chat. Set when the chat is created and fixed for its lifetime.
     public let agentIdentifier: AiChatAgentIdentifiers

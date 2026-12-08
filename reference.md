@@ -4829,7 +4829,7 @@ try await main()
 </details>
 
 ## AiChats
-<details><summary><code>client.aiChats.<a href="/Sources/Resources/AiChats/AiChatsClient.swift">list</a>(after: String?, before: String?, first: Int?, last: Int?, agentIdentifier: AiChatAgentIdentifiers?, accountId: String?, onlyActiveCrons: Bool?, requestOptions: RequestOptions?) -> ListAiChatsResponse</code></summary>
+<details><summary><code>client.aiChats.<a href="/Sources/Resources/AiChats/AiChatsClient.swift">list</a>(first: Int?, after: String?, last: Int?, before: String?, agentIdentifier: AiChatAgentIdentifiers?, accountId: String?, onlyActiveCrons: Bool?, requestOptions: RequestOptions?) -> ListAiChatsResponse</code></summary>
 <dl>
 <dd>
 
@@ -4842,9 +4842,6 @@ try await main()
 <dd>
 
 Returns a paginated list of AI chat threads for the current authenticated user.
-
-Required permissions:
- - `ai_chat:read`
 </dd>
 </dl>
 </dd>
@@ -4868,10 +4865,7 @@ private func main() async throws {
         token: "<token>"
     )
 
-    _ = try await client.aiChats.list(
-        first: 42,
-        last: 42
-    )
+    _ = try await client.aiChats.list()
 }
 
 try await main()
@@ -4889,7 +4883,7 @@ try await main()
 <dl>
 <dd>
 
-**after:** `String?` — Returns the elements in the list that come after the specified cursor.
+**first:** `Int?` — Number of results to return from the start of the range.
     
 </dd>
 </dl>
@@ -4897,7 +4891,7 @@ try await main()
 <dl>
 <dd>
 
-**before:** `String?` — Returns the elements in the list that come before the specified cursor.
+**after:** `String?` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     
 </dd>
 </dl>
@@ -4905,7 +4899,7 @@ try await main()
 <dl>
 <dd>
 
-**first:** `Int?` — Returns the first _n_ elements from the list.
+**last:** `Int?` — Number of results to return from the end of the range.
     
 </dd>
 </dl>
@@ -4913,7 +4907,7 @@ try await main()
 <dl>
 <dd>
 
-**last:** `Int?` — Returns the last _n_ elements from the list.
+**before:** `String?` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
     
 </dd>
 </dl>
@@ -4921,7 +4915,7 @@ try await main()
 <dl>
 <dd>
 
-**agentIdentifier:** `AiChatAgentIdentifiers?` 
+**agentIdentifier:** `AiChatAgentIdentifiers?` — Only return chats handled by this agent.
     
 </dd>
 </dl>

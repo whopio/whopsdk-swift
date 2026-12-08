@@ -12,24 +12,24 @@ import WhopSDK
                   "data": [
                     {
                       "agent_identifier": "general",
-                      "blended_token_usage": "123.45",
-                      "created_at": "2023-12-01T05:00:00Z",
-                      "id": "aich_xxxxxxxxxxxxx",
-                      "last_message_at": "2023-12-01T05:00:00Z",
-                      "message_count": 42,
+                      "blended_token_usage": "1200",
+                      "created_at": "2026-01-01T12:00:00Z",
+                      "id": "aich_xxxxxxxxxxxxxx",
+                      "last_message_at": "2026-01-01T12:00:00Z",
+                      "message_count": 4,
                       "notification_preference": "all",
-                      "title": "Weekly Revenue Analysis",
-                      "updated_at": "2023-12-01T05:00:00Z",
+                      "title": "Refund help",
+                      "updated_at": "2026-01-01T12:00:00Z",
                       "user": {
-                        "id": "user_xxxxxxxxxxxxx"
+                        "id": "user_xxxxxxxxxxxxxx"
                       }
                     }
                   ],
                   "page_info": {
                     "end_cursor": "end_cursor",
-                    "has_next_page": true,
-                    "has_previous_page": true,
-                    "start_cursor": "start_cursor"
+                    "has_next_page": false,
+                    "has_previous_page": false,
+                    "start_cursor": "WyJjdXJzb3IiLDFd"
                   }
                 }
                 """#.utf8
@@ -44,31 +44,27 @@ import WhopSDK
             data: [
                 AiChatListItem(
                     agentIdentifier: AiChatAgentIdentifiers.general,
-                    blendedTokenUsage: "123.45",
-                    createdAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
-                    id: "aich_xxxxxxxxxxxxx",
-                    lastMessageAt: Nullable<Date>.value(try! Date("2023-12-01T05:00:00Z", strategy: .iso8601)),
-                    messageCount: 42,
+                    blendedTokenUsage: "1200",
+                    createdAt: try! Date("2026-01-01T12:00:00Z", strategy: .iso8601),
+                    id: "aich_xxxxxxxxxxxxxx",
+                    lastMessageAt: Nullable<Date>.value(try! Date("2026-01-01T12:00:00Z", strategy: .iso8601)),
+                    messageCount: 4,
                     notificationPreference: AiChatNotificationPreferences.all,
-                    title: Nullable<String>.value("Weekly Revenue Analysis"),
-                    updatedAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
+                    title: Nullable<String>.value("Refund help"),
+                    updatedAt: try! Date("2026-01-01T12:00:00Z", strategy: .iso8601),
                     user: AiChatListItemUser(
-                        id: "user_xxxxxxxxxxxxx"
+                        id: "user_xxxxxxxxxxxxxx"
                     )
                 )
             ],
-            pageInfo: PageInfo(
+            pageInfo: ListAiChatsResponsePageInfo(
                 endCursor: Nullable<String>.value("end_cursor"),
-                hasNextPage: true,
-                hasPreviousPage: true,
-                startCursor: Nullable<String>.value("start_cursor")
+                hasNextPage: false,
+                hasPreviousPage: false,
+                startCursor: Nullable<String>.value("WyJjdXJzb3IiLDFd")
             )
         )
-        let response = try await client.aiChats.list(
-            first: 42,
-            last: 42,
-            requestOptions: RequestOptions(additionalHeaders: stub.headers)
-        )
+        let response = try await client.aiChats.list(requestOptions: RequestOptions(additionalHeaders: stub.headers))
         try #require(response == expectedResponse)
     }
 
@@ -154,7 +150,7 @@ import WhopSDK
                     )
                 )
             ],
-            pageInfo: PageInfo(
+            pageInfo: ListAiChatsResponsePageInfo(
                 endCursor: Nullable<String>.value("end_cursor"),
                 hasNextPage: true,
                 hasPreviousPage: true,
