@@ -46559,6 +46559,88 @@ try await main()
 </dl>
 </details>
 
+<details><summary><code>client.verifications.<a href="/Sources/Resources/Verifications/VerificationsClient.swift">delete</a>(id: String, accountId: String?, requestOptions: RequestOptions?) -> DeleteVerificationsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Unlinks a verification from the accounts where you have write access. The verification and its provider records stay on file. You can unlink a verification when its `available_actions` include `unlink`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.verifications.delete(id: "id")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Verification profile ID, prefixed `idpf_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**accountId:** `String?` — Account ID, prefixed `biz_`. Pass it to unlink the verification from this account only.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.verifications.<a href="/Sources/Resources/Verifications/VerificationsClient.swift">update</a>(id: String, request: UpdateVerificationsRequestBody, requestOptions: RequestOptions?) -> UpdateVerificationsResponse</code></summary>
 <dl>
 <dd>

@@ -123,6 +123,39 @@ public final class VerificationsClient: Sendable {
         )
     }
 
+    /// Unlinks a verification from the accounts where you have write access. The verification and its provider records stay on file. You can unlink a verification when its `available_actions` include `unlink`.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import WhopSDK
+    ///
+    /// private func main() async throws {
+    ///     let client = Whop(
+    ///         baseURL: "https://api.whop.com/api/v1",
+    ///         token: "<token>"
+    ///     )
+    ///
+    ///     _ = try await client.verifications.delete(id: "id")
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter id: Verification profile ID, prefixed `idpf_`.
+    /// - Parameter accountId: Account ID, prefixed `biz_`. Pass it to unlink the verification from this account only.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func delete(id: String, accountId: String? = nil, requestOptions: RequestOptions? = nil) async throws -> DeleteVerificationsResponse {
+        return try await httpClient.performRequest(
+            method: .delete,
+            path: "/verifications/\(id)",
+            queryParams: [
+                "account_id": accountId.map { .string($0) }
+            ],
+            requestOptions: requestOptions,
+            responseType: DeleteVerificationsResponse.self
+        )
+    }
+
     /// Updates profile details or submits answers for items returned in `requested_information`. Approved verifications from a supported provider can update names, birth date, phone, country, address, business name, business structure, and tax IDs. The verification returns to review without creating a new verification. Owners, documents, and registration details remain locked after approval. Business verifications can update details, `documents`, and `owners` while still collecting information. Call Create Verification again after completing the details to send the business for review. During review, `registration_number`, `incorporation_date`, `place_of_incorporation`, and `documents` are refused. Owners can still be added, changed, or removed while the review waits on them. Otherwise, only missing owner documents can be sent.
     ///
     /// ```swift

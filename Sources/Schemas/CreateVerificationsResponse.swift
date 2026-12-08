@@ -5,6 +5,8 @@ public struct CreateVerificationsResponse: Codable, Hashable, Sendable {
     public let accountIds: [String]
     /// Address on the verification profile. `null` when no address is set.
     public let address: Nullable<CreateVerificationsResponseAddress>?
+    /// Actions you can take on this verification. Use `DELETE` to unlink it when the list includes `unlink`. Use `PATCH` to edit approved details when the list includes `update_details`.
+    public let availableActions: [CreateVerificationsResponseAvailableActionsItem]
     /// Legal business name.
     public let businessName: Nullable<String>?
     /// Legal entity structure of the business, such as `private_corporation` or `sole_proprietorship`. Supported values vary by country of incorporation — see [Business structures](/developer/verification/business-structures).
@@ -52,6 +54,7 @@ public struct CreateVerificationsResponse: Codable, Hashable, Sendable {
     public init(
         accountIds: [String],
         address: Nullable<CreateVerificationsResponseAddress>? = nil,
+        availableActions: [CreateVerificationsResponseAvailableActionsItem],
         businessName: Nullable<String>? = nil,
         businessStructure: Nullable<String>? = nil,
         country: Nullable<String>? = nil,
@@ -78,6 +81,7 @@ public struct CreateVerificationsResponse: Codable, Hashable, Sendable {
     ) {
         self.accountIds = accountIds
         self.address = address
+        self.availableActions = availableActions
         self.businessName = businessName
         self.businessStructure = businessStructure
         self.country = country
@@ -107,6 +111,7 @@ public struct CreateVerificationsResponse: Codable, Hashable, Sendable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.accountIds = try container.decode([String].self, forKey: .accountIds)
         self.address = try container.decodeNullableIfPresent(CreateVerificationsResponseAddress.self, forKey: .address)
+        self.availableActions = try container.decode([CreateVerificationsResponseAvailableActionsItem].self, forKey: .availableActions)
         self.businessName = try container.decodeNullableIfPresent(String.self, forKey: .businessName)
         self.businessStructure = try container.decodeNullableIfPresent(String.self, forKey: .businessStructure)
         self.country = try container.decodeNullableIfPresent(String.self, forKey: .country)
@@ -137,6 +142,7 @@ public struct CreateVerificationsResponse: Codable, Hashable, Sendable {
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.accountIds, forKey: .accountIds)
         try container.encodeNullableIfPresent(self.address, forKey: .address)
+        try container.encode(self.availableActions, forKey: .availableActions)
         try container.encodeNullableIfPresent(self.businessName, forKey: .businessName)
         try container.encodeNullableIfPresent(self.businessStructure, forKey: .businessStructure)
         try container.encodeNullableIfPresent(self.country, forKey: .country)
@@ -165,6 +171,7 @@ public struct CreateVerificationsResponse: Codable, Hashable, Sendable {
     enum CodingKeys: String, CodingKey, CaseIterable {
         case accountIds = "account_ids"
         case address
+        case availableActions = "available_actions"
         case businessName = "business_name"
         case businessStructure = "business_structure"
         case country

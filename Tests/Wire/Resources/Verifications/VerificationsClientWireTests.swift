@@ -22,6 +22,9 @@ import WhopSDK
                         "postal_code": "78756",
                         "state": "TX"
                       },
+                      "available_actions": [
+                        "unlink"
+                      ],
                       "business_name": "Shine Time Auto Detailing, LLC",
                       "business_structure": "sole_proprietorship",
                       "country": "US",
@@ -163,6 +166,9 @@ import WhopSDK
                         postalCode: Optional(Nullable<String>.value("78756")),
                         state: Optional(Nullable<String>.value("TX"))
                     ))),
+                    availableActions: [
+                        ListVerificationsResponseDataItemAvailableActionsItem.unlink
+                    ],
                     businessName: Optional(Nullable<String>.value("Shine Time Auto Detailing, LLC")),
                     businessStructure: Optional(Nullable<String>.value("sole_proprietorship")),
                     country: Optional(Nullable<String>.value("US")),
@@ -306,6 +312,10 @@ import WhopSDK
                         "postal_code": "postal_code",
                         "state": "state"
                       },
+                      "available_actions": [
+                        "unlink",
+                        "unlink"
+                      ],
                       "business_name": "business_name",
                       "business_structure": "business_structure",
                       "country": "country",
@@ -598,6 +608,10 @@ import WhopSDK
                         "postal_code": "postal_code",
                         "state": "state"
                       },
+                      "available_actions": [
+                        "unlink",
+                        "unlink"
+                      ],
                       "business_name": "business_name",
                       "business_structure": "business_structure",
                       "country": "country",
@@ -908,6 +922,10 @@ import WhopSDK
                         postalCode: Optional(Nullable<String>.value("postal_code")),
                         state: Optional(Nullable<String>.value("state"))
                     ))),
+                    availableActions: [
+                        ListVerificationsResponseDataItemAvailableActionsItem.unlink,
+                        ListVerificationsResponseDataItemAvailableActionsItem.unlink
+                    ],
                     businessName: Optional(Nullable<String>.value("business_name")),
                     businessStructure: Optional(Nullable<String>.value("business_structure")),
                     country: Optional(Nullable<String>.value("country")),
@@ -1200,6 +1218,10 @@ import WhopSDK
                         postalCode: Optional(Nullable<String>.value("postal_code")),
                         state: Optional(Nullable<String>.value("state"))
                     ))),
+                    availableActions: [
+                        ListVerificationsResponseDataItemAvailableActionsItem.unlink,
+                        ListVerificationsResponseDataItemAvailableActionsItem.unlink
+                    ],
                     businessName: Optional(Nullable<String>.value("business_name")),
                     businessStructure: Optional(Nullable<String>.value("business_structure")),
                     country: Optional(Nullable<String>.value("country")),
@@ -1508,6 +1530,9 @@ import WhopSDK
                     "postal_code": "78756",
                     "state": "TX"
                   },
+                  "available_actions": [
+                    "unlink"
+                  ],
                   "business_name": "Shine Time Auto Detailing, LLC",
                   "business_structure": "sole_proprietorship",
                   "country": "US",
@@ -1653,6 +1678,9 @@ import WhopSDK
                 postalCode: Optional(Nullable<String>.value("78756")),
                 state: Optional(Nullable<String>.value("TX"))
             ))),
+            availableActions: [
+                CreateVerificationsResponseAvailableActionsItem.unlink
+            ],
             businessName: Optional(Nullable<String>.value("Shine Time Auto Detailing, LLC")),
             businessStructure: Optional(Nullable<String>.value("sole_proprietorship")),
             country: Optional(Nullable<String>.value("US")),
@@ -1807,6 +1835,10 @@ import WhopSDK
                     "postal_code": "postal_code",
                     "state": "state"
                   },
+                  "available_actions": [
+                    "unlink",
+                    "unlink"
+                  ],
                   "business_name": "business_name",
                   "business_structure": "business_structure",
                   "country": "country",
@@ -2123,6 +2155,10 @@ import WhopSDK
                 postalCode: Optional(Nullable<String>.value("postal_code")),
                 state: Optional(Nullable<String>.value("state"))
             ))),
+            availableActions: [
+                CreateVerificationsResponseAvailableActionsItem.unlink,
+                CreateVerificationsResponseAvailableActionsItem.unlink
+            ],
             businessName: Optional(Nullable<String>.value("business_name")),
             businessStructure: Optional(Nullable<String>.value("business_structure")),
             country: Optional(Nullable<String>.value("country")),
@@ -2454,6 +2490,9 @@ import WhopSDK
                     "postal_code": "78756",
                     "state": "TX"
                   },
+                  "available_actions": [
+                    "unlink"
+                  ],
                   "business_name": "Shine Time Auto Detailing, LLC",
                   "business_structure": "sole_proprietorship",
                   "country": "US",
@@ -2599,6 +2638,9 @@ import WhopSDK
                 postalCode: Optional(Nullable<String>.value("78756")),
                 state: Optional(Nullable<String>.value("TX"))
             ))),
+            availableActions: [
+                RetrieveVerificationsResponseAvailableActionsItem.unlink
+            ],
             businessName: Optional(Nullable<String>.value("Shine Time Auto Detailing, LLC")),
             businessStructure: Optional(Nullable<String>.value("sole_proprietorship")),
             country: Optional(Nullable<String>.value("US")),
@@ -2749,6 +2791,10 @@ import WhopSDK
                     "postal_code": "postal_code",
                     "state": "state"
                   },
+                  "available_actions": [
+                    "unlink",
+                    "unlink"
+                  ],
                   "business_name": "business_name",
                   "business_structure": "business_structure",
                   "country": "country",
@@ -3065,6 +3111,10 @@ import WhopSDK
                 postalCode: Optional(Nullable<String>.value("postal_code")),
                 state: Optional(Nullable<String>.value("state"))
             ))),
+            availableActions: [
+                RetrieveVerificationsResponseAvailableActionsItem.unlink,
+                RetrieveVerificationsResponseAvailableActionsItem.unlink
+            ],
             businessName: Optional(Nullable<String>.value("business_name")),
             businessStructure: Optional(Nullable<String>.value("business_structure")),
             country: Optional(Nullable<String>.value("country")),
@@ -3375,6 +3425,62 @@ import WhopSDK
         try #require(response == expectedResponse)
     }
 
+    @Test func delete1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "deleted": true,
+                  "id": "idpf_xxxxxxxxxxxxxx"
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = DeleteVerificationsResponse(
+            deleted: true,
+            id: "idpf_xxxxxxxxxxxxxx"
+        )
+        let response = try await client.verifications.delete(
+            id: "id",
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func delete2() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "deleted": true,
+                  "id": "id"
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = DeleteVerificationsResponse(
+            deleted: true,
+            id: "id"
+        )
+        let response = try await client.verifications.delete(
+            id: "id",
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
     @Test func update1() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(
@@ -3392,6 +3498,9 @@ import WhopSDK
                     "postal_code": "78756",
                     "state": "TX"
                   },
+                  "available_actions": [
+                    "unlink"
+                  ],
                   "business_name": "Shine Time Auto Detailing, LLC",
                   "business_structure": "sole_proprietorship",
                   "country": "US",
@@ -3537,6 +3646,9 @@ import WhopSDK
                 postalCode: Optional(Nullable<String>.value("78756")),
                 state: Optional(Nullable<String>.value("TX"))
             ))),
+            availableActions: [
+                UpdateVerificationsResponseAvailableActionsItem.unlink
+            ],
             businessName: Optional(Nullable<String>.value("Shine Time Auto Detailing, LLC")),
             businessStructure: Optional(Nullable<String>.value("sole_proprietorship")),
             country: Optional(Nullable<String>.value("US")),
@@ -3692,6 +3804,10 @@ import WhopSDK
                     "postal_code": "postal_code",
                     "state": "state"
                   },
+                  "available_actions": [
+                    "unlink",
+                    "unlink"
+                  ],
                   "business_name": "business_name",
                   "business_structure": "business_structure",
                   "country": "country",
@@ -4008,6 +4124,10 @@ import WhopSDK
                 postalCode: Optional(Nullable<String>.value("postal_code")),
                 state: Optional(Nullable<String>.value("state"))
             ))),
+            availableActions: [
+                UpdateVerificationsResponseAvailableActionsItem.unlink,
+                UpdateVerificationsResponseAvailableActionsItem.unlink
+            ],
             businessName: Optional(Nullable<String>.value("business_name")),
             businessStructure: Optional(Nullable<String>.value("business_structure")),
             country: Optional(Nullable<String>.value("country")),
