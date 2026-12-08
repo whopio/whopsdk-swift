@@ -46,12 +46,12 @@ import WhopSDK
                       "properties": [
                         {
                           "breakdown_modes": [
-                            "public"
+                            "global"
                           ],
-                          "description": "Member of the team of a partner organization, prefixed `mber_`.",
-                          "key": "member",
+                          "description": "Business that the figures came from, prefixed `biz_`. Figures of users, and figures that came from no business, have no account.",
+                          "key": "account",
                           "modes": [
-                            "public"
+                            "global"
                           ]
                         }
                       ],
@@ -105,12 +105,12 @@ import WhopSDK
                     properties: [
                         ListStatsResponseDataItemPropertiesItem(
                             breakdownModes: [
-                                "public"
+                                "global"
                             ],
-                            description: Nullable<String>.value("Member of the team of a partner organization, prefixed `mber_`."),
-                            key: "member",
+                            description: Nullable<String>.value("Business that the figures came from, prefixed `biz_`. Figures of users, and figures that came from no business, have no account."),
+                            key: "account",
                             modes: [
-                                "public"
+                                "global"
                             ]
                         )
                     ],
