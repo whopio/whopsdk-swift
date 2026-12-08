@@ -7,6 +7,7 @@ public struct AdStat: Codable, Hashable, Sendable {
     public let adGroupId: String
     /// The ad's ID, prefixed `ad_`, as sent.
     public let adId: String
+    public let breakdowns: [AdStatBreakdown]
     /// Always 0. Whop stores no clicks for a runner's hour: an ad's clicks are its Whop pixel page views, counted when its stats are shown.
     public let clicks: Int
     /// Start of the hour, as an ISO 8601 timestamp.
@@ -22,6 +23,7 @@ public struct AdStat: Codable, Hashable, Sendable {
         adCampaignId: String,
         adGroupId: String,
         adId: String,
+        breakdowns: [AdStatBreakdown],
         clicks: Int,
         hourStartedAt: String,
         impressions: Int,
@@ -31,6 +33,7 @@ public struct AdStat: Codable, Hashable, Sendable {
         self.adCampaignId = adCampaignId
         self.adGroupId = adGroupId
         self.adId = adId
+        self.breakdowns = breakdowns
         self.clicks = clicks
         self.hourStartedAt = hourStartedAt
         self.impressions = impressions
@@ -43,6 +46,7 @@ public struct AdStat: Codable, Hashable, Sendable {
         self.adCampaignId = try container.decode(String.self, forKey: .adCampaignId)
         self.adGroupId = try container.decode(String.self, forKey: .adGroupId)
         self.adId = try container.decode(String.self, forKey: .adId)
+        self.breakdowns = try container.decode([AdStatBreakdown].self, forKey: .breakdowns)
         self.clicks = try container.decode(Int.self, forKey: .clicks)
         self.hourStartedAt = try container.decode(String.self, forKey: .hourStartedAt)
         self.impressions = try container.decode(Int.self, forKey: .impressions)
@@ -56,6 +60,7 @@ public struct AdStat: Codable, Hashable, Sendable {
         try container.encode(self.adCampaignId, forKey: .adCampaignId)
         try container.encode(self.adGroupId, forKey: .adGroupId)
         try container.encode(self.adId, forKey: .adId)
+        try container.encode(self.breakdowns, forKey: .breakdowns)
         try container.encode(self.clicks, forKey: .clicks)
         try container.encode(self.hourStartedAt, forKey: .hourStartedAt)
         try container.encode(self.impressions, forKey: .impressions)
@@ -67,6 +72,7 @@ public struct AdStat: Codable, Hashable, Sendable {
         case adCampaignId = "ad_campaign_id"
         case adGroupId = "ad_group_id"
         case adId = "ad_id"
+        case breakdowns
         case clicks
         case hourStartedAt = "hour_started_at"
         case impressions

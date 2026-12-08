@@ -139,6 +139,19 @@ import WhopSDK
                   "ad_campaign_id": "adcamp_xxxxxxxxxxxxxx",
                   "ad_group_id": "adgrp_xxxxxxxxxxxxxx",
                   "ad_id": "ad_xxxxxxxxxxxxxx",
+                  "breakdowns": [
+                    {
+                      "dimension": "age",
+                      "impressions": 2400,
+                      "spend": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "value": "male"
+                    }
+                  ],
                   "clicks": 0,
                   "hour_started_at": "2026-01-01T12:00:00.000Z",
                   "impressions": 6000,
@@ -161,6 +174,19 @@ import WhopSDK
             adCampaignId: "adcamp_xxxxxxxxxxxxxx",
             adGroupId: "adgrp_xxxxxxxxxxxxxx",
             adId: "ad_xxxxxxxxxxxxxx",
+            breakdowns: [
+                AdStatBreakdown(
+                    dimension: AdStatBreakdownDimension.age,
+                    impressions: 2400,
+                    spend: Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    ),
+                    value: "male"
+                )
+            ],
             clicks: 0,
             hourStartedAt: "2026-01-01T12:00:00.000Z",
             impressions: 6000,
@@ -193,6 +219,30 @@ import WhopSDK
                   "ad_campaign_id": "ad_campaign_id",
                   "ad_group_id": "ad_group_id",
                   "ad_id": "ad_id",
+                  "breakdowns": [
+                    {
+                      "dimension": "age",
+                      "impressions": 1,
+                      "spend": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "value": "value"
+                    },
+                    {
+                      "dimension": "age",
+                      "impressions": 1,
+                      "spend": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "value": "value"
+                    }
+                  ],
                   "clicks": 1,
                   "hour_started_at": "hour_started_at",
                   "impressions": 1,
@@ -215,6 +265,30 @@ import WhopSDK
             adCampaignId: "ad_campaign_id",
             adGroupId: "ad_group_id",
             adId: "ad_id",
+            breakdowns: [
+                AdStatBreakdown(
+                    dimension: AdStatBreakdownDimension.age,
+                    impressions: 1,
+                    spend: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    ),
+                    value: "value"
+                ),
+                AdStatBreakdown(
+                    dimension: AdStatBreakdownDimension.age,
+                    impressions: 1,
+                    spend: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    ),
+                    value: "value"
+                )
+            ],
             clicks: 1,
             hourStartedAt: "hour_started_at",
             impressions: 1,

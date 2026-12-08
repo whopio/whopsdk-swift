@@ -559,6 +559,8 @@ Sources/Schemas/AdPlatformIssueCategory.swift
 Sources/Schemas/AdPlatformIssueResourceType.swift
 Sources/Schemas/AdResultEvent.swift
 Sources/Schemas/AdStat.swift
+Sources/Schemas/AdStatBreakdown.swift
+Sources/Schemas/AdStatBreakdownDimension.swift
 Sources/Schemas/AdStatus.swift
 Sources/Schemas/AdText.swift
 Sources/Schemas/AdsCertification.swift
@@ -3332,6 +3334,10 @@ Sources/Schemas/ReportIssuesAdsRequestIssuesItem.swift
 Sources/Schemas/ReportIssuesAdsRequestIssuesItemPolicy.swift
 Sources/Schemas/ReportIssuesAdsRequestIssuesItemReason.swift
 Sources/Schemas/ReportIssuesAdsResponse.swift
+Sources/Schemas/ReportStatsAdsRequestBreakdownsItem.swift
+Sources/Schemas/ReportStatsAdsRequestBreakdownsItemDimension.swift
+Sources/Schemas/ReportStatsAdsRequestBreakdownsItemImpressions.swift
+Sources/Schemas/ReportStatsAdsRequestBreakdownsItemSpend.swift
 Sources/Schemas/ReportStatsAdsRequestImpressions.swift
 Sources/Schemas/ReportStatsAdsRequestSpend.swift
 Sources/Schemas/RequestCardPresentOnboardingPaymentMethodTypesRequestPlatform.swift
