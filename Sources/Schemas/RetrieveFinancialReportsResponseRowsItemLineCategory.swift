@@ -97,6 +97,8 @@ public enum RetrieveFinancialReportsResponseRowsItemLineCategory: String, Codabl
     case disputeSettlementReversal = "dispute_settlement_reversal"
     case disputeUnreconciledClearing = "dispute_unreconciled_clearing"
     case disputeUnreconciledReversal = "dispute_unreconciled_reversal"
+    case economicIntelligenceIncomeExpense = "economic_intelligence_income_expense"
+    case economicIntelligenceIncomeReceipt = "economic_intelligence_income_receipt"
     case economicIntelligencePercentageFee = "economic_intelligence_percentage_fee"
     case externalAccountConnectionFee = "external_account_connection_fee"
     case externalCardLoadDeposit = "external_card_load_deposit"

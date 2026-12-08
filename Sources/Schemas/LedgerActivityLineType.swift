@@ -31,6 +31,8 @@ public enum LedgerActivityLineType: String, Codable, Hashable, CaseIterable, Sen
     case threeDsFixedFee = "three_ds_fixed_fee"
     case whopProcessingFee = "whop_processing_fee"
     case economicIntelligencePercentageFee = "economic_intelligence_percentage_fee"
+    case economicIntelligenceIncomeExpense = "economic_intelligence_income_expense"
+    case economicIntelligenceIncomeReceipt = "economic_intelligence_income_receipt"
     case highRiskMerchantFee = "high_risk_merchant_fee"
     case disputeInsuranceFee = "dispute_insurance_fee"
     case fraudPreventionFee = "fraud_prevention_fee"
