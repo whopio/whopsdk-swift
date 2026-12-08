@@ -1108,8 +1108,8 @@ import WhopSDK
                     "type": "external"
                   },
                   "payout_request_id": "cofr_xxxxxxxxxxxxx",
-                  "recipient_name": "Rishabh J.",
-                  "sender_name": "Whop Blueprints",
+                  "recipient_name": "Rowan T.",
+                  "sender_name": "Example Studio",
                   "source": "api",
                   "speed": "standard",
                   "statement_descriptor": "MYCOMPANY",
@@ -1190,8 +1190,8 @@ import WhopSDK
                 type: RetrievePayoutsResponsePayoutMethodType.external
             )),
             payoutRequestId: Nullable<String>.value("cofr_xxxxxxxxxxxxx"),
-            recipientName: Optional(Nullable<String>.value("Rishabh J.")),
-            senderName: Optional(Nullable<String>.value("Whop Blueprints")),
+            recipientName: Optional(Nullable<String>.value("Rowan T.")),
+            senderName: Optional(Nullable<String>.value("Example Studio")),
             source: Optional(Nullable<RetrievePayoutsResponseSource>.value(RetrievePayoutsResponseSource.api)),
             speed: RetrievePayoutsResponseSpeed.standard,
             statementDescriptor: Optional(Nullable<String>.value("MYCOMPANY")),
