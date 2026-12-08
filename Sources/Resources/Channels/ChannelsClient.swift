@@ -43,16 +43,17 @@ public final class ChannelsClient: Sendable {
     /// - Parameter pinned: `true` returns private and support channels you have pinned; `false` returns those you have not. Requires authenticating as a user.
     /// - Parameter viewed: `true` returns community channels you have opened; `false` returns those you never have. Requires authenticating as a user.
     /// - Parameter requested: `true` returns your pending direct-message requests; `false` returns your accepted private channels. Requires `private` in `kind` and authenticating as a user. With `support` also in `kind`, `false` keeps support channels and `true` returns only pending requests.
+    /// - Parameter hasMessages: `true` returns channels with a cached `last_message_at` timestamp. `false` returns channels without one. Omit to return both. Deleted or moderated messages may leave a timestamp. Pending messages may not set one.
     /// - Parameter order: The field to sort by. Defaults to `last_viewed_at` for community channels and `last_message_at` for private and support channels. Ties sort in a stable order. Cannot be supplied with updated_after.
     /// - Parameter includeMembers: Members to include for private and support channels, with their public profiles. `current` includes current members. `current_and_deleted` also includes former members, marked with `deleted_at`. Omit or pass `null` to leave out members.
     /// - Parameter includeLastMessage: Include the most recent message you can see, with its author.
     /// - Parameter direction: The sort direction. Defaults to `desc`. Cannot be supplied with updated_after.
     /// - Parameter includeDeleted: Include redacted entries for deleted channels and your removed memberships. Use deleted_at to remove these channels from your cache.
-    /// - Parameter updatedAfter: Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, created_before, or created_after.
+    /// - Parameter updatedAfter: Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, created_before, or created_after.
     /// - Parameter createdBefore: Return only channels created before this ISO 8601 timestamp.
     /// - Parameter createdAfter: Return only channels created after this ISO 8601 timestamp.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func list(first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, includeTotalCount: Bool? = nil, kind: [ListChannelsRequestKindItem]? = nil, supportRole: ListChannelsRequestSupportRole? = nil, accountId: String? = nil, externalId: String? = nil, query: String? = nil, status: ListChannelsRequestStatus? = nil, awaitingReply: Bool? = nil, unread: Bool? = nil, pinned: Bool? = nil, viewed: Bool? = nil, requested: Bool? = nil, order: ListChannelsRequestOrder? = nil, includeMembers: Nullable<ListChannelsRequestIncludeMembers>? = nil, includeLastMessage: Bool? = nil, direction: ListChannelsRequestDirection? = nil, includeDeleted: Bool? = nil, updatedAfter: String? = nil, createdBefore: String? = nil, createdAfter: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListChannelsResponse {
+    public func list(first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, includeTotalCount: Bool? = nil, kind: [ListChannelsRequestKindItem]? = nil, supportRole: ListChannelsRequestSupportRole? = nil, accountId: String? = nil, externalId: String? = nil, query: String? = nil, status: ListChannelsRequestStatus? = nil, awaitingReply: Bool? = nil, unread: Bool? = nil, pinned: Bool? = nil, viewed: Bool? = nil, requested: Bool? = nil, hasMessages: Bool? = nil, order: ListChannelsRequestOrder? = nil, includeMembers: Nullable<ListChannelsRequestIncludeMembers>? = nil, includeLastMessage: Bool? = nil, direction: ListChannelsRequestDirection? = nil, includeDeleted: Bool? = nil, updatedAfter: String? = nil, createdBefore: String? = nil, createdAfter: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListChannelsResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/channels",
@@ -73,6 +74,7 @@ public final class ChannelsClient: Sendable {
                 "pinned": pinned.map { .bool($0) }, 
                 "viewed": viewed.map { .bool($0) }, 
                 "requested": requested.map { .bool($0) }, 
+                "has_messages": hasMessages.map { .bool($0) }, 
                 "order": order.map { .string($0.rawValue) }, 
                 "include_members": includeMembers?.wrappedValue.map { .string($0.rawValue) }, 
                 "include_last_message": includeLastMessage.map { .bool($0) }, 

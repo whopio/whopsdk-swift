@@ -12223,7 +12223,7 @@ try await main()
 </details>
 
 ## Channels
-<details><summary><code>client.channels.<a href="/Sources/Resources/Channels/ChannelsClient.swift">list</a>(first: Int?, after: String?, last: Int?, before: String?, includeTotalCount: Bool?, kind: [ListChannelsRequestKindItem]?, supportRole: ListChannelsRequestSupportRole?, accountId: String?, externalId: String?, query: String?, status: ListChannelsRequestStatus?, awaitingReply: Bool?, unread: Bool?, pinned: Bool?, viewed: Bool?, requested: Bool?, order: ListChannelsRequestOrder?, includeMembers: Nullable&lt;ListChannelsRequestIncludeMembers&gt;?, includeLastMessage: Bool?, direction: ListChannelsRequestDirection?, includeDeleted: Bool?, updatedAfter: String?, createdBefore: String?, createdAfter: String?, requestOptions: RequestOptions?) -> ListChannelsResponse</code></summary>
+<details><summary><code>client.channels.<a href="/Sources/Resources/Channels/ChannelsClient.swift">list</a>(first: Int?, after: String?, last: Int?, before: String?, includeTotalCount: Bool?, kind: [ListChannelsRequestKindItem]?, supportRole: ListChannelsRequestSupportRole?, accountId: String?, externalId: String?, query: String?, status: ListChannelsRequestStatus?, awaitingReply: Bool?, unread: Bool?, pinned: Bool?, viewed: Bool?, requested: Bool?, hasMessages: Bool?, order: ListChannelsRequestOrder?, includeMembers: Nullable&lt;ListChannelsRequestIncludeMembers&gt;?, includeLastMessage: Bool?, direction: ListChannelsRequestDirection?, includeDeleted: Bool?, updatedAfter: String?, createdBefore: String?, createdAfter: String?, requestOptions: RequestOptions?) -> ListChannelsResponse</code></summary>
 <dl>
 <dd>
 
@@ -12407,6 +12407,14 @@ try await main()
 <dl>
 <dd>
 
+**hasMessages:** `Bool?` — `true` returns channels with a cached `last_message_at` timestamp. `false` returns channels without one. Omit to return both. Deleted or moderated messages may leave a timestamp. Pending messages may not set one.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **order:** `ListChannelsRequestOrder?` — The field to sort by. Defaults to `last_viewed_at` for community channels and `last_message_at` for private and support channels. Ties sort in a stable order. Cannot be supplied with updated_after.
     
 </dd>
@@ -12447,7 +12455,7 @@ try await main()
 <dl>
 <dd>
 
-**updatedAfter:** `String?` — Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, created_before, or created_after.
+**updatedAfter:** `String?` — Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, created_before, or created_after.
     
 </dd>
 </dl>
