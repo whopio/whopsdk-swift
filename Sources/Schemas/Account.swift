@@ -91,7 +91,7 @@ public struct Account: Codable, Hashable, Sendable {
     public let platformCredits: [Money]
     /// The account's privacy policy document, or `null` if they have not published one.
     public let privacyPolicy: Nullable<File>
-    /// Tax classification code applied by default to the account's products, with `id`, `name`, and `product_type`. `null` when no default is set.
+    /// Default tax code for the account's products. `null` when the account has no default tax code.
     public let productTaxCode: Nullable<[String: JSONValue]>
     /// DEPRECATED: Use the `GET /economic_intelligence?account_id={account_id}` endpoint instead.
     public let recommendedActions: Nullable<[AccountRecommendedAction]>

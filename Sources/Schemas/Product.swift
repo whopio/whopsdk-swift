@@ -48,15 +48,15 @@ public struct Product: Codable, Hashable, Sendable {
     public let metadata: Nullable<[String: JSONValue]>
     /// User who owns the account selling this product.
     public let ownerUser: Nullable<[String: JSONValue]>
-    /// Tax classification code for this product, or `null` if no tax code is set. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`. See [Tax Categories](/api-reference/products/tax-categories).
+    /// Tax code for this product. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`. `null` when the product has no tax code.
     public let productTaxCode: Nullable<[String: JSONValue]>
     /// Published customer reviews for this product.
     public let publishedReviewsCount: Double
     /// URL slug for the product's public link.
     public let route: String
-    /// What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. `null` until a category is set.
+    /// Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's `tax_remitted_by` is `self`, a tax code on the product or the account takes priority. See [Tax Categories](/api-reference/products/tax-categories) for the meaning of each value. `null` when the product has no category.
     public let taxCategory: Nullable<ProductTaxCategory>
-    /// Who set `tax_category`. `self` means the account set it and can change it. `whop` means Whop set it, and an update that sends a different category returns a `409`. `null` when `tax_category` is `null`.
+    /// Who set `tax_category`. `self` means that the account set it. The account can change it. `whop` means that Whop set it. An update that sends a different category returns a `409`. `null` when `tax_category` is `null`.
     public let taxCategorySetBy: Nullable<ProductTaxCategorySetBy>
     /// Product display name shown to customers.
     public let title: String
