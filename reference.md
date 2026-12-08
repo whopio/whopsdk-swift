@@ -31484,7 +31484,7 @@ try await main()
 </dl>
 </details>
 
-## Payment Method Types
+## PaymentMethodTypes
 <details><summary><code>client.paymentMethodTypes.<a href="/Sources/Resources/PaymentMethodTypes/PaymentMethodTypesClient.swift">retrieveCardPresentOnboarding</a>(accountId: String?, platform: RetrieveCardPresentOnboardingPaymentMethodTypesRequestPlatform, requestOptions: RequestOptions?) -> CardPresentOnboarding</code></summary>
 <dl>
 <dd>
