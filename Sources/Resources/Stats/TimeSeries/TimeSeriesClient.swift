@@ -64,10 +64,11 @@ public final class TimeSeriesClient: Sendable {
     /// | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
     /// | `status` | Status of the records a metric counts, such as `pending` or `completed`. |
     /// | `tier` | Partner tier of a payout: `first`, `second`, `blueprint` or `deal_participants`. |
+    /// - Parameter breakdownLimit: With `breakdown_by`, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a `null` `id`. Takes one metric and no `compare_to`.
     /// - Parameter window: Trailing span that each value includes, such as `30d`. Each metric must have the window.
     /// - Parameter interval: Length of each row of the series. Each metric must have the interval.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func build(metrics: String, mode: BuildTimeSeriesRequestMode? = nil, accountId: String? = nil, accountIds: String? = nil, userId: String? = nil, period: String? = nil, from: String? = nil, to: String? = nil, compareTo: BuildTimeSeriesRequestCompareTo? = nil, breakdownBy: String? = nil, window: String? = nil, interval: BuildTimeSeriesRequestInterval, requestOptions: RequestOptions? = nil) async throws -> BuildTimeSeriesResponse {
+    public func build(metrics: String, mode: BuildTimeSeriesRequestMode? = nil, accountId: String? = nil, accountIds: String? = nil, userId: String? = nil, period: String? = nil, from: String? = nil, to: String? = nil, compareTo: BuildTimeSeriesRequestCompareTo? = nil, breakdownBy: String? = nil, breakdownLimit: Int? = nil, window: String? = nil, interval: BuildTimeSeriesRequestInterval, requestOptions: RequestOptions? = nil) async throws -> BuildTimeSeriesResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/stats/time_series",
@@ -82,6 +83,7 @@ public final class TimeSeriesClient: Sendable {
                 "to": to.map { .string($0) }, 
                 "compare_to": compareTo.map { .string($0.rawValue) }, 
                 "breakdown_by": breakdownBy.map { .string($0) }, 
+                "breakdown_limit": breakdownLimit.map { .int($0) }, 
                 "window": window.map { .string($0) }, 
                 "interval": .string(interval.rawValue)
             ],

@@ -52252,7 +52252,7 @@ Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
 </details>
 
 ## Stats Reports
-<details><summary><code>client.stats.reports.<a href="/Sources/Resources/Stats/Reports/ReportsClient.swift">build</a>(metrics: String, mode: BuildReportsRequestMode?, accountId: String?, accountIds: String?, userId: String?, period: String?, from: String?, to: String?, compareTo: BuildReportsRequestCompareTo?, breakdownBy: String?, window: String?, aggregation: BuildReportsRequestAggregation?, interval: String?, order: String?, direction: BuildReportsRequestDirection?, first: Int?, after: String?, requestOptions: RequestOptions?) -> BuildReportsResponse</code></summary>
+<details><summary><code>client.stats.reports.<a href="/Sources/Resources/Stats/Reports/ReportsClient.swift">build</a>(metrics: String, mode: BuildReportsRequestMode?, accountId: String?, accountIds: String?, userId: String?, period: String?, from: String?, to: String?, compareTo: BuildReportsRequestCompareTo?, breakdownBy: String?, breakdownLimit: Int?, window: String?, aggregation: BuildReportsRequestAggregation?, interval: String?, order: String?, direction: BuildReportsRequestDirection?, first: Int?, after: String?, requestOptions: RequestOptions?) -> BuildReportsResponse</code></summary>
 <dl>
 <dd>
 
@@ -52409,6 +52409,14 @@ Property that splits the answer into one row for each value, such as `source`. E
 | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
 | `status` | Status of the records a metric counts, such as `pending` or `completed`. |
 | `tier` | Partner tier of a payout: `first`, `second`, `blueprint` or `deal_participants`. |
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**breakdownLimit:** `Int?` — With `breakdown_by`, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a `null` `id`. Takes one metric and no `compare_to`.
     
 </dd>
 </dl>
@@ -52849,7 +52857,7 @@ try await main()
 </details>
 
 ## Stats TimeSeries
-<details><summary><code>client.stats.timeSeries.<a href="/Sources/Resources/Stats/TimeSeries/TimeSeriesClient.swift">build</a>(metrics: String, mode: BuildTimeSeriesRequestMode?, accountId: String?, accountIds: String?, userId: String?, period: String?, from: String?, to: String?, compareTo: BuildTimeSeriesRequestCompareTo?, breakdownBy: String?, window: String?, interval: BuildTimeSeriesRequestInterval, requestOptions: RequestOptions?) -> BuildTimeSeriesResponse</code></summary>
+<details><summary><code>client.stats.timeSeries.<a href="/Sources/Resources/Stats/TimeSeries/TimeSeriesClient.swift">build</a>(metrics: String, mode: BuildTimeSeriesRequestMode?, accountId: String?, accountIds: String?, userId: String?, period: String?, from: String?, to: String?, compareTo: BuildTimeSeriesRequestCompareTo?, breakdownBy: String?, breakdownLimit: Int?, window: String?, interval: BuildTimeSeriesRequestInterval, requestOptions: RequestOptions?) -> BuildTimeSeriesResponse</code></summary>
 <dl>
 <dd>
 
@@ -53009,6 +53017,14 @@ Property that splits the answer into one row for each value, such as `source`. E
 | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
 | `status` | Status of the records a metric counts, such as `pending` or `completed`. |
 | `tier` | Partner tier of a payout: `first`, `second`, `blueprint` or `deal_participants`. |
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**breakdownLimit:** `Int?` — With `breakdown_by`, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a `null` `id`. Takes one metric and no `compare_to`.
     
 </dd>
 </dl>

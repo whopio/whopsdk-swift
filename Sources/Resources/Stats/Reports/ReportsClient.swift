@@ -61,6 +61,7 @@ public final class ReportsClient: Sendable {
     /// | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |
     /// | `status` | Status of the records a metric counts, such as `pending` or `completed`. |
     /// | `tier` | Partner tier of a payout: `first`, `second`, `blueprint` or `deal_participants`. |
+    /// - Parameter breakdownLimit: With `breakdown_by`, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a `null` `id`. Takes one metric and no `compare_to`.
     /// - Parameter window: Trailing span that each value includes, such as `30d`. Each metric must have the window.
     /// - Parameter aggregation: How each metric becomes one value over the period. Defaults to the first aggregation of each metric.
     /// - Parameter interval: Interval that `aggregation=average` divides by, such as `day`. Required with `average`. Not used with other aggregations.
@@ -69,7 +70,7 @@ public final class ReportsClient: Sendable {
     /// - Parameter first: Number of results to return from the start of the range.
     /// - Parameter after: Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func build(metrics: String, mode: BuildReportsRequestMode? = nil, accountId: String? = nil, accountIds: String? = nil, userId: String? = nil, period: String? = nil, from: String? = nil, to: String? = nil, compareTo: BuildReportsRequestCompareTo? = nil, breakdownBy: String? = nil, window: String? = nil, aggregation: BuildReportsRequestAggregation? = nil, interval: String? = nil, order: String? = nil, direction: BuildReportsRequestDirection? = nil, first: Int? = nil, after: String? = nil, requestOptions: RequestOptions? = nil) async throws -> BuildReportsResponse {
+    public func build(metrics: String, mode: BuildReportsRequestMode? = nil, accountId: String? = nil, accountIds: String? = nil, userId: String? = nil, period: String? = nil, from: String? = nil, to: String? = nil, compareTo: BuildReportsRequestCompareTo? = nil, breakdownBy: String? = nil, breakdownLimit: Int? = nil, window: String? = nil, aggregation: BuildReportsRequestAggregation? = nil, interval: String? = nil, order: String? = nil, direction: BuildReportsRequestDirection? = nil, first: Int? = nil, after: String? = nil, requestOptions: RequestOptions? = nil) async throws -> BuildReportsResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/stats/reports",
@@ -84,6 +85,7 @@ public final class ReportsClient: Sendable {
                 "to": to.map { .string($0) }, 
                 "compare_to": compareTo.map { .string($0.rawValue) }, 
                 "breakdown_by": breakdownBy.map { .string($0) }, 
+                "breakdown_limit": breakdownLimit.map { .int($0) }, 
                 "window": window.map { .string($0) }, 
                 "aggregation": aggregation.map { .string($0.rawValue) }, 
                 "interval": interval.map { .string($0) }, 

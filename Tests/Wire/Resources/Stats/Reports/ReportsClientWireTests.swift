@@ -88,7 +88,7 @@ import WhopSDK
                                 )), 
                                 "source": Nullable<StatsReportValue>.value(StatsReportValue.statsPropertyValue(
                                     StatsPropertyValue(
-                                        id: "payments",
+                                        id: Nullable<String>.value("payments"),
                                         name: Nullable<String>.value("Payments")
                                     )
                                 ))
@@ -145,14 +145,18 @@ import WhopSDK
                         "rows": [
                           {
                             "rows": {
-                              "id": "id",
-                              "name": "name"
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
                             }
                           },
                           {
                             "rows": {
-                              "id": "id",
-                              "name": "name"
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
                             }
                           }
                         ]
@@ -167,14 +171,18 @@ import WhopSDK
                         "rows": [
                           {
                             "rows": {
-                              "id": "id",
-                              "name": "name"
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
                             }
                           },
                           {
                             "rows": {
-                              "id": "id",
-                              "name": "name"
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
                             }
                           }
                         ]
@@ -224,18 +232,22 @@ import WhopSDK
                         ),
                         rows: [
                             [
-                                "rows": Nullable<StatsReportValue>.value(StatsReportValue.statsPropertyValue(
-                                    StatsPropertyValue(
-                                        id: "id",
-                                        name: Nullable<String>.value("name")
+                                "rows": Nullable<StatsReportValue>.value(StatsReportValue.money(
+                                    Money(
+                                        amount: "amount",
+                                        currency: "currency",
+                                        decimals: 1,
+                                        displayDecimals: 1
                                     )
                                 ))
                             ],
                             [
-                                "rows": Nullable<StatsReportValue>.value(StatsReportValue.statsPropertyValue(
-                                    StatsPropertyValue(
-                                        id: "id",
-                                        name: Nullable<String>.value("name")
+                                "rows": Nullable<StatsReportValue>.value(StatsReportValue.money(
+                                    Money(
+                                        amount: "amount",
+                                        currency: "currency",
+                                        decimals: 1,
+                                        displayDecimals: 1
                                     )
                                 ))
                             ]
@@ -250,18 +262,22 @@ import WhopSDK
                         ),
                         rows: [
                             [
-                                "rows": Nullable<StatsReportValue>.value(StatsReportValue.statsPropertyValue(
-                                    StatsPropertyValue(
-                                        id: "id",
-                                        name: Nullable<String>.value("name")
+                                "rows": Nullable<StatsReportValue>.value(StatsReportValue.money(
+                                    Money(
+                                        amount: "amount",
+                                        currency: "currency",
+                                        decimals: 1,
+                                        displayDecimals: 1
                                     )
                                 ))
                             ],
                             [
-                                "rows": Nullable<StatsReportValue>.value(StatsReportValue.statsPropertyValue(
-                                    StatsPropertyValue(
-                                        id: "id",
-                                        name: Nullable<String>.value("name")
+                                "rows": Nullable<StatsReportValue>.value(StatsReportValue.money(
+                                    Money(
+                                        amount: "amount",
+                                        currency: "currency",
+                                        decimals: 1,
+                                        displayDecimals: 1
                                     )
                                 ))
                             ]

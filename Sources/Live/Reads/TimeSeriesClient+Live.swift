@@ -14,6 +14,7 @@ extension TimeSeriesClient {
         to: String? = nil,
         compareTo: BuildTimeSeriesRequestCompareTo? = nil,
         breakdownBy: String? = nil,
+        breakdownLimit: Int? = nil,
         window: String? = nil,
         interval: BuildTimeSeriesRequestInterval,
         requestOptions: RequestOptions? = nil,
@@ -38,6 +39,7 @@ extension TimeSeriesClient {
                 to: to,
                 compareTo: compareTo,
                 breakdownBy: breakdownBy,
+                breakdownLimit: breakdownLimit,
                 window: window,
                 interval: interval,
                 requestOptions: requestOptions
@@ -59,6 +61,7 @@ extension TimeSeriesClient {
         to: String? = nil,
         compareTo: BuildTimeSeriesRequestCompareTo? = nil,
         breakdownBy: String? = nil,
+        breakdownLimit: Int? = nil,
         window: String? = nil,
         interval: BuildTimeSeriesRequestInterval,
         requestOptions: RequestOptions? = nil,
@@ -89,6 +92,7 @@ extension TimeSeriesClient {
                 to: to,
                 compareTo: compareTo,
                 breakdownBy: breakdownBy,
+                breakdownLimit: breakdownLimit,
                 window: window,
                 interval: interval,
                 requestOptions: requestOptions

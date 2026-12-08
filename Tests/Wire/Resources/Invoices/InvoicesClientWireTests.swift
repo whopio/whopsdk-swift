@@ -110,6 +110,7 @@ import WhopSDK
                         "include_platform_defaults": true
                       },
                       "payment_method_id": "payt_xxxxxxxxxxxxxx",
+                      "pdf_download_url": "https://whop.com/api/invoice_pdf/",
                       "quote": {
                         "accepted_at": "2026-01-01T12:00:00.000Z",
                         "amount_paid": {
@@ -291,6 +292,7 @@ import WhopSDK
                         includePlatformDefaults: true
                     )),
                     paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
+                    pdfDownloadUrl: Nullable<String>.value("https://whop.com/api/invoice_pdf/"),
                     quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
                         acceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                         amountPaid: Money(
@@ -514,6 +516,7 @@ import WhopSDK
                         "include_platform_defaults": true
                       },
                       "payment_method_id": "payment_method_id",
+                      "pdf_download_url": "pdf_download_url",
                       "quote": {
                         "accepted_at": "accepted_at",
                         "amount_paid": {
@@ -718,6 +721,7 @@ import WhopSDK
                         "include_platform_defaults": true
                       },
                       "payment_method_id": "payment_method_id",
+                      "pdf_download_url": "pdf_download_url",
                       "quote": {
                         "accepted_at": "accepted_at",
                         "amount_paid": {
@@ -942,6 +946,7 @@ import WhopSDK
                         includePlatformDefaults: true
                     )),
                     paymentMethodId: Nullable<String>.value("payment_method_id"),
+                    pdfDownloadUrl: Nullable<String>.value("pdf_download_url"),
                     quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
                         acceptedAt: Nullable<String>.value("accepted_at"),
                         amountPaid: Money(
@@ -1146,6 +1151,7 @@ import WhopSDK
                         includePlatformDefaults: true
                     )),
                     paymentMethodId: Nullable<String>.value("payment_method_id"),
+                    pdfDownloadUrl: Nullable<String>.value("pdf_download_url"),
                     quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
                         acceptedAt: Nullable<String>.value("accepted_at"),
                         amountPaid: Money(
@@ -1328,6 +1334,7 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payt_xxxxxxxxxxxxxx",
+                  "pdf_download_url": "https://whop.com/api/invoice_pdf/",
                   "quote": {
                     "accepted_at": "2026-01-01T12:00:00.000Z",
                     "amount_paid": {
@@ -1497,6 +1504,7 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
+            pdfDownloadUrl: Nullable<String>.value("https://whop.com/api/invoice_pdf/"),
             quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
                 acceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                 amountPaid: Money(
@@ -1718,6 +1726,7 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payment_method_id",
+                  "pdf_download_url": "pdf_download_url",
                   "quote": {
                     "accepted_at": "accepted_at",
                     "amount_paid": {
@@ -1930,6 +1939,7 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payment_method_id"),
+            pdfDownloadUrl: Nullable<String>.value("pdf_download_url"),
             quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
                 acceptedAt: Nullable<String>.value("accepted_at"),
                 amountPaid: Money(
@@ -2115,6 +2125,7 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payt_xxxxxxxxxxxxxx",
+                  "pdf_download_url": "https://whop.com/api/invoice_pdf/",
                   "quote": {
                     "accepted_at": "2026-01-01T12:00:00.000Z",
                     "amount_paid": {
@@ -2284,6 +2295,7 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
+            pdfDownloadUrl: Nullable<String>.value("https://whop.com/api/invoice_pdf/"),
             quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
                 acceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                 amountPaid: Money(
@@ -2498,6 +2510,7 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payment_method_id",
+                  "pdf_download_url": "pdf_download_url",
                   "quote": {
                     "accepted_at": "accepted_at",
                     "amount_paid": {
@@ -2710,6 +2723,7 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payment_method_id"),
+            pdfDownloadUrl: Nullable<String>.value("pdf_download_url"),
             quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
                 acceptedAt: Nullable<String>.value("accepted_at"),
                 amountPaid: Money(
@@ -2941,6 +2955,7 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payt_xxxxxxxxxxxxxx",
+                  "pdf_download_url": "https://whop.com/api/invoice_pdf/",
                   "quote": {
                     "accepted_at": "2026-01-01T12:00:00.000Z",
                     "amount_paid": {
@@ -3110,6 +3125,7 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
+            pdfDownloadUrl: Nullable<String>.value("https://whop.com/api/invoice_pdf/"),
             quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
                 acceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                 amountPaid: Money(
@@ -3325,6 +3341,7 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payment_method_id",
+                  "pdf_download_url": "pdf_download_url",
                   "quote": {
                     "accepted_at": "accepted_at",
                     "amount_paid": {
@@ -3537,6 +3554,7 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payment_method_id"),
+            pdfDownloadUrl: Nullable<String>.value("pdf_download_url"),
             quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
                 acceptedAt: Nullable<String>.value("accepted_at"),
                 amountPaid: Money(
@@ -3713,6 +3731,7 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payt_xxxxxxxxxxxxxx",
+                  "pdf_download_url": "https://whop.com/api/invoice_pdf/",
                   "quote": {
                     "accepted_at": "2026-01-01T12:00:00.000Z",
                     "amount_paid": {
@@ -3882,6 +3901,7 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
+            pdfDownloadUrl: Nullable<String>.value("https://whop.com/api/invoice_pdf/"),
             quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
                 acceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                 amountPaid: Money(
@@ -4097,6 +4117,7 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payment_method_id",
+                  "pdf_download_url": "pdf_download_url",
                   "quote": {
                     "accepted_at": "accepted_at",
                     "amount_paid": {
@@ -4309,6 +4330,7 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payment_method_id"),
+            pdfDownloadUrl: Nullable<String>.value("pdf_download_url"),
             quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
                 acceptedAt: Nullable<String>.value("accepted_at"),
                 amountPaid: Money(
@@ -4543,6 +4565,7 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payt_xxxxxxxxxxxxxx",
+                  "pdf_download_url": "https://whop.com/api/invoice_pdf/",
                   "quote": {
                     "accepted_at": "2026-01-01T12:00:00.000Z",
                     "amount_paid": {
@@ -4712,6 +4735,7 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
+            pdfDownloadUrl: Nullable<String>.value("https://whop.com/api/invoice_pdf/"),
             quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
                 acceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                 amountPaid: Money(
@@ -4927,6 +4951,7 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payment_method_id",
+                  "pdf_download_url": "pdf_download_url",
                   "quote": {
                     "accepted_at": "accepted_at",
                     "amount_paid": {
@@ -5139,6 +5164,7 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payment_method_id"),
+            pdfDownloadUrl: Nullable<String>.value("pdf_download_url"),
             quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
                 acceptedAt: Nullable<String>.value("accepted_at"),
                 amountPaid: Money(
@@ -5315,6 +5341,7 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payt_xxxxxxxxxxxxxx",
+                  "pdf_download_url": "https://whop.com/api/invoice_pdf/",
                   "quote": {
                     "accepted_at": "2026-01-01T12:00:00.000Z",
                     "amount_paid": {
@@ -5484,6 +5511,7 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
+            pdfDownloadUrl: Nullable<String>.value("https://whop.com/api/invoice_pdf/"),
             quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
                 acceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                 amountPaid: Money(
@@ -5698,6 +5726,7 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payment_method_id",
+                  "pdf_download_url": "pdf_download_url",
                   "quote": {
                     "accepted_at": "accepted_at",
                     "amount_paid": {
@@ -5910,6 +5939,7 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payment_method_id"),
+            pdfDownloadUrl: Nullable<String>.value("pdf_download_url"),
             quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
                 acceptedAt: Nullable<String>.value("accepted_at"),
                 amountPaid: Money(
@@ -6085,6 +6115,7 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payt_xxxxxxxxxxxxxx",
+                  "pdf_download_url": "https://whop.com/api/invoice_pdf/",
                   "quote": {
                     "accepted_at": "2026-01-01T12:00:00.000Z",
                     "amount_paid": {
@@ -6254,6 +6285,7 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
+            pdfDownloadUrl: Nullable<String>.value("https://whop.com/api/invoice_pdf/"),
             quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
                 acceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                 amountPaid: Money(
@@ -6469,6 +6501,7 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payment_method_id",
+                  "pdf_download_url": "pdf_download_url",
                   "quote": {
                     "accepted_at": "accepted_at",
                     "amount_paid": {
@@ -6681,6 +6714,7 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payment_method_id"),
+            pdfDownloadUrl: Nullable<String>.value("pdf_download_url"),
             quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
                 acceptedAt: Nullable<String>.value("accepted_at"),
                 amountPaid: Money(
@@ -6857,6 +6891,7 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payt_xxxxxxxxxxxxxx",
+                  "pdf_download_url": "https://whop.com/api/invoice_pdf/",
                   "quote": {
                     "accepted_at": "2026-01-01T12:00:00.000Z",
                     "amount_paid": {
@@ -7026,6 +7061,7 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
+            pdfDownloadUrl: Nullable<String>.value("https://whop.com/api/invoice_pdf/"),
             quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
                 acceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                 amountPaid: Money(
@@ -7240,6 +7276,7 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payment_method_id",
+                  "pdf_download_url": "pdf_download_url",
                   "quote": {
                     "accepted_at": "accepted_at",
                     "amount_paid": {
@@ -7452,6 +7489,7 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payment_method_id"),
+            pdfDownloadUrl: Nullable<String>.value("pdf_download_url"),
             quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
                 acceptedAt: Nullable<String>.value("accepted_at"),
                 amountPaid: Money(
@@ -7627,6 +7665,7 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payt_xxxxxxxxxxxxxx",
+                  "pdf_download_url": "https://whop.com/api/invoice_pdf/",
                   "quote": {
                     "accepted_at": "2026-01-01T12:00:00.000Z",
                     "amount_paid": {
@@ -7796,6 +7835,7 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
+            pdfDownloadUrl: Nullable<String>.value("https://whop.com/api/invoice_pdf/"),
             quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
                 acceptedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                 amountPaid: Money(
@@ -8010,6 +8050,7 @@ import WhopSDK
                     "include_platform_defaults": true
                   },
                   "payment_method_id": "payment_method_id",
+                  "pdf_download_url": "pdf_download_url",
                   "quote": {
                     "accepted_at": "accepted_at",
                     "amount_paid": {
@@ -8222,6 +8263,7 @@ import WhopSDK
                 includePlatformDefaults: true
             )),
             paymentMethodId: Nullable<String>.value("payment_method_id"),
+            pdfDownloadUrl: Nullable<String>.value("pdf_download_url"),
             quote: Nullable<InvoiceQuote>.value(InvoiceQuote(
                 acceptedAt: Nullable<String>.value("accepted_at"),
                 amountPaid: Money(

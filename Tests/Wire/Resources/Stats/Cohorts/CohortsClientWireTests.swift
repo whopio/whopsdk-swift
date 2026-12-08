@@ -21,7 +21,8 @@ import WhopSDK
                             "from": "2026-01-01T12:00:00.000Z",
                             "to": "2026-01-01T12:00:00.000Z"
                           }
-                        ]
+                        ],
+                        "size": null
                       }
                     ],
                     "columns": [
@@ -55,7 +56,8 @@ import WhopSDK
                                 from: "2026-01-01T12:00:00.000Z",
                                 to: "2026-01-01T12:00:00.000Z"
                             )
-                        ]
+                        ],
+                        size: .null
                     )
                 ],
                 columns: [
@@ -102,7 +104,8 @@ import WhopSDK
                             "from": "from",
                             "to": "to"
                           }
-                        ]
+                        ],
+                        "size": 1
                       },
                       {
                         "cohort": "cohort",
@@ -119,7 +122,8 @@ import WhopSDK
                             "from": "from",
                             "to": "to"
                           }
-                        ]
+                        ],
+                        "size": 1
                       }
                     ],
                     "columns": [
@@ -167,7 +171,8 @@ import WhopSDK
                                 from: "from",
                                 to: "to"
                             )
-                        ]
+                        ],
+                        size: Nullable<Int>.value(1)
                     ),
                     StatsCohortsCohortsItem(
                         cohort: "cohort",
@@ -184,7 +189,8 @@ import WhopSDK
                                 from: "from",
                                 to: "to"
                             )
-                        ]
+                        ],
+                        size: Nullable<Int>.value(1)
                     )
                 ],
                 columns: [

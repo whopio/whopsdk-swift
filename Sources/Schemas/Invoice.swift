@@ -38,6 +38,8 @@ public struct Invoice: Codable, Hashable, Sendable {
     /// The payment methods the customer can choose from when paying through the invoice's checkout link. It takes precedence over the invoice's variants and the account. `null` when the invoice uses its variants' payment methods.
     public let paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>
     public let paymentMethodId: Nullable<String>
+    /// A durable link that downloads this invoice as a PDF. Unlike a checkout link it keeps working after the invoice is paid, so you can share it with the customer for their records. The PDF shows the customer's name, email, and billing address, so anyone with the link can see them. Present once the invoice is issued, to team members who can read the customer's details. `null` while the invoice is a draft or when you cannot read those details. Also `null` on an unauthenticated read with the invoice or quote token.
+    public let pdfDownloadUrl: Nullable<String>
     /// The quote this draft was emailed as: when it was sent and signed, its deposit, and the invoices that bill it. `null` until the draft is first sent with `send_as` set to `quote`. That send also sets the deposit, so an invoice without a quote has no deposit.
     public let quote: Nullable<InvoiceQuote>
     public let recipientEmails: [String]
@@ -92,6 +94,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         paidAt: Nullable<String>,
         paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>,
         paymentMethodId: Nullable<String>,
+        pdfDownloadUrl: Nullable<String>,
         quote: Nullable<InvoiceQuote>,
         recipientEmails: [String],
         scheduledChargeAt: Nullable<String>,
@@ -136,6 +139,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         self.paidAt = paidAt
         self.paymentMethodConfiguration = paymentMethodConfiguration
         self.paymentMethodId = paymentMethodId
+        self.pdfDownloadUrl = pdfDownloadUrl
         self.quote = quote
         self.recipientEmails = recipientEmails
         self.scheduledChargeAt = scheduledChargeAt
@@ -183,6 +187,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         self.paidAt = try container.decode(Nullable<String>.self, forKey: .paidAt)
         self.paymentMethodConfiguration = try container.decode(Nullable<CheckoutSessionPaymentMethodConfiguration>.self, forKey: .paymentMethodConfiguration)
         self.paymentMethodId = try container.decode(Nullable<String>.self, forKey: .paymentMethodId)
+        self.pdfDownloadUrl = try container.decode(Nullable<String>.self, forKey: .pdfDownloadUrl)
         self.quote = try container.decode(Nullable<InvoiceQuote>.self, forKey: .quote)
         self.recipientEmails = try container.decode([String].self, forKey: .recipientEmails)
         self.scheduledChargeAt = try container.decode(Nullable<String>.self, forKey: .scheduledChargeAt)
@@ -231,6 +236,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         try container.encode(self.paidAt, forKey: .paidAt)
         try container.encode(self.paymentMethodConfiguration, forKey: .paymentMethodConfiguration)
         try container.encode(self.paymentMethodId, forKey: .paymentMethodId)
+        try container.encode(self.pdfDownloadUrl, forKey: .pdfDownloadUrl)
         try container.encode(self.quote, forKey: .quote)
         try container.encode(self.recipientEmails, forKey: .recipientEmails)
         try container.encode(self.scheduledChargeAt, forKey: .scheduledChargeAt)
@@ -277,6 +283,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         case paidAt = "paid_at"
         case paymentMethodConfiguration = "payment_method_configuration"
         case paymentMethodId = "payment_method_id"
+        case pdfDownloadUrl = "pdf_download_url"
         case quote
         case recipientEmails = "recipient_emails"
         case scheduledChargeAt = "scheduled_charge_at"

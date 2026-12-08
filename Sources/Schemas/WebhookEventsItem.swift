@@ -86,6 +86,7 @@ public enum WebhookEventsItem: String, Codable, Hashable, CaseIterable, Sendable
     case adCampaignEvents = "ad_campaign.events"
     case adCampaignDeleted = "ad_campaign.deleted"
     case adCampaignClaimEnded = "ad_campaign.claim_ended"
+    case adCampaignClaimEnding = "ad_campaign.claim_ending"
     case adGroupCreated = "ad_group.created"
     case adGroupUpdated = "ad_group.updated"
     case adGroupDeleted = "ad_group.deleted"
