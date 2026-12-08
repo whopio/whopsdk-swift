@@ -44,8 +44,9 @@ public final class AdGroupsClient: Sendable {
     /// - Parameter after: Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     /// - Parameter last: Number of results to return from the end of the range.
     /// - Parameter before: Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    /// - Parameter includeTotalCount: Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func list(accountId: String? = nil, adCampaignId: String? = nil, adCampaignIds: [String]? = nil, status: ListAdGroupsRequestStatus? = nil, query: String? = nil, order: ListAdGroupsRequestOrder? = nil, direction: ListAdGroupsRequestDirection? = nil, createdBefore: String? = nil, createdAfter: String? = nil, statsFrom: String? = nil, statsTo: String? = nil, timeZone: String? = nil, attributionModel: ListAdGroupsRequestAttributionModel? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListAdGroupsResponse {
+    public func list(accountId: String? = nil, adCampaignId: String? = nil, adCampaignIds: [String]? = nil, status: ListAdGroupsRequestStatus? = nil, query: String? = nil, order: ListAdGroupsRequestOrder? = nil, direction: ListAdGroupsRequestDirection? = nil, createdBefore: String? = nil, createdAfter: String? = nil, statsFrom: String? = nil, statsTo: String? = nil, timeZone: String? = nil, attributionModel: ListAdGroupsRequestAttributionModel? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, includeTotalCount: Bool? = nil, requestOptions: RequestOptions? = nil) async throws -> ListAdGroupsResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/ad_groups",
@@ -66,7 +67,8 @@ public final class AdGroupsClient: Sendable {
                 "first": first.map { .int($0) }, 
                 "after": after.map { .string($0) }, 
                 "last": last.map { .int($0) }, 
-                "before": before.map { .string($0) }
+                "before": before.map { .string($0) }, 
+                "include_total_count": includeTotalCount.map { .bool($0) }
             ],
             requestOptions: requestOptions,
             responseType: ListAdGroupsResponse.self

@@ -2133,7 +2133,7 @@ try await main()
 </details>
 
 ## Ad Groups
-<details><summary><code>client.adGroups.<a href="/Sources/Resources/AdGroups/AdGroupsClient.swift">list</a>(accountId: String?, adCampaignId: String?, adCampaignIds: [String]?, status: ListAdGroupsRequestStatus?, query: String?, order: ListAdGroupsRequestOrder?, direction: ListAdGroupsRequestDirection?, createdBefore: String?, createdAfter: String?, statsFrom: String?, statsTo: String?, timeZone: String?, attributionModel: ListAdGroupsRequestAttributionModel?, first: Int?, after: String?, last: Int?, before: String?, requestOptions: RequestOptions?) -> ListAdGroupsResponse</code></summary>
+<details><summary><code>client.adGroups.<a href="/Sources/Resources/AdGroups/AdGroupsClient.swift">list</a>(accountId: String?, adCampaignId: String?, adCampaignIds: [String]?, status: ListAdGroupsRequestStatus?, query: String?, order: ListAdGroupsRequestOrder?, direction: ListAdGroupsRequestDirection?, createdBefore: String?, createdAfter: String?, statsFrom: String?, statsTo: String?, timeZone: String?, attributionModel: ListAdGroupsRequestAttributionModel?, first: Int?, after: String?, last: Int?, before: String?, includeTotalCount: Bool?, requestOptions: RequestOptions?) -> ListAdGroupsResponse</code></summary>
 <dl>
 <dd>
 
@@ -2318,6 +2318,14 @@ try await main()
 <dd>
 
 **before:** `String?` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**includeTotalCount:** `Bool?` — Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
     
 </dd>
 </dl>
@@ -3068,7 +3076,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.ads.<a href="/Sources/Resources/Ads/AdsClient.swift">list</a>(accountId: String?, adCampaignId: String?, adCampaignIds: [String]?, adGroupId: String?, adGroupIds: [String]?, status: ListAdsRequestStatus?, query: String?, order: ListAdsRequestOrder?, direction: ListAdsRequestDirection?, createdBefore: String?, createdAfter: String?, statsFrom: String?, statsTo: String?, timeZone: String?, attributionModel: ListAdsRequestAttributionModel?, first: Int?, after: String?, last: Int?, before: String?, requestOptions: RequestOptions?) -> ListAdsResponse</code></summary>
+<details><summary><code>client.ads.<a href="/Sources/Resources/Ads/AdsClient.swift">list</a>(accountId: String?, adCampaignId: String?, adCampaignIds: [String]?, adGroupId: String?, adGroupIds: [String]?, status: ListAdsRequestStatus?, query: String?, order: ListAdsRequestOrder?, direction: ListAdsRequestDirection?, createdBefore: String?, createdAfter: String?, statsFrom: String?, statsTo: String?, timeZone: String?, attributionModel: ListAdsRequestAttributionModel?, first: Int?, after: String?, last: Int?, before: String?, includeTotalCount: Bool?, requestOptions: RequestOptions?) -> ListAdsResponse</code></summary>
 <dl>
 <dd>
 
@@ -3274,6 +3282,14 @@ try await main()
 <dd>
 
 **before:** `String?` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**includeTotalCount:** `Bool?` — Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
     
 </dd>
 </dl>
@@ -20255,7 +20271,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.experiments.<a href="/Sources/Resources/Experiments/ExperimentsClient.swift">exposures</a>(subject: ExposuresExperimentsRequestSubject?, relatedResource: ExperimentResourceReference?, flagKey: String?, accountId: String?, properties: String?, logExposure: Bool?, requestOptions: RequestOptions?) -> ExposuresExperimentsResponse</code></summary>
+<details><summary><code>client.experiments.<a href="/Sources/Resources/Experiments/ExperimentsClient.swift">exposures</a>(subject: ExposuresExperimentsRequestSubject?, relatedResource: ExperimentResourceReference?, flagKey: String?, flagKeys: [String]?, accountId: String?, properties: String?, logExposure: Bool?, requestOptions: RequestOptions?) -> ExposuresExperimentsResponse</code></summary>
 <dl>
 <dd>
 
@@ -20267,7 +20283,7 @@ try await main()
 <dl>
 <dd>
 
-Evaluates experiments and feature flags for a subject and records an exposure. Pass `flag_key` to evaluate one flag, or omit it to evaluate every active flag in the account and related resource scope. Requires no authentication; when a credential resolves, its authentication method, API key ID, and signed-in user ID are recorded on the exposure event.
+Evaluates experiments and feature flags for a subject and records an exposure. Pass `flag_key` to evaluate one flag, or `flag_keys` to evaluate several flags in one request. Omit both to evaluate every active flag in the account and related resource scope. Requires no authentication. When a credential resolves, the exposure event records its authentication method, API key ID, and signed-in user ID.
 </dd>
 </dl>
 </dd>
@@ -20326,6 +20342,14 @@ try await main()
 <dd>
 
 **flagKey:** `String?` — Flag or experiment to evaluate — the flag_key handle or the `expt_` id. Omit to return all flags the caller qualifies for.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**flagKeys:** `[String]?` — Flags or experiments to evaluate in one request, as flag_key handles or `expt_` IDs. Each key gets the same evaluation and exposure as `flag_key`. The response leaves out a key it cannot assign to the subject. Do not send it with `flag_key`.
     
 </dd>
 </dl>
@@ -33811,7 +33835,7 @@ try await main()
 <dl>
 <dd>
 
-Updates a payment's `shipping_address` or `return_url`.
+Updates a payment's `shipping_address`, `return_url` or `line_items`. On a paid payment with a shipping address, a line can move to another variant of the same product at the same price. The charge doesn't change. The shipping address and lines can change only in the 30 minutes after the membership's first paid payment.
 </dd>
 </dl>
 </dd>

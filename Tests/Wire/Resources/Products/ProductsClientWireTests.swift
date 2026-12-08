@@ -807,6 +807,8 @@ import WhopSDK
                   },
                   "published_reviews_count": 0,
                   "route": "interior-deep-clean",
+                  "tax_category": "community",
+                  "tax_category_set_by": "self",
                   "title": "Interior Deep Clean",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "variant_attributes": {
@@ -1014,6 +1016,8 @@ import WhopSDK
             ]),
             publishedReviewsCount: 0,
             route: "interior-deep-clean",
+            taxCategory: Nullable<ProductTaxCategory>.value(ProductTaxCategory.community),
+            taxCategorySetBy: Nullable<ProductTaxCategorySetBy>.value(ProductTaxCategorySetBy.self),
             title: "Interior Deep Clean",
             updatedAt: "2026-01-01T12:00:00.000Z",
             variantAttributes: Nullable<[String: JSONValue]>.value([
@@ -1256,6 +1260,8 @@ import WhopSDK
                   },
                   "published_reviews_count": 1.1,
                   "route": "route",
+                  "tax_category": "community",
+                  "tax_category_set_by": "self",
                   "title": "title",
                   "updated_at": "updated_at",
                   "variant_attributes": {
@@ -1586,6 +1592,8 @@ import WhopSDK
             ]),
             publishedReviewsCount: 1.1,
             route: "route",
+            taxCategory: Nullable<ProductTaxCategory>.value(ProductTaxCategory.community),
+            taxCategorySetBy: Nullable<ProductTaxCategorySetBy>.value(ProductTaxCategorySetBy.self),
             title: "title",
             updatedAt: "updated_at",
             variantAttributes: Nullable<[String: JSONValue]>.value([
@@ -1919,6 +1927,8 @@ import WhopSDK
                   },
                   "published_reviews_count": 0,
                   "route": "interior-deep-clean",
+                  "tax_category": "community",
+                  "tax_category_set_by": "self",
                   "title": "Interior Deep Clean",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "variant_attributes": {
@@ -2126,6 +2136,8 @@ import WhopSDK
             ]),
             publishedReviewsCount: 0,
             route: "interior-deep-clean",
+            taxCategory: Nullable<ProductTaxCategory>.value(ProductTaxCategory.community),
+            taxCategorySetBy: Nullable<ProductTaxCategorySetBy>.value(ProductTaxCategorySetBy.self),
             title: "Interior Deep Clean",
             updatedAt: "2026-01-01T12:00:00.000Z",
             variantAttributes: Nullable<[String: JSONValue]>.value([
@@ -2356,6 +2368,8 @@ import WhopSDK
                   },
                   "published_reviews_count": 1.1,
                   "route": "route",
+                  "tax_category": "community",
+                  "tax_category_set_by": "self",
                   "title": "title",
                   "updated_at": "updated_at",
                   "variant_attributes": {
@@ -2686,6 +2700,8 @@ import WhopSDK
             ]),
             publishedReviewsCount: 1.1,
             route: "route",
+            taxCategory: Nullable<ProductTaxCategory>.value(ProductTaxCategory.community),
+            taxCategorySetBy: Nullable<ProductTaxCategorySetBy>.value(ProductTaxCategorySetBy.self),
             title: "title",
             updatedAt: "updated_at",
             variantAttributes: Nullable<[String: JSONValue]>.value([
@@ -3075,6 +3091,8 @@ import WhopSDK
                   },
                   "published_reviews_count": 0,
                   "route": "interior-deep-clean",
+                  "tax_category": "community",
+                  "tax_category_set_by": "self",
                   "title": "Interior Deep Clean",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "variant_attributes": {
@@ -3282,6 +3300,8 @@ import WhopSDK
             ]),
             publishedReviewsCount: 0,
             route: "interior-deep-clean",
+            taxCategory: Nullable<ProductTaxCategory>.value(ProductTaxCategory.community),
+            taxCategorySetBy: Nullable<ProductTaxCategorySetBy>.value(ProductTaxCategorySetBy.self),
             title: "Interior Deep Clean",
             updatedAt: "2026-01-01T12:00:00.000Z",
             variantAttributes: Nullable<[String: JSONValue]>.value([
@@ -3516,6 +3536,8 @@ import WhopSDK
                   },
                   "published_reviews_count": 1.1,
                   "route": "route",
+                  "tax_category": "community",
+                  "tax_category_set_by": "self",
                   "title": "title",
                   "updated_at": "updated_at",
                   "variant_attributes": {
@@ -3846,6 +3868,8 @@ import WhopSDK
             ]),
             publishedReviewsCount: 1.1,
             route: "route",
+            taxCategory: Nullable<ProductTaxCategory>.value(ProductTaxCategory.community),
+            taxCategorySetBy: Nullable<ProductTaxCategorySetBy>.value(ProductTaxCategorySetBy.self),
             title: "title",
             updatedAt: "updated_at",
             variantAttributes: Nullable<[String: JSONValue]>.value([
@@ -4180,6 +4204,8 @@ import WhopSDK
                   },
                   "published_reviews_count": 0,
                   "route": "interior-deep-clean",
+                  "tax_category": "community",
+                  "tax_category_set_by": "self",
                   "title": "Interior Deep Clean",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "variant_attributes": {
@@ -4387,6 +4413,8 @@ import WhopSDK
             ]),
             publishedReviewsCount: 0,
             route: "interior-deep-clean",
+            taxCategory: Nullable<ProductTaxCategory>.value(ProductTaxCategory.community),
+            taxCategorySetBy: Nullable<ProductTaxCategorySetBy>.value(ProductTaxCategorySetBy.self),
             title: "Interior Deep Clean",
             updatedAt: "2026-01-01T12:00:00.000Z",
             variantAttributes: Nullable<[String: JSONValue]>.value([
@@ -4617,6 +4645,8 @@ import WhopSDK
                   },
                   "published_reviews_count": 1.1,
                   "route": "route",
+                  "tax_category": "community",
+                  "tax_category_set_by": "self",
                   "title": "title",
                   "updated_at": "updated_at",
                   "variant_attributes": {
@@ -4947,6 +4977,8 @@ import WhopSDK
             ]),
             publishedReviewsCount: 1.1,
             route: "route",
+            taxCategory: Nullable<ProductTaxCategory>.value(ProductTaxCategory.community),
+            taxCategorySetBy: Nullable<ProductTaxCategorySetBy>.value(ProductTaxCategorySetBy.self),
             title: "title",
             updatedAt: "updated_at",
             variantAttributes: Nullable<[String: JSONValue]>.value([
@@ -5280,6 +5312,8 @@ import WhopSDK
                   },
                   "published_reviews_count": 0,
                   "route": "interior-deep-clean",
+                  "tax_category": "community",
+                  "tax_category_set_by": "self",
                   "title": "Interior Deep Clean",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "variant_attributes": {
@@ -5487,6 +5521,8 @@ import WhopSDK
             ]),
             publishedReviewsCount: 0,
             route: "interior-deep-clean",
+            taxCategory: Nullable<ProductTaxCategory>.value(ProductTaxCategory.community),
+            taxCategorySetBy: Nullable<ProductTaxCategorySetBy>.value(ProductTaxCategorySetBy.self),
             title: "Interior Deep Clean",
             updatedAt: "2026-01-01T12:00:00.000Z",
             variantAttributes: Nullable<[String: JSONValue]>.value([
@@ -5717,6 +5753,8 @@ import WhopSDK
                   },
                   "published_reviews_count": 1.1,
                   "route": "route",
+                  "tax_category": "community",
+                  "tax_category_set_by": "self",
                   "title": "title",
                   "updated_at": "updated_at",
                   "variant_attributes": {
@@ -6047,6 +6085,8 @@ import WhopSDK
             ]),
             publishedReviewsCount: 1.1,
             route: "route",
+            taxCategory: Nullable<ProductTaxCategory>.value(ProductTaxCategory.community),
+            taxCategorySetBy: Nullable<ProductTaxCategorySetBy>.value(ProductTaxCategorySetBy.self),
             title: "title",
             updatedAt: "updated_at",
             variantAttributes: Nullable<[String: JSONValue]>.value([

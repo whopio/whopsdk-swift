@@ -16,10 +16,12 @@ extension Requests {
         public let labels: Nullable<[String]>?
         /// Custom key-value pairs to store on the product.
         public let metadata: Nullable<[String: JSONValue]>?
-        /// The unique identifier of the tax classification code. See the available [product categories](https://docs.numeral.com/essentials/product-categories).
+        /// The tax code ID (`ptc_`), or the tax code itself, such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`.
         public let productTaxCodeId: Nullable<String>?
         /// Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
         public let sendWelcomeMessage: Nullable<Bool>?
+        /// What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to keep the current category. Once set, a category can't be cleared, so `null` returns a `400`. Returns a `409` (`tax_category_set_by_whop`) when Whop set a different category.
+        public let taxCategory: UpdateProductsRequestTaxCategory?
         /// The display name of the product. Maximum 80 characters.
         public let title: String?
         /// Whether the product is visible to customers.
@@ -39,6 +41,7 @@ extension Requests {
             metadata: Nullable<[String: JSONValue]>? = nil,
             productTaxCodeId: Nullable<String>? = nil,
             sendWelcomeMessage: Nullable<Bool>? = nil,
+            taxCategory: UpdateProductsRequestTaxCategory? = nil,
             title: String? = nil,
             visibility: String? = nil,
             weight: Nullable<UpdateProductsRequestWeight>? = nil,
@@ -53,6 +56,7 @@ extension Requests {
             self.metadata = metadata
             self.productTaxCodeId = productTaxCodeId
             self.sendWelcomeMessage = sendWelcomeMessage
+            self.taxCategory = taxCategory
             self.title = title
             self.visibility = visibility
             self.weight = weight
@@ -70,6 +74,7 @@ extension Requests {
             self.metadata = try container.decodeNullableIfPresent([String: JSONValue].self, forKey: .metadata)
             self.productTaxCodeId = try container.decodeNullableIfPresent(String.self, forKey: .productTaxCodeId)
             self.sendWelcomeMessage = try container.decodeNullableIfPresent(Bool.self, forKey: .sendWelcomeMessage)
+            self.taxCategory = try container.decodeIfPresent(UpdateProductsRequestTaxCategory.self, forKey: .taxCategory)
             self.title = try container.decodeIfPresent(String.self, forKey: .title)
             self.visibility = try container.decodeIfPresent(String.self, forKey: .visibility)
             self.weight = try container.decodeNullableIfPresent(UpdateProductsRequestWeight.self, forKey: .weight)
@@ -88,6 +93,7 @@ extension Requests {
             try container.encodeNullableIfPresent(self.metadata, forKey: .metadata)
             try container.encodeNullableIfPresent(self.productTaxCodeId, forKey: .productTaxCodeId)
             try container.encodeNullableIfPresent(self.sendWelcomeMessage, forKey: .sendWelcomeMessage)
+            try container.encodeIfPresent(self.taxCategory, forKey: .taxCategory)
             try container.encodeIfPresent(self.title, forKey: .title)
             try container.encodeIfPresent(self.visibility, forKey: .visibility)
             try container.encodeNullableIfPresent(self.weight, forKey: .weight)
@@ -104,6 +110,7 @@ extension Requests {
             case metadata
             case productTaxCodeId = "product_tax_code_id"
             case sendWelcomeMessage = "send_welcome_message"
+            case taxCategory = "tax_category"
             case title
             case visibility
             case weight

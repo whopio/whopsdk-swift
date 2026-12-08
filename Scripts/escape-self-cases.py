@@ -1,8 +1,8 @@
 """Escapes generated test references to enum cases named after the self keyword.
 
-fern-swift-sdk declares such a case as `case `self``, but its generated tests write `: Enum.self`,
-which Swift reads as the enum's metatype. This rewrites them to `: Enum.`self`` in Tests/ before
-`swift test`; Sources/ is untouched and nothing is committed.
+fern-swift-sdk declares such a case as `case `self``, but its generated tests write `: Enum.self` and
+`(Enum.self)`, which Swift reads as the enum's metatype. This rewrites them to `Enum.`self`` in Tests/
+before `swift test`; Sources/ is untouched and nothing is committed.
 """
 
 import pathlib
@@ -21,10 +21,10 @@ for path in sorted((root / "Sources").rglob("*.swift")):
 
 escaped = 0
 for enum in enums:
-    pattern = re.compile(r": " + enum + r"\.self\b")
+    pattern = re.compile(r"(: |\()" + enum + r"\.self\b")
     for path in sorted((root / "Tests").rglob("*.swift")):
         text = path.read_text()
-        rewritten, hits = pattern.subn(f": {enum}.`self`", text)
+        rewritten, hits = pattern.subn(rf"\1{enum}.`self`", text)
         if hits:
             path.write_text(rewritten)
             print(f"escaped {hits} reference(s) to {enum}.self in {path.relative_to(root)}")

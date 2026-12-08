@@ -242,7 +242,9 @@ import WhopSDK
                     "end_cursor": "end_cursor",
                     "has_next_page": false,
                     "has_previous_page": false,
-                    "start_cursor": "WyJjdXJzb3IiLDFd"
+                    "start_cursor": "WyJjdXJzb3IiLDFd",
+                    "total_count": 1,
+                    "total_count_capped": true
                   }
                 }
                 """#.utf8
@@ -489,7 +491,9 @@ import WhopSDK
                 endCursor: Nullable<String>.value("end_cursor"),
                 hasNextPage: false,
                 hasPreviousPage: false,
-                startCursor: Nullable<String>.value("WyJjdXJzb3IiLDFd")
+                startCursor: Nullable<String>.value("WyJjdXJzb3IiLDFd"),
+                totalCount: Nullable<Int>.value(1),
+                totalCountCapped: true
             )
         )
         let response = try await client.adGroups.list(
@@ -1137,7 +1141,9 @@ import WhopSDK
                     "end_cursor": "end_cursor",
                     "has_next_page": true,
                     "has_previous_page": true,
-                    "start_cursor": "start_cursor"
+                    "start_cursor": "start_cursor",
+                    "total_count": 1,
+                    "total_count_capped": true
                   }
                 }
                 """#.utf8
@@ -1791,7 +1797,9 @@ import WhopSDK
                 endCursor: Nullable<String>.value("end_cursor"),
                 hasNextPage: true,
                 hasPreviousPage: true,
-                startCursor: Nullable<String>.value("start_cursor")
+                startCursor: Nullable<String>.value("start_cursor"),
+                totalCount: Nullable<Int>.value(1),
+                totalCountCapped: true
             )
         )
         let response = try await client.adGroups.list(requestOptions: RequestOptions(additionalHeaders: stub.headers))

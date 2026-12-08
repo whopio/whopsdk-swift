@@ -87,7 +87,7 @@ public final class ExperimentsClient: Sendable {
         )
     }
 
-    /// Evaluates experiments and feature flags for a subject and records an exposure. Pass `flag_key` to evaluate one flag, or omit it to evaluate every active flag in the account and related resource scope. Requires no authentication; when a credential resolves, its authentication method, API key ID, and signed-in user ID are recorded on the exposure event.
+    /// Evaluates experiments and feature flags for a subject and records an exposure. Pass `flag_key` to evaluate one flag, or `flag_keys` to evaluate several flags in one request. Omit both to evaluate every active flag in the account and related resource scope. Requires no authentication. When a credential resolves, the exposure event records its authentication method, API key ID, and signed-in user ID.
     ///
     /// ```swift
     /// import Foundation
@@ -108,11 +108,12 @@ public final class ExperimentsClient: Sendable {
     /// - Parameter subject: Bucketing subject: the user, account, or anonymous ID the experiment's `bucket_by` assigns on. Only the identity matching `bucket_by` is used; when it is missing, evaluating a single flag fails and a batch omits that experiment. Subjects outside every treatment range receive `control`. `subject[account_id]` also enables account-level targeting rules. Experiment ownership comes from the top-level `account_id`.
     /// - Parameter relatedResource: Restricts batch evaluation to this related resource; omitted batches contain only unbound experiments.
     /// - Parameter flagKey: Flag or experiment to evaluate — the flag_key handle or the `expt_` id. Omit to return all flags the caller qualifies for.
+    /// - Parameter flagKeys: Flags or experiments to evaluate in one request, as flag_key handles or `expt_` IDs. Each key gets the same evaluation and exposure as `flag_key`. The response leaves out a key it cannot assign to the subject. Do not send it with `flag_key`.
     /// - Parameter accountId: Owning account ID. Required when evaluating by flag_key or in a batch; optional for an expt_ ID.
     /// - Parameter properties: JSON-encoded scalar values that property targeting conditions match against. Numeric and boolean strings are coerced. Nested query keys such as properties[variant]=pro remain accepted for existing callers.
     /// - Parameter logExposure: Set `false` to read an assignment without recording an exposure, such as when a client caches assignments up front and records the exposure when the arm is rendered. Omitted records the exposure.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func exposures(subject: ExposuresExperimentsRequestSubject? = nil, relatedResource: ExperimentResourceReference? = nil, flagKey: String? = nil, accountId: String? = nil, properties: String? = nil, logExposure: Bool? = nil, requestOptions: RequestOptions? = nil) async throws -> ExposuresExperimentsResponse {
+    public func exposures(subject: ExposuresExperimentsRequestSubject? = nil, relatedResource: ExperimentResourceReference? = nil, flagKey: String? = nil, flagKeys: [String]? = nil, accountId: String? = nil, properties: String? = nil, logExposure: Bool? = nil, requestOptions: RequestOptions? = nil) async throws -> ExposuresExperimentsResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/experiments/exposures",
@@ -120,6 +121,7 @@ public final class ExperimentsClient: Sendable {
                 "subject": subject.map { .unknown($0) }, 
                 "related_resource": relatedResource.map { .unknown($0) }, 
                 "flag_key": flagKey.map { .string($0) }, 
+                "flag_keys": flagKeys.map { .stringArray($0) }, 
                 "account_id": accountId.map { .string($0) }, 
                 "properties": properties.map { .string($0) }, 
                 "log_exposure": logExposure.map { .bool($0) }

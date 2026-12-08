@@ -18,6 +18,7 @@ public struct Account: Codable, Hashable, Sendable {
     public let cancellationPolicy: Nullable<File>
     /// Payment rails enabled for this account, each `active`, `inactive`, or `pending` (onboarding or review in progress). Computed only on `retrieve` and `me` for callers with `company:balance:read` scope; `null` otherwise.
     public let capabilities: Nullable<AccountCapabilities>
+    public let cardPresentReadiness: Nullable<[AccountCardPresentReadiness]>
     /// Whop Cards application details for the account. Returned on `list`, `retrieve`, and `me` for callers with `company:balance:read` scope; `null` otherwise, or when the account has no card application or blocking application review.
     public let cards: Nullable<AccountCards>
     /// The account's saved preference for offering optional buyer VAT/tax ID entry. Checkouts where Whop collects and remits tax offer entry automatically, regardless of this preference. Does not require a VAT ID to purchase.
@@ -170,6 +171,7 @@ public struct Account: Codable, Hashable, Sendable {
         canTransferPendingBalanceToChildren: Bool,
         cancellationPolicy: Nullable<File>,
         capabilities: Nullable<AccountCapabilities>,
+        cardPresentReadiness: Nullable<[AccountCardPresentReadiness]>,
         cards: Nullable<AccountCards>,
         collectVatId: Bool,
         companyFormation: AccountCompanyFormation,
@@ -254,6 +256,7 @@ public struct Account: Codable, Hashable, Sendable {
         self.canTransferPendingBalanceToChildren = canTransferPendingBalanceToChildren
         self.cancellationPolicy = cancellationPolicy
         self.capabilities = capabilities
+        self.cardPresentReadiness = cardPresentReadiness
         self.cards = cards
         self.collectVatId = collectVatId
         self.companyFormation = companyFormation
@@ -341,6 +344,7 @@ public struct Account: Codable, Hashable, Sendable {
         self.canTransferPendingBalanceToChildren = try container.decode(Bool.self, forKey: .canTransferPendingBalanceToChildren)
         self.cancellationPolicy = try container.decode(Nullable<File>.self, forKey: .cancellationPolicy)
         self.capabilities = try container.decode(Nullable<AccountCapabilities>.self, forKey: .capabilities)
+        self.cardPresentReadiness = try container.decode(Nullable<[AccountCardPresentReadiness]>.self, forKey: .cardPresentReadiness)
         self.cards = try container.decode(Nullable<AccountCards>.self, forKey: .cards)
         self.collectVatId = try container.decode(Bool.self, forKey: .collectVatId)
         self.companyFormation = try container.decode(AccountCompanyFormation.self, forKey: .companyFormation)
@@ -429,6 +433,7 @@ public struct Account: Codable, Hashable, Sendable {
         try container.encode(self.canTransferPendingBalanceToChildren, forKey: .canTransferPendingBalanceToChildren)
         try container.encode(self.cancellationPolicy, forKey: .cancellationPolicy)
         try container.encode(self.capabilities, forKey: .capabilities)
+        try container.encode(self.cardPresentReadiness, forKey: .cardPresentReadiness)
         try container.encode(self.cards, forKey: .cards)
         try container.encode(self.collectVatId, forKey: .collectVatId)
         try container.encode(self.companyFormation, forKey: .companyFormation)
@@ -515,6 +520,7 @@ public struct Account: Codable, Hashable, Sendable {
         case canTransferPendingBalanceToChildren = "can_transfer_pending_balance_to_children"
         case cancellationPolicy = "cancellation_policy"
         case capabilities
+        case cardPresentReadiness = "card_present_readiness"
         case cards
         case collectVatId = "collect_vat_id"
         case companyFormation = "company_formation"

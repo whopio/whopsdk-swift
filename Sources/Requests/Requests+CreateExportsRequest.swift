@@ -10,6 +10,8 @@ extension Requests {
         public let filters: [String: JSONValue]?
         /// The resource to export, e.g. `payouts`, `receipts`, or `members`.
         public let resource: CreateExportsRequestResource
+        /// Whether to send an email when the export is ready. Defaults to `true`.
+        public let sendEmail: Bool?
         /// IANA timezone for date columns, e.g. `America/New_York`. Defaults to `UTC`.
         public let timezone: String?
         /// Additional properties that are not explicitly defined in the schema
@@ -20,6 +22,7 @@ extension Requests {
             columns: [String]? = nil,
             filters: [String: JSONValue]? = nil,
             resource: CreateExportsRequestResource,
+            sendEmail: Bool? = nil,
             timezone: String? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
@@ -27,6 +30,7 @@ extension Requests {
             self.columns = columns
             self.filters = filters
             self.resource = resource
+            self.sendEmail = sendEmail
             self.timezone = timezone
             self.additionalProperties = additionalProperties
         }
@@ -37,6 +41,7 @@ extension Requests {
             self.columns = try container.decodeIfPresent([String].self, forKey: .columns)
             self.filters = try container.decodeIfPresent([String: JSONValue].self, forKey: .filters)
             self.resource = try container.decode(CreateExportsRequestResource.self, forKey: .resource)
+            self.sendEmail = try container.decodeIfPresent(Bool.self, forKey: .sendEmail)
             self.timezone = try container.decodeIfPresent(String.self, forKey: .timezone)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
@@ -48,6 +53,7 @@ extension Requests {
             try container.encodeIfPresent(self.columns, forKey: .columns)
             try container.encodeIfPresent(self.filters, forKey: .filters)
             try container.encode(self.resource, forKey: .resource)
+            try container.encodeIfPresent(self.sendEmail, forKey: .sendEmail)
             try container.encodeIfPresent(self.timezone, forKey: .timezone)
         }
 
@@ -57,6 +63,7 @@ extension Requests {
             case columns
             case filters
             case resource
+            case sendEmail = "send_email"
             case timezone
         }
     }

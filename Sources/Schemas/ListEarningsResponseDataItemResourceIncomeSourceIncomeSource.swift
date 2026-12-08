@@ -1,7 +1,7 @@
 import Foundation
 
 /// Which income source that commission is on.
-public enum ListEarningsResponseDataItemResourceCreatedAtIncomeSource: String, Codable, Hashable, CaseIterable, Sendable {
+public enum ListEarningsResponseDataItemResourceIncomeSourceIncomeSource: String, Codable, Hashable, CaseIterable, Sendable {
     case sales
     case adSpend = "ad_spend"
     case transfer

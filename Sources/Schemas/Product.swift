@@ -48,12 +48,16 @@ public struct Product: Codable, Hashable, Sendable {
     public let metadata: Nullable<[String: JSONValue]>
     /// User who owns the account selling this product.
     public let ownerUser: Nullable<[String: JSONValue]>
-    /// Tax classification code for this product, or `null` if no tax code is set.
+    /// Tax classification code for this product, or `null` if no tax code is set. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`. See [Tax Categories](/api-reference/products/tax-categories).
     public let productTaxCode: Nullable<[String: JSONValue]>
     /// Published customer reviews for this product.
     public let publishedReviewsCount: Double
     /// URL slug for the product's public link.
     public let route: String
+    /// What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. `null` until a category is set.
+    public let taxCategory: Nullable<ProductTaxCategory>
+    /// Who set `tax_category`. `self` means the account set it and can change it. `whop` means Whop set it, and an update that sends a different category returns a `409`. `null` when `tax_category` is `null`.
+    public let taxCategorySetBy: Nullable<ProductTaxCategorySetBy>
     /// Product display name shown to customers.
     public let title: String
     /// When the product was last updated, as an ISO 8601 timestamp.
@@ -99,6 +103,8 @@ public struct Product: Codable, Hashable, Sendable {
         productTaxCode: Nullable<[String: JSONValue]>,
         publishedReviewsCount: Double,
         route: String,
+        taxCategory: Nullable<ProductTaxCategory>,
+        taxCategorySetBy: Nullable<ProductTaxCategorySetBy>,
         title: String,
         updatedAt: String,
         variantAttributes: Nullable<[String: JSONValue]>,
@@ -136,6 +142,8 @@ public struct Product: Codable, Hashable, Sendable {
         self.productTaxCode = productTaxCode
         self.publishedReviewsCount = publishedReviewsCount
         self.route = route
+        self.taxCategory = taxCategory
+        self.taxCategorySetBy = taxCategorySetBy
         self.title = title
         self.updatedAt = updatedAt
         self.variantAttributes = variantAttributes
@@ -176,6 +184,8 @@ public struct Product: Codable, Hashable, Sendable {
         self.productTaxCode = try container.decode(Nullable<[String: JSONValue]>.self, forKey: .productTaxCode)
         self.publishedReviewsCount = try container.decode(Double.self, forKey: .publishedReviewsCount)
         self.route = try container.decode(String.self, forKey: .route)
+        self.taxCategory = try container.decode(Nullable<ProductTaxCategory>.self, forKey: .taxCategory)
+        self.taxCategorySetBy = try container.decode(Nullable<ProductTaxCategorySetBy>.self, forKey: .taxCategorySetBy)
         self.title = try container.decode(String.self, forKey: .title)
         self.updatedAt = try container.decode(String.self, forKey: .updatedAt)
         self.variantAttributes = try container.decode(Nullable<[String: JSONValue]>.self, forKey: .variantAttributes)
@@ -217,6 +227,8 @@ public struct Product: Codable, Hashable, Sendable {
         try container.encode(self.productTaxCode, forKey: .productTaxCode)
         try container.encode(self.publishedReviewsCount, forKey: .publishedReviewsCount)
         try container.encode(self.route, forKey: .route)
+        try container.encode(self.taxCategory, forKey: .taxCategory)
+        try container.encode(self.taxCategorySetBy, forKey: .taxCategorySetBy)
         try container.encode(self.title, forKey: .title)
         try container.encode(self.updatedAt, forKey: .updatedAt)
         try container.encode(self.variantAttributes, forKey: .variantAttributes)
@@ -256,6 +268,8 @@ public struct Product: Codable, Hashable, Sendable {
         case productTaxCode = "product_tax_code"
         case publishedReviewsCount = "published_reviews_count"
         case route
+        case taxCategory = "tax_category"
+        case taxCategorySetBy = "tax_category_set_by"
         case title
         case updatedAt = "updated_at"
         case variantAttributes = "variant_attributes"

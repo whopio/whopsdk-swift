@@ -105,6 +105,7 @@ public enum SummaryResolutionCenterCasesRequestPaymentMethodsItem: String, Codab
     case internationalBankWire = "international_bank_wire"
     case kakaoPay = "kakao_pay"
     case klarna
+    case klarnaPayLater = "klarna_pay_later"
     case klarnaPayNow = "klarna_pay_now"
     case konbini
     case krCard = "kr_card"

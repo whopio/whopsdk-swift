@@ -93,6 +93,15 @@ import WhopSDK
                         "standard_payout": "active",
                         "transfer": "active"
                       },
+                      "card_present_readiness": [
+                        {
+                          "platform": "ios",
+                          "status": "unsupported",
+                          "supported_countries": [
+                            "AT"
+                          ]
+                        }
+                      ],
                       "cards": {
                         "decline_reason": null,
                         "kind": null,
@@ -784,6 +793,15 @@ import WhopSDK
                         standardPayout: AccountCapabilitiesStandardPayout.active,
                         transfer: AccountCapabilitiesTransfer.active
                     )),
+                    cardPresentReadiness: Nullable<[AccountCardPresentReadiness]>.value([
+                        AccountCardPresentReadiness(
+                            platform: AccountCardPresentReadinessPlatform.ios,
+                            status: AccountCardPresentReadinessStatus.unsupported,
+                            supportedCountries: [
+                                "AT"
+                            ]
+                        )
+                    ]),
                     cards: Nullable<AccountCards>.value(AccountCards(
                         declineReason: .null,
                         kind: .null,
@@ -1509,6 +1527,24 @@ import WhopSDK
                         "standard_payout": "active",
                         "transfer": "active"
                       },
+                      "card_present_readiness": [
+                        {
+                          "platform": "ios",
+                          "status": "unsupported",
+                          "supported_countries": [
+                            "supported_countries",
+                            "supported_countries"
+                          ]
+                        },
+                        {
+                          "platform": "ios",
+                          "status": "unsupported",
+                          "supported_countries": [
+                            "supported_countries",
+                            "supported_countries"
+                          ]
+                        }
+                      ],
                       "cards": {
                         "decline_reason": "compromised_identity",
                         "kind": "individual",
@@ -2299,6 +2335,24 @@ import WhopSDK
                         "standard_payout": "active",
                         "transfer": "active"
                       },
+                      "card_present_readiness": [
+                        {
+                          "platform": "ios",
+                          "status": "unsupported",
+                          "supported_countries": [
+                            "supported_countries",
+                            "supported_countries"
+                          ]
+                        },
+                        {
+                          "platform": "ios",
+                          "status": "unsupported",
+                          "supported_countries": [
+                            "supported_countries",
+                            "supported_countries"
+                          ]
+                        }
+                      ],
                       "cards": {
                         "decline_reason": "compromised_identity",
                         "kind": "individual",
@@ -3111,6 +3165,24 @@ import WhopSDK
                         standardPayout: AccountCapabilitiesStandardPayout.active,
                         transfer: AccountCapabilitiesTransfer.active
                     )),
+                    cardPresentReadiness: Nullable<[AccountCardPresentReadiness]>.value([
+                        AccountCardPresentReadiness(
+                            platform: AccountCardPresentReadinessPlatform.ios,
+                            status: AccountCardPresentReadinessStatus.unsupported,
+                            supportedCountries: [
+                                "supported_countries",
+                                "supported_countries"
+                            ]
+                        ),
+                        AccountCardPresentReadiness(
+                            platform: AccountCardPresentReadinessPlatform.ios,
+                            status: AccountCardPresentReadinessStatus.unsupported,
+                            supportedCountries: [
+                                "supported_countries",
+                                "supported_countries"
+                            ]
+                        )
+                    ]),
                     cards: Nullable<AccountCards>.value(AccountCards(
                         declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                         kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
@@ -3925,6 +3997,24 @@ import WhopSDK
                         standardPayout: AccountCapabilitiesStandardPayout.active,
                         transfer: AccountCapabilitiesTransfer.active
                     )),
+                    cardPresentReadiness: Nullable<[AccountCardPresentReadiness]>.value([
+                        AccountCardPresentReadiness(
+                            platform: AccountCardPresentReadinessPlatform.ios,
+                            status: AccountCardPresentReadinessStatus.unsupported,
+                            supportedCountries: [
+                                "supported_countries",
+                                "supported_countries"
+                            ]
+                        ),
+                        AccountCardPresentReadiness(
+                            platform: AccountCardPresentReadinessPlatform.ios,
+                            status: AccountCardPresentReadinessStatus.unsupported,
+                            supportedCountries: [
+                                "supported_countries",
+                                "supported_countries"
+                            ]
+                        )
+                    ]),
                     cards: Nullable<AccountCards>.value(AccountCards(
                         declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                         kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
@@ -4719,6 +4809,15 @@ import WhopSDK
                     "standard_payout": "active",
                     "transfer": "active"
                   },
+                  "card_present_readiness": [
+                    {
+                      "platform": "ios",
+                      "status": "unsupported",
+                      "supported_countries": [
+                        "AT"
+                      ]
+                    }
+                  ],
                   "cards": {
                     "decline_reason": "compromised_identity",
                     "kind": "individual",
@@ -5404,6 +5503,15 @@ import WhopSDK
                 standardPayout: AccountCapabilitiesStandardPayout.active,
                 transfer: AccountCapabilitiesTransfer.active
             )),
+            cardPresentReadiness: Nullable<[AccountCardPresentReadiness]>.value([
+                AccountCardPresentReadiness(
+                    platform: AccountCardPresentReadinessPlatform.ios,
+                    status: AccountCardPresentReadinessStatus.unsupported,
+                    supportedCountries: [
+                        "AT"
+                    ]
+                )
+            ]),
             cards: Nullable<AccountCards>.value(AccountCards(
                 declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
@@ -6126,6 +6234,24 @@ import WhopSDK
                     "standard_payout": "active",
                     "transfer": "active"
                   },
+                  "card_present_readiness": [
+                    {
+                      "platform": "ios",
+                      "status": "unsupported",
+                      "supported_countries": [
+                        "supported_countries",
+                        "supported_countries"
+                      ]
+                    },
+                    {
+                      "platform": "ios",
+                      "status": "unsupported",
+                      "supported_countries": [
+                        "supported_countries",
+                        "supported_countries"
+                      ]
+                    }
+                  ],
                   "cards": {
                     "decline_reason": "compromised_identity",
                     "kind": "individual",
@@ -6991,6 +7117,24 @@ import WhopSDK
                 standardPayout: AccountCapabilitiesStandardPayout.active,
                 transfer: AccountCapabilitiesTransfer.active
             )),
+            cardPresentReadiness: Nullable<[AccountCardPresentReadiness]>.value([
+                AccountCardPresentReadiness(
+                    platform: AccountCardPresentReadinessPlatform.ios,
+                    status: AccountCardPresentReadinessStatus.unsupported,
+                    supportedCountries: [
+                        "supported_countries",
+                        "supported_countries"
+                    ]
+                ),
+                AccountCardPresentReadiness(
+                    platform: AccountCardPresentReadinessPlatform.ios,
+                    status: AccountCardPresentReadinessStatus.unsupported,
+                    supportedCountries: [
+                        "supported_countries",
+                        "supported_countries"
+                    ]
+                )
+            ]),
             cards: Nullable<AccountCards>.value(AccountCards(
                 declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
@@ -7843,6 +7987,15 @@ import WhopSDK
                     "standard_payout": "active",
                     "transfer": "active"
                   },
+                  "card_present_readiness": [
+                    {
+                      "platform": "ios",
+                      "status": "unsupported",
+                      "supported_countries": [
+                        "AT"
+                      ]
+                    }
+                  ],
                   "cards": {
                     "decline_reason": "compromised_identity",
                     "kind": "individual",
@@ -8528,6 +8681,15 @@ import WhopSDK
                 standardPayout: AccountCapabilitiesStandardPayout.active,
                 transfer: AccountCapabilitiesTransfer.active
             )),
+            cardPresentReadiness: Nullable<[AccountCardPresentReadiness]>.value([
+                AccountCardPresentReadiness(
+                    platform: AccountCardPresentReadinessPlatform.ios,
+                    status: AccountCardPresentReadinessStatus.unsupported,
+                    supportedCountries: [
+                        "AT"
+                    ]
+                )
+            ]),
             cards: Nullable<AccountCards>.value(AccountCards(
                 declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
@@ -9247,6 +9409,24 @@ import WhopSDK
                     "standard_payout": "active",
                     "transfer": "active"
                   },
+                  "card_present_readiness": [
+                    {
+                      "platform": "ios",
+                      "status": "unsupported",
+                      "supported_countries": [
+                        "supported_countries",
+                        "supported_countries"
+                      ]
+                    },
+                    {
+                      "platform": "ios",
+                      "status": "unsupported",
+                      "supported_countries": [
+                        "supported_countries",
+                        "supported_countries"
+                      ]
+                    }
+                  ],
                   "cards": {
                     "decline_reason": "compromised_identity",
                     "kind": "individual",
@@ -10112,6 +10292,24 @@ import WhopSDK
                 standardPayout: AccountCapabilitiesStandardPayout.active,
                 transfer: AccountCapabilitiesTransfer.active
             )),
+            cardPresentReadiness: Nullable<[AccountCardPresentReadiness]>.value([
+                AccountCardPresentReadiness(
+                    platform: AccountCardPresentReadinessPlatform.ios,
+                    status: AccountCardPresentReadinessStatus.unsupported,
+                    supportedCountries: [
+                        "supported_countries",
+                        "supported_countries"
+                    ]
+                ),
+                AccountCardPresentReadiness(
+                    platform: AccountCardPresentReadinessPlatform.ios,
+                    status: AccountCardPresentReadinessStatus.unsupported,
+                    supportedCountries: [
+                        "supported_countries",
+                        "supported_countries"
+                    ]
+                )
+            ]),
             cards: Nullable<AccountCards>.value(AccountCards(
                 declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
@@ -11077,6 +11275,15 @@ import WhopSDK
                     "standard_payout": "active",
                     "transfer": "active"
                   },
+                  "card_present_readiness": [
+                    {
+                      "platform": "ios",
+                      "status": "unsupported",
+                      "supported_countries": [
+                        "AT"
+                      ]
+                    }
+                  ],
                   "cards": {
                     "decline_reason": "compromised_identity",
                     "kind": "individual",
@@ -11762,6 +11969,15 @@ import WhopSDK
                 standardPayout: AccountCapabilitiesStandardPayout.active,
                 transfer: AccountCapabilitiesTransfer.active
             )),
+            cardPresentReadiness: Nullable<[AccountCardPresentReadiness]>.value([
+                AccountCardPresentReadiness(
+                    platform: AccountCardPresentReadinessPlatform.ios,
+                    status: AccountCardPresentReadinessStatus.unsupported,
+                    supportedCountries: [
+                        "AT"
+                    ]
+                )
+            ]),
             cards: Nullable<AccountCards>.value(AccountCards(
                 declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
@@ -12484,6 +12700,24 @@ import WhopSDK
                     "standard_payout": "active",
                     "transfer": "active"
                   },
+                  "card_present_readiness": [
+                    {
+                      "platform": "ios",
+                      "status": "unsupported",
+                      "supported_countries": [
+                        "supported_countries",
+                        "supported_countries"
+                      ]
+                    },
+                    {
+                      "platform": "ios",
+                      "status": "unsupported",
+                      "supported_countries": [
+                        "supported_countries",
+                        "supported_countries"
+                      ]
+                    }
+                  ],
                   "cards": {
                     "decline_reason": "compromised_identity",
                     "kind": "individual",
@@ -13349,6 +13583,24 @@ import WhopSDK
                 standardPayout: AccountCapabilitiesStandardPayout.active,
                 transfer: AccountCapabilitiesTransfer.active
             )),
+            cardPresentReadiness: Nullable<[AccountCardPresentReadiness]>.value([
+                AccountCardPresentReadiness(
+                    platform: AccountCardPresentReadinessPlatform.ios,
+                    status: AccountCardPresentReadinessStatus.unsupported,
+                    supportedCountries: [
+                        "supported_countries",
+                        "supported_countries"
+                    ]
+                ),
+                AccountCardPresentReadiness(
+                    platform: AccountCardPresentReadinessPlatform.ios,
+                    status: AccountCardPresentReadinessStatus.unsupported,
+                    supportedCountries: [
+                        "supported_countries",
+                        "supported_countries"
+                    ]
+                )
+            ]),
             cards: Nullable<AccountCards>.value(AccountCards(
                 declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
@@ -14257,6 +14509,15 @@ import WhopSDK
                     "standard_payout": "active",
                     "transfer": "active"
                   },
+                  "card_present_readiness": [
+                    {
+                      "platform": "ios",
+                      "status": "unsupported",
+                      "supported_countries": [
+                        "AT"
+                      ]
+                    }
+                  ],
                   "cards": {
                     "decline_reason": "compromised_identity",
                     "kind": "individual",
@@ -14942,6 +15203,15 @@ import WhopSDK
                 standardPayout: AccountCapabilitiesStandardPayout.active,
                 transfer: AccountCapabilitiesTransfer.active
             )),
+            cardPresentReadiness: Nullable<[AccountCardPresentReadiness]>.value([
+                AccountCardPresentReadiness(
+                    platform: AccountCardPresentReadinessPlatform.ios,
+                    status: AccountCardPresentReadinessStatus.unsupported,
+                    supportedCountries: [
+                        "AT"
+                    ]
+                )
+            ]),
             cards: Nullable<AccountCards>.value(AccountCards(
                 declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
@@ -15665,6 +15935,24 @@ import WhopSDK
                     "standard_payout": "active",
                     "transfer": "active"
                   },
+                  "card_present_readiness": [
+                    {
+                      "platform": "ios",
+                      "status": "unsupported",
+                      "supported_countries": [
+                        "supported_countries",
+                        "supported_countries"
+                      ]
+                    },
+                    {
+                      "platform": "ios",
+                      "status": "unsupported",
+                      "supported_countries": [
+                        "supported_countries",
+                        "supported_countries"
+                      ]
+                    }
+                  ],
                   "cards": {
                     "decline_reason": "compromised_identity",
                     "kind": "individual",
@@ -16530,6 +16818,24 @@ import WhopSDK
                 standardPayout: AccountCapabilitiesStandardPayout.active,
                 transfer: AccountCapabilitiesTransfer.active
             )),
+            cardPresentReadiness: Nullable<[AccountCardPresentReadiness]>.value([
+                AccountCardPresentReadiness(
+                    platform: AccountCardPresentReadinessPlatform.ios,
+                    status: AccountCardPresentReadinessStatus.unsupported,
+                    supportedCountries: [
+                        "supported_countries",
+                        "supported_countries"
+                    ]
+                ),
+                AccountCardPresentReadiness(
+                    platform: AccountCardPresentReadinessPlatform.ios,
+                    status: AccountCardPresentReadinessStatus.unsupported,
+                    supportedCountries: [
+                        "supported_countries",
+                        "supported_countries"
+                    ]
+                )
+            ]),
             cards: Nullable<AccountCards>.value(AccountCards(
                 declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
@@ -17582,6 +17888,15 @@ import WhopSDK
                     "standard_payout": "active",
                     "transfer": "active"
                   },
+                  "card_present_readiness": [
+                    {
+                      "platform": "ios",
+                      "status": "unsupported",
+                      "supported_countries": [
+                        "AT"
+                      ]
+                    }
+                  ],
                   "cards": {
                     "decline_reason": "compromised_identity",
                     "kind": "individual",
@@ -18267,6 +18582,15 @@ import WhopSDK
                 standardPayout: AccountCapabilitiesStandardPayout.active,
                 transfer: AccountCapabilitiesTransfer.active
             )),
+            cardPresentReadiness: Nullable<[AccountCardPresentReadiness]>.value([
+                AccountCardPresentReadiness(
+                    platform: AccountCardPresentReadinessPlatform.ios,
+                    status: AccountCardPresentReadinessStatus.unsupported,
+                    supportedCountries: [
+                        "AT"
+                    ]
+                )
+            ]),
             cards: Nullable<AccountCards>.value(AccountCards(
                 declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
@@ -18989,6 +19313,24 @@ import WhopSDK
                     "standard_payout": "active",
                     "transfer": "active"
                   },
+                  "card_present_readiness": [
+                    {
+                      "platform": "ios",
+                      "status": "unsupported",
+                      "supported_countries": [
+                        "supported_countries",
+                        "supported_countries"
+                      ]
+                    },
+                    {
+                      "platform": "ios",
+                      "status": "unsupported",
+                      "supported_countries": [
+                        "supported_countries",
+                        "supported_countries"
+                      ]
+                    }
+                  ],
                   "cards": {
                     "decline_reason": "compromised_identity",
                     "kind": "individual",
@@ -19854,6 +20196,24 @@ import WhopSDK
                 standardPayout: AccountCapabilitiesStandardPayout.active,
                 transfer: AccountCapabilitiesTransfer.active
             )),
+            cardPresentReadiness: Nullable<[AccountCardPresentReadiness]>.value([
+                AccountCardPresentReadiness(
+                    platform: AccountCardPresentReadinessPlatform.ios,
+                    status: AccountCardPresentReadinessStatus.unsupported,
+                    supportedCountries: [
+                        "supported_countries",
+                        "supported_countries"
+                    ]
+                ),
+                AccountCardPresentReadiness(
+                    platform: AccountCardPresentReadinessPlatform.ios,
+                    status: AccountCardPresentReadinessStatus.unsupported,
+                    supportedCountries: [
+                        "supported_countries",
+                        "supported_countries"
+                    ]
+                )
+            ]),
             cards: Nullable<AccountCards>.value(AccountCards(
                 declineReason: Nullable<AccountCardsDeclineReason>.value(AccountCardsDeclineReason.compromisedIdentity),
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),

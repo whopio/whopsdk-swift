@@ -83,6 +83,7 @@ public enum UpdateWebhooksRequestEventsItem: String, Codable, Hashable, CaseIter
     case adCampaignDeleted = "ad_campaign.deleted"
     case adCampaignClaimEnded = "ad_campaign.claim_ended"
     case adCampaignClaimEnding = "ad_campaign.claim_ending"
+    case adCampaignChangesSuggested = "ad_campaign.changes_suggested"
     case adGroupCreated = "ad_group.created"
     case adGroupUpdated = "ad_group.updated"
     case adGroupDeleted = "ad_group.deleted"

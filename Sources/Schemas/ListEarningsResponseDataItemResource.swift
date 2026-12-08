@@ -1,14 +1,15 @@
 import Foundation
 
-/// The resource that generated the earning. For sales and ad spend earnings, it is the customer payment receipt. For transfer earnings, it is the balance transfer. For withdrawal earnings, it is the withdrawal. For card interchange earnings, it is the card transaction. For fixed reward earnings, it is the qualifying reward. For business referral earnings, it is the referred partner business's own commission.
+/// The resource that generated the earning. For sales and ad spend earnings, it is the customer payment receipt. For transfer earnings, it is the balance transfer. For withdrawal earnings, it is the withdrawal. For card interchange earnings, it is the card transaction. For Invest earnings, it is the trade. For fixed reward earnings, it is the qualifying reward. For business referral earnings, it is the referred partner business's own commission.
 public enum ListEarningsResponseDataItemResource: Codable, Hashable, Sendable {
     case nullableListEarningsResponseDataItemResourceAlternativePaymentMethod(Nullable<ListEarningsResponseDataItemResourceAlternativePaymentMethod>)
     case listEarningsResponseDataItemResourceOne(ListEarningsResponseDataItemResourceOne)
     case listEarningsResponseDataItemResourceTwo(ListEarningsResponseDataItemResourceTwo)
     case listEarningsResponseDataItemResourceMerchantName(ListEarningsResponseDataItemResourceMerchantName)
+    case listEarningsResponseDataItemResourceFour(ListEarningsResponseDataItemResourceFour)
     case listEarningsResponseDataItemResourceSlug(ListEarningsResponseDataItemResourceSlug)
-    case listEarningsResponseDataItemResourceFive(ListEarningsResponseDataItemResourceFive)
-    case listEarningsResponseDataItemResourceCreatedAt(ListEarningsResponseDataItemResourceCreatedAt)
+    case listEarningsResponseDataItemResourceSix(ListEarningsResponseDataItemResourceSix)
+    case listEarningsResponseDataItemResourceIncomeSource(ListEarningsResponseDataItemResourceIncomeSource)
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -20,12 +21,14 @@ public enum ListEarningsResponseDataItemResource: Codable, Hashable, Sendable {
             self = .listEarningsResponseDataItemResourceTwo(value)
         } else if let value = try? container.decode(ListEarningsResponseDataItemResourceMerchantName.self) {
             self = .listEarningsResponseDataItemResourceMerchantName(value)
+        } else if let value = try? container.decode(ListEarningsResponseDataItemResourceFour.self) {
+            self = .listEarningsResponseDataItemResourceFour(value)
         } else if let value = try? container.decode(ListEarningsResponseDataItemResourceSlug.self) {
             self = .listEarningsResponseDataItemResourceSlug(value)
-        } else if let value = try? container.decode(ListEarningsResponseDataItemResourceFive.self) {
-            self = .listEarningsResponseDataItemResourceFive(value)
-        } else if let value = try? container.decode(ListEarningsResponseDataItemResourceCreatedAt.self) {
-            self = .listEarningsResponseDataItemResourceCreatedAt(value)
+        } else if let value = try? container.decode(ListEarningsResponseDataItemResourceSix.self) {
+            self = .listEarningsResponseDataItemResourceSix(value)
+        } else if let value = try? container.decode(ListEarningsResponseDataItemResourceIncomeSource.self) {
+            self = .listEarningsResponseDataItemResourceIncomeSource(value)
         } else {
             throw DecodingError.dataCorruptedError(
                 in: container,
@@ -45,11 +48,13 @@ public enum ListEarningsResponseDataItemResource: Codable, Hashable, Sendable {
             try container.encode(value)
         case .listEarningsResponseDataItemResourceMerchantName(let value):
             try container.encode(value)
+        case .listEarningsResponseDataItemResourceFour(let value):
+            try container.encode(value)
         case .listEarningsResponseDataItemResourceSlug(let value):
             try container.encode(value)
-        case .listEarningsResponseDataItemResourceFive(let value):
+        case .listEarningsResponseDataItemResourceSix(let value):
             try container.encode(value)
-        case .listEarningsResponseDataItemResourceCreatedAt(let value):
+        case .listEarningsResponseDataItemResourceIncomeSource(let value):
             try container.encode(value)
         }
     }

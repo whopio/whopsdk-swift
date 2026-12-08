@@ -32,7 +32,7 @@ extension Requests {
         public let memberAffiliateStatus: CreateProductsRequestMemberAffiliateStatus?
         /// Custom key-value pairs to store on the product.
         public let metadata: Nullable<[String: JSONValue]>?
-        /// The unique identifier of the tax classification code. See the available [product categories](https://docs.numeral.com/essentials/product-categories).
+        /// The tax code ID (`ptc_`), or the tax code itself, such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`.
         public let productTaxCodeId: Nullable<String>?
         /// A URL to redirect the customer to after purchase.
         public let redirectPurchaseUrl: Nullable<String>?
@@ -40,6 +40,8 @@ extension Requests {
         public let route: Nullable<String>?
         /// Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.
         public let sendWelcomeMessage: Nullable<Bool>?
+        /// What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to leave it unset. `null` returns a `400`.
+        public let taxCategory: CreateProductsRequestTaxCategory?
         /// The display name of the product. Maximum 80 characters.
         public let title: String
         /// Whether the product is visible to customers.
@@ -69,6 +71,7 @@ extension Requests {
             redirectPurchaseUrl: Nullable<String>? = nil,
             route: Nullable<String>? = nil,
             sendWelcomeMessage: Nullable<Bool>? = nil,
+            taxCategory: CreateProductsRequestTaxCategory? = nil,
             title: String,
             visibility: String? = nil,
             weight: Nullable<CreateProductsRequestWeight>? = nil,
@@ -93,6 +96,7 @@ extension Requests {
             self.redirectPurchaseUrl = redirectPurchaseUrl
             self.route = route
             self.sendWelcomeMessage = sendWelcomeMessage
+            self.taxCategory = taxCategory
             self.title = title
             self.visibility = visibility
             self.weight = weight
@@ -120,6 +124,7 @@ extension Requests {
             self.redirectPurchaseUrl = try container.decodeNullableIfPresent(String.self, forKey: .redirectPurchaseUrl)
             self.route = try container.decodeNullableIfPresent(String.self, forKey: .route)
             self.sendWelcomeMessage = try container.decodeNullableIfPresent(Bool.self, forKey: .sendWelcomeMessage)
+            self.taxCategory = try container.decodeIfPresent(CreateProductsRequestTaxCategory.self, forKey: .taxCategory)
             self.title = try container.decode(String.self, forKey: .title)
             self.visibility = try container.decodeIfPresent(String.self, forKey: .visibility)
             self.weight = try container.decodeNullableIfPresent(CreateProductsRequestWeight.self, forKey: .weight)
@@ -148,6 +153,7 @@ extension Requests {
             try container.encodeNullableIfPresent(self.redirectPurchaseUrl, forKey: .redirectPurchaseUrl)
             try container.encodeNullableIfPresent(self.route, forKey: .route)
             try container.encodeNullableIfPresent(self.sendWelcomeMessage, forKey: .sendWelcomeMessage)
+            try container.encodeIfPresent(self.taxCategory, forKey: .taxCategory)
             try container.encode(self.title, forKey: .title)
             try container.encodeIfPresent(self.visibility, forKey: .visibility)
             try container.encodeNullableIfPresent(self.weight, forKey: .weight)
@@ -174,6 +180,7 @@ extension Requests {
             case redirectPurchaseUrl = "redirect_purchase_url"
             case route
             case sendWelcomeMessage = "send_welcome_message"
+            case taxCategory = "tax_category"
             case title
             case visibility
             case weight

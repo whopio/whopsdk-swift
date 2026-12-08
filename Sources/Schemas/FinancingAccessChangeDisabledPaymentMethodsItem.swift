@@ -11,6 +11,7 @@ public enum FinancingAccessChangeDisabledPaymentMethodsItem: String, Codable, Ha
     case claritypay
     case flexPay = "flex_pay"
     case klarna
+    case klarnaPayLater = "klarna_pay_later"
     case kriya
     case kueski
     case mondu
