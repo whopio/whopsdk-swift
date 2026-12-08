@@ -18,6 +18,8 @@ extension Requests {
         public let appleIapFeePayer: UpdatePreferencesRequestAppleIapFeePayer?
         /// Whether Whop emails members when their membership is canceled or terminated. Set it to `false` to stop these emails while keeping the account's other customer emails. Requires the `company:update` scope on your API key.
         public let cancellationEmails: Bool?
+        /// Set it to `true` to turn on Tap to Pay for the account. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. Setting it to `false` is not supported and returns a `400`. Requires the `payout:account:update` scope on your API key.
+        public let cardPresentEnabled: Bool?
         /// The card surcharge a point of sale adds to credit card payments, replaced as a whole. You can always turn it off. You can turn it on only when `card_surcharge.maximum_percentage` is not null. Requires the `company:update` scope on your API key.
         public let cardSurcharge: UpdatePreferencesRequestCardSurcharge?
         /// Whether incoming funds are automatically moved to the account's cards balance. Requires a cards balance on the account and the `payout:account:update` scope on your API key.
@@ -70,6 +72,7 @@ extension Requests {
             affiliateProgram: UpdatePreferencesRequestAffiliateProgram? = nil,
             appleIapFeePayer: UpdatePreferencesRequestAppleIapFeePayer? = nil,
             cancellationEmails: Bool? = nil,
+            cardPresentEnabled: Bool? = nil,
             cardSurcharge: UpdatePreferencesRequestCardSurcharge? = nil,
             cardsAutoTopUp: Bool? = nil,
             cardsNotifications: Bool? = nil,
@@ -100,6 +103,7 @@ extension Requests {
             self.affiliateProgram = affiliateProgram
             self.appleIapFeePayer = appleIapFeePayer
             self.cancellationEmails = cancellationEmails
+            self.cardPresentEnabled = cardPresentEnabled
             self.cardSurcharge = cardSurcharge
             self.cardsAutoTopUp = cardsAutoTopUp
             self.cardsNotifications = cardsNotifications
@@ -133,6 +137,7 @@ extension Requests {
             self.affiliateProgram = try container.decodeIfPresent(UpdatePreferencesRequestAffiliateProgram.self, forKey: .affiliateProgram)
             self.appleIapFeePayer = try container.decodeIfPresent(UpdatePreferencesRequestAppleIapFeePayer.self, forKey: .appleIapFeePayer)
             self.cancellationEmails = try container.decodeIfPresent(Bool.self, forKey: .cancellationEmails)
+            self.cardPresentEnabled = try container.decodeIfPresent(Bool.self, forKey: .cardPresentEnabled)
             self.cardSurcharge = try container.decodeIfPresent(UpdatePreferencesRequestCardSurcharge.self, forKey: .cardSurcharge)
             self.cardsAutoTopUp = try container.decodeIfPresent(Bool.self, forKey: .cardsAutoTopUp)
             self.cardsNotifications = try container.decodeIfPresent(Bool.self, forKey: .cardsNotifications)
@@ -167,6 +172,7 @@ extension Requests {
             try container.encodeIfPresent(self.affiliateProgram, forKey: .affiliateProgram)
             try container.encodeIfPresent(self.appleIapFeePayer, forKey: .appleIapFeePayer)
             try container.encodeIfPresent(self.cancellationEmails, forKey: .cancellationEmails)
+            try container.encodeIfPresent(self.cardPresentEnabled, forKey: .cardPresentEnabled)
             try container.encodeIfPresent(self.cardSurcharge, forKey: .cardSurcharge)
             try container.encodeIfPresent(self.cardsAutoTopUp, forKey: .cardsAutoTopUp)
             try container.encodeIfPresent(self.cardsNotifications, forKey: .cardsNotifications)
@@ -199,6 +205,7 @@ extension Requests {
             case affiliateProgram = "affiliate_program"
             case appleIapFeePayer = "apple_iap_fee_payer"
             case cancellationEmails = "cancellation_emails"
+            case cardPresentEnabled = "card_present_enabled"
             case cardSurcharge = "card_surcharge"
             case cardsAutoTopUp = "cards_auto_top_up"
             case cardsNotifications = "cards_notifications"

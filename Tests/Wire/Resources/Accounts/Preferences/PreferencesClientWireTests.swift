@@ -75,6 +75,7 @@ import WhopSDK
                   },
                   "apple_iap_fee_payer": "buyer",
                   "cancellation_emails": true,
+                  "card_present_enabled": false,
                   "card_surcharge": {
                     "enabled": true,
                     "maximum_percentage": 2,
@@ -232,6 +233,7 @@ import WhopSDK
             ),
             appleIapFeePayer: RetrievePreferencesResponseAppleIapFeePayer.buyer,
             cancellationEmails: true,
+            cardPresentEnabled: false,
             cardSurcharge: CardSurchargePreferences(
                 enabled: true,
                 maximumPercentage: Nullable<Double>.value(2),
@@ -415,6 +417,7 @@ import WhopSDK
                   },
                   "apple_iap_fee_payer": "buyer",
                   "cancellation_emails": true,
+                  "card_present_enabled": true,
                   "card_surcharge": {
                     "enabled": true,
                     "maximum_percentage": 1.1,
@@ -612,6 +615,7 @@ import WhopSDK
             ),
             appleIapFeePayer: RetrievePreferencesResponseAppleIapFeePayer.buyer,
             cancellationEmails: true,
+            cardPresentEnabled: true,
             cardSurcharge: CardSurchargePreferences(
                 enabled: true,
                 maximumPercentage: Nullable<Double>.value(1.1),
@@ -791,6 +795,7 @@ import WhopSDK
                   },
                   "apple_iap_fee_payer": "buyer",
                   "cancellation_emails": true,
+                  "card_present_enabled": false,
                   "card_surcharge": {
                     "enabled": true,
                     "maximum_percentage": 2,
@@ -948,6 +953,7 @@ import WhopSDK
             ),
             appleIapFeePayer: UpdatePreferencesResponseAppleIapFeePayer.buyer,
             cancellationEmails: true,
+            cardPresentEnabled: false,
             cardSurcharge: CardSurchargePreferences(
                 enabled: true,
                 maximumPercentage: Nullable<Double>.value(2),
@@ -1132,6 +1138,7 @@ import WhopSDK
                   },
                   "apple_iap_fee_payer": "buyer",
                   "cancellation_emails": true,
+                  "card_present_enabled": true,
                   "card_surcharge": {
                     "enabled": true,
                     "maximum_percentage": 1.1,
@@ -1329,6 +1336,7 @@ import WhopSDK
             ),
             appleIapFeePayer: UpdatePreferencesResponseAppleIapFeePayer.buyer,
             cancellationEmails: true,
+            cardPresentEnabled: true,
             cardSurcharge: CardSurchargePreferences(
                 enabled: true,
                 maximumPercentage: Nullable<Double>.value(1.1),

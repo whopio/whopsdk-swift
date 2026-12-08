@@ -19,6 +19,8 @@ public struct RetrievePreferencesResponse: Codable, Hashable, Sendable {
     public let appleIapFeePayer: RetrievePreferencesResponseAppleIapFeePayer
     /// Whether Whop emails members when their membership is canceled or terminated. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. They also stop while the account's `send_customer_emails` is `false`.
     public let cancellationEmails: Bool
+    /// Whether Tap to Pay is on for the account. Set it to `true` to turn it on. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. It can stay `false` when Whop does not offer Tap to Pay to the account. Setting it to `false` is not supported and returns a `400`. Read `capabilities.accept_card_present_payments` on the account for the status of in-person payments.
+    public let cardPresentEnabled: Bool
     /// The card surcharge a point of sale adds to credit card payments. Debit and prepaid cards never pay it.
     public let cardSurcharge: CardSurchargePreferences
     /// Whether incoming funds are automatically moved to the account's cards balance. `false` when the account has no cards balance.
@@ -90,6 +92,7 @@ public struct RetrievePreferencesResponse: Codable, Hashable, Sendable {
         affiliateProgram: AccountAffiliateProgram,
         appleIapFeePayer: RetrievePreferencesResponseAppleIapFeePayer,
         cancellationEmails: Bool,
+        cardPresentEnabled: Bool,
         cardSurcharge: CardSurchargePreferences,
         cardsAutoTopUp: Bool,
         cardsNotifications: Bool,
@@ -130,6 +133,7 @@ public struct RetrievePreferencesResponse: Codable, Hashable, Sendable {
         self.affiliateProgram = affiliateProgram
         self.appleIapFeePayer = appleIapFeePayer
         self.cancellationEmails = cancellationEmails
+        self.cardPresentEnabled = cardPresentEnabled
         self.cardSurcharge = cardSurcharge
         self.cardsAutoTopUp = cardsAutoTopUp
         self.cardsNotifications = cardsNotifications
@@ -173,6 +177,7 @@ public struct RetrievePreferencesResponse: Codable, Hashable, Sendable {
         self.affiliateProgram = try container.decode(AccountAffiliateProgram.self, forKey: .affiliateProgram)
         self.appleIapFeePayer = try container.decode(RetrievePreferencesResponseAppleIapFeePayer.self, forKey: .appleIapFeePayer)
         self.cancellationEmails = try container.decode(Bool.self, forKey: .cancellationEmails)
+        self.cardPresentEnabled = try container.decode(Bool.self, forKey: .cardPresentEnabled)
         self.cardSurcharge = try container.decode(CardSurchargePreferences.self, forKey: .cardSurcharge)
         self.cardsAutoTopUp = try container.decode(Bool.self, forKey: .cardsAutoTopUp)
         self.cardsNotifications = try container.decode(Bool.self, forKey: .cardsNotifications)
@@ -217,6 +222,7 @@ public struct RetrievePreferencesResponse: Codable, Hashable, Sendable {
         try container.encode(self.affiliateProgram, forKey: .affiliateProgram)
         try container.encode(self.appleIapFeePayer, forKey: .appleIapFeePayer)
         try container.encode(self.cancellationEmails, forKey: .cancellationEmails)
+        try container.encode(self.cardPresentEnabled, forKey: .cardPresentEnabled)
         try container.encode(self.cardSurcharge, forKey: .cardSurcharge)
         try container.encode(self.cardsAutoTopUp, forKey: .cardsAutoTopUp)
         try container.encode(self.cardsNotifications, forKey: .cardsNotifications)
@@ -259,6 +265,7 @@ public struct RetrievePreferencesResponse: Codable, Hashable, Sendable {
         case affiliateProgram = "affiliate_program"
         case appleIapFeePayer = "apple_iap_fee_payer"
         case cancellationEmails = "cancellation_emails"
+        case cardPresentEnabled = "card_present_enabled"
         case cardSurcharge = "card_surcharge"
         case cardsAutoTopUp = "cards_auto_top_up"
         case cardsNotifications = "cards_notifications"

@@ -390,6 +390,7 @@ Sources/Schemas/AccountCapabilities.swift
 Sources/Schemas/AccountCapabilitiesAcceptBankPayments.swift
 Sources/Schemas/AccountCapabilitiesAcceptBnplPayments.swift
 Sources/Schemas/AccountCapabilitiesAcceptCardPayments.swift
+Sources/Schemas/AccountCapabilitiesAcceptCardPresentPayments.swift
 Sources/Schemas/AccountCapabilitiesBankDeposit.swift
 Sources/Schemas/AccountCapabilitiesCardDeposit.swift
 Sources/Schemas/AccountCapabilitiesCardIssuing.swift

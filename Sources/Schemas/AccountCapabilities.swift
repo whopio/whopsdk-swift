@@ -7,6 +7,8 @@ public struct AccountCapabilities: Codable, Hashable, Sendable {
     public let acceptBnplPayments: AccountCapabilitiesAcceptBnplPayments
     /// Card payins, including Apple Pay and Google Pay
     public let acceptCardPayments: AccountCapabilitiesAcceptCardPayments
+    /// In-person card payments with Tap to Pay. Use the Tap to Pay readiness check for the status on a specific platform.
+    public let acceptCardPresentPayments: AccountCapabilitiesAcceptCardPresentPayments
     /// Deposits by bank wire or ACH to the account's virtual bank account
     public let bankDeposit: AccountCapabilitiesBankDeposit
     /// Balance top-ups by charging a stored payment method
@@ -32,6 +34,7 @@ public struct AccountCapabilities: Codable, Hashable, Sendable {
         acceptBankPayments: AccountCapabilitiesAcceptBankPayments,
         acceptBnplPayments: AccountCapabilitiesAcceptBnplPayments,
         acceptCardPayments: AccountCapabilitiesAcceptCardPayments,
+        acceptCardPresentPayments: AccountCapabilitiesAcceptCardPresentPayments,
         bankDeposit: AccountCapabilitiesBankDeposit,
         cardDeposit: AccountCapabilitiesCardDeposit,
         cardIssuing: AccountCapabilitiesCardIssuing,
@@ -46,6 +49,7 @@ public struct AccountCapabilities: Codable, Hashable, Sendable {
         self.acceptBankPayments = acceptBankPayments
         self.acceptBnplPayments = acceptBnplPayments
         self.acceptCardPayments = acceptCardPayments
+        self.acceptCardPresentPayments = acceptCardPresentPayments
         self.bankDeposit = bankDeposit
         self.cardDeposit = cardDeposit
         self.cardIssuing = cardIssuing
@@ -63,6 +67,7 @@ public struct AccountCapabilities: Codable, Hashable, Sendable {
         self.acceptBankPayments = try container.decode(AccountCapabilitiesAcceptBankPayments.self, forKey: .acceptBankPayments)
         self.acceptBnplPayments = try container.decode(AccountCapabilitiesAcceptBnplPayments.self, forKey: .acceptBnplPayments)
         self.acceptCardPayments = try container.decode(AccountCapabilitiesAcceptCardPayments.self, forKey: .acceptCardPayments)
+        self.acceptCardPresentPayments = try container.decode(AccountCapabilitiesAcceptCardPresentPayments.self, forKey: .acceptCardPresentPayments)
         self.bankDeposit = try container.decode(AccountCapabilitiesBankDeposit.self, forKey: .bankDeposit)
         self.cardDeposit = try container.decode(AccountCapabilitiesCardDeposit.self, forKey: .cardDeposit)
         self.cardIssuing = try container.decode(AccountCapabilitiesCardIssuing.self, forKey: .cardIssuing)
@@ -81,6 +86,7 @@ public struct AccountCapabilities: Codable, Hashable, Sendable {
         try container.encode(self.acceptBankPayments, forKey: .acceptBankPayments)
         try container.encode(self.acceptBnplPayments, forKey: .acceptBnplPayments)
         try container.encode(self.acceptCardPayments, forKey: .acceptCardPayments)
+        try container.encode(self.acceptCardPresentPayments, forKey: .acceptCardPresentPayments)
         try container.encode(self.bankDeposit, forKey: .bankDeposit)
         try container.encode(self.cardDeposit, forKey: .cardDeposit)
         try container.encode(self.cardIssuing, forKey: .cardIssuing)
@@ -97,6 +103,7 @@ public struct AccountCapabilities: Codable, Hashable, Sendable {
         case acceptBankPayments = "accept_bank_payments"
         case acceptBnplPayments = "accept_bnpl_payments"
         case acceptCardPayments = "accept_card_payments"
+        case acceptCardPresentPayments = "accept_card_present_payments"
         case bankDeposit = "bank_deposit"
         case cardDeposit = "card_deposit"
         case cardIssuing = "card_issuing"
