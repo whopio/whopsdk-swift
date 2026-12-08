@@ -19,7 +19,7 @@ public struct ChatMessage: Codable, Hashable, Sendable {
     public let edited: Bool
     public let embeds: [Embed]
     /// The message outside chat that this message was sent or received as. `object` says which kind it is, such as `email_message`. For an email, the first file in `attachments` named `email.html` holds the email's HTML body. The email's own attachments are also in `attachments`. `null` for a message that exists only in chat, or a deleted message.
-    public let externalMessage: Nullable<ExternalMessageEmail>
+    public let externalMessage: Nullable<ExternalMessage>
     public let gifs: [Gif]
     /// Message ID, prefixed `post_`. Matches the `id` sent on create, when one was sent.
     public let id: String
@@ -58,7 +58,7 @@ public struct ChatMessage: Codable, Hashable, Sendable {
         deletedAt: Nullable<String>,
         edited: Bool,
         embeds: [Embed],
-        externalMessage: Nullable<ExternalMessageEmail>,
+        externalMessage: Nullable<ExternalMessage>,
         gifs: [Gif],
         id: String,
         linkPreviews: [MessageLinkPreview],
@@ -121,7 +121,7 @@ public struct ChatMessage: Codable, Hashable, Sendable {
         self.deletedAt = try container.decode(Nullable<String>.self, forKey: .deletedAt)
         self.edited = try container.decode(Bool.self, forKey: .edited)
         self.embeds = try container.decode([Embed].self, forKey: .embeds)
-        self.externalMessage = try container.decode(Nullable<ExternalMessageEmail>.self, forKey: .externalMessage)
+        self.externalMessage = try container.decode(Nullable<ExternalMessage>.self, forKey: .externalMessage)
         self.gifs = try container.decode([Gif].self, forKey: .gifs)
         self.id = try container.decode(String.self, forKey: .id)
         self.linkPreviews = try container.decode([MessageLinkPreview].self, forKey: .linkPreviews)

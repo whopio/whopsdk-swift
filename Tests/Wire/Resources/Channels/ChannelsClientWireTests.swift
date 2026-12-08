@@ -1818,7 +1818,7 @@ import WhopSDK
                                 url: Nullable<String>.value("url")
                             )
                         ],
-                        externalMessage: Nullable<ExternalMessageEmail>.value(ExternalMessageEmail(
+                        externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
                             fromAddress: Nullable<String>.value("from_address"),
                             id: "id",
                             object: ExternalMessageEmailObject.emailMessage,
@@ -2299,7 +2299,7 @@ import WhopSDK
                                 url: Nullable<String>.value("url")
                             )
                         ],
-                        externalMessage: Nullable<ExternalMessageEmail>.value(ExternalMessageEmail(
+                        externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
                             fromAddress: Nullable<String>.value("from_address"),
                             id: "id",
                             object: ExternalMessageEmailObject.emailMessage,

@@ -1455,6 +1455,7 @@ Sources/Schemas/ExternalAccountConnectionStatus.swift
 Sources/Schemas/ExternalAccountParent.swift
 Sources/Schemas/ExternalAccountParentPlatform.swift
 Sources/Schemas/ExternalAccountPlatform.swift
+Sources/Schemas/ExternalMessage.swift
 Sources/Schemas/ExternalMessageEmail.swift
 Sources/Schemas/ExternalMessageEmailObject.swift
 Sources/Schemas/ExternalMessageEmailStatus.swift
