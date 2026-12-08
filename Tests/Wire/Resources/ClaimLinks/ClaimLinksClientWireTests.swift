@@ -158,6 +158,7 @@ import WhopSDK
                 #"""
                 {
                   "amount": "25.00",
+                  "claim_status": "succeeded",
                   "claim_url": "https://whop.com/claim",
                   "claimable": false,
                   "code": "demoClaim123",
@@ -191,6 +192,7 @@ import WhopSDK
         )
         let expectedResponse = ClaimClaimLinksResponse(
             amount: "25.00",
+            claimStatus: ClaimClaimLinksResponseClaimStatus.succeeded,
             claimUrl: Nullable<String>.value("https://whop.com/claim"),
             claimable: false,
             code: Nullable<String>.value("demoClaim123"),
@@ -232,6 +234,7 @@ import WhopSDK
                 #"""
                 {
                   "amount": "amount",
+                  "claim_status": "succeeded",
                   "claim_url": "claim_url",
                   "claimable": true,
                   "code": "code",
@@ -265,6 +268,7 @@ import WhopSDK
         )
         let expectedResponse = ClaimClaimLinksResponse(
             amount: "amount",
+            claimStatus: ClaimClaimLinksResponseClaimStatus.succeeded,
             claimUrl: Nullable<String>.value("claim_url"),
             claimable: true,
             code: Nullable<String>.value("code"),

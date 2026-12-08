@@ -4,6 +4,8 @@ import Foundation
 public struct ClaimClaimLinksResponse: Codable, Hashable, Sendable {
     /// Amount each claim receives.
     public let amount: String
+    /// Your claim of this link. `succeeded` means the money is in your balance. `pending` means an on-chain send is still finishing. `in_review` means Whop is checking the payment. After the check, the money reaches your balance, or the claim fails and the money goes back to the sender.
+    public let claimStatus: ClaimClaimLinksResponseClaimStatus
     /// Shareable claim URL. Null when retrieving by ID without claim-link management access.
     public let claimUrl: Nullable<String>
     /// Whether this link can currently be claimed.
@@ -32,6 +34,7 @@ public struct ClaimClaimLinksResponse: Codable, Hashable, Sendable {
 
     public init(
         amount: String,
+        claimStatus: ClaimClaimLinksResponseClaimStatus,
         claimUrl: Nullable<String>,
         claimable: Bool,
         code: Nullable<String>,
@@ -49,6 +52,7 @@ public struct ClaimClaimLinksResponse: Codable, Hashable, Sendable {
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.amount = amount
+        self.claimStatus = claimStatus
         self.claimUrl = claimUrl
         self.claimable = claimable
         self.code = code
@@ -69,6 +73,7 @@ public struct ClaimClaimLinksResponse: Codable, Hashable, Sendable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.amount = try container.decode(String.self, forKey: .amount)
+        self.claimStatus = try container.decode(ClaimClaimLinksResponseClaimStatus.self, forKey: .claimStatus)
         self.claimUrl = try container.decode(Nullable<String>.self, forKey: .claimUrl)
         self.claimable = try container.decode(Bool.self, forKey: .claimable)
         self.code = try container.decode(Nullable<String>.self, forKey: .code)
@@ -90,6 +95,7 @@ public struct ClaimClaimLinksResponse: Codable, Hashable, Sendable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.amount, forKey: .amount)
+        try container.encode(self.claimStatus, forKey: .claimStatus)
         try container.encode(self.claimUrl, forKey: .claimUrl)
         try container.encode(self.claimable, forKey: .claimable)
         try container.encode(self.code, forKey: .code)
@@ -109,6 +115,7 @@ public struct ClaimClaimLinksResponse: Codable, Hashable, Sendable {
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
         case amount
+        case claimStatus = "claim_status"
         case claimUrl = "claim_url"
         case claimable
         case code

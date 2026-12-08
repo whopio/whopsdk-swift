@@ -803,6 +803,7 @@ Sources/Schemas/CheckoutSessionBrandingFontFamily.swift
 Sources/Schemas/CheckoutSessionPaymentMethodConfiguration.swift
 Sources/Schemas/CheckoutShapes.swift
 Sources/Schemas/ClaimClaimLinksResponse.swift
+Sources/Schemas/ClaimClaimLinksResponseClaimStatus.swift
 Sources/Schemas/ClaimClaimLinksResponseObject.swift
 Sources/Schemas/ClaimClaimLinksResponseSender.swift
 Sources/Schemas/ClaimClaimLinksResponseSenderAccount.swift
