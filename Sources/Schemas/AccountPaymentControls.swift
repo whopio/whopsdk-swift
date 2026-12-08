@@ -5,6 +5,8 @@ public struct AccountPaymentControls: Codable, Hashable, Sendable {
     public let disputeAlertAutoRefund: AccountDisputeAlertAutoRefundControl
     /// Fee charged for each dispute alert in USD. `null` when unavailable.
     public let disputeAlertFeeUsd: Nullable<Double>
+    /// The account's dispute insurance. Enroll or leave with `dispute_insurance` on `PATCH /accounts/{id}/preferences`. `null` when dispute insurance is not available to the account.
+    public let disputeInsurance: Nullable<AccountDisputeInsurance>
     /// Whether 3-D Secure is forced on every card payment at checkout. The account cannot bypass it while set.
     public let enforce3Ds: Bool
     /// Whether payment health controls explicitly disable financing. This is independent of financing approval in `capabilities.accept_bnpl_payments`.
@@ -31,6 +33,7 @@ public struct AccountPaymentControls: Codable, Hashable, Sendable {
     public init(
         disputeAlertAutoRefund: AccountDisputeAlertAutoRefundControl,
         disputeAlertFeeUsd: Nullable<Double>,
+        disputeInsurance: Nullable<AccountDisputeInsurance>,
         enforce3Ds: Bool,
         financingDisabled: Bool,
         highRiskProcessingFeePercentage: Double,
@@ -46,6 +49,7 @@ public struct AccountPaymentControls: Codable, Hashable, Sendable {
     ) {
         self.disputeAlertAutoRefund = disputeAlertAutoRefund
         self.disputeAlertFeeUsd = disputeAlertFeeUsd
+        self.disputeInsurance = disputeInsurance
         self.enforce3Ds = enforce3Ds
         self.financingDisabled = financingDisabled
         self.highRiskProcessingFeePercentage = highRiskProcessingFeePercentage
@@ -64,6 +68,7 @@ public struct AccountPaymentControls: Codable, Hashable, Sendable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.disputeAlertAutoRefund = try container.decode(AccountDisputeAlertAutoRefundControl.self, forKey: .disputeAlertAutoRefund)
         self.disputeAlertFeeUsd = try container.decode(Nullable<Double>.self, forKey: .disputeAlertFeeUsd)
+        self.disputeInsurance = try container.decode(Nullable<AccountDisputeInsurance>.self, forKey: .disputeInsurance)
         self.enforce3Ds = try container.decode(Bool.self, forKey: .enforce3Ds)
         self.financingDisabled = try container.decode(Bool.self, forKey: .financingDisabled)
         self.highRiskProcessingFeePercentage = try container.decode(Double.self, forKey: .highRiskProcessingFeePercentage)
@@ -83,6 +88,7 @@ public struct AccountPaymentControls: Codable, Hashable, Sendable {
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.disputeAlertAutoRefund, forKey: .disputeAlertAutoRefund)
         try container.encode(self.disputeAlertFeeUsd, forKey: .disputeAlertFeeUsd)
+        try container.encode(self.disputeInsurance, forKey: .disputeInsurance)
         try container.encode(self.enforce3Ds, forKey: .enforce3Ds)
         try container.encode(self.financingDisabled, forKey: .financingDisabled)
         try container.encode(self.highRiskProcessingFeePercentage, forKey: .highRiskProcessingFeePercentage)
@@ -100,6 +106,7 @@ public struct AccountPaymentControls: Codable, Hashable, Sendable {
     enum CodingKeys: String, CodingKey, CaseIterable {
         case disputeAlertAutoRefund = "dispute_alert_auto_refund"
         case disputeAlertFeeUsd = "dispute_alert_fee_usd"
+        case disputeInsurance = "dispute_insurance"
         case enforce3Ds = "enforce_3ds"
         case financingDisabled = "financing_disabled"
         case highRiskProcessingFeePercentage = "high_risk_processing_fee_percentage"

@@ -95,7 +95,10 @@ import WhopSDK
                   "dispute_alert_auto_refund_minimum_usd": 500,
                   "dispute_alert_auto_refund_threshold_usd": 500,
                   "dispute_fighter_enabled": false,
-                  "dispute_insurance_status": "inactive",
+                  "dispute_insurance": {
+                    "enrolled": true,
+                    "status": "calibrating"
+                  },
                   "economic_intelligence": false,
                   "economic_intelligence_auto_renew": false,
                   "economic_intelligence_ends_at": "economic_intelligence_ends_at",
@@ -249,7 +252,10 @@ import WhopSDK
             disputeAlertAutoRefundMinimumUsd: 500,
             disputeAlertAutoRefundThresholdUsd: 500,
             disputeFighterEnabled: false,
-            disputeInsuranceStatus: Nullable<RetrievePreferencesResponseDisputeInsuranceStatus>.value(RetrievePreferencesResponseDisputeInsuranceStatus.inactive),
+            disputeInsurance: Nullable<AccountDisputeInsurance>.value(AccountDisputeInsurance(
+                enrolled: true,
+                status: Nullable<AccountDisputeInsuranceStatus>.value(AccountDisputeInsuranceStatus.calibrating)
+            )),
             economicIntelligence: false,
             economicIntelligenceAutoRenew: false,
             economicIntelligenceEndsAt: Nullable<String>.value("economic_intelligence_ends_at"),
@@ -429,7 +435,10 @@ import WhopSDK
                   "dispute_alert_auto_refund_minimum_usd": 1,
                   "dispute_alert_auto_refund_threshold_usd": 1,
                   "dispute_fighter_enabled": true,
-                  "dispute_insurance_status": "inactive",
+                  "dispute_insurance": {
+                    "enrolled": true,
+                    "status": "calibrating"
+                  },
                   "economic_intelligence": true,
                   "economic_intelligence_auto_renew": true,
                   "economic_intelligence_ends_at": "economic_intelligence_ends_at",
@@ -623,7 +632,10 @@ import WhopSDK
             disputeAlertAutoRefundMinimumUsd: 1,
             disputeAlertAutoRefundThresholdUsd: 1,
             disputeFighterEnabled: true,
-            disputeInsuranceStatus: Nullable<RetrievePreferencesResponseDisputeInsuranceStatus>.value(RetrievePreferencesResponseDisputeInsuranceStatus.inactive),
+            disputeInsurance: Nullable<AccountDisputeInsurance>.value(AccountDisputeInsurance(
+                enrolled: true,
+                status: Nullable<AccountDisputeInsuranceStatus>.value(AccountDisputeInsuranceStatus.calibrating)
+            )),
             economicIntelligence: true,
             economicIntelligenceAutoRenew: true,
             economicIntelligenceEndsAt: Nullable<String>.value("economic_intelligence_ends_at"),
@@ -799,7 +811,10 @@ import WhopSDK
                   "dispute_alert_auto_refund_minimum_usd": 500,
                   "dispute_alert_auto_refund_threshold_usd": 500,
                   "dispute_fighter_enabled": false,
-                  "dispute_insurance_status": "inactive",
+                  "dispute_insurance": {
+                    "enrolled": true,
+                    "status": "calibrating"
+                  },
                   "economic_intelligence": false,
                   "economic_intelligence_auto_renew": false,
                   "economic_intelligence_ends_at": "2026-01-01T12:00:00.000Z",
@@ -953,7 +968,10 @@ import WhopSDK
             disputeAlertAutoRefundMinimumUsd: 500,
             disputeAlertAutoRefundThresholdUsd: 500,
             disputeFighterEnabled: false,
-            disputeInsuranceStatus: Nullable<UpdatePreferencesResponseDisputeInsuranceStatus>.value(UpdatePreferencesResponseDisputeInsuranceStatus.inactive),
+            disputeInsurance: Nullable<AccountDisputeInsurance>.value(AccountDisputeInsurance(
+                enrolled: true,
+                status: Nullable<AccountDisputeInsuranceStatus>.value(AccountDisputeInsuranceStatus.calibrating)
+            )),
             economicIntelligence: false,
             economicIntelligenceAutoRenew: false,
             economicIntelligenceEndsAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -1134,7 +1152,10 @@ import WhopSDK
                   "dispute_alert_auto_refund_minimum_usd": 1,
                   "dispute_alert_auto_refund_threshold_usd": 1,
                   "dispute_fighter_enabled": true,
-                  "dispute_insurance_status": "inactive",
+                  "dispute_insurance": {
+                    "enrolled": true,
+                    "status": "calibrating"
+                  },
                   "economic_intelligence": true,
                   "economic_intelligence_auto_renew": true,
                   "economic_intelligence_ends_at": "economic_intelligence_ends_at",
@@ -1328,7 +1349,10 @@ import WhopSDK
             disputeAlertAutoRefundMinimumUsd: 1,
             disputeAlertAutoRefundThresholdUsd: 1,
             disputeFighterEnabled: true,
-            disputeInsuranceStatus: Nullable<UpdatePreferencesResponseDisputeInsuranceStatus>.value(UpdatePreferencesResponseDisputeInsuranceStatus.inactive),
+            disputeInsurance: Nullable<AccountDisputeInsurance>.value(AccountDisputeInsurance(
+                enrolled: true,
+                status: Nullable<AccountDisputeInsuranceStatus>.value(AccountDisputeInsuranceStatus.calibrating)
+            )),
             economicIntelligence: true,
             economicIntelligenceAutoRenew: true,
             economicIntelligenceEndsAt: Nullable<String>.value("economic_intelligence_ends_at"),

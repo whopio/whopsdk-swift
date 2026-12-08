@@ -252,6 +252,7 @@ import WhopSDK
                           "threshold_usd": 500
                         },
                         "dispute_alert_fee_usd": 29,
+                        "dispute_insurance": null,
                         "enforce_3ds": false,
                         "financing_disabled": false,
                         "high_risk_processing_fee_percentage": 0,
@@ -941,6 +942,7 @@ import WhopSDK
                             thresholdUsd: Nullable<Double>.value(500)
                         ),
                         disputeAlertFeeUsd: Nullable<Double>.value(29),
+                        disputeInsurance: .null,
                         enforce3Ds: false,
                         financingDisabled: false,
                         highRiskProcessingFeePercentage: 0,
@@ -1682,6 +1684,10 @@ import WhopSDK
                           "threshold_usd": 1.1
                         },
                         "dispute_alert_fee_usd": 1.1,
+                        "dispute_insurance": {
+                          "enrolled": true,
+                          "status": "calibrating"
+                        },
                         "enforce_3ds": true,
                         "financing_disabled": true,
                         "high_risk_processing_fee_percentage": 1.1,
@@ -2467,6 +2473,10 @@ import WhopSDK
                           "threshold_usd": 1.1
                         },
                         "dispute_alert_fee_usd": 1.1,
+                        "dispute_insurance": {
+                          "enrolled": true,
+                          "status": "calibrating"
+                        },
                         "enforce_3ds": true,
                         "financing_disabled": true,
                         "high_risk_processing_fee_percentage": 1.1,
@@ -3278,6 +3288,10 @@ import WhopSDK
                             thresholdUsd: Nullable<Double>.value(1.1)
                         ),
                         disputeAlertFeeUsd: Nullable<Double>.value(1.1),
+                        disputeInsurance: Nullable<AccountDisputeInsurance>.value(AccountDisputeInsurance(
+                            enrolled: true,
+                            status: Nullable<AccountDisputeInsuranceStatus>.value(AccountDisputeInsuranceStatus.calibrating)
+                        )),
                         enforce3Ds: true,
                         financingDisabled: true,
                         highRiskProcessingFeePercentage: 1.1,
@@ -4087,6 +4101,10 @@ import WhopSDK
                             thresholdUsd: Nullable<Double>.value(1.1)
                         ),
                         disputeAlertFeeUsd: Nullable<Double>.value(1.1),
+                        disputeInsurance: Nullable<AccountDisputeInsurance>.value(AccountDisputeInsurance(
+                            enrolled: true,
+                            status: Nullable<AccountDisputeInsuranceStatus>.value(AccountDisputeInsuranceStatus.calibrating)
+                        )),
                         enforce3Ds: true,
                         financingDisabled: true,
                         highRiskProcessingFeePercentage: 1.1,
@@ -4855,6 +4873,10 @@ import WhopSDK
                       "threshold_usd": 500
                     },
                     "dispute_alert_fee_usd": 29,
+                    "dispute_insurance": {
+                      "enrolled": true,
+                      "status": "calibrating"
+                    },
                     "enforce_3ds": false,
                     "financing_disabled": false,
                     "high_risk_processing_fee_percentage": 0,
@@ -5535,6 +5557,10 @@ import WhopSDK
                     thresholdUsd: Nullable<Double>.value(500)
                 ),
                 disputeAlertFeeUsd: Nullable<Double>.value(29),
+                disputeInsurance: Nullable<AccountDisputeInsurance>.value(AccountDisputeInsurance(
+                    enrolled: true,
+                    status: Nullable<AccountDisputeInsuranceStatus>.value(AccountDisputeInsuranceStatus.calibrating)
+                )),
                 enforce3Ds: false,
                 financingDisabled: false,
                 highRiskProcessingFeePercentage: 0,
@@ -6269,6 +6295,10 @@ import WhopSDK
                       "threshold_usd": 1.1
                     },
                     "dispute_alert_fee_usd": 1.1,
+                    "dispute_insurance": {
+                      "enrolled": true,
+                      "status": "calibrating"
+                    },
                     "enforce_3ds": true,
                     "financing_disabled": true,
                     "high_risk_processing_fee_percentage": 1.1,
@@ -7133,6 +7163,10 @@ import WhopSDK
                     thresholdUsd: Nullable<Double>.value(1.1)
                 ),
                 disputeAlertFeeUsd: Nullable<Double>.value(1.1),
+                disputeInsurance: Nullable<AccountDisputeInsurance>.value(AccountDisputeInsurance(
+                    enrolled: true,
+                    status: Nullable<AccountDisputeInsuranceStatus>.value(AccountDisputeInsuranceStatus.calibrating)
+                )),
                 enforce3Ds: true,
                 financingDisabled: true,
                 highRiskProcessingFeePercentage: 1.1,
@@ -7959,6 +7993,10 @@ import WhopSDK
                       "threshold_usd": 500
                     },
                     "dispute_alert_fee_usd": 29,
+                    "dispute_insurance": {
+                      "enrolled": true,
+                      "status": "calibrating"
+                    },
                     "enforce_3ds": false,
                     "financing_disabled": false,
                     "high_risk_processing_fee_percentage": 0,
@@ -8639,6 +8677,10 @@ import WhopSDK
                     thresholdUsd: Nullable<Double>.value(500)
                 ),
                 disputeAlertFeeUsd: Nullable<Double>.value(29),
+                disputeInsurance: Nullable<AccountDisputeInsurance>.value(AccountDisputeInsurance(
+                    enrolled: true,
+                    status: Nullable<AccountDisputeInsuranceStatus>.value(AccountDisputeInsuranceStatus.calibrating)
+                )),
                 enforce3Ds: false,
                 financingDisabled: false,
                 highRiskProcessingFeePercentage: 0,
@@ -9370,6 +9412,10 @@ import WhopSDK
                       "threshold_usd": 1.1
                     },
                     "dispute_alert_fee_usd": 1.1,
+                    "dispute_insurance": {
+                      "enrolled": true,
+                      "status": "calibrating"
+                    },
                     "enforce_3ds": true,
                     "financing_disabled": true,
                     "high_risk_processing_fee_percentage": 1.1,
@@ -10234,6 +10280,10 @@ import WhopSDK
                     thresholdUsd: Nullable<Double>.value(1.1)
                 ),
                 disputeAlertFeeUsd: Nullable<Double>.value(1.1),
+                disputeInsurance: Nullable<AccountDisputeInsurance>.value(AccountDisputeInsurance(
+                    enrolled: true,
+                    status: Nullable<AccountDisputeInsuranceStatus>.value(AccountDisputeInsuranceStatus.calibrating)
+                )),
                 enforce3Ds: true,
                 financingDisabled: true,
                 highRiskProcessingFeePercentage: 1.1,
@@ -11173,6 +11223,10 @@ import WhopSDK
                       "threshold_usd": 500
                     },
                     "dispute_alert_fee_usd": 29,
+                    "dispute_insurance": {
+                      "enrolled": true,
+                      "status": "calibrating"
+                    },
                     "enforce_3ds": false,
                     "financing_disabled": false,
                     "high_risk_processing_fee_percentage": 0,
@@ -11853,6 +11907,10 @@ import WhopSDK
                     thresholdUsd: Nullable<Double>.value(500)
                 ),
                 disputeAlertFeeUsd: Nullable<Double>.value(29),
+                disputeInsurance: Nullable<AccountDisputeInsurance>.value(AccountDisputeInsurance(
+                    enrolled: true,
+                    status: Nullable<AccountDisputeInsuranceStatus>.value(AccountDisputeInsuranceStatus.calibrating)
+                )),
                 enforce3Ds: false,
                 financingDisabled: false,
                 highRiskProcessingFeePercentage: 0,
@@ -12587,6 +12645,10 @@ import WhopSDK
                       "threshold_usd": 1.1
                     },
                     "dispute_alert_fee_usd": 1.1,
+                    "dispute_insurance": {
+                      "enrolled": true,
+                      "status": "calibrating"
+                    },
                     "enforce_3ds": true,
                     "financing_disabled": true,
                     "high_risk_processing_fee_percentage": 1.1,
@@ -13451,6 +13513,10 @@ import WhopSDK
                     thresholdUsd: Nullable<Double>.value(1.1)
                 ),
                 disputeAlertFeeUsd: Nullable<Double>.value(1.1),
+                disputeInsurance: Nullable<AccountDisputeInsurance>.value(AccountDisputeInsurance(
+                    enrolled: true,
+                    status: Nullable<AccountDisputeInsuranceStatus>.value(AccountDisputeInsuranceStatus.calibrating)
+                )),
                 enforce3Ds: true,
                 financingDisabled: true,
                 highRiskProcessingFeePercentage: 1.1,
@@ -14333,6 +14399,10 @@ import WhopSDK
                       "threshold_usd": 500
                     },
                     "dispute_alert_fee_usd": 29,
+                    "dispute_insurance": {
+                      "enrolled": true,
+                      "status": "calibrating"
+                    },
                     "enforce_3ds": false,
                     "financing_disabled": false,
                     "high_risk_processing_fee_percentage": 0,
@@ -15013,6 +15083,10 @@ import WhopSDK
                     thresholdUsd: Nullable<Double>.value(500)
                 ),
                 disputeAlertFeeUsd: Nullable<Double>.value(29),
+                disputeInsurance: Nullable<AccountDisputeInsurance>.value(AccountDisputeInsurance(
+                    enrolled: true,
+                    status: Nullable<AccountDisputeInsuranceStatus>.value(AccountDisputeInsuranceStatus.calibrating)
+                )),
                 enforce3Ds: false,
                 financingDisabled: false,
                 highRiskProcessingFeePercentage: 0,
@@ -15748,6 +15822,10 @@ import WhopSDK
                       "threshold_usd": 1.1
                     },
                     "dispute_alert_fee_usd": 1.1,
+                    "dispute_insurance": {
+                      "enrolled": true,
+                      "status": "calibrating"
+                    },
                     "enforce_3ds": true,
                     "financing_disabled": true,
                     "high_risk_processing_fee_percentage": 1.1,
@@ -16612,6 +16690,10 @@ import WhopSDK
                     thresholdUsd: Nullable<Double>.value(1.1)
                 ),
                 disputeAlertFeeUsd: Nullable<Double>.value(1.1),
+                disputeInsurance: Nullable<AccountDisputeInsurance>.value(AccountDisputeInsurance(
+                    enrolled: true,
+                    status: Nullable<AccountDisputeInsuranceStatus>.value(AccountDisputeInsuranceStatus.calibrating)
+                )),
                 enforce3Ds: true,
                 financingDisabled: true,
                 highRiskProcessingFeePercentage: 1.1,
@@ -17638,6 +17720,10 @@ import WhopSDK
                       "threshold_usd": 500
                     },
                     "dispute_alert_fee_usd": 29,
+                    "dispute_insurance": {
+                      "enrolled": true,
+                      "status": "calibrating"
+                    },
                     "enforce_3ds": false,
                     "financing_disabled": false,
                     "high_risk_processing_fee_percentage": 0,
@@ -18318,6 +18404,10 @@ import WhopSDK
                     thresholdUsd: Nullable<Double>.value(500)
                 ),
                 disputeAlertFeeUsd: Nullable<Double>.value(29),
+                disputeInsurance: Nullable<AccountDisputeInsurance>.value(AccountDisputeInsurance(
+                    enrolled: true,
+                    status: Nullable<AccountDisputeInsuranceStatus>.value(AccountDisputeInsuranceStatus.calibrating)
+                )),
                 enforce3Ds: false,
                 financingDisabled: false,
                 highRiskProcessingFeePercentage: 0,
@@ -19052,6 +19142,10 @@ import WhopSDK
                       "threshold_usd": 1.1
                     },
                     "dispute_alert_fee_usd": 1.1,
+                    "dispute_insurance": {
+                      "enrolled": true,
+                      "status": "calibrating"
+                    },
                     "enforce_3ds": true,
                     "financing_disabled": true,
                     "high_risk_processing_fee_percentage": 1.1,
@@ -19916,6 +20010,10 @@ import WhopSDK
                     thresholdUsd: Nullable<Double>.value(1.1)
                 ),
                 disputeAlertFeeUsd: Nullable<Double>.value(1.1),
+                disputeInsurance: Nullable<AccountDisputeInsurance>.value(AccountDisputeInsurance(
+                    enrolled: true,
+                    status: Nullable<AccountDisputeInsuranceStatus>.value(AccountDisputeInsuranceStatus.calibrating)
+                )),
                 enforce3Ds: true,
                 financingDisabled: true,
                 highRiskProcessingFeePercentage: 1.1,
