@@ -9,23 +9,6 @@ final class HTTPClient: Swift.Sendable {
     private static let maxRetryDelay: Foundation.TimeInterval = 60.0  // 60 seconds
     private static let jitterFactor: Swift.Double = 0.2  // 20% jitter
 
-    private static let apiVersionDateHeader = "Api-Version-Date"
-
-    /// The newest Api-Version-Date this SDK was generated against.
-    ///
-    /// Read off a generated enum rather than written down, so a regeneration carries it
-    /// forward on its own and it can never drift from the models in the same tree.
-    /// Server or key defaults can otherwise select a contract that differs from these models.
-    private static let generatedAgainstApiVersionDate: Swift.String? =
-        ApiKeyApiVersionDate.allCases.last?.rawValue
-
-    private static let platformHeaders: [Swift.String: Swift.String] = [
-        "User-Agent": "WhopSDK/\(sdkVersion) (Swift)",
-        "X-Fern-Language": "Swift",
-        "X-Fern-SDK-Name": "WhopSDK",
-        "X-Fern-SDK-Version": sdkVersion,
-    ]
-
     init(config: ClientConfig) {
         self.clientConfig = config
     }
@@ -179,12 +162,7 @@ final class HTTPClient: Swift.Sendable {
             )
         }
         if !requestQueryParams.isEmpty {
-            let baseItems: [Foundation.URLQueryItem] = try requestQueryParams.sorted {
-                $0.key < $1.key
-            }.flatMap { key, value -> [Foundation.URLQueryItem] in
-                guard let unwrapped = value else { return [] }
-                return try unwrapped.queryItems(name: key)
-            }
+            let baseItems = try WhopRequest.queryItems(requestQueryParams)
             if !baseItems.isEmpty {
                 components.queryItems = baseItems
             }
@@ -213,38 +191,32 @@ final class HTTPClient: Swift.Sendable {
         requestHeaders: [Swift.String: Swift.String?],
         requestOptions: RequestOptions? = nil
     ) async throws -> [Swift.String: Swift.String] {
-        var headers = Swift.Dictionary(uniqueKeysWithValues: Self.platformHeaders.map { ($0.key.lowercased(), $0.value) })
-        if let generatedAgainst = Self.generatedAgainstApiVersionDate {
-            headers[Self.apiVersionDateHeader.lowercased()] = generatedAgainst
-        }
-        for (key, value) in clientConfig.headers ?? [:] {
-            headers[key.lowercased()] = value
-        }
+        var headers = WhopRequest.headers(over: clientConfig.headers)
 
-        headers["content-type"] = buildContentTypeHeader(
+        headers["Content-Type"] = buildContentTypeHeader(
             requestBody: requestBody,
             requestContentType: requestContentType
         )
 
         if let headerAuth = clientConfig.headerAuth {
-            headers[headerAuth.header.lowercased()] = requestOptions?.apiKey ?? headerAuth.key
+            headers[headerAuth.header] = requestOptions?.apiKey ?? headerAuth.key
         }
         if let basicAuthToken = clientConfig.basicAuth?.token {
-            headers["authorization"] = "Basic \(basicAuthToken)"
+            headers["Authorization"] = "Basic \(basicAuthToken)"
         }
         if let bearerAuthToken = try await getBearerAuthToken(requestOptions) {
-            headers["authorization"] = "Bearer \(bearerAuthToken)"
+            headers["Authorization"] = "Bearer \(bearerAuthToken)"
         }
         for (key, value) in requestHeaders {
             if let value = value {
-                headers[key.lowercased()] = value
+                headers[key] = value
             }
         }
         for (key, value) in requestOptions?.additionalHeaders ?? [:] {
-            headers[key.lowercased()] = value
+            headers[key] = value
         }
 
-        return headers
+        return headers.fields
     }
 
     private func buildContentTypeHeader(
@@ -273,7 +245,7 @@ final class HTTPClient: Swift.Sendable {
             do {
                 return try await bearerAuth.token.retrieve()
             } catch {
-                if Self.isCancellation(error) {
+                if WhopRequest.isCancellation(error) {
                     throw WhopSDKError.networkError(error)
                 }
                 throw error
@@ -395,7 +367,7 @@ final class HTTPClient: Swift.Sendable {
 
                 if attempt < maxRetries && shouldRetry(statusCode: httpResponse.statusCode) {
                     let delay = getRetryDelay(response: httpResponse, retryAttempt: attempt)
-                    try await sleepBetweenRetries(seconds: delay)
+                    try await WhopRequest.sleepBetweenRetries(seconds: delay)
                     continue
                 }
 
@@ -404,12 +376,7 @@ final class HTTPClient: Swift.Sendable {
                     data: data
                 )
             } catch {
-                // Cancellation is the caller's own decision, so it is never retried and
-                // always leaves through WhopSDKError. Without this it escapes as
-                // URLError.cancelled wrapped in .networkError on the last attempt and as a
-                // bare CancellationError out of the retry sleep on every earlier one, so
-                // what a caller catches depends on maxRetries.
-                if Self.isCancellation(error) {
+                if WhopRequest.isCancellation(error) {
                     throw WhopSDKError.networkError(error)
                 }
 
@@ -433,7 +400,7 @@ final class HTTPClient: Swift.Sendable {
                 }
                 let delay = Self.initialRetryDelay * pow(2.0, Swift.Double(attempt))
                 let cappedDelay = min(delay, Self.maxRetryDelay)
-                try await sleepBetweenRetries(seconds: addSymmetricJitter(to: cappedDelay))
+                try await WhopRequest.sleepBetweenRetries(seconds: addSymmetricJitter(to: cappedDelay))
             }
         }
 
@@ -441,24 +408,6 @@ final class HTTPClient: Swift.Sendable {
             throw makeErrorFromResponse(statusCode: httpResponse.statusCode, data: data)
         }
         throw WhopSDKError.invalidResponse
-    }
-
-    private static func isCancellation(_ error: Swift.Error) -> Swift.Bool {
-        if error is _Concurrency.CancellationError {
-            return true
-        }
-        if let urlError = error as? Foundation.URLError, urlError.code == .cancelled {
-            return true
-        }
-        return false
-    }
-
-    private func sleepBetweenRetries(seconds: Foundation.TimeInterval) async throws {
-        do {
-            try await _Concurrency.Task.sleep(nanoseconds: Swift.UInt64(seconds * 1_000_000_000))
-        } catch {
-            throw WhopSDKError.networkError(error)
-        }
     }
 
     private func shouldRetry(statusCode: Swift.Int) -> Swift.Bool {

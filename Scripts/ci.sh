@@ -43,7 +43,8 @@ if [ "$part" = repair ]; then
   exit 0
 fi
 
-# The wire fixes survived the delivery: each file still carries its marker.
+# The wire fixes survived the delivery: each file still carries its marker. A fix whose code is the
+# overlay's has two: the code, and the line of Fern's that calls it.
 failures=0
 while IFS='|' read -r file marker consequence; do
   [ -n "$file" ] || continue
@@ -53,16 +54,18 @@ while IFS='|' read -r file marker consequence; do
   elif grep -qF -- "$marker" "$file"; then
     echo "ok: ${file} still carries \"${marker}\""
   else
-    echo "::error::${file} no longer carries \"${marker}\": ${consequence}. The patch is whop-monorepo's sdks/swift/patches; restore it there."
+    echo "::error::${file} no longer carries \"${marker}\": ${consequence}. The fix is whop-monorepo's sdks/swift (patches.ts and overlay/Sources); restore it there."
     failures=$((failures + 1))
   fi
 done <<'PATCHES'
 Sources/Core/Serde/Serde.swift|outputFormatting = [.sortedKeys]|request bodies go back to being byte-unstable, and Idempotency-Key stops working from Swift
 Sources/Core/Serde/Encoder+AdditionalProperties.swift|var container = self.container(keyedBy: StringKey.self)|open empty request objects fail to encode before HTTP
-Sources/Core/Serde/KeyedDecodingContainer+Nullable.swift|_ type: Nullable<T>.Type|an absent nullable response field goes back to failing the whole decode
-Sources/Core/Networking/HTTPClient.swift|generatedAgainstApiVersionDate|the client stops sending its generated API-version pin
-Sources/Core/Networking/HTTPClient.swift|X-Fern-SDK-Version|the client stops identifying itself on the wire
-Sources/Core/Networking/QueryParameter.swift|func queryItems(name:|structured query filters stop being encoded
+Sources/Core/Serde/KeyedDecodingContainer+NullableResponse.swift|_ type: Nullable<T>.Type|an absent nullable response field goes back to failing the whole decode
+Sources/Core/Networking/WhopRequest.swift|generatedAgainstApiVersionDate|the client stops sending its generated API-version pin
+Sources/Core/Networking/WhopRequest.swift|X-Fern-SDK-Version|the client stops identifying itself on the wire
+Sources/Core/Networking/HTTPClient.swift|WhopRequest.headers(over:|the client stops sending its generated API-version pin and identifying itself on the wire
+Sources/Core/Networking/QueryParameter+QueryItems.swift|func queryItems(name:|structured query filters stop being encoded
+Sources/Core/Networking/HTTPClient.swift|WhopRequest.queryItems(|structured query filters stop being encoded
 Sources/Core/Networking/HTTPClient.swift|requestOptions?.additionalBodyProperties|the generated JSONValue extension pipeline has been lost
 Sources/Core/Networking/HTTPClient.swift|isCancellation|a cancelled request throws a different type depending on maxRetries
 PATCHES
