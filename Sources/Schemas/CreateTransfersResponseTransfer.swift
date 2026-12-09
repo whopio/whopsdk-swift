@@ -6,7 +6,7 @@ public struct CreateTransfersResponseTransfer: Codable, Hashable, Sendable {
     public let amount: Nullable<Money>
     /// When the transfer was created.
     public let createdAt: Date
-    /// Business account or user receiving the transfer.
+    /// Business account or user receiving the transfer. Null on Capital funding transfers.
     public let destination: Nullable<CreateTransfersResponseTransferDestination>
     /// Recorded failure time. Null unless the transfer has failed.
     public let failedAt: Nullable<Date>
@@ -22,7 +22,7 @@ public struct CreateTransfersResponseTransfer: Codable, Hashable, Sendable {
     public let metadata: [String: JSONValue]
     /// Transfer note.
     public let notes: Nullable<String>
-    /// Business account or user sending the transfer.
+    /// Business account or user sending the transfer. Null on Capital funding transfers.
     public let origin: Nullable<CreateTransfersResponseTransferOrigin>
     /// Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.
     public let status: CreateTransfersResponseTransferStatus

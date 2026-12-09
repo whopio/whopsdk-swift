@@ -1,6 +1,6 @@
 import Foundation
 
-/// Business account or user sending the transfer.
+/// Business account or user sending the transfer. Null on Capital funding transfers.
 public struct PostTransferCompletedPayloadDataOrigin: Codable, Hashable, Sendable {
     /// Account or user ID.
     public let id: String
