@@ -44,6 +44,7 @@ Sources/Requests/Requests+CancelMembershipsRequest.swift
 Sources/Requests/Requests+CapturePaymentsRequest.swift
 Sources/Requests/Requests+ChallengePasskeysRequest.swift
 Sources/Requests/Requests+ChargeInvoicesRequest.swift
+Sources/Requests/Requests+CheckDomainsRequest.swift
 Sources/Requests/Requests+CompleteFilesRequest.swift
 Sources/Requests/Requests+ConfirmImportsRequest.swift
 Sources/Requests/Requests+ConnectExternalAccountsRequest.swift

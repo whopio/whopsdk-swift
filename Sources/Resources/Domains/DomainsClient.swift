@@ -215,7 +215,7 @@ public final class DomainsClient: Sendable {
         )
     }
 
-    /// Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as `pixel.audit.next_check_at` shows. Returns the domain as saved. Retrieve it again to see the result. With `domain:read` instead of `domain:manage`, it only starts the pixel audit.
+    /// Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. With `pixel_audit`, it also starts a new audit of the site's pixel. Returns the domain as saved. Retrieve it again to see the result.
     ///
     /// ```swift
     /// import Foundation
@@ -227,7 +227,10 @@ public final class DomainsClient: Sendable {
     ///         token: "<token>"
     ///     )
     ///
-    ///     _ = try await client.domains.check(id: "id")
+    ///     _ = try await client.domains.check(
+    ///         id: "id",
+    ///         request: .init()
+    ///     )
     /// }
     ///
     /// try await main()
@@ -235,10 +238,11 @@ public final class DomainsClient: Sendable {
     ///
     /// - Parameter id: Domain ID, prefixed `dom_`.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func check(id: String, requestOptions: RequestOptions? = nil) async throws -> Domain {
+    public func check(id: String, request: Requests.CheckDomainsRequest, requestOptions: RequestOptions? = nil) async throws -> Domain {
         return try await httpClient.performRequest(
             method: .post,
             path: "/domains/\(id)/check",
+            body: request,
             requestOptions: requestOptions,
             responseType: Domain.self
         )
