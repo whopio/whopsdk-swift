@@ -601,9 +601,7 @@ Sources/Schemas/AppApiKey.swift
 Sources/Schemas/AppAppType.swift
 Sources/Schemas/AppBannerImage.swift
 Sources/Schemas/AppBuild.swift
-Sources/Schemas/AppBuildListItem.swift
 Sources/Schemas/AppBuildPlatform.swift
-Sources/Schemas/AppBuildPlatforms.swift
 Sources/Schemas/AppBuildStatus.swift
 Sources/Schemas/AppBuildStatuses.swift
 Sources/Schemas/AppBuildSupportedAppViewTypesItem.swift

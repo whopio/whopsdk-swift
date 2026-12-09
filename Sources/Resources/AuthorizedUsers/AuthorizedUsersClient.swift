@@ -124,7 +124,7 @@ public final class AuthorizedUsersClient: Sendable {
     /// try await main()
     /// ```
     ///
-    /// - Parameter id: The unique identifier of the authorized user to retrieve. Team member IDs may start with `ausr_` or `mber_`; treat them as opaque.
+    /// - Parameter id: The unique identifier of the authorized user to retrieve. Team member IDs may start with `ausr_` or `mber_`. Treat them as opaque.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
     public func retrieve(id: String, requestOptions: RequestOptions? = nil) async throws -> AuthorizedUser {
         return try await httpClient.performRequest(
@@ -159,7 +159,7 @@ public final class AuthorizedUsersClient: Sendable {
     /// try await main()
     /// ```
     ///
-    /// - Parameter id: The ID of the authorized user or user to remove. Team member IDs may start with `ausr_` or `mber_`; treat them as opaque.
+    /// - Parameter id: The ID of the authorized user or user to remove. Team member IDs may start with `ausr_` or `mber_`. Treat them as opaque.
     /// - Parameter accountId: The ID of the company the authorized user belongs to. Optional if the authorized user ID is provided.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
     public func delete(id: String, accountId: String? = nil, requestOptions: RequestOptions? = nil) async throws -> Bool {
