@@ -50,8 +50,9 @@ public final class DomainsClient: Sendable {
     /// - Parameter pixel: Only domains with pixel in this state, such as `ready`, or `any` for every domain that has pixel.
     /// - Parameter email: Only domains with email in this state, such as `ready`, or `any` for every domain that has email.
     /// - Parameter transfer: Only domains with transfer in this state, such as `ready`, or `any` for every domain that has transfer.
+    /// - Parameter auditType: Only domains with a finished audit of this kind, such as `pixel`.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func list(accountId: String? = nil, appId: String? = nil, status: ListDomainsRequestStatus? = nil, order: ListDomainsRequestOrder? = nil, direction: ListDomainsRequestDirection? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, search: String? = nil, tlds: [String]? = nil, domain: String? = nil, verification: ListDomainsRequestVerification? = nil, registration: ListDomainsRequestRegistration? = nil, platform: ListDomainsRequestPlatform? = nil, subdomain: ListDomainsRequestSubdomain? = nil, website: ListDomainsRequestWebsite? = nil, applePay: ListDomainsRequestApplePay? = nil, pixel: ListDomainsRequestPixel? = nil, email: ListDomainsRequestEmail? = nil, transfer: ListDomainsRequestTransfer? = nil, requestOptions: RequestOptions? = nil) async throws -> ListDomainsResponse {
+    public func list(accountId: String? = nil, appId: String? = nil, status: ListDomainsRequestStatus? = nil, order: ListDomainsRequestOrder? = nil, direction: ListDomainsRequestDirection? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, search: String? = nil, tlds: [String]? = nil, domain: String? = nil, verification: ListDomainsRequestVerification? = nil, registration: ListDomainsRequestRegistration? = nil, platform: ListDomainsRequestPlatform? = nil, subdomain: ListDomainsRequestSubdomain? = nil, website: ListDomainsRequestWebsite? = nil, applePay: ListDomainsRequestApplePay? = nil, pixel: ListDomainsRequestPixel? = nil, email: ListDomainsRequestEmail? = nil, transfer: ListDomainsRequestTransfer? = nil, auditType: ListDomainsRequestAuditType? = nil, requestOptions: RequestOptions? = nil) async throws -> ListDomainsResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/domains",
@@ -76,7 +77,8 @@ public final class DomainsClient: Sendable {
                 "apple_pay": applePay.map { .string($0.rawValue) }, 
                 "pixel": pixel.map { .string($0.rawValue) }, 
                 "email": email.map { .string($0.rawValue) }, 
-                "transfer": transfer.map { .string($0.rawValue) }
+                "transfer": transfer.map { .string($0.rawValue) }, 
+                "audit_type": auditType.map { .string($0.rawValue) }
             ],
             requestOptions: requestOptions,
             responseType: ListDomainsResponse.self
@@ -213,7 +215,7 @@ public final class DomainsClient: Sendable {
         )
     }
 
-    /// Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. Returns the domain as saved; retrieve it again to see the result.
+    /// Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as `pixel.audit.next_check_at` shows. Returns the domain as saved. Retrieve it again to see the result. With `domain:read` instead of `domain:manage`, it only starts the pixel audit.
     ///
     /// ```swift
     /// import Foundation

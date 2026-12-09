@@ -17426,7 +17426,7 @@ try await main()
 </details>
 
 ## Domains
-<details><summary><code>client.domains.<a href="/Sources/Resources/Domains/DomainsClient.swift">list</a>(accountId: String?, appId: String?, status: ListDomainsRequestStatus?, order: ListDomainsRequestOrder?, direction: ListDomainsRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, search: String?, tlds: [String]?, domain: String?, verification: ListDomainsRequestVerification?, registration: ListDomainsRequestRegistration?, platform: ListDomainsRequestPlatform?, subdomain: ListDomainsRequestSubdomain?, website: ListDomainsRequestWebsite?, applePay: ListDomainsRequestApplePay?, pixel: ListDomainsRequestPixel?, email: ListDomainsRequestEmail?, transfer: ListDomainsRequestTransfer?, requestOptions: RequestOptions?) -> ListDomainsResponse</code></summary>
+<details><summary><code>client.domains.<a href="/Sources/Resources/Domains/DomainsClient.swift">list</a>(accountId: String?, appId: String?, status: ListDomainsRequestStatus?, order: ListDomainsRequestOrder?, direction: ListDomainsRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, search: String?, tlds: [String]?, domain: String?, verification: ListDomainsRequestVerification?, registration: ListDomainsRequestRegistration?, platform: ListDomainsRequestPlatform?, subdomain: ListDomainsRequestSubdomain?, website: ListDomainsRequestWebsite?, applePay: ListDomainsRequestApplePay?, pixel: ListDomainsRequestPixel?, email: ListDomainsRequestEmail?, transfer: ListDomainsRequestTransfer?, auditType: ListDomainsRequestAuditType?, requestOptions: RequestOptions?) -> ListDomainsResponse</code></summary>
 <dl>
 <dd>
 
@@ -17645,6 +17645,14 @@ try await main()
 <dd>
 
 **transfer:** `ListDomainsRequestTransfer?` — Only domains with transfer in this state, such as `ready`, or `any` for every domain that has transfer.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**auditType:** `ListDomainsRequestAuditType?` — Only domains with a finished audit of this kind, such as `pixel`.
     
 </dd>
 </dl>
@@ -17993,7 +18001,7 @@ try await main()
 <dl>
 <dd>
 
-Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. Returns the domain as saved; retrieve it again to see the result.
+Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as `pixel.audit.next_check_at` shows. Returns the domain as saved. Retrieve it again to see the result. With `domain:read` instead of `domain:manage`, it only starts the pixel audit.
 </dd>
 </dl>
 </dd>

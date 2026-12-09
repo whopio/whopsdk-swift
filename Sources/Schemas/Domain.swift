@@ -20,7 +20,7 @@ public struct Domain: Codable, Hashable, Sendable {
     public let metadata: [String: String]
     /// The account that has proven it owns this hostname on Whop, which can be your own. `null` when no account has.
     public let ownedBy: Nullable<DomainOwner>
-    /// Tracking page views on the domain with the Whop pixel. `null` when not tracked or not visible to you.
+    /// Tracking page views on the domain with the Whop pixel, and its latest audit. `null` when neither is on the domain or not visible to you.
     public let pixel: Nullable<DomainPixel>
     /// An address on a zone Whop runs, such as example.whop.site, that follows its app's route. `null` for other domains or when not visible to you.
     public let platform: Nullable<DomainPlatform>

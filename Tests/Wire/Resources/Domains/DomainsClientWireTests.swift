@@ -456,6 +456,59 @@ import WhopSDK
                         "title": "title"
                       },
                       "pixel": {
+                        "audit": {
+                          "checked_at": "checked_at",
+                          "fix_prompt": "fix_prompt",
+                          "fixes": [
+                            {
+                              "campaign_ids": [
+                                "campaign_ids",
+                                "campaign_ids"
+                              ],
+                              "last_spend_date": "last_spend_date",
+                              "recording_id": "recording_id",
+                              "recording_seconds": 1.1,
+                              "selector": "selector",
+                              "sentence": "sentence",
+                              "spend": null,
+                              "title": "title"
+                            },
+                            {
+                              "campaign_ids": [
+                                "campaign_ids",
+                                "campaign_ids"
+                              ],
+                              "last_spend_date": "last_spend_date",
+                              "recording_id": "recording_id",
+                              "recording_seconds": 1.1,
+                              "selector": "selector",
+                              "sentence": "sentence",
+                              "spend": null,
+                              "title": "title"
+                            }
+                          ],
+                          "headline": "headline",
+                          "next_check_at": "next_check_at",
+                          "pages_checked": [
+                            "pages_checked",
+                            "pages_checked"
+                          ],
+                          "recordings": [
+                            {
+                              "duration_seconds": 1.1,
+                              "id": "id",
+                              "url": "url"
+                            },
+                            {
+                              "duration_seconds": 1.1,
+                              "id": "id",
+                              "url": "url"
+                            }
+                          ],
+                          "status": "running",
+                          "verdict": "healthy",
+                          "whop_website_id": "whop_website_id"
+                        },
                         "state": "pending"
                       },
                       "platform": {
@@ -591,6 +644,59 @@ import WhopSDK
                         "title": "title"
                       },
                       "pixel": {
+                        "audit": {
+                          "checked_at": "checked_at",
+                          "fix_prompt": "fix_prompt",
+                          "fixes": [
+                            {
+                              "campaign_ids": [
+                                "campaign_ids",
+                                "campaign_ids"
+                              ],
+                              "last_spend_date": "last_spend_date",
+                              "recording_id": "recording_id",
+                              "recording_seconds": 1.1,
+                              "selector": "selector",
+                              "sentence": "sentence",
+                              "spend": null,
+                              "title": "title"
+                            },
+                            {
+                              "campaign_ids": [
+                                "campaign_ids",
+                                "campaign_ids"
+                              ],
+                              "last_spend_date": "last_spend_date",
+                              "recording_id": "recording_id",
+                              "recording_seconds": 1.1,
+                              "selector": "selector",
+                              "sentence": "sentence",
+                              "spend": null,
+                              "title": "title"
+                            }
+                          ],
+                          "headline": "headline",
+                          "next_check_at": "next_check_at",
+                          "pages_checked": [
+                            "pages_checked",
+                            "pages_checked"
+                          ],
+                          "recordings": [
+                            {
+                              "duration_seconds": 1.1,
+                              "id": "id",
+                              "url": "url"
+                            },
+                            {
+                              "duration_seconds": 1.1,
+                              "id": "id",
+                              "url": "url"
+                            }
+                          ],
+                          "status": "running",
+                          "verdict": "healthy",
+                          "whop_website_id": "whop_website_id"
+                        },
                         "state": "pending"
                       },
                       "platform": {
@@ -746,7 +852,60 @@ import WhopSDK
                         title: "title"
                     )),
                     pixel: Nullable<DomainPixel>.value(DomainPixel(
-                        state: DomainPixelState.pending
+                        audit: Nullable<DomainPixelAudit>.value(DomainPixelAudit(
+                            checkedAt: "checked_at",
+                            fixPrompt: Nullable<String>.value("fix_prompt"),
+                            fixes: [
+                                DomainPixelAuditFix(
+                                    campaignIds: [
+                                        "campaign_ids",
+                                        "campaign_ids"
+                                    ],
+                                    lastSpendDate: Nullable<String>.value("last_spend_date"),
+                                    recordingId: Nullable<String>.value("recording_id"),
+                                    recordingSeconds: Nullable<Double>.value(1.1),
+                                    selector: Nullable<String>.value("selector"),
+                                    sentence: "sentence",
+                                    spend: .null,
+                                    title: "title"
+                                ),
+                                DomainPixelAuditFix(
+                                    campaignIds: [
+                                        "campaign_ids",
+                                        "campaign_ids"
+                                    ],
+                                    lastSpendDate: Nullable<String>.value("last_spend_date"),
+                                    recordingId: Nullable<String>.value("recording_id"),
+                                    recordingSeconds: Nullable<Double>.value(1.1),
+                                    selector: Nullable<String>.value("selector"),
+                                    sentence: "sentence",
+                                    spend: .null,
+                                    title: "title"
+                                )
+                            ],
+                            headline: Nullable<String>.value("headline"),
+                            nextCheckAt: Nullable<String>.value("next_check_at"),
+                            pagesChecked: [
+                                "pages_checked",
+                                "pages_checked"
+                            ],
+                            recordings: [
+                                DomainPixelAuditRecording(
+                                    durationSeconds: 1.1,
+                                    id: "id",
+                                    url: "url"
+                                ),
+                                DomainPixelAuditRecording(
+                                    durationSeconds: 1.1,
+                                    id: "id",
+                                    url: "url"
+                                )
+                            ],
+                            status: DomainPixelAuditStatus.running,
+                            verdict: DomainPixelAuditVerdict.healthy,
+                            whopWebsiteId: Nullable<String>.value("whop_website_id")
+                        )),
+                        state: Nullable<DomainPixelState>.value(DomainPixelState.pending)
                     )),
                     platform: Nullable<DomainPlatform>.value(DomainPlatform(
                         state: DomainPlatformState.pending
@@ -883,7 +1042,60 @@ import WhopSDK
                         title: "title"
                     )),
                     pixel: Nullable<DomainPixel>.value(DomainPixel(
-                        state: DomainPixelState.pending
+                        audit: Nullable<DomainPixelAudit>.value(DomainPixelAudit(
+                            checkedAt: "checked_at",
+                            fixPrompt: Nullable<String>.value("fix_prompt"),
+                            fixes: [
+                                DomainPixelAuditFix(
+                                    campaignIds: [
+                                        "campaign_ids",
+                                        "campaign_ids"
+                                    ],
+                                    lastSpendDate: Nullable<String>.value("last_spend_date"),
+                                    recordingId: Nullable<String>.value("recording_id"),
+                                    recordingSeconds: Nullable<Double>.value(1.1),
+                                    selector: Nullable<String>.value("selector"),
+                                    sentence: "sentence",
+                                    spend: .null,
+                                    title: "title"
+                                ),
+                                DomainPixelAuditFix(
+                                    campaignIds: [
+                                        "campaign_ids",
+                                        "campaign_ids"
+                                    ],
+                                    lastSpendDate: Nullable<String>.value("last_spend_date"),
+                                    recordingId: Nullable<String>.value("recording_id"),
+                                    recordingSeconds: Nullable<Double>.value(1.1),
+                                    selector: Nullable<String>.value("selector"),
+                                    sentence: "sentence",
+                                    spend: .null,
+                                    title: "title"
+                                )
+                            ],
+                            headline: Nullable<String>.value("headline"),
+                            nextCheckAt: Nullable<String>.value("next_check_at"),
+                            pagesChecked: [
+                                "pages_checked",
+                                "pages_checked"
+                            ],
+                            recordings: [
+                                DomainPixelAuditRecording(
+                                    durationSeconds: 1.1,
+                                    id: "id",
+                                    url: "url"
+                                ),
+                                DomainPixelAuditRecording(
+                                    durationSeconds: 1.1,
+                                    id: "id",
+                                    url: "url"
+                                )
+                            ],
+                            status: DomainPixelAuditStatus.running,
+                            verdict: DomainPixelAuditVerdict.healthy,
+                            whopWebsiteId: Nullable<String>.value("whop_website_id")
+                        )),
+                        state: Nullable<DomainPixelState>.value(DomainPixelState.pending)
                     )),
                     platform: Nullable<DomainPlatform>.value(DomainPlatform(
                         state: DomainPlatformState.pending
@@ -1010,6 +1222,44 @@ import WhopSDK
                     "title": "Rival Shop"
                   },
                   "pixel": {
+                    "audit": {
+                      "checked_at": "checked_at",
+                      "fix_prompt": "fix_prompt",
+                      "fixes": [
+                        {
+                          "campaign_ids": [
+                            "campaign_ids"
+                          ],
+                          "last_spend_date": null,
+                          "recording_id": null,
+                          "recording_seconds": null,
+                          "selector": null,
+                          "sentence": "sentence",
+                          "spend": {
+                            "amount": "-1234.56",
+                            "currency": "usd",
+                            "decimals": 2,
+                            "display_decimals": 2
+                          },
+                          "title": "title"
+                        }
+                      ],
+                      "headline": "headline",
+                      "next_check_at": "next_check_at",
+                      "pages_checked": [
+                        "pages_checked"
+                      ],
+                      "recordings": [
+                        {
+                          "duration_seconds": 1.1,
+                          "id": "id",
+                          "url": "url"
+                        }
+                      ],
+                      "status": "running",
+                      "verdict": "healthy",
+                      "whop_website_id": "whop_website_id"
+                    },
                     "state": "pending"
                   },
                   "platform": {
@@ -1154,7 +1404,45 @@ import WhopSDK
                 title: "Rival Shop"
             )),
             pixel: Nullable<DomainPixel>.value(DomainPixel(
-                state: DomainPixelState.pending
+                audit: Nullable<DomainPixelAudit>.value(DomainPixelAudit(
+                    checkedAt: "checked_at",
+                    fixPrompt: Nullable<String>.value("fix_prompt"),
+                    fixes: [
+                        DomainPixelAuditFix(
+                            campaignIds: [
+                                "campaign_ids"
+                            ],
+                            lastSpendDate: .null,
+                            recordingId: .null,
+                            recordingSeconds: .null,
+                            selector: .null,
+                            sentence: "sentence",
+                            spend: Nullable<Money>.value(Money(
+                                amount: "-1234.56",
+                                currency: "usd",
+                                decimals: 2,
+                                displayDecimals: 2
+                            )),
+                            title: "title"
+                        )
+                    ],
+                    headline: Nullable<String>.value("headline"),
+                    nextCheckAt: Nullable<String>.value("next_check_at"),
+                    pagesChecked: [
+                        "pages_checked"
+                    ],
+                    recordings: [
+                        DomainPixelAuditRecording(
+                            durationSeconds: 1.1,
+                            id: "id",
+                            url: "url"
+                        )
+                    ],
+                    status: DomainPixelAuditStatus.running,
+                    verdict: DomainPixelAuditVerdict.healthy,
+                    whopWebsiteId: Nullable<String>.value("whop_website_id")
+                )),
+                state: Nullable<DomainPixelState>.value(DomainPixelState.pending)
             )),
             platform: Nullable<DomainPlatform>.value(DomainPlatform(
                 state: DomainPlatformState.pending
@@ -1325,6 +1613,69 @@ import WhopSDK
                     "title": "title"
                   },
                   "pixel": {
+                    "audit": {
+                      "checked_at": "checked_at",
+                      "fix_prompt": "fix_prompt",
+                      "fixes": [
+                        {
+                          "campaign_ids": [
+                            "campaign_ids",
+                            "campaign_ids"
+                          ],
+                          "last_spend_date": "last_spend_date",
+                          "recording_id": "recording_id",
+                          "recording_seconds": 1.1,
+                          "selector": "selector",
+                          "sentence": "sentence",
+                          "spend": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
+                          "title": "title"
+                        },
+                        {
+                          "campaign_ids": [
+                            "campaign_ids",
+                            "campaign_ids"
+                          ],
+                          "last_spend_date": "last_spend_date",
+                          "recording_id": "recording_id",
+                          "recording_seconds": 1.1,
+                          "selector": "selector",
+                          "sentence": "sentence",
+                          "spend": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
+                          "title": "title"
+                        }
+                      ],
+                      "headline": "headline",
+                      "next_check_at": "next_check_at",
+                      "pages_checked": [
+                        "pages_checked",
+                        "pages_checked"
+                      ],
+                      "recordings": [
+                        {
+                          "duration_seconds": 1.1,
+                          "id": "id",
+                          "url": "url"
+                        },
+                        {
+                          "duration_seconds": 1.1,
+                          "id": "id",
+                          "url": "url"
+                        }
+                      ],
+                      "status": "running",
+                      "verdict": "healthy",
+                      "whop_website_id": "whop_website_id"
+                    },
                     "state": "pending"
                   },
                   "platform": {
@@ -1494,7 +1845,70 @@ import WhopSDK
                 title: "title"
             )),
             pixel: Nullable<DomainPixel>.value(DomainPixel(
-                state: DomainPixelState.pending
+                audit: Nullable<DomainPixelAudit>.value(DomainPixelAudit(
+                    checkedAt: "checked_at",
+                    fixPrompt: Nullable<String>.value("fix_prompt"),
+                    fixes: [
+                        DomainPixelAuditFix(
+                            campaignIds: [
+                                "campaign_ids",
+                                "campaign_ids"
+                            ],
+                            lastSpendDate: Nullable<String>.value("last_spend_date"),
+                            recordingId: Nullable<String>.value("recording_id"),
+                            recordingSeconds: Nullable<Double>.value(1.1),
+                            selector: Nullable<String>.value("selector"),
+                            sentence: "sentence",
+                            spend: Nullable<Money>.value(Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )),
+                            title: "title"
+                        ),
+                        DomainPixelAuditFix(
+                            campaignIds: [
+                                "campaign_ids",
+                                "campaign_ids"
+                            ],
+                            lastSpendDate: Nullable<String>.value("last_spend_date"),
+                            recordingId: Nullable<String>.value("recording_id"),
+                            recordingSeconds: Nullable<Double>.value(1.1),
+                            selector: Nullable<String>.value("selector"),
+                            sentence: "sentence",
+                            spend: Nullable<Money>.value(Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )),
+                            title: "title"
+                        )
+                    ],
+                    headline: Nullable<String>.value("headline"),
+                    nextCheckAt: Nullable<String>.value("next_check_at"),
+                    pagesChecked: [
+                        "pages_checked",
+                        "pages_checked"
+                    ],
+                    recordings: [
+                        DomainPixelAuditRecording(
+                            durationSeconds: 1.1,
+                            id: "id",
+                            url: "url"
+                        ),
+                        DomainPixelAuditRecording(
+                            durationSeconds: 1.1,
+                            id: "id",
+                            url: "url"
+                        )
+                    ],
+                    status: DomainPixelAuditStatus.running,
+                    verdict: DomainPixelAuditVerdict.healthy,
+                    whopWebsiteId: Nullable<String>.value("whop_website_id")
+                )),
+                state: Nullable<DomainPixelState>.value(DomainPixelState.pending)
             )),
             platform: Nullable<DomainPlatform>.value(DomainPlatform(
                 state: DomainPlatformState.pending
@@ -1841,6 +2255,69 @@ import WhopSDK
                     "title": "title"
                   },
                   "pixel": {
+                    "audit": {
+                      "checked_at": "checked_at",
+                      "fix_prompt": "fix_prompt",
+                      "fixes": [
+                        {
+                          "campaign_ids": [
+                            "campaign_ids",
+                            "campaign_ids"
+                          ],
+                          "last_spend_date": "last_spend_date",
+                          "recording_id": "recording_id",
+                          "recording_seconds": 1.1,
+                          "selector": "selector",
+                          "sentence": "sentence",
+                          "spend": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
+                          "title": "title"
+                        },
+                        {
+                          "campaign_ids": [
+                            "campaign_ids",
+                            "campaign_ids"
+                          ],
+                          "last_spend_date": "last_spend_date",
+                          "recording_id": "recording_id",
+                          "recording_seconds": 1.1,
+                          "selector": "selector",
+                          "sentence": "sentence",
+                          "spend": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
+                          "title": "title"
+                        }
+                      ],
+                      "headline": "headline",
+                      "next_check_at": "next_check_at",
+                      "pages_checked": [
+                        "pages_checked",
+                        "pages_checked"
+                      ],
+                      "recordings": [
+                        {
+                          "duration_seconds": 1.1,
+                          "id": "id",
+                          "url": "url"
+                        },
+                        {
+                          "duration_seconds": 1.1,
+                          "id": "id",
+                          "url": "url"
+                        }
+                      ],
+                      "status": "running",
+                      "verdict": "healthy",
+                      "whop_website_id": "whop_website_id"
+                    },
                     "state": "pending"
                   },
                   "platform": {
@@ -2010,7 +2487,70 @@ import WhopSDK
                 title: "title"
             )),
             pixel: Nullable<DomainPixel>.value(DomainPixel(
-                state: DomainPixelState.pending
+                audit: Nullable<DomainPixelAudit>.value(DomainPixelAudit(
+                    checkedAt: "checked_at",
+                    fixPrompt: Nullable<String>.value("fix_prompt"),
+                    fixes: [
+                        DomainPixelAuditFix(
+                            campaignIds: [
+                                "campaign_ids",
+                                "campaign_ids"
+                            ],
+                            lastSpendDate: Nullable<String>.value("last_spend_date"),
+                            recordingId: Nullable<String>.value("recording_id"),
+                            recordingSeconds: Nullable<Double>.value(1.1),
+                            selector: Nullable<String>.value("selector"),
+                            sentence: "sentence",
+                            spend: Nullable<Money>.value(Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )),
+                            title: "title"
+                        ),
+                        DomainPixelAuditFix(
+                            campaignIds: [
+                                "campaign_ids",
+                                "campaign_ids"
+                            ],
+                            lastSpendDate: Nullable<String>.value("last_spend_date"),
+                            recordingId: Nullable<String>.value("recording_id"),
+                            recordingSeconds: Nullable<Double>.value(1.1),
+                            selector: Nullable<String>.value("selector"),
+                            sentence: "sentence",
+                            spend: Nullable<Money>.value(Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )),
+                            title: "title"
+                        )
+                    ],
+                    headline: Nullable<String>.value("headline"),
+                    nextCheckAt: Nullable<String>.value("next_check_at"),
+                    pagesChecked: [
+                        "pages_checked",
+                        "pages_checked"
+                    ],
+                    recordings: [
+                        DomainPixelAuditRecording(
+                            durationSeconds: 1.1,
+                            id: "id",
+                            url: "url"
+                        ),
+                        DomainPixelAuditRecording(
+                            durationSeconds: 1.1,
+                            id: "id",
+                            url: "url"
+                        )
+                    ],
+                    status: DomainPixelAuditStatus.running,
+                    verdict: DomainPixelAuditVerdict.healthy,
+                    whopWebsiteId: Nullable<String>.value("whop_website_id")
+                )),
+                state: Nullable<DomainPixelState>.value(DomainPixelState.pending)
             )),
             platform: Nullable<DomainPlatform>.value(DomainPlatform(
                 state: DomainPlatformState.pending
@@ -2160,6 +2700,44 @@ import WhopSDK
                     "title": "Rival Shop"
                   },
                   "pixel": {
+                    "audit": {
+                      "checked_at": "checked_at",
+                      "fix_prompt": "fix_prompt",
+                      "fixes": [
+                        {
+                          "campaign_ids": [
+                            "campaign_ids"
+                          ],
+                          "last_spend_date": null,
+                          "recording_id": null,
+                          "recording_seconds": null,
+                          "selector": null,
+                          "sentence": "sentence",
+                          "spend": {
+                            "amount": "-1234.56",
+                            "currency": "usd",
+                            "decimals": 2,
+                            "display_decimals": 2
+                          },
+                          "title": "title"
+                        }
+                      ],
+                      "headline": "headline",
+                      "next_check_at": "next_check_at",
+                      "pages_checked": [
+                        "pages_checked"
+                      ],
+                      "recordings": [
+                        {
+                          "duration_seconds": 1.1,
+                          "id": "id",
+                          "url": "url"
+                        }
+                      ],
+                      "status": "running",
+                      "verdict": "healthy",
+                      "whop_website_id": "whop_website_id"
+                    },
                     "state": "pending"
                   },
                   "platform": {
@@ -2304,7 +2882,45 @@ import WhopSDK
                 title: "Rival Shop"
             )),
             pixel: Nullable<DomainPixel>.value(DomainPixel(
-                state: DomainPixelState.pending
+                audit: Nullable<DomainPixelAudit>.value(DomainPixelAudit(
+                    checkedAt: "checked_at",
+                    fixPrompt: Nullable<String>.value("fix_prompt"),
+                    fixes: [
+                        DomainPixelAuditFix(
+                            campaignIds: [
+                                "campaign_ids"
+                            ],
+                            lastSpendDate: .null,
+                            recordingId: .null,
+                            recordingSeconds: .null,
+                            selector: .null,
+                            sentence: "sentence",
+                            spend: Nullable<Money>.value(Money(
+                                amount: "-1234.56",
+                                currency: "usd",
+                                decimals: 2,
+                                displayDecimals: 2
+                            )),
+                            title: "title"
+                        )
+                    ],
+                    headline: Nullable<String>.value("headline"),
+                    nextCheckAt: Nullable<String>.value("next_check_at"),
+                    pagesChecked: [
+                        "pages_checked"
+                    ],
+                    recordings: [
+                        DomainPixelAuditRecording(
+                            durationSeconds: 1.1,
+                            id: "id",
+                            url: "url"
+                        )
+                    ],
+                    status: DomainPixelAuditStatus.running,
+                    verdict: DomainPixelAuditVerdict.healthy,
+                    whopWebsiteId: Nullable<String>.value("whop_website_id")
+                )),
+                state: Nullable<DomainPixelState>.value(DomainPixelState.pending)
             )),
             platform: Nullable<DomainPlatform>.value(DomainPlatform(
                 state: DomainPlatformState.pending
@@ -2475,6 +3091,69 @@ import WhopSDK
                     "title": "title"
                   },
                   "pixel": {
+                    "audit": {
+                      "checked_at": "checked_at",
+                      "fix_prompt": "fix_prompt",
+                      "fixes": [
+                        {
+                          "campaign_ids": [
+                            "campaign_ids",
+                            "campaign_ids"
+                          ],
+                          "last_spend_date": "last_spend_date",
+                          "recording_id": "recording_id",
+                          "recording_seconds": 1.1,
+                          "selector": "selector",
+                          "sentence": "sentence",
+                          "spend": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
+                          "title": "title"
+                        },
+                        {
+                          "campaign_ids": [
+                            "campaign_ids",
+                            "campaign_ids"
+                          ],
+                          "last_spend_date": "last_spend_date",
+                          "recording_id": "recording_id",
+                          "recording_seconds": 1.1,
+                          "selector": "selector",
+                          "sentence": "sentence",
+                          "spend": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
+                          "title": "title"
+                        }
+                      ],
+                      "headline": "headline",
+                      "next_check_at": "next_check_at",
+                      "pages_checked": [
+                        "pages_checked",
+                        "pages_checked"
+                      ],
+                      "recordings": [
+                        {
+                          "duration_seconds": 1.1,
+                          "id": "id",
+                          "url": "url"
+                        },
+                        {
+                          "duration_seconds": 1.1,
+                          "id": "id",
+                          "url": "url"
+                        }
+                      ],
+                      "status": "running",
+                      "verdict": "healthy",
+                      "whop_website_id": "whop_website_id"
+                    },
                     "state": "pending"
                   },
                   "platform": {
@@ -2644,7 +3323,70 @@ import WhopSDK
                 title: "title"
             )),
             pixel: Nullable<DomainPixel>.value(DomainPixel(
-                state: DomainPixelState.pending
+                audit: Nullable<DomainPixelAudit>.value(DomainPixelAudit(
+                    checkedAt: "checked_at",
+                    fixPrompt: Nullable<String>.value("fix_prompt"),
+                    fixes: [
+                        DomainPixelAuditFix(
+                            campaignIds: [
+                                "campaign_ids",
+                                "campaign_ids"
+                            ],
+                            lastSpendDate: Nullable<String>.value("last_spend_date"),
+                            recordingId: Nullable<String>.value("recording_id"),
+                            recordingSeconds: Nullable<Double>.value(1.1),
+                            selector: Nullable<String>.value("selector"),
+                            sentence: "sentence",
+                            spend: Nullable<Money>.value(Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )),
+                            title: "title"
+                        ),
+                        DomainPixelAuditFix(
+                            campaignIds: [
+                                "campaign_ids",
+                                "campaign_ids"
+                            ],
+                            lastSpendDate: Nullable<String>.value("last_spend_date"),
+                            recordingId: Nullable<String>.value("recording_id"),
+                            recordingSeconds: Nullable<Double>.value(1.1),
+                            selector: Nullable<String>.value("selector"),
+                            sentence: "sentence",
+                            spend: Nullable<Money>.value(Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )),
+                            title: "title"
+                        )
+                    ],
+                    headline: Nullable<String>.value("headline"),
+                    nextCheckAt: Nullable<String>.value("next_check_at"),
+                    pagesChecked: [
+                        "pages_checked",
+                        "pages_checked"
+                    ],
+                    recordings: [
+                        DomainPixelAuditRecording(
+                            durationSeconds: 1.1,
+                            id: "id",
+                            url: "url"
+                        ),
+                        DomainPixelAuditRecording(
+                            durationSeconds: 1.1,
+                            id: "id",
+                            url: "url"
+                        )
+                    ],
+                    status: DomainPixelAuditStatus.running,
+                    verdict: DomainPixelAuditVerdict.healthy,
+                    whopWebsiteId: Nullable<String>.value("whop_website_id")
+                )),
+                state: Nullable<DomainPixelState>.value(DomainPixelState.pending)
             )),
             platform: Nullable<DomainPlatform>.value(DomainPlatform(
                 state: DomainPlatformState.pending
@@ -2794,6 +3536,44 @@ import WhopSDK
                     "title": "Rival Shop"
                   },
                   "pixel": {
+                    "audit": {
+                      "checked_at": "checked_at",
+                      "fix_prompt": "fix_prompt",
+                      "fixes": [
+                        {
+                          "campaign_ids": [
+                            "campaign_ids"
+                          ],
+                          "last_spend_date": null,
+                          "recording_id": null,
+                          "recording_seconds": null,
+                          "selector": null,
+                          "sentence": "sentence",
+                          "spend": {
+                            "amount": "-1234.56",
+                            "currency": "usd",
+                            "decimals": 2,
+                            "display_decimals": 2
+                          },
+                          "title": "title"
+                        }
+                      ],
+                      "headline": "headline",
+                      "next_check_at": "next_check_at",
+                      "pages_checked": [
+                        "pages_checked"
+                      ],
+                      "recordings": [
+                        {
+                          "duration_seconds": 1.1,
+                          "id": "id",
+                          "url": "url"
+                        }
+                      ],
+                      "status": "running",
+                      "verdict": "healthy",
+                      "whop_website_id": "whop_website_id"
+                    },
                     "state": "pending"
                   },
                   "platform": {
@@ -2938,7 +3718,45 @@ import WhopSDK
                 title: "Rival Shop"
             )),
             pixel: Nullable<DomainPixel>.value(DomainPixel(
-                state: DomainPixelState.pending
+                audit: Nullable<DomainPixelAudit>.value(DomainPixelAudit(
+                    checkedAt: "checked_at",
+                    fixPrompt: Nullable<String>.value("fix_prompt"),
+                    fixes: [
+                        DomainPixelAuditFix(
+                            campaignIds: [
+                                "campaign_ids"
+                            ],
+                            lastSpendDate: .null,
+                            recordingId: .null,
+                            recordingSeconds: .null,
+                            selector: .null,
+                            sentence: "sentence",
+                            spend: Nullable<Money>.value(Money(
+                                amount: "-1234.56",
+                                currency: "usd",
+                                decimals: 2,
+                                displayDecimals: 2
+                            )),
+                            title: "title"
+                        )
+                    ],
+                    headline: Nullable<String>.value("headline"),
+                    nextCheckAt: Nullable<String>.value("next_check_at"),
+                    pagesChecked: [
+                        "pages_checked"
+                    ],
+                    recordings: [
+                        DomainPixelAuditRecording(
+                            durationSeconds: 1.1,
+                            id: "id",
+                            url: "url"
+                        )
+                    ],
+                    status: DomainPixelAuditStatus.running,
+                    verdict: DomainPixelAuditVerdict.healthy,
+                    whopWebsiteId: Nullable<String>.value("whop_website_id")
+                )),
+                state: Nullable<DomainPixelState>.value(DomainPixelState.pending)
             )),
             platform: Nullable<DomainPlatform>.value(DomainPlatform(
                 state: DomainPlatformState.pending
@@ -3110,6 +3928,69 @@ import WhopSDK
                     "title": "title"
                   },
                   "pixel": {
+                    "audit": {
+                      "checked_at": "checked_at",
+                      "fix_prompt": "fix_prompt",
+                      "fixes": [
+                        {
+                          "campaign_ids": [
+                            "campaign_ids",
+                            "campaign_ids"
+                          ],
+                          "last_spend_date": "last_spend_date",
+                          "recording_id": "recording_id",
+                          "recording_seconds": 1.1,
+                          "selector": "selector",
+                          "sentence": "sentence",
+                          "spend": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
+                          "title": "title"
+                        },
+                        {
+                          "campaign_ids": [
+                            "campaign_ids",
+                            "campaign_ids"
+                          ],
+                          "last_spend_date": "last_spend_date",
+                          "recording_id": "recording_id",
+                          "recording_seconds": 1.1,
+                          "selector": "selector",
+                          "sentence": "sentence",
+                          "spend": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
+                          "title": "title"
+                        }
+                      ],
+                      "headline": "headline",
+                      "next_check_at": "next_check_at",
+                      "pages_checked": [
+                        "pages_checked",
+                        "pages_checked"
+                      ],
+                      "recordings": [
+                        {
+                          "duration_seconds": 1.1,
+                          "id": "id",
+                          "url": "url"
+                        },
+                        {
+                          "duration_seconds": 1.1,
+                          "id": "id",
+                          "url": "url"
+                        }
+                      ],
+                      "status": "running",
+                      "verdict": "healthy",
+                      "whop_website_id": "whop_website_id"
+                    },
                     "state": "pending"
                   },
                   "platform": {
@@ -3279,7 +4160,70 @@ import WhopSDK
                 title: "title"
             )),
             pixel: Nullable<DomainPixel>.value(DomainPixel(
-                state: DomainPixelState.pending
+                audit: Nullable<DomainPixelAudit>.value(DomainPixelAudit(
+                    checkedAt: "checked_at",
+                    fixPrompt: Nullable<String>.value("fix_prompt"),
+                    fixes: [
+                        DomainPixelAuditFix(
+                            campaignIds: [
+                                "campaign_ids",
+                                "campaign_ids"
+                            ],
+                            lastSpendDate: Nullable<String>.value("last_spend_date"),
+                            recordingId: Nullable<String>.value("recording_id"),
+                            recordingSeconds: Nullable<Double>.value(1.1),
+                            selector: Nullable<String>.value("selector"),
+                            sentence: "sentence",
+                            spend: Nullable<Money>.value(Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )),
+                            title: "title"
+                        ),
+                        DomainPixelAuditFix(
+                            campaignIds: [
+                                "campaign_ids",
+                                "campaign_ids"
+                            ],
+                            lastSpendDate: Nullable<String>.value("last_spend_date"),
+                            recordingId: Nullable<String>.value("recording_id"),
+                            recordingSeconds: Nullable<Double>.value(1.1),
+                            selector: Nullable<String>.value("selector"),
+                            sentence: "sentence",
+                            spend: Nullable<Money>.value(Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )),
+                            title: "title"
+                        )
+                    ],
+                    headline: Nullable<String>.value("headline"),
+                    nextCheckAt: Nullable<String>.value("next_check_at"),
+                    pagesChecked: [
+                        "pages_checked",
+                        "pages_checked"
+                    ],
+                    recordings: [
+                        DomainPixelAuditRecording(
+                            durationSeconds: 1.1,
+                            id: "id",
+                            url: "url"
+                        ),
+                        DomainPixelAuditRecording(
+                            durationSeconds: 1.1,
+                            id: "id",
+                            url: "url"
+                        )
+                    ],
+                    status: DomainPixelAuditStatus.running,
+                    verdict: DomainPixelAuditVerdict.healthy,
+                    whopWebsiteId: Nullable<String>.value("whop_website_id")
+                )),
+                state: Nullable<DomainPixelState>.value(DomainPixelState.pending)
             )),
             platform: Nullable<DomainPlatform>.value(DomainPlatform(
                 state: DomainPlatformState.pending
@@ -3430,6 +4374,44 @@ import WhopSDK
                     "title": "Rival Shop"
                   },
                   "pixel": {
+                    "audit": {
+                      "checked_at": "checked_at",
+                      "fix_prompt": "fix_prompt",
+                      "fixes": [
+                        {
+                          "campaign_ids": [
+                            "campaign_ids"
+                          ],
+                          "last_spend_date": null,
+                          "recording_id": null,
+                          "recording_seconds": null,
+                          "selector": null,
+                          "sentence": "sentence",
+                          "spend": {
+                            "amount": "-1234.56",
+                            "currency": "usd",
+                            "decimals": 2,
+                            "display_decimals": 2
+                          },
+                          "title": "title"
+                        }
+                      ],
+                      "headline": "headline",
+                      "next_check_at": "next_check_at",
+                      "pages_checked": [
+                        "pages_checked"
+                      ],
+                      "recordings": [
+                        {
+                          "duration_seconds": 1.1,
+                          "id": "id",
+                          "url": "url"
+                        }
+                      ],
+                      "status": "running",
+                      "verdict": "healthy",
+                      "whop_website_id": "whop_website_id"
+                    },
                     "state": "pending"
                   },
                   "platform": {
@@ -3574,7 +4556,45 @@ import WhopSDK
                 title: "Rival Shop"
             )),
             pixel: Nullable<DomainPixel>.value(DomainPixel(
-                state: DomainPixelState.pending
+                audit: Nullable<DomainPixelAudit>.value(DomainPixelAudit(
+                    checkedAt: "checked_at",
+                    fixPrompt: Nullable<String>.value("fix_prompt"),
+                    fixes: [
+                        DomainPixelAuditFix(
+                            campaignIds: [
+                                "campaign_ids"
+                            ],
+                            lastSpendDate: .null,
+                            recordingId: .null,
+                            recordingSeconds: .null,
+                            selector: .null,
+                            sentence: "sentence",
+                            spend: Nullable<Money>.value(Money(
+                                amount: "-1234.56",
+                                currency: "usd",
+                                decimals: 2,
+                                displayDecimals: 2
+                            )),
+                            title: "title"
+                        )
+                    ],
+                    headline: Nullable<String>.value("headline"),
+                    nextCheckAt: Nullable<String>.value("next_check_at"),
+                    pagesChecked: [
+                        "pages_checked"
+                    ],
+                    recordings: [
+                        DomainPixelAuditRecording(
+                            durationSeconds: 1.1,
+                            id: "id",
+                            url: "url"
+                        )
+                    ],
+                    status: DomainPixelAuditStatus.running,
+                    verdict: DomainPixelAuditVerdict.healthy,
+                    whopWebsiteId: Nullable<String>.value("whop_website_id")
+                )),
+                state: Nullable<DomainPixelState>.value(DomainPixelState.pending)
             )),
             platform: Nullable<DomainPlatform>.value(DomainPlatform(
                 state: DomainPlatformState.pending
@@ -3745,6 +4765,69 @@ import WhopSDK
                     "title": "title"
                   },
                   "pixel": {
+                    "audit": {
+                      "checked_at": "checked_at",
+                      "fix_prompt": "fix_prompt",
+                      "fixes": [
+                        {
+                          "campaign_ids": [
+                            "campaign_ids",
+                            "campaign_ids"
+                          ],
+                          "last_spend_date": "last_spend_date",
+                          "recording_id": "recording_id",
+                          "recording_seconds": 1.1,
+                          "selector": "selector",
+                          "sentence": "sentence",
+                          "spend": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
+                          "title": "title"
+                        },
+                        {
+                          "campaign_ids": [
+                            "campaign_ids",
+                            "campaign_ids"
+                          ],
+                          "last_spend_date": "last_spend_date",
+                          "recording_id": "recording_id",
+                          "recording_seconds": 1.1,
+                          "selector": "selector",
+                          "sentence": "sentence",
+                          "spend": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
+                          "title": "title"
+                        }
+                      ],
+                      "headline": "headline",
+                      "next_check_at": "next_check_at",
+                      "pages_checked": [
+                        "pages_checked",
+                        "pages_checked"
+                      ],
+                      "recordings": [
+                        {
+                          "duration_seconds": 1.1,
+                          "id": "id",
+                          "url": "url"
+                        },
+                        {
+                          "duration_seconds": 1.1,
+                          "id": "id",
+                          "url": "url"
+                        }
+                      ],
+                      "status": "running",
+                      "verdict": "healthy",
+                      "whop_website_id": "whop_website_id"
+                    },
                     "state": "pending"
                   },
                   "platform": {
@@ -3914,7 +4997,70 @@ import WhopSDK
                 title: "title"
             )),
             pixel: Nullable<DomainPixel>.value(DomainPixel(
-                state: DomainPixelState.pending
+                audit: Nullable<DomainPixelAudit>.value(DomainPixelAudit(
+                    checkedAt: "checked_at",
+                    fixPrompt: Nullable<String>.value("fix_prompt"),
+                    fixes: [
+                        DomainPixelAuditFix(
+                            campaignIds: [
+                                "campaign_ids",
+                                "campaign_ids"
+                            ],
+                            lastSpendDate: Nullable<String>.value("last_spend_date"),
+                            recordingId: Nullable<String>.value("recording_id"),
+                            recordingSeconds: Nullable<Double>.value(1.1),
+                            selector: Nullable<String>.value("selector"),
+                            sentence: "sentence",
+                            spend: Nullable<Money>.value(Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )),
+                            title: "title"
+                        ),
+                        DomainPixelAuditFix(
+                            campaignIds: [
+                                "campaign_ids",
+                                "campaign_ids"
+                            ],
+                            lastSpendDate: Nullable<String>.value("last_spend_date"),
+                            recordingId: Nullable<String>.value("recording_id"),
+                            recordingSeconds: Nullable<Double>.value(1.1),
+                            selector: Nullable<String>.value("selector"),
+                            sentence: "sentence",
+                            spend: Nullable<Money>.value(Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )),
+                            title: "title"
+                        )
+                    ],
+                    headline: Nullable<String>.value("headline"),
+                    nextCheckAt: Nullable<String>.value("next_check_at"),
+                    pagesChecked: [
+                        "pages_checked",
+                        "pages_checked"
+                    ],
+                    recordings: [
+                        DomainPixelAuditRecording(
+                            durationSeconds: 1.1,
+                            id: "id",
+                            url: "url"
+                        ),
+                        DomainPixelAuditRecording(
+                            durationSeconds: 1.1,
+                            id: "id",
+                            url: "url"
+                        )
+                    ],
+                    status: DomainPixelAuditStatus.running,
+                    verdict: DomainPixelAuditVerdict.healthy,
+                    whopWebsiteId: Nullable<String>.value("whop_website_id")
+                )),
+                state: Nullable<DomainPixelState>.value(DomainPixelState.pending)
             )),
             platform: Nullable<DomainPlatform>.value(DomainPlatform(
                 state: DomainPlatformState.pending

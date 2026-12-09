@@ -1373,6 +1373,11 @@ Sources/Schemas/DomainListItem.swift
 Sources/Schemas/DomainListItemStatus.swift
 Sources/Schemas/DomainOwner.swift
 Sources/Schemas/DomainPixel.swift
+Sources/Schemas/DomainPixelAudit.swift
+Sources/Schemas/DomainPixelAuditFix.swift
+Sources/Schemas/DomainPixelAuditRecording.swift
+Sources/Schemas/DomainPixelAuditStatus.swift
+Sources/Schemas/DomainPixelAuditVerdict.swift
 Sources/Schemas/DomainPixelState.swift
 Sources/Schemas/DomainPlatform.swift
 Sources/Schemas/DomainPlatformState.swift
@@ -1854,6 +1859,7 @@ Sources/Schemas/ListDisputesRequestStatusItem.swift
 Sources/Schemas/ListDisputesResponse.swift
 Sources/Schemas/ListDisputesResponsePageInfo.swift
 Sources/Schemas/ListDomainsRequestApplePay.swift
+Sources/Schemas/ListDomainsRequestAuditType.swift
 Sources/Schemas/ListDomainsRequestDirection.swift
 Sources/Schemas/ListDomainsRequestEmail.swift
 Sources/Schemas/ListDomainsRequestOrder.swift
