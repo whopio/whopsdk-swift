@@ -71,7 +71,7 @@ import WhopSDK
             )
         )
         let response = try await client.stats.cohorts.build(
-            metrics: "metrics",
+            metric: "metric",
             anchor: "first_network_volume_usd",
             interval: .day,
             ages: "0,1,2,3,6",
@@ -212,7 +212,7 @@ import WhopSDK
             )
         )
         let response = try await client.stats.cohorts.build(
-            metrics: "metrics",
+            metric: "metric",
             anchor: "anchor",
             interval: .day,
             requestOptions: RequestOptions(additionalHeaders: stub.headers)

@@ -7,7 +7,7 @@ public final class CohortsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Builds cohorts of the metrics you name. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with `GET /stats`.
+    /// Builds cohorts of the metric in the path and any `additional_metrics`. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with `GET /stats`.
     ///
     /// ```swift
     /// import Foundation
@@ -20,7 +20,7 @@ public final class CohortsClient: Sendable {
     ///     )
     ///
     ///     _ = try await client.stats.cohorts.build(
-    ///         metrics: "metrics",
+    ///         metric: "metric",
     ///         anchor: "first_network_volume_usd",
     ///         interval: .day,
     ///         ages: "0,1,2,3,6"
@@ -30,7 +30,7 @@ public final class CohortsClient: Sendable {
     /// try await main()
     /// ```
     ///
-    /// - Parameter metrics: Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+    /// - Parameter metric: Key of the primary metric to read. List the metrics with `GET /stats`.
     /// 
     /// | Metric | Description |
     /// | --- | --- |
@@ -41,6 +41,7 @@ public final class CohortsClient: Sendable {
     /// | `member_count` | Number of members of the account, without drafted members. By `metadata_key`, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by `metadata_key`, the number of those newest members that have at least one of the keys. |
     /// | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
     /// | `partners_payouts_usd` | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. |
+    /// - Parameter additionalMetrics: Comma-separated keys of additional metrics to read alongside `metric`. A request can read at most 10 metrics in total, including `metric`.
     /// - Parameter mode: Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named.
     /// - Parameter accountId: Account to read, prefixed `biz_`. Defaults to the account of your credential.
     /// - Parameter userId: User to read, prefixed `user_`, for a metric that measures a user. Use it in place of `account_id`.
@@ -51,12 +52,12 @@ public final class CohortsClient: Sendable {
     /// - Parameter interval: Length of each cohort and of each age. Each metric must have the interval for the anchor.
     /// - Parameter ages: Comma-separated ages to return, 1 to 120 whole numbers that increase, such as `0,1,2,3,6`. Defaults to every age the cohorts have reached.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func build(metrics: String, mode: BuildCohortsRequestMode? = nil, accountId: String? = nil, userId: String? = nil, period: String? = nil, from: String? = nil, to: String? = nil, anchor: String, interval: BuildCohortsRequestInterval, ages: String? = nil, requestOptions: RequestOptions? = nil) async throws -> BuildCohortsResponse {
+    public func build(metric: String, additionalMetrics: String? = nil, mode: BuildCohortsRequestMode? = nil, accountId: String? = nil, userId: String? = nil, period: String? = nil, from: String? = nil, to: String? = nil, anchor: String, interval: BuildCohortsRequestInterval, ages: String? = nil, requestOptions: RequestOptions? = nil) async throws -> BuildCohortsResponse {
         return try await httpClient.performRequest(
             method: .get,
-            path: "/stats/cohorts",
+            path: "/stats/\(metric)/cohorts",
             queryParams: [
-                "metrics": .string(metrics), 
+                "additional_metrics": additionalMetrics.map { .string($0) }, 
                 "mode": mode.map { .string($0.rawValue) }, 
                 "account_id": accountId.map { .string($0) }, 
                 "user_id": userId.map { .string($0) }, 

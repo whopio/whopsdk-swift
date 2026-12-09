@@ -3,214 +3,6 @@ import Testing
 import WhopSDK
 
 @Suite("TimeSeriesClient Wire Tests") struct TimeSeriesClientWireTests {
-    @Test func build1() async throws -> Void {
-        let stub = HTTPStub()
-        stub.setResponse(
-            body: Foundation.Data(
-                #"""
-                {
-                  "data": {
-                    "breakdown_by": "source",
-                    "columns": [
-                      {
-                        "key": "network_volume_usd",
-                        "type": "property"
-                      }
-                    ],
-                    "data_as_of": "2026-01-01T12:00:00.000Z",
-                    "interval": "day",
-                    "periods": [
-                      {
-                        "period": {
-                          "from": "2026-01-01T12:00:00.000Z",
-                          "key": "30d",
-                          "time_zone": "Etc/UTC",
-                          "to": "2026-01-01T12:00:00.000Z"
-                        },
-                        "rows": [
-                          {
-                            "interval_start": "2026-01-01T12:00:00.000Z"
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                }
-                """#.utf8
-            )
-        )
-        let client = Whop(
-            baseURL: "https://api.fern.com",
-            token: "<token>",
-            urlSession: stub.urlSession
-        )
-        let expectedResponse = BuildTimeSeriesResponse(
-            data: StatsTimeSeries(
-                breakdownBy: Nullable<String>.value("source"),
-                columns: [
-                    StatsColumn(
-                        key: "network_volume_usd",
-                        type: StatsColumnType.property
-                    )
-                ],
-                dataAsOf: "2026-01-01T12:00:00.000Z",
-                interval: "day",
-                periods: [
-                    StatsTimeSeriesPeriodsItem(
-                        period: StatsPeriod(
-                            from: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-                            key: Nullable<String>.value("30d"),
-                            timeZone: "Etc/UTC",
-                            to: "2026-01-01T12:00:00.000Z"
-                        ),
-                        rows: [
-                            StatsTimeSeriesPeriodsItemRowsItem(
-                                intervalStart: "2026-01-01T12:00:00.000Z"
-                            )
-                        ]
-                    )
-                ]
-            )
-        )
-        let response = try await client.stats.timeSeries.build(
-            metrics: "metrics",
-            interval: .hour,
-            requestOptions: RequestOptions(additionalHeaders: stub.headers)
-        )
-        try #require(response == expectedResponse)
-    }
-
-    @Test func build2() async throws -> Void {
-        let stub = HTTPStub()
-        stub.setResponse(
-            body: Foundation.Data(
-                #"""
-                {
-                  "data": {
-                    "breakdown_by": "breakdown_by",
-                    "columns": [
-                      {
-                        "aggregation": "sum",
-                        "key": "key",
-                        "type": "property",
-                        "unit": "count"
-                      },
-                      {
-                        "aggregation": "sum",
-                        "key": "key",
-                        "type": "property",
-                        "unit": "count"
-                      }
-                    ],
-                    "data_as_of": "data_as_of",
-                    "interval": "interval",
-                    "periods": [
-                      {
-                        "period": {
-                          "from": "from",
-                          "key": "key",
-                          "time_zone": "time_zone",
-                          "to": "to"
-                        },
-                        "rows": [
-                          {
-                            "interval_start": "interval_start"
-                          },
-                          {
-                            "interval_start": "interval_start"
-                          }
-                        ]
-                      },
-                      {
-                        "period": {
-                          "from": "from",
-                          "key": "key",
-                          "time_zone": "time_zone",
-                          "to": "to"
-                        },
-                        "rows": [
-                          {
-                            "interval_start": "interval_start"
-                          },
-                          {
-                            "interval_start": "interval_start"
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                }
-                """#.utf8
-            )
-        )
-        let client = Whop(
-            baseURL: "https://api.fern.com",
-            token: "<token>",
-            urlSession: stub.urlSession
-        )
-        let expectedResponse = BuildTimeSeriesResponse(
-            data: StatsTimeSeries(
-                breakdownBy: Nullable<String>.value("breakdown_by"),
-                columns: [
-                    StatsColumn(
-                        aggregation: Optional(Nullable<StatsColumnAggregation>.value(StatsColumnAggregation.sum)),
-                        key: "key",
-                        type: StatsColumnType.property,
-                        unit: Optional(StatsColumnUnit.count)
-                    ),
-                    StatsColumn(
-                        aggregation: Optional(Nullable<StatsColumnAggregation>.value(StatsColumnAggregation.sum)),
-                        key: "key",
-                        type: StatsColumnType.property,
-                        unit: Optional(StatsColumnUnit.count)
-                    )
-                ],
-                dataAsOf: "data_as_of",
-                interval: "interval",
-                periods: [
-                    StatsTimeSeriesPeriodsItem(
-                        period: StatsPeriod(
-                            from: Nullable<String>.value("from"),
-                            key: Nullable<String>.value("key"),
-                            timeZone: "time_zone",
-                            to: "to"
-                        ),
-                        rows: [
-                            StatsTimeSeriesPeriodsItemRowsItem(
-                                intervalStart: "interval_start"
-                            ),
-                            StatsTimeSeriesPeriodsItemRowsItem(
-                                intervalStart: "interval_start"
-                            )
-                        ]
-                    ),
-                    StatsTimeSeriesPeriodsItem(
-                        period: StatsPeriod(
-                            from: Nullable<String>.value("from"),
-                            key: Nullable<String>.value("key"),
-                            timeZone: "time_zone",
-                            to: "to"
-                        ),
-                        rows: [
-                            StatsTimeSeriesPeriodsItemRowsItem(
-                                intervalStart: "interval_start"
-                            ),
-                            StatsTimeSeriesPeriodsItemRowsItem(
-                                intervalStart: "interval_start"
-                            )
-                        ]
-                    )
-                ]
-            )
-        )
-        let response = try await client.stats.timeSeries.build(
-            metrics: "metrics",
-            interval: .hour,
-            requestOptions: RequestOptions(additionalHeaders: stub.headers)
-        )
-        try #require(response == expectedResponse)
-    }
-
     @Test func retrieve1() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(
@@ -691,6 +483,214 @@ import WhopSDK
             metric: "metric",
             from: "from",
             to: "to",
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func build1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "data": {
+                    "breakdown_by": "source",
+                    "columns": [
+                      {
+                        "key": "network_volume_usd",
+                        "type": "property"
+                      }
+                    ],
+                    "data_as_of": "2026-01-01T12:00:00.000Z",
+                    "interval": "day",
+                    "periods": [
+                      {
+                        "period": {
+                          "from": "2026-01-01T12:00:00.000Z",
+                          "key": "30d",
+                          "time_zone": "Etc/UTC",
+                          "to": "2026-01-01T12:00:00.000Z"
+                        },
+                        "rows": [
+                          {
+                            "interval_start": "2026-01-01T12:00:00.000Z"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = BuildTimeSeriesResponse(
+            data: StatsTimeSeries(
+                breakdownBy: Nullable<String>.value("source"),
+                columns: [
+                    StatsColumn(
+                        key: "network_volume_usd",
+                        type: StatsColumnType.property
+                    )
+                ],
+                dataAsOf: "2026-01-01T12:00:00.000Z",
+                interval: "day",
+                periods: [
+                    StatsTimeSeriesPeriodsItem(
+                        period: StatsPeriod(
+                            from: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+                            key: Nullable<String>.value("30d"),
+                            timeZone: "Etc/UTC",
+                            to: "2026-01-01T12:00:00.000Z"
+                        ),
+                        rows: [
+                            StatsTimeSeriesPeriodsItemRowsItem(
+                                intervalStart: "2026-01-01T12:00:00.000Z"
+                            )
+                        ]
+                    )
+                ]
+            )
+        )
+        let response = try await client.stats.timeSeries.build(
+            metric: "metric",
+            interval: .hour,
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func build2() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "data": {
+                    "breakdown_by": "breakdown_by",
+                    "columns": [
+                      {
+                        "aggregation": "sum",
+                        "key": "key",
+                        "type": "property",
+                        "unit": "count"
+                      },
+                      {
+                        "aggregation": "sum",
+                        "key": "key",
+                        "type": "property",
+                        "unit": "count"
+                      }
+                    ],
+                    "data_as_of": "data_as_of",
+                    "interval": "interval",
+                    "periods": [
+                      {
+                        "period": {
+                          "from": "from",
+                          "key": "key",
+                          "time_zone": "time_zone",
+                          "to": "to"
+                        },
+                        "rows": [
+                          {
+                            "interval_start": "interval_start"
+                          },
+                          {
+                            "interval_start": "interval_start"
+                          }
+                        ]
+                      },
+                      {
+                        "period": {
+                          "from": "from",
+                          "key": "key",
+                          "time_zone": "time_zone",
+                          "to": "to"
+                        },
+                        "rows": [
+                          {
+                            "interval_start": "interval_start"
+                          },
+                          {
+                            "interval_start": "interval_start"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = BuildTimeSeriesResponse(
+            data: StatsTimeSeries(
+                breakdownBy: Nullable<String>.value("breakdown_by"),
+                columns: [
+                    StatsColumn(
+                        aggregation: Optional(Nullable<StatsColumnAggregation>.value(StatsColumnAggregation.sum)),
+                        key: "key",
+                        type: StatsColumnType.property,
+                        unit: Optional(StatsColumnUnit.count)
+                    ),
+                    StatsColumn(
+                        aggregation: Optional(Nullable<StatsColumnAggregation>.value(StatsColumnAggregation.sum)),
+                        key: "key",
+                        type: StatsColumnType.property,
+                        unit: Optional(StatsColumnUnit.count)
+                    )
+                ],
+                dataAsOf: "data_as_of",
+                interval: "interval",
+                periods: [
+                    StatsTimeSeriesPeriodsItem(
+                        period: StatsPeriod(
+                            from: Nullable<String>.value("from"),
+                            key: Nullable<String>.value("key"),
+                            timeZone: "time_zone",
+                            to: "to"
+                        ),
+                        rows: [
+                            StatsTimeSeriesPeriodsItemRowsItem(
+                                intervalStart: "interval_start"
+                            ),
+                            StatsTimeSeriesPeriodsItemRowsItem(
+                                intervalStart: "interval_start"
+                            )
+                        ]
+                    ),
+                    StatsTimeSeriesPeriodsItem(
+                        period: StatsPeriod(
+                            from: Nullable<String>.value("from"),
+                            key: Nullable<String>.value("key"),
+                            timeZone: "time_zone",
+                            to: "to"
+                        ),
+                        rows: [
+                            StatsTimeSeriesPeriodsItemRowsItem(
+                                intervalStart: "interval_start"
+                            ),
+                            StatsTimeSeriesPeriodsItemRowsItem(
+                                intervalStart: "interval_start"
+                            )
+                        ]
+                    )
+                ]
+            )
+        )
+        let response = try await client.stats.timeSeries.build(
+            metric: "metric",
+            interval: .hour,
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)

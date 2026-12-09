@@ -5,7 +5,7 @@ public struct StatsCohorts: Codable, Hashable, Sendable {
     public let anchor: String
     /// One entry for each cohort that has data, oldest first.
     public let cohorts: [StatsCohortsCohortsItem]
-    /// Each requested metric, in the order of `metrics`.
+    /// The path metric first, then any `additional_metrics` in order.
     public let columns: [StatsColumn]
     /// When the data was read, as an ISO 8601 timestamp.
     public let dataAsOf: String

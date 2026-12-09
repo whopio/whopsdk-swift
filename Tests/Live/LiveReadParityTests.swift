@@ -7,21 +7,21 @@ struct LiveReadParityTests {
     @Test("stats.cohorts.build: watchBuild and waitForBuild take build's parameters, then their options")
     func statsCohortsBuildSignatures() {
         let resource = Whop(baseURL: "https://live-parity.invalid", token: "parity-token").stats.cohorts
-        let read: (String, BuildCohortsRequestMode?, String?, String?, String?, String?, String?, String, BuildCohortsRequestInterval, String?, RequestOptions?) async throws -> BuildCohortsResponse = resource.build(metrics:mode:accountId:userId:period:from:to:anchor:interval:ages:requestOptions:)
-        let watch: (String, BuildCohortsRequestMode?, String?, String?, String?, String?, String?, String, BuildCohortsRequestInterval, String?, RequestOptions?, TimeInterval, LiveRead.OnDisconnect?) -> AsyncThrowingStream<BuildCohortsResponse, any Error> =
-            resource.watchBuild(metrics:mode:accountId:userId:period:from:to:anchor:interval:ages:requestOptions:maxBackoff:onDisconnect:)
+        let read: (String, String?, BuildCohortsRequestMode?, String?, String?, String?, String?, String?, String, BuildCohortsRequestInterval, String?, RequestOptions?) async throws -> BuildCohortsResponse = resource.build(metric:additionalMetrics:mode:accountId:userId:period:from:to:anchor:interval:ages:requestOptions:)
+        let watch: (String, String?, BuildCohortsRequestMode?, String?, String?, String?, String?, String?, String, BuildCohortsRequestInterval, String?, RequestOptions?, TimeInterval, LiveRead.OnDisconnect?) -> AsyncThrowingStream<BuildCohortsResponse, any Error> =
+            resource.watchBuild(metric:additionalMetrics:mode:accountId:userId:period:from:to:anchor:interval:ages:requestOptions:maxBackoff:onDisconnect:)
         let waitFor: (
-            String, BuildCohortsRequestMode?, String?, String?, String?, String?, String?, String, BuildCohortsRequestInterval, String?, RequestOptions?,
+            String, String?, BuildCohortsRequestMode?, String?, String?, String?, String?, String?, String, BuildCohortsRequestInterval, String?, RequestOptions?,
             @escaping @Sendable (BuildCohortsResponse) -> Bool,
             (@Sendable (BuildCohortsResponse) -> Bool)?,
             TimeInterval?,
             TimeInterval,
             LiveRead.OnDisconnect?
-        ) async throws -> BuildCohortsResponse = resource.waitForBuild(metrics:mode:accountId:userId:period:from:to:anchor:interval:ages:requestOptions:until:failWhen:timeout:maxBackoff:onDisconnect:)
+        ) async throws -> BuildCohortsResponse = resource.waitForBuild(metric:additionalMetrics:mode:accountId:userId:period:from:to:anchor:interval:ages:requestOptions:until:failWhen:timeout:maxBackoff:onDisconnect:)
         let calls = { () async throws in
-            _ = try await resource.build(metrics: "metrics 1/2", anchor: "anchor 1/2", interval: BuildCohortsRequestInterval(rawValue: "day")!)
-            _ = resource.watchBuild(metrics: "metrics 1/2", anchor: "anchor 1/2", interval: BuildCohortsRequestInterval(rawValue: "day")!)
-            _ = try await resource.waitForBuild(metrics: "metrics 1/2", anchor: "anchor 1/2", interval: BuildCohortsRequestInterval(rawValue: "day")!, until: { _ in true })
+            _ = try await resource.build(metric: "metric 1/2", anchor: "anchor 1/2", interval: BuildCohortsRequestInterval(rawValue: "day")!)
+            _ = resource.watchBuild(metric: "metric 1/2", anchor: "anchor 1/2", interval: BuildCohortsRequestInterval(rawValue: "day")!)
+            _ = try await resource.waitForBuild(metric: "metric 1/2", anchor: "anchor 1/2", interval: BuildCohortsRequestInterval(rawValue: "day")!, until: { _ in true })
         }
         _ = (read, watch, waitFor, calls)
     }
@@ -33,7 +33,8 @@ struct LiveReadParityTests {
 
         await #expect(throws: WhopSDKError.self) {
             _ = try await resource.build(
-                metrics: "metrics 1/2",
+                metric: "metric 1/2",
+                additionalMetrics: "additional_metrics 1/2",
                 mode: BuildCohortsRequestMode(rawValue: "global")!,
                 accountId: "account_id 1/2",
                 userId: "user_id 1/2",
@@ -48,7 +49,8 @@ struct LiveReadParityTests {
         }
         await #expect(throws: WhopSDKError.self) {
             for try await _ in resource.watchBuild(
-                metrics: "metrics 1/2",
+                metric: "metric 1/2",
+                additionalMetrics: "additional_metrics 1/2",
                 mode: BuildCohortsRequestMode(rawValue: "global")!,
                 accountId: "account_id 1/2",
                 userId: "user_id 1/2",
@@ -63,7 +65,8 @@ struct LiveReadParityTests {
         }
         await #expect(throws: WhopSDKError.self) {
             _ = try await resource.waitForBuild(
-                metrics: "metrics 1/2",
+                metric: "metric 1/2",
+                additionalMetrics: "additional_metrics 1/2",
                 mode: BuildCohortsRequestMode(rawValue: "global")!,
                 accountId: "account_id 1/2",
                 userId: "user_id 1/2",
@@ -84,21 +87,21 @@ struct LiveReadParityTests {
     @Test("stats.reports.build: watchBuild and waitForBuild take build's parameters, then their options")
     func statsReportsBuildSignatures() {
         let resource = Whop(baseURL: "https://live-parity.invalid", token: "parity-token").stats.reports
-        let read: (String, BuildReportsRequestMode?, String?, String?, String?, String?, String?, String?, BuildReportsRequestCompareTo?, String?, Int?, String?, BuildReportsRequestAggregation?, String?, String?, BuildReportsRequestDirection?, Int?, String?, RequestOptions?) async throws -> BuildReportsResponse = resource.build(metrics:mode:accountId:accountIds:userId:period:from:to:compareTo:breakdownBy:breakdownLimit:window:aggregation:interval:order:direction:first:after:requestOptions:)
-        let watch: (String, BuildReportsRequestMode?, String?, String?, String?, String?, String?, String?, BuildReportsRequestCompareTo?, String?, Int?, String?, BuildReportsRequestAggregation?, String?, String?, BuildReportsRequestDirection?, Int?, String?, RequestOptions?, TimeInterval, LiveRead.OnDisconnect?) -> AsyncThrowingStream<BuildReportsResponse, any Error> =
-            resource.watchBuild(metrics:mode:accountId:accountIds:userId:period:from:to:compareTo:breakdownBy:breakdownLimit:window:aggregation:interval:order:direction:first:after:requestOptions:maxBackoff:onDisconnect:)
+        let read: (String, String?, BuildReportsRequestMode?, String?, String?, String?, String?, String?, String?, BuildReportsRequestCompareTo?, String?, Int?, String?, BuildReportsRequestAggregation?, String?, String?, BuildReportsRequestDirection?, Int?, String?, RequestOptions?) async throws -> BuildReportsResponse = resource.build(metric:additionalMetrics:mode:accountId:accountIds:userId:period:from:to:compareTo:breakdownBy:breakdownLimit:window:aggregation:interval:order:direction:first:after:requestOptions:)
+        let watch: (String, String?, BuildReportsRequestMode?, String?, String?, String?, String?, String?, String?, BuildReportsRequestCompareTo?, String?, Int?, String?, BuildReportsRequestAggregation?, String?, String?, BuildReportsRequestDirection?, Int?, String?, RequestOptions?, TimeInterval, LiveRead.OnDisconnect?) -> AsyncThrowingStream<BuildReportsResponse, any Error> =
+            resource.watchBuild(metric:additionalMetrics:mode:accountId:accountIds:userId:period:from:to:compareTo:breakdownBy:breakdownLimit:window:aggregation:interval:order:direction:first:after:requestOptions:maxBackoff:onDisconnect:)
         let waitFor: (
-            String, BuildReportsRequestMode?, String?, String?, String?, String?, String?, String?, BuildReportsRequestCompareTo?, String?, Int?, String?, BuildReportsRequestAggregation?, String?, String?, BuildReportsRequestDirection?, Int?, String?, RequestOptions?,
+            String, String?, BuildReportsRequestMode?, String?, String?, String?, String?, String?, String?, BuildReportsRequestCompareTo?, String?, Int?, String?, BuildReportsRequestAggregation?, String?, String?, BuildReportsRequestDirection?, Int?, String?, RequestOptions?,
             @escaping @Sendable (BuildReportsResponse) -> Bool,
             (@Sendable (BuildReportsResponse) -> Bool)?,
             TimeInterval?,
             TimeInterval,
             LiveRead.OnDisconnect?
-        ) async throws -> BuildReportsResponse = resource.waitForBuild(metrics:mode:accountId:accountIds:userId:period:from:to:compareTo:breakdownBy:breakdownLimit:window:aggregation:interval:order:direction:first:after:requestOptions:until:failWhen:timeout:maxBackoff:onDisconnect:)
+        ) async throws -> BuildReportsResponse = resource.waitForBuild(metric:additionalMetrics:mode:accountId:accountIds:userId:period:from:to:compareTo:breakdownBy:breakdownLimit:window:aggregation:interval:order:direction:first:after:requestOptions:until:failWhen:timeout:maxBackoff:onDisconnect:)
         let calls = { () async throws in
-            _ = try await resource.build(metrics: "metrics 1/2")
-            _ = resource.watchBuild(metrics: "metrics 1/2")
-            _ = try await resource.waitForBuild(metrics: "metrics 1/2", until: { _ in true })
+            _ = try await resource.build(metric: "metric 1/2")
+            _ = resource.watchBuild(metric: "metric 1/2")
+            _ = try await resource.waitForBuild(metric: "metric 1/2", until: { _ in true })
         }
         _ = (read, watch, waitFor, calls)
     }
@@ -110,7 +113,8 @@ struct LiveReadParityTests {
 
         await #expect(throws: WhopSDKError.self) {
             _ = try await resource.build(
-                metrics: "metrics 1/2",
+                metric: "metric 1/2",
+                additionalMetrics: "additional_metrics 1/2",
                 mode: BuildReportsRequestMode(rawValue: "global")!,
                 accountId: "account_id 1/2",
                 accountIds: "account_ids 1/2",
@@ -133,7 +137,8 @@ struct LiveReadParityTests {
         }
         await #expect(throws: WhopSDKError.self) {
             for try await _ in resource.watchBuild(
-                metrics: "metrics 1/2",
+                metric: "metric 1/2",
+                additionalMetrics: "additional_metrics 1/2",
                 mode: BuildReportsRequestMode(rawValue: "global")!,
                 accountId: "account_id 1/2",
                 accountIds: "account_ids 1/2",
@@ -156,7 +161,8 @@ struct LiveReadParityTests {
         }
         await #expect(throws: WhopSDKError.self) {
             _ = try await resource.waitForBuild(
-                metrics: "metrics 1/2",
+                metric: "metric 1/2",
+                additionalMetrics: "additional_metrics 1/2",
                 mode: BuildReportsRequestMode(rawValue: "global")!,
                 accountId: "account_id 1/2",
                 accountIds: "account_ids 1/2",
@@ -280,21 +286,21 @@ struct LiveReadParityTests {
     @Test("stats.timeSeries.build: watchBuild and waitForBuild take build's parameters, then their options")
     func statsTimeSeriesBuildSignatures() {
         let resource = Whop(baseURL: "https://live-parity.invalid", token: "parity-token").stats.timeSeries
-        let read: (String, BuildTimeSeriesRequestMode?, String?, String?, String?, String?, String?, String?, BuildTimeSeriesRequestCompareTo?, String?, Int?, String?, BuildTimeSeriesRequestInterval, RequestOptions?) async throws -> BuildTimeSeriesResponse = resource.build(metrics:mode:accountId:accountIds:userId:period:from:to:compareTo:breakdownBy:breakdownLimit:window:interval:requestOptions:)
-        let watch: (String, BuildTimeSeriesRequestMode?, String?, String?, String?, String?, String?, String?, BuildTimeSeriesRequestCompareTo?, String?, Int?, String?, BuildTimeSeriesRequestInterval, RequestOptions?, TimeInterval, LiveRead.OnDisconnect?) -> AsyncThrowingStream<BuildTimeSeriesResponse, any Error> =
-            resource.watchBuild(metrics:mode:accountId:accountIds:userId:period:from:to:compareTo:breakdownBy:breakdownLimit:window:interval:requestOptions:maxBackoff:onDisconnect:)
+        let read: (String, String?, BuildTimeSeriesRequestMode?, String?, String?, String?, String?, String?, String?, BuildTimeSeriesRequestCompareTo?, String?, Int?, String?, BuildTimeSeriesRequestInterval, RequestOptions?) async throws -> BuildTimeSeriesResponse = resource.build(metric:additionalMetrics:mode:accountId:accountIds:userId:period:from:to:compareTo:breakdownBy:breakdownLimit:window:interval:requestOptions:)
+        let watch: (String, String?, BuildTimeSeriesRequestMode?, String?, String?, String?, String?, String?, String?, BuildTimeSeriesRequestCompareTo?, String?, Int?, String?, BuildTimeSeriesRequestInterval, RequestOptions?, TimeInterval, LiveRead.OnDisconnect?) -> AsyncThrowingStream<BuildTimeSeriesResponse, any Error> =
+            resource.watchBuild(metric:additionalMetrics:mode:accountId:accountIds:userId:period:from:to:compareTo:breakdownBy:breakdownLimit:window:interval:requestOptions:maxBackoff:onDisconnect:)
         let waitFor: (
-            String, BuildTimeSeriesRequestMode?, String?, String?, String?, String?, String?, String?, BuildTimeSeriesRequestCompareTo?, String?, Int?, String?, BuildTimeSeriesRequestInterval, RequestOptions?,
+            String, String?, BuildTimeSeriesRequestMode?, String?, String?, String?, String?, String?, String?, BuildTimeSeriesRequestCompareTo?, String?, Int?, String?, BuildTimeSeriesRequestInterval, RequestOptions?,
             @escaping @Sendable (BuildTimeSeriesResponse) -> Bool,
             (@Sendable (BuildTimeSeriesResponse) -> Bool)?,
             TimeInterval?,
             TimeInterval,
             LiveRead.OnDisconnect?
-        ) async throws -> BuildTimeSeriesResponse = resource.waitForBuild(metrics:mode:accountId:accountIds:userId:period:from:to:compareTo:breakdownBy:breakdownLimit:window:interval:requestOptions:until:failWhen:timeout:maxBackoff:onDisconnect:)
+        ) async throws -> BuildTimeSeriesResponse = resource.waitForBuild(metric:additionalMetrics:mode:accountId:accountIds:userId:period:from:to:compareTo:breakdownBy:breakdownLimit:window:interval:requestOptions:until:failWhen:timeout:maxBackoff:onDisconnect:)
         let calls = { () async throws in
-            _ = try await resource.build(metrics: "metrics 1/2", interval: BuildTimeSeriesRequestInterval(rawValue: "hour")!)
-            _ = resource.watchBuild(metrics: "metrics 1/2", interval: BuildTimeSeriesRequestInterval(rawValue: "hour")!)
-            _ = try await resource.waitForBuild(metrics: "metrics 1/2", interval: BuildTimeSeriesRequestInterval(rawValue: "hour")!, until: { _ in true })
+            _ = try await resource.build(metric: "metric 1/2", interval: BuildTimeSeriesRequestInterval(rawValue: "hour")!)
+            _ = resource.watchBuild(metric: "metric 1/2", interval: BuildTimeSeriesRequestInterval(rawValue: "hour")!)
+            _ = try await resource.waitForBuild(metric: "metric 1/2", interval: BuildTimeSeriesRequestInterval(rawValue: "hour")!, until: { _ in true })
         }
         _ = (read, watch, waitFor, calls)
     }
@@ -306,7 +312,8 @@ struct LiveReadParityTests {
 
         await #expect(throws: WhopSDKError.self) {
             _ = try await resource.build(
-                metrics: "metrics 1/2",
+                metric: "metric 1/2",
+                additionalMetrics: "additional_metrics 1/2",
                 mode: BuildTimeSeriesRequestMode(rawValue: "global")!,
                 accountId: "account_id 1/2",
                 accountIds: "account_ids 1/2",
@@ -324,7 +331,8 @@ struct LiveReadParityTests {
         }
         await #expect(throws: WhopSDKError.self) {
             for try await _ in resource.watchBuild(
-                metrics: "metrics 1/2",
+                metric: "metric 1/2",
+                additionalMetrics: "additional_metrics 1/2",
                 mode: BuildTimeSeriesRequestMode(rawValue: "global")!,
                 accountId: "account_id 1/2",
                 accountIds: "account_ids 1/2",
@@ -342,7 +350,8 @@ struct LiveReadParityTests {
         }
         await #expect(throws: WhopSDKError.self) {
             _ = try await resource.waitForBuild(
-                metrics: "metrics 1/2",
+                metric: "metric 1/2",
+                additionalMetrics: "additional_metrics 1/2",
                 mode: BuildTimeSeriesRequestMode(rawValue: "global")!,
                 accountId: "account_id 1/2",
                 accountIds: "account_ids 1/2",

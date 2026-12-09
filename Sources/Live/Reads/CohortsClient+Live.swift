@@ -4,7 +4,8 @@ extension CohortsClient {
     /// `build`'s answer now and each time it changes, until the read stops being live (see `LiveRead`).
     /// Cancelling the task iterating it ends it and closes its connection.
     public func watchBuild(
-        metrics: String,
+        metric: String,
+        additionalMetrics: String? = nil,
         mode: BuildCohortsRequestMode? = nil,
         accountId: String? = nil,
         userId: String? = nil,
@@ -26,7 +27,8 @@ extension CohortsClient {
             rebuild: { CohortsClient(config: $0) }
         ) { client, requestOptions in
             try await client.build(
-                metrics: metrics,
+                metric: metric,
+                additionalMetrics: additionalMetrics,
                 mode: mode,
                 accountId: accountId,
                 userId: userId,
@@ -45,7 +47,8 @@ extension CohortsClient {
     /// Throws `LiveRead.WaitForFailedError` on the first answer `failWhen` accepts, checked first, and
     /// `LiveRead.WaitForTimeoutError` once `timeout` seconds pass (`nil` waits indefinitely).
     public func waitForBuild(
-        metrics: String,
+        metric: String,
+        additionalMetrics: String? = nil,
         mode: BuildCohortsRequestMode? = nil,
         accountId: String? = nil,
         userId: String? = nil,
@@ -73,7 +76,8 @@ extension CohortsClient {
             rebuild: { CohortsClient(config: $0) }
         ) { client, requestOptions in
             try await client.build(
-                metrics: metrics,
+                metric: metric,
+                additionalMetrics: additionalMetrics,
                 mode: mode,
                 accountId: accountId,
                 userId: userId,

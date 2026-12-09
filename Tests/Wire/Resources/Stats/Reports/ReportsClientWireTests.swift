@@ -3,302 +3,6 @@ import Testing
 import WhopSDK
 
 @Suite("ReportsClient Wire Tests") struct ReportsClientWireTests {
-    @Test func build1() async throws -> Void {
-        let stub = HTTPStub()
-        stub.setResponse(
-            body: Foundation.Data(
-                #"""
-                {
-                  "data": {
-                    "breakdown_by": "source",
-                    "columns": [
-                      {
-                        "key": "network_volume_usd",
-                        "type": "property"
-                      }
-                    ],
-                    "data_as_of": "2026-01-01T12:00:00.000Z",
-                    "periods": [
-                      {
-                        "period": {
-                          "from": "2026-01-01T12:00:00.000Z",
-                          "key": "30d",
-                          "time_zone": "Etc/UTC",
-                          "to": "2026-01-01T12:00:00.000Z"
-                        },
-                        "rows": [
-                          {
-                            "network_volume_usd": {
-                              "amount": "300.00",
-                              "currency": "usd",
-                              "decimals": 2,
-                              "display_decimals": 2
-                            },
-                            "source": {
-                              "id": "payments",
-                              "name": "Payments"
-                            }
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  "page_info": {
-                    "end_cursor": "end_cursor",
-                    "has_next_page": false,
-                    "has_previous_page": false,
-                    "start_cursor": "MQ"
-                  }
-                }
-                """#.utf8
-            )
-        )
-        let client = Whop(
-            baseURL: "https://api.fern.com",
-            token: "<token>",
-            urlSession: stub.urlSession
-        )
-        let expectedResponse = BuildReportsResponse(
-            data: StatsReport(
-                breakdownBy: Nullable<String>.value("source"),
-                columns: [
-                    StatsColumn(
-                        key: "network_volume_usd",
-                        type: StatsColumnType.property
-                    )
-                ],
-                dataAsOf: "2026-01-01T12:00:00.000Z",
-                periods: [
-                    StatsReportPeriodsItem(
-                        period: StatsPeriod(
-                            from: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-                            key: Nullable<String>.value("30d"),
-                            timeZone: "Etc/UTC",
-                            to: "2026-01-01T12:00:00.000Z"
-                        ),
-                        rows: [
-                            [
-                                "network_volume_usd": Nullable<StatsReportValue>.value(StatsReportValue.money(
-                                    Money(
-                                        amount: "300.00",
-                                        currency: "usd",
-                                        decimals: 2,
-                                        displayDecimals: 2
-                                    )
-                                )), 
-                                "source": Nullable<StatsReportValue>.value(StatsReportValue.statsPropertyValue(
-                                    StatsPropertyValue(
-                                        id: Nullable<String>.value("payments"),
-                                        name: Nullable<String>.value("Payments")
-                                    )
-                                ))
-                            ]
-                        ]
-                    )
-                ]
-            ),
-            pageInfo: StatsPageInfo(
-                endCursor: Nullable<String>.value("end_cursor"),
-                hasNextPage: false,
-                hasPreviousPage: false,
-                startCursor: Nullable<String>.value("MQ")
-            )
-        )
-        let response = try await client.stats.reports.build(
-            metrics: "metrics",
-            requestOptions: RequestOptions(additionalHeaders: stub.headers)
-        )
-        try #require(response == expectedResponse)
-    }
-
-    @Test func build2() async throws -> Void {
-        let stub = HTTPStub()
-        stub.setResponse(
-            body: Foundation.Data(
-                #"""
-                {
-                  "data": {
-                    "breakdown_by": "breakdown_by",
-                    "columns": [
-                      {
-                        "aggregation": "sum",
-                        "key": "key",
-                        "type": "property",
-                        "unit": "count"
-                      },
-                      {
-                        "aggregation": "sum",
-                        "key": "key",
-                        "type": "property",
-                        "unit": "count"
-                      }
-                    ],
-                    "data_as_of": "data_as_of",
-                    "periods": [
-                      {
-                        "period": {
-                          "from": "from",
-                          "key": "key",
-                          "time_zone": "time_zone",
-                          "to": "to"
-                        },
-                        "rows": [
-                          {
-                            "rows": {
-                              "amount": "amount",
-                              "currency": "currency",
-                              "decimals": 1,
-                              "display_decimals": 1
-                            }
-                          },
-                          {
-                            "rows": {
-                              "amount": "amount",
-                              "currency": "currency",
-                              "decimals": 1,
-                              "display_decimals": 1
-                            }
-                          }
-                        ]
-                      },
-                      {
-                        "period": {
-                          "from": "from",
-                          "key": "key",
-                          "time_zone": "time_zone",
-                          "to": "to"
-                        },
-                        "rows": [
-                          {
-                            "rows": {
-                              "amount": "amount",
-                              "currency": "currency",
-                              "decimals": 1,
-                              "display_decimals": 1
-                            }
-                          },
-                          {
-                            "rows": {
-                              "amount": "amount",
-                              "currency": "currency",
-                              "decimals": 1,
-                              "display_decimals": 1
-                            }
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  "page_info": {
-                    "end_cursor": "end_cursor",
-                    "has_next_page": true,
-                    "has_previous_page": true,
-                    "start_cursor": "start_cursor"
-                  }
-                }
-                """#.utf8
-            )
-        )
-        let client = Whop(
-            baseURL: "https://api.fern.com",
-            token: "<token>",
-            urlSession: stub.urlSession
-        )
-        let expectedResponse = BuildReportsResponse(
-            data: StatsReport(
-                breakdownBy: Nullable<String>.value("breakdown_by"),
-                columns: [
-                    StatsColumn(
-                        aggregation: Optional(Nullable<StatsColumnAggregation>.value(StatsColumnAggregation.sum)),
-                        key: "key",
-                        type: StatsColumnType.property,
-                        unit: Optional(StatsColumnUnit.count)
-                    ),
-                    StatsColumn(
-                        aggregation: Optional(Nullable<StatsColumnAggregation>.value(StatsColumnAggregation.sum)),
-                        key: "key",
-                        type: StatsColumnType.property,
-                        unit: Optional(StatsColumnUnit.count)
-                    )
-                ],
-                dataAsOf: "data_as_of",
-                periods: [
-                    StatsReportPeriodsItem(
-                        period: StatsPeriod(
-                            from: Nullable<String>.value("from"),
-                            key: Nullable<String>.value("key"),
-                            timeZone: "time_zone",
-                            to: "to"
-                        ),
-                        rows: [
-                            [
-                                "rows": Nullable<StatsReportValue>.value(StatsReportValue.money(
-                                    Money(
-                                        amount: "amount",
-                                        currency: "currency",
-                                        decimals: 1,
-                                        displayDecimals: 1
-                                    )
-                                ))
-                            ],
-                            [
-                                "rows": Nullable<StatsReportValue>.value(StatsReportValue.money(
-                                    Money(
-                                        amount: "amount",
-                                        currency: "currency",
-                                        decimals: 1,
-                                        displayDecimals: 1
-                                    )
-                                ))
-                            ]
-                        ]
-                    ),
-                    StatsReportPeriodsItem(
-                        period: StatsPeriod(
-                            from: Nullable<String>.value("from"),
-                            key: Nullable<String>.value("key"),
-                            timeZone: "time_zone",
-                            to: "to"
-                        ),
-                        rows: [
-                            [
-                                "rows": Nullable<StatsReportValue>.value(StatsReportValue.money(
-                                    Money(
-                                        amount: "amount",
-                                        currency: "currency",
-                                        decimals: 1,
-                                        displayDecimals: 1
-                                    )
-                                ))
-                            ],
-                            [
-                                "rows": Nullable<StatsReportValue>.value(StatsReportValue.money(
-                                    Money(
-                                        amount: "amount",
-                                        currency: "currency",
-                                        decimals: 1,
-                                        displayDecimals: 1
-                                    )
-                                ))
-                            ]
-                        ]
-                    )
-                ]
-            ),
-            pageInfo: StatsPageInfo(
-                endCursor: Nullable<String>.value("end_cursor"),
-                hasNextPage: true,
-                hasPreviousPage: true,
-                startCursor: Nullable<String>.value("start_cursor")
-            )
-        )
-        let response = try await client.stats.reports.build(
-            metrics: "metrics",
-            requestOptions: RequestOptions(additionalHeaders: stub.headers)
-        )
-        try #require(response == expectedResponse)
-    }
-
     @Test func partnerRevenueLines1() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(
@@ -2178,6 +1882,302 @@ import WhopSDK
             )
         )
         let response = try await client.stats.reports.platformTrends(requestOptions: RequestOptions(additionalHeaders: stub.headers))
+        try #require(response == expectedResponse)
+    }
+
+    @Test func build1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "data": {
+                    "breakdown_by": "source",
+                    "columns": [
+                      {
+                        "key": "network_volume_usd",
+                        "type": "property"
+                      }
+                    ],
+                    "data_as_of": "2026-01-01T12:00:00.000Z",
+                    "periods": [
+                      {
+                        "period": {
+                          "from": "2026-01-01T12:00:00.000Z",
+                          "key": "30d",
+                          "time_zone": "Etc/UTC",
+                          "to": "2026-01-01T12:00:00.000Z"
+                        },
+                        "rows": [
+                          {
+                            "network_volume_usd": {
+                              "amount": "300.00",
+                              "currency": "usd",
+                              "decimals": 2,
+                              "display_decimals": 2
+                            },
+                            "source": {
+                              "id": "payments",
+                              "name": "Payments"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "page_info": {
+                    "end_cursor": "end_cursor",
+                    "has_next_page": false,
+                    "has_previous_page": false,
+                    "start_cursor": "MQ"
+                  }
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = BuildReportsResponse(
+            data: StatsReport(
+                breakdownBy: Nullable<String>.value("source"),
+                columns: [
+                    StatsColumn(
+                        key: "network_volume_usd",
+                        type: StatsColumnType.property
+                    )
+                ],
+                dataAsOf: "2026-01-01T12:00:00.000Z",
+                periods: [
+                    StatsReportPeriodsItem(
+                        period: StatsPeriod(
+                            from: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+                            key: Nullable<String>.value("30d"),
+                            timeZone: "Etc/UTC",
+                            to: "2026-01-01T12:00:00.000Z"
+                        ),
+                        rows: [
+                            [
+                                "network_volume_usd": Nullable<StatsReportValue>.value(StatsReportValue.money(
+                                    Money(
+                                        amount: "300.00",
+                                        currency: "usd",
+                                        decimals: 2,
+                                        displayDecimals: 2
+                                    )
+                                )), 
+                                "source": Nullable<StatsReportValue>.value(StatsReportValue.statsPropertyValue(
+                                    StatsPropertyValue(
+                                        id: Nullable<String>.value("payments"),
+                                        name: Nullable<String>.value("Payments")
+                                    )
+                                ))
+                            ]
+                        ]
+                    )
+                ]
+            ),
+            pageInfo: StatsPageInfo(
+                endCursor: Nullable<String>.value("end_cursor"),
+                hasNextPage: false,
+                hasPreviousPage: false,
+                startCursor: Nullable<String>.value("MQ")
+            )
+        )
+        let response = try await client.stats.reports.build(
+            metric: "metric",
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func build2() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "data": {
+                    "breakdown_by": "breakdown_by",
+                    "columns": [
+                      {
+                        "aggregation": "sum",
+                        "key": "key",
+                        "type": "property",
+                        "unit": "count"
+                      },
+                      {
+                        "aggregation": "sum",
+                        "key": "key",
+                        "type": "property",
+                        "unit": "count"
+                      }
+                    ],
+                    "data_as_of": "data_as_of",
+                    "periods": [
+                      {
+                        "period": {
+                          "from": "from",
+                          "key": "key",
+                          "time_zone": "time_zone",
+                          "to": "to"
+                        },
+                        "rows": [
+                          {
+                            "rows": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            }
+                          },
+                          {
+                            "rows": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "period": {
+                          "from": "from",
+                          "key": "key",
+                          "time_zone": "time_zone",
+                          "to": "to"
+                        },
+                        "rows": [
+                          {
+                            "rows": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            }
+                          },
+                          {
+                            "rows": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "page_info": {
+                    "end_cursor": "end_cursor",
+                    "has_next_page": true,
+                    "has_previous_page": true,
+                    "start_cursor": "start_cursor"
+                  }
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = BuildReportsResponse(
+            data: StatsReport(
+                breakdownBy: Nullable<String>.value("breakdown_by"),
+                columns: [
+                    StatsColumn(
+                        aggregation: Optional(Nullable<StatsColumnAggregation>.value(StatsColumnAggregation.sum)),
+                        key: "key",
+                        type: StatsColumnType.property,
+                        unit: Optional(StatsColumnUnit.count)
+                    ),
+                    StatsColumn(
+                        aggregation: Optional(Nullable<StatsColumnAggregation>.value(StatsColumnAggregation.sum)),
+                        key: "key",
+                        type: StatsColumnType.property,
+                        unit: Optional(StatsColumnUnit.count)
+                    )
+                ],
+                dataAsOf: "data_as_of",
+                periods: [
+                    StatsReportPeriodsItem(
+                        period: StatsPeriod(
+                            from: Nullable<String>.value("from"),
+                            key: Nullable<String>.value("key"),
+                            timeZone: "time_zone",
+                            to: "to"
+                        ),
+                        rows: [
+                            [
+                                "rows": Nullable<StatsReportValue>.value(StatsReportValue.money(
+                                    Money(
+                                        amount: "amount",
+                                        currency: "currency",
+                                        decimals: 1,
+                                        displayDecimals: 1
+                                    )
+                                ))
+                            ],
+                            [
+                                "rows": Nullable<StatsReportValue>.value(StatsReportValue.money(
+                                    Money(
+                                        amount: "amount",
+                                        currency: "currency",
+                                        decimals: 1,
+                                        displayDecimals: 1
+                                    )
+                                ))
+                            ]
+                        ]
+                    ),
+                    StatsReportPeriodsItem(
+                        period: StatsPeriod(
+                            from: Nullable<String>.value("from"),
+                            key: Nullable<String>.value("key"),
+                            timeZone: "time_zone",
+                            to: "to"
+                        ),
+                        rows: [
+                            [
+                                "rows": Nullable<StatsReportValue>.value(StatsReportValue.money(
+                                    Money(
+                                        amount: "amount",
+                                        currency: "currency",
+                                        decimals: 1,
+                                        displayDecimals: 1
+                                    )
+                                ))
+                            ],
+                            [
+                                "rows": Nullable<StatsReportValue>.value(StatsReportValue.money(
+                                    Money(
+                                        amount: "amount",
+                                        currency: "currency",
+                                        decimals: 1,
+                                        displayDecimals: 1
+                                    )
+                                ))
+                            ]
+                        ]
+                    )
+                ]
+            ),
+            pageInfo: StatsPageInfo(
+                endCursor: Nullable<String>.value("end_cursor"),
+                hasNextPage: true,
+                hasPreviousPage: true,
+                startCursor: Nullable<String>.value("start_cursor")
+            )
+        )
+        let response = try await client.stats.reports.build(
+            metric: "metric",
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
         try #require(response == expectedResponse)
     }
 }

@@ -4,7 +4,8 @@ extension TimeSeriesClient {
     /// `build`'s answer now and each time it changes, until the read stops being live (see `LiveRead`).
     /// Cancelling the task iterating it ends it and closes its connection.
     public func watchBuild(
-        metrics: String,
+        metric: String,
+        additionalMetrics: String? = nil,
         mode: BuildTimeSeriesRequestMode? = nil,
         accountId: String? = nil,
         accountIds: String? = nil,
@@ -29,7 +30,8 @@ extension TimeSeriesClient {
             rebuild: { TimeSeriesClient(config: $0) }
         ) { client, requestOptions in
             try await client.build(
-                metrics: metrics,
+                metric: metric,
+                additionalMetrics: additionalMetrics,
                 mode: mode,
                 accountId: accountId,
                 accountIds: accountIds,
@@ -51,7 +53,8 @@ extension TimeSeriesClient {
     /// Throws `LiveRead.WaitForFailedError` on the first answer `failWhen` accepts, checked first, and
     /// `LiveRead.WaitForTimeoutError` once `timeout` seconds pass (`nil` waits indefinitely).
     public func waitForBuild(
-        metrics: String,
+        metric: String,
+        additionalMetrics: String? = nil,
         mode: BuildTimeSeriesRequestMode? = nil,
         accountId: String? = nil,
         accountIds: String? = nil,
@@ -82,7 +85,8 @@ extension TimeSeriesClient {
             rebuild: { TimeSeriesClient(config: $0) }
         ) { client, requestOptions in
             try await client.build(
-                metrics: metrics,
+                metric: metric,
+                additionalMetrics: additionalMetrics,
                 mode: mode,
                 accountId: accountId,
                 accountIds: accountIds,
