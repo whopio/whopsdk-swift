@@ -1,12 +1,11 @@
 import Foundation
 
-/// Where to import from. File sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`) take `file_ids`, store sources like `shopify` take `url`, and `stripe` takes neither.
+/// Where to import from. File sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`) take `file_ids`, and store sources like `shopify` take `url`.
 public enum CreateImportsRequestSource: String, Codable, Hashable, CaseIterable, Sendable {
     case jobber
     case housecallPro = "housecall_pro"
     case servicetitan
     case csvCustomers = "csv_customers"
-    case stripe
     case shopify
     case woocommerce
     case gumroad

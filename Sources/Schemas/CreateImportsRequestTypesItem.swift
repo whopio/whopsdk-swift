@@ -6,5 +6,4 @@ public enum CreateImportsRequestTypesItem: String, Codable, Hashable, CaseIterab
     case quotes
     case invoices
     case subscriptions
-    case paymentMethods = "payment_methods"
 }

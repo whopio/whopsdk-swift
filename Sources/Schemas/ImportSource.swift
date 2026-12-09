@@ -6,7 +6,6 @@ public enum ImportSource: String, Codable, Hashable, CaseIterable, Sendable {
     case housecallPro = "housecall_pro"
     case servicetitan
     case csvCustomers = "csv_customers"
-    case stripe
     case shopify
     case woocommerce
     case gumroad

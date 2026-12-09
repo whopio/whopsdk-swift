@@ -7,5 +7,4 @@ public enum ImportTypesItem: String, Codable, Hashable, CaseIterable, Sendable {
     case quotes
     case invoices
     case subscriptions
-    case paymentMethods = "payment_methods"
 }

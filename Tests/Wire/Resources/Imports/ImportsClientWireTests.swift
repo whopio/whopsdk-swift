@@ -52,7 +52,7 @@ import WhopSDK
                   ],
                   "page_info": {
                     "end_cursor": "WyJjdXJzb3IiLDFd",
-                    "has_next_page": true,
+                    "has_next_page": false,
                     "has_previous_page": false,
                     "start_cursor": "WyJjdXJzb3IiLDFd"
                   }
@@ -109,7 +109,7 @@ import WhopSDK
             ],
             pageInfo: ListImportsResponsePageInfo(
                 endCursor: Nullable<String>.value("WyJjdXJzb3IiLDFd"),
-                hasNextPage: true,
+                hasNextPage: false,
                 hasPreviousPage: false,
                 startCursor: Nullable<String>.value("WyJjdXJzb3IiLDFd")
             )

@@ -6,5 +6,4 @@ public enum ConfirmImportsRequestTypesItem: String, Codable, Hashable, CaseItera
     case quotes
     case invoices
     case subscriptions
-    case paymentMethods = "payment_methods"
 }

@@ -8,11 +8,11 @@ extension Requests {
         public let fileIds: [String]?
         /// Whether imported products are visible on the storefront.
         public let productsVisible: Bool?
-        /// Where to import from. File sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`) take `file_ids`, store sources like `shopify` take `url`, and `stripe` takes neither.
+        /// Where to import from. File sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`) take `file_ids`, and store sources like `shopify` take `url`.
         public let source: CreateImportsRequestSource
         /// Which data types to preview. Defaults to all the source has.
         public let types: [CreateImportsRequestTypesItem]?
-        /// The store or creator page address. Required for store sources (every source except the file sources and `stripe`).
+        /// The store or creator page address. Required for store sources (every source except the file sources).
         public let url: String?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
