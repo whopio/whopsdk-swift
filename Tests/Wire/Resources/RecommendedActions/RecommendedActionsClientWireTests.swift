@@ -368,7 +368,7 @@ import WhopSDK
                         }
                       ],
                       "title": "title",
-                      "type": "add_cancel_offer",
+                      "type": "create_message_automation",
                       "updated_at": "updated_at",
                       "workflow": {
                         "api_version": "api_version",
@@ -451,7 +451,7 @@ import WhopSDK
                         }
                       ],
                       "title": "title",
-                      "type": "add_cancel_offer",
+                      "type": "create_message_automation",
                       "updated_at": "updated_at",
                       "workflow": {
                         "api_version": "api_version",
@@ -558,7 +558,7 @@ import WhopSDK
                         )
                     ],
                     title: "title",
-                    type: RecommendedActionType.addCancelOffer,
+                    type: RecommendedActionType.createMessageAutomation,
                     updatedAt: "updated_at",
                     workflow: Nullable<RecommendedActionWorkflow>.value(RecommendedActionWorkflow(
                         apiVersion: "api_version",
@@ -651,7 +651,7 @@ import WhopSDK
                         )
                     ],
                     title: "title",
-                    type: RecommendedActionType.addCancelOffer,
+                    type: RecommendedActionType.createMessageAutomation,
                     updatedAt: "updated_at",
                     workflow: Nullable<RecommendedActionWorkflow>.value(RecommendedActionWorkflow(
                         apiVersion: "api_version",
@@ -1043,7 +1043,7 @@ import WhopSDK
                     }
                   ],
                   "title": "title",
-                  "type": "add_cancel_offer",
+                  "type": "create_message_automation",
                   "updated_at": "updated_at",
                   "workflow": {
                     "api_version": "api_version",
@@ -1140,7 +1140,7 @@ import WhopSDK
                 )
             ],
             title: "title",
-            type: RecommendedActionType.addCancelOffer,
+            type: RecommendedActionType.createMessageAutomation,
             updatedAt: "updated_at",
             workflow: Nullable<RecommendedActionWorkflow>.value(RecommendedActionWorkflow(
                 apiVersion: "api_version",
@@ -1224,7 +1224,7 @@ import WhopSDK
                     }
                   ],
                   "title": "Lead your home page with before and after detailing photos",
-                  "type": "add_cancel_offer",
+                  "type": "create_message_automation",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "workflow": {
                     "api_version": "2026-01-01",
@@ -1290,7 +1290,7 @@ import WhopSDK
                 )
             ],
             title: "Lead your home page with before and after detailing photos",
-            type: RecommendedActionType.addCancelOffer,
+            type: RecommendedActionType.createMessageAutomation,
             updatedAt: "2026-01-01T12:00:00.000Z",
             workflow: Nullable<RecommendedActionWorkflow>.value(RecommendedActionWorkflow(
                 apiVersion: "2026-01-01",
@@ -1380,7 +1380,7 @@ import WhopSDK
                     }
                   ],
                   "title": "title",
-                  "type": "add_cancel_offer",
+                  "type": "create_message_automation",
                   "updated_at": "updated_at",
                   "workflow": {
                     "api_version": "api_version",
@@ -1477,7 +1477,7 @@ import WhopSDK
                 )
             ],
             title: "title",
-            type: RecommendedActionType.addCancelOffer,
+            type: RecommendedActionType.createMessageAutomation,
             updatedAt: "updated_at",
             workflow: Nullable<RecommendedActionWorkflow>.value(RecommendedActionWorkflow(
                 apiVersion: "api_version",
@@ -1874,7 +1874,7 @@ import WhopSDK
                     }
                   ],
                   "title": "title",
-                  "type": "add_cancel_offer",
+                  "type": "create_message_automation",
                   "updated_at": "updated_at",
                   "workflow": {
                     "api_version": "api_version",
@@ -1971,7 +1971,7 @@ import WhopSDK
                 )
             ],
             title: "title",
-            type: RecommendedActionType.addCancelOffer,
+            type: RecommendedActionType.createMessageAutomation,
             updatedAt: "updated_at",
             workflow: Nullable<RecommendedActionWorkflow>.value(RecommendedActionWorkflow(
                 apiVersion: "api_version",
@@ -2358,7 +2358,7 @@ import WhopSDK
                     }
                   ],
                   "title": "title",
-                  "type": "add_cancel_offer",
+                  "type": "create_message_automation",
                   "updated_at": "updated_at",
                   "workflow": {
                     "api_version": "api_version",
@@ -2455,7 +2455,7 @@ import WhopSDK
                 )
             ],
             title: "title",
-            type: RecommendedActionType.addCancelOffer,
+            type: RecommendedActionType.createMessageAutomation,
             updatedAt: "updated_at",
             workflow: Nullable<RecommendedActionWorkflow>.value(RecommendedActionWorkflow(
                 apiVersion: "api_version",
