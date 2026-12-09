@@ -39,9 +39,15 @@ import WhopSDK
                         {
                           "direction": "up",
                           "estimate": null,
-                          "metric": "metric",
+                          "metric": "funnel",
                           "params": {
-                            "key": "value"
+                            "breakdown_by": "variant",
+                            "compare_to": "control",
+                            "confidence_level": "0.95",
+                            "conversion_window": "24h",
+                            "mature_only": "true",
+                            "steps[1][event]": "experiment.exposure",
+                            "steps[2][event]": "payment.completed"
                           }
                         }
                       ],
@@ -108,9 +114,15 @@ import WhopSDK
                         ExperimentStat(
                             direction: ExperimentStatDirection.up,
                             estimate: .null,
-                            metric: "metric",
+                            metric: "funnel",
                             params: [
-                                "key": "value"
+                                "breakdown_by": "variant", 
+                                "compare_to": "control", 
+                                "confidence_level": "0.95", 
+                                "conversion_window": "24h", 
+                                "mature_only": "true", 
+                                "steps[1][event]": "experiment.exposure", 
+                                "steps[2][event]": "payment.completed"
                             ]
                         )
                     ])),
@@ -772,9 +784,15 @@ import WhopSDK
                     {
                       "direction": "up",
                       "estimate": 1.1,
-                      "metric": "metric",
+                      "metric": "funnel",
                       "params": {
-                        "key": "value"
+                        "breakdown_by": "variant",
+                        "compare_to": "control",
+                        "confidence_level": "0.95",
+                        "conversion_window": "24h",
+                        "mature_only": "true",
+                        "steps[1][event]": "experiment.exposure",
+                        "steps[2][event]": "payment.completed"
                       }
                     }
                   ],
@@ -846,9 +864,15 @@ import WhopSDK
                 ExperimentStat(
                     direction: ExperimentStatDirection.up,
                     estimate: Nullable<Double>.value(1.1),
-                    metric: "metric",
+                    metric: "funnel",
                     params: [
-                        "key": "value"
+                        "breakdown_by": "variant", 
+                        "compare_to": "control", 
+                        "confidence_level": "0.95", 
+                        "conversion_window": "24h", 
+                        "mature_only": "true", 
+                        "steps[1][event]": "experiment.exposure", 
+                        "steps[2][event]": "payment.completed"
                     ]
                 )
             ])),
@@ -1310,9 +1334,15 @@ import WhopSDK
                     {
                       "direction": "up",
                       "estimate": 1.1,
-                      "metric": "metric",
+                      "metric": "funnel",
                       "params": {
-                        "key": "value"
+                        "breakdown_by": "variant",
+                        "compare_to": "control",
+                        "confidence_level": "0.95",
+                        "conversion_window": "24h",
+                        "mature_only": "true",
+                        "steps[1][event]": "experiment.exposure",
+                        "steps[2][event]": "payment.completed"
                       }
                     }
                   ],
@@ -1384,9 +1414,15 @@ import WhopSDK
                 ExperimentStat(
                     direction: ExperimentStatDirection.up,
                     estimate: Nullable<Double>.value(1.1),
-                    metric: "metric",
+                    metric: "funnel",
                     params: [
-                        "key": "value"
+                        "breakdown_by": "variant", 
+                        "compare_to": "control", 
+                        "confidence_level": "0.95", 
+                        "conversion_window": "24h", 
+                        "mature_only": "true", 
+                        "steps[1][event]": "experiment.exposure", 
+                        "steps[2][event]": "payment.completed"
                     ]
                 )
             ])),
@@ -1760,9 +1796,15 @@ import WhopSDK
                     {
                       "direction": "up",
                       "estimate": 1.1,
-                      "metric": "metric",
+                      "metric": "funnel",
                       "params": {
-                        "key": "value"
+                        "breakdown_by": "variant",
+                        "compare_to": "control",
+                        "confidence_level": "0.95",
+                        "conversion_window": "24h",
+                        "mature_only": "true",
+                        "steps[1][event]": "experiment.exposure",
+                        "steps[2][event]": "payment.completed"
                       }
                     }
                   ],
@@ -1834,9 +1876,15 @@ import WhopSDK
                 ExperimentStat(
                     direction: ExperimentStatDirection.up,
                     estimate: Nullable<Double>.value(1.1),
-                    metric: "metric",
+                    metric: "funnel",
                     params: [
-                        "key": "value"
+                        "breakdown_by": "variant", 
+                        "compare_to": "control", 
+                        "confidence_level": "0.95", 
+                        "conversion_window": "24h", 
+                        "mature_only": "true", 
+                        "steps[1][event]": "experiment.exposure", 
+                        "steps[2][event]": "payment.completed"
                     ]
                 )
             ])),
@@ -2212,9 +2260,15 @@ import WhopSDK
                     {
                       "direction": "up",
                       "estimate": 1.1,
-                      "metric": "metric",
+                      "metric": "funnel",
                       "params": {
-                        "key": "value"
+                        "breakdown_by": "variant",
+                        "compare_to": "control",
+                        "confidence_level": "0.95",
+                        "conversion_window": "24h",
+                        "mature_only": "true",
+                        "steps[1][event]": "experiment.exposure",
+                        "steps[2][event]": "payment.completed"
                       }
                     }
                   ],
@@ -2286,9 +2340,15 @@ import WhopSDK
                 ExperimentStat(
                     direction: ExperimentStatDirection.up,
                     estimate: Nullable<Double>.value(1.1),
-                    metric: "metric",
+                    metric: "funnel",
                     params: [
-                        "key": "value"
+                        "breakdown_by": "variant", 
+                        "compare_to": "control", 
+                        "confidence_level": "0.95", 
+                        "conversion_window": "24h", 
+                        "mature_only": "true", 
+                        "steps[1][event]": "experiment.exposure", 
+                        "steps[2][event]": "payment.completed"
                     ]
                 )
             ])),
@@ -2664,9 +2724,15 @@ import WhopSDK
                     {
                       "direction": "up",
                       "estimate": 1.1,
-                      "metric": "metric",
+                      "metric": "funnel",
                       "params": {
-                        "key": "value"
+                        "breakdown_by": "variant",
+                        "compare_to": "control",
+                        "confidence_level": "0.95",
+                        "conversion_window": "24h",
+                        "mature_only": "true",
+                        "steps[1][event]": "experiment.exposure",
+                        "steps[2][event]": "payment.completed"
                       }
                     }
                   ],
@@ -2738,9 +2804,15 @@ import WhopSDK
                 ExperimentStat(
                     direction: ExperimentStatDirection.up,
                     estimate: Nullable<Double>.value(1.1),
-                    metric: "metric",
+                    metric: "funnel",
                     params: [
-                        "key": "value"
+                        "breakdown_by": "variant", 
+                        "compare_to": "control", 
+                        "confidence_level": "0.95", 
+                        "conversion_window": "24h", 
+                        "mature_only": "true", 
+                        "steps[1][event]": "experiment.exposure", 
+                        "steps[2][event]": "payment.completed"
                     ]
                 )
             ])),
@@ -3116,9 +3188,15 @@ import WhopSDK
                     {
                       "direction": "up",
                       "estimate": 1.1,
-                      "metric": "metric",
+                      "metric": "funnel",
                       "params": {
-                        "key": "value"
+                        "breakdown_by": "variant",
+                        "compare_to": "control",
+                        "confidence_level": "0.95",
+                        "conversion_window": "24h",
+                        "mature_only": "true",
+                        "steps[1][event]": "experiment.exposure",
+                        "steps[2][event]": "payment.completed"
                       }
                     }
                   ],
@@ -3190,9 +3268,15 @@ import WhopSDK
                 ExperimentStat(
                     direction: ExperimentStatDirection.up,
                     estimate: Nullable<Double>.value(1.1),
-                    metric: "metric",
+                    metric: "funnel",
                     params: [
-                        "key": "value"
+                        "breakdown_by": "variant", 
+                        "compare_to": "control", 
+                        "confidence_level": "0.95", 
+                        "conversion_window": "24h", 
+                        "mature_only": "true", 
+                        "steps[1][event]": "experiment.exposure", 
+                        "steps[2][event]": "payment.completed"
                     ]
                 )
             ])),

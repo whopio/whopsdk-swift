@@ -16,4 +16,6 @@ public enum ListAutomationsRequestTriggerEvent: String, Codable, Hashable, CaseI
     case resolutionCenterCaseDecided = "resolution_center_case.decided"
     case courseLessonInteractionCompleted = "course_lesson_interaction.completed"
     case eventsCreated = "events.created"
+    case shipmentCreated = "shipment.created"
+    case shipmentUpdated = "shipment.updated"
 }
