@@ -21,6 +21,8 @@ public struct PaymentBankTransfer: Codable, Hashable, Sendable {
     public let bankCodeLabel: String?
     /// The receiving bank's name.
     public let bankName: String?
+    /// The account holder's address, which the buyer's bank may ask for alongside `beneficiary_name`.
+    public let beneficiaryAddress: String?
     /// The account holder's tax or identity document number, where the local system needs it to send.
     public let beneficiaryDocument: String?
     /// What kind of document `beneficiary_document` is, in the local system's own vocabulary.
@@ -57,6 +59,7 @@ public struct PaymentBankTransfer: Codable, Hashable, Sendable {
         bankCode: String? = nil,
         bankCodeLabel: String? = nil,
         bankName: String? = nil,
+        beneficiaryAddress: String? = nil,
         beneficiaryDocument: String? = nil,
         beneficiaryDocumentType: String? = nil,
         beneficiaryName: String? = nil,
@@ -80,6 +83,7 @@ public struct PaymentBankTransfer: Codable, Hashable, Sendable {
         self.bankCode = bankCode
         self.bankCodeLabel = bankCodeLabel
         self.bankName = bankName
+        self.beneficiaryAddress = beneficiaryAddress
         self.beneficiaryDocument = beneficiaryDocument
         self.beneficiaryDocumentType = beneficiaryDocumentType
         self.beneficiaryName = beneficiaryName
@@ -106,6 +110,7 @@ public struct PaymentBankTransfer: Codable, Hashable, Sendable {
         self.bankCode = try container.decodeIfPresent(String.self, forKey: .bankCode)
         self.bankCodeLabel = try container.decodeIfPresent(String.self, forKey: .bankCodeLabel)
         self.bankName = try container.decodeIfPresent(String.self, forKey: .bankName)
+        self.beneficiaryAddress = try container.decodeIfPresent(String.self, forKey: .beneficiaryAddress)
         self.beneficiaryDocument = try container.decodeIfPresent(String.self, forKey: .beneficiaryDocument)
         self.beneficiaryDocumentType = try container.decodeIfPresent(String.self, forKey: .beneficiaryDocumentType)
         self.beneficiaryName = try container.decodeIfPresent(String.self, forKey: .beneficiaryName)
@@ -133,6 +138,7 @@ public struct PaymentBankTransfer: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.bankCode, forKey: .bankCode)
         try container.encodeIfPresent(self.bankCodeLabel, forKey: .bankCodeLabel)
         try container.encodeIfPresent(self.bankName, forKey: .bankName)
+        try container.encodeIfPresent(self.beneficiaryAddress, forKey: .beneficiaryAddress)
         try container.encodeIfPresent(self.beneficiaryDocument, forKey: .beneficiaryDocument)
         try container.encodeIfPresent(self.beneficiaryDocumentType, forKey: .beneficiaryDocumentType)
         try container.encodeIfPresent(self.beneficiaryName, forKey: .beneficiaryName)
@@ -158,6 +164,7 @@ public struct PaymentBankTransfer: Codable, Hashable, Sendable {
         case bankCode = "bank_code"
         case bankCodeLabel = "bank_code_label"
         case bankName = "bank_name"
+        case beneficiaryAddress = "beneficiary_address"
         case beneficiaryDocument = "beneficiary_document"
         case beneficiaryDocumentType = "beneficiary_document_type"
         case beneficiaryName = "beneficiary_name"
