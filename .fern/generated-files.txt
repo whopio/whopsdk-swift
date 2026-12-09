@@ -2739,6 +2739,9 @@ Sources/Schemas/PaymentRuleMatchAction.swift
 Sources/Schemas/PaymentRuleStatus.swift
 Sources/Schemas/PaymentStatus.swift
 Sources/Schemas/PaymentStatusStatus.swift
+Sources/Schemas/PaymentTax.swift
+Sources/Schemas/PaymentTaxJurisdiction.swift
+Sources/Schemas/PaymentTaxJurisdictionLevel.swift
 Sources/Schemas/PaymentTransactionStatuses.swift
 Sources/Schemas/PaymentTransactionTypes.swift
 Sources/Schemas/PaymentVerificationChecks.swift

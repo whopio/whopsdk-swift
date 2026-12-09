@@ -177,12 +177,6 @@ import WhopSDK
                         "decimals": 2,
                         "display_decimals": 2
                       },
-                      "presentment_tax_amount": {
-                        "amount": "-1234.56",
-                        "currency": "usd",
-                        "decimals": 2,
-                        "display_decimals": 2
-                      },
                       "presentment_total": {
                         "amount": "-1234.56",
                         "currency": "usd",
@@ -234,18 +228,53 @@ import WhopSDK
                         "decimals": 2,
                         "display_decimals": 2
                       },
-                      "tax_amount": {
-                        "amount": "-1234.56",
-                        "currency": "usd",
-                        "decimals": 2,
-                        "display_decimals": 2
-                      },
-                      "tax_behavior": "exclusive",
-                      "tax_refunded_amount": {
-                        "amount": "-1234.56",
-                        "currency": "usd",
-                        "decimals": 2,
-                        "display_decimals": 2
+                      "tax": {
+                        "amount": {
+                          "amount": "-1234.56",
+                          "currency": "usd",
+                          "decimals": 2,
+                          "display_decimals": 2
+                        },
+                        "behavior": null,
+                        "breakdown": [
+                          {
+                            "amount": {
+                              "amount": "-1234.56",
+                              "currency": "usd",
+                              "decimals": 2,
+                              "display_decimals": 2
+                            },
+                            "label": null,
+                            "level": null,
+                            "name": "name",
+                            "percentage": null,
+                            "tax_kind": null,
+                            "taxable_amount": {
+                              "amount": "-1234.56",
+                              "currency": "usd",
+                              "decimals": 2,
+                              "display_decimals": 2
+                            }
+                          }
+                        ],
+                        "charged_amount": {
+                          "amount": "-1234.56",
+                          "currency": "usd",
+                          "decimals": 2,
+                          "display_decimals": 2
+                        },
+                        "presentment_amount": {
+                          "amount": "-1234.56",
+                          "currency": "usd",
+                          "decimals": 2,
+                          "display_decimals": 2
+                        },
+                        "refunded_amount": {
+                          "amount": "-1234.56",
+                          "currency": "usd",
+                          "decimals": 2,
+                          "display_decimals": 2
+                        }
                       },
                       "three_ds_verified": false,
                       "total": {
@@ -474,12 +503,6 @@ import WhopSDK
                         decimals: 2,
                         displayDecimals: 2
                     )),
-                    presentmentTaxAmount: Nullable<Money>.value(Money(
-                        amount: "-1234.56",
-                        currency: "usd",
-                        decimals: 2,
-                        displayDecimals: 2
-                    )),
                     presentmentTotal: Nullable<Money>.value(Money(
                         amount: "-1234.56",
                         currency: "usd",
@@ -531,18 +554,53 @@ import WhopSDK
                         decimals: 2,
                         displayDecimals: 2
                     )),
-                    taxAmount: Nullable<Money>.value(Money(
-                        amount: "-1234.56",
-                        currency: "usd",
-                        decimals: 2,
-                        displayDecimals: 2
-                    )),
-                    taxBehavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
-                    taxRefundedAmount: Money(
-                        amount: "-1234.56",
-                        currency: "usd",
-                        decimals: 2,
-                        displayDecimals: 2
+                    tax: PaymentTax(
+                        amount: Nullable<Money>.value(Money(
+                            amount: "-1234.56",
+                            currency: "usd",
+                            decimals: 2,
+                            displayDecimals: 2
+                        )),
+                        behavior: .null,
+                        breakdown: Nullable<[PaymentTaxJurisdiction]>.value([
+                            PaymentTaxJurisdiction(
+                                amount: Money(
+                                    amount: "-1234.56",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    displayDecimals: 2
+                                ),
+                                label: .null,
+                                level: .null,
+                                name: "name",
+                                percentage: .null,
+                                taxKind: .null,
+                                taxableAmount: Money(
+                                    amount: "-1234.56",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    displayDecimals: 2
+                                )
+                            )
+                        ]),
+                        chargedAmount: Nullable<Money>.value(Money(
+                            amount: "-1234.56",
+                            currency: "usd",
+                            decimals: 2,
+                            displayDecimals: 2
+                        )),
+                        presentmentAmount: Nullable<Money>.value(Money(
+                            amount: "-1234.56",
+                            currency: "usd",
+                            decimals: 2,
+                            displayDecimals: 2
+                        )),
+                        refundedAmount: Money(
+                            amount: "-1234.56",
+                            currency: "usd",
+                            decimals: 2,
+                            displayDecimals: 2
+                        )
                     ),
                     threeDsVerified: false,
                     total: Nullable<Money>.value(Money(
@@ -828,12 +886,6 @@ import WhopSDK
                         "decimals": 1,
                         "display_decimals": 1
                       },
-                      "presentment_tax_amount": {
-                        "amount": "amount",
-                        "currency": "currency",
-                        "decimals": 1,
-                        "display_decimals": 1
-                      },
                       "presentment_total": {
                         "amount": "amount",
                         "currency": "currency",
@@ -887,18 +939,72 @@ import WhopSDK
                         "decimals": 1,
                         "display_decimals": 1
                       },
-                      "tax_amount": {
-                        "amount": "amount",
-                        "currency": "currency",
-                        "decimals": 1,
-                        "display_decimals": 1
-                      },
-                      "tax_behavior": "exclusive",
-                      "tax_refunded_amount": {
-                        "amount": "amount",
-                        "currency": "currency",
-                        "decimals": 1,
-                        "display_decimals": 1
+                      "tax": {
+                        "amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        },
+                        "behavior": "exclusive",
+                        "breakdown": [
+                          {
+                            "amount": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            },
+                            "label": "label",
+                            "level": "country",
+                            "name": "name",
+                            "percentage": 1.1,
+                            "tax_kind": "tax_kind",
+                            "taxable_amount": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            }
+                          },
+                          {
+                            "amount": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            },
+                            "label": "label",
+                            "level": "country",
+                            "name": "name",
+                            "percentage": 1.1,
+                            "tax_kind": "tax_kind",
+                            "taxable_amount": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            }
+                          }
+                        ],
+                        "charged_amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        },
+                        "presentment_amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        },
+                        "refunded_amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        }
                       },
                       "three_ds_verified": true,
                       "total": {
@@ -1153,12 +1259,6 @@ import WhopSDK
                         "decimals": 1,
                         "display_decimals": 1
                       },
-                      "presentment_tax_amount": {
-                        "amount": "amount",
-                        "currency": "currency",
-                        "decimals": 1,
-                        "display_decimals": 1
-                      },
                       "presentment_total": {
                         "amount": "amount",
                         "currency": "currency",
@@ -1212,18 +1312,72 @@ import WhopSDK
                         "decimals": 1,
                         "display_decimals": 1
                       },
-                      "tax_amount": {
-                        "amount": "amount",
-                        "currency": "currency",
-                        "decimals": 1,
-                        "display_decimals": 1
-                      },
-                      "tax_behavior": "exclusive",
-                      "tax_refunded_amount": {
-                        "amount": "amount",
-                        "currency": "currency",
-                        "decimals": 1,
-                        "display_decimals": 1
+                      "tax": {
+                        "amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        },
+                        "behavior": "exclusive",
+                        "breakdown": [
+                          {
+                            "amount": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            },
+                            "label": "label",
+                            "level": "country",
+                            "name": "name",
+                            "percentage": 1.1,
+                            "tax_kind": "tax_kind",
+                            "taxable_amount": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            }
+                          },
+                          {
+                            "amount": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            },
+                            "label": "label",
+                            "level": "country",
+                            "name": "name",
+                            "percentage": 1.1,
+                            "tax_kind": "tax_kind",
+                            "taxable_amount": {
+                              "amount": "amount",
+                              "currency": "currency",
+                              "decimals": 1,
+                              "display_decimals": 1
+                            }
+                          }
+                        ],
+                        "charged_amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        },
+                        "presentment_amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        },
+                        "refunded_amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        }
                       },
                       "three_ds_verified": true,
                       "total": {
@@ -1500,12 +1654,6 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
-                    presentmentTaxAmount: Nullable<Money>.value(Money(
-                        amount: "amount",
-                        currency: "currency",
-                        decimals: 1,
-                        displayDecimals: 1
-                    )),
                     presentmentTotal: Nullable<Money>.value(Money(
                         amount: "amount",
                         currency: "currency",
@@ -1561,18 +1709,72 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
-                    taxAmount: Nullable<Money>.value(Money(
-                        amount: "amount",
-                        currency: "currency",
-                        decimals: 1,
-                        displayDecimals: 1
-                    )),
-                    taxBehavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
-                    taxRefundedAmount: Money(
-                        amount: "amount",
-                        currency: "currency",
-                        decimals: 1,
-                        displayDecimals: 1
+                    tax: PaymentTax(
+                        amount: Nullable<Money>.value(Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        )),
+                        behavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
+                        breakdown: Nullable<[PaymentTaxJurisdiction]>.value([
+                            PaymentTaxJurisdiction(
+                                amount: Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                ),
+                                label: Nullable<String>.value("label"),
+                                level: Nullable<PaymentTaxJurisdictionLevel>.value(PaymentTaxJurisdictionLevel.country),
+                                name: "name",
+                                percentage: Nullable<Double>.value(1.1),
+                                taxKind: Nullable<String>.value("tax_kind"),
+                                taxableAmount: Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                )
+                            ),
+                            PaymentTaxJurisdiction(
+                                amount: Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                ),
+                                label: Nullable<String>.value("label"),
+                                level: Nullable<PaymentTaxJurisdictionLevel>.value(PaymentTaxJurisdictionLevel.country),
+                                name: "name",
+                                percentage: Nullable<Double>.value(1.1),
+                                taxKind: Nullable<String>.value("tax_kind"),
+                                taxableAmount: Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                )
+                            )
+                        ]),
+                        chargedAmount: Nullable<Money>.value(Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        )),
+                        presentmentAmount: Nullable<Money>.value(Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        )),
+                        refundedAmount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        )
                     ),
                     threeDsVerified: true,
                     total: Nullable<Money>.value(Money(
@@ -1829,12 +2031,6 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
-                    presentmentTaxAmount: Nullable<Money>.value(Money(
-                        amount: "amount",
-                        currency: "currency",
-                        decimals: 1,
-                        displayDecimals: 1
-                    )),
                     presentmentTotal: Nullable<Money>.value(Money(
                         amount: "amount",
                         currency: "currency",
@@ -1890,18 +2086,72 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
-                    taxAmount: Nullable<Money>.value(Money(
-                        amount: "amount",
-                        currency: "currency",
-                        decimals: 1,
-                        displayDecimals: 1
-                    )),
-                    taxBehavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
-                    taxRefundedAmount: Money(
-                        amount: "amount",
-                        currency: "currency",
-                        decimals: 1,
-                        displayDecimals: 1
+                    tax: PaymentTax(
+                        amount: Nullable<Money>.value(Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        )),
+                        behavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
+                        breakdown: Nullable<[PaymentTaxJurisdiction]>.value([
+                            PaymentTaxJurisdiction(
+                                amount: Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                ),
+                                label: Nullable<String>.value("label"),
+                                level: Nullable<PaymentTaxJurisdictionLevel>.value(PaymentTaxJurisdictionLevel.country),
+                                name: "name",
+                                percentage: Nullable<Double>.value(1.1),
+                                taxKind: Nullable<String>.value("tax_kind"),
+                                taxableAmount: Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                )
+                            ),
+                            PaymentTaxJurisdiction(
+                                amount: Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                ),
+                                label: Nullable<String>.value("label"),
+                                level: Nullable<PaymentTaxJurisdictionLevel>.value(PaymentTaxJurisdictionLevel.country),
+                                name: "name",
+                                percentage: Nullable<Double>.value(1.1),
+                                taxKind: Nullable<String>.value("tax_kind"),
+                                taxableAmount: Money(
+                                    amount: "amount",
+                                    currency: "currency",
+                                    decimals: 1,
+                                    displayDecimals: 1
+                                )
+                            )
+                        ]),
+                        chargedAmount: Nullable<Money>.value(Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        )),
+                        presentmentAmount: Nullable<Money>.value(Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        )),
+                        refundedAmount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        )
                     ),
                     threeDsVerified: true,
                     total: Nullable<Money>.value(Money(
@@ -2132,12 +2382,6 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
-                  "presentment_tax_amount": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
                   "presentment_total": {
                     "amount": "-1234.56",
                     "currency": "usd",
@@ -2189,18 +2433,53 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
-                  "tax_amount": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
-                  "tax_behavior": "exclusive",
-                  "tax_refunded_amount": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
+                  "tax": {
+                    "amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "behavior": "exclusive",
+                    "breakdown": [
+                      {
+                        "amount": {
+                          "amount": "-1234.56",
+                          "currency": "usd",
+                          "decimals": 2,
+                          "display_decimals": 2
+                        },
+                        "label": null,
+                        "level": null,
+                        "name": "name",
+                        "percentage": null,
+                        "tax_kind": null,
+                        "taxable_amount": {
+                          "amount": "-1234.56",
+                          "currency": "usd",
+                          "decimals": 2,
+                          "display_decimals": 2
+                        }
+                      }
+                    ],
+                    "charged_amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "presentment_amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "refunded_amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    }
                   },
                   "three_ds_verified": false,
                   "total": {
@@ -2417,12 +2696,6 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             )),
-            presentmentTaxAmount: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
             presentmentTotal: Nullable<Money>.value(Money(
                 amount: "-1234.56",
                 currency: "usd",
@@ -2474,18 +2747,53 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             )),
-            taxAmount: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
-            taxBehavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
-            taxRefundedAmount: Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
+            tax: PaymentTax(
+                amount: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
+                behavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
+                breakdown: Nullable<[PaymentTaxJurisdiction]>.value([
+                    PaymentTaxJurisdiction(
+                        amount: Money(
+                            amount: "-1234.56",
+                            currency: "usd",
+                            decimals: 2,
+                            displayDecimals: 2
+                        ),
+                        label: .null,
+                        level: .null,
+                        name: "name",
+                        percentage: .null,
+                        taxKind: .null,
+                        taxableAmount: Money(
+                            amount: "-1234.56",
+                            currency: "usd",
+                            decimals: 2,
+                            displayDecimals: 2
+                        )
+                    )
+                ]),
+                chargedAmount: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
+                presentmentAmount: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
+                refundedAmount: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )
             ),
             threeDsVerified: false,
             total: Nullable<Money>.value(Money(
@@ -2749,12 +3057,6 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
-                  "presentment_tax_amount": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
                   "presentment_total": {
                     "amount": "amount",
                     "currency": "currency",
@@ -2808,18 +3110,72 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
-                  "tax_amount": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
-                  "tax_behavior": "exclusive",
-                  "tax_refunded_amount": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
+                  "tax": {
+                    "amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "behavior": "exclusive",
+                    "breakdown": [
+                      {
+                        "amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        },
+                        "label": "label",
+                        "level": "country",
+                        "name": "name",
+                        "percentage": 1.1,
+                        "tax_kind": "tax_kind",
+                        "taxable_amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        }
+                      },
+                      {
+                        "amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        },
+                        "label": "label",
+                        "level": "country",
+                        "name": "name",
+                        "percentage": 1.1,
+                        "tax_kind": "tax_kind",
+                        "taxable_amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        }
+                      }
+                    ],
+                    "charged_amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "presentment_amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "refunded_amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    }
                   },
                   "three_ds_verified": true,
                   "total": {
@@ -3084,12 +3440,6 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             )),
-            presentmentTaxAmount: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
             presentmentTotal: Nullable<Money>.value(Money(
                 amount: "amount",
                 currency: "currency",
@@ -3145,18 +3495,72 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             )),
-            taxAmount: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
-            taxBehavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
-            taxRefundedAmount: Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
+            tax: PaymentTax(
+                amount: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
+                behavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
+                breakdown: Nullable<[PaymentTaxJurisdiction]>.value([
+                    PaymentTaxJurisdiction(
+                        amount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        ),
+                        label: Nullable<String>.value("label"),
+                        level: Nullable<PaymentTaxJurisdictionLevel>.value(PaymentTaxJurisdictionLevel.country),
+                        name: "name",
+                        percentage: Nullable<Double>.value(1.1),
+                        taxKind: Nullable<String>.value("tax_kind"),
+                        taxableAmount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        )
+                    ),
+                    PaymentTaxJurisdiction(
+                        amount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        ),
+                        label: Nullable<String>.value("label"),
+                        level: Nullable<PaymentTaxJurisdictionLevel>.value(PaymentTaxJurisdictionLevel.country),
+                        name: "name",
+                        percentage: Nullable<Double>.value(1.1),
+                        taxKind: Nullable<String>.value("tax_kind"),
+                        taxableAmount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        )
+                    )
+                ]),
+                chargedAmount: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
+                presentmentAmount: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
+                refundedAmount: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )
             ),
             threeDsVerified: true,
             total: Nullable<Money>.value(Money(
@@ -3579,12 +3983,6 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
-                  "presentment_tax_amount": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
                   "presentment_total": {
                     "amount": "-1234.56",
                     "currency": "usd",
@@ -3636,18 +4034,53 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
-                  "tax_amount": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
-                  "tax_behavior": "exclusive",
-                  "tax_refunded_amount": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
+                  "tax": {
+                    "amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "behavior": "exclusive",
+                    "breakdown": [
+                      {
+                        "amount": {
+                          "amount": "-1234.56",
+                          "currency": "usd",
+                          "decimals": 2,
+                          "display_decimals": 2
+                        },
+                        "label": null,
+                        "level": null,
+                        "name": "name",
+                        "percentage": null,
+                        "tax_kind": null,
+                        "taxable_amount": {
+                          "amount": "-1234.56",
+                          "currency": "usd",
+                          "decimals": 2,
+                          "display_decimals": 2
+                        }
+                      }
+                    ],
+                    "charged_amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "presentment_amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "refunded_amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    }
                   },
                   "three_ds_verified": false,
                   "total": {
@@ -3864,12 +4297,6 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             )),
-            presentmentTaxAmount: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
             presentmentTotal: Nullable<Money>.value(Money(
                 amount: "-1234.56",
                 currency: "usd",
@@ -3921,18 +4348,53 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             )),
-            taxAmount: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
-            taxBehavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
-            taxRefundedAmount: Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
+            tax: PaymentTax(
+                amount: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
+                behavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
+                breakdown: Nullable<[PaymentTaxJurisdiction]>.value([
+                    PaymentTaxJurisdiction(
+                        amount: Money(
+                            amount: "-1234.56",
+                            currency: "usd",
+                            decimals: 2,
+                            displayDecimals: 2
+                        ),
+                        label: .null,
+                        level: .null,
+                        name: "name",
+                        percentage: .null,
+                        taxKind: .null,
+                        taxableAmount: Money(
+                            amount: "-1234.56",
+                            currency: "usd",
+                            decimals: 2,
+                            displayDecimals: 2
+                        )
+                    )
+                ]),
+                chargedAmount: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
+                presentmentAmount: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
+                refundedAmount: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )
             ),
             threeDsVerified: false,
             total: Nullable<Money>.value(Money(
@@ -4196,12 +4658,6 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
-                  "presentment_tax_amount": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
                   "presentment_total": {
                     "amount": "amount",
                     "currency": "currency",
@@ -4255,18 +4711,72 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
-                  "tax_amount": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
-                  "tax_behavior": "exclusive",
-                  "tax_refunded_amount": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
+                  "tax": {
+                    "amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "behavior": "exclusive",
+                    "breakdown": [
+                      {
+                        "amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        },
+                        "label": "label",
+                        "level": "country",
+                        "name": "name",
+                        "percentage": 1.1,
+                        "tax_kind": "tax_kind",
+                        "taxable_amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        }
+                      },
+                      {
+                        "amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        },
+                        "label": "label",
+                        "level": "country",
+                        "name": "name",
+                        "percentage": 1.1,
+                        "tax_kind": "tax_kind",
+                        "taxable_amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        }
+                      }
+                    ],
+                    "charged_amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "presentment_amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "refunded_amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    }
                   },
                   "three_ds_verified": true,
                   "total": {
@@ -4531,12 +5041,6 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             )),
-            presentmentTaxAmount: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
             presentmentTotal: Nullable<Money>.value(Money(
                 amount: "amount",
                 currency: "currency",
@@ -4592,18 +5096,72 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             )),
-            taxAmount: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
-            taxBehavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
-            taxRefundedAmount: Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
+            tax: PaymentTax(
+                amount: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
+                behavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
+                breakdown: Nullable<[PaymentTaxJurisdiction]>.value([
+                    PaymentTaxJurisdiction(
+                        amount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        ),
+                        label: Nullable<String>.value("label"),
+                        level: Nullable<PaymentTaxJurisdictionLevel>.value(PaymentTaxJurisdictionLevel.country),
+                        name: "name",
+                        percentage: Nullable<Double>.value(1.1),
+                        taxKind: Nullable<String>.value("tax_kind"),
+                        taxableAmount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        )
+                    ),
+                    PaymentTaxJurisdiction(
+                        amount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        ),
+                        label: Nullable<String>.value("label"),
+                        level: Nullable<PaymentTaxJurisdictionLevel>.value(PaymentTaxJurisdictionLevel.country),
+                        name: "name",
+                        percentage: Nullable<Double>.value(1.1),
+                        taxKind: Nullable<String>.value("tax_kind"),
+                        taxableAmount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        )
+                    )
+                ]),
+                chargedAmount: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
+                presentmentAmount: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
+                refundedAmount: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )
             ),
             threeDsVerified: true,
             total: Nullable<Money>.value(Money(
@@ -4827,12 +5385,6 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
-                  "presentment_tax_amount": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
                   "presentment_total": {
                     "amount": "-1234.56",
                     "currency": "usd",
@@ -4884,18 +5436,53 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
-                  "tax_amount": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
-                  "tax_behavior": "exclusive",
-                  "tax_refunded_amount": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
+                  "tax": {
+                    "amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "behavior": "exclusive",
+                    "breakdown": [
+                      {
+                        "amount": {
+                          "amount": "-1234.56",
+                          "currency": "usd",
+                          "decimals": 2,
+                          "display_decimals": 2
+                        },
+                        "label": null,
+                        "level": null,
+                        "name": "name",
+                        "percentage": null,
+                        "tax_kind": null,
+                        "taxable_amount": {
+                          "amount": "-1234.56",
+                          "currency": "usd",
+                          "decimals": 2,
+                          "display_decimals": 2
+                        }
+                      }
+                    ],
+                    "charged_amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "presentment_amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "refunded_amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    }
                   },
                   "three_ds_verified": false,
                   "total": {
@@ -5112,12 +5699,6 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             )),
-            presentmentTaxAmount: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
             presentmentTotal: Nullable<Money>.value(Money(
                 amount: "-1234.56",
                 currency: "usd",
@@ -5169,18 +5750,53 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             )),
-            taxAmount: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
-            taxBehavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
-            taxRefundedAmount: Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
+            tax: PaymentTax(
+                amount: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
+                behavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
+                breakdown: Nullable<[PaymentTaxJurisdiction]>.value([
+                    PaymentTaxJurisdiction(
+                        amount: Money(
+                            amount: "-1234.56",
+                            currency: "usd",
+                            decimals: 2,
+                            displayDecimals: 2
+                        ),
+                        label: .null,
+                        level: .null,
+                        name: "name",
+                        percentage: .null,
+                        taxKind: .null,
+                        taxableAmount: Money(
+                            amount: "-1234.56",
+                            currency: "usd",
+                            decimals: 2,
+                            displayDecimals: 2
+                        )
+                    )
+                ]),
+                chargedAmount: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
+                presentmentAmount: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
+                refundedAmount: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )
             ),
             threeDsVerified: false,
             total: Nullable<Money>.value(Money(
@@ -5445,12 +6061,6 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
-                  "presentment_tax_amount": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
                   "presentment_total": {
                     "amount": "amount",
                     "currency": "currency",
@@ -5504,18 +6114,72 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
-                  "tax_amount": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
-                  "tax_behavior": "exclusive",
-                  "tax_refunded_amount": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
+                  "tax": {
+                    "amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "behavior": "exclusive",
+                    "breakdown": [
+                      {
+                        "amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        },
+                        "label": "label",
+                        "level": "country",
+                        "name": "name",
+                        "percentage": 1.1,
+                        "tax_kind": "tax_kind",
+                        "taxable_amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        }
+                      },
+                      {
+                        "amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        },
+                        "label": "label",
+                        "level": "country",
+                        "name": "name",
+                        "percentage": 1.1,
+                        "tax_kind": "tax_kind",
+                        "taxable_amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        }
+                      }
+                    ],
+                    "charged_amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "presentment_amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "refunded_amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    }
                   },
                   "three_ds_verified": true,
                   "total": {
@@ -5780,12 +6444,6 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             )),
-            presentmentTaxAmount: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
             presentmentTotal: Nullable<Money>.value(Money(
                 amount: "amount",
                 currency: "currency",
@@ -5841,18 +6499,72 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             )),
-            taxAmount: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
-            taxBehavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
-            taxRefundedAmount: Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
+            tax: PaymentTax(
+                amount: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
+                behavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
+                breakdown: Nullable<[PaymentTaxJurisdiction]>.value([
+                    PaymentTaxJurisdiction(
+                        amount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        ),
+                        label: Nullable<String>.value("label"),
+                        level: Nullable<PaymentTaxJurisdictionLevel>.value(PaymentTaxJurisdictionLevel.country),
+                        name: "name",
+                        percentage: Nullable<Double>.value(1.1),
+                        taxKind: Nullable<String>.value("tax_kind"),
+                        taxableAmount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        )
+                    ),
+                    PaymentTaxJurisdiction(
+                        amount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        ),
+                        label: Nullable<String>.value("label"),
+                        level: Nullable<PaymentTaxJurisdictionLevel>.value(PaymentTaxJurisdictionLevel.country),
+                        name: "name",
+                        percentage: Nullable<Double>.value(1.1),
+                        taxKind: Nullable<String>.value("tax_kind"),
+                        taxableAmount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        )
+                    )
+                ]),
+                chargedAmount: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
+                presentmentAmount: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
+                refundedAmount: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )
             ),
             threeDsVerified: true,
             total: Nullable<Money>.value(Money(
@@ -6663,12 +7375,6 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
-                  "presentment_tax_amount": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
                   "presentment_total": {
                     "amount": "-1234.56",
                     "currency": "usd",
@@ -6720,18 +7426,53 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
-                  "tax_amount": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
-                  "tax_behavior": "exclusive",
-                  "tax_refunded_amount": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
+                  "tax": {
+                    "amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "behavior": "exclusive",
+                    "breakdown": [
+                      {
+                        "amount": {
+                          "amount": "-1234.56",
+                          "currency": "usd",
+                          "decimals": 2,
+                          "display_decimals": 2
+                        },
+                        "label": null,
+                        "level": null,
+                        "name": "name",
+                        "percentage": null,
+                        "tax_kind": null,
+                        "taxable_amount": {
+                          "amount": "-1234.56",
+                          "currency": "usd",
+                          "decimals": 2,
+                          "display_decimals": 2
+                        }
+                      }
+                    ],
+                    "charged_amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "presentment_amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "refunded_amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    }
                   },
                   "three_ds_verified": false,
                   "total": {
@@ -6948,12 +7689,6 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             )),
-            presentmentTaxAmount: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
             presentmentTotal: Nullable<Money>.value(Money(
                 amount: "-1234.56",
                 currency: "usd",
@@ -7005,18 +7740,53 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             )),
-            taxAmount: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
-            taxBehavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
-            taxRefundedAmount: Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
+            tax: PaymentTax(
+                amount: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
+                behavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
+                breakdown: Nullable<[PaymentTaxJurisdiction]>.value([
+                    PaymentTaxJurisdiction(
+                        amount: Money(
+                            amount: "-1234.56",
+                            currency: "usd",
+                            decimals: 2,
+                            displayDecimals: 2
+                        ),
+                        label: .null,
+                        level: .null,
+                        name: "name",
+                        percentage: .null,
+                        taxKind: .null,
+                        taxableAmount: Money(
+                            amount: "-1234.56",
+                            currency: "usd",
+                            decimals: 2,
+                            displayDecimals: 2
+                        )
+                    )
+                ]),
+                chargedAmount: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
+                presentmentAmount: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
+                refundedAmount: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )
             ),
             threeDsVerified: false,
             total: Nullable<Money>.value(Money(
@@ -7281,12 +8051,6 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
-                  "presentment_tax_amount": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
                   "presentment_total": {
                     "amount": "amount",
                     "currency": "currency",
@@ -7340,18 +8104,72 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
-                  "tax_amount": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
-                  "tax_behavior": "exclusive",
-                  "tax_refunded_amount": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
+                  "tax": {
+                    "amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "behavior": "exclusive",
+                    "breakdown": [
+                      {
+                        "amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        },
+                        "label": "label",
+                        "level": "country",
+                        "name": "name",
+                        "percentage": 1.1,
+                        "tax_kind": "tax_kind",
+                        "taxable_amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        }
+                      },
+                      {
+                        "amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        },
+                        "label": "label",
+                        "level": "country",
+                        "name": "name",
+                        "percentage": 1.1,
+                        "tax_kind": "tax_kind",
+                        "taxable_amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        }
+                      }
+                    ],
+                    "charged_amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "presentment_amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "refunded_amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    }
                   },
                   "three_ds_verified": true,
                   "total": {
@@ -7616,12 +8434,6 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             )),
-            presentmentTaxAmount: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
             presentmentTotal: Nullable<Money>.value(Money(
                 amount: "amount",
                 currency: "currency",
@@ -7677,18 +8489,72 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             )),
-            taxAmount: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
-            taxBehavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
-            taxRefundedAmount: Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
+            tax: PaymentTax(
+                amount: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
+                behavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
+                breakdown: Nullable<[PaymentTaxJurisdiction]>.value([
+                    PaymentTaxJurisdiction(
+                        amount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        ),
+                        label: Nullable<String>.value("label"),
+                        level: Nullable<PaymentTaxJurisdictionLevel>.value(PaymentTaxJurisdictionLevel.country),
+                        name: "name",
+                        percentage: Nullable<Double>.value(1.1),
+                        taxKind: Nullable<String>.value("tax_kind"),
+                        taxableAmount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        )
+                    ),
+                    PaymentTaxJurisdiction(
+                        amount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        ),
+                        label: Nullable<String>.value("label"),
+                        level: Nullable<PaymentTaxJurisdictionLevel>.value(PaymentTaxJurisdictionLevel.country),
+                        name: "name",
+                        percentage: Nullable<Double>.value(1.1),
+                        taxKind: Nullable<String>.value("tax_kind"),
+                        taxableAmount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        )
+                    )
+                ]),
+                chargedAmount: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
+                presentmentAmount: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
+                refundedAmount: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )
             ),
             threeDsVerified: true,
             total: Nullable<Money>.value(Money(
@@ -7913,12 +8779,6 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
-                  "presentment_tax_amount": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
                   "presentment_total": {
                     "amount": "-1234.56",
                     "currency": "usd",
@@ -7970,18 +8830,53 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
-                  "tax_amount": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
-                  "tax_behavior": "exclusive",
-                  "tax_refunded_amount": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
+                  "tax": {
+                    "amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "behavior": "exclusive",
+                    "breakdown": [
+                      {
+                        "amount": {
+                          "amount": "-1234.56",
+                          "currency": "usd",
+                          "decimals": 2,
+                          "display_decimals": 2
+                        },
+                        "label": null,
+                        "level": null,
+                        "name": "name",
+                        "percentage": null,
+                        "tax_kind": null,
+                        "taxable_amount": {
+                          "amount": "-1234.56",
+                          "currency": "usd",
+                          "decimals": 2,
+                          "display_decimals": 2
+                        }
+                      }
+                    ],
+                    "charged_amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "presentment_amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "refunded_amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    }
                   },
                   "three_ds_verified": false,
                   "total": {
@@ -8198,12 +9093,6 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             )),
-            presentmentTaxAmount: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
             presentmentTotal: Nullable<Money>.value(Money(
                 amount: "-1234.56",
                 currency: "usd",
@@ -8255,18 +9144,53 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             )),
-            taxAmount: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
-            taxBehavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
-            taxRefundedAmount: Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
+            tax: PaymentTax(
+                amount: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
+                behavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
+                breakdown: Nullable<[PaymentTaxJurisdiction]>.value([
+                    PaymentTaxJurisdiction(
+                        amount: Money(
+                            amount: "-1234.56",
+                            currency: "usd",
+                            decimals: 2,
+                            displayDecimals: 2
+                        ),
+                        label: .null,
+                        level: .null,
+                        name: "name",
+                        percentage: .null,
+                        taxKind: .null,
+                        taxableAmount: Money(
+                            amount: "-1234.56",
+                            currency: "usd",
+                            decimals: 2,
+                            displayDecimals: 2
+                        )
+                    )
+                ]),
+                chargedAmount: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
+                presentmentAmount: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
+                refundedAmount: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )
             ),
             threeDsVerified: false,
             total: Nullable<Money>.value(Money(
@@ -8530,12 +9454,6 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
-                  "presentment_tax_amount": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
                   "presentment_total": {
                     "amount": "amount",
                     "currency": "currency",
@@ -8589,18 +9507,72 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
-                  "tax_amount": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
-                  "tax_behavior": "exclusive",
-                  "tax_refunded_amount": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
+                  "tax": {
+                    "amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "behavior": "exclusive",
+                    "breakdown": [
+                      {
+                        "amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        },
+                        "label": "label",
+                        "level": "country",
+                        "name": "name",
+                        "percentage": 1.1,
+                        "tax_kind": "tax_kind",
+                        "taxable_amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        }
+                      },
+                      {
+                        "amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        },
+                        "label": "label",
+                        "level": "country",
+                        "name": "name",
+                        "percentage": 1.1,
+                        "tax_kind": "tax_kind",
+                        "taxable_amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        }
+                      }
+                    ],
+                    "charged_amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "presentment_amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "refunded_amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    }
                   },
                   "three_ds_verified": true,
                   "total": {
@@ -8865,12 +9837,6 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             )),
-            presentmentTaxAmount: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
             presentmentTotal: Nullable<Money>.value(Money(
                 amount: "amount",
                 currency: "currency",
@@ -8926,18 +9892,72 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             )),
-            taxAmount: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
-            taxBehavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
-            taxRefundedAmount: Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
+            tax: PaymentTax(
+                amount: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
+                behavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
+                breakdown: Nullable<[PaymentTaxJurisdiction]>.value([
+                    PaymentTaxJurisdiction(
+                        amount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        ),
+                        label: Nullable<String>.value("label"),
+                        level: Nullable<PaymentTaxJurisdictionLevel>.value(PaymentTaxJurisdictionLevel.country),
+                        name: "name",
+                        percentage: Nullable<Double>.value(1.1),
+                        taxKind: Nullable<String>.value("tax_kind"),
+                        taxableAmount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        )
+                    ),
+                    PaymentTaxJurisdiction(
+                        amount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        ),
+                        label: Nullable<String>.value("label"),
+                        level: Nullable<PaymentTaxJurisdictionLevel>.value(PaymentTaxJurisdictionLevel.country),
+                        name: "name",
+                        percentage: Nullable<Double>.value(1.1),
+                        taxKind: Nullable<String>.value("tax_kind"),
+                        taxableAmount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        )
+                    )
+                ]),
+                chargedAmount: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
+                presentmentAmount: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
+                refundedAmount: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )
             ),
             threeDsVerified: true,
             total: Nullable<Money>.value(Money(
@@ -9161,12 +10181,6 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
-                  "presentment_tax_amount": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
                   "presentment_total": {
                     "amount": "-1234.56",
                     "currency": "usd",
@@ -9218,18 +10232,53 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
-                  "tax_amount": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
-                  },
-                  "tax_behavior": "exclusive",
-                  "tax_refunded_amount": {
-                    "amount": "-1234.56",
-                    "currency": "usd",
-                    "decimals": 2,
-                    "display_decimals": 2
+                  "tax": {
+                    "amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "behavior": "exclusive",
+                    "breakdown": [
+                      {
+                        "amount": {
+                          "amount": "-1234.56",
+                          "currency": "usd",
+                          "decimals": 2,
+                          "display_decimals": 2
+                        },
+                        "label": null,
+                        "level": null,
+                        "name": "name",
+                        "percentage": null,
+                        "tax_kind": null,
+                        "taxable_amount": {
+                          "amount": "-1234.56",
+                          "currency": "usd",
+                          "decimals": 2,
+                          "display_decimals": 2
+                        }
+                      }
+                    ],
+                    "charged_amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "presentment_amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "refunded_amount": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    }
                   },
                   "three_ds_verified": false,
                   "total": {
@@ -9446,12 +10495,6 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             )),
-            presentmentTaxAmount: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
             presentmentTotal: Nullable<Money>.value(Money(
                 amount: "-1234.56",
                 currency: "usd",
@@ -9503,18 +10546,53 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             )),
-            taxAmount: Nullable<Money>.value(Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
-            )),
-            taxBehavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
-            taxRefundedAmount: Money(
-                amount: "-1234.56",
-                currency: "usd",
-                decimals: 2,
-                displayDecimals: 2
+            tax: PaymentTax(
+                amount: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
+                behavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
+                breakdown: Nullable<[PaymentTaxJurisdiction]>.value([
+                    PaymentTaxJurisdiction(
+                        amount: Money(
+                            amount: "-1234.56",
+                            currency: "usd",
+                            decimals: 2,
+                            displayDecimals: 2
+                        ),
+                        label: .null,
+                        level: .null,
+                        name: "name",
+                        percentage: .null,
+                        taxKind: .null,
+                        taxableAmount: Money(
+                            amount: "-1234.56",
+                            currency: "usd",
+                            decimals: 2,
+                            displayDecimals: 2
+                        )
+                    )
+                ]),
+                chargedAmount: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
+                presentmentAmount: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
+                refundedAmount: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )
             ),
             threeDsVerified: false,
             total: Nullable<Money>.value(Money(
@@ -9778,12 +10856,6 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
-                  "presentment_tax_amount": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
                   "presentment_total": {
                     "amount": "amount",
                     "currency": "currency",
@@ -9837,18 +10909,72 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
-                  "tax_amount": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
-                  },
-                  "tax_behavior": "exclusive",
-                  "tax_refunded_amount": {
-                    "amount": "amount",
-                    "currency": "currency",
-                    "decimals": 1,
-                    "display_decimals": 1
+                  "tax": {
+                    "amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "behavior": "exclusive",
+                    "breakdown": [
+                      {
+                        "amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        },
+                        "label": "label",
+                        "level": "country",
+                        "name": "name",
+                        "percentage": 1.1,
+                        "tax_kind": "tax_kind",
+                        "taxable_amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        }
+                      },
+                      {
+                        "amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        },
+                        "label": "label",
+                        "level": "country",
+                        "name": "name",
+                        "percentage": 1.1,
+                        "tax_kind": "tax_kind",
+                        "taxable_amount": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        }
+                      }
+                    ],
+                    "charged_amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "presentment_amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "refunded_amount": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    }
                   },
                   "three_ds_verified": true,
                   "total": {
@@ -10113,12 +11239,6 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             )),
-            presentmentTaxAmount: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
             presentmentTotal: Nullable<Money>.value(Money(
                 amount: "amount",
                 currency: "currency",
@@ -10174,18 +11294,72 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             )),
-            taxAmount: Nullable<Money>.value(Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
-            )),
-            taxBehavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
-            taxRefundedAmount: Money(
-                amount: "amount",
-                currency: "currency",
-                decimals: 1,
-                displayDecimals: 1
+            tax: PaymentTax(
+                amount: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
+                behavior: Nullable<ReceiptTaxBehaviors>.value(ReceiptTaxBehaviors.exclusive),
+                breakdown: Nullable<[PaymentTaxJurisdiction]>.value([
+                    PaymentTaxJurisdiction(
+                        amount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        ),
+                        label: Nullable<String>.value("label"),
+                        level: Nullable<PaymentTaxJurisdictionLevel>.value(PaymentTaxJurisdictionLevel.country),
+                        name: "name",
+                        percentage: Nullable<Double>.value(1.1),
+                        taxKind: Nullable<String>.value("tax_kind"),
+                        taxableAmount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        )
+                    ),
+                    PaymentTaxJurisdiction(
+                        amount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        ),
+                        label: Nullable<String>.value("label"),
+                        level: Nullable<PaymentTaxJurisdictionLevel>.value(PaymentTaxJurisdictionLevel.country),
+                        name: "name",
+                        percentage: Nullable<Double>.value(1.1),
+                        taxKind: Nullable<String>.value("tax_kind"),
+                        taxableAmount: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        )
+                    )
+                ]),
+                chargedAmount: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
+                presentmentAmount: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
+                refundedAmount: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )
             ),
             threeDsVerified: true,
             total: Nullable<Money>.value(Money(

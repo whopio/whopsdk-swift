@@ -80,15 +80,13 @@ public struct Payment: Codable, Hashable, Sendable {
     public let paymentsFailed: Double
     /// How much has been refunded so far, in the currency presented to the buyer. Zero when nothing has been refunded.
     public let presentmentRefundedAmount: Nullable<Money>
-    /// The sales tax or VAT collected, in the currency presented to the buyer. Null when no tax applied.
-    public let presentmentTaxAmount: Nullable<Money>
     /// The account-facing total in the currency presented to the buyer, before conversion into the settlement currency. Excludes buyer fees.
     public let presentmentTotal: Nullable<Money>
     /// The product the variant belongs to, prefixed `prod_`. Null for a variant with no product.
     public let productId: Nullable<String>
     /// The promo code applied at checkout, prefixed `promo_`, or null.
     public let promoCodeId: Nullable<String>
-    /// The payment quote this payment charged, prefixed `pq_`: its purchase, promo code and `tax_amount` are the quote's. Null when the payment named no quote and tax was calculated at charge time.
+    /// The payment quote this payment charged, prefixed `pq_`: its purchase, promo code and `tax.amount` are the quote's. Null when the payment named no quote and tax was calculated at charge time.
     public let quoteId: Nullable<String>
     /// Whop-hosted URL where the buyer can sign in and complete 3D Secure for an off-session charge the bank challenged — a subscription renewal or a saved-card payment. Null when recovery is unavailable, you lack `member:basic:read`, or in list responses. Retrieve the payment for it.
     public let recoveryUrl: Nullable<String>
@@ -125,12 +123,8 @@ public struct Payment: Codable, Hashable, Sendable {
     public let subtotal: Nullable<Money>
     /// The card surcharge the buyer pays for paying by credit card. It is included in `total` and `amount_charged`, and appears in `line_items` as a line of its own. Null when the payment has no surcharge.
     public let surcharge: Nullable<Money>
-    /// The sales tax or VAT collected. Null when no tax applied.
-    public let taxAmount: Nullable<Money>
-    /// Whether `tax_amount` was added on top of the price (`exclusive`) or was already inside it (`inclusive`).
-    public let taxBehavior: Nullable<ReceiptTaxBehaviors>
-    /// How much of the collected tax has been returned to the buyer so far. Zero when the payment carried no tax, or when nothing has been refunded.
-    public let taxRefundedAmount: Money
+    /// Tax details for the payment, including collected amounts, refunded tax, behavior, and jurisdiction breakdown.
+    public let tax: PaymentTax
     /// True when the buyer completed 3D Secure for this payment.
     public let threeDsVerified: Bool
     /// The account-facing total: the price after discounts, plus any tax added on top. Excludes buyer fees, which the buyer pays above this amount — so this is not necessarily what the buyer's statement shows; `amount_charged` is what the buyer is charged.
@@ -196,7 +190,6 @@ public struct Payment: Codable, Hashable, Sendable {
         paymentRuleMatches: [PaymentRuleMatch],
         paymentsFailed: Double,
         presentmentRefundedAmount: Nullable<Money>,
-        presentmentTaxAmount: Nullable<Money>,
         presentmentTotal: Nullable<Money>,
         productId: Nullable<String>,
         promoCodeId: Nullable<String>,
@@ -218,9 +211,7 @@ public struct Payment: Codable, Hashable, Sendable {
         substatus: FriendlyReceiptStatus,
         subtotal: Nullable<Money>,
         surcharge: Nullable<Money>,
-        taxAmount: Nullable<Money>,
-        taxBehavior: Nullable<ReceiptTaxBehaviors>,
-        taxRefundedAmount: Money,
+        tax: PaymentTax,
         threeDsVerified: Bool,
         total: Nullable<Money>,
         updatedAt: String,
@@ -274,7 +265,6 @@ public struct Payment: Codable, Hashable, Sendable {
         self.paymentRuleMatches = paymentRuleMatches
         self.paymentsFailed = paymentsFailed
         self.presentmentRefundedAmount = presentmentRefundedAmount
-        self.presentmentTaxAmount = presentmentTaxAmount
         self.presentmentTotal = presentmentTotal
         self.productId = productId
         self.promoCodeId = promoCodeId
@@ -296,9 +286,7 @@ public struct Payment: Codable, Hashable, Sendable {
         self.substatus = substatus
         self.subtotal = subtotal
         self.surcharge = surcharge
-        self.taxAmount = taxAmount
-        self.taxBehavior = taxBehavior
-        self.taxRefundedAmount = taxRefundedAmount
+        self.tax = tax
         self.threeDsVerified = threeDsVerified
         self.total = total
         self.updatedAt = updatedAt
@@ -355,7 +343,6 @@ public struct Payment: Codable, Hashable, Sendable {
         self.paymentRuleMatches = try container.decode([PaymentRuleMatch].self, forKey: .paymentRuleMatches)
         self.paymentsFailed = try container.decode(Double.self, forKey: .paymentsFailed)
         self.presentmentRefundedAmount = try container.decode(Nullable<Money>.self, forKey: .presentmentRefundedAmount)
-        self.presentmentTaxAmount = try container.decode(Nullable<Money>.self, forKey: .presentmentTaxAmount)
         self.presentmentTotal = try container.decode(Nullable<Money>.self, forKey: .presentmentTotal)
         self.productId = try container.decode(Nullable<String>.self, forKey: .productId)
         self.promoCodeId = try container.decode(Nullable<String>.self, forKey: .promoCodeId)
@@ -377,9 +364,7 @@ public struct Payment: Codable, Hashable, Sendable {
         self.substatus = try container.decode(FriendlyReceiptStatus.self, forKey: .substatus)
         self.subtotal = try container.decode(Nullable<Money>.self, forKey: .subtotal)
         self.surcharge = try container.decode(Nullable<Money>.self, forKey: .surcharge)
-        self.taxAmount = try container.decode(Nullable<Money>.self, forKey: .taxAmount)
-        self.taxBehavior = try container.decode(Nullable<ReceiptTaxBehaviors>.self, forKey: .taxBehavior)
-        self.taxRefundedAmount = try container.decode(Money.self, forKey: .taxRefundedAmount)
+        self.tax = try container.decode(PaymentTax.self, forKey: .tax)
         self.threeDsVerified = try container.decode(Bool.self, forKey: .threeDsVerified)
         self.total = try container.decode(Nullable<Money>.self, forKey: .total)
         self.updatedAt = try container.decode(String.self, forKey: .updatedAt)
@@ -437,7 +422,6 @@ public struct Payment: Codable, Hashable, Sendable {
         try container.encode(self.paymentRuleMatches, forKey: .paymentRuleMatches)
         try container.encode(self.paymentsFailed, forKey: .paymentsFailed)
         try container.encode(self.presentmentRefundedAmount, forKey: .presentmentRefundedAmount)
-        try container.encode(self.presentmentTaxAmount, forKey: .presentmentTaxAmount)
         try container.encode(self.presentmentTotal, forKey: .presentmentTotal)
         try container.encode(self.productId, forKey: .productId)
         try container.encode(self.promoCodeId, forKey: .promoCodeId)
@@ -459,9 +443,7 @@ public struct Payment: Codable, Hashable, Sendable {
         try container.encode(self.substatus, forKey: .substatus)
         try container.encode(self.subtotal, forKey: .subtotal)
         try container.encode(self.surcharge, forKey: .surcharge)
-        try container.encode(self.taxAmount, forKey: .taxAmount)
-        try container.encode(self.taxBehavior, forKey: .taxBehavior)
-        try container.encode(self.taxRefundedAmount, forKey: .taxRefundedAmount)
+        try container.encode(self.tax, forKey: .tax)
         try container.encode(self.threeDsVerified, forKey: .threeDsVerified)
         try container.encode(self.total, forKey: .total)
         try container.encode(self.updatedAt, forKey: .updatedAt)
@@ -517,7 +499,6 @@ public struct Payment: Codable, Hashable, Sendable {
         case paymentRuleMatches = "payment_rule_matches"
         case paymentsFailed = "payments_failed"
         case presentmentRefundedAmount = "presentment_refunded_amount"
-        case presentmentTaxAmount = "presentment_tax_amount"
         case presentmentTotal = "presentment_total"
         case productId = "product_id"
         case promoCodeId = "promo_code_id"
@@ -539,9 +520,7 @@ public struct Payment: Codable, Hashable, Sendable {
         case substatus
         case subtotal
         case surcharge
-        case taxAmount = "tax_amount"
-        case taxBehavior = "tax_behavior"
-        case taxRefundedAmount = "tax_refunded_amount"
+        case tax
         case threeDsVerified = "three_ds_verified"
         case total
         case updatedAt = "updated_at"
