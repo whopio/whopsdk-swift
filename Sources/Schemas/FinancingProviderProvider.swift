@@ -11,6 +11,7 @@ public enum FinancingProviderProvider: String, Codable, Hashable, CaseIterable, 
     case addi
     case klarna
     case oney
+    case alma
     case splitit
     case claritypay
     case flexPay = "flex_pay"

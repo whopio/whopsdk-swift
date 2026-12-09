@@ -32,6 +32,8 @@ public enum AccountPaymentControlsRestrictedPaymentMethodsItem: String, Codable,
     case cardInstallmentsTwelve = "card_installments_twelve"
     case oney3X = "oney_3x"
     case oney4X = "oney_4x"
+    case alma3X = "alma_3x"
+    case alma4X = "alma_4x"
     case klarnaPayNow = "klarna_pay_now"
     case usBankAccount = "us_bank_account"
     case sepaDebit = "sepa_debit"

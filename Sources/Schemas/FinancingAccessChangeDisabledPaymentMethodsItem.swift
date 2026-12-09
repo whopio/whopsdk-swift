@@ -6,6 +6,8 @@ public enum FinancingAccessChangeDisabledPaymentMethodsItem: String, Codable, Ha
     case affirm
     case afterpayClearpay = "afterpay_clearpay"
     case alma
+    case alma3X = "alma_3x"
+    case alma4X = "alma_4x"
     case billie
     case capchasePay = "capchase_pay"
     case claritypay

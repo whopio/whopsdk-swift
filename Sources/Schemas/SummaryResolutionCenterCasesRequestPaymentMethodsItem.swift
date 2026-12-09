@@ -58,6 +58,8 @@ public enum SummaryResolutionCenterCasesRequestPaymentMethodsItem: String, Codab
     case alipay
     case alipayhk
     case alma
+    case alma3X = "alma_3x"
+    case alma4X = "alma_4x"
     case amazonPay = "amazon_pay"
     case apple
     case applePay = "apple_pay"
