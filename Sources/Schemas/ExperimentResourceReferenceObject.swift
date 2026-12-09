@@ -7,4 +7,5 @@ public enum ExperimentResourceReferenceObject: String, Codable, Hashable, CaseIt
     case plan
     case account
     case checkoutConfiguration = "checkout_configuration"
+    case automation
 }
