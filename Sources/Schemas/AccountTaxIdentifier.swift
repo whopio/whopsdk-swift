@@ -7,6 +7,7 @@ public struct AccountTaxIdentifier: Codable, Hashable, Sendable {
     public let taxIdType: AccountTaxIdentifierTaxIdType
     /// Tax ID value, for example `DE123456789`. See the [tax IDs guide](/developer/guides/tax-ids).
     public let taxIdValue: String
+    public let validation: AccountTaxValidation
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -14,11 +15,13 @@ public struct AccountTaxIdentifier: Codable, Hashable, Sendable {
         id: String,
         taxIdType: AccountTaxIdentifierTaxIdType,
         taxIdValue: String,
+        validation: AccountTaxValidation,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.id = id
         self.taxIdType = taxIdType
         self.taxIdValue = taxIdValue
+        self.validation = validation
         self.additionalProperties = additionalProperties
     }
 
@@ -27,6 +30,7 @@ public struct AccountTaxIdentifier: Codable, Hashable, Sendable {
         self.id = try container.decode(String.self, forKey: .id)
         self.taxIdType = try container.decode(AccountTaxIdentifierTaxIdType.self, forKey: .taxIdType)
         self.taxIdValue = try container.decode(String.self, forKey: .taxIdValue)
+        self.validation = try container.decode(AccountTaxValidation.self, forKey: .validation)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -36,6 +40,7 @@ public struct AccountTaxIdentifier: Codable, Hashable, Sendable {
         try container.encode(self.id, forKey: .id)
         try container.encode(self.taxIdType, forKey: .taxIdType)
         try container.encode(self.taxIdValue, forKey: .taxIdValue)
+        try container.encode(self.validation, forKey: .validation)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -43,5 +48,6 @@ public struct AccountTaxIdentifier: Codable, Hashable, Sendable {
         case id
         case taxIdType = "tax_id_type"
         case taxIdValue = "tax_id_value"
+        case validation
     }
 }

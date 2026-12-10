@@ -488,6 +488,9 @@ Sources/Schemas/AccountTaxIdentifier.swift
 Sources/Schemas/AccountTaxIdentifierTaxIdType.swift
 Sources/Schemas/AccountTaxRemittedBy.swift
 Sources/Schemas/AccountTaxType.swift
+Sources/Schemas/AccountTaxValidation.swift
+Sources/Schemas/AccountTaxValidationReason.swift
+Sources/Schemas/AccountTaxValidationStatus.swift
 Sources/Schemas/AccountThreeDsLevel.swift
 Sources/Schemas/AccountWallet.swift
 Sources/Schemas/AccountWalletNetwork.swift

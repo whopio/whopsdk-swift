@@ -496,7 +496,11 @@ import WhopSDK
                         {
                           "id": "txid_xxxxxxxxxxxxxx",
                           "tax_id_type": "ad_nrt",
-                          "tax_id_value": "DE123456789"
+                          "tax_id_value": "DE123456789",
+                          "validation": {
+                            "reason": null,
+                            "status": "unverified"
+                          }
                         }
                       ],
                       "tax_remitted_by": "whop",
@@ -1196,7 +1200,11 @@ import WhopSDK
                         AccountTaxIdentifier(
                             id: "txid_xxxxxxxxxxxxxx",
                             taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                            taxIdValue: "DE123456789"
+                            taxIdValue: "DE123456789",
+                            validation: AccountTaxValidation(
+                                reason: .null,
+                                status: AccountTaxValidationStatus.unverified
+                            )
                         )
                     ],
                     taxRemittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
@@ -2054,12 +2062,20 @@ import WhopSDK
                         {
                           "id": "id",
                           "tax_id_type": "ad_nrt",
-                          "tax_id_value": "tax_id_value"
+                          "tax_id_value": "tax_id_value",
+                          "validation": {
+                            "reason": "invalid_format",
+                            "status": "unverified"
+                          }
                         },
                         {
                           "id": "id",
                           "tax_id_type": "ad_nrt",
-                          "tax_id_value": "tax_id_value"
+                          "tax_id_value": "tax_id_value",
+                          "validation": {
+                            "reason": "invalid_format",
+                            "status": "unverified"
+                          }
                         }
                       ],
                       "tax_remitted_by": "whop",
@@ -2862,12 +2878,20 @@ import WhopSDK
                         {
                           "id": "id",
                           "tax_id_type": "ad_nrt",
-                          "tax_id_value": "tax_id_value"
+                          "tax_id_value": "tax_id_value",
+                          "validation": {
+                            "reason": "invalid_format",
+                            "status": "unverified"
+                          }
                         },
                         {
                           "id": "id",
                           "tax_id_type": "ad_nrt",
-                          "tax_id_value": "tax_id_value"
+                          "tax_id_value": "tax_id_value",
+                          "validation": {
+                            "reason": "invalid_format",
+                            "status": "unverified"
+                          }
                         }
                       ],
                       "tax_remitted_by": "whop",
@@ -3708,12 +3732,20 @@ import WhopSDK
                         AccountTaxIdentifier(
                             id: "id",
                             taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                            taxIdValue: "tax_id_value"
+                            taxIdValue: "tax_id_value",
+                            validation: AccountTaxValidation(
+                                reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
+                                status: AccountTaxValidationStatus.unverified
+                            )
                         ),
                         AccountTaxIdentifier(
                             id: "id",
                             taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                            taxIdValue: "tax_id_value"
+                            taxIdValue: "tax_id_value",
+                            validation: AccountTaxValidation(
+                                reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
+                                status: AccountTaxValidationStatus.unverified
+                            )
                         )
                     ],
                     taxRemittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
@@ -4540,12 +4572,20 @@ import WhopSDK
                         AccountTaxIdentifier(
                             id: "id",
                             taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                            taxIdValue: "tax_id_value"
+                            taxIdValue: "tax_id_value",
+                            validation: AccountTaxValidation(
+                                reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
+                                status: AccountTaxValidationStatus.unverified
+                            )
                         ),
                         AccountTaxIdentifier(
                             id: "id",
                             taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                            taxIdValue: "tax_id_value"
+                            taxIdValue: "tax_id_value",
+                            validation: AccountTaxValidation(
+                                reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
+                                status: AccountTaxValidationStatus.unverified
+                            )
                         )
                     ],
                     taxRemittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
@@ -5216,7 +5256,11 @@ import WhopSDK
                     {
                       "id": "txid_xxxxxxxxxxxxxx",
                       "tax_id_type": "ad_nrt",
-                      "tax_id_value": "DE123456789"
+                      "tax_id_value": "DE123456789",
+                      "validation": {
+                        "reason": null,
+                        "status": "unverified"
+                      }
                     }
                   ],
                   "tax_remitted_by": "whop",
@@ -5910,7 +5954,11 @@ import WhopSDK
                 AccountTaxIdentifier(
                     id: "txid_xxxxxxxxxxxxxx",
                     taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "DE123456789"
+                    taxIdValue: "DE123456789",
+                    validation: AccountTaxValidation(
+                        reason: .null,
+                        status: AccountTaxValidationStatus.unverified
+                    )
                 )
             ],
             taxRemittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
@@ -6761,12 +6809,20 @@ import WhopSDK
                     {
                       "id": "id",
                       "tax_id_type": "ad_nrt",
-                      "tax_id_value": "tax_id_value"
+                      "tax_id_value": "tax_id_value",
+                      "validation": {
+                        "reason": "invalid_format",
+                        "status": "unverified"
+                      }
                     },
                     {
                       "id": "id",
                       "tax_id_type": "ad_nrt",
-                      "tax_id_value": "tax_id_value"
+                      "tax_id_value": "tax_id_value",
+                      "validation": {
+                        "reason": "invalid_format",
+                        "status": "unverified"
+                      }
                     }
                   ],
                   "tax_remitted_by": "whop",
@@ -7660,12 +7716,20 @@ import WhopSDK
                 AccountTaxIdentifier(
                     id: "id",
                     taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "tax_id_value"
+                    taxIdValue: "tax_id_value",
+                    validation: AccountTaxValidation(
+                        reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
+                        status: AccountTaxValidationStatus.unverified
+                    )
                 ),
                 AccountTaxIdentifier(
                     id: "id",
                     taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "tax_id_value"
+                    taxIdValue: "tax_id_value",
+                    validation: AccountTaxValidation(
+                        reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
+                        status: AccountTaxValidationStatus.unverified
+                    )
                 )
             ],
             taxRemittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
@@ -8394,7 +8458,11 @@ import WhopSDK
                     {
                       "id": "txid_xxxxxxxxxxxxxx",
                       "tax_id_type": "ad_nrt",
-                      "tax_id_value": "DE123456789"
+                      "tax_id_value": "DE123456789",
+                      "validation": {
+                        "reason": null,
+                        "status": "unverified"
+                      }
                     }
                   ],
                   "tax_remitted_by": "whop",
@@ -9088,7 +9156,11 @@ import WhopSDK
                 AccountTaxIdentifier(
                     id: "txid_xxxxxxxxxxxxxx",
                     taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "DE123456789"
+                    taxIdValue: "DE123456789",
+                    validation: AccountTaxValidation(
+                        reason: .null,
+                        status: AccountTaxValidationStatus.unverified
+                    )
                 )
             ],
             taxRemittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
@@ -9936,12 +10008,20 @@ import WhopSDK
                     {
                       "id": "id",
                       "tax_id_type": "ad_nrt",
-                      "tax_id_value": "tax_id_value"
+                      "tax_id_value": "tax_id_value",
+                      "validation": {
+                        "reason": "invalid_format",
+                        "status": "unverified"
+                      }
                     },
                     {
                       "id": "id",
                       "tax_id_type": "ad_nrt",
-                      "tax_id_value": "tax_id_value"
+                      "tax_id_value": "tax_id_value",
+                      "validation": {
+                        "reason": "invalid_format",
+                        "status": "unverified"
+                      }
                     }
                   ],
                   "tax_remitted_by": "whop",
@@ -10835,12 +10915,20 @@ import WhopSDK
                 AccountTaxIdentifier(
                     id: "id",
                     taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "tax_id_value"
+                    taxIdValue: "tax_id_value",
+                    validation: AccountTaxValidation(
+                        reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
+                        status: AccountTaxValidationStatus.unverified
+                    )
                 ),
                 AccountTaxIdentifier(
                     id: "id",
                     taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "tax_id_value"
+                    taxIdValue: "tax_id_value",
+                    validation: AccountTaxValidation(
+                        reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
+                        status: AccountTaxValidationStatus.unverified
+                    )
                 )
             ],
             taxRemittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
@@ -11682,7 +11770,11 @@ import WhopSDK
                     {
                       "id": "txid_xxxxxxxxxxxxxx",
                       "tax_id_type": "ad_nrt",
-                      "tax_id_value": "DE123456789"
+                      "tax_id_value": "DE123456789",
+                      "validation": {
+                        "reason": null,
+                        "status": "unverified"
+                      }
                     }
                   ],
                   "tax_remitted_by": "whop",
@@ -12376,7 +12468,11 @@ import WhopSDK
                 AccountTaxIdentifier(
                     id: "txid_xxxxxxxxxxxxxx",
                     taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "DE123456789"
+                    taxIdValue: "DE123456789",
+                    validation: AccountTaxValidation(
+                        reason: .null,
+                        status: AccountTaxValidationStatus.unverified
+                    )
                 )
             ],
             taxRemittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
@@ -13227,12 +13323,20 @@ import WhopSDK
                     {
                       "id": "id",
                       "tax_id_type": "ad_nrt",
-                      "tax_id_value": "tax_id_value"
+                      "tax_id_value": "tax_id_value",
+                      "validation": {
+                        "reason": "invalid_format",
+                        "status": "unverified"
+                      }
                     },
                     {
                       "id": "id",
                       "tax_id_type": "ad_nrt",
-                      "tax_id_value": "tax_id_value"
+                      "tax_id_value": "tax_id_value",
+                      "validation": {
+                        "reason": "invalid_format",
+                        "status": "unverified"
+                      }
                     }
                   ],
                   "tax_remitted_by": "whop",
@@ -14126,12 +14230,20 @@ import WhopSDK
                 AccountTaxIdentifier(
                     id: "id",
                     taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "tax_id_value"
+                    taxIdValue: "tax_id_value",
+                    validation: AccountTaxValidation(
+                        reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
+                        status: AccountTaxValidationStatus.unverified
+                    )
                 ),
                 AccountTaxIdentifier(
                     id: "id",
                     taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "tax_id_value"
+                    taxIdValue: "tax_id_value",
+                    validation: AccountTaxValidation(
+                        reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
+                        status: AccountTaxValidationStatus.unverified
+                    )
                 )
             ],
             taxRemittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
@@ -14916,7 +15028,11 @@ import WhopSDK
                     {
                       "id": "txid_xxxxxxxxxxxxxx",
                       "tax_id_type": "ad_nrt",
-                      "tax_id_value": "DE123456789"
+                      "tax_id_value": "DE123456789",
+                      "validation": {
+                        "reason": null,
+                        "status": "unverified"
+                      }
                     }
                   ],
                   "tax_remitted_by": "whop",
@@ -15610,7 +15726,11 @@ import WhopSDK
                 AccountTaxIdentifier(
                     id: "txid_xxxxxxxxxxxxxx",
                     taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "DE123456789"
+                    taxIdValue: "DE123456789",
+                    validation: AccountTaxValidation(
+                        reason: .null,
+                        status: AccountTaxValidationStatus.unverified
+                    )
                 )
             ],
             taxRemittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
@@ -16462,12 +16582,20 @@ import WhopSDK
                     {
                       "id": "id",
                       "tax_id_type": "ad_nrt",
-                      "tax_id_value": "tax_id_value"
+                      "tax_id_value": "tax_id_value",
+                      "validation": {
+                        "reason": "invalid_format",
+                        "status": "unverified"
+                      }
                     },
                     {
                       "id": "id",
                       "tax_id_type": "ad_nrt",
-                      "tax_id_value": "tax_id_value"
+                      "tax_id_value": "tax_id_value",
+                      "validation": {
+                        "reason": "invalid_format",
+                        "status": "unverified"
+                      }
                     }
                   ],
                   "tax_remitted_by": "whop",
@@ -17361,12 +17489,20 @@ import WhopSDK
                 AccountTaxIdentifier(
                     id: "id",
                     taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "tax_id_value"
+                    taxIdValue: "tax_id_value",
+                    validation: AccountTaxValidation(
+                        reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
+                        status: AccountTaxValidationStatus.unverified
+                    )
                 ),
                 AccountTaxIdentifier(
                     id: "id",
                     taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "tax_id_value"
+                    taxIdValue: "tax_id_value",
+                    validation: AccountTaxValidation(
+                        reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
+                        status: AccountTaxValidationStatus.unverified
+                    )
                 )
             ],
             taxRemittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
@@ -18295,7 +18431,11 @@ import WhopSDK
                     {
                       "id": "txid_xxxxxxxxxxxxxx",
                       "tax_id_type": "ad_nrt",
-                      "tax_id_value": "DE123456789"
+                      "tax_id_value": "DE123456789",
+                      "validation": {
+                        "reason": null,
+                        "status": "unverified"
+                      }
                     }
                   ],
                   "tax_remitted_by": "whop",
@@ -18989,7 +19129,11 @@ import WhopSDK
                 AccountTaxIdentifier(
                     id: "txid_xxxxxxxxxxxxxx",
                     taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "DE123456789"
+                    taxIdValue: "DE123456789",
+                    validation: AccountTaxValidation(
+                        reason: .null,
+                        status: AccountTaxValidationStatus.unverified
+                    )
                 )
             ],
             taxRemittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
@@ -19840,12 +19984,20 @@ import WhopSDK
                     {
                       "id": "id",
                       "tax_id_type": "ad_nrt",
-                      "tax_id_value": "tax_id_value"
+                      "tax_id_value": "tax_id_value",
+                      "validation": {
+                        "reason": "invalid_format",
+                        "status": "unverified"
+                      }
                     },
                     {
                       "id": "id",
                       "tax_id_type": "ad_nrt",
-                      "tax_id_value": "tax_id_value"
+                      "tax_id_value": "tax_id_value",
+                      "validation": {
+                        "reason": "invalid_format",
+                        "status": "unverified"
+                      }
                     }
                   ],
                   "tax_remitted_by": "whop",
@@ -20739,12 +20891,20 @@ import WhopSDK
                 AccountTaxIdentifier(
                     id: "id",
                     taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "tax_id_value"
+                    taxIdValue: "tax_id_value",
+                    validation: AccountTaxValidation(
+                        reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
+                        status: AccountTaxValidationStatus.unverified
+                    )
                 ),
                 AccountTaxIdentifier(
                     id: "id",
                     taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "tax_id_value"
+                    taxIdValue: "tax_id_value",
+                    validation: AccountTaxValidation(
+                        reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
+                        status: AccountTaxValidationStatus.unverified
+                    )
                 )
             ],
             taxRemittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
