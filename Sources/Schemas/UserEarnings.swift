@@ -5,7 +5,7 @@ public struct UserEarnings: Codable, Hashable, Sendable {
     public let firstEarnedAt: Nullable<String>
     /// Gross income from accounts the user owns or is owner-authorized on.
     public let ownedAccounts: UserEarningsAmount
-    /// Partner commissions posted to the user's wallet. Pending Partner payouts are excluded until they post; later reversals do not reduce gross income.
+    /// Partner commissions posted to the user's wallet or to accounts they own. Also counts team member payouts from partner organizations they don't own. Pending Partner payouts are excluded until they post. Later reversals do not reduce gross income.
     public let partners: UserEarningsAmount
     /// Gross income from the user's personal wallet.
     public let personal: UserEarningsAmount
