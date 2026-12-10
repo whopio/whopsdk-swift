@@ -30,6 +30,8 @@ extension Requests {
         public let coversSubaccountNegativeBalances: Bool?
         /// Customer tracking settings for the hosted tracking page and Element, replaced as a whole: fields left out are reset to their defaults. Pass null to clear them, which turns tracking off. Requires the `company:manage_checkout` scope on your API key.
         public let customerTracking: Nullable<UpdatePreferencesRequestCustomerTracking>?
+        /// Whop refunds dispute alerts on payments under this amount in USD automatically, before they become chargebacks. A whole number of dollars, no lower than `dispute_alert_auto_refund_minimum_usd`. Returns a `403` when Whop has locked it. Requires the `payment:dispute` scope on your API key.
+        public let disputeAlertAutoRefundThresholdUsd: Int?
         /// Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins. Requires the `payment:dispute` scope on your API key.
         public let disputeFighterEnabled: Bool?
         /// The account's dispute insurance. Not available to all accounts yet. Requires the `payment:dispute` scope on your API key.
@@ -78,6 +80,7 @@ extension Requests {
             cardsNotifications: Bool? = nil,
             coversSubaccountNegativeBalances: Bool? = nil,
             customerTracking: Nullable<UpdatePreferencesRequestCustomerTracking>? = nil,
+            disputeAlertAutoRefundThresholdUsd: Int? = nil,
             disputeFighterEnabled: Bool? = nil,
             disputeInsurance: UpdatePreferencesRequestDisputeInsurance? = nil,
             economicIntelligenceAutoRenew: Bool? = nil,
@@ -109,6 +112,7 @@ extension Requests {
             self.cardsNotifications = cardsNotifications
             self.coversSubaccountNegativeBalances = coversSubaccountNegativeBalances
             self.customerTracking = customerTracking
+            self.disputeAlertAutoRefundThresholdUsd = disputeAlertAutoRefundThresholdUsd
             self.disputeFighterEnabled = disputeFighterEnabled
             self.disputeInsurance = disputeInsurance
             self.economicIntelligenceAutoRenew = economicIntelligenceAutoRenew
@@ -143,6 +147,7 @@ extension Requests {
             self.cardsNotifications = try container.decodeIfPresent(Bool.self, forKey: .cardsNotifications)
             self.coversSubaccountNegativeBalances = try container.decodeIfPresent(Bool.self, forKey: .coversSubaccountNegativeBalances)
             self.customerTracking = try container.decodeNullableIfPresent(UpdatePreferencesRequestCustomerTracking.self, forKey: .customerTracking)
+            self.disputeAlertAutoRefundThresholdUsd = try container.decodeIfPresent(Int.self, forKey: .disputeAlertAutoRefundThresholdUsd)
             self.disputeFighterEnabled = try container.decodeIfPresent(Bool.self, forKey: .disputeFighterEnabled)
             self.disputeInsurance = try container.decodeIfPresent(UpdatePreferencesRequestDisputeInsurance.self, forKey: .disputeInsurance)
             self.economicIntelligenceAutoRenew = try container.decodeIfPresent(Bool.self, forKey: .economicIntelligenceAutoRenew)
@@ -178,6 +183,7 @@ extension Requests {
             try container.encodeIfPresent(self.cardsNotifications, forKey: .cardsNotifications)
             try container.encodeIfPresent(self.coversSubaccountNegativeBalances, forKey: .coversSubaccountNegativeBalances)
             try container.encodeNullableIfPresent(self.customerTracking, forKey: .customerTracking)
+            try container.encodeIfPresent(self.disputeAlertAutoRefundThresholdUsd, forKey: .disputeAlertAutoRefundThresholdUsd)
             try container.encodeIfPresent(self.disputeFighterEnabled, forKey: .disputeFighterEnabled)
             try container.encodeIfPresent(self.disputeInsurance, forKey: .disputeInsurance)
             try container.encodeIfPresent(self.economicIntelligenceAutoRenew, forKey: .economicIntelligenceAutoRenew)
@@ -211,6 +217,7 @@ extension Requests {
             case cardsNotifications = "cards_notifications"
             case coversSubaccountNegativeBalances = "covers_subaccount_negative_balances"
             case customerTracking = "customer_tracking"
+            case disputeAlertAutoRefundThresholdUsd = "dispute_alert_auto_refund_threshold_usd"
             case disputeFighterEnabled = "dispute_fighter_enabled"
             case disputeInsurance = "dispute_insurance"
             case economicIntelligenceAutoRenew = "economic_intelligence_auto_renew"
