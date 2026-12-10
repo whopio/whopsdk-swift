@@ -9,7 +9,7 @@ public struct RecommendedAction: Codable, Hashable, Sendable {
     public let experimentId: Nullable<String>
     /// Recommended action ID, prefixed `reca_`.
     public let id: String
-    /// The change the action makes when it runs, to show before running it. `type` picks the shape. New types can be added, so skip a preview whose `type` you do not know. `null` while the action is `preparing`, or when the action has nothing to show.
+    /// The change the action makes when it runs, to show before running it. A website change has `app_id`, a checkout change `plan_id`, an email `html` and a video ad `video_url`. New shapes can be added, so skip a preview you do not recognize. `null` while the action is `preparing`, or when the action has nothing to show.
     public let preview: Nullable<RecommendedActionPreview>
     /// Why Whop recommends the action, written for the account owner.
     public let reasoning: String
