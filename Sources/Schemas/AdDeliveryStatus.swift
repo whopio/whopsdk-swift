@@ -10,6 +10,7 @@ public enum AdDeliveryStatus: String, Codable, Hashable, CaseIterable, Sendable 
     case reviseContent = "revise_content"
     case issues
     case scheduled
+    case completed
     case offSchedule = "off_schedule"
     case learning
     case active
