@@ -27,24 +27,9 @@ import WhopSDK
                       "joined_at": "2026-01-01T12:00:00.000Z",
                       "last_accessed_at": "2026-01-01T12:00:00.000Z",
                       "last_activity": {
-                        "author": {
-                          "badges": [
-                            {
-                              "type": "whop_team"
-                            }
-                          ],
-                          "id": "user_xxxxxxxxxxxxxx",
-                          "name": "Dana Whitfield",
-                          "profile_picture": {
-                            "url": "https://ui-avatars.com/api/"
-                          },
-                          "username": "danawhitfield"
-                        },
-                        "channel_id": "channel_id",
-                        "created_at": "created_at",
+                        "event_name": "payment.completed",
                         "id": "id",
-                        "plain_content": null,
-                        "type": "message"
+                        "type": "event"
                       },
                       "last_activity_at": "2026-01-01T12:00:00.000Z",
                       "metadata": {
@@ -116,25 +101,14 @@ import WhopSDK
                     id: "mber_xxxxxxxxxxxxxx",
                     joinedAt: "2026-01-01T12:00:00.000Z",
                     lastAccessedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-                    lastActivity: Nullable<MemberLastActivityMessage>.value(MemberLastActivityMessage(
-                        author: Nullable<UserSummary>.value(UserSummary(
-                            badges: [
-                                UserBadge(
-                                    type: UserBadgeType.whopTeam
-                                )
-                            ],
-                            id: "user_xxxxxxxxxxxxxx",
-                            name: Nullable<String>.value("Dana Whitfield"),
-                            profilePicture: UserProfilePicture(
-                                url: "https://ui-avatars.com/api/"
-                            ),
-                            username: "danawhitfield"
-                        )),
-                        channelId: "channel_id",
-                        createdAt: "created_at",
-                        id: "id",
-                        plainContent: .null,
-                        type: MemberLastActivityMessageType.message
+                    lastActivity: Nullable<MemberLastActivity>.value(MemberLastActivity.event(
+                        .init(
+                            eventName: MemberLastActivityEventEventName.paymentCompleted,
+                            id: "id",
+                            additionalProperties: [
+                                "type": JSONValue.string("event")
+                            ]
+                        )
                     )),
                     lastActivityAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                     metadata: Nullable<[String: JSONValue]>.value([
@@ -226,27 +200,9 @@ import WhopSDK
                       "joined_at": "joined_at",
                       "last_accessed_at": "last_accessed_at",
                       "last_activity": {
-                        "author": {
-                          "badges": [
-                            {
-                              "type": "whop_team"
-                            },
-                            {
-                              "type": "whop_team"
-                            }
-                          ],
-                          "id": "id",
-                          "name": "name",
-                          "profile_picture": {
-                            "url": "url"
-                          },
-                          "username": "username"
-                        },
-                        "channel_id": "channel_id",
-                        "created_at": "created_at",
-                        "id": "id",
-                        "plain_content": "plain_content",
-                        "type": "message"
+                        "type": "event",
+                        "event_name": "payment.completed",
+                        "id": "id"
                       },
                       "last_activity_at": "last_activity_at",
                       "metadata": {
@@ -304,27 +260,9 @@ import WhopSDK
                       "joined_at": "joined_at",
                       "last_accessed_at": "last_accessed_at",
                       "last_activity": {
-                        "author": {
-                          "badges": [
-                            {
-                              "type": "whop_team"
-                            },
-                            {
-                              "type": "whop_team"
-                            }
-                          ],
-                          "id": "id",
-                          "name": "name",
-                          "profile_picture": {
-                            "url": "url"
-                          },
-                          "username": "username"
-                        },
-                        "channel_id": "channel_id",
-                        "created_at": "created_at",
-                        "id": "id",
-                        "plain_content": "plain_content",
-                        "type": "message"
+                        "type": "event",
+                        "event_name": "payment.completed",
+                        "id": "id"
                       },
                       "last_activity_at": "last_activity_at",
                       "metadata": {
@@ -401,28 +339,14 @@ import WhopSDK
                     id: "id",
                     joinedAt: "joined_at",
                     lastAccessedAt: Nullable<String>.value("last_accessed_at"),
-                    lastActivity: Nullable<MemberLastActivityMessage>.value(MemberLastActivityMessage(
-                        author: Nullable<UserSummary>.value(UserSummary(
-                            badges: [
-                                UserBadge(
-                                    type: UserBadgeType.whopTeam
-                                ),
-                                UserBadge(
-                                    type: UserBadgeType.whopTeam
-                                )
-                            ],
+                    lastActivity: Nullable<MemberLastActivity>.value(MemberLastActivity.event(
+                        .init(
+                            eventName: MemberLastActivityEventEventName.paymentCompleted,
                             id: "id",
-                            name: Nullable<String>.value("name"),
-                            profilePicture: UserProfilePicture(
-                                url: "url"
-                            ),
-                            username: "username"
-                        )),
-                        channelId: "channel_id",
-                        createdAt: "created_at",
-                        id: "id",
-                        plainContent: Nullable<String>.value("plain_content"),
-                        type: MemberLastActivityMessageType.message
+                            additionalProperties: [
+                                "type": JSONValue.string("event")
+                            ]
+                        )
                     )),
                     lastActivityAt: Nullable<String>.value("last_activity_at"),
                     metadata: Nullable<[String: JSONValue]>.value([
@@ -481,28 +405,14 @@ import WhopSDK
                     id: "id",
                     joinedAt: "joined_at",
                     lastAccessedAt: Nullable<String>.value("last_accessed_at"),
-                    lastActivity: Nullable<MemberLastActivityMessage>.value(MemberLastActivityMessage(
-                        author: Nullable<UserSummary>.value(UserSummary(
-                            badges: [
-                                UserBadge(
-                                    type: UserBadgeType.whopTeam
-                                ),
-                                UserBadge(
-                                    type: UserBadgeType.whopTeam
-                                )
-                            ],
+                    lastActivity: Nullable<MemberLastActivity>.value(MemberLastActivity.event(
+                        .init(
+                            eventName: MemberLastActivityEventEventName.paymentCompleted,
                             id: "id",
-                            name: Nullable<String>.value("name"),
-                            profilePicture: UserProfilePicture(
-                                url: "url"
-                            ),
-                            username: "username"
-                        )),
-                        channelId: "channel_id",
-                        createdAt: "created_at",
-                        id: "id",
-                        plainContent: Nullable<String>.value("plain_content"),
-                        type: MemberLastActivityMessageType.message
+                            additionalProperties: [
+                                "type": JSONValue.string("event")
+                            ]
+                        )
                     )),
                     lastActivityAt: Nullable<String>.value("last_activity_at"),
                     metadata: Nullable<[String: JSONValue]>.value([
@@ -581,24 +491,9 @@ import WhopSDK
                   "joined_at": "2026-01-01T12:00:00.000Z",
                   "last_accessed_at": "2026-01-01T12:00:00.000Z",
                   "last_activity": {
-                    "author": {
-                      "badges": [
-                        {
-                          "type": "whop_team"
-                        }
-                      ],
-                      "id": "user_xxxxxxxxxxxxxx",
-                      "name": "Dana Whitfield",
-                      "profile_picture": {
-                        "url": "https://ui-avatars.com/api/"
-                      },
-                      "username": "danawhitfield"
-                    },
-                    "channel_id": "channel_id",
-                    "created_at": "created_at",
+                    "event_name": "payment.completed",
                     "id": "id",
-                    "plain_content": "plain_content",
-                    "type": "message"
+                    "type": "event"
                   },
                   "last_activity_at": "2026-01-01T12:00:00.000Z",
                   "metadata": {
@@ -658,25 +553,14 @@ import WhopSDK
             id: "mber_xxxxxxxxxxxxxx",
             joinedAt: "2026-01-01T12:00:00.000Z",
             lastAccessedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-            lastActivity: Nullable<MemberLastActivityMessage>.value(MemberLastActivityMessage(
-                author: Nullable<UserSummary>.value(UserSummary(
-                    badges: [
-                        UserBadge(
-                            type: UserBadgeType.whopTeam
-                        )
-                    ],
-                    id: "user_xxxxxxxxxxxxxx",
-                    name: Nullable<String>.value("Dana Whitfield"),
-                    profilePicture: UserProfilePicture(
-                        url: "https://ui-avatars.com/api/"
-                    ),
-                    username: "danawhitfield"
-                )),
-                channelId: "channel_id",
-                createdAt: "created_at",
-                id: "id",
-                plainContent: Nullable<String>.value("plain_content"),
-                type: MemberLastActivityMessageType.message
+            lastActivity: Nullable<MemberLastActivity>.value(MemberLastActivity.event(
+                .init(
+                    eventName: MemberLastActivityEventEventName.paymentCompleted,
+                    id: "id",
+                    additionalProperties: [
+                        "type": JSONValue.string("event")
+                    ]
+                )
             )),
             lastActivityAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             metadata: Nullable<[String: JSONValue]>.value([
@@ -741,27 +625,9 @@ import WhopSDK
                   "joined_at": "joined_at",
                   "last_accessed_at": "last_accessed_at",
                   "last_activity": {
-                    "author": {
-                      "badges": [
-                        {
-                          "type": "whop_team"
-                        },
-                        {
-                          "type": "whop_team"
-                        }
-                      ],
-                      "id": "id",
-                      "name": "name",
-                      "profile_picture": {
-                        "url": "url"
-                      },
-                      "username": "username"
-                    },
-                    "channel_id": "channel_id",
-                    "created_at": "created_at",
-                    "id": "id",
-                    "plain_content": "plain_content",
-                    "type": "message"
+                    "type": "event",
+                    "event_name": "payment.completed",
+                    "id": "id"
                   },
                   "last_activity_at": "last_activity_at",
                   "metadata": {
@@ -826,28 +692,14 @@ import WhopSDK
             id: "id",
             joinedAt: "joined_at",
             lastAccessedAt: Nullable<String>.value("last_accessed_at"),
-            lastActivity: Nullable<MemberLastActivityMessage>.value(MemberLastActivityMessage(
-                author: Nullable<UserSummary>.value(UserSummary(
-                    badges: [
-                        UserBadge(
-                            type: UserBadgeType.whopTeam
-                        ),
-                        UserBadge(
-                            type: UserBadgeType.whopTeam
-                        )
-                    ],
+            lastActivity: Nullable<MemberLastActivity>.value(MemberLastActivity.event(
+                .init(
+                    eventName: MemberLastActivityEventEventName.paymentCompleted,
                     id: "id",
-                    name: Nullable<String>.value("name"),
-                    profilePicture: UserProfilePicture(
-                        url: "url"
-                    ),
-                    username: "username"
-                )),
-                channelId: "channel_id",
-                createdAt: "created_at",
-                id: "id",
-                plainContent: Nullable<String>.value("plain_content"),
-                type: MemberLastActivityMessageType.message
+                    additionalProperties: [
+                        "type": JSONValue.string("event")
+                    ]
+                )
             )),
             lastActivityAt: Nullable<String>.value("last_activity_at"),
             metadata: Nullable<[String: JSONValue]>.value([
@@ -919,24 +771,9 @@ import WhopSDK
                   "joined_at": "2026-01-01T12:00:00.000Z",
                   "last_accessed_at": "2026-01-01T12:00:00.000Z",
                   "last_activity": {
-                    "author": {
-                      "badges": [
-                        {
-                          "type": "whop_team"
-                        }
-                      ],
-                      "id": "user_xxxxxxxxxxxxxx",
-                      "name": "Dana Whitfield",
-                      "profile_picture": {
-                        "url": "https://ui-avatars.com/api/"
-                      },
-                      "username": "danawhitfield"
-                    },
-                    "channel_id": "channel_id",
-                    "created_at": "created_at",
+                    "event_name": "payment.completed",
                     "id": "id",
-                    "plain_content": "plain_content",
-                    "type": "message"
+                    "type": "event"
                   },
                   "last_activity_at": "2026-01-01T12:00:00.000Z",
                   "metadata": {
@@ -996,25 +833,14 @@ import WhopSDK
             id: "mber_xxxxxxxxxxxxxx",
             joinedAt: "2026-01-01T12:00:00.000Z",
             lastAccessedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-            lastActivity: Nullable<MemberLastActivityMessage>.value(MemberLastActivityMessage(
-                author: Nullable<UserSummary>.value(UserSummary(
-                    badges: [
-                        UserBadge(
-                            type: UserBadgeType.whopTeam
-                        )
-                    ],
-                    id: "user_xxxxxxxxxxxxxx",
-                    name: Nullable<String>.value("Dana Whitfield"),
-                    profilePicture: UserProfilePicture(
-                        url: "https://ui-avatars.com/api/"
-                    ),
-                    username: "danawhitfield"
-                )),
-                channelId: "channel_id",
-                createdAt: "created_at",
-                id: "id",
-                plainContent: Nullable<String>.value("plain_content"),
-                type: MemberLastActivityMessageType.message
+            lastActivity: Nullable<MemberLastActivity>.value(MemberLastActivity.event(
+                .init(
+                    eventName: MemberLastActivityEventEventName.paymentCompleted,
+                    id: "id",
+                    additionalProperties: [
+                        "type": JSONValue.string("event")
+                    ]
+                )
             )),
             lastActivityAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             metadata: Nullable<[String: JSONValue]>.value([
@@ -1079,27 +905,9 @@ import WhopSDK
                   "joined_at": "joined_at",
                   "last_accessed_at": "last_accessed_at",
                   "last_activity": {
-                    "author": {
-                      "badges": [
-                        {
-                          "type": "whop_team"
-                        },
-                        {
-                          "type": "whop_team"
-                        }
-                      ],
-                      "id": "id",
-                      "name": "name",
-                      "profile_picture": {
-                        "url": "url"
-                      },
-                      "username": "username"
-                    },
-                    "channel_id": "channel_id",
-                    "created_at": "created_at",
-                    "id": "id",
-                    "plain_content": "plain_content",
-                    "type": "message"
+                    "type": "event",
+                    "event_name": "payment.completed",
+                    "id": "id"
                   },
                   "last_activity_at": "last_activity_at",
                   "metadata": {
@@ -1164,28 +972,14 @@ import WhopSDK
             id: "id",
             joinedAt: "joined_at",
             lastAccessedAt: Nullable<String>.value("last_accessed_at"),
-            lastActivity: Nullable<MemberLastActivityMessage>.value(MemberLastActivityMessage(
-                author: Nullable<UserSummary>.value(UserSummary(
-                    badges: [
-                        UserBadge(
-                            type: UserBadgeType.whopTeam
-                        ),
-                        UserBadge(
-                            type: UserBadgeType.whopTeam
-                        )
-                    ],
+            lastActivity: Nullable<MemberLastActivity>.value(MemberLastActivity.event(
+                .init(
+                    eventName: MemberLastActivityEventEventName.paymentCompleted,
                     id: "id",
-                    name: Nullable<String>.value("name"),
-                    profilePicture: UserProfilePicture(
-                        url: "url"
-                    ),
-                    username: "username"
-                )),
-                channelId: "channel_id",
-                createdAt: "created_at",
-                id: "id",
-                plainContent: Nullable<String>.value("plain_content"),
-                type: MemberLastActivityMessageType.message
+                    additionalProperties: [
+                        "type": JSONValue.string("event")
+                    ]
+                )
             )),
             lastActivityAt: Nullable<String>.value("last_activity_at"),
             metadata: Nullable<[String: JSONValue]>.value([
@@ -1257,24 +1051,9 @@ import WhopSDK
                   "joined_at": "2026-01-01T12:00:00.000Z",
                   "last_accessed_at": "2026-01-01T12:00:00.000Z",
                   "last_activity": {
-                    "author": {
-                      "badges": [
-                        {
-                          "type": "whop_team"
-                        }
-                      ],
-                      "id": "user_xxxxxxxxxxxxxx",
-                      "name": "Dana Whitfield",
-                      "profile_picture": {
-                        "url": "https://ui-avatars.com/api/"
-                      },
-                      "username": "danawhitfield"
-                    },
-                    "channel_id": "channel_id",
-                    "created_at": "created_at",
+                    "event_name": "payment.completed",
                     "id": "id",
-                    "plain_content": "plain_content",
-                    "type": "message"
+                    "type": "event"
                   },
                   "last_activity_at": "2026-01-01T12:00:00.000Z",
                   "metadata": {
@@ -1334,25 +1113,14 @@ import WhopSDK
             id: "mber_xxxxxxxxxxxxxx",
             joinedAt: "2026-01-01T12:00:00.000Z",
             lastAccessedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
-            lastActivity: Nullable<MemberLastActivityMessage>.value(MemberLastActivityMessage(
-                author: Nullable<UserSummary>.value(UserSummary(
-                    badges: [
-                        UserBadge(
-                            type: UserBadgeType.whopTeam
-                        )
-                    ],
-                    id: "user_xxxxxxxxxxxxxx",
-                    name: Nullable<String>.value("Dana Whitfield"),
-                    profilePicture: UserProfilePicture(
-                        url: "https://ui-avatars.com/api/"
-                    ),
-                    username: "danawhitfield"
-                )),
-                channelId: "channel_id",
-                createdAt: "created_at",
-                id: "id",
-                plainContent: Nullable<String>.value("plain_content"),
-                type: MemberLastActivityMessageType.message
+            lastActivity: Nullable<MemberLastActivity>.value(MemberLastActivity.event(
+                .init(
+                    eventName: MemberLastActivityEventEventName.paymentCompleted,
+                    id: "id",
+                    additionalProperties: [
+                        "type": JSONValue.string("event")
+                    ]
+                )
             )),
             lastActivityAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             metadata: Nullable<[String: JSONValue]>.value([
@@ -1418,27 +1186,9 @@ import WhopSDK
                   "joined_at": "joined_at",
                   "last_accessed_at": "last_accessed_at",
                   "last_activity": {
-                    "author": {
-                      "badges": [
-                        {
-                          "type": "whop_team"
-                        },
-                        {
-                          "type": "whop_team"
-                        }
-                      ],
-                      "id": "id",
-                      "name": "name",
-                      "profile_picture": {
-                        "url": "url"
-                      },
-                      "username": "username"
-                    },
-                    "channel_id": "channel_id",
-                    "created_at": "created_at",
-                    "id": "id",
-                    "plain_content": "plain_content",
-                    "type": "message"
+                    "type": "event",
+                    "event_name": "payment.completed",
+                    "id": "id"
                   },
                   "last_activity_at": "last_activity_at",
                   "metadata": {
@@ -1503,28 +1253,14 @@ import WhopSDK
             id: "id",
             joinedAt: "joined_at",
             lastAccessedAt: Nullable<String>.value("last_accessed_at"),
-            lastActivity: Nullable<MemberLastActivityMessage>.value(MemberLastActivityMessage(
-                author: Nullable<UserSummary>.value(UserSummary(
-                    badges: [
-                        UserBadge(
-                            type: UserBadgeType.whopTeam
-                        ),
-                        UserBadge(
-                            type: UserBadgeType.whopTeam
-                        )
-                    ],
+            lastActivity: Nullable<MemberLastActivity>.value(MemberLastActivity.event(
+                .init(
+                    eventName: MemberLastActivityEventEventName.paymentCompleted,
                     id: "id",
-                    name: Nullable<String>.value("name"),
-                    profilePicture: UserProfilePicture(
-                        url: "url"
-                    ),
-                    username: "username"
-                )),
-                channelId: "channel_id",
-                createdAt: "created_at",
-                id: "id",
-                plainContent: Nullable<String>.value("plain_content"),
-                type: MemberLastActivityMessageType.message
+                    additionalProperties: [
+                        "type": JSONValue.string("event")
+                    ]
+                )
             )),
             lastActivityAt: Nullable<String>.value("last_activity_at"),
             metadata: Nullable<[String: JSONValue]>.value([

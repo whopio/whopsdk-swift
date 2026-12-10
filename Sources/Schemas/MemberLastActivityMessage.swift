@@ -11,8 +11,6 @@ public struct MemberLastActivityMessage: Codable, Hashable, Sendable {
     public let id: String
     /// The message text without formatting. `null` when the message has no text, such as an attachment on its own.
     public let plainContent: Nullable<String>
-    /// Always `message`.
-    public let type: MemberLastActivityMessageType
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -22,7 +20,6 @@ public struct MemberLastActivityMessage: Codable, Hashable, Sendable {
         createdAt: String,
         id: String,
         plainContent: Nullable<String>,
-        type: MemberLastActivityMessageType,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.author = author
@@ -30,7 +27,6 @@ public struct MemberLastActivityMessage: Codable, Hashable, Sendable {
         self.createdAt = createdAt
         self.id = id
         self.plainContent = plainContent
-        self.type = type
         self.additionalProperties = additionalProperties
     }
 
@@ -41,7 +37,6 @@ public struct MemberLastActivityMessage: Codable, Hashable, Sendable {
         self.createdAt = try container.decode(String.self, forKey: .createdAt)
         self.id = try container.decode(String.self, forKey: .id)
         self.plainContent = try container.decode(Nullable<String>.self, forKey: .plainContent)
-        self.type = try container.decode(MemberLastActivityMessageType.self, forKey: .type)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -53,7 +48,6 @@ public struct MemberLastActivityMessage: Codable, Hashable, Sendable {
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.id, forKey: .id)
         try container.encode(self.plainContent, forKey: .plainContent)
-        try container.encode(self.type, forKey: .type)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -63,6 +57,5 @@ public struct MemberLastActivityMessage: Codable, Hashable, Sendable {
         case createdAt = "created_at"
         case id
         case plainContent = "plain_content"
-        case type
     }
 }

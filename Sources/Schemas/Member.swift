@@ -21,8 +21,8 @@ public struct Member: Codable, Hashable, Sendable {
     public let joinedAt: String
     /// When the member last opened the account's content, as an ISO 8601 timestamp. `null` if they never have.
     public let lastAccessedAt: Nullable<String>
-    /// What happened at `last_activity_at`: a message in the member's support chat. `type` says which kind of activity it is. `null` without `support_chat:read` on the account, or when `last_activity_at` is `null`.
-    public let lastActivity: Nullable<MemberLastActivityMessage>
+    /// What happened at `last_activity_at`: a message in the member's support chat, or an event such as a successful payment. `type` says which kind of activity it is. `null` without `support_chat:read` on the account, or when `last_activity_at` is `null`.
+    public let lastActivity: Nullable<MemberLastActivity>
     /// When the member and the account last interacted, as an ISO 8601 timestamp. For example, a message in the member's support chat.
     public let lastActivityAt: Nullable<String>
     /// Your own key-value data stored on this member. `null` when none is set.
@@ -59,7 +59,7 @@ public struct Member: Codable, Hashable, Sendable {
         id: String,
         joinedAt: String,
         lastAccessedAt: Nullable<String>,
-        lastActivity: Nullable<MemberLastActivityMessage>,
+        lastActivity: Nullable<MemberLastActivity>,
         lastActivityAt: Nullable<String>,
         metadata: Nullable<[String: JSONValue]>,
         mostRecentAction: Nullable<MemberMostRecentAction>,
@@ -110,7 +110,7 @@ public struct Member: Codable, Hashable, Sendable {
         self.id = try container.decode(String.self, forKey: .id)
         self.joinedAt = try container.decode(String.self, forKey: .joinedAt)
         self.lastAccessedAt = try container.decode(Nullable<String>.self, forKey: .lastAccessedAt)
-        self.lastActivity = try container.decode(Nullable<MemberLastActivityMessage>.self, forKey: .lastActivity)
+        self.lastActivity = try container.decode(Nullable<MemberLastActivity>.self, forKey: .lastActivity)
         self.lastActivityAt = try container.decode(Nullable<String>.self, forKey: .lastActivityAt)
         self.metadata = try container.decode(Nullable<[String: JSONValue]>.self, forKey: .metadata)
         self.mostRecentAction = try container.decode(Nullable<MemberMostRecentAction>.self, forKey: .mostRecentAction)

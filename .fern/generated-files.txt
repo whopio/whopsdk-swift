@@ -2343,8 +2343,10 @@ Sources/Schemas/MediaAssetStatus.swift
 Sources/Schemas/MediaAssetsAdVideo.swift
 Sources/Schemas/Member.swift
 Sources/Schemas/MemberAccessLevel.swift
+Sources/Schemas/MemberLastActivity.swift
+Sources/Schemas/MemberLastActivityEvent.swift
+Sources/Schemas/MemberLastActivityEventEventName.swift
 Sources/Schemas/MemberLastActivityMessage.swift
-Sources/Schemas/MemberLastActivityMessageType.swift
 Sources/Schemas/MemberLegacy.swift
 Sources/Schemas/MemberLegacyCompany.swift
 Sources/Schemas/MemberLegacyUser.swift
