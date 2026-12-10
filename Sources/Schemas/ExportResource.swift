@@ -40,4 +40,5 @@ public enum ExportResource: String, Codable, Hashable, CaseIterable, Sendable {
     case childCompanies = "child_companies"
     case ledgerLines = "ledger_lines"
     case withdrawalLines = "withdrawal_lines"
+    case wrapped
 }

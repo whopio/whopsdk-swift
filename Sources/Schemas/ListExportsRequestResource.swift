@@ -39,4 +39,5 @@ public enum ListExportsRequestResource: String, Codable, Hashable, CaseIterable,
     case childCompanies = "child_companies"
     case ledgerLines = "ledger_lines"
     case withdrawalLines = "withdrawal_lines"
+    case wrapped
 }
