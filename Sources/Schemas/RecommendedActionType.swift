@@ -8,4 +8,6 @@ public enum RecommendedActionType: String, Codable, Hashable, CaseIterable, Send
     case fixBrokenWebsite = "fix_broken_website"
     case createWebsite = "create_website"
     case optimizeCheckout = "optimize_checkout"
+    case addPaymentMethod = "add_payment_method"
+    case makeCheckoutOnbrand = "make_checkout_onbrand"
 }
