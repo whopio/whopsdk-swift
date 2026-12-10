@@ -75,7 +75,7 @@ public final class EventsClient: Sendable {
         )
     }
 
-    /// Tracks a conversion or engagement event for an account, such as a lead or a sign-up, so it can be attributed to the ads and links that drove it. Send server-side events with an API key that has `event:create`; the browser pixel calls this without authentication.
+    /// Records what an actor did, such as a page view, a lead or a purchase. Whop attributes it to the ads and links that drove it. Send one event, or up to 100 events in `events`. Whop accepts all of them or none. A server sends events with an API key. A browser sends them with no credential, as the Whop Pixel does. Whop sets the event time, the IP address and the location.
     ///
     /// ```swift
     /// import Foundation
@@ -87,9 +87,11 @@ public final class EventsClient: Sendable {
     ///         token: "<token>"
     ///     )
     ///
-    ///     _ = try await client.events.create(request: .init(
-    ///         accountId: "biz_xxxxxxxxxxxxxx",
-    ///         eventName: "coating_deposit_paid"
+    ///     _ = try await client.events.create(request: CreateEventsRequestBody.eventInput(
+    ///         EventInput(
+    ///             accountId: "biz_xxxxxxxxxxxxxx",
+    ///             type: .view
+    ///         )
     ///     ))
     /// }
     ///
@@ -97,7 +99,7 @@ public final class EventsClient: Sendable {
     /// ```
     ///
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func create(request: Requests.CreateEventsRequest, requestOptions: RequestOptions? = nil) async throws -> CreateEventsResponse {
+    public func create(request: CreateEventsRequestBody, requestOptions: RequestOptions? = nil) async throws -> CreateEventsResponse {
         return try await httpClient.performRequest(
             method: .post,
             path: "/events",

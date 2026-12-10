@@ -19103,7 +19103,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.events.<a href="/Sources/Resources/Events/EventsClient.swift">create</a>(request: Requests.CreateEventsRequest, requestOptions: RequestOptions?) -> CreateEventsResponse</code></summary>
+<details><summary><code>client.events.<a href="/Sources/Resources/Events/EventsClient.swift">create</a>(request: CreateEventsRequestBody, requestOptions: RequestOptions?) -> CreateEventsResponse</code></summary>
 <dl>
 <dd>
 
@@ -19115,7 +19115,7 @@ try await main()
 <dl>
 <dd>
 
-Tracks a conversion or engagement event for an account, such as a lead or a sign-up, so it can be attributed to the ads and links that drove it. Send server-side events with an API key that has `event:create`; the browser pixel calls this without authentication.
+Records what an actor did, such as a page view, a lead or a purchase. Whop attributes it to the ads and links that drove it. Send one event, or up to 100 events in `events`. Whop accepts all of them or none. A server sends events with an API key. A browser sends them with no credential, as the Whop Pixel does. Whop sets the event time, the IP address and the location.
 </dd>
 </dl>
 </dd>
@@ -19139,9 +19139,11 @@ private func main() async throws {
         token: "<token>"
     )
 
-    _ = try await client.events.create(request: .init(
-        accountId: "biz_xxxxxxxxxxxxxx",
-        eventName: "coating_deposit_paid"
+    _ = try await client.events.create(request: CreateEventsRequestBody.eventInput(
+        EventInput(
+            accountId: "biz_xxxxxxxxxxxxxx",
+            type: .view
+        )
     ))
 }
 
@@ -19160,7 +19162,7 @@ try await main()
 <dl>
 <dd>
 
-**request:** `Requests.CreateEventsRequest` 
+**request:** `CreateEventsRequestBody` 
     
 </dd>
 </dl>

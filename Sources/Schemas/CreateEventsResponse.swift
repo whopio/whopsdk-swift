@@ -1,32 +1,30 @@
 import Foundation
 
-public struct CreateEventsResponse: Codable, Hashable, Sendable {
-    public let id: String
-    /// Additional properties that are not explicitly defined in the schema
-    public let additionalProperties: [String: JSONValue]
-
-    public init(
-        id: String,
-        additionalProperties: [String: JSONValue] = .init()
-    ) {
-        self.id = id
-        self.additionalProperties = additionalProperties
-    }
+public enum CreateEventsResponse: Codable, Hashable, Sendable {
+    case createEventsResponseId(CreateEventsResponseId)
+    case createEventsResponseEvents(CreateEventsResponseEvents)
 
     public init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.decode(String.self, forKey: .id)
-        self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
+        let container = try decoder.singleValueContainer()
+        if let value = try? container.decode(CreateEventsResponseId.self) {
+            self = .createEventsResponseId(value)
+        } else if let value = try? container.decode(CreateEventsResponseEvents.self) {
+            self = .createEventsResponseEvents(value)
+        } else {
+            throw DecodingError.dataCorruptedError(
+                in: container,
+                debugDescription: "Unexpected value."
+            )
+        }
     }
 
     public func encode(to encoder: Encoder) throws -> Void {
-        var container = encoder.container(keyedBy: CodingKeys.self)
-        try encoder.encodeAdditionalProperties(self.additionalProperties)
-        try container.encode(self.id, forKey: .id)
-    }
-
-    /// Keys for encoding/decoding struct properties.
-    enum CodingKeys: String, CodingKey, CaseIterable {
-        case id
+        var container = encoder.singleValueContainer()
+        switch self {
+        case .createEventsResponseId(let value):
+            try container.encode(value)
+        case .createEventsResponseEvents(let value):
+            try container.encode(value)
+        }
     }
 }

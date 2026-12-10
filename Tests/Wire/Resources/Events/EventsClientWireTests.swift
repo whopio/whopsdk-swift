@@ -1013,7 +1013,7 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
-                  "id": "evnt_xxxxxxxxxxxxxx"
+                  "id": "evnt_0193a1b2c3d47e5f8a9b0c1d2e3f4a5b"
                 }
                 """#.utf8
             )
@@ -1023,13 +1023,17 @@ import WhopSDK
             token: "<token>",
             urlSession: stub.urlSession
         )
-        let expectedResponse = CreateEventsResponse(
-            id: "evnt_xxxxxxxxxxxxxx"
+        let expectedResponse = CreateEventsResponse.createEventsResponseId(
+            CreateEventsResponseId(
+                id: "evnt_0193a1b2c3d47e5f8a9b0c1d2e3f4a5b"
+            )
         )
         let response = try await client.events.create(
-            request: .init(
-                accountId: "biz_xxxxxxxxxxxxxx",
-                eventName: "coating_deposit_paid"
+            request: CreateEventsRequestBody.eventInput(
+                EventInput(
+                    accountId: "biz_xxxxxxxxxxxxxx",
+                    type: .view
+                )
             ),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
@@ -1052,13 +1056,17 @@ import WhopSDK
             token: "<token>",
             urlSession: stub.urlSession
         )
-        let expectedResponse = CreateEventsResponse(
-            id: "id"
+        let expectedResponse = CreateEventsResponse.createEventsResponseId(
+            CreateEventsResponseId(
+                id: "id"
+            )
         )
         let response = try await client.events.create(
-            request: .init(
-                accountId: "account_id",
-                eventName: "event_name"
+            request: CreateEventsRequestBody.eventInput(
+                EventInput(
+                    accountId: "x",
+                    type: .view
+                )
             ),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
