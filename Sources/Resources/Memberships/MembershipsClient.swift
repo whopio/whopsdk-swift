@@ -179,7 +179,7 @@ public final class MembershipsClient: Sendable {
         )
     }
 
-    /// Applies a promo code to an `active` or `trialing` membership that does not already have one and has exactly one recurring item, for Stripe-billed memberships and memberships billed by Whop's billing engine. The discount lands on the next invoice and follows the code's duration (`once`, `repeating`, or `forever`).
+    /// Applies a promo code to an `active` or `trialing` membership that has no promo code and exactly one recurring item. It works for Stripe-billed memberships and memberships billed by Whop's billing engine. The discount lands on the next invoice and follows the code's duration (`once`, `repeating`, or `forever`). The membership's buyer can apply only the `code` in the membership's `cancel_discount`, when they accept it instead of canceling. A buyer's scoped token needs `membership:cancel`. Returns a `cancel_discount_unavailable` error when the membership has no cancellation discount to apply. Returns a `cancel_discount_changed` conflict when the membership's cancellation discount is no longer the one sent.
     ///
     /// ```swift
     /// import Foundation
@@ -193,7 +193,7 @@ public final class MembershipsClient: Sendable {
     ///
     ///     _ = try await client.memberships.applyPromoCode(
     ///         id: "id",
-    ///         request: .init(promoCode: "SAVE20")
+    ///         request: .init(promoCode: "STAY40")
     ///     )
     /// }
     ///

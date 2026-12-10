@@ -9,6 +9,8 @@ public struct Membership: Codable, Hashable, Sendable {
     public let billingPeriodDays: Nullable<Int>
     /// Whether the membership is set to cancel when the current billing period ends. Only meaningful for recurring variants.
     public let cancelAtPeriodEnd: Bool
+    /// Cancellation discount the buyer can accept instead of canceling. `null` unless the caller is the buyer, and always in webhooks. Also `null` when the membership can't take it now. For example, a cancellation is scheduled, a promo code is applied, or the buyer can't cancel an installment plan.
+    public let cancelDiscount: Nullable<MembershipCancelDiscount>
     /// The category the member picked for why they canceled. `null` when no category was picked.
     public let cancelOption: Nullable<MembershipCancelOption>
     /// When cancellation was requested, or when the membership was canceled if no request time is recorded, as an ISO 8601 timestamp. `null` when neither is recorded.
@@ -78,6 +80,7 @@ public struct Membership: Codable, Hashable, Sendable {
         affiliate: Nullable<MembershipAffiliate>,
         billingPeriodDays: Nullable<Int>,
         cancelAtPeriodEnd: Bool,
+        cancelDiscount: Nullable<MembershipCancelDiscount>,
         cancelOption: Nullable<MembershipCancelOption>,
         canceledAt: Nullable<String>,
         cancellationReason: Nullable<String>,
@@ -115,6 +118,7 @@ public struct Membership: Codable, Hashable, Sendable {
         self.affiliate = affiliate
         self.billingPeriodDays = billingPeriodDays
         self.cancelAtPeriodEnd = cancelAtPeriodEnd
+        self.cancelDiscount = cancelDiscount
         self.cancelOption = cancelOption
         self.canceledAt = canceledAt
         self.cancellationReason = cancellationReason
@@ -155,6 +159,7 @@ public struct Membership: Codable, Hashable, Sendable {
         self.affiliate = try container.decode(Nullable<MembershipAffiliate>.self, forKey: .affiliate)
         self.billingPeriodDays = try container.decode(Nullable<Int>.self, forKey: .billingPeriodDays)
         self.cancelAtPeriodEnd = try container.decode(Bool.self, forKey: .cancelAtPeriodEnd)
+        self.cancelDiscount = try container.decode(Nullable<MembershipCancelDiscount>.self, forKey: .cancelDiscount)
         self.cancelOption = try container.decode(Nullable<MembershipCancelOption>.self, forKey: .cancelOption)
         self.canceledAt = try container.decode(Nullable<String>.self, forKey: .canceledAt)
         self.cancellationReason = try container.decode(Nullable<String>.self, forKey: .cancellationReason)
@@ -196,6 +201,7 @@ public struct Membership: Codable, Hashable, Sendable {
         try container.encode(self.affiliate, forKey: .affiliate)
         try container.encode(self.billingPeriodDays, forKey: .billingPeriodDays)
         try container.encode(self.cancelAtPeriodEnd, forKey: .cancelAtPeriodEnd)
+        try container.encode(self.cancelDiscount, forKey: .cancelDiscount)
         try container.encode(self.cancelOption, forKey: .cancelOption)
         try container.encode(self.canceledAt, forKey: .canceledAt)
         try container.encode(self.cancellationReason, forKey: .cancellationReason)
@@ -235,6 +241,7 @@ public struct Membership: Codable, Hashable, Sendable {
         case affiliate
         case billingPeriodDays = "billing_period_days"
         case cancelAtPeriodEnd = "cancel_at_period_end"
+        case cancelDiscount = "cancel_discount"
         case cancelOption = "cancel_option"
         case canceledAt = "canceled_at"
         case cancellationReason = "cancellation_reason"

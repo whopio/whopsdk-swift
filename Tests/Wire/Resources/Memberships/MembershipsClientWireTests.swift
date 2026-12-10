@@ -35,6 +35,24 @@ import WhopSDK
                       },
                       "billing_period_days": 30,
                       "cancel_at_period_end": false,
+                      "cancel_discount": {
+                        "code": "code",
+                        "discounted_payments": null,
+                        "discounted_renewal_price": {
+                          "amount": "-1234.56",
+                          "currency": "usd",
+                          "decimals": 2,
+                          "display_decimals": 2
+                        },
+                        "percentage": null,
+                        "promo_code_id": "promo_code_id",
+                        "renewal_price": {
+                          "amount": "-1234.56",
+                          "currency": "usd",
+                          "decimals": 2,
+                          "display_decimals": 2
+                        }
+                      },
                       "cancel_option": "too_expensive",
                       "canceled_at": "2026-01-01T12:00:00.000Z",
                       "cancellation_reason": "Too expensive",
@@ -140,6 +158,24 @@ import WhopSDK
                     )),
                     billingPeriodDays: Nullable<Int>.value(30),
                     cancelAtPeriodEnd: false,
+                    cancelDiscount: Nullable<MembershipCancelDiscount>.value(MembershipCancelDiscount(
+                        code: "code",
+                        discountedPayments: .null,
+                        discountedRenewalPrice: Money(
+                            amount: "-1234.56",
+                            currency: "usd",
+                            decimals: 2,
+                            displayDecimals: 2
+                        ),
+                        percentage: .null,
+                        promoCodeId: "promo_code_id",
+                        renewalPrice: Money(
+                            amount: "-1234.56",
+                            currency: "usd",
+                            decimals: 2,
+                            displayDecimals: 2
+                        )
+                    )),
                     cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
                     canceledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                     cancellationReason: Nullable<String>.value("Too expensive"),
@@ -258,6 +294,24 @@ import WhopSDK
                       },
                       "billing_period_days": 1,
                       "cancel_at_period_end": true,
+                      "cancel_discount": {
+                        "code": "code",
+                        "discounted_payments": 1,
+                        "discounted_renewal_price": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        },
+                        "percentage": 1,
+                        "promo_code_id": "promo_code_id",
+                        "renewal_price": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        }
+                      },
                       "cancel_option": "too_expensive",
                       "canceled_at": "canceled_at",
                       "cancellation_reason": "cancellation_reason",
@@ -350,6 +404,24 @@ import WhopSDK
                       },
                       "billing_period_days": 1,
                       "cancel_at_period_end": true,
+                      "cancel_discount": {
+                        "code": "code",
+                        "discounted_payments": 1,
+                        "discounted_renewal_price": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        },
+                        "percentage": 1,
+                        "promo_code_id": "promo_code_id",
+                        "renewal_price": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        }
+                      },
                       "cancel_option": "too_expensive",
                       "canceled_at": "canceled_at",
                       "cancellation_reason": "cancellation_reason",
@@ -462,6 +534,24 @@ import WhopSDK
                     )),
                     billingPeriodDays: Nullable<Int>.value(1),
                     cancelAtPeriodEnd: true,
+                    cancelDiscount: Nullable<MembershipCancelDiscount>.value(MembershipCancelDiscount(
+                        code: "code",
+                        discountedPayments: Nullable<Int>.value(1),
+                        discountedRenewalPrice: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        ),
+                        percentage: Nullable<Int>.value(1),
+                        promoCodeId: "promo_code_id",
+                        renewalPrice: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        )
+                    )),
                     cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
                     canceledAt: Nullable<String>.value("canceled_at"),
                     cancellationReason: Nullable<String>.value("cancellation_reason"),
@@ -556,6 +646,24 @@ import WhopSDK
                     )),
                     billingPeriodDays: Nullable<Int>.value(1),
                     cancelAtPeriodEnd: true,
+                    cancelDiscount: Nullable<MembershipCancelDiscount>.value(MembershipCancelDiscount(
+                        code: "code",
+                        discountedPayments: Nullable<Int>.value(1),
+                        discountedRenewalPrice: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        ),
+                        percentage: Nullable<Int>.value(1),
+                        promoCodeId: "promo_code_id",
+                        renewalPrice: Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        )
+                    )),
                     cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
                     canceledAt: Nullable<String>.value("canceled_at"),
                     cancellationReason: Nullable<String>.value("cancellation_reason"),
@@ -721,6 +829,24 @@ import WhopSDK
                   },
                   "billing_period_days": 30,
                   "cancel_at_period_end": false,
+                  "cancel_discount": {
+                    "code": "code",
+                    "discounted_payments": 1,
+                    "discounted_renewal_price": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "percentage": 1,
+                    "promo_code_id": "promo_code_id",
+                    "renewal_price": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    }
+                  },
                   "cancel_option": "too_expensive",
                   "canceled_at": "2026-01-01T12:00:00.000Z",
                   "cancellation_reason": "Too expensive",
@@ -814,6 +940,24 @@ import WhopSDK
             )),
             billingPeriodDays: Nullable<Int>.value(30),
             cancelAtPeriodEnd: false,
+            cancelDiscount: Nullable<MembershipCancelDiscount>.value(MembershipCancelDiscount(
+                code: "code",
+                discountedPayments: Nullable<Int>.value(1),
+                discountedRenewalPrice: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                percentage: Nullable<Int>.value(1),
+                promoCodeId: "promo_code_id",
+                renewalPrice: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )
+            )),
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             cancellationReason: Nullable<String>.value("Too expensive"),
@@ -911,6 +1055,24 @@ import WhopSDK
                   },
                   "billing_period_days": 1,
                   "cancel_at_period_end": true,
+                  "cancel_discount": {
+                    "code": "code",
+                    "discounted_payments": 1,
+                    "discounted_renewal_price": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "percentage": 1,
+                    "promo_code_id": "promo_code_id",
+                    "renewal_price": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    }
+                  },
                   "cancel_option": "too_expensive",
                   "canceled_at": "canceled_at",
                   "cancellation_reason": "cancellation_reason",
@@ -1011,6 +1173,24 @@ import WhopSDK
             )),
             billingPeriodDays: Nullable<Int>.value(1),
             cancelAtPeriodEnd: true,
+            cancelDiscount: Nullable<MembershipCancelDiscount>.value(MembershipCancelDiscount(
+                code: "code",
+                discountedPayments: Nullable<Int>.value(1),
+                discountedRenewalPrice: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                percentage: Nullable<Int>.value(1),
+                promoCodeId: "promo_code_id",
+                renewalPrice: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )
+            )),
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("canceled_at"),
             cancellationReason: Nullable<String>.value("cancellation_reason"),
@@ -1117,6 +1297,24 @@ import WhopSDK
                   },
                   "billing_period_days": 30,
                   "cancel_at_period_end": false,
+                  "cancel_discount": {
+                    "code": "code",
+                    "discounted_payments": 1,
+                    "discounted_renewal_price": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "percentage": 1,
+                    "promo_code_id": "promo_code_id",
+                    "renewal_price": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    }
+                  },
                   "cancel_option": "too_expensive",
                   "canceled_at": "2026-01-01T12:00:00.000Z",
                   "cancellation_reason": "Too expensive",
@@ -1210,6 +1408,24 @@ import WhopSDK
             )),
             billingPeriodDays: Nullable<Int>.value(30),
             cancelAtPeriodEnd: false,
+            cancelDiscount: Nullable<MembershipCancelDiscount>.value(MembershipCancelDiscount(
+                code: "code",
+                discountedPayments: Nullable<Int>.value(1),
+                discountedRenewalPrice: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                percentage: Nullable<Int>.value(1),
+                promoCodeId: "promo_code_id",
+                renewalPrice: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )
+            )),
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             cancellationReason: Nullable<String>.value("Too expensive"),
@@ -1308,6 +1524,24 @@ import WhopSDK
                   },
                   "billing_period_days": 30,
                   "cancel_at_period_end": false,
+                  "cancel_discount": {
+                    "code": "code",
+                    "discounted_payments": 1,
+                    "discounted_renewal_price": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "percentage": 1,
+                    "promo_code_id": "promo_code_id",
+                    "renewal_price": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    }
+                  },
                   "cancel_option": "too_expensive",
                   "canceled_at": "2026-01-01T12:00:00.000Z",
                   "cancellation_reason": "Too expensive",
@@ -1401,6 +1635,24 @@ import WhopSDK
             )),
             billingPeriodDays: Nullable<Int>.value(30),
             cancelAtPeriodEnd: false,
+            cancelDiscount: Nullable<MembershipCancelDiscount>.value(MembershipCancelDiscount(
+                code: "code",
+                discountedPayments: Nullable<Int>.value(1),
+                discountedRenewalPrice: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                percentage: Nullable<Int>.value(1),
+                promoCodeId: "promo_code_id",
+                renewalPrice: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )
+            )),
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             cancellationReason: Nullable<String>.value("Too expensive"),
@@ -1499,6 +1751,24 @@ import WhopSDK
                   },
                   "billing_period_days": 30,
                   "cancel_at_period_end": false,
+                  "cancel_discount": {
+                    "code": "code",
+                    "discounted_payments": 1,
+                    "discounted_renewal_price": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "percentage": 1,
+                    "promo_code_id": "promo_code_id",
+                    "renewal_price": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    }
+                  },
                   "cancel_option": "too_expensive",
                   "canceled_at": "2026-01-01T12:00:00.000Z",
                   "cancellation_reason": "Too expensive",
@@ -1592,6 +1862,24 @@ import WhopSDK
             )),
             billingPeriodDays: Nullable<Int>.value(30),
             cancelAtPeriodEnd: false,
+            cancelDiscount: Nullable<MembershipCancelDiscount>.value(MembershipCancelDiscount(
+                code: "code",
+                discountedPayments: Nullable<Int>.value(1),
+                discountedRenewalPrice: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                percentage: Nullable<Int>.value(1),
+                promoCodeId: "promo_code_id",
+                renewalPrice: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )
+            )),
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             cancellationReason: Nullable<String>.value("Too expensive"),
@@ -1690,6 +1978,24 @@ import WhopSDK
                   },
                   "billing_period_days": 1,
                   "cancel_at_period_end": true,
+                  "cancel_discount": {
+                    "code": "code",
+                    "discounted_payments": 1,
+                    "discounted_renewal_price": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "percentage": 1,
+                    "promo_code_id": "promo_code_id",
+                    "renewal_price": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    }
+                  },
                   "cancel_option": "too_expensive",
                   "canceled_at": "canceled_at",
                   "cancellation_reason": "cancellation_reason",
@@ -1790,6 +2096,24 @@ import WhopSDK
             )),
             billingPeriodDays: Nullable<Int>.value(1),
             cancelAtPeriodEnd: true,
+            cancelDiscount: Nullable<MembershipCancelDiscount>.value(MembershipCancelDiscount(
+                code: "code",
+                discountedPayments: Nullable<Int>.value(1),
+                discountedRenewalPrice: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                percentage: Nullable<Int>.value(1),
+                promoCodeId: "promo_code_id",
+                renewalPrice: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )
+            )),
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("canceled_at"),
             cancellationReason: Nullable<String>.value("cancellation_reason"),
@@ -1897,6 +2221,24 @@ import WhopSDK
                   },
                   "billing_period_days": 30,
                   "cancel_at_period_end": false,
+                  "cancel_discount": {
+                    "code": "code",
+                    "discounted_payments": 1,
+                    "discounted_renewal_price": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "percentage": 1,
+                    "promo_code_id": "promo_code_id",
+                    "renewal_price": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    }
+                  },
                   "cancel_option": "too_expensive",
                   "canceled_at": "2026-01-01T12:00:00.000Z",
                   "cancellation_reason": "Too expensive",
@@ -1990,6 +2332,24 @@ import WhopSDK
             )),
             billingPeriodDays: Nullable<Int>.value(30),
             cancelAtPeriodEnd: false,
+            cancelDiscount: Nullable<MembershipCancelDiscount>.value(MembershipCancelDiscount(
+                code: "code",
+                discountedPayments: Nullable<Int>.value(1),
+                discountedRenewalPrice: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                percentage: Nullable<Int>.value(1),
+                promoCodeId: "promo_code_id",
+                renewalPrice: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )
+            )),
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             cancellationReason: Nullable<String>.value("Too expensive"),
@@ -2052,7 +2412,7 @@ import WhopSDK
         )
         let response = try await client.memberships.applyPromoCode(
             id: "id",
-            request: .init(promoCode: "SAVE20"),
+            request: .init(promoCode: "STAY40"),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -2088,6 +2448,24 @@ import WhopSDK
                   },
                   "billing_period_days": 1,
                   "cancel_at_period_end": true,
+                  "cancel_discount": {
+                    "code": "code",
+                    "discounted_payments": 1,
+                    "discounted_renewal_price": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "percentage": 1,
+                    "promo_code_id": "promo_code_id",
+                    "renewal_price": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    }
+                  },
                   "cancel_option": "too_expensive",
                   "canceled_at": "canceled_at",
                   "cancellation_reason": "cancellation_reason",
@@ -2188,6 +2566,24 @@ import WhopSDK
             )),
             billingPeriodDays: Nullable<Int>.value(1),
             cancelAtPeriodEnd: true,
+            cancelDiscount: Nullable<MembershipCancelDiscount>.value(MembershipCancelDiscount(
+                code: "code",
+                discountedPayments: Nullable<Int>.value(1),
+                discountedRenewalPrice: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                percentage: Nullable<Int>.value(1),
+                promoCodeId: "promo_code_id",
+                renewalPrice: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )
+            )),
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("canceled_at"),
             cancellationReason: Nullable<String>.value("cancellation_reason"),
@@ -2295,6 +2691,24 @@ import WhopSDK
                   },
                   "billing_period_days": 30,
                   "cancel_at_period_end": false,
+                  "cancel_discount": {
+                    "code": "code",
+                    "discounted_payments": 1,
+                    "discounted_renewal_price": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "percentage": 1,
+                    "promo_code_id": "promo_code_id",
+                    "renewal_price": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    }
+                  },
                   "cancel_option": "too_expensive",
                   "canceled_at": "2026-01-01T12:00:00.000Z",
                   "cancellation_reason": "Too expensive",
@@ -2388,6 +2802,24 @@ import WhopSDK
             )),
             billingPeriodDays: Nullable<Int>.value(30),
             cancelAtPeriodEnd: false,
+            cancelDiscount: Nullable<MembershipCancelDiscount>.value(MembershipCancelDiscount(
+                code: "code",
+                discountedPayments: Nullable<Int>.value(1),
+                discountedRenewalPrice: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                percentage: Nullable<Int>.value(1),
+                promoCodeId: "promo_code_id",
+                renewalPrice: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )
+            )),
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             cancellationReason: Nullable<String>.value("Too expensive"),
@@ -2490,6 +2922,24 @@ import WhopSDK
                   },
                   "billing_period_days": 30,
                   "cancel_at_period_end": false,
+                  "cancel_discount": {
+                    "code": "code",
+                    "discounted_payments": 1,
+                    "discounted_renewal_price": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "percentage": 1,
+                    "promo_code_id": "promo_code_id",
+                    "renewal_price": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    }
+                  },
                   "cancel_option": "too_expensive",
                   "canceled_at": "2026-01-01T12:00:00.000Z",
                   "cancellation_reason": "Too expensive",
@@ -2583,6 +3033,24 @@ import WhopSDK
             )),
             billingPeriodDays: Nullable<Int>.value(30),
             cancelAtPeriodEnd: false,
+            cancelDiscount: Nullable<MembershipCancelDiscount>.value(MembershipCancelDiscount(
+                code: "code",
+                discountedPayments: Nullable<Int>.value(1),
+                discountedRenewalPrice: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                percentage: Nullable<Int>.value(1),
+                promoCodeId: "promo_code_id",
+                renewalPrice: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )
+            )),
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             cancellationReason: Nullable<String>.value("Too expensive"),
@@ -2685,6 +3153,24 @@ import WhopSDK
                   },
                   "billing_period_days": 1,
                   "cancel_at_period_end": true,
+                  "cancel_discount": {
+                    "code": "code",
+                    "discounted_payments": 1,
+                    "discounted_renewal_price": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "percentage": 1,
+                    "promo_code_id": "promo_code_id",
+                    "renewal_price": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    }
+                  },
                   "cancel_option": "too_expensive",
                   "canceled_at": "canceled_at",
                   "cancellation_reason": "cancellation_reason",
@@ -2785,6 +3271,24 @@ import WhopSDK
             )),
             billingPeriodDays: Nullable<Int>.value(1),
             cancelAtPeriodEnd: true,
+            cancelDiscount: Nullable<MembershipCancelDiscount>.value(MembershipCancelDiscount(
+                code: "code",
+                discountedPayments: Nullable<Int>.value(1),
+                discountedRenewalPrice: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                percentage: Nullable<Int>.value(1),
+                promoCodeId: "promo_code_id",
+                renewalPrice: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )
+            )),
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("canceled_at"),
             cancellationReason: Nullable<String>.value("cancellation_reason"),
@@ -2895,6 +3399,24 @@ import WhopSDK
                   },
                   "billing_period_days": 30,
                   "cancel_at_period_end": false,
+                  "cancel_discount": {
+                    "code": "code",
+                    "discounted_payments": 1,
+                    "discounted_renewal_price": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "percentage": 1,
+                    "promo_code_id": "promo_code_id",
+                    "renewal_price": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    }
+                  },
                   "cancel_option": "too_expensive",
                   "canceled_at": "2026-01-01T12:00:00.000Z",
                   "cancellation_reason": "Too expensive",
@@ -2988,6 +3510,24 @@ import WhopSDK
             )),
             billingPeriodDays: Nullable<Int>.value(30),
             cancelAtPeriodEnd: false,
+            cancelDiscount: Nullable<MembershipCancelDiscount>.value(MembershipCancelDiscount(
+                code: "code",
+                discountedPayments: Nullable<Int>.value(1),
+                discountedRenewalPrice: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                percentage: Nullable<Int>.value(1),
+                promoCodeId: "promo_code_id",
+                renewalPrice: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )
+            )),
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             cancellationReason: Nullable<String>.value("Too expensive"),
@@ -3086,6 +3626,24 @@ import WhopSDK
                   },
                   "billing_period_days": 1,
                   "cancel_at_period_end": true,
+                  "cancel_discount": {
+                    "code": "code",
+                    "discounted_payments": 1,
+                    "discounted_renewal_price": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "percentage": 1,
+                    "promo_code_id": "promo_code_id",
+                    "renewal_price": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    }
+                  },
                   "cancel_option": "too_expensive",
                   "canceled_at": "canceled_at",
                   "cancellation_reason": "cancellation_reason",
@@ -3186,6 +3744,24 @@ import WhopSDK
             )),
             billingPeriodDays: Nullable<Int>.value(1),
             cancelAtPeriodEnd: true,
+            cancelDiscount: Nullable<MembershipCancelDiscount>.value(MembershipCancelDiscount(
+                code: "code",
+                discountedPayments: Nullable<Int>.value(1),
+                discountedRenewalPrice: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                percentage: Nullable<Int>.value(1),
+                promoCodeId: "promo_code_id",
+                renewalPrice: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )
+            )),
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("canceled_at"),
             cancellationReason: Nullable<String>.value("cancellation_reason"),
@@ -3293,6 +3869,24 @@ import WhopSDK
                   },
                   "billing_period_days": 30,
                   "cancel_at_period_end": false,
+                  "cancel_discount": {
+                    "code": "code",
+                    "discounted_payments": 1,
+                    "discounted_renewal_price": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "percentage": 1,
+                    "promo_code_id": "promo_code_id",
+                    "renewal_price": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    }
+                  },
                   "cancel_option": "too_expensive",
                   "canceled_at": "2026-01-01T12:00:00.000Z",
                   "cancellation_reason": "Too expensive",
@@ -3386,6 +3980,24 @@ import WhopSDK
             )),
             billingPeriodDays: Nullable<Int>.value(30),
             cancelAtPeriodEnd: false,
+            cancelDiscount: Nullable<MembershipCancelDiscount>.value(MembershipCancelDiscount(
+                code: "code",
+                discountedPayments: Nullable<Int>.value(1),
+                discountedRenewalPrice: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                percentage: Nullable<Int>.value(1),
+                promoCodeId: "promo_code_id",
+                renewalPrice: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )
+            )),
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             cancellationReason: Nullable<String>.value("Too expensive"),
@@ -3484,6 +4096,24 @@ import WhopSDK
                   },
                   "billing_period_days": 1,
                   "cancel_at_period_end": true,
+                  "cancel_discount": {
+                    "code": "code",
+                    "discounted_payments": 1,
+                    "discounted_renewal_price": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "percentage": 1,
+                    "promo_code_id": "promo_code_id",
+                    "renewal_price": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    }
+                  },
                   "cancel_option": "too_expensive",
                   "canceled_at": "canceled_at",
                   "cancellation_reason": "cancellation_reason",
@@ -3584,6 +4214,24 @@ import WhopSDK
             )),
             billingPeriodDays: Nullable<Int>.value(1),
             cancelAtPeriodEnd: true,
+            cancelDiscount: Nullable<MembershipCancelDiscount>.value(MembershipCancelDiscount(
+                code: "code",
+                discountedPayments: Nullable<Int>.value(1),
+                discountedRenewalPrice: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                percentage: Nullable<Int>.value(1),
+                promoCodeId: "promo_code_id",
+                renewalPrice: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )
+            )),
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("canceled_at"),
             cancellationReason: Nullable<String>.value("cancellation_reason"),
@@ -3691,6 +4339,24 @@ import WhopSDK
                   },
                   "billing_period_days": 30,
                   "cancel_at_period_end": false,
+                  "cancel_discount": {
+                    "code": "code",
+                    "discounted_payments": 1,
+                    "discounted_renewal_price": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "percentage": 1,
+                    "promo_code_id": "promo_code_id",
+                    "renewal_price": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    }
+                  },
                   "cancel_option": "too_expensive",
                   "canceled_at": "2026-01-01T12:00:00.000Z",
                   "cancellation_reason": "Too expensive",
@@ -3784,6 +4450,24 @@ import WhopSDK
             )),
             billingPeriodDays: Nullable<Int>.value(30),
             cancelAtPeriodEnd: false,
+            cancelDiscount: Nullable<MembershipCancelDiscount>.value(MembershipCancelDiscount(
+                code: "code",
+                discountedPayments: Nullable<Int>.value(1),
+                discountedRenewalPrice: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                percentage: Nullable<Int>.value(1),
+                promoCodeId: "promo_code_id",
+                renewalPrice: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )
+            )),
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             cancellationReason: Nullable<String>.value("Too expensive"),
@@ -3882,6 +4566,24 @@ import WhopSDK
                   },
                   "billing_period_days": 1,
                   "cancel_at_period_end": true,
+                  "cancel_discount": {
+                    "code": "code",
+                    "discounted_payments": 1,
+                    "discounted_renewal_price": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "percentage": 1,
+                    "promo_code_id": "promo_code_id",
+                    "renewal_price": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    }
+                  },
                   "cancel_option": "too_expensive",
                   "canceled_at": "canceled_at",
                   "cancellation_reason": "cancellation_reason",
@@ -3982,6 +4684,24 @@ import WhopSDK
             )),
             billingPeriodDays: Nullable<Int>.value(1),
             cancelAtPeriodEnd: true,
+            cancelDiscount: Nullable<MembershipCancelDiscount>.value(MembershipCancelDiscount(
+                code: "code",
+                discountedPayments: Nullable<Int>.value(1),
+                discountedRenewalPrice: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                percentage: Nullable<Int>.value(1),
+                promoCodeId: "promo_code_id",
+                renewalPrice: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )
+            )),
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("canceled_at"),
             cancellationReason: Nullable<String>.value("cancellation_reason"),
@@ -4089,6 +4809,24 @@ import WhopSDK
                   },
                   "billing_period_days": 30,
                   "cancel_at_period_end": false,
+                  "cancel_discount": {
+                    "code": "code",
+                    "discounted_payments": 1,
+                    "discounted_renewal_price": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "percentage": 1,
+                    "promo_code_id": "promo_code_id",
+                    "renewal_price": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    }
+                  },
                   "cancel_option": "too_expensive",
                   "canceled_at": "2026-01-01T12:00:00.000Z",
                   "cancellation_reason": "Too expensive",
@@ -4182,6 +4920,24 @@ import WhopSDK
             )),
             billingPeriodDays: Nullable<Int>.value(30),
             cancelAtPeriodEnd: false,
+            cancelDiscount: Nullable<MembershipCancelDiscount>.value(MembershipCancelDiscount(
+                code: "code",
+                discountedPayments: Nullable<Int>.value(1),
+                discountedRenewalPrice: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                percentage: Nullable<Int>.value(1),
+                promoCodeId: "promo_code_id",
+                renewalPrice: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )
+            )),
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             cancellationReason: Nullable<String>.value("Too expensive"),
@@ -4280,6 +5036,24 @@ import WhopSDK
                   },
                   "billing_period_days": 1,
                   "cancel_at_period_end": true,
+                  "cancel_discount": {
+                    "code": "code",
+                    "discounted_payments": 1,
+                    "discounted_renewal_price": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "percentage": 1,
+                    "promo_code_id": "promo_code_id",
+                    "renewal_price": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    }
+                  },
                   "cancel_option": "too_expensive",
                   "canceled_at": "canceled_at",
                   "cancellation_reason": "cancellation_reason",
@@ -4380,6 +5154,24 @@ import WhopSDK
             )),
             billingPeriodDays: Nullable<Int>.value(1),
             cancelAtPeriodEnd: true,
+            cancelDiscount: Nullable<MembershipCancelDiscount>.value(MembershipCancelDiscount(
+                code: "code",
+                discountedPayments: Nullable<Int>.value(1),
+                discountedRenewalPrice: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                percentage: Nullable<Int>.value(1),
+                promoCodeId: "promo_code_id",
+                renewalPrice: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )
+            )),
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("canceled_at"),
             cancellationReason: Nullable<String>.value("cancellation_reason"),
@@ -4487,6 +5279,24 @@ import WhopSDK
                   },
                   "billing_period_days": 30,
                   "cancel_at_period_end": false,
+                  "cancel_discount": {
+                    "code": "code",
+                    "discounted_payments": 1,
+                    "discounted_renewal_price": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "percentage": 1,
+                    "promo_code_id": "promo_code_id",
+                    "renewal_price": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    }
+                  },
                   "cancel_option": "too_expensive",
                   "canceled_at": "2026-01-01T12:00:00.000Z",
                   "cancellation_reason": "Too expensive",
@@ -4580,6 +5390,24 @@ import WhopSDK
             )),
             billingPeriodDays: Nullable<Int>.value(30),
             cancelAtPeriodEnd: false,
+            cancelDiscount: Nullable<MembershipCancelDiscount>.value(MembershipCancelDiscount(
+                code: "code",
+                discountedPayments: Nullable<Int>.value(1),
+                discountedRenewalPrice: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                percentage: Nullable<Int>.value(1),
+                promoCodeId: "promo_code_id",
+                renewalPrice: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )
+            )),
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             cancellationReason: Nullable<String>.value("Too expensive"),
@@ -4677,6 +5505,24 @@ import WhopSDK
                   },
                   "billing_period_days": 1,
                   "cancel_at_period_end": true,
+                  "cancel_discount": {
+                    "code": "code",
+                    "discounted_payments": 1,
+                    "discounted_renewal_price": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "percentage": 1,
+                    "promo_code_id": "promo_code_id",
+                    "renewal_price": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    }
+                  },
                   "cancel_option": "too_expensive",
                   "canceled_at": "canceled_at",
                   "cancellation_reason": "cancellation_reason",
@@ -4777,6 +5623,24 @@ import WhopSDK
             )),
             billingPeriodDays: Nullable<Int>.value(1),
             cancelAtPeriodEnd: true,
+            cancelDiscount: Nullable<MembershipCancelDiscount>.value(MembershipCancelDiscount(
+                code: "code",
+                discountedPayments: Nullable<Int>.value(1),
+                discountedRenewalPrice: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                percentage: Nullable<Int>.value(1),
+                promoCodeId: "promo_code_id",
+                renewalPrice: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )
+            )),
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("canceled_at"),
             cancellationReason: Nullable<String>.value("cancellation_reason"),
@@ -4883,6 +5747,24 @@ import WhopSDK
                   },
                   "billing_period_days": 30,
                   "cancel_at_period_end": false,
+                  "cancel_discount": {
+                    "code": "code",
+                    "discounted_payments": 1,
+                    "discounted_renewal_price": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
+                    "percentage": 1,
+                    "promo_code_id": "promo_code_id",
+                    "renewal_price": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    }
+                  },
                   "cancel_option": "too_expensive",
                   "canceled_at": "2026-01-01T12:00:00.000Z",
                   "cancellation_reason": "Too expensive",
@@ -4976,6 +5858,24 @@ import WhopSDK
             )),
             billingPeriodDays: Nullable<Int>.value(30),
             cancelAtPeriodEnd: false,
+            cancelDiscount: Nullable<MembershipCancelDiscount>.value(MembershipCancelDiscount(
+                code: "code",
+                discountedPayments: Nullable<Int>.value(1),
+                discountedRenewalPrice: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                ),
+                percentage: Nullable<Int>.value(1),
+                promoCodeId: "promo_code_id",
+                renewalPrice: Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )
+            )),
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             cancellationReason: Nullable<String>.value("Too expensive"),
@@ -5073,6 +5973,24 @@ import WhopSDK
                   },
                   "billing_period_days": 1,
                   "cancel_at_period_end": true,
+                  "cancel_discount": {
+                    "code": "code",
+                    "discounted_payments": 1,
+                    "discounted_renewal_price": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
+                    "percentage": 1,
+                    "promo_code_id": "promo_code_id",
+                    "renewal_price": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    }
+                  },
                   "cancel_option": "too_expensive",
                   "canceled_at": "canceled_at",
                   "cancellation_reason": "cancellation_reason",
@@ -5173,6 +6091,24 @@ import WhopSDK
             )),
             billingPeriodDays: Nullable<Int>.value(1),
             cancelAtPeriodEnd: true,
+            cancelDiscount: Nullable<MembershipCancelDiscount>.value(MembershipCancelDiscount(
+                code: "code",
+                discountedPayments: Nullable<Int>.value(1),
+                discountedRenewalPrice: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                ),
+                percentage: Nullable<Int>.value(1),
+                promoCodeId: "promo_code_id",
+                renewalPrice: Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )
+            )),
             cancelOption: Nullable<MembershipCancelOption>.value(MembershipCancelOption.tooExpensive),
             canceledAt: Nullable<String>.value("canceled_at"),
             cancellationReason: Nullable<String>.value("cancellation_reason"),

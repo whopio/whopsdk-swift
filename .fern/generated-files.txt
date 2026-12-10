@@ -2395,6 +2395,7 @@ Sources/Schemas/MembershipAffiliate.swift
 Sources/Schemas/MembershipAffiliateAppliesToPayments.swift
 Sources/Schemas/MembershipAffiliateCommissionSource.swift
 Sources/Schemas/MembershipAffiliateCommissionType.swift
+Sources/Schemas/MembershipCancelDiscount.swift
 Sources/Schemas/MembershipCancelOption.swift
 Sources/Schemas/MembershipCancellationModes.swift
 Sources/Schemas/MembershipCollectionMethod.swift
