@@ -41,6 +41,14 @@ import WhopSDK
                       "incorporation_date": "2021-03-15",
                       "kind": "individual",
                       "last_name": "Webb",
+                      "operating_address": {
+                        "city": "Austin",
+                        "country": "US",
+                        "line1": "4180 Burnet Rd",
+                        "line2": "Suite 2",
+                        "postal_code": "78756",
+                        "state": "TX"
+                      },
                       "owners": [
                         {
                           "date_of_birth": "1985-06-01",
@@ -185,6 +193,14 @@ import WhopSDK
                     incorporationDate: Optional(Nullable<String>.value("2021-03-15")),
                     kind: Optional(ListVerificationsResponseDataItemKind.individual),
                     lastName: Optional(Nullable<String>.value("Webb")),
+                    operatingAddress: Optional(Nullable<ListVerificationsResponseDataItemOperatingAddress>.value(ListVerificationsResponseDataItemOperatingAddress(
+                        city: Optional(Nullable<String>.value("Austin")),
+                        country: Optional(Nullable<String>.value("US")),
+                        line1: Optional("4180 Burnet Rd"),
+                        line2: Optional(Nullable<String>.value("Suite 2")),
+                        postalCode: Optional(Nullable<String>.value("78756")),
+                        state: Optional(Nullable<String>.value("TX"))
+                    ))),
                     owners: [
                         ListVerificationsResponseDataItemOwnersItem(
                             dateOfBirth: Nullable<String>.value("1985-06-01"),
@@ -332,6 +348,14 @@ import WhopSDK
                       "incorporation_date": "incorporation_date",
                       "kind": "individual",
                       "last_name": "last_name",
+                      "operating_address": {
+                        "city": "city",
+                        "country": "country",
+                        "line1": "line1",
+                        "line2": "line2",
+                        "postal_code": "postal_code",
+                        "state": "state"
+                      },
                       "owners": [
                         {
                           "date_of_birth": "date_of_birth",
@@ -628,6 +652,14 @@ import WhopSDK
                       "incorporation_date": "incorporation_date",
                       "kind": "individual",
                       "last_name": "last_name",
+                      "operating_address": {
+                        "city": "city",
+                        "country": "country",
+                        "line1": "line1",
+                        "line2": "line2",
+                        "postal_code": "postal_code",
+                        "state": "state"
+                      },
                       "owners": [
                         {
                           "date_of_birth": "date_of_birth",
@@ -942,6 +974,14 @@ import WhopSDK
                     incorporationDate: Optional(Nullable<String>.value("incorporation_date")),
                     kind: Optional(ListVerificationsResponseDataItemKind.individual),
                     lastName: Optional(Nullable<String>.value("last_name")),
+                    operatingAddress: Optional(Nullable<ListVerificationsResponseDataItemOperatingAddress>.value(ListVerificationsResponseDataItemOperatingAddress(
+                        city: Optional(Nullable<String>.value("city")),
+                        country: Optional(Nullable<String>.value("country")),
+                        line1: Optional("line1"),
+                        line2: Optional(Nullable<String>.value("line2")),
+                        postalCode: Optional(Nullable<String>.value("postal_code")),
+                        state: Optional(Nullable<String>.value("state"))
+                    ))),
                     owners: [
                         ListVerificationsResponseDataItemOwnersItem(
                             dateOfBirth: Nullable<String>.value("date_of_birth"),
@@ -1238,6 +1278,14 @@ import WhopSDK
                     incorporationDate: Optional(Nullable<String>.value("incorporation_date")),
                     kind: Optional(ListVerificationsResponseDataItemKind.individual),
                     lastName: Optional(Nullable<String>.value("last_name")),
+                    operatingAddress: Optional(Nullable<ListVerificationsResponseDataItemOperatingAddress>.value(ListVerificationsResponseDataItemOperatingAddress(
+                        city: Optional(Nullable<String>.value("city")),
+                        country: Optional(Nullable<String>.value("country")),
+                        line1: Optional("line1"),
+                        line2: Optional(Nullable<String>.value("line2")),
+                        postalCode: Optional(Nullable<String>.value("postal_code")),
+                        state: Optional(Nullable<String>.value("state"))
+                    ))),
                     owners: [
                         ListVerificationsResponseDataItemOwnersItem(
                             dateOfBirth: Nullable<String>.value("date_of_birth"),
@@ -1549,6 +1597,14 @@ import WhopSDK
                   "incorporation_date": "2021-03-15",
                   "kind": "individual",
                   "last_name": "Webb",
+                  "operating_address": {
+                    "city": "Austin",
+                    "country": "US",
+                    "line1": "4180 Burnet Rd",
+                    "line2": "Suite 2",
+                    "postal_code": "78756",
+                    "state": "TX"
+                  },
                   "owners": [
                     {
                       "date_of_birth": "1985-06-01",
@@ -1697,6 +1753,14 @@ import WhopSDK
             incorporationDate: Optional(Nullable<String>.value("2021-03-15")),
             kind: Optional(CreateVerificationsResponseKind.individual),
             lastName: Optional(Nullable<String>.value("Webb")),
+            operatingAddress: Optional(Nullable<CreateVerificationsResponseOperatingAddress>.value(CreateVerificationsResponseOperatingAddress(
+                city: Optional(Nullable<String>.value("Austin")),
+                country: Optional(Nullable<String>.value("US")),
+                line1: Optional("4180 Burnet Rd"),
+                line2: Optional(Nullable<String>.value("Suite 2")),
+                postalCode: Optional(Nullable<String>.value("78756")),
+                state: Optional(Nullable<String>.value("TX"))
+            ))),
             owners: [
                 CreateVerificationsResponseOwnersItem(
                     dateOfBirth: Nullable<String>.value("1985-06-01"),
@@ -1855,6 +1919,14 @@ import WhopSDK
                   "incorporation_date": "incorporation_date",
                   "kind": "individual",
                   "last_name": "last_name",
+                  "operating_address": {
+                    "city": "city",
+                    "country": "country",
+                    "line1": "line1",
+                    "line2": "line2",
+                    "postal_code": "postal_code",
+                    "state": "state"
+                  },
                   "owners": [
                     {
                       "date_of_birth": "date_of_birth",
@@ -2175,6 +2247,14 @@ import WhopSDK
             incorporationDate: Optional(Nullable<String>.value("incorporation_date")),
             kind: Optional(CreateVerificationsResponseKind.individual),
             lastName: Optional(Nullable<String>.value("last_name")),
+            operatingAddress: Optional(Nullable<CreateVerificationsResponseOperatingAddress>.value(CreateVerificationsResponseOperatingAddress(
+                city: Optional(Nullable<String>.value("city")),
+                country: Optional(Nullable<String>.value("country")),
+                line1: Optional("line1"),
+                line2: Optional(Nullable<String>.value("line2")),
+                postalCode: Optional(Nullable<String>.value("postal_code")),
+                state: Optional(Nullable<String>.value("state"))
+            ))),
             owners: [
                 CreateVerificationsResponseOwnersItem(
                     dateOfBirth: Nullable<String>.value("date_of_birth"),
@@ -2509,6 +2589,14 @@ import WhopSDK
                   "incorporation_date": "2021-03-15",
                   "kind": "individual",
                   "last_name": "Webb",
+                  "operating_address": {
+                    "city": "Austin",
+                    "country": "US",
+                    "line1": "4180 Burnet Rd",
+                    "line2": "Suite 2",
+                    "postal_code": "78756",
+                    "state": "TX"
+                  },
                   "owners": [
                     {
                       "date_of_birth": "1985-06-01",
@@ -2657,6 +2745,14 @@ import WhopSDK
             incorporationDate: Optional(Nullable<String>.value("2021-03-15")),
             kind: Optional(RetrieveVerificationsResponseKind.individual),
             lastName: Optional(Nullable<String>.value("Webb")),
+            operatingAddress: Optional(Nullable<RetrieveVerificationsResponseOperatingAddress>.value(RetrieveVerificationsResponseOperatingAddress(
+                city: Optional(Nullable<String>.value("Austin")),
+                country: Optional(Nullable<String>.value("US")),
+                line1: Optional("4180 Burnet Rd"),
+                line2: Optional(Nullable<String>.value("Suite 2")),
+                postalCode: Optional(Nullable<String>.value("78756")),
+                state: Optional(Nullable<String>.value("TX"))
+            ))),
             owners: [
                 RetrieveVerificationsResponseOwnersItem(
                     dateOfBirth: Nullable<String>.value("1985-06-01"),
@@ -2811,6 +2907,14 @@ import WhopSDK
                   "incorporation_date": "incorporation_date",
                   "kind": "individual",
                   "last_name": "last_name",
+                  "operating_address": {
+                    "city": "city",
+                    "country": "country",
+                    "line1": "line1",
+                    "line2": "line2",
+                    "postal_code": "postal_code",
+                    "state": "state"
+                  },
                   "owners": [
                     {
                       "date_of_birth": "date_of_birth",
@@ -3131,6 +3235,14 @@ import WhopSDK
             incorporationDate: Optional(Nullable<String>.value("incorporation_date")),
             kind: Optional(RetrieveVerificationsResponseKind.individual),
             lastName: Optional(Nullable<String>.value("last_name")),
+            operatingAddress: Optional(Nullable<RetrieveVerificationsResponseOperatingAddress>.value(RetrieveVerificationsResponseOperatingAddress(
+                city: Optional(Nullable<String>.value("city")),
+                country: Optional(Nullable<String>.value("country")),
+                line1: Optional("line1"),
+                line2: Optional(Nullable<String>.value("line2")),
+                postalCode: Optional(Nullable<String>.value("postal_code")),
+                state: Optional(Nullable<String>.value("state"))
+            ))),
             owners: [
                 RetrieveVerificationsResponseOwnersItem(
                     dateOfBirth: Nullable<String>.value("date_of_birth"),
@@ -3517,6 +3629,14 @@ import WhopSDK
                   "incorporation_date": "2021-03-15",
                   "kind": "individual",
                   "last_name": "Webb",
+                  "operating_address": {
+                    "city": "Austin",
+                    "country": "US",
+                    "line1": "4180 Burnet Rd",
+                    "line2": "Suite 2",
+                    "postal_code": "78756",
+                    "state": "TX"
+                  },
                   "owners": [
                     {
                       "date_of_birth": "1985-06-01",
@@ -3665,6 +3785,14 @@ import WhopSDK
             incorporationDate: Optional(Nullable<String>.value("2021-03-15")),
             kind: Optional(UpdateVerificationsResponseKind.individual),
             lastName: Optional(Nullable<String>.value("Webb")),
+            operatingAddress: Optional(Nullable<UpdateVerificationsResponseOperatingAddress>.value(UpdateVerificationsResponseOperatingAddress(
+                city: Optional(Nullable<String>.value("Austin")),
+                country: Optional(Nullable<String>.value("US")),
+                line1: Optional("4180 Burnet Rd"),
+                line2: Optional(Nullable<String>.value("Suite 2")),
+                postalCode: Optional(Nullable<String>.value("78756")),
+                state: Optional(Nullable<String>.value("TX"))
+            ))),
             owners: [
                 UpdateVerificationsResponseOwnersItem(
                     dateOfBirth: Nullable<String>.value("1985-06-01"),
@@ -3824,6 +3952,14 @@ import WhopSDK
                   "incorporation_date": "incorporation_date",
                   "kind": "individual",
                   "last_name": "last_name",
+                  "operating_address": {
+                    "city": "city",
+                    "country": "country",
+                    "line1": "line1",
+                    "line2": "line2",
+                    "postal_code": "postal_code",
+                    "state": "state"
+                  },
                   "owners": [
                     {
                       "date_of_birth": "date_of_birth",
@@ -4144,6 +4280,14 @@ import WhopSDK
             incorporationDate: Optional(Nullable<String>.value("incorporation_date")),
             kind: Optional(UpdateVerificationsResponseKind.individual),
             lastName: Optional(Nullable<String>.value("last_name")),
+            operatingAddress: Optional(Nullable<UpdateVerificationsResponseOperatingAddress>.value(UpdateVerificationsResponseOperatingAddress(
+                city: Optional(Nullable<String>.value("city")),
+                country: Optional(Nullable<String>.value("country")),
+                line1: Optional("line1"),
+                line2: Optional(Nullable<String>.value("line2")),
+                postalCode: Optional(Nullable<String>.value("postal_code")),
+                state: Optional(Nullable<String>.value("state"))
+            ))),
             owners: [
                 UpdateVerificationsResponseOwnersItem(
                     dateOfBirth: Nullable<String>.value("date_of_birth"),

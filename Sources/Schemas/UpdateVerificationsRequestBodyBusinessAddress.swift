@@ -22,6 +22,8 @@ public struct UpdateVerificationsRequestBodyBusinessAddress: Codable, Hashable, 
     public let incorporationDate: CalendarDate?
     /// Last name of the business representative.
     public let lastName: String?
+    /// Physical street address where the business operates, when it differs from the registered address. Send `null` to clear it.
+    public let operatingAddress: Nullable<UpdateVerificationsRequestBodyBusinessAddressOperatingAddress>?
     /// Owners of the business, up to 10 per request. Create Verification sends the business for review when the business details, business documents, and owners are in, and every new owner's documents are sent. It does this in the request that completes the set. It also does this when the last owner's documents finish sending in the background, or when you call it again after Update Verification. Owners can still be added, changed, or removed while the review waits on them.
     public let owners: [UpdateVerificationsRequestBodyBusinessAddressOwnersItem]?
     /// Phone number of the business representative, with country code.
@@ -50,6 +52,7 @@ public struct UpdateVerificationsRequestBodyBusinessAddress: Codable, Hashable, 
         firstName: String? = nil,
         incorporationDate: CalendarDate? = nil,
         lastName: String? = nil,
+        operatingAddress: Nullable<UpdateVerificationsRequestBodyBusinessAddressOperatingAddress>? = nil,
         owners: [UpdateVerificationsRequestBodyBusinessAddressOwnersItem]? = nil,
         phone: String? = nil,
         placeOfIncorporation: String? = nil,
@@ -69,6 +72,7 @@ public struct UpdateVerificationsRequestBodyBusinessAddress: Codable, Hashable, 
         self.firstName = firstName
         self.incorporationDate = incorporationDate
         self.lastName = lastName
+        self.operatingAddress = operatingAddress
         self.owners = owners
         self.phone = phone
         self.placeOfIncorporation = placeOfIncorporation
@@ -91,6 +95,7 @@ public struct UpdateVerificationsRequestBodyBusinessAddress: Codable, Hashable, 
         self.firstName = try container.decodeIfPresent(String.self, forKey: .firstName)
         self.incorporationDate = try container.decodeIfPresent(CalendarDate.self, forKey: .incorporationDate)
         self.lastName = try container.decodeIfPresent(String.self, forKey: .lastName)
+        self.operatingAddress = try container.decodeNullableIfPresent(UpdateVerificationsRequestBodyBusinessAddressOperatingAddress.self, forKey: .operatingAddress)
         self.owners = try container.decodeIfPresent([UpdateVerificationsRequestBodyBusinessAddressOwnersItem].self, forKey: .owners)
         self.phone = try container.decodeIfPresent(String.self, forKey: .phone)
         self.placeOfIncorporation = try container.decodeIfPresent(String.self, forKey: .placeOfIncorporation)
@@ -114,6 +119,7 @@ public struct UpdateVerificationsRequestBodyBusinessAddress: Codable, Hashable, 
         try container.encodeIfPresent(self.firstName, forKey: .firstName)
         try container.encodeIfPresent(self.incorporationDate, forKey: .incorporationDate)
         try container.encodeIfPresent(self.lastName, forKey: .lastName)
+        try container.encodeNullableIfPresent(self.operatingAddress, forKey: .operatingAddress)
         try container.encodeIfPresent(self.owners, forKey: .owners)
         try container.encodeIfPresent(self.phone, forKey: .phone)
         try container.encodeIfPresent(self.placeOfIncorporation, forKey: .placeOfIncorporation)
@@ -135,6 +141,7 @@ public struct UpdateVerificationsRequestBodyBusinessAddress: Codable, Hashable, 
         case firstName = "first_name"
         case incorporationDate = "incorporation_date"
         case lastName = "last_name"
+        case operatingAddress = "operating_address"
         case owners
         case phone
         case placeOfIncorporation = "place_of_incorporation"

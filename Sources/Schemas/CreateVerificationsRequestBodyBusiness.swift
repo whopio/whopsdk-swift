@@ -24,6 +24,8 @@ public struct CreateVerificationsRequestBodyBusiness: Codable, Hashable, Sendabl
     public let incorporationDate: CalendarDate?
     /// Last name of the business representative, used to prefill the verification session.
     public let lastName: String?
+    /// Physical street address where the business operates, when it differs from the registered address (do not use a registered agent, virtual mailbox, or P.O. box). Send `null` when restarting to clear a previously saved operating address.
+    public let operatingAddress: Nullable<CreateVerificationsRequestBodyBusinessOperatingAddress>?
     /// Owners of the business, up to 10 per request. Create Verification sends the business for review when the business details, business documents, and owners are in, and every new owner's documents are sent. It does this in the request that completes the set. It also does this when the last owner's documents finish sending in the background, or when you call it again after Update Verification. Owners can still be added, changed, or removed while the review waits on them.
     public let owners: [CreateVerificationsRequestBodyBusinessOwnersItem]?
     /// State or region where the business is incorporated. Sent to the verification provider and returned in the response; `requested_information` asks for it while it is still missing.
@@ -51,6 +53,7 @@ public struct CreateVerificationsRequestBodyBusiness: Codable, Hashable, Sendabl
         firstName: String? = nil,
         incorporationDate: CalendarDate? = nil,
         lastName: String? = nil,
+        operatingAddress: Nullable<CreateVerificationsRequestBodyBusinessOperatingAddress>? = nil,
         owners: [CreateVerificationsRequestBodyBusinessOwnersItem]? = nil,
         placeOfIncorporation: String? = nil,
         registrationNumber: String? = nil,
@@ -70,6 +73,7 @@ public struct CreateVerificationsRequestBodyBusiness: Codable, Hashable, Sendabl
         self.firstName = firstName
         self.incorporationDate = incorporationDate
         self.lastName = lastName
+        self.operatingAddress = operatingAddress
         self.owners = owners
         self.placeOfIncorporation = placeOfIncorporation
         self.registrationNumber = registrationNumber
@@ -92,6 +96,7 @@ public struct CreateVerificationsRequestBodyBusiness: Codable, Hashable, Sendabl
         self.firstName = try container.decodeIfPresent(String.self, forKey: .firstName)
         self.incorporationDate = try container.decodeIfPresent(CalendarDate.self, forKey: .incorporationDate)
         self.lastName = try container.decodeIfPresent(String.self, forKey: .lastName)
+        self.operatingAddress = try container.decodeNullableIfPresent(CreateVerificationsRequestBodyBusinessOperatingAddress.self, forKey: .operatingAddress)
         self.owners = try container.decodeIfPresent([CreateVerificationsRequestBodyBusinessOwnersItem].self, forKey: .owners)
         self.placeOfIncorporation = try container.decodeIfPresent(String.self, forKey: .placeOfIncorporation)
         self.registrationNumber = try container.decodeIfPresent(String.self, forKey: .registrationNumber)
@@ -115,6 +120,7 @@ public struct CreateVerificationsRequestBodyBusiness: Codable, Hashable, Sendabl
         try container.encodeIfPresent(self.firstName, forKey: .firstName)
         try container.encodeIfPresent(self.incorporationDate, forKey: .incorporationDate)
         try container.encodeIfPresent(self.lastName, forKey: .lastName)
+        try container.encodeNullableIfPresent(self.operatingAddress, forKey: .operatingAddress)
         try container.encodeIfPresent(self.owners, forKey: .owners)
         try container.encodeIfPresent(self.placeOfIncorporation, forKey: .placeOfIncorporation)
         try container.encodeIfPresent(self.registrationNumber, forKey: .registrationNumber)
@@ -136,6 +142,7 @@ public struct CreateVerificationsRequestBodyBusiness: Codable, Hashable, Sendabl
         case firstName = "first_name"
         case incorporationDate = "incorporation_date"
         case lastName = "last_name"
+        case operatingAddress = "operating_address"
         case owners
         case placeOfIncorporation = "place_of_incorporation"
         case registrationNumber = "registration_number"

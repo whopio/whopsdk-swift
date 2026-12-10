@@ -28,6 +28,8 @@ public struct UpdateVerificationsResponse: Codable, Hashable, Sendable {
     public let incorporationDate: Nullable<String>?
     public let kind: UpdateVerificationsResponseKind?
     public let lastName: Nullable<String>?
+    /// Physical operating street address of the business when it differs from the registered address. Business verifications only. `null` when not set.
+    public let operatingAddress: Nullable<UpdateVerificationsResponseOperatingAddress>?
     /// Owners of the business and the progress of each one's own verification. Empty for individual verifications.
     public let owners: [UpdateVerificationsResponseOwnersItem]
     /// Phone number on the verification profile.
@@ -67,6 +69,7 @@ public struct UpdateVerificationsResponse: Codable, Hashable, Sendable {
         incorporationDate: Nullable<String>? = nil,
         kind: UpdateVerificationsResponseKind? = nil,
         lastName: Nullable<String>? = nil,
+        operatingAddress: Nullable<UpdateVerificationsResponseOperatingAddress>? = nil,
         owners: [UpdateVerificationsResponseOwnersItem],
         phone: Nullable<String>? = nil,
         placeOfIncorporation: Nullable<String>? = nil,
@@ -94,6 +97,7 @@ public struct UpdateVerificationsResponse: Codable, Hashable, Sendable {
         self.incorporationDate = incorporationDate
         self.kind = kind
         self.lastName = lastName
+        self.operatingAddress = operatingAddress
         self.owners = owners
         self.phone = phone
         self.placeOfIncorporation = placeOfIncorporation
@@ -124,6 +128,7 @@ public struct UpdateVerificationsResponse: Codable, Hashable, Sendable {
         self.incorporationDate = try container.decodeNullableIfPresent(String.self, forKey: .incorporationDate)
         self.kind = try container.decodeIfPresent(UpdateVerificationsResponseKind.self, forKey: .kind)
         self.lastName = try container.decodeNullableIfPresent(String.self, forKey: .lastName)
+        self.operatingAddress = try container.decodeNullableIfPresent(UpdateVerificationsResponseOperatingAddress.self, forKey: .operatingAddress)
         self.owners = try container.decode([UpdateVerificationsResponseOwnersItem].self, forKey: .owners)
         self.phone = try container.decodeNullableIfPresent(String.self, forKey: .phone)
         self.placeOfIncorporation = try container.decodeNullableIfPresent(String.self, forKey: .placeOfIncorporation)
@@ -155,6 +160,7 @@ public struct UpdateVerificationsResponse: Codable, Hashable, Sendable {
         try container.encodeNullableIfPresent(self.incorporationDate, forKey: .incorporationDate)
         try container.encodeIfPresent(self.kind, forKey: .kind)
         try container.encodeNullableIfPresent(self.lastName, forKey: .lastName)
+        try container.encodeNullableIfPresent(self.operatingAddress, forKey: .operatingAddress)
         try container.encode(self.owners, forKey: .owners)
         try container.encodeNullableIfPresent(self.phone, forKey: .phone)
         try container.encodeNullableIfPresent(self.placeOfIncorporation, forKey: .placeOfIncorporation)
@@ -184,6 +190,7 @@ public struct UpdateVerificationsResponse: Codable, Hashable, Sendable {
         case incorporationDate = "incorporation_date"
         case kind
         case lastName = "last_name"
+        case operatingAddress = "operating_address"
         case owners
         case phone
         case placeOfIncorporation = "place_of_incorporation"
