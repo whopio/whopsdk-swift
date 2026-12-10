@@ -35,7 +35,7 @@ struct LiveReadParityTests {
             _ = try await resource.build(
                 metric: "metric 1/2",
                 additionalMetrics: "additional_metrics 1/2",
-                mode: BuildCohortsRequestMode(rawValue: "global")!,
+                mode: BuildCohortsRequestMode(rawValue: "owner")!,
                 accountId: "account_id 1/2",
                 userId: "user_id 1/2",
                 period: "period 1/2",
@@ -51,7 +51,7 @@ struct LiveReadParityTests {
             for try await _ in resource.watchBuild(
                 metric: "metric 1/2",
                 additionalMetrics: "additional_metrics 1/2",
-                mode: BuildCohortsRequestMode(rawValue: "global")!,
+                mode: BuildCohortsRequestMode(rawValue: "owner")!,
                 accountId: "account_id 1/2",
                 userId: "user_id 1/2",
                 period: "period 1/2",
@@ -67,7 +67,7 @@ struct LiveReadParityTests {
             _ = try await resource.waitForBuild(
                 metric: "metric 1/2",
                 additionalMetrics: "additional_metrics 1/2",
-                mode: BuildCohortsRequestMode(rawValue: "global")!,
+                mode: BuildCohortsRequestMode(rawValue: "owner")!,
                 accountId: "account_id 1/2",
                 userId: "user_id 1/2",
                 period: "period 1/2",
@@ -115,7 +115,7 @@ struct LiveReadParityTests {
             _ = try await resource.build(
                 metric: "metric 1/2",
                 additionalMetrics: "additional_metrics 1/2",
-                mode: BuildReportsRequestMode(rawValue: "global")!,
+                mode: BuildReportsRequestMode(rawValue: "owner")!,
                 accountId: "account_id 1/2",
                 accountIds: "account_ids 1/2",
                 userId: "user_id 1/2",
@@ -139,7 +139,7 @@ struct LiveReadParityTests {
             for try await _ in resource.watchBuild(
                 metric: "metric 1/2",
                 additionalMetrics: "additional_metrics 1/2",
-                mode: BuildReportsRequestMode(rawValue: "global")!,
+                mode: BuildReportsRequestMode(rawValue: "owner")!,
                 accountId: "account_id 1/2",
                 accountIds: "account_ids 1/2",
                 userId: "user_id 1/2",
@@ -163,7 +163,7 @@ struct LiveReadParityTests {
             _ = try await resource.waitForBuild(
                 metric: "metric 1/2",
                 additionalMetrics: "additional_metrics 1/2",
-                mode: BuildReportsRequestMode(rawValue: "global")!,
+                mode: BuildReportsRequestMode(rawValue: "owner")!,
                 accountId: "account_id 1/2",
                 accountIds: "account_ids 1/2",
                 userId: "user_id 1/2",
@@ -232,7 +232,7 @@ struct LiveReadParityTests {
                 blueprint: "blueprint 1/2",
                 first: 7,
                 after: "after 1/2",
-                mode: PlatformTrendsReportsRequestMode(rawValue: "global")!,
+                mode: PlatformTrendsReportsRequestMode(rawValue: "public")!,
                 requestOptions: LiveParityRecorder.requestOptions
             )
         }
@@ -253,7 +253,7 @@ struct LiveReadParityTests {
                 blueprint: "blueprint 1/2",
                 first: 7,
                 after: "after 1/2",
-                mode: PlatformTrendsReportsRequestMode(rawValue: "global")!,
+                mode: PlatformTrendsReportsRequestMode(rawValue: "public")!,
                 requestOptions: LiveParityRecorder.requestOptions
             ) {}
         }
@@ -274,7 +274,7 @@ struct LiveReadParityTests {
                 blueprint: "blueprint 1/2",
                 first: 7,
                 after: "after 1/2",
-                mode: PlatformTrendsReportsRequestMode(rawValue: "global")!,
+                mode: PlatformTrendsReportsRequestMode(rawValue: "public")!,
                 requestOptions: LiveParityRecorder.requestOptions,
                 until: { _ in true }
             )
@@ -314,7 +314,7 @@ struct LiveReadParityTests {
             _ = try await resource.build(
                 metric: "metric 1/2",
                 additionalMetrics: "additional_metrics 1/2",
-                mode: BuildTimeSeriesRequestMode(rawValue: "global")!,
+                mode: BuildTimeSeriesRequestMode(rawValue: "owner")!,
                 accountId: "account_id 1/2",
                 accountIds: "account_ids 1/2",
                 userId: "user_id 1/2",
@@ -333,7 +333,7 @@ struct LiveReadParityTests {
             for try await _ in resource.watchBuild(
                 metric: "metric 1/2",
                 additionalMetrics: "additional_metrics 1/2",
-                mode: BuildTimeSeriesRequestMode(rawValue: "global")!,
+                mode: BuildTimeSeriesRequestMode(rawValue: "owner")!,
                 accountId: "account_id 1/2",
                 accountIds: "account_ids 1/2",
                 userId: "user_id 1/2",
@@ -352,7 +352,7 @@ struct LiveReadParityTests {
             _ = try await resource.waitForBuild(
                 metric: "metric 1/2",
                 additionalMetrics: "additional_metrics 1/2",
-                mode: BuildTimeSeriesRequestMode(rawValue: "global")!,
+                mode: BuildTimeSeriesRequestMode(rawValue: "owner")!,
                 accountId: "account_id 1/2",
                 accountIds: "account_ids 1/2",
                 userId: "user_id 1/2",
@@ -481,7 +481,7 @@ struct LiveReadParityTests {
                 firstSaleBefore: "first_sale_before 1/2",
                 incomeSource: "income_source 1/2",
                 breakdownLimit: 7,
-                mode: RetrieveTimeSeriesRequestMode(rawValue: "global")!,
+                mode: RetrieveTimeSeriesRequestMode(rawValue: "owner")!,
                 accountIds: ["account_ids 1/2", "account_ids 2/2"],
                 runnerIds: ["runner_ids 1/2", "runner_ids 2/2"],
                 requestOptions: LiveParityRecorder.requestOptions
@@ -569,7 +569,7 @@ struct LiveReadParityTests {
                 firstSaleBefore: "first_sale_before 1/2",
                 incomeSource: "income_source 1/2",
                 breakdownLimit: 7,
-                mode: RetrieveTimeSeriesRequestMode(rawValue: "global")!,
+                mode: RetrieveTimeSeriesRequestMode(rawValue: "owner")!,
                 accountIds: ["account_ids 1/2", "account_ids 2/2"],
                 runnerIds: ["runner_ids 1/2", "runner_ids 2/2"],
                 requestOptions: LiveParityRecorder.requestOptions
@@ -657,7 +657,7 @@ struct LiveReadParityTests {
                 firstSaleBefore: "first_sale_before 1/2",
                 incomeSource: "income_source 1/2",
                 breakdownLimit: 7,
-                mode: RetrieveTimeSeriesRequestMode(rawValue: "global")!,
+                mode: RetrieveTimeSeriesRequestMode(rawValue: "owner")!,
                 accountIds: ["account_ids 1/2", "account_ids 2/2"],
                 runnerIds: ["runner_ids 1/2", "runner_ids 2/2"],
                 requestOptions: LiveParityRecorder.requestOptions,

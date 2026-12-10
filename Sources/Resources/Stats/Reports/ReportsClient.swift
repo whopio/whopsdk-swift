@@ -37,7 +37,7 @@ public final class ReportsClient: Sendable {
     /// - Parameter convertTo: Currency code to return money in. Defaults to `usd`.
     /// - Parameter first: Number of results to return from the start of the range.
     /// - Parameter after: Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
-    /// - Parameter mode: Whose figures the report reads, one of the modes the report has. `global` reads all of Whop with nothing left out.
+    /// - Parameter mode: Whose figures the report reads, one of the modes the report has.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
     public func partnerRevenueLines(referringAccountId: String, breakdownBy: PartnerRevenueLinesReportsRequestBreakdownBy? = nil, columns: String? = nil, windows: String? = nil, timeZone: String? = nil, revenueLine: String? = nil, incomeSource: String? = nil, order: PartnerRevenueLinesReportsRequestOrder? = nil, direction: PartnerRevenueLinesReportsRequestDirection? = nil, convertTo: String? = nil, first: Int? = nil, after: String? = nil, mode: PartnerRevenueLinesReportsRequestMode? = nil, requestOptions: RequestOptions? = nil) async throws -> PartnerRevenueLinesReportsResponse {
         return try await httpClient.performRequest(
@@ -96,7 +96,7 @@ public final class ReportsClient: Sendable {
     /// - Parameter blueprint: Only counts payments to businesses with an app created from one of these comma-separated blueprint app IDs, such as `app_xxxxxxxxxxxxxx`.
     /// - Parameter first: Number of results to return from the start of the range.
     /// - Parameter after: Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
-    /// - Parameter mode: Whose figures the report reads, one of the modes the report has. `global` reads all of Whop with nothing left out.
+    /// - Parameter mode: Whose figures the report reads, one of the modes the report has.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
     public func platformTrends(breakdownBy: PlatformTrendsReportsRequestBreakdownBy? = nil, columns: String? = nil, windows: String? = nil, timeZone: String? = nil, order: PlatformTrendsReportsRequestOrder? = nil, direction: PlatformTrendsReportsRequestDirection? = nil, convertTo: String? = nil, businessType: String? = nil, industryType: String? = nil, productCategory: String? = nil, accountCountry: String? = nil, customerCountry: String? = nil, blueprint: String? = nil, first: Int? = nil, after: String? = nil, mode: PlatformTrendsReportsRequestMode? = nil, requestOptions: RequestOptions? = nil) async throws -> PlatformTrendsReportsResponse {
         return try await httpClient.performRequest(
