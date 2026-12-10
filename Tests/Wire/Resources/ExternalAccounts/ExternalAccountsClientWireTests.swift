@@ -377,7 +377,7 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
-                  "authorize_url": "https://appcenter.intuit.com/connect/oauth2"
+                  "authorize_url": "https://marketplace.stripe.com/oauth/v2/authorize"
                 }
                 """#.utf8
             )
@@ -388,7 +388,7 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = ConnectExternalAccountsResponse(
-            authorizeUrl: "https://appcenter.intuit.com/connect/oauth2"
+            authorizeUrl: "https://marketplace.stripe.com/oauth/v2/authorize"
         )
         let response = try await client.externalAccounts.connect(
             request: .init(
