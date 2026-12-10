@@ -6,6 +6,7 @@ public enum RecommendedActionType: String, Codable, Hashable, CaseIterable, Send
     case createEmailAutomation = "create_email_automation"
     case improveLandingPage = "improve_landing_page"
     case fixBrokenWebsite = "fix_broken_website"
+    case improveSeo = "improve_seo"
     case createWebsite = "create_website"
     case optimizeCheckout = "optimize_checkout"
     case addPaymentMethod = "add_payment_method"
