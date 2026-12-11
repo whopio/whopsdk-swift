@@ -2,15 +2,15 @@ import Foundation
 
 extension Requests {
     public struct DeclineAdsRequest: Codable, Hashable, Sendable {
-        /// More detail on why you decline the ad.
-        public let note: String?
+        /// What to change in the ad. The user who added the ad sees this note.
+        public let note: String
         /// Why you decline the ad.
         public let reason: DeclineAdsRequestReason
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
         public init(
-            note: String? = nil,
+            note: String,
             reason: DeclineAdsRequestReason,
             additionalProperties: [String: JSONValue] = .init()
         ) {
@@ -21,7 +21,7 @@ extension Requests {
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
-            self.note = try container.decodeIfPresent(String.self, forKey: .note)
+            self.note = try container.decode(String.self, forKey: .note)
             self.reason = try container.decode(DeclineAdsRequestReason.self, forKey: .reason)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
@@ -29,7 +29,7 @@ extension Requests {
         public func encode(to encoder: Encoder) throws -> Void {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try encoder.encodeAdditionalProperties(self.additionalProperties)
-            try container.encodeIfPresent(self.note, forKey: .note)
+            try container.encode(self.note, forKey: .note)
             try container.encode(self.reason, forKey: .reason)
         }
 

@@ -3845,7 +3845,10 @@ private func main() async throws {
 
     _ = try await client.ads.decline(
         id: "id",
-        request: .init(reason: .offBrand)
+        request: .init(
+            note: "This promotes last year's cohort.",
+            reason: .offBrand
+        )
     )
 }
 

@@ -5031,7 +5031,10 @@ import WhopSDK
         )
         let response = try await client.ads.decline(
             id: "id",
-            request: .init(reason: .offBrand),
+            request: .init(
+                note: "This promotes last year's cohort.",
+                reason: .offBrand
+            ),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -5416,7 +5419,10 @@ import WhopSDK
         )
         let response = try await client.ads.decline(
             id: "id",
-            request: .init(reason: .offBrand),
+            request: .init(
+                note: "x",
+                reason: .offBrand
+            ),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
