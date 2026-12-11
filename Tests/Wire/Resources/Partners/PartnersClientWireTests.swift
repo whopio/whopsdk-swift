@@ -9,7 +9,7 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
-                  "referral_link": "https://whop.com/network/",
+                  "referral_link": "https://whop.com/start/",
                   "whop_partner_enabled_at": "2026-01-01T12:00:00Z"
                 }
                 """#.utf8
@@ -21,7 +21,7 @@ import WhopSDK
             urlSession: stub.urlSession
         )
         let expectedResponse = CreatePartnersResponse(
-            referralLink: "https://whop.com/network/",
+            referralLink: "https://whop.com/start/",
             whopPartnerEnabledAt: try! Date("2026-01-01T12:00:00Z", strategy: .iso8601)
         )
         let response = try await client.partners.create(requestOptions: RequestOptions(additionalHeaders: stub.headers))

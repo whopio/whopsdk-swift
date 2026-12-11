@@ -1,7 +1,7 @@
 import Foundation
 
 public struct CreatePartnersResponse: Codable, Hashable, Sendable {
-    /// The caller's referral link — businesses that sign up through it are attributed to the caller.
+    /// The caller's personal saved referral link, created if they have none. Businesses that sign up through it are attributed to the caller.
     public let referralLink: String
     /// When the caller became a Whop partner.
     public let whopPartnerEnabledAt: Date
