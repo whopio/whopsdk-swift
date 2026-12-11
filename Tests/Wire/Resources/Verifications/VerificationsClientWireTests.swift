@@ -422,6 +422,7 @@ import WhopSDK
                       "requested_information": [
                         {
                           "action_url": "action_url",
+                          "allows_non_us_address": true,
                           "alternative_document_label": "alternative_document_label",
                           "details_label": "details_label",
                           "details_required": true,
@@ -511,6 +512,7 @@ import WhopSDK
                         },
                         {
                           "action_url": "action_url",
+                          "allows_non_us_address": true,
                           "alternative_document_label": "alternative_document_label",
                           "details_label": "details_label",
                           "details_required": true,
@@ -726,6 +728,7 @@ import WhopSDK
                       "requested_information": [
                         {
                           "action_url": "action_url",
+                          "allows_non_us_address": true,
                           "alternative_document_label": "alternative_document_label",
                           "details_label": "details_label",
                           "details_required": true,
@@ -815,6 +818,7 @@ import WhopSDK
                         },
                         {
                           "action_url": "action_url",
+                          "allows_non_us_address": true,
                           "alternative_document_label": "alternative_document_label",
                           "details_label": "details_label",
                           "details_required": true,
@@ -1048,6 +1052,7 @@ import WhopSDK
                     requestedInformation: Optional([
                         ListVerificationsResponseDataItemRequestedInformationItem(
                             actionUrl: Optional("action_url"),
+                            allowsNonUsAddress: Optional(true),
                             alternativeDocumentLabel: Optional("alternative_document_label"),
                             detailsLabel: Optional("details_label"),
                             detailsRequired: Optional(true),
@@ -1137,6 +1142,7 @@ import WhopSDK
                         ),
                         ListVerificationsResponseDataItemRequestedInformationItem(
                             actionUrl: Optional("action_url"),
+                            allowsNonUsAddress: Optional(true),
                             alternativeDocumentLabel: Optional("alternative_document_label"),
                             detailsLabel: Optional("details_label"),
                             detailsRequired: Optional(true),
@@ -1352,6 +1358,7 @@ import WhopSDK
                     requestedInformation: Optional([
                         ListVerificationsResponseDataItemRequestedInformationItem(
                             actionUrl: Optional("action_url"),
+                            allowsNonUsAddress: Optional(true),
                             alternativeDocumentLabel: Optional("alternative_document_label"),
                             detailsLabel: Optional("details_label"),
                             detailsRequired: Optional(true),
@@ -1441,6 +1448,7 @@ import WhopSDK
                         ),
                         ListVerificationsResponseDataItemRequestedInformationItem(
                             actionUrl: Optional("action_url"),
+                            allowsNonUsAddress: Optional(true),
                             alternativeDocumentLabel: Optional("alternative_document_label"),
                             detailsLabel: Optional("details_label"),
                             detailsRequired: Optional(true),
@@ -1634,6 +1642,7 @@ import WhopSDK
                   "requested_information": [
                     {
                       "action_url": "action_url",
+                      "allows_non_us_address": true,
                       "alternative_document_label": "IRS EIN letter (CP 575 or 147C) that shows your business's legal name and your EIN on the same letter",
                       "details_label": "details_label",
                       "details_required": true,
@@ -1790,6 +1799,7 @@ import WhopSDK
             requestedInformation: Optional([
                 CreateVerificationsResponseRequestedInformationItem(
                     actionUrl: Optional("action_url"),
+                    allowsNonUsAddress: Optional(true),
                     alternativeDocumentLabel: Optional("IRS EIN letter (CP 575 or 147C) that shows your business's legal name and your EIN on the same letter"),
                     detailsLabel: Optional("details_label"),
                     detailsRequired: Optional(true),
@@ -1993,6 +2003,7 @@ import WhopSDK
                   "requested_information": [
                     {
                       "action_url": "action_url",
+                      "allows_non_us_address": true,
                       "alternative_document_label": "alternative_document_label",
                       "details_label": "details_label",
                       "details_required": true,
@@ -2090,6 +2101,7 @@ import WhopSDK
                     },
                     {
                       "action_url": "action_url",
+                      "allows_non_us_address": true,
                       "alternative_document_label": "alternative_document_label",
                       "details_label": "details_label",
                       "details_required": true,
@@ -2321,6 +2333,7 @@ import WhopSDK
             requestedInformation: Optional([
                 CreateVerificationsResponseRequestedInformationItem(
                     actionUrl: Optional("action_url"),
+                    allowsNonUsAddress: Optional(true),
                     alternativeDocumentLabel: Optional("alternative_document_label"),
                     detailsLabel: Optional("details_label"),
                     detailsRequired: Optional(true),
@@ -2422,6 +2435,7 @@ import WhopSDK
                 ),
                 CreateVerificationsResponseRequestedInformationItem(
                     actionUrl: Optional("action_url"),
+                    allowsNonUsAddress: Optional(true),
                     alternativeDocumentLabel: Optional("alternative_document_label"),
                     detailsLabel: Optional("details_label"),
                     detailsRequired: Optional(true),
@@ -2626,6 +2640,7 @@ import WhopSDK
                   "requested_information": [
                     {
                       "action_url": "action_url",
+                      "allows_non_us_address": true,
                       "alternative_document_label": "IRS EIN letter (CP 575 or 147C) that shows your business's legal name and your EIN on the same letter",
                       "details_label": "details_label",
                       "details_required": true,
@@ -2782,6 +2797,7 @@ import WhopSDK
             requestedInformation: Optional([
                 RetrieveVerificationsResponseRequestedInformationItem(
                     actionUrl: Optional("action_url"),
+                    allowsNonUsAddress: Optional(true),
                     alternativeDocumentLabel: Optional("IRS EIN letter (CP 575 or 147C) that shows your business's legal name and your EIN on the same letter"),
                     detailsLabel: Optional("details_label"),
                     detailsRequired: Optional(true),
@@ -2981,6 +2997,7 @@ import WhopSDK
                   "requested_information": [
                     {
                       "action_url": "action_url",
+                      "allows_non_us_address": true,
                       "alternative_document_label": "alternative_document_label",
                       "details_label": "details_label",
                       "details_required": true,
@@ -3078,6 +3095,7 @@ import WhopSDK
                     },
                     {
                       "action_url": "action_url",
+                      "allows_non_us_address": true,
                       "alternative_document_label": "alternative_document_label",
                       "details_label": "details_label",
                       "details_required": true,
@@ -3309,6 +3327,7 @@ import WhopSDK
             requestedInformation: Optional([
                 RetrieveVerificationsResponseRequestedInformationItem(
                     actionUrl: Optional("action_url"),
+                    allowsNonUsAddress: Optional(true),
                     alternativeDocumentLabel: Optional("alternative_document_label"),
                     detailsLabel: Optional("details_label"),
                     detailsRequired: Optional(true),
@@ -3410,6 +3429,7 @@ import WhopSDK
                 ),
                 RetrieveVerificationsResponseRequestedInformationItem(
                     actionUrl: Optional("action_url"),
+                    allowsNonUsAddress: Optional(true),
                     alternativeDocumentLabel: Optional("alternative_document_label"),
                     detailsLabel: Optional("details_label"),
                     detailsRequired: Optional(true),
@@ -3666,6 +3686,7 @@ import WhopSDK
                   "requested_information": [
                     {
                       "action_url": "action_url",
+                      "allows_non_us_address": true,
                       "alternative_document_label": "IRS EIN letter (CP 575 or 147C) that shows your business's legal name and your EIN on the same letter",
                       "details_label": "details_label",
                       "details_required": true,
@@ -3822,6 +3843,7 @@ import WhopSDK
             requestedInformation: Optional([
                 UpdateVerificationsResponseRequestedInformationItem(
                     actionUrl: Optional("action_url"),
+                    allowsNonUsAddress: Optional(true),
                     alternativeDocumentLabel: Optional("IRS EIN letter (CP 575 or 147C) that shows your business's legal name and your EIN on the same letter"),
                     detailsLabel: Optional("details_label"),
                     detailsRequired: Optional(true),
@@ -4026,6 +4048,7 @@ import WhopSDK
                   "requested_information": [
                     {
                       "action_url": "action_url",
+                      "allows_non_us_address": true,
                       "alternative_document_label": "alternative_document_label",
                       "details_label": "details_label",
                       "details_required": true,
@@ -4123,6 +4146,7 @@ import WhopSDK
                     },
                     {
                       "action_url": "action_url",
+                      "allows_non_us_address": true,
                       "alternative_document_label": "alternative_document_label",
                       "details_label": "details_label",
                       "details_required": true,
@@ -4354,6 +4378,7 @@ import WhopSDK
             requestedInformation: Optional([
                 UpdateVerificationsResponseRequestedInformationItem(
                     actionUrl: Optional("action_url"),
+                    allowsNonUsAddress: Optional(true),
                     alternativeDocumentLabel: Optional("alternative_document_label"),
                     detailsLabel: Optional("details_label"),
                     detailsRequired: Optional(true),
@@ -4455,6 +4480,7 @@ import WhopSDK
                 ),
                 UpdateVerificationsResponseRequestedInformationItem(
                     actionUrl: Optional("action_url"),
+                    allowsNonUsAddress: Optional(true),
                     alternativeDocumentLabel: Optional("alternative_document_label"),
                     detailsLabel: Optional("details_label"),
                     detailsRequired: Optional(true),

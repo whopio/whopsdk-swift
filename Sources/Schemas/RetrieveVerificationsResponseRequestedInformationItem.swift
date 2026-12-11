@@ -3,6 +3,8 @@ import Foundation
 public struct RetrieveVerificationsResponseRequestedInformationItem: Codable, Hashable, Sendable {
     /// URL for a related action, such as completing liveness verification or viewing a payment. Absent when no action is available.
     public let actionUrl: String?
+    /// Present and `true` when this item accepts an operating address outside the 50 US states and the District of Columbia.
+    public let allowsNonUsAddress: Bool?
     /// A document that answers this item in place of `value`, such as an IRS EIN letter when the EIN could not be matched. Send its pages in `files`, with or without a corrected `value`. Absent when only `value` is accepted.
     public let alternativeDocumentLabel: String?
     /// Follow-up prompt shown with this requirement.
@@ -44,6 +46,7 @@ public struct RetrieveVerificationsResponseRequestedInformationItem: Codable, Ha
 
     public init(
         actionUrl: String? = nil,
+        allowsNonUsAddress: Bool? = nil,
         alternativeDocumentLabel: String? = nil,
         detailsLabel: String? = nil,
         detailsRequired: Bool? = nil,
@@ -65,6 +68,7 @@ public struct RetrieveVerificationsResponseRequestedInformationItem: Codable, Ha
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.actionUrl = actionUrl
+        self.allowsNonUsAddress = allowsNonUsAddress
         self.alternativeDocumentLabel = alternativeDocumentLabel
         self.detailsLabel = detailsLabel
         self.detailsRequired = detailsRequired
@@ -89,6 +93,7 @@ public struct RetrieveVerificationsResponseRequestedInformationItem: Codable, Ha
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.actionUrl = try container.decodeIfPresent(String.self, forKey: .actionUrl)
+        self.allowsNonUsAddress = try container.decodeIfPresent(Bool.self, forKey: .allowsNonUsAddress)
         self.alternativeDocumentLabel = try container.decodeIfPresent(String.self, forKey: .alternativeDocumentLabel)
         self.detailsLabel = try container.decodeIfPresent(String.self, forKey: .detailsLabel)
         self.detailsRequired = try container.decodeIfPresent(Bool.self, forKey: .detailsRequired)
@@ -114,6 +119,7 @@ public struct RetrieveVerificationsResponseRequestedInformationItem: Codable, Ha
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encodeIfPresent(self.actionUrl, forKey: .actionUrl)
+        try container.encodeIfPresent(self.allowsNonUsAddress, forKey: .allowsNonUsAddress)
         try container.encodeIfPresent(self.alternativeDocumentLabel, forKey: .alternativeDocumentLabel)
         try container.encodeIfPresent(self.detailsLabel, forKey: .detailsLabel)
         try container.encodeIfPresent(self.detailsRequired, forKey: .detailsRequired)
@@ -137,6 +143,7 @@ public struct RetrieveVerificationsResponseRequestedInformationItem: Codable, Ha
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
         case actionUrl = "action_url"
+        case allowsNonUsAddress = "allows_non_us_address"
         case alternativeDocumentLabel = "alternative_document_label"
         case detailsLabel = "details_label"
         case detailsRequired = "details_required"
