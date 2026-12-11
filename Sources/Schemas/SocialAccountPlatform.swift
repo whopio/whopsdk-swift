@@ -16,4 +16,5 @@ public enum SocialAccountPlatform: String, Codable, Hashable, CaseIterable, Send
     case aimerce
     case stripe
     case shopify
+    case square
 }

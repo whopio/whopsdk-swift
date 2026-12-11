@@ -1,6 +1,6 @@
 import Foundation
 
-/// The platform to connect the external account on. Use `tiktok` to connect the authenticated user’s TikTok profile, `linkedin` for their LinkedIn profile, `youtube` for their YouTube channel, or `x` for their X profile. Use `stripe` to let Whop read the past payments of the account’s Stripe account: pass `account_id`, and the user installs Whop’s app in Stripe. It requires the `payout:account:update` scope instead of `social_account:create`.
+/// The platform to connect the external account on. Use `tiktok` to connect the authenticated user’s TikTok profile, `linkedin` for their LinkedIn profile, `youtube` for their YouTube channel, or `x` for their X profile. Use `stripe` to let Whop read the past payments of the account’s Stripe account: pass `account_id`, and the user installs Whop’s app in Stripe. Use `square` to let Whop read the past payments of the account’s Square account: pass `account_id`, and the user approves Whop’s app in Square. `stripe` and `square` require the `payout:account:update` scope instead of `social_account:create`.
 public enum ConnectSocialAccountsRequestPlatform: String, Codable, Hashable, CaseIterable, Sendable {
     case tiktok
     case linkedin
@@ -8,4 +8,5 @@ public enum ConnectSocialAccountsRequestPlatform: String, Codable, Hashable, Cas
     case x
     case quickbooks
     case stripe
+    case square
 }

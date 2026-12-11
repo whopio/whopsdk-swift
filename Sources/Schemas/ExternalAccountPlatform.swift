@@ -14,4 +14,5 @@ public enum ExternalAccountPlatform: String, Codable, Hashable, CaseIterable, Se
     case aimerce
     case stripe
     case shopify
+    case square
 }
