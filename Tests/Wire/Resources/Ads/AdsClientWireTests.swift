@@ -386,6 +386,8 @@ import WhopSDK
                       "custom_event_values": {
                         "booked_detail": 4820
                       },
+                      "decline_note": "This promotes last year's cohort.",
+                      "decline_reason": "off_brand",
                       "delivery_status": "rejected",
                       "descriptions": [
                         {
@@ -533,6 +535,8 @@ import WhopSDK
                     customEventValues: [
                         "booked_detail": JSONValue.number(4820)
                     ],
+                    declineNote: Nullable<String>.value("This promotes last year's cohort."),
+                    declineReason: Nullable<AdDeclineReason>.value(AdDeclineReason.offBrand),
                     deliveryStatus: AdDeliveryStatus.rejected,
                     descriptions: [
                         AdText(
@@ -717,6 +721,8 @@ import WhopSDK
                           "key": "value"
                         }
                       },
+                      "decline_note": "decline_note",
+                      "decline_reason": "off_brand",
                       "delivery_status": "rejected",
                       "descriptions": [
                         {
@@ -894,6 +900,8 @@ import WhopSDK
                           "key": "value"
                         }
                       },
+                      "decline_note": "decline_note",
+                      "decline_reason": "off_brand",
                       "delivery_status": "rejected",
                       "descriptions": [
                         {
@@ -1095,6 +1103,8 @@ import WhopSDK
                             ]
                         )
                     ],
+                    declineNote: Nullable<String>.value("decline_note"),
+                    declineReason: Nullable<AdDeclineReason>.value(AdDeclineReason.offBrand),
                     deliveryStatus: AdDeliveryStatus.rejected,
                     descriptions: [
                         AdText(
@@ -1278,6 +1288,8 @@ import WhopSDK
                             ]
                         )
                     ],
+                    declineNote: Nullable<String>.value("decline_note"),
+                    declineReason: Nullable<AdDeclineReason>.value(AdDeclineReason.offBrand),
                     deliveryStatus: AdDeliveryStatus.rejected,
                     descriptions: [
                         AdText(
@@ -1448,6 +1460,8 @@ import WhopSDK
                   "custom_event_values": {
                     "booked_detail": 4820
                   },
+                  "decline_note": "This promotes last year's cohort.",
+                  "decline_reason": "off_brand",
                   "delivery_status": "rejected",
                   "descriptions": [
                     {
@@ -1583,6 +1597,8 @@ import WhopSDK
             customEventValues: [
                 "booked_detail": JSONValue.number(4820)
             ],
+            declineNote: Nullable<String>.value("This promotes last year's cohort."),
+            declineReason: Nullable<AdDeclineReason>.value(AdDeclineReason.offBrand),
             deliveryStatus: AdDeliveryStatus.rejected,
             descriptions: [
                 AdText(
@@ -1750,6 +1766,8 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "decline_note": "decline_note",
+                  "decline_reason": "off_brand",
                   "delivery_status": "rejected",
                   "descriptions": [
                     {
@@ -1939,6 +1957,8 @@ import WhopSDK
                     ]
                 )
             ],
+            declineNote: Nullable<String>.value("decline_note"),
+            declineReason: Nullable<AdDeclineReason>.value(AdDeclineReason.offBrand),
             deliveryStatus: AdDeliveryStatus.rejected,
             descriptions: [
                 AdText(
@@ -2102,6 +2122,8 @@ import WhopSDK
                   "custom_event_values": {
                     "booked_detail": 4820
                   },
+                  "decline_note": "This promotes last year's cohort.",
+                  "decline_reason": "off_brand",
                   "delivery_status": "rejected",
                   "descriptions": [
                     {
@@ -2237,6 +2259,8 @@ import WhopSDK
             customEventValues: [
                 "booked_detail": JSONValue.number(4820)
             ],
+            declineNote: Nullable<String>.value("This promotes last year's cohort."),
+            declineReason: Nullable<AdDeclineReason>.value(AdDeclineReason.offBrand),
             deliveryStatus: AdDeliveryStatus.rejected,
             descriptions: [
                 AdText(
@@ -2404,6 +2428,8 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "decline_note": "decline_note",
+                  "decline_reason": "off_brand",
                   "delivery_status": "rejected",
                   "descriptions": [
                     {
@@ -2593,6 +2619,8 @@ import WhopSDK
                     ]
                 )
             ],
+            declineNote: Nullable<String>.value("decline_note"),
+            declineReason: Nullable<AdDeclineReason>.value(AdDeclineReason.offBrand),
             deliveryStatus: AdDeliveryStatus.rejected,
             descriptions: [
                 AdText(
@@ -2812,6 +2840,8 @@ import WhopSDK
                   "custom_event_values": {
                     "booked_detail": 4820
                   },
+                  "decline_note": "This promotes last year's cohort.",
+                  "decline_reason": "off_brand",
                   "delivery_status": "rejected",
                   "descriptions": [
                     {
@@ -2947,6 +2977,8 @@ import WhopSDK
             customEventValues: [
                 "booked_detail": JSONValue.number(4820)
             ],
+            declineNote: Nullable<String>.value("This promotes last year's cohort."),
+            declineReason: Nullable<AdDeclineReason>.value(AdDeclineReason.offBrand),
             deliveryStatus: AdDeliveryStatus.rejected,
             descriptions: [
                 AdText(
@@ -3115,6 +3147,8 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "decline_note": "decline_note",
+                  "decline_reason": "off_brand",
                   "delivery_status": "rejected",
                   "descriptions": [
                     {
@@ -3304,6 +3338,8 @@ import WhopSDK
                     ]
                 )
             ],
+            declineNote: Nullable<String>.value("decline_note"),
+            declineReason: Nullable<AdDeclineReason>.value(AdDeclineReason.offBrand),
             deliveryStatus: AdDeliveryStatus.rejected,
             descriptions: [
                 AdText(
@@ -3468,6 +3504,8 @@ import WhopSDK
                   "custom_event_values": {
                     "booked_detail": 4820
                   },
+                  "decline_note": "This promotes last year's cohort.",
+                  "decline_reason": "off_brand",
                   "delivery_status": "rejected",
                   "descriptions": [
                     {
@@ -3603,6 +3641,8 @@ import WhopSDK
             customEventValues: [
                 "booked_detail": JSONValue.number(4820)
             ],
+            declineNote: Nullable<String>.value("This promotes last year's cohort."),
+            declineReason: Nullable<AdDeclineReason>.value(AdDeclineReason.offBrand),
             deliveryStatus: AdDeliveryStatus.rejected,
             descriptions: [
                 AdText(
@@ -3771,6 +3811,8 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "decline_note": "decline_note",
+                  "decline_reason": "off_brand",
                   "delivery_status": "rejected",
                   "descriptions": [
                     {
@@ -3960,6 +4002,8 @@ import WhopSDK
                     ]
                 )
             ],
+            declineNote: Nullable<String>.value("decline_note"),
+            declineReason: Nullable<AdDeclineReason>.value(AdDeclineReason.offBrand),
             deliveryStatus: AdDeliveryStatus.rejected,
             descriptions: [
                 AdText(
@@ -4052,6 +4096,1332 @@ import WhopSDK
         try #require(response == expectedResponse)
     }
 
+    @Test func approve1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "ad_campaign": {
+                    "id": "adcamp_xxxxxxxxxxxxxx"
+                  },
+                  "ad_group": {
+                    "id": "adcamp_xxxxxxxxxxxxxx"
+                  },
+                  "added_to_cart_value": 1850,
+                  "added_to_carts": 74,
+                  "appeal_available_at": "2026-01-01T12:00:00.000Z",
+                  "call_to_action": "learn_more",
+                  "click_through_rate": 0.0209,
+                  "clicks": 1337,
+                  "completed_registration_value": 95,
+                  "completed_registrations": 19,
+                  "contact_value": 175,
+                  "contacts": 27,
+                  "content_review": {
+                    "blocked_by_website": false,
+                    "status": "reviewed",
+                    "tags": [
+                      {
+                        "blocking": true,
+                        "locations": [
+                          "creative"
+                        ],
+                        "message": "message",
+                        "title": "title"
+                      }
+                    ]
+                  },
+                  "cost_per_added_to_cart": 6.515675675675676,
+                  "cost_per_click": 0.45,
+                  "cost_per_completed_registration": 25.37684210526316,
+                  "cost_per_contact": 17.85777777777778,
+                  "cost_per_lead": 3.984793388429752,
+                  "cost_per_mille": 9.42,
+                  "cost_per_purchase": 12.68842105263158,
+                  "cost_per_result": 12.68842105263158,
+                  "cost_per_schedule": 10.48173913043478,
+                  "cost_per_submitted_application": 40.18,
+                  "cost_per_unique_click": 0.48,
+                  "cost_per_viewed_content": 0.2253084112149533,
+                  "created_at": "2026-01-01T12:00:00.000Z",
+                  "creatives": [
+                    {
+                      "crop": {
+                        "height": 1000,
+                        "width": 1000,
+                        "x": 40,
+                        "y": 0
+                      },
+                      "format": "square",
+                      "id": "file_xxxxxxxxxxxxxx",
+                      "language": "language",
+                      "media_type": "image",
+                      "source_id": "file_xxxxxxxxxxxxxx",
+                      "url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+                    }
+                  ],
+                  "custom_conversions": 63,
+                  "custom_event_counts": {
+                    "booked_detail": 63
+                  },
+                  "custom_event_values": {
+                    "booked_detail": 4820
+                  },
+                  "decline_note": "This promotes last year's cohort.",
+                  "decline_reason": "off_brand",
+                  "delivery_status": "rejected",
+                  "descriptions": [
+                    {
+                      "language": "language",
+                      "text": "Austin's mobile detailers"
+                    }
+                  ],
+                  "frequency": 1.1,
+                  "headlines": [
+                    {
+                      "language": "language",
+                      "text": "Austin's mobile detailers"
+                    }
+                  ],
+                  "id": "ad_xxxxxxxxxxxxxx",
+                  "impressions": 51204,
+                  "issues": [
+                    {
+                      "category": "information",
+                      "id": "adiss_xxxxxxxxxxxxxx",
+                      "message": "Your ad didn't pass our content review. Update it to follow our ad guidelines and resubmit.",
+                      "resource_id": "ad_xxxxxxxxxxxxxx",
+                      "resource_type": "ad_campaign",
+                      "title": "Ad issue"
+                    }
+                  ],
+                  "lead_value": 1180,
+                  "leads": 121,
+                  "link_clicks": 1071,
+                  "primary_texts": [
+                    {
+                      "language": "language",
+                      "text": "Austin's mobile detailers"
+                    }
+                  ],
+                  "purchase_value": 9462,
+                  "purchases": 38,
+                  "reach": 0,
+                  "result_event": "purchase",
+                  "result_event_name": "booked_detail",
+                  "results": 38,
+                  "return_on_ad_spend": 19.62419113987058,
+                  "schedule_value": 640,
+                  "schedules": 46,
+                  "spend": 482.16,
+                  "spend_currency": "usd",
+                  "status": "active",
+                  "submitted_application_value": 300,
+                  "submitted_applications": 12,
+                  "title": "Hero video (Copy 1)",
+                  "unique_click_through_rate": 1.1,
+                  "unique_clicks": 1012,
+                  "updated_at": "2026-01-01T12:00:00.000Z",
+                  "url": "https://shinetime.example/ceramic-coating",
+                  "url_parameters": {
+                    "key": "value"
+                  },
+                  "viewed_content_value": 0,
+                  "viewed_contents": 2140
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = Ad(
+            adCampaign: AdEntityReference(
+                id: "adcamp_xxxxxxxxxxxxxx"
+            ),
+            adGroup: AdEntityReference(
+                id: "adcamp_xxxxxxxxxxxxxx"
+            ),
+            addedToCartValue: 1850,
+            addedToCarts: 74,
+            appealAvailableAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            callToAction: Nullable<AdCallToAction>.value(AdCallToAction.learnMore),
+            clickThroughRate: 0.0209,
+            clicks: 1337,
+            completedRegistrationValue: 95,
+            completedRegistrations: 19,
+            contactValue: 175,
+            contacts: 27,
+            contentReview: AdContentReview(
+                blockedByWebsite: false,
+                status: AdContentReviewStatus.reviewed,
+                tags: [
+                    AdContentReviewTag(
+                        blocking: true,
+                        locations: [
+                            AdContentReviewTagLocationsItem.creative
+                        ],
+                        message: "message",
+                        title: "title"
+                    )
+                ]
+            ),
+            costPerAddedToCart: Nullable<Double>.value(6.515675675675676),
+            costPerClick: 0.45,
+            costPerCompletedRegistration: Nullable<Double>.value(25.37684210526316),
+            costPerContact: Nullable<Double>.value(17.85777777777778),
+            costPerLead: Nullable<Double>.value(3.984793388429752),
+            costPerMille: 9.42,
+            costPerPurchase: Nullable<Double>.value(12.68842105263158),
+            costPerResult: Nullable<Double>.value(12.68842105263158),
+            costPerSchedule: Nullable<Double>.value(10.48173913043478),
+            costPerSubmittedApplication: Nullable<Double>.value(40.18),
+            costPerUniqueClick: Nullable<Double>.value(0.48),
+            costPerViewedContent: Nullable<Double>.value(0.2253084112149533),
+            createdAt: "2026-01-01T12:00:00.000Z",
+            creatives: [
+                AdCreative(
+                    crop: Nullable<AdCreativeCrop>.value(AdCreativeCrop(
+                        height: 1000,
+                        width: 1000,
+                        x: 40,
+                        y: 0
+                    )),
+                    format: Nullable<AdCreativeFormat>.value(AdCreativeFormat.square),
+                    id: "file_xxxxxxxxxxxxxx",
+                    language: Nullable<String>.value("language"),
+                    mediaType: Nullable<String>.value("image"),
+                    sourceId: Nullable<String>.value("file_xxxxxxxxxxxxxx"),
+                    url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx")
+                )
+            ],
+            customConversions: 63,
+            customEventCounts: [
+                "booked_detail": JSONValue.number(63)
+            ],
+            customEventValues: [
+                "booked_detail": JSONValue.number(4820)
+            ],
+            declineNote: Nullable<String>.value("This promotes last year's cohort."),
+            declineReason: Nullable<AdDeclineReason>.value(AdDeclineReason.offBrand),
+            deliveryStatus: AdDeliveryStatus.rejected,
+            descriptions: [
+                AdText(
+                    language: Nullable<String>.value("language"),
+                    text: "Austin's mobile detailers"
+                )
+            ],
+            frequency: Nullable<Double>.value(1.1),
+            headlines: [
+                AdText(
+                    language: Nullable<String>.value("language"),
+                    text: "Austin's mobile detailers"
+                )
+            ],
+            id: "ad_xxxxxxxxxxxxxx",
+            impressions: 51204,
+            issues: [
+                AdPlatformIssue(
+                    category: AdPlatformIssueCategory.information,
+                    id: "adiss_xxxxxxxxxxxxxx",
+                    message: "Your ad didn't pass our content review. Update it to follow our ad guidelines and resubmit.",
+                    resourceId: Nullable<String>.value("ad_xxxxxxxxxxxxxx"),
+                    resourceType: AdPlatformIssueResourceType.adCampaign,
+                    title: "Ad issue"
+                )
+            ],
+            leadValue: 1180,
+            leads: 121,
+            linkClicks: 1071,
+            primaryTexts: [
+                AdText(
+                    language: Nullable<String>.value("language"),
+                    text: "Austin's mobile detailers"
+                )
+            ],
+            purchaseValue: 9462,
+            purchases: 38,
+            reach: 0,
+            resultEvent: Nullable<AdResultEvent>.value(AdResultEvent.purchase),
+            resultEventName: Nullable<String>.value("booked_detail"),
+            results: Nullable<Double>.value(38),
+            returnOnAdSpend: 19.62419113987058,
+            scheduleValue: 640,
+            schedules: 46,
+            spend: 482.16,
+            spendCurrency: Nullable<String>.value("usd"),
+            status: AdStatus.active,
+            submittedApplicationValue: 300,
+            submittedApplications: 12,
+            title: Nullable<String>.value("Hero video (Copy 1)"),
+            uniqueClickThroughRate: Nullable<Double>.value(1.1),
+            uniqueClicks: 1012,
+            updatedAt: "2026-01-01T12:00:00.000Z",
+            url: Nullable<String>.value("https://shinetime.example/ceramic-coating"),
+            urlParameters: [
+                "key": JSONValue.string("value")
+            ],
+            viewedContentValue: 0,
+            viewedContents: 2140
+        )
+        let response = try await client.ads.approve(
+            id: "id",
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func approve2() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "ad_campaign": {
+                    "id": "id"
+                  },
+                  "ad_group": {
+                    "id": "id"
+                  },
+                  "added_to_cart_value": 1.1,
+                  "added_to_carts": 1.1,
+                  "appeal_available_at": "appeal_available_at",
+                  "call_to_action": "learn_more",
+                  "click_through_rate": 1.1,
+                  "clicks": 1.1,
+                  "completed_registration_value": 1.1,
+                  "completed_registrations": 1.1,
+                  "contact_value": 1.1,
+                  "contacts": 1.1,
+                  "content_review": {
+                    "blocked_by_website": true,
+                    "status": "reviewed",
+                    "tags": [
+                      {
+                        "blocking": true,
+                        "locations": [
+                          "creative",
+                          "creative"
+                        ],
+                        "message": "message",
+                        "title": "title"
+                      },
+                      {
+                        "blocking": true,
+                        "locations": [
+                          "creative",
+                          "creative"
+                        ],
+                        "message": "message",
+                        "title": "title"
+                      }
+                    ]
+                  },
+                  "cost_per_added_to_cart": 1.1,
+                  "cost_per_click": 1.1,
+                  "cost_per_completed_registration": 1.1,
+                  "cost_per_contact": 1.1,
+                  "cost_per_lead": 1.1,
+                  "cost_per_mille": 1.1,
+                  "cost_per_purchase": 1.1,
+                  "cost_per_result": 1.1,
+                  "cost_per_schedule": 1.1,
+                  "cost_per_submitted_application": 1.1,
+                  "cost_per_unique_click": 1.1,
+                  "cost_per_viewed_content": 1.1,
+                  "created_at": "created_at",
+                  "creatives": [
+                    {
+                      "crop": {
+                        "height": 1.1,
+                        "width": 1.1,
+                        "x": 1.1,
+                        "y": 1.1
+                      },
+                      "format": "square",
+                      "id": "id",
+                      "language": "language",
+                      "media_type": "media_type",
+                      "source_id": "source_id",
+                      "url": "url"
+                    },
+                    {
+                      "crop": {
+                        "height": 1.1,
+                        "width": 1.1,
+                        "x": 1.1,
+                        "y": 1.1
+                      },
+                      "format": "square",
+                      "id": "id",
+                      "language": "language",
+                      "media_type": "media_type",
+                      "source_id": "source_id",
+                      "url": "url"
+                    }
+                  ],
+                  "custom_conversions": 1.1,
+                  "custom_event_counts": {
+                    "custom_event_counts": {
+                      "key": "value"
+                    }
+                  },
+                  "custom_event_values": {
+                    "custom_event_values": {
+                      "key": "value"
+                    }
+                  },
+                  "decline_note": "decline_note",
+                  "decline_reason": "off_brand",
+                  "delivery_status": "rejected",
+                  "descriptions": [
+                    {
+                      "language": "language",
+                      "text": "text"
+                    },
+                    {
+                      "language": "language",
+                      "text": "text"
+                    }
+                  ],
+                  "frequency": 1.1,
+                  "headlines": [
+                    {
+                      "language": "language",
+                      "text": "text"
+                    },
+                    {
+                      "language": "language",
+                      "text": "text"
+                    }
+                  ],
+                  "id": "id",
+                  "impressions": 1.1,
+                  "issues": [
+                    {
+                      "category": "information",
+                      "id": "id",
+                      "message": "message",
+                      "resource_id": "resource_id",
+                      "resource_type": "ad_campaign",
+                      "title": "title"
+                    },
+                    {
+                      "category": "information",
+                      "id": "id",
+                      "message": "message",
+                      "resource_id": "resource_id",
+                      "resource_type": "ad_campaign",
+                      "title": "title"
+                    }
+                  ],
+                  "lead_value": 1.1,
+                  "leads": 1.1,
+                  "link_clicks": 1.1,
+                  "primary_texts": [
+                    {
+                      "language": "language",
+                      "text": "text"
+                    },
+                    {
+                      "language": "language",
+                      "text": "text"
+                    }
+                  ],
+                  "purchase_value": 1.1,
+                  "purchases": 1.1,
+                  "reach": 1.1,
+                  "result_event": "purchase",
+                  "result_event_name": "result_event_name",
+                  "results": 1.1,
+                  "return_on_ad_spend": 1.1,
+                  "schedule_value": 1.1,
+                  "schedules": 1.1,
+                  "spend": 1.1,
+                  "spend_currency": "spend_currency",
+                  "status": "active",
+                  "submitted_application_value": 1.1,
+                  "submitted_applications": 1.1,
+                  "title": "title",
+                  "unique_click_through_rate": 1.1,
+                  "unique_clicks": 1.1,
+                  "updated_at": "updated_at",
+                  "url": "url",
+                  "url_parameters": {
+                    "url_parameters": {
+                      "key": "value"
+                    }
+                  },
+                  "viewed_content_value": 1.1,
+                  "viewed_contents": 1.1
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = Ad(
+            adCampaign: AdEntityReference(
+                id: "id"
+            ),
+            adGroup: AdEntityReference(
+                id: "id"
+            ),
+            addedToCartValue: 1.1,
+            addedToCarts: 1.1,
+            appealAvailableAt: Nullable<String>.value("appeal_available_at"),
+            callToAction: Nullable<AdCallToAction>.value(AdCallToAction.learnMore),
+            clickThroughRate: 1.1,
+            clicks: 1.1,
+            completedRegistrationValue: 1.1,
+            completedRegistrations: 1.1,
+            contactValue: 1.1,
+            contacts: 1.1,
+            contentReview: AdContentReview(
+                blockedByWebsite: true,
+                status: AdContentReviewStatus.reviewed,
+                tags: [
+                    AdContentReviewTag(
+                        blocking: true,
+                        locations: [
+                            AdContentReviewTagLocationsItem.creative,
+                            AdContentReviewTagLocationsItem.creative
+                        ],
+                        message: "message",
+                        title: "title"
+                    ),
+                    AdContentReviewTag(
+                        blocking: true,
+                        locations: [
+                            AdContentReviewTagLocationsItem.creative,
+                            AdContentReviewTagLocationsItem.creative
+                        ],
+                        message: "message",
+                        title: "title"
+                    )
+                ]
+            ),
+            costPerAddedToCart: Nullable<Double>.value(1.1),
+            costPerClick: 1.1,
+            costPerCompletedRegistration: Nullable<Double>.value(1.1),
+            costPerContact: Nullable<Double>.value(1.1),
+            costPerLead: Nullable<Double>.value(1.1),
+            costPerMille: 1.1,
+            costPerPurchase: Nullable<Double>.value(1.1),
+            costPerResult: Nullable<Double>.value(1.1),
+            costPerSchedule: Nullable<Double>.value(1.1),
+            costPerSubmittedApplication: Nullable<Double>.value(1.1),
+            costPerUniqueClick: Nullable<Double>.value(1.1),
+            costPerViewedContent: Nullable<Double>.value(1.1),
+            createdAt: "created_at",
+            creatives: [
+                AdCreative(
+                    crop: Nullable<AdCreativeCrop>.value(AdCreativeCrop(
+                        height: 1.1,
+                        width: 1.1,
+                        x: 1.1,
+                        y: 1.1
+                    )),
+                    format: Nullable<AdCreativeFormat>.value(AdCreativeFormat.square),
+                    id: "id",
+                    language: Nullable<String>.value("language"),
+                    mediaType: Nullable<String>.value("media_type"),
+                    sourceId: Nullable<String>.value("source_id"),
+                    url: Nullable<String>.value("url")
+                ),
+                AdCreative(
+                    crop: Nullable<AdCreativeCrop>.value(AdCreativeCrop(
+                        height: 1.1,
+                        width: 1.1,
+                        x: 1.1,
+                        y: 1.1
+                    )),
+                    format: Nullable<AdCreativeFormat>.value(AdCreativeFormat.square),
+                    id: "id",
+                    language: Nullable<String>.value("language"),
+                    mediaType: Nullable<String>.value("media_type"),
+                    sourceId: Nullable<String>.value("source_id"),
+                    url: Nullable<String>.value("url")
+                )
+            ],
+            customConversions: 1.1,
+            customEventCounts: [
+                "custom_event_counts": JSONValue.object(
+                    [
+                        "key": JSONValue.string("value")
+                    ]
+                )
+            ],
+            customEventValues: [
+                "custom_event_values": JSONValue.object(
+                    [
+                        "key": JSONValue.string("value")
+                    ]
+                )
+            ],
+            declineNote: Nullable<String>.value("decline_note"),
+            declineReason: Nullable<AdDeclineReason>.value(AdDeclineReason.offBrand),
+            deliveryStatus: AdDeliveryStatus.rejected,
+            descriptions: [
+                AdText(
+                    language: Nullable<String>.value("language"),
+                    text: "text"
+                ),
+                AdText(
+                    language: Nullable<String>.value("language"),
+                    text: "text"
+                )
+            ],
+            frequency: Nullable<Double>.value(1.1),
+            headlines: [
+                AdText(
+                    language: Nullable<String>.value("language"),
+                    text: "text"
+                ),
+                AdText(
+                    language: Nullable<String>.value("language"),
+                    text: "text"
+                )
+            ],
+            id: "id",
+            impressions: 1.1,
+            issues: [
+                AdPlatformIssue(
+                    category: AdPlatformIssueCategory.information,
+                    id: "id",
+                    message: "message",
+                    resourceId: Nullable<String>.value("resource_id"),
+                    resourceType: AdPlatformIssueResourceType.adCampaign,
+                    title: "title"
+                ),
+                AdPlatformIssue(
+                    category: AdPlatformIssueCategory.information,
+                    id: "id",
+                    message: "message",
+                    resourceId: Nullable<String>.value("resource_id"),
+                    resourceType: AdPlatformIssueResourceType.adCampaign,
+                    title: "title"
+                )
+            ],
+            leadValue: 1.1,
+            leads: 1.1,
+            linkClicks: 1.1,
+            primaryTexts: [
+                AdText(
+                    language: Nullable<String>.value("language"),
+                    text: "text"
+                ),
+                AdText(
+                    language: Nullable<String>.value("language"),
+                    text: "text"
+                )
+            ],
+            purchaseValue: 1.1,
+            purchases: 1.1,
+            reach: 1.1,
+            resultEvent: Nullable<AdResultEvent>.value(AdResultEvent.purchase),
+            resultEventName: Nullable<String>.value("result_event_name"),
+            results: Nullable<Double>.value(1.1),
+            returnOnAdSpend: 1.1,
+            scheduleValue: 1.1,
+            schedules: 1.1,
+            spend: 1.1,
+            spendCurrency: Nullable<String>.value("spend_currency"),
+            status: AdStatus.active,
+            submittedApplicationValue: 1.1,
+            submittedApplications: 1.1,
+            title: Nullable<String>.value("title"),
+            uniqueClickThroughRate: Nullable<Double>.value(1.1),
+            uniqueClicks: 1.1,
+            updatedAt: "updated_at",
+            url: Nullable<String>.value("url"),
+            urlParameters: [
+                "url_parameters": JSONValue.object(
+                    [
+                        "key": JSONValue.string("value")
+                    ]
+                )
+            ],
+            viewedContentValue: 1.1,
+            viewedContents: 1.1
+        )
+        let response = try await client.ads.approve(
+            id: "id",
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func decline1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "ad_campaign": {
+                    "id": "adcamp_xxxxxxxxxxxxxx"
+                  },
+                  "ad_group": {
+                    "id": "adcamp_xxxxxxxxxxxxxx"
+                  },
+                  "added_to_cart_value": 1850,
+                  "added_to_carts": 74,
+                  "appeal_available_at": "2026-01-01T12:00:00.000Z",
+                  "call_to_action": "learn_more",
+                  "click_through_rate": 0.0209,
+                  "clicks": 1337,
+                  "completed_registration_value": 95,
+                  "completed_registrations": 19,
+                  "contact_value": 175,
+                  "contacts": 27,
+                  "content_review": {
+                    "blocked_by_website": false,
+                    "status": "reviewed",
+                    "tags": [
+                      {
+                        "blocking": true,
+                        "locations": [
+                          "creative"
+                        ],
+                        "message": "message",
+                        "title": "title"
+                      }
+                    ]
+                  },
+                  "cost_per_added_to_cart": 6.515675675675676,
+                  "cost_per_click": 0.45,
+                  "cost_per_completed_registration": 25.37684210526316,
+                  "cost_per_contact": 17.85777777777778,
+                  "cost_per_lead": 3.984793388429752,
+                  "cost_per_mille": 9.42,
+                  "cost_per_purchase": 12.68842105263158,
+                  "cost_per_result": 12.68842105263158,
+                  "cost_per_schedule": 10.48173913043478,
+                  "cost_per_submitted_application": 40.18,
+                  "cost_per_unique_click": 0.48,
+                  "cost_per_viewed_content": 0.2253084112149533,
+                  "created_at": "2026-01-01T12:00:00.000Z",
+                  "creatives": [
+                    {
+                      "crop": {
+                        "height": 1000,
+                        "width": 1000,
+                        "x": 40,
+                        "y": 0
+                      },
+                      "format": "square",
+                      "id": "file_xxxxxxxxxxxxxx",
+                      "language": "language",
+                      "media_type": "image",
+                      "source_id": "file_xxxxxxxxxxxxxx",
+                      "url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+                    }
+                  ],
+                  "custom_conversions": 63,
+                  "custom_event_counts": {
+                    "booked_detail": 63
+                  },
+                  "custom_event_values": {
+                    "booked_detail": 4820
+                  },
+                  "decline_note": "This promotes last year's cohort.",
+                  "decline_reason": "off_brand",
+                  "delivery_status": "rejected",
+                  "descriptions": [
+                    {
+                      "language": "language",
+                      "text": "Austin's mobile detailers"
+                    }
+                  ],
+                  "frequency": 1.1,
+                  "headlines": [
+                    {
+                      "language": "language",
+                      "text": "Austin's mobile detailers"
+                    }
+                  ],
+                  "id": "ad_xxxxxxxxxxxxxx",
+                  "impressions": 51204,
+                  "issues": [
+                    {
+                      "category": "information",
+                      "id": "adiss_xxxxxxxxxxxxxx",
+                      "message": "Your ad didn't pass our content review. Update it to follow our ad guidelines and resubmit.",
+                      "resource_id": "ad_xxxxxxxxxxxxxx",
+                      "resource_type": "ad_campaign",
+                      "title": "Ad issue"
+                    }
+                  ],
+                  "lead_value": 1180,
+                  "leads": 121,
+                  "link_clicks": 1071,
+                  "primary_texts": [
+                    {
+                      "language": "language",
+                      "text": "Austin's mobile detailers"
+                    }
+                  ],
+                  "purchase_value": 9462,
+                  "purchases": 38,
+                  "reach": 0,
+                  "result_event": "purchase",
+                  "result_event_name": "booked_detail",
+                  "results": 38,
+                  "return_on_ad_spend": 19.62419113987058,
+                  "schedule_value": 640,
+                  "schedules": 46,
+                  "spend": 482.16,
+                  "spend_currency": "usd",
+                  "status": "active",
+                  "submitted_application_value": 300,
+                  "submitted_applications": 12,
+                  "title": "Hero video (Copy 1)",
+                  "unique_click_through_rate": 1.1,
+                  "unique_clicks": 1012,
+                  "updated_at": "2026-01-01T12:00:00.000Z",
+                  "url": "https://shinetime.example/ceramic-coating",
+                  "url_parameters": {
+                    "key": "value"
+                  },
+                  "viewed_content_value": 0,
+                  "viewed_contents": 2140
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = Ad(
+            adCampaign: AdEntityReference(
+                id: "adcamp_xxxxxxxxxxxxxx"
+            ),
+            adGroup: AdEntityReference(
+                id: "adcamp_xxxxxxxxxxxxxx"
+            ),
+            addedToCartValue: 1850,
+            addedToCarts: 74,
+            appealAvailableAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            callToAction: Nullable<AdCallToAction>.value(AdCallToAction.learnMore),
+            clickThroughRate: 0.0209,
+            clicks: 1337,
+            completedRegistrationValue: 95,
+            completedRegistrations: 19,
+            contactValue: 175,
+            contacts: 27,
+            contentReview: AdContentReview(
+                blockedByWebsite: false,
+                status: AdContentReviewStatus.reviewed,
+                tags: [
+                    AdContentReviewTag(
+                        blocking: true,
+                        locations: [
+                            AdContentReviewTagLocationsItem.creative
+                        ],
+                        message: "message",
+                        title: "title"
+                    )
+                ]
+            ),
+            costPerAddedToCart: Nullable<Double>.value(6.515675675675676),
+            costPerClick: 0.45,
+            costPerCompletedRegistration: Nullable<Double>.value(25.37684210526316),
+            costPerContact: Nullable<Double>.value(17.85777777777778),
+            costPerLead: Nullable<Double>.value(3.984793388429752),
+            costPerMille: 9.42,
+            costPerPurchase: Nullable<Double>.value(12.68842105263158),
+            costPerResult: Nullable<Double>.value(12.68842105263158),
+            costPerSchedule: Nullable<Double>.value(10.48173913043478),
+            costPerSubmittedApplication: Nullable<Double>.value(40.18),
+            costPerUniqueClick: Nullable<Double>.value(0.48),
+            costPerViewedContent: Nullable<Double>.value(0.2253084112149533),
+            createdAt: "2026-01-01T12:00:00.000Z",
+            creatives: [
+                AdCreative(
+                    crop: Nullable<AdCreativeCrop>.value(AdCreativeCrop(
+                        height: 1000,
+                        width: 1000,
+                        x: 40,
+                        y: 0
+                    )),
+                    format: Nullable<AdCreativeFormat>.value(AdCreativeFormat.square),
+                    id: "file_xxxxxxxxxxxxxx",
+                    language: Nullable<String>.value("language"),
+                    mediaType: Nullable<String>.value("image"),
+                    sourceId: Nullable<String>.value("file_xxxxxxxxxxxxxx"),
+                    url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx")
+                )
+            ],
+            customConversions: 63,
+            customEventCounts: [
+                "booked_detail": JSONValue.number(63)
+            ],
+            customEventValues: [
+                "booked_detail": JSONValue.number(4820)
+            ],
+            declineNote: Nullable<String>.value("This promotes last year's cohort."),
+            declineReason: Nullable<AdDeclineReason>.value(AdDeclineReason.offBrand),
+            deliveryStatus: AdDeliveryStatus.rejected,
+            descriptions: [
+                AdText(
+                    language: Nullable<String>.value("language"),
+                    text: "Austin's mobile detailers"
+                )
+            ],
+            frequency: Nullable<Double>.value(1.1),
+            headlines: [
+                AdText(
+                    language: Nullable<String>.value("language"),
+                    text: "Austin's mobile detailers"
+                )
+            ],
+            id: "ad_xxxxxxxxxxxxxx",
+            impressions: 51204,
+            issues: [
+                AdPlatformIssue(
+                    category: AdPlatformIssueCategory.information,
+                    id: "adiss_xxxxxxxxxxxxxx",
+                    message: "Your ad didn't pass our content review. Update it to follow our ad guidelines and resubmit.",
+                    resourceId: Nullable<String>.value("ad_xxxxxxxxxxxxxx"),
+                    resourceType: AdPlatformIssueResourceType.adCampaign,
+                    title: "Ad issue"
+                )
+            ],
+            leadValue: 1180,
+            leads: 121,
+            linkClicks: 1071,
+            primaryTexts: [
+                AdText(
+                    language: Nullable<String>.value("language"),
+                    text: "Austin's mobile detailers"
+                )
+            ],
+            purchaseValue: 9462,
+            purchases: 38,
+            reach: 0,
+            resultEvent: Nullable<AdResultEvent>.value(AdResultEvent.purchase),
+            resultEventName: Nullable<String>.value("booked_detail"),
+            results: Nullable<Double>.value(38),
+            returnOnAdSpend: 19.62419113987058,
+            scheduleValue: 640,
+            schedules: 46,
+            spend: 482.16,
+            spendCurrency: Nullable<String>.value("usd"),
+            status: AdStatus.active,
+            submittedApplicationValue: 300,
+            submittedApplications: 12,
+            title: Nullable<String>.value("Hero video (Copy 1)"),
+            uniqueClickThroughRate: Nullable<Double>.value(1.1),
+            uniqueClicks: 1012,
+            updatedAt: "2026-01-01T12:00:00.000Z",
+            url: Nullable<String>.value("https://shinetime.example/ceramic-coating"),
+            urlParameters: [
+                "key": JSONValue.string("value")
+            ],
+            viewedContentValue: 0,
+            viewedContents: 2140
+        )
+        let response = try await client.ads.decline(
+            id: "id",
+            request: .init(reason: .offBrand),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func decline2() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "ad_campaign": {
+                    "id": "id"
+                  },
+                  "ad_group": {
+                    "id": "id"
+                  },
+                  "added_to_cart_value": 1.1,
+                  "added_to_carts": 1.1,
+                  "appeal_available_at": "appeal_available_at",
+                  "call_to_action": "learn_more",
+                  "click_through_rate": 1.1,
+                  "clicks": 1.1,
+                  "completed_registration_value": 1.1,
+                  "completed_registrations": 1.1,
+                  "contact_value": 1.1,
+                  "contacts": 1.1,
+                  "content_review": {
+                    "blocked_by_website": true,
+                    "status": "reviewed",
+                    "tags": [
+                      {
+                        "blocking": true,
+                        "locations": [
+                          "creative",
+                          "creative"
+                        ],
+                        "message": "message",
+                        "title": "title"
+                      },
+                      {
+                        "blocking": true,
+                        "locations": [
+                          "creative",
+                          "creative"
+                        ],
+                        "message": "message",
+                        "title": "title"
+                      }
+                    ]
+                  },
+                  "cost_per_added_to_cart": 1.1,
+                  "cost_per_click": 1.1,
+                  "cost_per_completed_registration": 1.1,
+                  "cost_per_contact": 1.1,
+                  "cost_per_lead": 1.1,
+                  "cost_per_mille": 1.1,
+                  "cost_per_purchase": 1.1,
+                  "cost_per_result": 1.1,
+                  "cost_per_schedule": 1.1,
+                  "cost_per_submitted_application": 1.1,
+                  "cost_per_unique_click": 1.1,
+                  "cost_per_viewed_content": 1.1,
+                  "created_at": "created_at",
+                  "creatives": [
+                    {
+                      "crop": {
+                        "height": 1.1,
+                        "width": 1.1,
+                        "x": 1.1,
+                        "y": 1.1
+                      },
+                      "format": "square",
+                      "id": "id",
+                      "language": "language",
+                      "media_type": "media_type",
+                      "source_id": "source_id",
+                      "url": "url"
+                    },
+                    {
+                      "crop": {
+                        "height": 1.1,
+                        "width": 1.1,
+                        "x": 1.1,
+                        "y": 1.1
+                      },
+                      "format": "square",
+                      "id": "id",
+                      "language": "language",
+                      "media_type": "media_type",
+                      "source_id": "source_id",
+                      "url": "url"
+                    }
+                  ],
+                  "custom_conversions": 1.1,
+                  "custom_event_counts": {
+                    "custom_event_counts": {
+                      "key": "value"
+                    }
+                  },
+                  "custom_event_values": {
+                    "custom_event_values": {
+                      "key": "value"
+                    }
+                  },
+                  "decline_note": "decline_note",
+                  "decline_reason": "off_brand",
+                  "delivery_status": "rejected",
+                  "descriptions": [
+                    {
+                      "language": "language",
+                      "text": "text"
+                    },
+                    {
+                      "language": "language",
+                      "text": "text"
+                    }
+                  ],
+                  "frequency": 1.1,
+                  "headlines": [
+                    {
+                      "language": "language",
+                      "text": "text"
+                    },
+                    {
+                      "language": "language",
+                      "text": "text"
+                    }
+                  ],
+                  "id": "id",
+                  "impressions": 1.1,
+                  "issues": [
+                    {
+                      "category": "information",
+                      "id": "id",
+                      "message": "message",
+                      "resource_id": "resource_id",
+                      "resource_type": "ad_campaign",
+                      "title": "title"
+                    },
+                    {
+                      "category": "information",
+                      "id": "id",
+                      "message": "message",
+                      "resource_id": "resource_id",
+                      "resource_type": "ad_campaign",
+                      "title": "title"
+                    }
+                  ],
+                  "lead_value": 1.1,
+                  "leads": 1.1,
+                  "link_clicks": 1.1,
+                  "primary_texts": [
+                    {
+                      "language": "language",
+                      "text": "text"
+                    },
+                    {
+                      "language": "language",
+                      "text": "text"
+                    }
+                  ],
+                  "purchase_value": 1.1,
+                  "purchases": 1.1,
+                  "reach": 1.1,
+                  "result_event": "purchase",
+                  "result_event_name": "result_event_name",
+                  "results": 1.1,
+                  "return_on_ad_spend": 1.1,
+                  "schedule_value": 1.1,
+                  "schedules": 1.1,
+                  "spend": 1.1,
+                  "spend_currency": "spend_currency",
+                  "status": "active",
+                  "submitted_application_value": 1.1,
+                  "submitted_applications": 1.1,
+                  "title": "title",
+                  "unique_click_through_rate": 1.1,
+                  "unique_clicks": 1.1,
+                  "updated_at": "updated_at",
+                  "url": "url",
+                  "url_parameters": {
+                    "url_parameters": {
+                      "key": "value"
+                    }
+                  },
+                  "viewed_content_value": 1.1,
+                  "viewed_contents": 1.1
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = Ad(
+            adCampaign: AdEntityReference(
+                id: "id"
+            ),
+            adGroup: AdEntityReference(
+                id: "id"
+            ),
+            addedToCartValue: 1.1,
+            addedToCarts: 1.1,
+            appealAvailableAt: Nullable<String>.value("appeal_available_at"),
+            callToAction: Nullable<AdCallToAction>.value(AdCallToAction.learnMore),
+            clickThroughRate: 1.1,
+            clicks: 1.1,
+            completedRegistrationValue: 1.1,
+            completedRegistrations: 1.1,
+            contactValue: 1.1,
+            contacts: 1.1,
+            contentReview: AdContentReview(
+                blockedByWebsite: true,
+                status: AdContentReviewStatus.reviewed,
+                tags: [
+                    AdContentReviewTag(
+                        blocking: true,
+                        locations: [
+                            AdContentReviewTagLocationsItem.creative,
+                            AdContentReviewTagLocationsItem.creative
+                        ],
+                        message: "message",
+                        title: "title"
+                    ),
+                    AdContentReviewTag(
+                        blocking: true,
+                        locations: [
+                            AdContentReviewTagLocationsItem.creative,
+                            AdContentReviewTagLocationsItem.creative
+                        ],
+                        message: "message",
+                        title: "title"
+                    )
+                ]
+            ),
+            costPerAddedToCart: Nullable<Double>.value(1.1),
+            costPerClick: 1.1,
+            costPerCompletedRegistration: Nullable<Double>.value(1.1),
+            costPerContact: Nullable<Double>.value(1.1),
+            costPerLead: Nullable<Double>.value(1.1),
+            costPerMille: 1.1,
+            costPerPurchase: Nullable<Double>.value(1.1),
+            costPerResult: Nullable<Double>.value(1.1),
+            costPerSchedule: Nullable<Double>.value(1.1),
+            costPerSubmittedApplication: Nullable<Double>.value(1.1),
+            costPerUniqueClick: Nullable<Double>.value(1.1),
+            costPerViewedContent: Nullable<Double>.value(1.1),
+            createdAt: "created_at",
+            creatives: [
+                AdCreative(
+                    crop: Nullable<AdCreativeCrop>.value(AdCreativeCrop(
+                        height: 1.1,
+                        width: 1.1,
+                        x: 1.1,
+                        y: 1.1
+                    )),
+                    format: Nullable<AdCreativeFormat>.value(AdCreativeFormat.square),
+                    id: "id",
+                    language: Nullable<String>.value("language"),
+                    mediaType: Nullable<String>.value("media_type"),
+                    sourceId: Nullable<String>.value("source_id"),
+                    url: Nullable<String>.value("url")
+                ),
+                AdCreative(
+                    crop: Nullable<AdCreativeCrop>.value(AdCreativeCrop(
+                        height: 1.1,
+                        width: 1.1,
+                        x: 1.1,
+                        y: 1.1
+                    )),
+                    format: Nullable<AdCreativeFormat>.value(AdCreativeFormat.square),
+                    id: "id",
+                    language: Nullable<String>.value("language"),
+                    mediaType: Nullable<String>.value("media_type"),
+                    sourceId: Nullable<String>.value("source_id"),
+                    url: Nullable<String>.value("url")
+                )
+            ],
+            customConversions: 1.1,
+            customEventCounts: [
+                "custom_event_counts": JSONValue.object(
+                    [
+                        "key": JSONValue.string("value")
+                    ]
+                )
+            ],
+            customEventValues: [
+                "custom_event_values": JSONValue.object(
+                    [
+                        "key": JSONValue.string("value")
+                    ]
+                )
+            ],
+            declineNote: Nullable<String>.value("decline_note"),
+            declineReason: Nullable<AdDeclineReason>.value(AdDeclineReason.offBrand),
+            deliveryStatus: AdDeliveryStatus.rejected,
+            descriptions: [
+                AdText(
+                    language: Nullable<String>.value("language"),
+                    text: "text"
+                ),
+                AdText(
+                    language: Nullable<String>.value("language"),
+                    text: "text"
+                )
+            ],
+            frequency: Nullable<Double>.value(1.1),
+            headlines: [
+                AdText(
+                    language: Nullable<String>.value("language"),
+                    text: "text"
+                ),
+                AdText(
+                    language: Nullable<String>.value("language"),
+                    text: "text"
+                )
+            ],
+            id: "id",
+            impressions: 1.1,
+            issues: [
+                AdPlatformIssue(
+                    category: AdPlatformIssueCategory.information,
+                    id: "id",
+                    message: "message",
+                    resourceId: Nullable<String>.value("resource_id"),
+                    resourceType: AdPlatformIssueResourceType.adCampaign,
+                    title: "title"
+                ),
+                AdPlatformIssue(
+                    category: AdPlatformIssueCategory.information,
+                    id: "id",
+                    message: "message",
+                    resourceId: Nullable<String>.value("resource_id"),
+                    resourceType: AdPlatformIssueResourceType.adCampaign,
+                    title: "title"
+                )
+            ],
+            leadValue: 1.1,
+            leads: 1.1,
+            linkClicks: 1.1,
+            primaryTexts: [
+                AdText(
+                    language: Nullable<String>.value("language"),
+                    text: "text"
+                ),
+                AdText(
+                    language: Nullable<String>.value("language"),
+                    text: "text"
+                )
+            ],
+            purchaseValue: 1.1,
+            purchases: 1.1,
+            reach: 1.1,
+            resultEvent: Nullable<AdResultEvent>.value(AdResultEvent.purchase),
+            resultEventName: Nullable<String>.value("result_event_name"),
+            results: Nullable<Double>.value(1.1),
+            returnOnAdSpend: 1.1,
+            scheduleValue: 1.1,
+            schedules: 1.1,
+            spend: 1.1,
+            spendCurrency: Nullable<String>.value("spend_currency"),
+            status: AdStatus.active,
+            submittedApplicationValue: 1.1,
+            submittedApplications: 1.1,
+            title: Nullable<String>.value("title"),
+            uniqueClickThroughRate: Nullable<Double>.value(1.1),
+            uniqueClicks: 1.1,
+            updatedAt: "updated_at",
+            url: Nullable<String>.value("url"),
+            urlParameters: [
+                "url_parameters": JSONValue.object(
+                    [
+                        "key": JSONValue.string("value")
+                    ]
+                )
+            ],
+            viewedContentValue: 1.1,
+            viewedContents: 1.1
+        )
+        let response = try await client.ads.decline(
+            id: "id",
+            request: .init(reason: .offBrand),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
     @Test func duplicate1() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(
@@ -4126,6 +5496,8 @@ import WhopSDK
                       "custom_event_values": {
                         "booked_detail": 4820
                       },
+                      "decline_note": "This promotes last year's cohort.",
+                      "decline_reason": "off_brand",
                       "delivery_status": "rejected",
                       "descriptions": [
                         {
@@ -4265,6 +5637,8 @@ import WhopSDK
                     customEventValues: [
                         "booked_detail": JSONValue.number(4820)
                     ],
+                    declineNote: Nullable<String>.value("This promotes last year's cohort."),
+                    declineReason: Nullable<AdDeclineReason>.value(AdDeclineReason.offBrand),
                     deliveryStatus: AdDeliveryStatus.rejected,
                     descriptions: [
                         AdText(
@@ -4437,6 +5811,8 @@ import WhopSDK
                           "key": "value"
                         }
                       },
+                      "decline_note": "decline_note",
+                      "decline_reason": "off_brand",
                       "delivery_status": "rejected",
                       "descriptions": [
                         {
@@ -4614,6 +5990,8 @@ import WhopSDK
                           "key": "value"
                         }
                       },
+                      "decline_note": "decline_note",
+                      "decline_reason": "off_brand",
                       "delivery_status": "rejected",
                       "descriptions": [
                         {
@@ -4807,6 +6185,8 @@ import WhopSDK
                             ]
                         )
                     ],
+                    declineNote: Nullable<String>.value("decline_note"),
+                    declineReason: Nullable<AdDeclineReason>.value(AdDeclineReason.offBrand),
                     deliveryStatus: AdDeliveryStatus.rejected,
                     descriptions: [
                         AdText(
@@ -4990,6 +6370,8 @@ import WhopSDK
                             ]
                         )
                     ],
+                    declineNote: Nullable<String>.value("decline_note"),
+                    declineReason: Nullable<AdDeclineReason>.value(AdDeclineReason.offBrand),
                     deliveryStatus: AdDeliveryStatus.rejected,
                     descriptions: [
                         AdText(
@@ -5156,6 +6538,8 @@ import WhopSDK
                   "custom_event_values": {
                     "booked_detail": 4820
                   },
+                  "decline_note": "This promotes last year's cohort.",
+                  "decline_reason": "off_brand",
                   "delivery_status": "rejected",
                   "descriptions": [
                     {
@@ -5291,6 +6675,8 @@ import WhopSDK
             customEventValues: [
                 "booked_detail": JSONValue.number(4820)
             ],
+            declineNote: Nullable<String>.value("This promotes last year's cohort."),
+            declineReason: Nullable<AdDeclineReason>.value(AdDeclineReason.offBrand),
             deliveryStatus: AdDeliveryStatus.rejected,
             descriptions: [
                 AdText(
@@ -5458,6 +6844,8 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "decline_note": "decline_note",
+                  "decline_reason": "off_brand",
                   "delivery_status": "rejected",
                   "descriptions": [
                     {
@@ -5647,6 +7035,8 @@ import WhopSDK
                     ]
                 )
             ],
+            declineNote: Nullable<String>.value("decline_note"),
+            declineReason: Nullable<AdDeclineReason>.value(AdDeclineReason.offBrand),
             deliveryStatus: AdDeliveryStatus.rejected,
             descriptions: [
                 AdText(
@@ -5810,6 +7200,8 @@ import WhopSDK
                   "custom_event_values": {
                     "booked_detail": 4820
                   },
+                  "decline_note": "This promotes last year's cohort.",
+                  "decline_reason": "off_brand",
                   "delivery_status": "rejected",
                   "descriptions": [
                     {
@@ -5945,6 +7337,8 @@ import WhopSDK
             customEventValues: [
                 "booked_detail": JSONValue.number(4820)
             ],
+            declineNote: Nullable<String>.value("This promotes last year's cohort."),
+            declineReason: Nullable<AdDeclineReason>.value(AdDeclineReason.offBrand),
             deliveryStatus: AdDeliveryStatus.rejected,
             descriptions: [
                 AdText(
@@ -6112,6 +7506,8 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "decline_note": "decline_note",
+                  "decline_reason": "off_brand",
                   "delivery_status": "rejected",
                   "descriptions": [
                     {
@@ -6301,6 +7697,8 @@ import WhopSDK
                     ]
                 )
             ],
+            declineNote: Nullable<String>.value("decline_note"),
+            declineReason: Nullable<AdDeclineReason>.value(AdDeclineReason.offBrand),
             deliveryStatus: AdDeliveryStatus.rejected,
             descriptions: [
                 AdText(

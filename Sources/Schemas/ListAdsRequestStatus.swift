@@ -5,4 +5,6 @@ public enum ListAdsRequestStatus: String, Codable, Hashable, CaseIterable, Senda
     case paused
     case inReview = "in_review"
     case rejected
+    case pendingApproval = "pending_approval"
+    case declined
 }

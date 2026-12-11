@@ -315,6 +315,68 @@ public final class AdsClient: Sendable {
         )
     }
 
+    /// Approves an ad that another user added to your campaign. The ad becomes `active` and starts to run. Only an ad with the `status` `pending_approval` can be approved.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import WhopSDK
+    ///
+    /// private func main() async throws {
+    ///     let client = Whop(
+    ///         baseURL: "https://api.whop.com/api/v1",
+    ///         token: "<token>"
+    ///     )
+    ///
+    ///     _ = try await client.ads.approve(id: "id")
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter id: The ad ID.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func approve(id: String, requestOptions: RequestOptions? = nil) async throws -> Ad {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/ads/\(id)/approve",
+            requestOptions: requestOptions,
+            responseType: Ad.self
+        )
+    }
+
+    /// Declines an ad that another user added to your campaign. The ad becomes `declined` and never runs. Only an ad with the `status` `pending_approval` can be declined.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import WhopSDK
+    ///
+    /// private func main() async throws {
+    ///     let client = Whop(
+    ///         baseURL: "https://api.whop.com/api/v1",
+    ///         token: "<token>"
+    ///     )
+    ///
+    ///     _ = try await client.ads.decline(
+    ///         id: "id",
+    ///         request: .init(reason: .offBrand)
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter id: The ad ID.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func decline(id: String, request: Requests.DeclineAdsRequest, requestOptions: RequestOptions? = nil) async throws -> Ad {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/ads/\(id)/decline",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: Ad.self
+        )
+    }
+
     /// Copies an ad into its own ad group or into another one. Copies keep the source ad's active or paused state.
     ///
     /// ```swift

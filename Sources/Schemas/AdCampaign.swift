@@ -8,7 +8,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
     public let addedToCartValue: Double
     /// Whop pixel-attributed add-to-cart events, last-click.
     public let addedToCarts: Double
-    /// Whether Whop's ads engine can add creatives and adjust targeting on this campaign.
+    /// Deprecated: has no effect. An ad that another user adds to this campaign waits for the business's approval.
     public let allowsOptimizations: Bool
     /// The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead.
     public let budgetAmount: Nullable<Double>

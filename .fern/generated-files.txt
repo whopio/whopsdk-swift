@@ -121,6 +121,7 @@ Sources/Requests/Requests+CreateTradesRequest.swift
 Sources/Requests/Requests+CreateVariantsRequest.swift
 Sources/Requests/Requests+CreateWaitlistEntriesRequest.swift
 Sources/Requests/Requests+CreateWebhooksRequest.swift
+Sources/Requests/Requests+DeclineAdsRequest.swift
 Sources/Requests/Requests+DeletePasskeysRequest.swift
 Sources/Requests/Requests+DenyResolutionCenterCasesRequest.swift
 Sources/Requests/Requests+DeployAppsRequest.swift
@@ -515,6 +516,7 @@ Sources/Schemas/AdContentReviewTagLocationsItem.swift
 Sources/Schemas/AdCreative.swift
 Sources/Schemas/AdCreativeCrop.swift
 Sources/Schemas/AdCreativeFormat.swift
+Sources/Schemas/AdDeclineReason.swift
 Sources/Schemas/AdDeliveryStatus.swift
 Sources/Schemas/AdEntityReference.swift
 Sources/Schemas/AdGroup.swift
@@ -1280,6 +1282,7 @@ Sources/Schemas/Currencies.swift
 Sources/Schemas/CustomCtas.swift
 Sources/Schemas/CustomFieldTypes.swift
 Sources/Schemas/CustomerTrackingPreferences.swift
+Sources/Schemas/DeclineAdsRequestReason.swift
 Sources/Schemas/DeleteAccountsResponse.swift
 Sources/Schemas/DeleteAdCampaignsResponse.swift
 Sources/Schemas/DeleteAdGroupsResponse.swift
@@ -2906,6 +2909,7 @@ Sources/Schemas/PostAdUpdatedPayload.swift
 Sources/Schemas/PostAdUpdatedPayloadApiVersion.swift
 Sources/Schemas/PostAdUpdatedPayloadData.swift
 Sources/Schemas/PostAdUpdatedPayloadDataCallToAction.swift
+Sources/Schemas/PostAdUpdatedPayloadDataDeclineReason.swift
 Sources/Schemas/PostAdUpdatedPayloadDataDeliveryStatus.swift
 Sources/Schemas/PostAdUpdatedPayloadDataStatus.swift
 Sources/Schemas/PostAdUpdatedPayloadType.swift

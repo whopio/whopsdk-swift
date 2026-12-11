@@ -4,7 +4,7 @@ public struct PostAdCampaignUpdatedPayloadData: Codable, Hashable, Sendable {
     /// The business running this campaign, with the name and logo its ads show.
     public let account: Nullable<StorefrontAccount>
     public let accountAdsCertifications: [AdsCertification]
-    /// Whether Whop's ads engine can add creatives and adjust targeting on this campaign.
+    /// Deprecated: has no effect. An ad that another user adds to this campaign waits for the business's approval.
     public let allowsOptimizations: Bool
     /// The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead.
     public let budgetAmount: Nullable<Double>

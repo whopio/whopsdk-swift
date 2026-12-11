@@ -14,6 +14,10 @@ public struct PostAdUpdatedPayloadData: Codable, Hashable, Sendable {
     /// When the ad was created, as an ISO 8601 timestamp.
     public let createdAt: String
     public let creatives: [AdCreative]
+    /// The business's note on why it declined the ad. `null` unless `status` is `declined`, or when the business wrote no note.
+    public let declineNote: Nullable<String>
+    /// Why the business declined the ad. `expired` means the business did not decide within 7 days. `null` unless `status` is `declined`.
+    public let declineReason: Nullable<PostAdUpdatedPayloadDataDeclineReason>
     /// Whether the ad is delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned.
     public let deliveryStatus: PostAdUpdatedPayloadDataDeliveryStatus
     public let descriptions: [AdText]
@@ -22,7 +26,7 @@ public struct PostAdUpdatedPayloadData: Codable, Hashable, Sendable {
     public let id: String
     public let issues: [AdPlatformIssue]
     public let primaryTexts: [AdText]
-    /// Whether the ad is enabled. `active` and `paused` are set by you; `in_review` and `rejected` come from ad review.
+    /// Whether the ad is enabled. `active` and `paused` are set by you. `in_review` and `rejected` come from ad review. An ad that another user adds to the campaign starts as `pending_approval`. It becomes `active` when the business approves it. It becomes `declined` when the business declines it.
     public let status: PostAdUpdatedPayloadDataStatus
     /// Display title of the ad.
     public let title: Nullable<String>
@@ -43,6 +47,8 @@ public struct PostAdUpdatedPayloadData: Codable, Hashable, Sendable {
         contentReview: AdContentReview,
         createdAt: String,
         creatives: [AdCreative],
+        declineNote: Nullable<String>,
+        declineReason: Nullable<PostAdUpdatedPayloadDataDeclineReason>,
         deliveryStatus: PostAdUpdatedPayloadDataDeliveryStatus,
         descriptions: [AdText],
         headlines: [AdText],
@@ -63,6 +69,8 @@ public struct PostAdUpdatedPayloadData: Codable, Hashable, Sendable {
         self.contentReview = contentReview
         self.createdAt = createdAt
         self.creatives = creatives
+        self.declineNote = declineNote
+        self.declineReason = declineReason
         self.deliveryStatus = deliveryStatus
         self.descriptions = descriptions
         self.headlines = headlines
@@ -86,6 +94,8 @@ public struct PostAdUpdatedPayloadData: Codable, Hashable, Sendable {
         self.contentReview = try container.decode(AdContentReview.self, forKey: .contentReview)
         self.createdAt = try container.decode(String.self, forKey: .createdAt)
         self.creatives = try container.decode([AdCreative].self, forKey: .creatives)
+        self.declineNote = try container.decode(Nullable<String>.self, forKey: .declineNote)
+        self.declineReason = try container.decode(Nullable<PostAdUpdatedPayloadDataDeclineReason>.self, forKey: .declineReason)
         self.deliveryStatus = try container.decode(PostAdUpdatedPayloadDataDeliveryStatus.self, forKey: .deliveryStatus)
         self.descriptions = try container.decode([AdText].self, forKey: .descriptions)
         self.headlines = try container.decode([AdText].self, forKey: .headlines)
@@ -110,6 +120,8 @@ public struct PostAdUpdatedPayloadData: Codable, Hashable, Sendable {
         try container.encode(self.contentReview, forKey: .contentReview)
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.creatives, forKey: .creatives)
+        try container.encode(self.declineNote, forKey: .declineNote)
+        try container.encode(self.declineReason, forKey: .declineReason)
         try container.encode(self.deliveryStatus, forKey: .deliveryStatus)
         try container.encode(self.descriptions, forKey: .descriptions)
         try container.encode(self.headlines, forKey: .headlines)
@@ -132,6 +144,8 @@ public struct PostAdUpdatedPayloadData: Codable, Hashable, Sendable {
         case contentReview = "content_review"
         case createdAt = "created_at"
         case creatives
+        case declineNote = "decline_note"
+        case declineReason = "decline_reason"
         case deliveryStatus = "delivery_status"
         case descriptions
         case headlines

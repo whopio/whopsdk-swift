@@ -60,6 +60,10 @@ public struct Ad: Codable, Hashable, Sendable {
     public let customEventCounts: [String: JSONValue]
     /// Conversion value attributed to each custom event, keyed by event name like custom_event_counts. Sums the value passed to whop.track, normalized to USD; events fired without a value contribute 0.
     public let customEventValues: [String: JSONValue]
+    /// The business's note on why it declined the ad. `null` unless `status` is `declined`, or when the business wrote no note.
+    public let declineNote: Nullable<String>
+    /// Why the business declined the ad. `expired` means the business did not decide within 7 days. `null` unless `status` is `declined`.
+    public let declineReason: Nullable<AdDeclineReason>
     /// Whether the ad is delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned.
     public let deliveryStatus: AdDeliveryStatus
     public let descriptions: [AdText]
@@ -100,7 +104,7 @@ public struct Ad: Codable, Hashable, Sendable {
     public let spend: Double
     /// The ISO 4217 currency code of all monetary metrics.
     public let spendCurrency: Nullable<String>
-    /// Whether the ad is enabled. `active` and `paused` are set by you; `in_review` and `rejected` come from ad review.
+    /// Whether the ad is enabled. `active` and `paused` are set by you. `in_review` and `rejected` come from ad review. An ad that another user adds to the campaign starts as `pending_approval`. It becomes `active` when the business approves it. It becomes `declined` when the business declines it.
     public let status: AdStatus
     /// USD value attributed to submit-application events. Sums the value sent with each event, normalized to USD; events without a value contribute 0.
     public let submittedApplicationValue: Double
@@ -156,6 +160,8 @@ public struct Ad: Codable, Hashable, Sendable {
         customConversions: Double,
         customEventCounts: [String: JSONValue],
         customEventValues: [String: JSONValue],
+        declineNote: Nullable<String>,
+        declineReason: Nullable<AdDeclineReason>,
         deliveryStatus: AdDeliveryStatus,
         descriptions: [AdText],
         frequency: Nullable<Double>,
@@ -221,6 +227,8 @@ public struct Ad: Codable, Hashable, Sendable {
         self.customConversions = customConversions
         self.customEventCounts = customEventCounts
         self.customEventValues = customEventValues
+        self.declineNote = declineNote
+        self.declineReason = declineReason
         self.deliveryStatus = deliveryStatus
         self.descriptions = descriptions
         self.frequency = frequency
@@ -289,6 +297,8 @@ public struct Ad: Codable, Hashable, Sendable {
         self.customConversions = try container.decode(Double.self, forKey: .customConversions)
         self.customEventCounts = try container.decode([String: JSONValue].self, forKey: .customEventCounts)
         self.customEventValues = try container.decode([String: JSONValue].self, forKey: .customEventValues)
+        self.declineNote = try container.decode(Nullable<String>.self, forKey: .declineNote)
+        self.declineReason = try container.decode(Nullable<AdDeclineReason>.self, forKey: .declineReason)
         self.deliveryStatus = try container.decode(AdDeliveryStatus.self, forKey: .deliveryStatus)
         self.descriptions = try container.decode([AdText].self, forKey: .descriptions)
         self.frequency = try container.decode(Nullable<Double>.self, forKey: .frequency)
@@ -358,6 +368,8 @@ public struct Ad: Codable, Hashable, Sendable {
         try container.encode(self.customConversions, forKey: .customConversions)
         try container.encode(self.customEventCounts, forKey: .customEventCounts)
         try container.encode(self.customEventValues, forKey: .customEventValues)
+        try container.encode(self.declineNote, forKey: .declineNote)
+        try container.encode(self.declineReason, forKey: .declineReason)
         try container.encode(self.deliveryStatus, forKey: .deliveryStatus)
         try container.encode(self.descriptions, forKey: .descriptions)
         try container.encode(self.frequency, forKey: .frequency)
@@ -425,6 +437,8 @@ public struct Ad: Codable, Hashable, Sendable {
         case customConversions = "custom_conversions"
         case customEventCounts = "custom_event_counts"
         case customEventValues = "custom_event_values"
+        case declineNote = "decline_note"
+        case declineReason = "decline_reason"
         case deliveryStatus = "delivery_status"
         case descriptions
         case frequency

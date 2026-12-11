@@ -14,4 +14,6 @@ public enum PostAdUpdatedPayloadDataDeliveryStatus: String, Codable, Hashable, C
     case offSchedule = "off_schedule"
     case learning
     case active
+    case pendingApproval = "pending_approval"
+    case declined
 }

@@ -14,4 +14,6 @@ public enum AdDeliveryStatus: String, Codable, Hashable, CaseIterable, Sendable 
     case offSchedule = "off_schedule"
     case learning
     case active
+    case pendingApproval = "pending_approval"
+    case declined
 }

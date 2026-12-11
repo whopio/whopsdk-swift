@@ -2,7 +2,7 @@ import Foundation
 
 extension Requests {
     public struct UpdateAdCampaignsRequest: Codable, Hashable, Sendable {
-        /// Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Set to `false` to run only your own ads.
+        /// Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval.
         public let allowsOptimizations: Bool?
         /// The campaign budget in USD, which is what it is stored and billed in. Spent per day, or over the campaign's full run when its `budget_type` is `lifetime`.
         public let budgetAmount: Double?
