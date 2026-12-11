@@ -723,6 +723,7 @@ import WhopSDK
                     "title": "Shine Time Auto Detailing"
                   },
                   "average_review_rating": 0,
+                  "business_type": "software",
                   "collect_shipping_address": false,
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_cta": "get_access",
@@ -772,6 +773,13 @@ import WhopSDK
                     }
                   ],
                   "external_identifier": "SHINE-CERAMIC-01",
+                  "faq": [
+                    {
+                      "answer": "Two years.",
+                      "id": "faq_xxxxxxxxxxxxxx",
+                      "question": "How long does it last?"
+                    }
+                  ],
                   "gallery_images": [
                     {
                       "content_type": "image/png",
@@ -783,6 +791,7 @@ import WhopSDK
                   "global_affiliate_status": "enabled",
                   "headline": "Steam, shampoo, and odor removal in one visit",
                   "id": "prod_xxxxxxxxxxxxxx",
+                  "industry_type": "activewear",
                   "labels": [
                     "interior"
                   ],
@@ -799,6 +808,12 @@ import WhopSDK
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Marcus Webb",
                     "username": "marcuswebb"
+                  },
+                  "product_page_config": {
+                    "accent_color": "ruby",
+                    "show_reviews": false,
+                    "show_sale_banner": true,
+                    "strike_through_percentage": 20
                   },
                   "product_tax_code": {
                     "id": "ptc_xxxxxxxxxxxxxx",
@@ -932,6 +947,7 @@ import WhopSDK
                 "title": JSONValue.string("Shine Time Auto Detailing")
             ]),
             averageReviewRating: 0,
+            businessType: Nullable<String>.value("software"),
             collectShippingAddress: false,
             createdAt: "2026-01-01T12:00:00.000Z",
             customCta: Nullable<ProductCustomCta>.value(ProductCustomCta.getAccess),
@@ -981,6 +997,13 @@ import WhopSDK
                 )
             ],
             externalIdentifier: Nullable<String>.value("SHINE-CERAMIC-01"),
+            faq: [
+                ProductFaq(
+                    answer: "Two years.",
+                    id: "faq_xxxxxxxxxxxxxx",
+                    question: "How long does it last?"
+                )
+            ],
             galleryImages: [
                 ProductGalleryImage(
                     contentType: Nullable<String>.value("image/png"),
@@ -992,6 +1015,7 @@ import WhopSDK
             globalAffiliateStatus: Nullable<ProductGlobalAffiliateStatus>.value(ProductGlobalAffiliateStatus.enabled),
             headline: Nullable<String>.value("Steam, shampoo, and odor removal in one visit"),
             id: "prod_xxxxxxxxxxxxxx",
+            industryType: Nullable<String>.value("activewear"),
             labels: [
                 "interior"
             ],
@@ -1009,6 +1033,12 @@ import WhopSDK
                 "name": JSONValue.string("Marcus Webb"), 
                 "username": JSONValue.string("marcuswebb")
             ]),
+            productPageConfig: ProductPageConfig(
+                accentColor: Nullable<ProductPageConfigAccentColor>.value(ProductPageConfigAccentColor.ruby),
+                showReviews: false,
+                showSaleBanner: true,
+                strikeThroughPercentage: Nullable<Double>.value(20)
+            ),
             productTaxCode: Nullable<[String: JSONValue]>.value([
                 "id": JSONValue.string("ptc_xxxxxxxxxxxxxx"), 
                 "name": JSONValue.string("Services"), 
@@ -1157,6 +1187,7 @@ import WhopSDK
                     }
                   },
                   "average_review_rating": 1.1,
+                  "business_type": "business_type",
                   "collect_shipping_address": true,
                   "created_at": "created_at",
                   "custom_cta": "get_access",
@@ -1218,6 +1249,18 @@ import WhopSDK
                     }
                   ],
                   "external_identifier": "external_identifier",
+                  "faq": [
+                    {
+                      "answer": "answer",
+                      "id": "id",
+                      "question": "question"
+                    },
+                    {
+                      "answer": "answer",
+                      "id": "id",
+                      "question": "question"
+                    }
+                  ],
                   "gallery_images": [
                     {
                       "content_type": "content_type",
@@ -1234,6 +1277,7 @@ import WhopSDK
                   "global_affiliate_status": "enabled",
                   "headline": "headline",
                   "id": "id",
+                  "industry_type": "industry_type",
                   "labels": [
                     "labels",
                     "labels"
@@ -1252,6 +1296,12 @@ import WhopSDK
                     "owner_user": {
                       "key": "value"
                     }
+                  },
+                  "product_page_config": {
+                    "accent_color": "ruby",
+                    "show_reviews": true,
+                    "show_sale_banner": true,
+                    "strike_through_percentage": 1.1
                   },
                   "product_tax_code": {
                     "product_tax_code": {
@@ -1483,6 +1533,7 @@ import WhopSDK
                 )
             ]),
             averageReviewRating: 1.1,
+            businessType: Nullable<String>.value("business_type"),
             collectShippingAddress: true,
             createdAt: "created_at",
             customCta: Nullable<ProductCustomCta>.value(ProductCustomCta.getAccess),
@@ -1544,6 +1595,18 @@ import WhopSDK
                 )
             ],
             externalIdentifier: Nullable<String>.value("external_identifier"),
+            faq: [
+                ProductFaq(
+                    answer: "answer",
+                    id: "id",
+                    question: "question"
+                ),
+                ProductFaq(
+                    answer: "answer",
+                    id: "id",
+                    question: "question"
+                )
+            ],
             galleryImages: [
                 ProductGalleryImage(
                     contentType: Nullable<String>.value("content_type"),
@@ -1560,6 +1623,7 @@ import WhopSDK
             globalAffiliateStatus: Nullable<ProductGlobalAffiliateStatus>.value(ProductGlobalAffiliateStatus.enabled),
             headline: Nullable<String>.value("headline"),
             id: "id",
+            industryType: Nullable<String>.value("industry_type"),
             labels: [
                 "labels",
                 "labels"
@@ -1583,6 +1647,12 @@ import WhopSDK
                     ]
                 )
             ]),
+            productPageConfig: ProductPageConfig(
+                accentColor: Nullable<ProductPageConfigAccentColor>.value(ProductPageConfigAccentColor.ruby),
+                showReviews: true,
+                showSaleBanner: true,
+                strikeThroughPercentage: Nullable<Double>.value(1.1)
+            ),
             productTaxCode: Nullable<[String: JSONValue]>.value([
                 "product_tax_code": JSONValue.object(
                     [
@@ -1843,6 +1913,7 @@ import WhopSDK
                     "title": "Shine Time Auto Detailing"
                   },
                   "average_review_rating": 0,
+                  "business_type": "software",
                   "collect_shipping_address": false,
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_cta": "get_access",
@@ -1892,6 +1963,13 @@ import WhopSDK
                     }
                   ],
                   "external_identifier": "SHINE-CERAMIC-01",
+                  "faq": [
+                    {
+                      "answer": "Two years.",
+                      "id": "faq_xxxxxxxxxxxxxx",
+                      "question": "How long does it last?"
+                    }
+                  ],
                   "gallery_images": [
                     {
                       "content_type": "image/png",
@@ -1903,6 +1981,7 @@ import WhopSDK
                   "global_affiliate_status": "enabled",
                   "headline": "Steam, shampoo, and odor removal in one visit",
                   "id": "prod_xxxxxxxxxxxxxx",
+                  "industry_type": "activewear",
                   "labels": [
                     "interior"
                   ],
@@ -1919,6 +1998,12 @@ import WhopSDK
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Marcus Webb",
                     "username": "marcuswebb"
+                  },
+                  "product_page_config": {
+                    "accent_color": "ruby",
+                    "show_reviews": false,
+                    "show_sale_banner": true,
+                    "strike_through_percentage": 20
                   },
                   "product_tax_code": {
                     "id": "ptc_xxxxxxxxxxxxxx",
@@ -2052,6 +2137,7 @@ import WhopSDK
                 "title": JSONValue.string("Shine Time Auto Detailing")
             ]),
             averageReviewRating: 0,
+            businessType: Nullable<String>.value("software"),
             collectShippingAddress: false,
             createdAt: "2026-01-01T12:00:00.000Z",
             customCta: Nullable<ProductCustomCta>.value(ProductCustomCta.getAccess),
@@ -2101,6 +2187,13 @@ import WhopSDK
                 )
             ],
             externalIdentifier: Nullable<String>.value("SHINE-CERAMIC-01"),
+            faq: [
+                ProductFaq(
+                    answer: "Two years.",
+                    id: "faq_xxxxxxxxxxxxxx",
+                    question: "How long does it last?"
+                )
+            ],
             galleryImages: [
                 ProductGalleryImage(
                     contentType: Nullable<String>.value("image/png"),
@@ -2112,6 +2205,7 @@ import WhopSDK
             globalAffiliateStatus: Nullable<ProductGlobalAffiliateStatus>.value(ProductGlobalAffiliateStatus.enabled),
             headline: Nullable<String>.value("Steam, shampoo, and odor removal in one visit"),
             id: "prod_xxxxxxxxxxxxxx",
+            industryType: Nullable<String>.value("activewear"),
             labels: [
                 "interior"
             ],
@@ -2129,6 +2223,12 @@ import WhopSDK
                 "name": JSONValue.string("Marcus Webb"), 
                 "username": JSONValue.string("marcuswebb")
             ]),
+            productPageConfig: ProductPageConfig(
+                accentColor: Nullable<ProductPageConfigAccentColor>.value(ProductPageConfigAccentColor.ruby),
+                showReviews: false,
+                showSaleBanner: true,
+                strikeThroughPercentage: Nullable<Double>.value(20)
+            ),
             productTaxCode: Nullable<[String: JSONValue]>.value([
                 "id": JSONValue.string("ptc_xxxxxxxxxxxxxx"), 
                 "name": JSONValue.string("Services"), 
@@ -2265,6 +2365,7 @@ import WhopSDK
                     }
                   },
                   "average_review_rating": 1.1,
+                  "business_type": "business_type",
                   "collect_shipping_address": true,
                   "created_at": "created_at",
                   "custom_cta": "get_access",
@@ -2326,6 +2427,18 @@ import WhopSDK
                     }
                   ],
                   "external_identifier": "external_identifier",
+                  "faq": [
+                    {
+                      "answer": "answer",
+                      "id": "id",
+                      "question": "question"
+                    },
+                    {
+                      "answer": "answer",
+                      "id": "id",
+                      "question": "question"
+                    }
+                  ],
                   "gallery_images": [
                     {
                       "content_type": "content_type",
@@ -2342,6 +2455,7 @@ import WhopSDK
                   "global_affiliate_status": "enabled",
                   "headline": "headline",
                   "id": "id",
+                  "industry_type": "industry_type",
                   "labels": [
                     "labels",
                     "labels"
@@ -2360,6 +2474,12 @@ import WhopSDK
                     "owner_user": {
                       "key": "value"
                     }
+                  },
+                  "product_page_config": {
+                    "accent_color": "ruby",
+                    "show_reviews": true,
+                    "show_sale_banner": true,
+                    "strike_through_percentage": 1.1
                   },
                   "product_tax_code": {
                     "product_tax_code": {
@@ -2591,6 +2711,7 @@ import WhopSDK
                 )
             ]),
             averageReviewRating: 1.1,
+            businessType: Nullable<String>.value("business_type"),
             collectShippingAddress: true,
             createdAt: "created_at",
             customCta: Nullable<ProductCustomCta>.value(ProductCustomCta.getAccess),
@@ -2652,6 +2773,18 @@ import WhopSDK
                 )
             ],
             externalIdentifier: Nullable<String>.value("external_identifier"),
+            faq: [
+                ProductFaq(
+                    answer: "answer",
+                    id: "id",
+                    question: "question"
+                ),
+                ProductFaq(
+                    answer: "answer",
+                    id: "id",
+                    question: "question"
+                )
+            ],
             galleryImages: [
                 ProductGalleryImage(
                     contentType: Nullable<String>.value("content_type"),
@@ -2668,6 +2801,7 @@ import WhopSDK
             globalAffiliateStatus: Nullable<ProductGlobalAffiliateStatus>.value(ProductGlobalAffiliateStatus.enabled),
             headline: Nullable<String>.value("headline"),
             id: "id",
+            industryType: Nullable<String>.value("industry_type"),
             labels: [
                 "labels",
                 "labels"
@@ -2691,6 +2825,12 @@ import WhopSDK
                     ]
                 )
             ]),
+            productPageConfig: ProductPageConfig(
+                accentColor: Nullable<ProductPageConfigAccentColor>.value(ProductPageConfigAccentColor.ruby),
+                showReviews: true,
+                showSaleBanner: true,
+                strikeThroughPercentage: Nullable<Double>.value(1.1)
+            ),
             productTaxCode: Nullable<[String: JSONValue]>.value([
                 "product_tax_code": JSONValue.object(
                     [
@@ -3007,6 +3147,7 @@ import WhopSDK
                     "title": "Shine Time Auto Detailing"
                   },
                   "average_review_rating": 0,
+                  "business_type": "software",
                   "collect_shipping_address": false,
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_cta": "get_access",
@@ -3056,6 +3197,13 @@ import WhopSDK
                     }
                   ],
                   "external_identifier": "SHINE-CERAMIC-01",
+                  "faq": [
+                    {
+                      "answer": "Two years.",
+                      "id": "faq_xxxxxxxxxxxxxx",
+                      "question": "How long does it last?"
+                    }
+                  ],
                   "gallery_images": [
                     {
                       "content_type": "image/png",
@@ -3067,6 +3215,7 @@ import WhopSDK
                   "global_affiliate_status": "enabled",
                   "headline": "Steam, shampoo, and odor removal in one visit",
                   "id": "prod_xxxxxxxxxxxxxx",
+                  "industry_type": "activewear",
                   "labels": [
                     "interior"
                   ],
@@ -3083,6 +3232,12 @@ import WhopSDK
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Marcus Webb",
                     "username": "marcuswebb"
+                  },
+                  "product_page_config": {
+                    "accent_color": "ruby",
+                    "show_reviews": false,
+                    "show_sale_banner": true,
+                    "strike_through_percentage": 20
                   },
                   "product_tax_code": {
                     "id": "ptc_xxxxxxxxxxxxxx",
@@ -3216,6 +3371,7 @@ import WhopSDK
                 "title": JSONValue.string("Shine Time Auto Detailing")
             ]),
             averageReviewRating: 0,
+            businessType: Nullable<String>.value("software"),
             collectShippingAddress: false,
             createdAt: "2026-01-01T12:00:00.000Z",
             customCta: Nullable<ProductCustomCta>.value(ProductCustomCta.getAccess),
@@ -3265,6 +3421,13 @@ import WhopSDK
                 )
             ],
             externalIdentifier: Nullable<String>.value("SHINE-CERAMIC-01"),
+            faq: [
+                ProductFaq(
+                    answer: "Two years.",
+                    id: "faq_xxxxxxxxxxxxxx",
+                    question: "How long does it last?"
+                )
+            ],
             galleryImages: [
                 ProductGalleryImage(
                     contentType: Nullable<String>.value("image/png"),
@@ -3276,6 +3439,7 @@ import WhopSDK
             globalAffiliateStatus: Nullable<ProductGlobalAffiliateStatus>.value(ProductGlobalAffiliateStatus.enabled),
             headline: Nullable<String>.value("Steam, shampoo, and odor removal in one visit"),
             id: "prod_xxxxxxxxxxxxxx",
+            industryType: Nullable<String>.value("activewear"),
             labels: [
                 "interior"
             ],
@@ -3293,6 +3457,12 @@ import WhopSDK
                 "name": JSONValue.string("Marcus Webb"), 
                 "username": JSONValue.string("marcuswebb")
             ]),
+            productPageConfig: ProductPageConfig(
+                accentColor: Nullable<ProductPageConfigAccentColor>.value(ProductPageConfigAccentColor.ruby),
+                showReviews: false,
+                showSaleBanner: true,
+                strikeThroughPercentage: Nullable<Double>.value(20)
+            ),
             productTaxCode: Nullable<[String: JSONValue]>.value([
                 "id": JSONValue.string("ptc_xxxxxxxxxxxxxx"), 
                 "name": JSONValue.string("Services"), 
@@ -3433,6 +3603,7 @@ import WhopSDK
                     }
                   },
                   "average_review_rating": 1.1,
+                  "business_type": "business_type",
                   "collect_shipping_address": true,
                   "created_at": "created_at",
                   "custom_cta": "get_access",
@@ -3494,6 +3665,18 @@ import WhopSDK
                     }
                   ],
                   "external_identifier": "external_identifier",
+                  "faq": [
+                    {
+                      "answer": "answer",
+                      "id": "id",
+                      "question": "question"
+                    },
+                    {
+                      "answer": "answer",
+                      "id": "id",
+                      "question": "question"
+                    }
+                  ],
                   "gallery_images": [
                     {
                       "content_type": "content_type",
@@ -3510,6 +3693,7 @@ import WhopSDK
                   "global_affiliate_status": "enabled",
                   "headline": "headline",
                   "id": "id",
+                  "industry_type": "industry_type",
                   "labels": [
                     "labels",
                     "labels"
@@ -3528,6 +3712,12 @@ import WhopSDK
                     "owner_user": {
                       "key": "value"
                     }
+                  },
+                  "product_page_config": {
+                    "accent_color": "ruby",
+                    "show_reviews": true,
+                    "show_sale_banner": true,
+                    "strike_through_percentage": 1.1
                   },
                   "product_tax_code": {
                     "product_tax_code": {
@@ -3759,6 +3949,7 @@ import WhopSDK
                 )
             ]),
             averageReviewRating: 1.1,
+            businessType: Nullable<String>.value("business_type"),
             collectShippingAddress: true,
             createdAt: "created_at",
             customCta: Nullable<ProductCustomCta>.value(ProductCustomCta.getAccess),
@@ -3820,6 +4011,18 @@ import WhopSDK
                 )
             ],
             externalIdentifier: Nullable<String>.value("external_identifier"),
+            faq: [
+                ProductFaq(
+                    answer: "answer",
+                    id: "id",
+                    question: "question"
+                ),
+                ProductFaq(
+                    answer: "answer",
+                    id: "id",
+                    question: "question"
+                )
+            ],
             galleryImages: [
                 ProductGalleryImage(
                     contentType: Nullable<String>.value("content_type"),
@@ -3836,6 +4039,7 @@ import WhopSDK
             globalAffiliateStatus: Nullable<ProductGlobalAffiliateStatus>.value(ProductGlobalAffiliateStatus.enabled),
             headline: Nullable<String>.value("headline"),
             id: "id",
+            industryType: Nullable<String>.value("industry_type"),
             labels: [
                 "labels",
                 "labels"
@@ -3859,6 +4063,12 @@ import WhopSDK
                     ]
                 )
             ]),
+            productPageConfig: ProductPageConfig(
+                accentColor: Nullable<ProductPageConfigAccentColor>.value(ProductPageConfigAccentColor.ruby),
+                showReviews: true,
+                showSaleBanner: true,
+                strikeThroughPercentage: Nullable<Double>.value(1.1)
+            ),
             productTaxCode: Nullable<[String: JSONValue]>.value([
                 "product_tax_code": JSONValue.object(
                     [
@@ -4120,6 +4330,7 @@ import WhopSDK
                     "title": "Shine Time Auto Detailing"
                   },
                   "average_review_rating": 0,
+                  "business_type": "software",
                   "collect_shipping_address": false,
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_cta": "get_access",
@@ -4169,6 +4380,13 @@ import WhopSDK
                     }
                   ],
                   "external_identifier": "SHINE-CERAMIC-01",
+                  "faq": [
+                    {
+                      "answer": "Two years.",
+                      "id": "faq_xxxxxxxxxxxxxx",
+                      "question": "How long does it last?"
+                    }
+                  ],
                   "gallery_images": [
                     {
                       "content_type": "image/png",
@@ -4180,6 +4398,7 @@ import WhopSDK
                   "global_affiliate_status": "enabled",
                   "headline": "Steam, shampoo, and odor removal in one visit",
                   "id": "prod_xxxxxxxxxxxxxx",
+                  "industry_type": "activewear",
                   "labels": [
                     "interior"
                   ],
@@ -4196,6 +4415,12 @@ import WhopSDK
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Marcus Webb",
                     "username": "marcuswebb"
+                  },
+                  "product_page_config": {
+                    "accent_color": "ruby",
+                    "show_reviews": false,
+                    "show_sale_banner": true,
+                    "strike_through_percentage": 20
                   },
                   "product_tax_code": {
                     "id": "ptc_xxxxxxxxxxxxxx",
@@ -4329,6 +4554,7 @@ import WhopSDK
                 "title": JSONValue.string("Shine Time Auto Detailing")
             ]),
             averageReviewRating: 0,
+            businessType: Nullable<String>.value("software"),
             collectShippingAddress: false,
             createdAt: "2026-01-01T12:00:00.000Z",
             customCta: Nullable<ProductCustomCta>.value(ProductCustomCta.getAccess),
@@ -4378,6 +4604,13 @@ import WhopSDK
                 )
             ],
             externalIdentifier: Nullable<String>.value("SHINE-CERAMIC-01"),
+            faq: [
+                ProductFaq(
+                    answer: "Two years.",
+                    id: "faq_xxxxxxxxxxxxxx",
+                    question: "How long does it last?"
+                )
+            ],
             galleryImages: [
                 ProductGalleryImage(
                     contentType: Nullable<String>.value("image/png"),
@@ -4389,6 +4622,7 @@ import WhopSDK
             globalAffiliateStatus: Nullable<ProductGlobalAffiliateStatus>.value(ProductGlobalAffiliateStatus.enabled),
             headline: Nullable<String>.value("Steam, shampoo, and odor removal in one visit"),
             id: "prod_xxxxxxxxxxxxxx",
+            industryType: Nullable<String>.value("activewear"),
             labels: [
                 "interior"
             ],
@@ -4406,6 +4640,12 @@ import WhopSDK
                 "name": JSONValue.string("Marcus Webb"), 
                 "username": JSONValue.string("marcuswebb")
             ]),
+            productPageConfig: ProductPageConfig(
+                accentColor: Nullable<ProductPageConfigAccentColor>.value(ProductPageConfigAccentColor.ruby),
+                showReviews: false,
+                showSaleBanner: true,
+                strikeThroughPercentage: Nullable<Double>.value(20)
+            ),
             productTaxCode: Nullable<[String: JSONValue]>.value([
                 "id": JSONValue.string("ptc_xxxxxxxxxxxxxx"), 
                 "name": JSONValue.string("Services"), 
@@ -4542,6 +4782,7 @@ import WhopSDK
                     }
                   },
                   "average_review_rating": 1.1,
+                  "business_type": "business_type",
                   "collect_shipping_address": true,
                   "created_at": "created_at",
                   "custom_cta": "get_access",
@@ -4603,6 +4844,18 @@ import WhopSDK
                     }
                   ],
                   "external_identifier": "external_identifier",
+                  "faq": [
+                    {
+                      "answer": "answer",
+                      "id": "id",
+                      "question": "question"
+                    },
+                    {
+                      "answer": "answer",
+                      "id": "id",
+                      "question": "question"
+                    }
+                  ],
                   "gallery_images": [
                     {
                       "content_type": "content_type",
@@ -4619,6 +4872,7 @@ import WhopSDK
                   "global_affiliate_status": "enabled",
                   "headline": "headline",
                   "id": "id",
+                  "industry_type": "industry_type",
                   "labels": [
                     "labels",
                     "labels"
@@ -4637,6 +4891,12 @@ import WhopSDK
                     "owner_user": {
                       "key": "value"
                     }
+                  },
+                  "product_page_config": {
+                    "accent_color": "ruby",
+                    "show_reviews": true,
+                    "show_sale_banner": true,
+                    "strike_through_percentage": 1.1
                   },
                   "product_tax_code": {
                     "product_tax_code": {
@@ -4868,6 +5128,7 @@ import WhopSDK
                 )
             ]),
             averageReviewRating: 1.1,
+            businessType: Nullable<String>.value("business_type"),
             collectShippingAddress: true,
             createdAt: "created_at",
             customCta: Nullable<ProductCustomCta>.value(ProductCustomCta.getAccess),
@@ -4929,6 +5190,18 @@ import WhopSDK
                 )
             ],
             externalIdentifier: Nullable<String>.value("external_identifier"),
+            faq: [
+                ProductFaq(
+                    answer: "answer",
+                    id: "id",
+                    question: "question"
+                ),
+                ProductFaq(
+                    answer: "answer",
+                    id: "id",
+                    question: "question"
+                )
+            ],
             galleryImages: [
                 ProductGalleryImage(
                     contentType: Nullable<String>.value("content_type"),
@@ -4945,6 +5218,7 @@ import WhopSDK
             globalAffiliateStatus: Nullable<ProductGlobalAffiliateStatus>.value(ProductGlobalAffiliateStatus.enabled),
             headline: Nullable<String>.value("headline"),
             id: "id",
+            industryType: Nullable<String>.value("industry_type"),
             labels: [
                 "labels",
                 "labels"
@@ -4968,6 +5242,12 @@ import WhopSDK
                     ]
                 )
             ]),
+            productPageConfig: ProductPageConfig(
+                accentColor: Nullable<ProductPageConfigAccentColor>.value(ProductPageConfigAccentColor.ruby),
+                showReviews: true,
+                showSaleBanner: true,
+                strikeThroughPercentage: Nullable<Double>.value(1.1)
+            ),
             productTaxCode: Nullable<[String: JSONValue]>.value([
                 "product_tax_code": JSONValue.object(
                     [
@@ -5228,6 +5508,7 @@ import WhopSDK
                     "title": "Shine Time Auto Detailing"
                   },
                   "average_review_rating": 0,
+                  "business_type": "software",
                   "collect_shipping_address": false,
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_cta": "get_access",
@@ -5277,6 +5558,13 @@ import WhopSDK
                     }
                   ],
                   "external_identifier": "SHINE-CERAMIC-01",
+                  "faq": [
+                    {
+                      "answer": "Two years.",
+                      "id": "faq_xxxxxxxxxxxxxx",
+                      "question": "How long does it last?"
+                    }
+                  ],
                   "gallery_images": [
                     {
                       "content_type": "image/png",
@@ -5288,6 +5576,7 @@ import WhopSDK
                   "global_affiliate_status": "enabled",
                   "headline": "Steam, shampoo, and odor removal in one visit",
                   "id": "prod_xxxxxxxxxxxxxx",
+                  "industry_type": "activewear",
                   "labels": [
                     "interior"
                   ],
@@ -5304,6 +5593,12 @@ import WhopSDK
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Marcus Webb",
                     "username": "marcuswebb"
+                  },
+                  "product_page_config": {
+                    "accent_color": "ruby",
+                    "show_reviews": false,
+                    "show_sale_banner": true,
+                    "strike_through_percentage": 20
                   },
                   "product_tax_code": {
                     "id": "ptc_xxxxxxxxxxxxxx",
@@ -5437,6 +5732,7 @@ import WhopSDK
                 "title": JSONValue.string("Shine Time Auto Detailing")
             ]),
             averageReviewRating: 0,
+            businessType: Nullable<String>.value("software"),
             collectShippingAddress: false,
             createdAt: "2026-01-01T12:00:00.000Z",
             customCta: Nullable<ProductCustomCta>.value(ProductCustomCta.getAccess),
@@ -5486,6 +5782,13 @@ import WhopSDK
                 )
             ],
             externalIdentifier: Nullable<String>.value("SHINE-CERAMIC-01"),
+            faq: [
+                ProductFaq(
+                    answer: "Two years.",
+                    id: "faq_xxxxxxxxxxxxxx",
+                    question: "How long does it last?"
+                )
+            ],
             galleryImages: [
                 ProductGalleryImage(
                     contentType: Nullable<String>.value("image/png"),
@@ -5497,6 +5800,7 @@ import WhopSDK
             globalAffiliateStatus: Nullable<ProductGlobalAffiliateStatus>.value(ProductGlobalAffiliateStatus.enabled),
             headline: Nullable<String>.value("Steam, shampoo, and odor removal in one visit"),
             id: "prod_xxxxxxxxxxxxxx",
+            industryType: Nullable<String>.value("activewear"),
             labels: [
                 "interior"
             ],
@@ -5514,6 +5818,12 @@ import WhopSDK
                 "name": JSONValue.string("Marcus Webb"), 
                 "username": JSONValue.string("marcuswebb")
             ]),
+            productPageConfig: ProductPageConfig(
+                accentColor: Nullable<ProductPageConfigAccentColor>.value(ProductPageConfigAccentColor.ruby),
+                showReviews: false,
+                showSaleBanner: true,
+                strikeThroughPercentage: Nullable<Double>.value(20)
+            ),
             productTaxCode: Nullable<[String: JSONValue]>.value([
                 "id": JSONValue.string("ptc_xxxxxxxxxxxxxx"), 
                 "name": JSONValue.string("Services"), 
@@ -5650,6 +5960,7 @@ import WhopSDK
                     }
                   },
                   "average_review_rating": 1.1,
+                  "business_type": "business_type",
                   "collect_shipping_address": true,
                   "created_at": "created_at",
                   "custom_cta": "get_access",
@@ -5711,6 +6022,18 @@ import WhopSDK
                     }
                   ],
                   "external_identifier": "external_identifier",
+                  "faq": [
+                    {
+                      "answer": "answer",
+                      "id": "id",
+                      "question": "question"
+                    },
+                    {
+                      "answer": "answer",
+                      "id": "id",
+                      "question": "question"
+                    }
+                  ],
                   "gallery_images": [
                     {
                       "content_type": "content_type",
@@ -5727,6 +6050,7 @@ import WhopSDK
                   "global_affiliate_status": "enabled",
                   "headline": "headline",
                   "id": "id",
+                  "industry_type": "industry_type",
                   "labels": [
                     "labels",
                     "labels"
@@ -5745,6 +6069,12 @@ import WhopSDK
                     "owner_user": {
                       "key": "value"
                     }
+                  },
+                  "product_page_config": {
+                    "accent_color": "ruby",
+                    "show_reviews": true,
+                    "show_sale_banner": true,
+                    "strike_through_percentage": 1.1
                   },
                   "product_tax_code": {
                     "product_tax_code": {
@@ -5976,6 +6306,7 @@ import WhopSDK
                 )
             ]),
             averageReviewRating: 1.1,
+            businessType: Nullable<String>.value("business_type"),
             collectShippingAddress: true,
             createdAt: "created_at",
             customCta: Nullable<ProductCustomCta>.value(ProductCustomCta.getAccess),
@@ -6037,6 +6368,18 @@ import WhopSDK
                 )
             ],
             externalIdentifier: Nullable<String>.value("external_identifier"),
+            faq: [
+                ProductFaq(
+                    answer: "answer",
+                    id: "id",
+                    question: "question"
+                ),
+                ProductFaq(
+                    answer: "answer",
+                    id: "id",
+                    question: "question"
+                )
+            ],
             galleryImages: [
                 ProductGalleryImage(
                     contentType: Nullable<String>.value("content_type"),
@@ -6053,6 +6396,7 @@ import WhopSDK
             globalAffiliateStatus: Nullable<ProductGlobalAffiliateStatus>.value(ProductGlobalAffiliateStatus.enabled),
             headline: Nullable<String>.value("headline"),
             id: "id",
+            industryType: Nullable<String>.value("industry_type"),
             labels: [
                 "labels",
                 "labels"
@@ -6076,6 +6420,12 @@ import WhopSDK
                     ]
                 )
             ]),
+            productPageConfig: ProductPageConfig(
+                accentColor: Nullable<ProductPageConfigAccentColor>.value(ProductPageConfigAccentColor.ruby),
+                showReviews: true,
+                showSaleBanner: true,
+                strikeThroughPercentage: Nullable<Double>.value(1.1)
+            ),
             productTaxCode: Nullable<[String: JSONValue]>.value([
                 "product_tax_code": JSONValue.object(
                     [

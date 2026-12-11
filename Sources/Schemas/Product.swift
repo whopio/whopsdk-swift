@@ -5,6 +5,8 @@ public struct Product: Codable, Hashable, Sendable {
     public let account: Nullable<[String: JSONValue]>
     /// Average star rating across published reviews for this product, from `1.0` to `5.0`. Returns `0.0` when no published-review rating is available.
     public let averageReviewRating: Double
+    /// Business type the product belongs to. It comes from the product's category, and is the account's own business type when the category allows it. See the [business types and industries glossary](/api-reference/accounts/account#business-types-and-industries-glossary) for valid values. `null` when neither is classified.
+    public let businessType: Nullable<String>
     /// Whether checkout collects a shipping address, so the product ships physically. Fulfillment apps use it to skip digital items in mixed carts.
     public let collectShippingAddress: Bool
     /// When the product was created, as an ISO 8601 timestamp.
@@ -24,6 +26,7 @@ public struct Product: Codable, Hashable, Sendable {
     public let experiences: [ProductExperience]
     /// External identifier stored on the product for your own reference.
     public let externalIdentifier: Nullable<String>
+    public let faq: [ProductFaq]
     public let galleryImages: [ProductGalleryImage]
     /// Commission rate affiliates earn through the global affiliate program.
     public let globalAffiliatePercentage: Nullable<Double>
@@ -33,6 +36,8 @@ public struct Product: Codable, Hashable, Sendable {
     public let headline: Nullable<String>
     /// Product ID, prefixed `prod_`.
     public let id: String
+    /// Industry type the product belongs to, within its `business_type`. It comes from the product's category, and is the account's own industry type when the category allows it. `null` when neither is classified.
+    public let industryType: Nullable<String>
     public let labels: [String]
     /// Logo image URL shown on product pages and in search results. `null` when the product has no logo.
     public let logoUrl: Nullable<String>
@@ -48,6 +53,8 @@ public struct Product: Codable, Hashable, Sendable {
     public let metadata: Nullable<[String: JSONValue]>
     /// User who owns the account selling this product.
     public let ownerUser: Nullable<[String: JSONValue]>
+    /// Display settings of the product page.
+    public let productPageConfig: ProductPageConfig
     /// Tax code for this product. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`. `null` when the product has no tax code.
     public let productTaxCode: Nullable<[String: JSONValue]>
     /// Published customer reviews for this product.
@@ -77,6 +84,7 @@ public struct Product: Codable, Hashable, Sendable {
     public init(
         account: Nullable<[String: JSONValue]>,
         averageReviewRating: Double,
+        businessType: Nullable<String>,
         collectShippingAddress: Bool,
         createdAt: String,
         customCta: Nullable<ProductCustomCta>,
@@ -87,11 +95,13 @@ public struct Product: Codable, Hashable, Sendable {
         dimensions: Nullable<ProductDimensions>,
         experiences: [ProductExperience],
         externalIdentifier: Nullable<String>,
+        faq: [ProductFaq],
         galleryImages: [ProductGalleryImage],
         globalAffiliatePercentage: Nullable<Double>,
         globalAffiliateStatus: Nullable<ProductGlobalAffiliateStatus>,
         headline: Nullable<String>,
         id: String,
+        industryType: Nullable<String>,
         labels: [String],
         logoUrl: Nullable<String>,
         marketplaceStatus: ProductMarketplaceStatus,
@@ -100,6 +110,7 @@ public struct Product: Codable, Hashable, Sendable {
         memberCount: Double,
         metadata: Nullable<[String: JSONValue]>,
         ownerUser: Nullable<[String: JSONValue]>,
+        productPageConfig: ProductPageConfig,
         productTaxCode: Nullable<[String: JSONValue]>,
         publishedReviewsCount: Double,
         route: String,
@@ -116,6 +127,7 @@ public struct Product: Codable, Hashable, Sendable {
     ) {
         self.account = account
         self.averageReviewRating = averageReviewRating
+        self.businessType = businessType
         self.collectShippingAddress = collectShippingAddress
         self.createdAt = createdAt
         self.customCta = customCta
@@ -126,11 +138,13 @@ public struct Product: Codable, Hashable, Sendable {
         self.dimensions = dimensions
         self.experiences = experiences
         self.externalIdentifier = externalIdentifier
+        self.faq = faq
         self.galleryImages = galleryImages
         self.globalAffiliatePercentage = globalAffiliatePercentage
         self.globalAffiliateStatus = globalAffiliateStatus
         self.headline = headline
         self.id = id
+        self.industryType = industryType
         self.labels = labels
         self.logoUrl = logoUrl
         self.marketplaceStatus = marketplaceStatus
@@ -139,6 +153,7 @@ public struct Product: Codable, Hashable, Sendable {
         self.memberCount = memberCount
         self.metadata = metadata
         self.ownerUser = ownerUser
+        self.productPageConfig = productPageConfig
         self.productTaxCode = productTaxCode
         self.publishedReviewsCount = publishedReviewsCount
         self.route = route
@@ -158,6 +173,7 @@ public struct Product: Codable, Hashable, Sendable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.account = try container.decode(Nullable<[String: JSONValue]>.self, forKey: .account)
         self.averageReviewRating = try container.decode(Double.self, forKey: .averageReviewRating)
+        self.businessType = try container.decode(Nullable<String>.self, forKey: .businessType)
         self.collectShippingAddress = try container.decode(Bool.self, forKey: .collectShippingAddress)
         self.createdAt = try container.decode(String.self, forKey: .createdAt)
         self.customCta = try container.decode(Nullable<ProductCustomCta>.self, forKey: .customCta)
@@ -168,11 +184,13 @@ public struct Product: Codable, Hashable, Sendable {
         self.dimensions = try container.decode(Nullable<ProductDimensions>.self, forKey: .dimensions)
         self.experiences = try container.decode([ProductExperience].self, forKey: .experiences)
         self.externalIdentifier = try container.decode(Nullable<String>.self, forKey: .externalIdentifier)
+        self.faq = try container.decode([ProductFaq].self, forKey: .faq)
         self.galleryImages = try container.decode([ProductGalleryImage].self, forKey: .galleryImages)
         self.globalAffiliatePercentage = try container.decode(Nullable<Double>.self, forKey: .globalAffiliatePercentage)
         self.globalAffiliateStatus = try container.decode(Nullable<ProductGlobalAffiliateStatus>.self, forKey: .globalAffiliateStatus)
         self.headline = try container.decode(Nullable<String>.self, forKey: .headline)
         self.id = try container.decode(String.self, forKey: .id)
+        self.industryType = try container.decode(Nullable<String>.self, forKey: .industryType)
         self.labels = try container.decode([String].self, forKey: .labels)
         self.logoUrl = try container.decode(Nullable<String>.self, forKey: .logoUrl)
         self.marketplaceStatus = try container.decode(ProductMarketplaceStatus.self, forKey: .marketplaceStatus)
@@ -181,6 +199,7 @@ public struct Product: Codable, Hashable, Sendable {
         self.memberCount = try container.decode(Double.self, forKey: .memberCount)
         self.metadata = try container.decode(Nullable<[String: JSONValue]>.self, forKey: .metadata)
         self.ownerUser = try container.decode(Nullable<[String: JSONValue]>.self, forKey: .ownerUser)
+        self.productPageConfig = try container.decode(ProductPageConfig.self, forKey: .productPageConfig)
         self.productTaxCode = try container.decode(Nullable<[String: JSONValue]>.self, forKey: .productTaxCode)
         self.publishedReviewsCount = try container.decode(Double.self, forKey: .publishedReviewsCount)
         self.route = try container.decode(String.self, forKey: .route)
@@ -201,6 +220,7 @@ public struct Product: Codable, Hashable, Sendable {
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.account, forKey: .account)
         try container.encode(self.averageReviewRating, forKey: .averageReviewRating)
+        try container.encode(self.businessType, forKey: .businessType)
         try container.encode(self.collectShippingAddress, forKey: .collectShippingAddress)
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.customCta, forKey: .customCta)
@@ -211,11 +231,13 @@ public struct Product: Codable, Hashable, Sendable {
         try container.encode(self.dimensions, forKey: .dimensions)
         try container.encode(self.experiences, forKey: .experiences)
         try container.encode(self.externalIdentifier, forKey: .externalIdentifier)
+        try container.encode(self.faq, forKey: .faq)
         try container.encode(self.galleryImages, forKey: .galleryImages)
         try container.encode(self.globalAffiliatePercentage, forKey: .globalAffiliatePercentage)
         try container.encode(self.globalAffiliateStatus, forKey: .globalAffiliateStatus)
         try container.encode(self.headline, forKey: .headline)
         try container.encode(self.id, forKey: .id)
+        try container.encode(self.industryType, forKey: .industryType)
         try container.encode(self.labels, forKey: .labels)
         try container.encode(self.logoUrl, forKey: .logoUrl)
         try container.encode(self.marketplaceStatus, forKey: .marketplaceStatus)
@@ -224,6 +246,7 @@ public struct Product: Codable, Hashable, Sendable {
         try container.encode(self.memberCount, forKey: .memberCount)
         try container.encode(self.metadata, forKey: .metadata)
         try container.encode(self.ownerUser, forKey: .ownerUser)
+        try container.encode(self.productPageConfig, forKey: .productPageConfig)
         try container.encode(self.productTaxCode, forKey: .productTaxCode)
         try container.encode(self.publishedReviewsCount, forKey: .publishedReviewsCount)
         try container.encode(self.route, forKey: .route)
@@ -242,6 +265,7 @@ public struct Product: Codable, Hashable, Sendable {
     enum CodingKeys: String, CodingKey, CaseIterable {
         case account
         case averageReviewRating = "average_review_rating"
+        case businessType = "business_type"
         case collectShippingAddress = "collect_shipping_address"
         case createdAt = "created_at"
         case customCta = "custom_cta"
@@ -252,11 +276,13 @@ public struct Product: Codable, Hashable, Sendable {
         case dimensions
         case experiences
         case externalIdentifier = "external_identifier"
+        case faq
         case galleryImages = "gallery_images"
         case globalAffiliatePercentage = "global_affiliate_percentage"
         case globalAffiliateStatus = "global_affiliate_status"
         case headline
         case id
+        case industryType = "industry_type"
         case labels
         case logoUrl = "logo_url"
         case marketplaceStatus = "marketplace_status"
@@ -265,6 +291,7 @@ public struct Product: Codable, Hashable, Sendable {
         case memberCount = "member_count"
         case metadata
         case ownerUser = "owner_user"
+        case productPageConfig = "product_page_config"
         case productTaxCode = "product_tax_code"
         case publishedReviewsCount = "published_reviews_count"
         case route

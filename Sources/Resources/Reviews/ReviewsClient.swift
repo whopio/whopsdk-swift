@@ -31,6 +31,7 @@ public final class ReviewsClient: Sendable {
     /// - Parameter accountId: The unique identifier of the account to list reviews for.
     /// - Parameter productId: The unique identifier of the product to list reviews for.
     /// - Parameter minStars: The minimum star rating to include in results, from 1 to 5 inclusive.
+    /// - Parameter pinned: Whether to return only the reviews the account pinned to its store page, or only the reviews it did not pin.
     /// - Parameter maxStars: The maximum star rating to include in results, from 1 to 5 inclusive.
     /// - Parameter createdBefore: Only return reviews created before this timestamp.
     /// - Parameter createdAfter: Only return reviews created after this timestamp.
@@ -43,7 +44,7 @@ public final class ReviewsClient: Sendable {
     /// - Parameter before: Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
     /// - Parameter includeTotalCount: Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func list(accountId: String? = nil, productId: String? = nil, minStars: Int? = nil, maxStars: Int? = nil, createdBefore: Date? = nil, createdAfter: Date? = nil, order: ListReviewsRequestOrder? = nil, direction: ListReviewsRequestDirection? = nil, writtenFirst: Bool? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, includeTotalCount: Bool? = nil, requestOptions: RequestOptions? = nil) async throws -> ListReviewsResponse {
+    public func list(accountId: String? = nil, productId: String? = nil, minStars: Int? = nil, pinned: Bool? = nil, maxStars: Int? = nil, createdBefore: Date? = nil, createdAfter: Date? = nil, order: ListReviewsRequestOrder? = nil, direction: ListReviewsRequestDirection? = nil, writtenFirst: Bool? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, includeTotalCount: Bool? = nil, requestOptions: RequestOptions? = nil) async throws -> ListReviewsResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/reviews",
@@ -51,6 +52,7 @@ public final class ReviewsClient: Sendable {
                 "account_id": accountId.map { .string($0) }, 
                 "product_id": productId.map { .string($0) }, 
                 "min_stars": minStars.map { .int($0) }, 
+                "pinned": pinned.map { .bool($0) }, 
                 "max_stars": maxStars.map { .int($0) }, 
                 "created_before": createdBefore.map { .date($0) }, 
                 "created_after": createdAfter.map { .date($0) }, 

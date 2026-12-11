@@ -40671,7 +40671,7 @@ try await main()
 </details>
 
 ## Reviews
-<details><summary><code>client.reviews.<a href="/Sources/Resources/Reviews/ReviewsClient.swift">list</a>(accountId: String?, productId: String?, minStars: Int?, maxStars: Int?, createdBefore: Date?, createdAfter: Date?, order: ListReviewsRequestOrder?, direction: ListReviewsRequestDirection?, writtenFirst: Bool?, first: Int?, after: String?, last: Int?, before: String?, includeTotalCount: Bool?, requestOptions: RequestOptions?) -> ListReviewsResponse</code></summary>
+<details><summary><code>client.reviews.<a href="/Sources/Resources/Reviews/ReviewsClient.swift">list</a>(accountId: String?, productId: String?, minStars: Int?, pinned: Bool?, maxStars: Int?, createdBefore: Date?, createdAfter: Date?, order: ListReviewsRequestOrder?, direction: ListReviewsRequestDirection?, writtenFirst: Bool?, first: Int?, after: String?, last: Int?, before: String?, includeTotalCount: Bool?, requestOptions: RequestOptions?) -> ListReviewsResponse</code></summary>
 <dl>
 <dd>
 
@@ -40745,6 +40745,14 @@ try await main()
 <dd>
 
 **minStars:** `Int?` — The minimum star rating to include in results, from 1 to 5 inclusive.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pinned:** `Bool?` — Whether to return only the reviews the account pinned to its store page, or only the reviews it did not pin.
     
 </dd>
 </dl>

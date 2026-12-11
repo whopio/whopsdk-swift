@@ -14,6 +14,8 @@ public struct Review: Codable, Hashable, Sendable {
     public let joinedAt: Nullable<String>
     /// Whether the reviewer paid for the product. Null if the payment status is unknown.
     public let paidForProduct: Nullable<Bool>
+    /// Whether the account pinned this review to its store page.
+    public let pinned: Bool
     /// The product that this review was written for.
     public let product: ReviewProduct
     /// When the review was published, as an ISO 8601 timestamp. Null if unknown.
@@ -39,6 +41,7 @@ public struct Review: Codable, Hashable, Sendable {
         id: String,
         joinedAt: Nullable<String>,
         paidForProduct: Nullable<Bool>,
+        pinned: Bool,
         product: ReviewProduct,
         publishedAt: Nullable<String>,
         stars: Int,
@@ -55,6 +58,7 @@ public struct Review: Codable, Hashable, Sendable {
         self.id = id
         self.joinedAt = joinedAt
         self.paidForProduct = paidForProduct
+        self.pinned = pinned
         self.product = product
         self.publishedAt = publishedAt
         self.stars = stars
@@ -74,6 +78,7 @@ public struct Review: Codable, Hashable, Sendable {
         self.id = try container.decode(String.self, forKey: .id)
         self.joinedAt = try container.decode(Nullable<String>.self, forKey: .joinedAt)
         self.paidForProduct = try container.decode(Nullable<Bool>.self, forKey: .paidForProduct)
+        self.pinned = try container.decode(Bool.self, forKey: .pinned)
         self.product = try container.decode(ReviewProduct.self, forKey: .product)
         self.publishedAt = try container.decode(Nullable<String>.self, forKey: .publishedAt)
         self.stars = try container.decode(Int.self, forKey: .stars)
@@ -94,6 +99,7 @@ public struct Review: Codable, Hashable, Sendable {
         try container.encode(self.id, forKey: .id)
         try container.encode(self.joinedAt, forKey: .joinedAt)
         try container.encode(self.paidForProduct, forKey: .paidForProduct)
+        try container.encode(self.pinned, forKey: .pinned)
         try container.encode(self.product, forKey: .product)
         try container.encode(self.publishedAt, forKey: .publishedAt)
         try container.encode(self.stars, forKey: .stars)
@@ -112,6 +118,7 @@ public struct Review: Codable, Hashable, Sendable {
         case id
         case joinedAt = "joined_at"
         case paidForProduct = "paid_for_product"
+        case pinned
         case product
         case publishedAt = "published_at"
         case stars

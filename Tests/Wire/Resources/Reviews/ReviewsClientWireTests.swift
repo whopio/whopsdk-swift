@@ -24,6 +24,7 @@ import WhopSDK
                       "id": "rev_xxxxxxxxxxxxxx",
                       "joined_at": "2026-01-01T12:00:00.000Z",
                       "paid_for_product": true,
+                      "pinned": false,
                       "published_at": "2026-01-01T12:00:00.000Z",
                       "stars": 4,
                       "status": "published",
@@ -72,6 +73,7 @@ import WhopSDK
                     id: "rev_xxxxxxxxxxxxxx",
                     joinedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                     paidForProduct: Nullable<Bool>.value(true),
+                    pinned: false,
                     publishedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                     stars: 4,
                     status: ReviewListItemStatus.published,
@@ -131,6 +133,7 @@ import WhopSDK
                       "id": "id",
                       "joined_at": "joined_at",
                       "paid_for_product": true,
+                      "pinned": true,
                       "published_at": "published_at",
                       "stars": 1,
                       "status": "published",
@@ -165,6 +168,7 @@ import WhopSDK
                       "id": "id",
                       "joined_at": "joined_at",
                       "paid_for_product": true,
+                      "pinned": true,
                       "published_at": "published_at",
                       "stars": 1,
                       "status": "published",
@@ -219,6 +223,7 @@ import WhopSDK
                     id: "id",
                     joinedAt: Nullable<String>.value("joined_at"),
                     paidForProduct: Nullable<Bool>.value(true),
+                    pinned: true,
                     publishedAt: Nullable<String>.value("published_at"),
                     stars: 1,
                     status: ReviewListItemStatus.published,
@@ -253,6 +258,7 @@ import WhopSDK
                     id: "id",
                     joinedAt: Nullable<String>.value("joined_at"),
                     paidForProduct: Nullable<Bool>.value(true),
+                    pinned: true,
                     publishedAt: Nullable<String>.value("published_at"),
                     stars: 1,
                     status: ReviewListItemStatus.published,
@@ -305,6 +311,7 @@ import WhopSDK
                   "id": "rev_xxxxxxxxxxxxxx",
                   "joined_at": "2026-01-01T12:00:00.000Z",
                   "paid_for_product": true,
+                  "pinned": false,
                   "product": {
                     "id": "prod_xxxxxxxxxxxxxx",
                     "title": "Ceramic Coating Package"
@@ -350,6 +357,7 @@ import WhopSDK
             id: "rev_xxxxxxxxxxxxxx",
             joinedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             paidForProduct: Nullable<Bool>.value(true),
+            pinned: false,
             product: ReviewProduct(
                 id: "prod_xxxxxxxxxxxxxx",
                 title: "Ceramic Coating Package"
@@ -405,6 +413,7 @@ import WhopSDK
                   "id": "id",
                   "joined_at": "joined_at",
                   "paid_for_product": true,
+                  "pinned": true,
                   "product": {
                     "id": "id",
                     "title": "title"
@@ -456,6 +465,7 @@ import WhopSDK
             id: "id",
             joinedAt: Nullable<String>.value("joined_at"),
             paidForProduct: Nullable<Bool>.value(true),
+            pinned: true,
             product: ReviewProduct(
                 id: "id",
                 title: "title"

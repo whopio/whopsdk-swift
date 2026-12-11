@@ -3308,6 +3308,7 @@ Sources/Schemas/ProductDimensions.swift
 Sources/Schemas/ProductDimensionsUnit.swift
 Sources/Schemas/ProductExperience.swift
 Sources/Schemas/ProductExperienceApp.swift
+Sources/Schemas/ProductFaq.swift
 Sources/Schemas/ProductGalleryImage.swift
 Sources/Schemas/ProductGlobalAffiliateStatus.swift
 Sources/Schemas/ProductLegacy.swift
@@ -3318,6 +3319,8 @@ Sources/Schemas/ProductLegacyProductTaxCode.swift
 Sources/Schemas/ProductListItem.swift
 Sources/Schemas/ProductMarketplaceStatus.swift
 Sources/Schemas/ProductMemberAffiliateStatus.swift
+Sources/Schemas/ProductPageConfig.swift
+Sources/Schemas/ProductPageConfigAccentColor.swift
 Sources/Schemas/ProductPublicVariant.swift
 Sources/Schemas/ProductPublicVariantBillingType.swift
 Sources/Schemas/ProductPublicVariantVisibility.swift

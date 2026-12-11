@@ -3,6 +3,8 @@ import Foundation
 public struct Account: Codable, Hashable, Sendable {
     /// Lifetime charged ad spend for the account, in USD. Computed only on `list` for callers with `stats:read` on the account, and `null` otherwise.
     public let adsSpendUsd: Nullable<Double>
+    /// Average star rating across this account's published reviews, from `1.0` to `5.0`. Returns `0.0` when the account has no published reviews.
+    public let averageReviewRating: Double
     public let balances: [AccountBalanceToken]
     /// Account banner image URL.
     public let bannerImageUrl: Nullable<String>
@@ -93,6 +95,8 @@ public struct Account: Codable, Hashable, Sendable {
     public let privacyPolicy: Nullable<File>
     /// Default tax code for the account's products. `null` when the account has no default tax code.
     public let productTaxCode: Nullable<[String: JSONValue]>
+    /// Published customer reviews across this account's products.
+    public let publishedReviewsCount: Int
     /// DEPRECATED: Use the `GET /economic_intelligence?account_id={account_id}` endpoint instead.
     public let recommendedActions: Nullable<[AccountRecommendedAction]>
     /// How many team members report to the business, directly and at every level. Present on single-account reads.
@@ -163,6 +167,7 @@ public struct Account: Codable, Hashable, Sendable {
 
     public init(
         adsSpendUsd: Nullable<Double>,
+        averageReviewRating: Double,
         balances: [AccountBalanceToken],
         bannerImageUrl: Nullable<String>,
         businessAddress: Nullable<[String: JSONValue]>,
@@ -210,6 +215,7 @@ public struct Account: Codable, Hashable, Sendable {
         platformCredits: [Money],
         privacyPolicy: Nullable<File>,
         productTaxCode: Nullable<[String: JSONValue]>,
+        publishedReviewsCount: Int,
         recommendedActions: Nullable<[AccountRecommendedAction]>,
         reports: TeamReports? = nil,
         require2Fa: Bool,
@@ -248,6 +254,7 @@ public struct Account: Codable, Hashable, Sendable {
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.adsSpendUsd = adsSpendUsd
+        self.averageReviewRating = averageReviewRating
         self.balances = balances
         self.bannerImageUrl = bannerImageUrl
         self.businessAddress = businessAddress
@@ -295,6 +302,7 @@ public struct Account: Codable, Hashable, Sendable {
         self.platformCredits = platformCredits
         self.privacyPolicy = privacyPolicy
         self.productTaxCode = productTaxCode
+        self.publishedReviewsCount = publishedReviewsCount
         self.recommendedActions = recommendedActions
         self.reports = reports
         self.require2Fa = require2Fa
@@ -336,6 +344,7 @@ public struct Account: Codable, Hashable, Sendable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.adsSpendUsd = try container.decode(Nullable<Double>.self, forKey: .adsSpendUsd)
+        self.averageReviewRating = try container.decode(Double.self, forKey: .averageReviewRating)
         self.balances = try container.decode([AccountBalanceToken].self, forKey: .balances)
         self.bannerImageUrl = try container.decode(Nullable<String>.self, forKey: .bannerImageUrl)
         self.businessAddress = try container.decode(Nullable<[String: JSONValue]>.self, forKey: .businessAddress)
@@ -383,6 +392,7 @@ public struct Account: Codable, Hashable, Sendable {
         self.platformCredits = try container.decode([Money].self, forKey: .platformCredits)
         self.privacyPolicy = try container.decode(Nullable<File>.self, forKey: .privacyPolicy)
         self.productTaxCode = try container.decode(Nullable<[String: JSONValue]>.self, forKey: .productTaxCode)
+        self.publishedReviewsCount = try container.decode(Int.self, forKey: .publishedReviewsCount)
         self.recommendedActions = try container.decode(Nullable<[AccountRecommendedAction]>.self, forKey: .recommendedActions)
         self.reports = try container.decodeIfPresent(TeamReports.self, forKey: .reports)
         self.require2Fa = try container.decode(Bool.self, forKey: .require2Fa)
@@ -425,6 +435,7 @@ public struct Account: Codable, Hashable, Sendable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.adsSpendUsd, forKey: .adsSpendUsd)
+        try container.encode(self.averageReviewRating, forKey: .averageReviewRating)
         try container.encode(self.balances, forKey: .balances)
         try container.encode(self.bannerImageUrl, forKey: .bannerImageUrl)
         try container.encode(self.businessAddress, forKey: .businessAddress)
@@ -472,6 +483,7 @@ public struct Account: Codable, Hashable, Sendable {
         try container.encode(self.platformCredits, forKey: .platformCredits)
         try container.encode(self.privacyPolicy, forKey: .privacyPolicy)
         try container.encode(self.productTaxCode, forKey: .productTaxCode)
+        try container.encode(self.publishedReviewsCount, forKey: .publishedReviewsCount)
         try container.encode(self.recommendedActions, forKey: .recommendedActions)
         try container.encodeIfPresent(self.reports, forKey: .reports)
         try container.encode(self.require2Fa, forKey: .require2Fa)
@@ -512,6 +524,7 @@ public struct Account: Codable, Hashable, Sendable {
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
         case adsSpendUsd = "ads_spend_usd"
+        case averageReviewRating = "average_review_rating"
         case balances
         case bannerImageUrl = "banner_image_url"
         case businessAddress = "business_address"
@@ -559,6 +572,7 @@ public struct Account: Codable, Hashable, Sendable {
         case platformCredits = "platform_credits"
         case privacyPolicy = "privacy_policy"
         case productTaxCode = "product_tax_code"
+        case publishedReviewsCount = "published_reviews_count"
         case recommendedActions = "recommended_actions"
         case reports
         case require2Fa = "require_2fa"

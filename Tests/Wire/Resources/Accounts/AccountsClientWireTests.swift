@@ -12,6 +12,7 @@ import WhopSDK
                   "data": [
                     {
                       "ads_spend_usd": 0,
+                      "average_review_rating": 0,
                       "balances": [
                         {
                           "balance": "1500.0",
@@ -346,6 +347,7 @@ import WhopSDK
                         "name": "Services",
                         "product_type": "services"
                       },
+                      "published_reviews_count": 0,
                       "recommended_actions": [
                         {
                           "action": "theme_business",
@@ -716,6 +718,7 @@ import WhopSDK
             data: [
                 Account(
                     adsSpendUsd: Nullable<Double>.value(0),
+                    averageReviewRating: 0,
                     balances: [
                         AccountBalanceToken(
                             balance: "1500.0",
@@ -1050,6 +1053,7 @@ import WhopSDK
                         "name": JSONValue.string("Services"), 
                         "product_type": JSONValue.string("services")
                     ]),
+                    publishedReviewsCount: 0,
                     recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                         AccountRecommendedAction(
                             action: AccountRecommendedActionAction.themeBusiness,
@@ -1421,6 +1425,7 @@ import WhopSDK
                   "data": [
                     {
                       "ads_spend_usd": 1.1,
+                      "average_review_rating": 1.1,
                       "balances": [
                         {
                           "balance": "balance",
@@ -1840,6 +1845,7 @@ import WhopSDK
                           "key": "value"
                         }
                       },
+                      "published_reviews_count": 1,
                       "recommended_actions": [
                         {
                           "action": "theme_business",
@@ -2237,6 +2243,7 @@ import WhopSDK
                     },
                     {
                       "ads_spend_usd": 1.1,
+                      "average_review_rating": 1.1,
                       "balances": [
                         {
                           "balance": "balance",
@@ -2656,6 +2663,7 @@ import WhopSDK
                           "key": "value"
                         }
                       },
+                      "published_reviews_count": 1,
                       "recommended_actions": [
                         {
                           "action": "theme_business",
@@ -3071,6 +3079,7 @@ import WhopSDK
             data: [
                 Account(
                     adsSpendUsd: Nullable<Double>.value(1.1),
+                    averageReviewRating: 1.1,
                     balances: [
                         AccountBalanceToken(
                             balance: "balance",
@@ -3506,6 +3515,7 @@ import WhopSDK
                             ]
                         )
                     ]),
+                    publishedReviewsCount: 1,
                     recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                         AccountRecommendedAction(
                             action: AccountRecommendedActionAction.themeBusiness,
@@ -3911,6 +3921,7 @@ import WhopSDK
                 ),
                 Account(
                     adsSpendUsd: Nullable<Double>.value(1.1),
+                    averageReviewRating: 1.1,
                     balances: [
                         AccountBalanceToken(
                             balance: "balance",
@@ -4346,6 +4357,7 @@ import WhopSDK
                             ]
                         )
                     ]),
+                    publishedReviewsCount: 1,
                     recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                         AccountRecommendedAction(
                             action: AccountRecommendedActionAction.themeBusiness,
@@ -4768,6 +4780,7 @@ import WhopSDK
                 #"""
                 {
                   "ads_spend_usd": 0,
+                  "average_review_rating": 0,
                   "balances": [
                     {
                       "balance": "1500.0",
@@ -5106,6 +5119,7 @@ import WhopSDK
                     "name": "Services",
                     "product_type": "services"
                   },
+                  "published_reviews_count": 0,
                   "recommended_actions": [
                     {
                       "action": "theme_business",
@@ -5466,6 +5480,7 @@ import WhopSDK
         )
         let expectedResponse = Account(
             adsSpendUsd: Nullable<Double>.value(0),
+            averageReviewRating: 0,
             balances: [
                 AccountBalanceToken(
                     balance: "1500.0",
@@ -5804,6 +5819,7 @@ import WhopSDK
                 "name": JSONValue.string("Services"), 
                 "product_type": JSONValue.string("services")
             ]),
+            publishedReviewsCount: 0,
             recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                 AccountRecommendedAction(
                     action: AccountRecommendedActionAction.themeBusiness,
@@ -6168,6 +6184,7 @@ import WhopSDK
                 #"""
                 {
                   "ads_spend_usd": 1.1,
+                  "average_review_rating": 1.1,
                   "balances": [
                     {
                       "balance": "balance",
@@ -6587,6 +6604,7 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "published_reviews_count": 1,
                   "recommended_actions": [
                     {
                       "action": "theme_business",
@@ -7055,6 +7073,7 @@ import WhopSDK
         )
         let expectedResponse = Account(
             adsSpendUsd: Nullable<Double>.value(1.1),
+            averageReviewRating: 1.1,
             balances: [
                 AccountBalanceToken(
                     balance: "balance",
@@ -7490,6 +7509,7 @@ import WhopSDK
                     ]
                 )
             ]),
+            publishedReviewsCount: 1,
             recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                 AccountRecommendedAction(
                     action: AccountRecommendedActionAction.themeBusiness,
@@ -7970,6 +7990,7 @@ import WhopSDK
                 #"""
                 {
                   "ads_spend_usd": 0,
+                  "average_review_rating": 0,
                   "balances": [
                     {
                       "balance": "1500.0",
@@ -8308,6 +8329,7 @@ import WhopSDK
                     "name": "Services",
                     "product_type": "services"
                   },
+                  "published_reviews_count": 0,
                   "recommended_actions": [
                     {
                       "action": "theme_business",
@@ -8668,6 +8690,7 @@ import WhopSDK
         )
         let expectedResponse = Account(
             adsSpendUsd: Nullable<Double>.value(0),
+            averageReviewRating: 0,
             balances: [
                 AccountBalanceToken(
                     balance: "1500.0",
@@ -9006,6 +9029,7 @@ import WhopSDK
                 "name": JSONValue.string("Services"), 
                 "product_type": JSONValue.string("services")
             ]),
+            publishedReviewsCount: 0,
             recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                 AccountRecommendedAction(
                     action: AccountRecommendedActionAction.themeBusiness,
@@ -9367,6 +9391,7 @@ import WhopSDK
                 #"""
                 {
                   "ads_spend_usd": 1.1,
+                  "average_review_rating": 1.1,
                   "balances": [
                     {
                       "balance": "balance",
@@ -9786,6 +9811,7 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "published_reviews_count": 1,
                   "recommended_actions": [
                     {
                       "action": "theme_business",
@@ -10254,6 +10280,7 @@ import WhopSDK
         )
         let expectedResponse = Account(
             adsSpendUsd: Nullable<Double>.value(1.1),
+            averageReviewRating: 1.1,
             balances: [
                 AccountBalanceToken(
                     balance: "balance",
@@ -10689,6 +10716,7 @@ import WhopSDK
                     ]
                 )
             ]),
+            publishedReviewsCount: 1,
             recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                 AccountRecommendedAction(
                     action: AccountRecommendedActionAction.themeBusiness,
@@ -11282,6 +11310,7 @@ import WhopSDK
                 #"""
                 {
                   "ads_spend_usd": 0,
+                  "average_review_rating": 0,
                   "balances": [
                     {
                       "balance": "1500.0",
@@ -11620,6 +11649,7 @@ import WhopSDK
                     "name": "Services",
                     "product_type": "services"
                   },
+                  "published_reviews_count": 0,
                   "recommended_actions": [
                     {
                       "action": "theme_business",
@@ -11980,6 +12010,7 @@ import WhopSDK
         )
         let expectedResponse = Account(
             adsSpendUsd: Nullable<Double>.value(0),
+            averageReviewRating: 0,
             balances: [
                 AccountBalanceToken(
                     balance: "1500.0",
@@ -12318,6 +12349,7 @@ import WhopSDK
                 "name": JSONValue.string("Services"), 
                 "product_type": JSONValue.string("services")
             ]),
+            publishedReviewsCount: 0,
             recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                 AccountRecommendedAction(
                     action: AccountRecommendedActionAction.themeBusiness,
@@ -12682,6 +12714,7 @@ import WhopSDK
                 #"""
                 {
                   "ads_spend_usd": 1.1,
+                  "average_review_rating": 1.1,
                   "balances": [
                     {
                       "balance": "balance",
@@ -13101,6 +13134,7 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "published_reviews_count": 1,
                   "recommended_actions": [
                     {
                       "action": "theme_business",
@@ -13569,6 +13603,7 @@ import WhopSDK
         )
         let expectedResponse = Account(
             adsSpendUsd: Nullable<Double>.value(1.1),
+            averageReviewRating: 1.1,
             balances: [
                 AccountBalanceToken(
                     balance: "balance",
@@ -14004,6 +14039,7 @@ import WhopSDK
                     ]
                 )
             ]),
+            publishedReviewsCount: 1,
             recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                 AccountRecommendedAction(
                     action: AccountRecommendedActionAction.themeBusiness,
@@ -14540,6 +14576,7 @@ import WhopSDK
                 #"""
                 {
                   "ads_spend_usd": 0,
+                  "average_review_rating": 0,
                   "balances": [
                     {
                       "balance": "1500.0",
@@ -14878,6 +14915,7 @@ import WhopSDK
                     "name": "Services",
                     "product_type": "services"
                   },
+                  "published_reviews_count": 0,
                   "recommended_actions": [
                     {
                       "action": "theme_business",
@@ -15238,6 +15276,7 @@ import WhopSDK
         )
         let expectedResponse = Account(
             adsSpendUsd: Nullable<Double>.value(0),
+            averageReviewRating: 0,
             balances: [
                 AccountBalanceToken(
                     balance: "1500.0",
@@ -15576,6 +15615,7 @@ import WhopSDK
                 "name": JSONValue.string("Services"), 
                 "product_type": JSONValue.string("services")
             ]),
+            publishedReviewsCount: 0,
             recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                 AccountRecommendedAction(
                     action: AccountRecommendedActionAction.themeBusiness,
@@ -15941,6 +15981,7 @@ import WhopSDK
                 #"""
                 {
                   "ads_spend_usd": 1.1,
+                  "average_review_rating": 1.1,
                   "balances": [
                     {
                       "balance": "balance",
@@ -16360,6 +16401,7 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "published_reviews_count": 1,
                   "recommended_actions": [
                     {
                       "action": "theme_business",
@@ -16828,6 +16870,7 @@ import WhopSDK
         )
         let expectedResponse = Account(
             adsSpendUsd: Nullable<Double>.value(1.1),
+            averageReviewRating: 1.1,
             balances: [
                 AccountBalanceToken(
                     balance: "balance",
@@ -17263,6 +17306,7 @@ import WhopSDK
                     ]
                 )
             ]),
+            publishedReviewsCount: 1,
             recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                 AccountRecommendedAction(
                     action: AccountRecommendedActionAction.themeBusiness,
@@ -17943,6 +17987,7 @@ import WhopSDK
                 #"""
                 {
                   "ads_spend_usd": 0,
+                  "average_review_rating": 0,
                   "balances": [
                     {
                       "balance": "1500.0",
@@ -18281,6 +18326,7 @@ import WhopSDK
                     "name": "Services",
                     "product_type": "services"
                   },
+                  "published_reviews_count": 0,
                   "recommended_actions": [
                     {
                       "action": "theme_business",
@@ -18641,6 +18687,7 @@ import WhopSDK
         )
         let expectedResponse = Account(
             adsSpendUsd: Nullable<Double>.value(0),
+            averageReviewRating: 0,
             balances: [
                 AccountBalanceToken(
                     balance: "1500.0",
@@ -18979,6 +19026,7 @@ import WhopSDK
                 "name": JSONValue.string("Services"), 
                 "product_type": JSONValue.string("services")
             ]),
+            publishedReviewsCount: 0,
             recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                 AccountRecommendedAction(
                     action: AccountRecommendedActionAction.themeBusiness,
@@ -19343,6 +19391,7 @@ import WhopSDK
                 #"""
                 {
                   "ads_spend_usd": 1.1,
+                  "average_review_rating": 1.1,
                   "balances": [
                     {
                       "balance": "balance",
@@ -19762,6 +19811,7 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "published_reviews_count": 1,
                   "recommended_actions": [
                     {
                       "action": "theme_business",
@@ -20230,6 +20280,7 @@ import WhopSDK
         )
         let expectedResponse = Account(
             adsSpendUsd: Nullable<Double>.value(1.1),
+            averageReviewRating: 1.1,
             balances: [
                 AccountBalanceToken(
                     balance: "balance",
@@ -20665,6 +20716,7 @@ import WhopSDK
                     ]
                 )
             ]),
+            publishedReviewsCount: 1,
             recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                 AccountRecommendedAction(
                     action: AccountRecommendedActionAction.themeBusiness,
