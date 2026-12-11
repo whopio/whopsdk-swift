@@ -34,7 +34,7 @@ public struct UpdateInvoicesRequestItemsItemVariant: Codable, Hashable, Sendable
     public let renewalPrice: Nullable<Double>?
     /// How many payments a recurring variant collects before it stops billing, from 2 to 115. Only valid for `renewal` variants. `null` bills until the subscription is canceled.
     public let splitPayRequiredPayments: Nullable<Int>?
-    /// Variant title.
+    /// Variant title. Maximum 80 characters.
     public let title: Nullable<String>?
     /// Free trial days before renewal.
     public let trialPeriodDays: Nullable<Int>?
