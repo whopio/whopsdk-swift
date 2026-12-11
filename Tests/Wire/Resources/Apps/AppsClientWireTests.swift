@@ -561,8 +561,7 @@ import WhopSDK
                   },
                   "api_key": {
                     "created_at": "2026-01-01T12:00:00.000Z",
-                    "token": "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
-                    "id": "id"
+                    "token": "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx"
                   },
                   "app_store_description": "Shine Time Booking turns a whop into a booking calendar. Members pick a package, choose a slot that fits the day's route, and pay up front. A reminder goes out the night before and the receipt lands as soon as the job is signed off.",
                   "app_type": "b2b_app",
@@ -721,8 +720,7 @@ import WhopSDK
             ),
             apiKey: Nullable<AppApiKey>.value(AppApiKey(
                 createdAt: "2026-01-01T12:00:00.000Z",
-                token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
-                id: "id"
+                token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx"
             )),
             appStoreDescription: Nullable<String>.value("Shine Time Booking turns a whop into a booking calendar. Members pick a package, choose a slot that fits the day's route, and pay up front. A reminder goes out the night before and the receipt lands as soon as the job is signed off."),
             appType: AppAppType.b2BApp,
@@ -881,8 +879,7 @@ import WhopSDK
                   },
                   "api_key": {
                     "created_at": "created_at",
-                    "token": "token",
-                    "id": "id"
+                    "token": "token"
                   },
                   "app_store_description": "app_store_description",
                   "app_type": "b2b_app",
@@ -1056,8 +1053,7 @@ import WhopSDK
             ),
             apiKey: Nullable<AppApiKey>.value(AppApiKey(
                 createdAt: "created_at",
-                token: "token",
-                id: "id"
+                token: "token"
             )),
             appStoreDescription: Nullable<String>.value("app_store_description"),
             appType: AppAppType.b2BApp,
@@ -1241,8 +1237,7 @@ import WhopSDK
                   },
                   "api_key": {
                     "created_at": "2026-01-01T12:00:00.000Z",
-                    "token": "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
-                    "id": "id"
+                    "token": "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx"
                   },
                   "app_store_description": "Shine Time Booking turns a whop into a booking calendar. Members pick a package, choose a slot that fits the day's route, and pay up front. A reminder goes out the night before and the receipt lands as soon as the job is signed off.",
                   "app_type": "b2b_app",
@@ -1401,8 +1396,7 @@ import WhopSDK
             ),
             apiKey: Nullable<AppApiKey>.value(AppApiKey(
                 createdAt: "2026-01-01T12:00:00.000Z",
-                token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
-                id: "id"
+                token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx"
             )),
             appStoreDescription: Nullable<String>.value("Shine Time Booking turns a whop into a booking calendar. Members pick a package, choose a slot that fits the day's route, and pay up front. A reminder goes out the night before and the receipt lands as soon as the job is signed off."),
             appType: AppAppType.b2BApp,
@@ -1561,8 +1555,7 @@ import WhopSDK
                   },
                   "api_key": {
                     "created_at": "created_at",
-                    "token": "token",
-                    "id": "id"
+                    "token": "token"
                   },
                   "app_store_description": "app_store_description",
                   "app_type": "b2b_app",
@@ -1736,8 +1729,7 @@ import WhopSDK
             ),
             apiKey: Nullable<AppApiKey>.value(AppApiKey(
                 createdAt: "created_at",
-                token: "token",
-                id: "id"
+                token: "token"
             )),
             appStoreDescription: Nullable<String>.value("app_store_description"),
             appType: AppAppType.b2BApp,
@@ -1977,8 +1969,7 @@ import WhopSDK
                   },
                   "api_key": {
                     "created_at": "2026-01-01T12:00:00.000Z",
-                    "token": "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
-                    "id": "id"
+                    "token": "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx"
                   },
                   "app_store_description": "Shine Time Booking turns a whop into a booking calendar. Members pick a package, choose a slot that fits the day's route, and pay up front. A reminder goes out the night before and the receipt lands as soon as the job is signed off.",
                   "app_type": "b2b_app",
@@ -2137,8 +2128,7 @@ import WhopSDK
             ),
             apiKey: Nullable<AppApiKey>.value(AppApiKey(
                 createdAt: "2026-01-01T12:00:00.000Z",
-                token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
-                id: "id"
+                token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx"
             )),
             appStoreDescription: Nullable<String>.value("Shine Time Booking turns a whop into a booking calendar. Members pick a package, choose a slot that fits the day's route, and pay up front. A reminder goes out the night before and the receipt lands as soon as the job is signed off."),
             appType: AppAppType.b2BApp,
@@ -2298,8 +2288,7 @@ import WhopSDK
                   },
                   "api_key": {
                     "created_at": "created_at",
-                    "token": "token",
-                    "id": "id"
+                    "token": "token"
                   },
                   "app_store_description": "app_store_description",
                   "app_type": "b2b_app",
@@ -2473,8 +2462,7 @@ import WhopSDK
             ),
             apiKey: Nullable<AppApiKey>.value(AppApiKey(
                 createdAt: "created_at",
-                token: "token",
-                id: "id"
+                token: "token"
             )),
             appStoreDescription: Nullable<String>.value("app_store_description"),
             appType: AppAppType.b2BApp,
@@ -2939,8 +2927,7 @@ import WhopSDK
                   },
                   "api_key": {
                     "created_at": "2026-01-01T12:00:00.000Z",
-                    "token": "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
-                    "id": "id"
+                    "token": "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx"
                   },
                   "app_store_description": "Shine Time Booking turns a whop into a booking calendar. Members pick a package, choose a slot that fits the day's route, and pay up front. A reminder goes out the night before and the receipt lands as soon as the job is signed off.",
                   "app_type": "b2b_app",
@@ -3099,8 +3086,7 @@ import WhopSDK
             ),
             apiKey: Nullable<AppApiKey>.value(AppApiKey(
                 createdAt: "2026-01-01T12:00:00.000Z",
-                token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
-                id: "id"
+                token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx"
             )),
             appStoreDescription: Nullable<String>.value("Shine Time Booking turns a whop into a booking calendar. Members pick a package, choose a slot that fits the day's route, and pay up front. A reminder goes out the night before and the receipt lands as soon as the job is signed off."),
             appType: AppAppType.b2BApp,
@@ -3266,8 +3252,7 @@ import WhopSDK
                   },
                   "api_key": {
                     "created_at": "created_at",
-                    "token": "token",
-                    "id": "id"
+                    "token": "token"
                   },
                   "app_store_description": "app_store_description",
                   "app_type": "b2b_app",
@@ -3441,8 +3426,7 @@ import WhopSDK
             ),
             apiKey: Nullable<AppApiKey>.value(AppApiKey(
                 createdAt: "created_at",
-                token: "token",
-                id: "id"
+                token: "token"
             )),
             appStoreDescription: Nullable<String>.value("app_store_description"),
             appType: AppAppType.b2BApp,

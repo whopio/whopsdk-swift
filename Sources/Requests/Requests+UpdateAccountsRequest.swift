@@ -98,7 +98,6 @@ extension Requests {
         public let website: Nullable<String>?
         /// Set to `true` to turn on Whop Partner mode for the account, so its team can refer businesses and the account is paid partner commission on their sales. Recorded once; `false` is rejected. Only a verified Whop Partner can turn it on.
         public let whopPartnerEnabled: Bool?
-        public let industryType: JSONValue?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
@@ -151,7 +150,6 @@ extension Requests {
             useLogoAsOpengraphImageFallback: Bool? = nil,
             website: Nullable<String>? = nil,
             whopPartnerEnabled: Bool? = nil,
-            industryType: JSONValue? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.affiliateApplicationRequired = affiliateApplicationRequired
@@ -202,7 +200,6 @@ extension Requests {
             self.useLogoAsOpengraphImageFallback = useLogoAsOpengraphImageFallback
             self.website = website
             self.whopPartnerEnabled = whopPartnerEnabled
-            self.industryType = industryType
             self.additionalProperties = additionalProperties
         }
 
@@ -256,7 +253,6 @@ extension Requests {
             self.useLogoAsOpengraphImageFallback = try container.decodeIfPresent(Bool.self, forKey: .useLogoAsOpengraphImageFallback)
             self.website = try container.decodeNullableIfPresent(String.self, forKey: .website)
             self.whopPartnerEnabled = try container.decodeIfPresent(Bool.self, forKey: .whopPartnerEnabled)
-            self.industryType = try container.decodeIfPresent(JSONValue.self, forKey: .industryType)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
 
@@ -311,7 +307,6 @@ extension Requests {
             try container.encodeIfPresent(self.useLogoAsOpengraphImageFallback, forKey: .useLogoAsOpengraphImageFallback)
             try container.encodeNullableIfPresent(self.website, forKey: .website)
             try container.encodeIfPresent(self.whopPartnerEnabled, forKey: .whopPartnerEnabled)
-            try container.encodeIfPresent(self.industryType, forKey: .industryType)
         }
 
         /// Keys for encoding/decoding struct properties.
@@ -364,7 +359,6 @@ extension Requests {
             case useLogoAsOpengraphImageFallback = "use_logo_as_opengraph_image_fallback"
             case website
             case whopPartnerEnabled = "whop_partner_enabled"
-            case industryType = "industry_type"
         }
     }
 }
