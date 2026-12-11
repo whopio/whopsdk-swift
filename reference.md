@@ -42785,7 +42785,7 @@ try await main()
 <dl>
 <dd>
 
-**timeZone:** `String?` — IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Not accepted by snapshot metrics, which are UTC only.
+**timeZone:** `String?` — IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Metrics that are UTC only, such as snapshot metrics, accept only UTC.
     
 </dd>
 </dl>
@@ -53182,7 +53182,7 @@ try await main()
 <dl>
 <dd>
 
-**timeZone:** `String?` — IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Not accepted by snapshot metrics, which are UTC only.
+**timeZone:** `String?` — IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Metrics that are UTC only, such as snapshot metrics, accept only UTC.
     
 </dd>
 </dl>
