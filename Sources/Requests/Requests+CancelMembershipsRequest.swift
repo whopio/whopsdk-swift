@@ -2,7 +2,7 @@ import Foundation
 
 extension Requests {
     public struct CancelMembershipsRequest: Codable, Hashable, Sendable {
-        /// `true` stops auto-renewal and keeps access until the current billing period ends. Omit or `false` revokes access immediately.
+        /// Deprecated: send `cancel_at_period_end` to `PATCH /memberships/:id` instead. `true` stops auto-renewal and keeps access until the current billing period ends. Omit or `false` revokes access immediately.
         public let cancelAtPeriodEnd: Bool?
         /// The ID of the feedback option the customer picked as their reason for canceling, from the account's `feedback_options` preference. The membership records the option's label as the customer saw it and its category as `cancel_option`.
         public let feedbackOptionId: String?
