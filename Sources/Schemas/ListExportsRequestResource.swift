@@ -28,6 +28,7 @@ public enum ListExportsRequestResource: String, Codable, Hashable, CaseIterable,
     case webhooks
     case members
     case receipts
+    case taxReports = "tax_reports"
     case unclaimedMemberships = "unclaimed_memberships"
     case memberships
     case trackingLinks = "tracking_links"

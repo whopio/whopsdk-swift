@@ -3,7 +3,7 @@ import Foundation
 public struct Export: Codable, Hashable, Sendable {
     /// When the export was requested, as an ISO 8601 timestamp.
     public let createdAt: String
-    /// A short-lived link to download the finished file. `null` until `status` is `completed`, and again once the export has expired.
+    /// A short-lived link to download the finished file. `null` until `status` is `completed`, when a completed export has no records, or after it expires.
     public let downloadUrl: Nullable<String>
     /// When the file is deleted and the export moves to `expired`, as an ISO 8601 timestamp. Exports are retained for 30 days.
     public let expiresAt: String
@@ -11,9 +11,9 @@ public struct Export: Codable, Hashable, Sendable {
     public let id: String
     /// Estimated completion percentage from 0 to 100.
     public let progressPercent: Nullable<Int>
-    /// The resource that was exported, e.g. `receipts`, `members`, or `payouts`.
+    /// The resource that was exported, such as `receipts`, `members`, or `payouts`.
     public let resource: ExportResource
-    /// `pending` or `processing` while the file is generated, `completed` when the download is ready, `failed` if it errored, `expired` once the file has been deleted.
+    /// `pending` or `processing` while generating, `completed` when finished, `failed` on error, or `expired` after Whop deletes the file.
     public let status: ExportStatus
     /// When the export last changed, as an ISO 8601 timestamp.
     public let updatedAt: String

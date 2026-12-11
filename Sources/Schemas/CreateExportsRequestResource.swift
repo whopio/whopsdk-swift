@@ -1,6 +1,6 @@
 import Foundation
 
-/// The resource to export, e.g. `payouts`, `receipts`, or `members`.
+/// The resource to export, such as `payouts`, `receipts`, or `members`.
 public enum CreateExportsRequestResource: String, Codable, Hashable, CaseIterable, Sendable {
     case adCampaigns = "ad_campaigns"
     case adGroups = "ad_groups"
@@ -29,6 +29,7 @@ public enum CreateExportsRequestResource: String, Codable, Hashable, CaseIterabl
     case webhooks
     case members
     case receipts
+    case taxReports = "tax_reports"
     case unclaimedMemberships = "unclaimed_memberships"
     case memberships
     case trackingLinks = "tracking_links"

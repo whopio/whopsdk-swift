@@ -1,6 +1,6 @@
 import Foundation
 
-/// `pending` or `processing` while the file is generated, `completed` when the download is ready, `failed` if it errored, `expired` once the file has been deleted.
+/// `pending` or `processing` while generating, `completed` when finished, `failed` on error, or `expired` after Whop deletes the file.
 public enum ExportStatus: String, Codable, Hashable, CaseIterable, Sendable {
     case pending
     case processing
