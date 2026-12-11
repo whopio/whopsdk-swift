@@ -1,10 +1,11 @@
 import Foundation
 
-/// The step's settings for its `action_type`: `delay_seconds` for a `wait`, and `sender_id` and `attachment_ids` for an `email` or a `message`. Writing it replaces the whole object, except that a step keeps its `attachment_ids` when the write leaves them out.
+/// The step's settings for its `action_type`: `delay_seconds` for a `wait`, `sender_id` and `attachment_ids` for an `email` or a `message`, and `name` and `branches` for a `logic_branch`. Writing it replaces the whole object, except that a step keeps its `attachment_ids` when the write leaves them out.
 public enum AutomationStepConfig: Codable, Hashable, Sendable {
     case automationStepWaitConfig(AutomationStepWaitConfig)
     case automationStepEmailConfig(AutomationStepEmailConfig)
     case automationStepMessageConfig(AutomationStepMessageConfig)
+    case automationStepBranchConfig(AutomationStepBranchConfig)
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -14,6 +15,8 @@ public enum AutomationStepConfig: Codable, Hashable, Sendable {
             self = .automationStepEmailConfig(value)
         } else if let value = try? container.decode(AutomationStepMessageConfig.self) {
             self = .automationStepMessageConfig(value)
+        } else if let value = try? container.decode(AutomationStepBranchConfig.self) {
+            self = .automationStepBranchConfig(value)
         } else {
             throw DecodingError.dataCorruptedError(
                 in: container,
@@ -30,6 +33,8 @@ public enum AutomationStepConfig: Codable, Hashable, Sendable {
         case .automationStepEmailConfig(let value):
             try container.encode(value)
         case .automationStepMessageConfig(let value):
+            try container.encode(value)
+        case .automationStepBranchConfig(let value):
             try container.encode(value)
         }
     }

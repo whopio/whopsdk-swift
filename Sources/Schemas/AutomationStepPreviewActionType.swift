@@ -1,7 +1,8 @@
 import Foundation
 
-/// The step's action type: `email` or `message`.
+/// The step's action type: `email`, `message` or `logic_branch`.
 public enum AutomationStepPreviewActionType: String, Codable, Hashable, CaseIterable, Sendable {
     case email
     case message
+    case logicBranch = "logic_branch"
 }

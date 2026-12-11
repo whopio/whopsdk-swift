@@ -665,6 +665,7 @@ Sources/Schemas/AutomationEnrollmentTriggerEvent.swift
 Sources/Schemas/AutomationStatus.swift
 Sources/Schemas/AutomationStep.swift
 Sources/Schemas/AutomationStepActionType.swift
+Sources/Schemas/AutomationStepBranchConfig.swift
 Sources/Schemas/AutomationStepConfig.swift
 Sources/Schemas/AutomationStepEmailAddressSender.swift
 Sources/Schemas/AutomationStepEmailConfig.swift

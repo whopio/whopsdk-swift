@@ -1,11 +1,11 @@
 import Foundation
 
 public struct AutomationStep: Codable, Hashable, Sendable {
-    /// What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` can't become a sending step, or the other way round.
+    /// What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round.
     public let actionType: AutomationStepActionType
     /// ID of the automation the step belongs to, prefixed `ato_`.
     public let automationId: String
-    /// The step's settings for its `action_type`: `delay_seconds` for a `wait`, and `sender_id` and `attachment_ids` for an `email` or `message`. Writing it replaces the whole object, except that a step keeps its `attachment_ids` when the write leaves them out.
+    /// The step's settings for its `action_type`: `delay_seconds` for a `wait`, `sender_id` and `attachment_ids` for an `email` or `message`, and `name` and `branches` for a `logic_branch`. Writing it replaces the whole object, except that a step keeps its `attachment_ids` when the write leaves them out.
     public let config: AutomationStepConfig
     /// When the step was created, as an ISO 8601 timestamp.
     public let createdAt: String
@@ -14,13 +14,15 @@ public struct AutomationStep: Codable, Hashable, Sendable {
     public let issues: [String]
     /// Identifies the same step across versions. A new step gets a key no step of the automation has used.
     public let key: Int
+    /// The branch of `previous_step_id` this step runs on, as that step's `config.branches` spells it. `null` unless the previous step is a `logic_branch`.
+    public let previousStepBranch: Nullable<String>
     /// ID of the step this one runs after, prefixed `atos_`. `null` when it runs first, directly after the member enrolls.
     public let previousStepId: Nullable<String>
     /// Whether this step's message is `transactional` or `marketing`. `null` when its code is being classified.
     public let purpose: Nullable<AutomationStepPurpose>
     /// The sender `config.sender_id` names. `null` on a `wait`, and when the step sends from the default sender.
     public let sender: Nullable<AutomationStepSender>
-    /// An `email` or `message` step's code: a TSX module whose default export gets the member and returns `message.send()`, `message.skip()` or `message.exit()` from `whop:message`. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. `null` on a `wait`, and until it is written.
+    /// An `email` or `message` step's code: a TSX module whose default export gets the member and returns `message.send()` or `message.skip()` from `whop:message`. `message.exit()` is deprecated. To take members out of the automation, use a `logic_branch` step with a branch that has no steps. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. A `logic_branch` step's code returns one of `config.branches`. Up to 64,000 characters. `null` on a `wait`, and until it is written.
     public let sourceCode: Nullable<String>
     /// When the step was last updated, as an ISO 8601 timestamp.
     public let updatedAt: String
@@ -39,6 +41,7 @@ public struct AutomationStep: Codable, Hashable, Sendable {
         id: String,
         issues: [String],
         key: Int,
+        previousStepBranch: Nullable<String>,
         previousStepId: Nullable<String>,
         purpose: Nullable<AutomationStepPurpose>,
         sender: Nullable<AutomationStepSender>,
@@ -55,6 +58,7 @@ public struct AutomationStep: Codable, Hashable, Sendable {
         self.id = id
         self.issues = issues
         self.key = key
+        self.previousStepBranch = previousStepBranch
         self.previousStepId = previousStepId
         self.purpose = purpose
         self.sender = sender
@@ -74,6 +78,7 @@ public struct AutomationStep: Codable, Hashable, Sendable {
         self.id = try container.decode(String.self, forKey: .id)
         self.issues = try container.decode([String].self, forKey: .issues)
         self.key = try container.decode(Int.self, forKey: .key)
+        self.previousStepBranch = try container.decode(Nullable<String>.self, forKey: .previousStepBranch)
         self.previousStepId = try container.decode(Nullable<String>.self, forKey: .previousStepId)
         self.purpose = try container.decode(Nullable<AutomationStepPurpose>.self, forKey: .purpose)
         self.sender = try container.decode(Nullable<AutomationStepSender>.self, forKey: .sender)
@@ -94,6 +99,7 @@ public struct AutomationStep: Codable, Hashable, Sendable {
         try container.encode(self.id, forKey: .id)
         try container.encode(self.issues, forKey: .issues)
         try container.encode(self.key, forKey: .key)
+        try container.encode(self.previousStepBranch, forKey: .previousStepBranch)
         try container.encode(self.previousStepId, forKey: .previousStepId)
         try container.encode(self.purpose, forKey: .purpose)
         try container.encode(self.sender, forKey: .sender)
@@ -112,6 +118,7 @@ public struct AutomationStep: Codable, Hashable, Sendable {
         case id
         case issues
         case key
+        case previousStepBranch = "previous_step_branch"
         case previousStepId = "previous_step_id"
         case purpose
         case sender

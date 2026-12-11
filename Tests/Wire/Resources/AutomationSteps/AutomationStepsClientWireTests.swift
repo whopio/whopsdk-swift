@@ -22,6 +22,7 @@ import WhopSDK
                         "issues"
                       ],
                       "key": 2,
+                      "previous_step_branch": "previous_step_branch",
                       "previous_step_id": "atos_xxxxxxxxxxxxxx",
                       "purpose": "transactional",
                       "sender": {
@@ -66,6 +67,7 @@ import WhopSDK
                         "issues"
                     ],
                     key: 2,
+                    previousStepBranch: Nullable<String>.value("previous_step_branch"),
                     previousStepId: Nullable<String>.value("atos_xxxxxxxxxxxxxx"),
                     purpose: Nullable<AutomationStepPurpose>.value(AutomationStepPurpose.transactional),
                     sender: Nullable<AutomationStepSender>.value(AutomationStepSender.emailAddress(
@@ -114,6 +116,7 @@ import WhopSDK
                         "issues"
                       ],
                       "key": 1,
+                      "previous_step_branch": "previous_step_branch",
                       "previous_step_id": "previous_step_id",
                       "purpose": "transactional",
                       "sender": {
@@ -139,6 +142,7 @@ import WhopSDK
                         "issues"
                       ],
                       "key": 1,
+                      "previous_step_branch": "previous_step_branch",
                       "previous_step_id": "previous_step_id",
                       "purpose": "transactional",
                       "sender": {
@@ -184,6 +188,7 @@ import WhopSDK
                         "issues"
                     ],
                     key: 1,
+                    previousStepBranch: Nullable<String>.value("previous_step_branch"),
                     previousStepId: Nullable<String>.value("previous_step_id"),
                     purpose: Nullable<AutomationStepPurpose>.value(AutomationStepPurpose.transactional),
                     sender: Nullable<AutomationStepSender>.value(AutomationStepSender.emailAddress(
@@ -215,6 +220,7 @@ import WhopSDK
                         "issues"
                     ],
                     key: 1,
+                    previousStepBranch: Nullable<String>.value("previous_step_branch"),
                     previousStepId: Nullable<String>.value("previous_step_id"),
                     purpose: Nullable<AutomationStepPurpose>.value(AutomationStepPurpose.transactional),
                     sender: Nullable<AutomationStepSender>.value(AutomationStepSender.emailAddress(
@@ -260,6 +266,7 @@ import WhopSDK
                     "issues"
                   ],
                   "key": 2,
+                  "previous_step_branch": "previous_step_branch",
                   "previous_step_id": "atos_xxxxxxxxxxxxxx",
                   "purpose": "transactional",
                   "sender": {
@@ -294,6 +301,7 @@ import WhopSDK
                 "issues"
             ],
             key: 2,
+            previousStepBranch: Nullable<String>.value("previous_step_branch"),
             previousStepId: Nullable<String>.value("atos_xxxxxxxxxxxxxx"),
             purpose: Nullable<AutomationStepPurpose>.value(AutomationStepPurpose.transactional),
             sender: Nullable<AutomationStepSender>.value(AutomationStepSender.emailAddress(
@@ -338,6 +346,7 @@ import WhopSDK
                     "issues"
                   ],
                   "key": 1,
+                  "previous_step_branch": "previous_step_branch",
                   "previous_step_id": "previous_step_id",
                   "purpose": "transactional",
                   "sender": {
@@ -373,6 +382,7 @@ import WhopSDK
                 "issues"
             ],
             key: 1,
+            previousStepBranch: Nullable<String>.value("previous_step_branch"),
             previousStepId: Nullable<String>.value("previous_step_id"),
             purpose: Nullable<AutomationStepPurpose>.value(AutomationStepPurpose.transactional),
             sender: Nullable<AutomationStepSender>.value(AutomationStepSender.emailAddress(
@@ -416,6 +426,7 @@ import WhopSDK
                     "issues"
                   ],
                   "key": 2,
+                  "previous_step_branch": "previous_step_branch",
                   "previous_step_id": "atos_xxxxxxxxxxxxxx",
                   "purpose": "transactional",
                   "sender": {
@@ -450,6 +461,7 @@ import WhopSDK
                 "issues"
             ],
             key: 2,
+            previousStepBranch: Nullable<String>.value("previous_step_branch"),
             previousStepId: Nullable<String>.value("atos_xxxxxxxxxxxxxx"),
             purpose: Nullable<AutomationStepPurpose>.value(AutomationStepPurpose.transactional),
             sender: Nullable<AutomationStepSender>.value(AutomationStepSender.emailAddress(
@@ -491,6 +503,7 @@ import WhopSDK
                     "issues"
                   ],
                   "key": 1,
+                  "previous_step_branch": "previous_step_branch",
                   "previous_step_id": "previous_step_id",
                   "purpose": "transactional",
                   "sender": {
@@ -526,6 +539,7 @@ import WhopSDK
                 "issues"
             ],
             key: 1,
+            previousStepBranch: Nullable<String>.value("previous_step_branch"),
             previousStepId: Nullable<String>.value("previous_step_id"),
             purpose: Nullable<AutomationStepPurpose>.value(AutomationStepPurpose.transactional),
             sender: Nullable<AutomationStepSender>.value(AutomationStepSender.emailAddress(
@@ -566,6 +580,7 @@ import WhopSDK
                     "issues"
                   ],
                   "key": 2,
+                  "previous_step_branch": "previous_step_branch",
                   "previous_step_id": "atos_xxxxxxxxxxxxxx",
                   "purpose": "transactional",
                   "sender": {
@@ -600,6 +615,7 @@ import WhopSDK
                 "issues"
             ],
             key: 2,
+            previousStepBranch: Nullable<String>.value("previous_step_branch"),
             previousStepId: Nullable<String>.value("atos_xxxxxxxxxxxxxx"),
             purpose: Nullable<AutomationStepPurpose>.value(AutomationStepPurpose.transactional),
             sender: Nullable<AutomationStepSender>.value(AutomationStepSender.emailAddress(
@@ -641,6 +657,7 @@ import WhopSDK
                     "issues"
                   ],
                   "key": 1,
+                  "previous_step_branch": "previous_step_branch",
                   "previous_step_id": "previous_step_id",
                   "purpose": "transactional",
                   "sender": {
@@ -676,6 +693,7 @@ import WhopSDK
                 "issues"
             ],
             key: 1,
+            previousStepBranch: Nullable<String>.value("previous_step_branch"),
             previousStepId: Nullable<String>.value("previous_step_id"),
             purpose: Nullable<AutomationStepPurpose>.value(AutomationStepPurpose.transactional),
             sender: Nullable<AutomationStepSender>.value(AutomationStepSender.emailAddress(
@@ -716,6 +734,7 @@ import WhopSDK
                     "issues"
                   ],
                   "key": 2,
+                  "previous_step_branch": "previous_step_branch",
                   "previous_step_id": "atos_xxxxxxxxxxxxxx",
                   "purpose": "transactional",
                   "sender": {
@@ -750,6 +769,7 @@ import WhopSDK
                 "issues"
             ],
             key: 2,
+            previousStepBranch: Nullable<String>.value("previous_step_branch"),
             previousStepId: Nullable<String>.value("atos_xxxxxxxxxxxxxx"),
             purpose: Nullable<AutomationStepPurpose>.value(AutomationStepPurpose.transactional),
             sender: Nullable<AutomationStepSender>.value(AutomationStepSender.emailAddress(
@@ -792,6 +812,7 @@ import WhopSDK
                     "issues"
                   ],
                   "key": 1,
+                  "previous_step_branch": "previous_step_branch",
                   "previous_step_id": "previous_step_id",
                   "purpose": "transactional",
                   "sender": {
@@ -827,6 +848,7 @@ import WhopSDK
                 "issues"
             ],
             key: 1,
+            previousStepBranch: Nullable<String>.value("previous_step_branch"),
             previousStepId: Nullable<String>.value("previous_step_id"),
             purpose: Nullable<AutomationStepPurpose>.value(AutomationStepPurpose.transactional),
             sender: Nullable<AutomationStepSender>.value(AutomationStepSender.emailAddress(
@@ -858,6 +880,7 @@ import WhopSDK
                 #"""
                 {
                   "action_type": "email",
+                  "branch": "branch",
                   "html": "<html><body><p>Hi there</p><table role=\"presentation\" data-whop-footer width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:32px 0 0;border-top:1px solid #e6e6e6;\">\n<tr><td style=\"padding:20px 16px;text-align:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;line-height:18px;color:#6f6f6f;\">\n<p style=\"margin:0;\">You&#39;re receiving this because you&#39;re a member of Shine Time Auto Detailing on <a href=\"https://whop.com\" style=\"color:#6f6f6f;text-decoration:underline;\">Whop</a>. <a href=\"{{whop_unsubscribe_url}}\" style=\"color:#6f6f6f;text-decoration:underline;\">Unsubscribe</a></p>\n<!--whop:open-pixel-->\n</td></tr>\n</table>\n\n</body></html>",
                   "outcome": "sent",
                   "preheader": "preheader",
@@ -875,6 +898,7 @@ import WhopSDK
         )
         let expectedResponse = AutomationStepPreview(
             actionType: AutomationStepPreviewActionType.email,
+            branch: Nullable<String>.value("branch"),
             html: Nullable<String>.value("<html><body><p>Hi there</p><table role=\"presentation\" data-whop-footer width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:32px 0 0;border-top:1px solid #e6e6e6;\">\n<tr><td style=\"padding:20px 16px;text-align:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;line-height:18px;color:#6f6f6f;\">\n<p style=\"margin:0;\">You&#39;re receiving this because you&#39;re a member of Shine Time Auto Detailing on <a href=\"https://whop.com\" style=\"color:#6f6f6f;text-decoration:underline;\">Whop</a>. <a href=\"{{whop_unsubscribe_url}}\" style=\"color:#6f6f6f;text-decoration:underline;\">Unsubscribe</a></p>\n<!--whop:open-pixel-->\n</td></tr>\n</table>\n\n</body></html>"),
             outcome: AutomationStepPreviewOutcome.sent,
             preheader: Nullable<String>.value("preheader"),
@@ -897,6 +921,7 @@ import WhopSDK
                 #"""
                 {
                   "action_type": "email",
+                  "branch": "branch",
                   "html": "html",
                   "outcome": "sent",
                   "preheader": "preheader",
@@ -914,6 +939,7 @@ import WhopSDK
         )
         let expectedResponse = AutomationStepPreview(
             actionType: AutomationStepPreviewActionType.email,
+            branch: Nullable<String>.value("branch"),
             html: Nullable<String>.value("html"),
             outcome: AutomationStepPreviewOutcome.sent,
             preheader: Nullable<String>.value("preheader"),
