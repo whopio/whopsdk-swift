@@ -3,6 +3,7 @@ import Foundation
 /// The subset of subscribed event types that support sending test payloads, in dot form.
 public enum WebhookTestableEventsItem: String, Codable, Hashable, CaseIterable, Sendable {
     case accountUpdated = "account.updated"
+    case accountDeleted = "account.deleted"
     case accountFinancingApproved = "account.financing_approved"
     case accountFinancingDenied = "account.financing_denied"
     case accountFinancingDisabled = "account.financing_disabled"

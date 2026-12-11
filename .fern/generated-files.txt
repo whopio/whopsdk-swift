@@ -2850,6 +2850,9 @@ Sources/Schemas/PosReceiptPreferences.swift
 Sources/Schemas/PosReceiptPreferencesPaperWidth.swift
 Sources/Schemas/PosReceiptQrCode.swift
 Sources/Schemas/PosReceiptQrCodeType.swift
+Sources/Schemas/PostAccountDeletedPayload.swift
+Sources/Schemas/PostAccountDeletedPayloadApiVersion.swift
+Sources/Schemas/PostAccountDeletedPayloadType.swift
 Sources/Schemas/PostAccountFinancingApprovedPayload.swift
 Sources/Schemas/PostAccountFinancingApprovedPayloadApiVersion.swift
 Sources/Schemas/PostAccountFinancingApprovedPayloadType.swift

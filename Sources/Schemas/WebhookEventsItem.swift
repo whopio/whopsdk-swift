@@ -3,6 +3,7 @@ import Foundation
 /// Event types this webhook is subscribed to, in dot form (for example `payment.succeeded`).
 public enum WebhookEventsItem: String, Codable, Hashable, CaseIterable, Sendable {
     case accountUpdated = "account.updated"
+    case accountDeleted = "account.deleted"
     case accountFinancingApproved = "account.financing_approved"
     case accountFinancingDenied = "account.financing_denied"
     case accountFinancingDisabled = "account.financing_disabled"
