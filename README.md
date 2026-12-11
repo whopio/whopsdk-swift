@@ -6,12 +6,12 @@ Use Swift 5.7 or later and iOS 15 or later.
 ## Install
 
 In Xcode, add `https://github.com/whopio/whopsdk-swift` as a package.
-Select version `2.8.1`.
+Select version `2.9.0`.
 
 For SwiftPM, add this entry to `dependencies` in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/whopio/whopsdk-swift", from: "2.8.1")
+.package(url: "https://github.com/whopio/whopsdk-swift", from: "2.9.0")
 ```
 
 Add `.product(name: "WhopSDK", package: "whopsdk-swift")` to your target dependencies.
