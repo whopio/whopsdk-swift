@@ -3351,6 +3351,8 @@ Sources/Schemas/RecommendActionsUsersResponse.swift
 Sources/Schemas/RecommendedAction.swift
 Sources/Schemas/RecommendedActionAdVideoPreview.swift
 Sources/Schemas/RecommendedActionAdVideoPreviewCallToAction.swift
+Sources/Schemas/RecommendedActionAutomationPreview.swift
+Sources/Schemas/RecommendedActionAutomationPreviewTriggerEvent.swift
 Sources/Schemas/RecommendedActionChangedResource.swift
 Sources/Schemas/RecommendedActionChangedResourceResourceType.swift
 Sources/Schemas/RecommendedActionCheckoutChangePreview.swift
