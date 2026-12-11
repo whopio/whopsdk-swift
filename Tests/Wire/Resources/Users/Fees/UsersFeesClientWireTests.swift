@@ -141,6 +141,52 @@ import WhopSDK
                         },
                         "source": "default"
                       },
+                      "bo": {
+                        "default": {
+                          "fixed": {
+                            "amount": "0.30",
+                            "currency": "usd",
+                            "decimals": 2,
+                            "display_decimals": 2
+                          },
+                          "percentage": 3.9
+                        },
+                        "fixed": {
+                          "amount": "0.30",
+                          "currency": "usd",
+                          "decimals": 2,
+                          "display_decimals": 2
+                        },
+                        "maximum": {
+                          "fixed": {
+                            "amount": "1.00",
+                            "currency": "usd",
+                            "decimals": 2,
+                            "display_decimals": 2
+                          },
+                          "percentage": 10
+                        },
+                        "minimum": {
+                          "fixed": {
+                            "amount": "0.00",
+                            "currency": "usd",
+                            "decimals": 2,
+                            "display_decimals": 2
+                          },
+                          "percentage": 3.9
+                        },
+                        "percentage": 3.9,
+                        "reset": {
+                          "fixed": {
+                            "amount": "0.30",
+                            "currency": "usd",
+                            "decimals": 2,
+                            "display_decimals": 2
+                          },
+                          "percentage": 3.9
+                        },
+                        "source": "default"
+                      },
                       "br": {
                         "default": {
                           "fixed": {
@@ -1369,6 +1415,52 @@ import WhopSDK
                         },
                         "source": "default"
                       },
+                      "bo": {
+                        "default": {
+                          "fixed": {
+                            "amount": "0.30",
+                            "currency": "usd",
+                            "decimals": 2,
+                            "display_decimals": 2
+                          },
+                          "percentage": 3.9
+                        },
+                        "fixed": {
+                          "amount": "0.30",
+                          "currency": "usd",
+                          "decimals": 2,
+                          "display_decimals": 2
+                        },
+                        "maximum": {
+                          "fixed": {
+                            "amount": "1.00",
+                            "currency": "usd",
+                            "decimals": 2,
+                            "display_decimals": 2
+                          },
+                          "percentage": 10
+                        },
+                        "minimum": {
+                          "fixed": {
+                            "amount": "0.00",
+                            "currency": "usd",
+                            "decimals": 2,
+                            "display_decimals": 2
+                          },
+                          "percentage": 3.9
+                        },
+                        "percentage": 3.9,
+                        "reset": {
+                          "fixed": {
+                            "amount": "0.30",
+                            "currency": "usd",
+                            "decimals": 2,
+                            "display_decimals": 2
+                          },
+                          "percentage": 3.9
+                        },
+                        "source": "default"
+                      },
                       "br": {
                         "default": {
                           "fixed": {
@@ -2109,6 +2201,52 @@ import WhopSDK
                             "display_decimals": 2
                           },
                           "percentage": 2.7
+                        },
+                        "source": "default"
+                      },
+                      "bo": {
+                        "default": {
+                          "fixed": {
+                            "amount": "0.30",
+                            "currency": "usd",
+                            "decimals": 2,
+                            "display_decimals": 2
+                          },
+                          "percentage": 3.9
+                        },
+                        "fixed": {
+                          "amount": "0.30",
+                          "currency": "usd",
+                          "decimals": 2,
+                          "display_decimals": 2
+                        },
+                        "maximum": {
+                          "fixed": {
+                            "amount": "1.00",
+                            "currency": "usd",
+                            "decimals": 2,
+                            "display_decimals": 2
+                          },
+                          "percentage": 10
+                        },
+                        "minimum": {
+                          "fixed": {
+                            "amount": "0.00",
+                            "currency": "usd",
+                            "decimals": 2,
+                            "display_decimals": 2
+                          },
+                          "percentage": 3.9
+                        },
+                        "percentage": 3.9,
+                        "reset": {
+                          "fixed": {
+                            "amount": "0.30",
+                            "currency": "usd",
+                            "decimals": 2,
+                            "display_decimals": 2
+                          },
+                          "percentage": 3.9
                         },
                         "source": "default"
                       },
@@ -2863,6 +3001,52 @@ import WhopSDK
                                 displayDecimals: 2
                             )),
                             percentage: Nullable<Double>.value(2.7)
+                        ),
+                        source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                    ), 
+                    "bo": AccountFeeRegionalRate(
+                        default: AccountFeeRate(
+                            fixed: Nullable<Money>.value(Money(
+                                amount: "0.30",
+                                currency: "usd",
+                                decimals: 2,
+                                displayDecimals: 2
+                            )),
+                            percentage: Nullable<Double>.value(3.9)
+                        ),
+                        fixed: Nullable<Money>.value(Money(
+                            amount: "0.30",
+                            currency: "usd",
+                            decimals: 2,
+                            displayDecimals: 2
+                        )),
+                        maximum: Nullable<AccountFeeRate>.value(AccountFeeRate(
+                            fixed: Nullable<Money>.value(Money(
+                                amount: "1.00",
+                                currency: "usd",
+                                decimals: 2,
+                                displayDecimals: 2
+                            )),
+                            percentage: Nullable<Double>.value(10)
+                        )),
+                        minimum: Nullable<AccountFeeRate>.value(AccountFeeRate(
+                            fixed: Nullable<Money>.value(Money(
+                                amount: "0.00",
+                                currency: "usd",
+                                decimals: 2,
+                                displayDecimals: 2
+                            )),
+                            percentage: Nullable<Double>.value(3.9)
+                        )),
+                        percentage: Nullable<Double>.value(3.9),
+                        reset: AccountFeeRate(
+                            fixed: Nullable<Money>.value(Money(
+                                amount: "0.30",
+                                currency: "usd",
+                                decimals: 2,
+                                displayDecimals: 2
+                            )),
+                            percentage: Nullable<Double>.value(3.9)
                         ),
                         source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
                     ), 
@@ -4094,6 +4278,52 @@ import WhopSDK
                         ),
                         source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
                     ), 
+                    "bo": AccountFeeRegionalRate(
+                        default: AccountFeeRate(
+                            fixed: Nullable<Money>.value(Money(
+                                amount: "0.30",
+                                currency: "usd",
+                                decimals: 2,
+                                displayDecimals: 2
+                            )),
+                            percentage: Nullable<Double>.value(3.9)
+                        ),
+                        fixed: Nullable<Money>.value(Money(
+                            amount: "0.30",
+                            currency: "usd",
+                            decimals: 2,
+                            displayDecimals: 2
+                        )),
+                        maximum: Nullable<AccountFeeRate>.value(AccountFeeRate(
+                            fixed: Nullable<Money>.value(Money(
+                                amount: "1.00",
+                                currency: "usd",
+                                decimals: 2,
+                                displayDecimals: 2
+                            )),
+                            percentage: Nullable<Double>.value(10)
+                        )),
+                        minimum: Nullable<AccountFeeRate>.value(AccountFeeRate(
+                            fixed: Nullable<Money>.value(Money(
+                                amount: "0.00",
+                                currency: "usd",
+                                decimals: 2,
+                                displayDecimals: 2
+                            )),
+                            percentage: Nullable<Double>.value(3.9)
+                        )),
+                        percentage: Nullable<Double>.value(3.9),
+                        reset: AccountFeeRate(
+                            fixed: Nullable<Money>.value(Money(
+                                amount: "0.30",
+                                currency: "usd",
+                                decimals: 2,
+                                displayDecimals: 2
+                            )),
+                            percentage: Nullable<Double>.value(3.9)
+                        ),
+                        source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                    ), 
                     "br": AccountFeeRegionalRate(
                         default: AccountFeeRate(
                             fixed: Nullable<Money>.value(Money(
@@ -4834,6 +5064,52 @@ import WhopSDK
                                 displayDecimals: 2
                             )),
                             percentage: Nullable<Double>.value(2.7)
+                        ),
+                        source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                    ), 
+                    "bo": AccountFeeRegionalRate(
+                        default: AccountFeeRate(
+                            fixed: Nullable<Money>.value(Money(
+                                amount: "0.30",
+                                currency: "usd",
+                                decimals: 2,
+                                displayDecimals: 2
+                            )),
+                            percentage: Nullable<Double>.value(3.9)
+                        ),
+                        fixed: Nullable<Money>.value(Money(
+                            amount: "0.30",
+                            currency: "usd",
+                            decimals: 2,
+                            displayDecimals: 2
+                        )),
+                        maximum: Nullable<AccountFeeRate>.value(AccountFeeRate(
+                            fixed: Nullable<Money>.value(Money(
+                                amount: "1.00",
+                                currency: "usd",
+                                decimals: 2,
+                                displayDecimals: 2
+                            )),
+                            percentage: Nullable<Double>.value(10)
+                        )),
+                        minimum: Nullable<AccountFeeRate>.value(AccountFeeRate(
+                            fixed: Nullable<Money>.value(Money(
+                                amount: "0.00",
+                                currency: "usd",
+                                decimals: 2,
+                                displayDecimals: 2
+                            )),
+                            percentage: Nullable<Double>.value(3.9)
+                        )),
+                        percentage: Nullable<Double>.value(3.9),
+                        reset: AccountFeeRate(
+                            fixed: Nullable<Money>.value(Money(
+                                amount: "0.30",
+                                currency: "usd",
+                                decimals: 2,
+                                displayDecimals: 2
+                            )),
+                            percentage: Nullable<Double>.value(3.9)
                         ),
                         source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
                     ), 
