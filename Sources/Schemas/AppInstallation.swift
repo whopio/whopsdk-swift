@@ -17,6 +17,8 @@ public struct AppInstallation: Codable, Hashable, Sendable {
     public let requestingReauthorization: Bool
     /// When the installation last changed, such as a `metadata` update or the account changing the app's permissions, as an ISO 8601 timestamp.
     public let updatedAt: String
+    /// The websites of the account this app adds its script to. `null` when the app adds no script.
+    public let websiteScript: Nullable<AppInstallationWebsiteScript>
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -29,6 +31,7 @@ public struct AppInstallation: Codable, Hashable, Sendable {
         metadata: Nullable<[String: Nullable<String>]>,
         requestingReauthorization: Bool,
         updatedAt: String,
+        websiteScript: Nullable<AppInstallationWebsiteScript>,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.account = account
@@ -39,6 +42,7 @@ public struct AppInstallation: Codable, Hashable, Sendable {
         self.metadata = metadata
         self.requestingReauthorization = requestingReauthorization
         self.updatedAt = updatedAt
+        self.websiteScript = websiteScript
         self.additionalProperties = additionalProperties
     }
 
@@ -52,6 +56,7 @@ public struct AppInstallation: Codable, Hashable, Sendable {
         self.metadata = try container.decode(Nullable<[String: Nullable<String>]>.self, forKey: .metadata)
         self.requestingReauthorization = try container.decode(Bool.self, forKey: .requestingReauthorization)
         self.updatedAt = try container.decode(String.self, forKey: .updatedAt)
+        self.websiteScript = try container.decode(Nullable<AppInstallationWebsiteScript>.self, forKey: .websiteScript)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -66,6 +71,7 @@ public struct AppInstallation: Codable, Hashable, Sendable {
         try container.encode(self.metadata, forKey: .metadata)
         try container.encode(self.requestingReauthorization, forKey: .requestingReauthorization)
         try container.encode(self.updatedAt, forKey: .updatedAt)
+        try container.encode(self.websiteScript, forKey: .websiteScript)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -78,5 +84,6 @@ public struct AppInstallation: Codable, Hashable, Sendable {
         case metadata
         case requestingReauthorization = "requesting_reauthorization"
         case updatedAt = "updated_at"
+        case websiteScript = "website_script"
     }
 }

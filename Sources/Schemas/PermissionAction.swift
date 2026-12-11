@@ -112,6 +112,7 @@ public enum PermissionAction: String, Codable, Hashable, CaseIterable, Sendable 
     case developerManageWebhook = "developer:manage_webhook"
     case developerUpdateApp = "developer:update_app"
     case developerUpdateAppAuthorization = "developer:update_app_authorization"
+    case developerWebsiteScriptCreate = "developer:website_script:create"
     case dmsChannelManage = "dms:channel:manage"
     case dmsMessageManage = "dms:message:manage"
     case dmsRead = "dms:read"

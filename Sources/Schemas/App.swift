@@ -101,6 +101,8 @@ public struct App: Codable, Hashable, Sendable {
     public let status: AppStatus
     /// Whether the app has been verified by Whop and is eligible for the featured apps section.
     public let verified: Bool
+    /// The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. `null` if the app adds no script.
+    public let websiteScriptUrl: Nullable<String>
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -157,6 +159,7 @@ public struct App: Codable, Hashable, Sendable {
         skillsPath: Nullable<String>,
         status: AppStatus,
         verified: Bool,
+        websiteScriptUrl: Nullable<String>,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.account = account
@@ -211,6 +214,7 @@ public struct App: Codable, Hashable, Sendable {
         self.skillsPath = skillsPath
         self.status = status
         self.verified = verified
+        self.websiteScriptUrl = websiteScriptUrl
         self.additionalProperties = additionalProperties
     }
 
@@ -268,6 +272,7 @@ public struct App: Codable, Hashable, Sendable {
         self.skillsPath = try container.decode(Nullable<String>.self, forKey: .skillsPath)
         self.status = try container.decode(AppStatus.self, forKey: .status)
         self.verified = try container.decode(Bool.self, forKey: .verified)
+        self.websiteScriptUrl = try container.decode(Nullable<String>.self, forKey: .websiteScriptUrl)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -326,6 +331,7 @@ public struct App: Codable, Hashable, Sendable {
         try container.encode(self.skillsPath, forKey: .skillsPath)
         try container.encode(self.status, forKey: .status)
         try container.encode(self.verified, forKey: .verified)
+        try container.encode(self.websiteScriptUrl, forKey: .websiteScriptUrl)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -382,5 +388,6 @@ public struct App: Codable, Hashable, Sendable {
         case skillsPath = "skills_path"
         case status
         case verified
+        case websiteScriptUrl = "website_script_url"
     }
 }

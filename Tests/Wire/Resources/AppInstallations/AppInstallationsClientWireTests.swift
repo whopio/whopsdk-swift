@@ -34,7 +34,13 @@ import WhopSDK
                         "quickbooks_realm_id": "9341452712"
                       },
                       "requesting_reauthorization": false,
-                      "updated_at": "2026-01-01T12:00:00.000Z"
+                      "updated_at": "2026-01-01T12:00:00.000Z",
+                      "website_script": {
+                        "all_websites": true,
+                        "website_ids": [
+                          "website_ids"
+                        ]
+                      }
                     }
                   ],
                   "page_info": {
@@ -80,7 +86,13 @@ import WhopSDK
                         "quickbooks_realm_id": Nullable<String>.value("9341452712")
                     ]),
                     requestingReauthorization: false,
-                    updatedAt: "2026-01-01T12:00:00.000Z"
+                    updatedAt: "2026-01-01T12:00:00.000Z",
+                    websiteScript: Nullable<AppInstallationWebsiteScript>.value(AppInstallationWebsiteScript(
+                        allWebsites: true,
+                        websiteIds: [
+                            "website_ids"
+                        ]
+                    ))
                 )
             ],
             pageInfo: ListAppInstallationsResponsePageInfo(
@@ -126,7 +138,14 @@ import WhopSDK
                         "metadata": "metadata"
                       },
                       "requesting_reauthorization": true,
-                      "updated_at": "updated_at"
+                      "updated_at": "updated_at",
+                      "website_script": {
+                        "all_websites": true,
+                        "website_ids": [
+                          "website_ids",
+                          "website_ids"
+                        ]
+                      }
                     },
                     {
                       "account": {
@@ -151,7 +170,14 @@ import WhopSDK
                         "metadata": "metadata"
                       },
                       "requesting_reauthorization": true,
-                      "updated_at": "updated_at"
+                      "updated_at": "updated_at",
+                      "website_script": {
+                        "all_websites": true,
+                        "website_ids": [
+                          "website_ids",
+                          "website_ids"
+                        ]
+                      }
                     }
                   ],
                   "page_info": {
@@ -196,7 +222,14 @@ import WhopSDK
                         "metadata": Nullable<String>.value("metadata")
                     ]),
                     requestingReauthorization: true,
-                    updatedAt: "updated_at"
+                    updatedAt: "updated_at",
+                    websiteScript: Nullable<AppInstallationWebsiteScript>.value(AppInstallationWebsiteScript(
+                        allWebsites: true,
+                        websiteIds: [
+                            "website_ids",
+                            "website_ids"
+                        ]
+                    ))
                 ),
                 AppInstallation(
                     account: AccountSummary(
@@ -221,7 +254,14 @@ import WhopSDK
                         "metadata": Nullable<String>.value("metadata")
                     ]),
                     requestingReauthorization: true,
-                    updatedAt: "updated_at"
+                    updatedAt: "updated_at",
+                    websiteScript: Nullable<AppInstallationWebsiteScript>.value(AppInstallationWebsiteScript(
+                        allWebsites: true,
+                        websiteIds: [
+                            "website_ids",
+                            "website_ids"
+                        ]
+                    ))
                 )
             ],
             pageInfo: ListAppInstallationsResponsePageInfo(
@@ -266,7 +306,13 @@ import WhopSDK
                     "quickbooks_realm_id": "9341452712"
                   },
                   "requesting_reauthorization": false,
-                  "updated_at": "2026-01-01T12:00:00.000Z"
+                  "updated_at": "2026-01-01T12:00:00.000Z",
+                  "website_script": {
+                    "all_websites": true,
+                    "website_ids": [
+                      "website_ids"
+                    ]
+                  }
                 }
                 """#.utf8
             )
@@ -300,7 +346,13 @@ import WhopSDK
                 "quickbooks_realm_id": Nullable<String>.value("9341452712")
             ]),
             requestingReauthorization: false,
-            updatedAt: "2026-01-01T12:00:00.000Z"
+            updatedAt: "2026-01-01T12:00:00.000Z",
+            websiteScript: Nullable<AppInstallationWebsiteScript>.value(AppInstallationWebsiteScript(
+                allWebsites: true,
+                websiteIds: [
+                    "website_ids"
+                ]
+            ))
         )
         let response = try await client.appInstallations.retrieve(
             id: "id",
@@ -337,7 +389,14 @@ import WhopSDK
                     "metadata": "metadata"
                   },
                   "requesting_reauthorization": true,
-                  "updated_at": "updated_at"
+                  "updated_at": "updated_at",
+                  "website_script": {
+                    "all_websites": true,
+                    "website_ids": [
+                      "website_ids",
+                      "website_ids"
+                    ]
+                  }
                 }
                 """#.utf8
             )
@@ -370,7 +429,14 @@ import WhopSDK
                 "metadata": Nullable<String>.value("metadata")
             ]),
             requestingReauthorization: true,
-            updatedAt: "updated_at"
+            updatedAt: "updated_at",
+            websiteScript: Nullable<AppInstallationWebsiteScript>.value(AppInstallationWebsiteScript(
+                allWebsites: true,
+                websiteIds: [
+                    "website_ids",
+                    "website_ids"
+                ]
+            ))
         )
         let response = try await client.appInstallations.retrieve(
             id: "id",
@@ -408,7 +474,13 @@ import WhopSDK
                     "quickbooks_realm_id": "9341452712"
                   },
                   "requesting_reauthorization": false,
-                  "updated_at": "2026-01-01T12:00:00.000Z"
+                  "updated_at": "2026-01-01T12:00:00.000Z",
+                  "website_script": {
+                    "all_websites": true,
+                    "website_ids": [
+                      "website_ids"
+                    ]
+                  }
                 }
                 """#.utf8
             )
@@ -442,7 +514,13 @@ import WhopSDK
                 "quickbooks_realm_id": Nullable<String>.value("9341452712")
             ]),
             requestingReauthorization: false,
-            updatedAt: "2026-01-01T12:00:00.000Z"
+            updatedAt: "2026-01-01T12:00:00.000Z",
+            websiteScript: Nullable<AppInstallationWebsiteScript>.value(AppInstallationWebsiteScript(
+                allWebsites: true,
+                websiteIds: [
+                    "website_ids"
+                ]
+            ))
         )
         let response = try await client.appInstallations.update(
             id: "id",
@@ -480,7 +558,14 @@ import WhopSDK
                     "metadata": "metadata"
                   },
                   "requesting_reauthorization": true,
-                  "updated_at": "updated_at"
+                  "updated_at": "updated_at",
+                  "website_script": {
+                    "all_websites": true,
+                    "website_ids": [
+                      "website_ids",
+                      "website_ids"
+                    ]
+                  }
                 }
                 """#.utf8
             )
@@ -513,7 +598,14 @@ import WhopSDK
                 "metadata": Nullable<String>.value("metadata")
             ]),
             requestingReauthorization: true,
-            updatedAt: "updated_at"
+            updatedAt: "updated_at",
+            websiteScript: Nullable<AppInstallationWebsiteScript>.value(AppInstallationWebsiteScript(
+                allWebsites: true,
+                websiteIds: [
+                    "website_ids",
+                    "website_ids"
+                ]
+            ))
         )
         let response = try await client.appInstallations.update(
             id: "id",

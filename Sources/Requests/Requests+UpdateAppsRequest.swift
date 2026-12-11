@@ -50,6 +50,8 @@ extension Requests {
         public let skillsPath: Nullable<String>?
         /// Controls whether the app is published on Whop discovery or accessible only through its direct link. Publishing requires a name, icon, and description.
         public let status: UpdateAppsRequestStatus?
+        /// The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. Set to `null` to stop adding it.
+        public let websiteScriptUrl: Nullable<String>?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
@@ -78,6 +80,7 @@ extension Requests {
             secrets: [String: JSONValue]? = nil,
             skillsPath: Nullable<String>? = nil,
             status: UpdateAppsRequestStatus? = nil,
+            websiteScriptUrl: Nullable<String>? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.appStoreDescription = appStoreDescription
@@ -104,6 +107,7 @@ extension Requests {
             self.secrets = secrets
             self.skillsPath = skillsPath
             self.status = status
+            self.websiteScriptUrl = websiteScriptUrl
             self.additionalProperties = additionalProperties
         }
 
@@ -133,6 +137,7 @@ extension Requests {
             self.secrets = try container.decodeIfPresent([String: JSONValue].self, forKey: .secrets)
             self.skillsPath = try container.decodeNullableIfPresent(String.self, forKey: .skillsPath)
             self.status = try container.decodeIfPresent(UpdateAppsRequestStatus.self, forKey: .status)
+            self.websiteScriptUrl = try container.decodeNullableIfPresent(String.self, forKey: .websiteScriptUrl)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
 
@@ -163,6 +168,7 @@ extension Requests {
             try container.encodeIfPresent(self.secrets, forKey: .secrets)
             try container.encodeNullableIfPresent(self.skillsPath, forKey: .skillsPath)
             try container.encodeIfPresent(self.status, forKey: .status)
+            try container.encodeNullableIfPresent(self.websiteScriptUrl, forKey: .websiteScriptUrl)
         }
 
         /// Keys for encoding/decoding struct properties.
@@ -191,6 +197,7 @@ extension Requests {
             case secrets
             case skillsPath = "skills_path"
             case status
+            case websiteScriptUrl = "website_script_url"
         }
     }
 }

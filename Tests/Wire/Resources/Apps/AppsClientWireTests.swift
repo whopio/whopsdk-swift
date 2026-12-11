@@ -691,7 +691,8 @@ import WhopSDK
                   },
                   "skills_path": "/skills",
                   "status": "live",
-                  "verified": false
+                  "verified": false,
+                  "website_script_url": "https://cdn.shinetime.example/pixel.js"
                 }
                 """#.utf8
             )
@@ -850,7 +851,8 @@ import WhopSDK
             ]),
             skillsPath: Nullable<String>.value("/skills"),
             status: AppStatus.live,
-            verified: false
+            verified: false,
+            websiteScriptUrl: Nullable<String>.value("https://cdn.shinetime.example/pixel.js")
         )
         let response = try await client.apps.create(
             request: .init(name: "Shine Time Booking"),
@@ -1028,7 +1030,8 @@ import WhopSDK
                   },
                   "skills_path": "skills_path",
                   "status": "live",
-                  "verified": true
+                  "verified": true,
+                  "website_script_url": "website_script_url"
                 }
                 """#.utf8
             )
@@ -1204,7 +1207,8 @@ import WhopSDK
             ]),
             skillsPath: Nullable<String>.value("skills_path"),
             status: AppStatus.live,
-            verified: true
+            verified: true,
+            websiteScriptUrl: Nullable<String>.value("website_script_url")
         )
         let response = try await client.apps.create(
             request: .init(name: "name"),
@@ -1367,7 +1371,8 @@ import WhopSDK
                   },
                   "skills_path": "/skills",
                   "status": "live",
-                  "verified": false
+                  "verified": false,
+                  "website_script_url": "https://cdn.shinetime.example/pixel.js"
                 }
                 """#.utf8
             )
@@ -1526,7 +1531,8 @@ import WhopSDK
             ]),
             skillsPath: Nullable<String>.value("/skills"),
             status: AppStatus.live,
-            verified: false
+            verified: false,
+            websiteScriptUrl: Nullable<String>.value("https://cdn.shinetime.example/pixel.js")
         )
         let response = try await client.apps.retrieve(
             id: "id",
@@ -1704,7 +1710,8 @@ import WhopSDK
                   },
                   "skills_path": "skills_path",
                   "status": "live",
-                  "verified": true
+                  "verified": true,
+                  "website_script_url": "website_script_url"
                 }
                 """#.utf8
             )
@@ -1880,7 +1887,8 @@ import WhopSDK
             ]),
             skillsPath: Nullable<String>.value("skills_path"),
             status: AppStatus.live,
-            verified: true
+            verified: true,
+            websiteScriptUrl: Nullable<String>.value("website_script_url")
         )
         let response = try await client.apps.retrieve(
             id: "id",
@@ -2099,7 +2107,8 @@ import WhopSDK
                   },
                   "skills_path": "/skills",
                   "status": "live",
-                  "verified": false
+                  "verified": false,
+                  "website_script_url": "https://cdn.shinetime.example/pixel.js"
                 }
                 """#.utf8
             )
@@ -2258,7 +2267,8 @@ import WhopSDK
             ]),
             skillsPath: Nullable<String>.value("/skills"),
             status: AppStatus.live,
-            verified: false
+            verified: false,
+            websiteScriptUrl: Nullable<String>.value("https://cdn.shinetime.example/pixel.js")
         )
         let response = try await client.apps.update(
             id: "id",
@@ -2437,7 +2447,8 @@ import WhopSDK
                   },
                   "skills_path": "skills_path",
                   "status": "live",
-                  "verified": true
+                  "verified": true,
+                  "website_script_url": "website_script_url"
                 }
                 """#.utf8
             )
@@ -2613,7 +2624,8 @@ import WhopSDK
             ]),
             skillsPath: Nullable<String>.value("skills_path"),
             status: AppStatus.live,
-            verified: true
+            verified: true,
+            websiteScriptUrl: Nullable<String>.value("website_script_url")
         )
         let response = try await client.apps.update(
             id: "id",
@@ -3057,7 +3069,8 @@ import WhopSDK
                   },
                   "skills_path": "/skills",
                   "status": "live",
-                  "verified": false
+                  "verified": false,
+                  "website_script_url": "https://cdn.shinetime.example/pixel.js"
                 }
                 """#.utf8
             )
@@ -3216,7 +3229,8 @@ import WhopSDK
             ]),
             skillsPath: Nullable<String>.value("/skills"),
             status: AppStatus.live,
-            verified: false
+            verified: false,
+            websiteScriptUrl: Nullable<String>.value("https://cdn.shinetime.example/pixel.js")
         )
         let response = try await client.apps.updatePermissions(
             id: "id",
@@ -3401,7 +3415,8 @@ import WhopSDK
                   },
                   "skills_path": "skills_path",
                   "status": "live",
-                  "verified": true
+                  "verified": true,
+                  "website_script_url": "website_script_url"
                 }
                 """#.utf8
             )
@@ -3577,7 +3592,8 @@ import WhopSDK
             ]),
             skillsPath: Nullable<String>.value("skills_path"),
             status: AppStatus.live,
-            verified: true
+            verified: true,
+            websiteScriptUrl: Nullable<String>.value("website_script_url")
         )
         let response = try await client.apps.updatePermissions(
             id: "id",
