@@ -17,7 +17,7 @@ public struct AccountFee: Codable, Hashable, Sendable {
     public let minimum: Nullable<AccountFeeRate>
     /// The percentage of the transaction in effect, where `2` means 2%. `null` when the fee has no percentage component.
     public let percentage: Nullable<Double>
-    /// The acquirer region `percentage` and `fixed` describe, for a fee that varies by where the money is processed. `null` for a fee that does not vary by region.
+    /// The region `percentage` and `fixed` describe: where a payment is processed, or where a payout is sent. `null` when they apply in every region.
     public let region: Nullable<AccountFeeRegion>
     /// The rate, source, default, reset rate, and editable limits in every other region this fee varies by, keyed by region. Empty for a fee that does not vary by region.
     public let regions: [String: AccountFeeRegionalRate]
