@@ -1231,13 +1231,14 @@ import WhopSDK
                     "steps": [
                       {
                         "arguments": {
-                          "id": "plan_xxxxxxxxxxxxxx",
-                          "visibility": "hidden"
+                          "action_type": "message",
+                          "automation_id": "{{steps[0].id}}",
+                          "source_code": "import { message } from \"whop:message\";\nexport default () => message.send({\"subject\":\"Your renewal is coming up\",\"text\":\"Check your payment method.\"});"
                         },
                         "error": null,
-                        "operation": "updatePlan",
+                        "operation": "createAutomationStep",
                         "status": "pending",
-                        "title": "Offer the Ceramic Coating Package on the website"
+                        "title": "Message · Renewal reminder"
                       }
                     ]
                   }
@@ -1297,13 +1298,14 @@ import WhopSDK
                 steps: [
                     RecommendedActionWorkflowStep(
                         arguments: [
-                            "id": JSONValue.string("plan_xxxxxxxxxxxxxx"), 
-                            "visibility": JSONValue.string("hidden")
+                            "action_type": JSONValue.string("message"), 
+                            "automation_id": JSONValue.string("{{steps[0].id}}"), 
+                            "source_code": JSONValue.string("import { message } from \"whop:message\";\nexport default () => message.send({\"subject\":\"Your renewal is coming up\",\"text\":\"Check your payment method.\"});")
                         ],
                         error: .null,
-                        operation: "updatePlan",
+                        operation: "createAutomationStep",
                         status: RecommendedActionWorkflowStepStatus.pending,
-                        title: "Offer the Ceramic Coating Package on the website"
+                        title: "Message · Renewal reminder"
                     )
                 ]
             ))

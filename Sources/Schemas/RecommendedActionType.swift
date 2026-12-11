@@ -4,6 +4,8 @@ import Foundation
 public enum RecommendedActionType: String, Codable, Hashable, CaseIterable, Sendable {
     case createMessageAutomation = "create_message_automation"
     case createEmailAutomation = "create_email_automation"
+    case sendMessageBlast = "send_message_blast"
+    case sendEmailBlast = "send_email_blast"
     case optimizeMessageAutomation = "optimize_message_automation"
     case optimizeEmailAutomation = "optimize_email_automation"
     case improveLandingPage = "improve_landing_page"

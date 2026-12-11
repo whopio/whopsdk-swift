@@ -1,10 +1,11 @@
 import Foundation
 
-/// The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. An email has `html`. A video ad has `video_url`. A new version of an automation has `automation_id`. New shapes can be added, so skip a preview you do not recognize.
+/// The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. An email has `html`. A member blast has `audience`. A video ad has `video_url`. A new version of an automation has `automation_id`. New shapes can be added, so skip a preview you do not recognize.
 public enum RecommendedActionPreview: Codable, Hashable, Sendable {
     case recommendedActionWebsitePreview(RecommendedActionWebsitePreview)
     case recommendedActionCheckoutChangePreview(RecommendedActionCheckoutChangePreview)
     case recommendedActionEmailPreview(RecommendedActionEmailPreview)
+    case recommendedActionBlastPreview(RecommendedActionBlastPreview)
     case recommendedActionAdVideoPreview(RecommendedActionAdVideoPreview)
     case recommendedActionAutomationPreview(RecommendedActionAutomationPreview)
 
@@ -16,6 +17,8 @@ public enum RecommendedActionPreview: Codable, Hashable, Sendable {
             self = .recommendedActionCheckoutChangePreview(value)
         } else if let value = try? container.decode(RecommendedActionEmailPreview.self) {
             self = .recommendedActionEmailPreview(value)
+        } else if let value = try? container.decode(RecommendedActionBlastPreview.self) {
+            self = .recommendedActionBlastPreview(value)
         } else if let value = try? container.decode(RecommendedActionAdVideoPreview.self) {
             self = .recommendedActionAdVideoPreview(value)
         } else if let value = try? container.decode(RecommendedActionAutomationPreview.self) {
@@ -36,6 +39,8 @@ public enum RecommendedActionPreview: Codable, Hashable, Sendable {
         case .recommendedActionCheckoutChangePreview(let value):
             try container.encode(value)
         case .recommendedActionEmailPreview(let value):
+            try container.encode(value)
+        case .recommendedActionBlastPreview(let value):
             try container.encode(value)
         case .recommendedActionAdVideoPreview(let value):
             try container.encode(value)
