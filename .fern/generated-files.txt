@@ -43,6 +43,7 @@ Sources/Requests/Requests+CalculateTaxVariantsRequest.swift
 Sources/Requests/Requests+CancelMembershipsRequest.swift
 Sources/Requests/Requests+CapturePaymentsRequest.swift
 Sources/Requests/Requests+ChallengePasskeysRequest.swift
+Sources/Requests/Requests+ChangeVariantMembershipsRequest.swift
 Sources/Requests/Requests+ChargeInvoicesRequest.swift
 Sources/Requests/Requests+CheckDomainsRequest.swift
 Sources/Requests/Requests+CompleteFilesRequest.swift
@@ -768,6 +769,7 @@ Sources/Schemas/CashbackPayout.swift
 Sources/Schemas/CashbackPayoutStatus.swift
 Sources/Schemas/CashbackRule.swift
 Sources/Schemas/ChallengePasskeysRequestChallengeType.swift
+Sources/Schemas/ChangeVariantMembershipsRequestProrationBehavior.swift
 Sources/Schemas/Channel.swift
 Sources/Schemas/ChannelAccount.swift
 Sources/Schemas/ChannelKind.swift
@@ -1625,6 +1627,8 @@ Sources/Schemas/InvoiceTotalsStatus.swift
 Sources/Schemas/InvoicesSortableColumns.swift
 Sources/Schemas/IssueInvoicesRequestCollectionMethod.swift
 Sources/Schemas/Languages.swift
+Sources/Schemas/LatestMembershipVariantChange.swift
+Sources/Schemas/LatestMembershipVariantChangeStatus.swift
 Sources/Schemas/LeaderboardPartnersRequestPeriod.swift
 Sources/Schemas/LeaderboardPartnersResponse.swift
 Sources/Schemas/LeaderboardPartnersResponseLeadersItem.swift

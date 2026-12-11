@@ -146,7 +146,7 @@ public final class MembershipsClient: Sendable {
         )
     }
 
-    /// Updates a membership's metadata, scheduled cancellation, renewal payment method, renewal cadence, next renewal date, or renewal price.
+    /// Updates a membership's metadata, scheduled variant change, scheduled cancellation, payment method, renewal cadence, next renewal date, or renewal price.
     ///
     /// ```swift
     /// import Foundation
@@ -276,6 +276,39 @@ public final class MembershipsClient: Sendable {
         return try await httpClient.performRequest(
             method: .post,
             path: "/memberships/\(id)/cancel",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: Membership.self
+        )
+    }
+
+    /// Immediately switches an active or trialing membership to another recurring variant on the same account. The new variant must use the same currency and billing period. It must have no initial price and must have unlimited stock. The membership keeps its renewal date and affiliate. A request with charge_now requires payment:charge and a saved card that can be charged without an authentication challenge. Clear any scheduled variant change before using charge_now. A 202 response means a prorated payment was created. Poll the membership to track the outcome in `latest_variant_change`. A higher renewal price without a proration charge requires advance notice. An immediate change with none clears any scheduled change. To switch at renewal, update scheduled_variant_id on the membership.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import WhopSDK
+    ///
+    /// private func main() async throws {
+    ///     let client = Whop(
+    ///         baseURL: "https://api.whop.com/api/v1",
+    ///         token: "<token>"
+    ///     )
+    ///
+    ///     _ = try await client.memberships.changeVariant(
+    ///         id: "id",
+    ///         request: .init(variantId: "plan_xxxxxxxxxxxxxx")
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter id: Membership ID (`mem_` tag).
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func changeVariant(id: String, request: Requests.ChangeVariantMembershipsRequest, requestOptions: RequestOptions? = nil) async throws -> Membership {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/memberships/\(id)/change_variant",
             body: request,
             requestOptions: requestOptions,
             responseType: Membership.self

@@ -36,6 +36,8 @@ public struct Membership: Codable, Hashable, Sendable {
     public let id: String
     /// The variant's current up-front price, in the variant's currency. A list price, not necessarily what the buyer paid. `amount` is `"0.00"` when the first charge is free.
     public let initialPrice: Money
+    /// The most recent variant change that created a proration payment, with its outcome. `null` if the membership has never had one.
+    public let latestVariantChange: Nullable<LatestMembershipVariantChange>
     /// The software license key for this membership. Only present when the product includes a software licensing experience.
     public let licenseKey: Nullable<String>
     /// URL where the buyer can sign in to manage billing. `null` without a member record or unless the caller is the buyer or has `member:manage` on the account.
@@ -60,6 +62,8 @@ public struct Membership: Codable, Hashable, Sendable {
     public let promoCodeId: Nullable<String>
     /// The variant's renewal price, in the variant's currency, after any promo code that still applies. A membership billed in the buyer's local currency is charged this price converted at the exchange rate on each billing date. `null` for non-renewing memberships.
     public let renewalPrice: Nullable<Money>
+    /// The variant scheduled to replace the current variant at renewal, prefixed `plan_`. `null` when no change is scheduled.
+    public let scheduledVariantId: Nullable<String>
     /// Paid installments counted so far on a split pay membership. `null` when the membership is not on split pay, or before its first installment is counted.
     public let splitPayCurrentPayments: Nullable<Int>
     /// Installment payments required before the membership stops billing. `null` when the membership is not on split pay.
@@ -94,6 +98,7 @@ public struct Membership: Codable, Hashable, Sendable {
         feedbackOption: Nullable<MembershipFeedbackOption>,
         id: String,
         initialPrice: Money,
+        latestVariantChange: Nullable<LatestMembershipVariantChange>,
         licenseKey: Nullable<String>,
         manageUrl: Nullable<String>,
         member: Nullable<MembershipMember>,
@@ -106,6 +111,7 @@ public struct Membership: Codable, Hashable, Sendable {
         productId: String,
         promoCodeId: Nullable<String>,
         renewalPrice: Nullable<Money>,
+        scheduledVariantId: Nullable<String>,
         splitPayCurrentPayments: Nullable<Int>,
         splitPayRequiredPayments: Nullable<Int>,
         status: MembershipStatus,
@@ -132,6 +138,7 @@ public struct Membership: Codable, Hashable, Sendable {
         self.feedbackOption = feedbackOption
         self.id = id
         self.initialPrice = initialPrice
+        self.latestVariantChange = latestVariantChange
         self.licenseKey = licenseKey
         self.manageUrl = manageUrl
         self.member = member
@@ -144,6 +151,7 @@ public struct Membership: Codable, Hashable, Sendable {
         self.productId = productId
         self.promoCodeId = promoCodeId
         self.renewalPrice = renewalPrice
+        self.scheduledVariantId = scheduledVariantId
         self.splitPayCurrentPayments = splitPayCurrentPayments
         self.splitPayRequiredPayments = splitPayRequiredPayments
         self.status = status
@@ -173,6 +181,7 @@ public struct Membership: Codable, Hashable, Sendable {
         self.feedbackOption = try container.decode(Nullable<MembershipFeedbackOption>.self, forKey: .feedbackOption)
         self.id = try container.decode(String.self, forKey: .id)
         self.initialPrice = try container.decode(Money.self, forKey: .initialPrice)
+        self.latestVariantChange = try container.decode(Nullable<LatestMembershipVariantChange>.self, forKey: .latestVariantChange)
         self.licenseKey = try container.decode(Nullable<String>.self, forKey: .licenseKey)
         self.manageUrl = try container.decode(Nullable<String>.self, forKey: .manageUrl)
         self.member = try container.decode(Nullable<MembershipMember>.self, forKey: .member)
@@ -185,6 +194,7 @@ public struct Membership: Codable, Hashable, Sendable {
         self.productId = try container.decode(String.self, forKey: .productId)
         self.promoCodeId = try container.decode(Nullable<String>.self, forKey: .promoCodeId)
         self.renewalPrice = try container.decode(Nullable<Money>.self, forKey: .renewalPrice)
+        self.scheduledVariantId = try container.decode(Nullable<String>.self, forKey: .scheduledVariantId)
         self.splitPayCurrentPayments = try container.decode(Nullable<Int>.self, forKey: .splitPayCurrentPayments)
         self.splitPayRequiredPayments = try container.decode(Nullable<Int>.self, forKey: .splitPayRequiredPayments)
         self.status = try container.decode(MembershipStatus.self, forKey: .status)
@@ -215,6 +225,7 @@ public struct Membership: Codable, Hashable, Sendable {
         try container.encode(self.feedbackOption, forKey: .feedbackOption)
         try container.encode(self.id, forKey: .id)
         try container.encode(self.initialPrice, forKey: .initialPrice)
+        try container.encode(self.latestVariantChange, forKey: .latestVariantChange)
         try container.encode(self.licenseKey, forKey: .licenseKey)
         try container.encode(self.manageUrl, forKey: .manageUrl)
         try container.encode(self.member, forKey: .member)
@@ -227,6 +238,7 @@ public struct Membership: Codable, Hashable, Sendable {
         try container.encode(self.productId, forKey: .productId)
         try container.encode(self.promoCodeId, forKey: .promoCodeId)
         try container.encode(self.renewalPrice, forKey: .renewalPrice)
+        try container.encode(self.scheduledVariantId, forKey: .scheduledVariantId)
         try container.encode(self.splitPayCurrentPayments, forKey: .splitPayCurrentPayments)
         try container.encode(self.splitPayRequiredPayments, forKey: .splitPayRequiredPayments)
         try container.encode(self.status, forKey: .status)
@@ -255,6 +267,7 @@ public struct Membership: Codable, Hashable, Sendable {
         case feedbackOption = "feedback_option"
         case id
         case initialPrice = "initial_price"
+        case latestVariantChange = "latest_variant_change"
         case licenseKey = "license_key"
         case manageUrl = "manage_url"
         case member
@@ -267,6 +280,7 @@ public struct Membership: Codable, Hashable, Sendable {
         case productId = "product_id"
         case promoCodeId = "promo_code_id"
         case renewalPrice = "renewal_price"
+        case scheduledVariantId = "scheduled_variant_id"
         case splitPayCurrentPayments = "split_pay_current_payments"
         case splitPayRequiredPayments = "split_pay_required_payments"
         case status

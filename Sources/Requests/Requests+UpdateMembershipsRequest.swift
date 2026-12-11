@@ -16,6 +16,8 @@ extension Requests {
         public let paymentMethodId: String?
         /// The amount future renewals charge, in the membership's renewal currency. It can only lower the current renewal price. Moves only this membership to the new price and emails the customer the change. Only for active or trialing renewing memberships billed by Whop whose payments are not paused. Can be combined only with `current_period_end`.
         public let renewalPrice: Double?
+        /// The ID of the variant to switch to at renewal, prefixed `plan_`. It must use the same currency and billing period. Pass `null` to clear the change. Send this field by itself. Requires the member:manage permission.
+        public let scheduledVariantId: Nullable<String>?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
@@ -27,6 +29,7 @@ extension Requests {
             metadata: [String: JSONValue]? = nil,
             paymentMethodId: String? = nil,
             renewalPrice: Double? = nil,
+            scheduledVariantId: Nullable<String>? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.billingPeriodDays = billingPeriodDays
@@ -36,6 +39,7 @@ extension Requests {
             self.metadata = metadata
             self.paymentMethodId = paymentMethodId
             self.renewalPrice = renewalPrice
+            self.scheduledVariantId = scheduledVariantId
             self.additionalProperties = additionalProperties
         }
 
@@ -48,6 +52,7 @@ extension Requests {
             self.metadata = try container.decodeIfPresent([String: JSONValue].self, forKey: .metadata)
             self.paymentMethodId = try container.decodeIfPresent(String.self, forKey: .paymentMethodId)
             self.renewalPrice = try container.decodeIfPresent(Double.self, forKey: .renewalPrice)
+            self.scheduledVariantId = try container.decodeNullableIfPresent(String.self, forKey: .scheduledVariantId)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
 
@@ -61,6 +66,7 @@ extension Requests {
             try container.encodeIfPresent(self.metadata, forKey: .metadata)
             try container.encodeIfPresent(self.paymentMethodId, forKey: .paymentMethodId)
             try container.encodeIfPresent(self.renewalPrice, forKey: .renewalPrice)
+            try container.encodeNullableIfPresent(self.scheduledVariantId, forKey: .scheduledVariantId)
         }
 
         /// Keys for encoding/decoding struct properties.
@@ -72,6 +78,7 @@ extension Requests {
             case metadata
             case paymentMethodId = "payment_method_id"
             case renewalPrice = "renewal_price"
+            case scheduledVariantId = "scheduled_variant_id"
         }
     }
 }

@@ -9,4 +9,5 @@ public enum BillingReasons: String, Codable, Hashable, CaseIterable, Sendable {
     case manual
     case subscription
     case addOn = "add_on"
+    case variantChange = "variant_change"
 }

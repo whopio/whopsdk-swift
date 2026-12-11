@@ -8,4 +8,5 @@ public enum ListPaymentsRequestBillingReason: String, Codable, Hashable, CaseIte
     case manual
     case subscription
     case addOn = "add_on"
+    case variantChange = "variant_change"
 }
