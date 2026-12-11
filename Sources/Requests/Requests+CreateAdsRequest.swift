@@ -18,6 +18,8 @@ extension Requests {
         public let headlines: [CreateAdsRequestHeadlinesItem]?
         /// The primary text shown in the ad body. Several entries make text variations.
         public let primaryTexts: [CreateAdsRequestPrimaryTextsItem]?
+        /// Files that give context for the ad, such as a brief, product photos, or brand guidelines. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. They are never shown in the ad.
+        public let referenceFiles: [CreateAdsRequestReferenceFilesItem]?
         /// The display name of the ad.
         public let title: String?
         /// The URL the ad links to. Query parameters are merged into url_parameters, so the stored URL is always bare.
@@ -36,6 +38,7 @@ extension Requests {
             descriptions: [CreateAdsRequestDescriptionsItem]? = nil,
             headlines: [CreateAdsRequestHeadlinesItem]? = nil,
             primaryTexts: [CreateAdsRequestPrimaryTextsItem]? = nil,
+            referenceFiles: [CreateAdsRequestReferenceFilesItem]? = nil,
             title: String? = nil,
             url: String? = nil,
             urlParameters: [String: JSONValue]? = nil,
@@ -49,6 +52,7 @@ extension Requests {
             self.descriptions = descriptions
             self.headlines = headlines
             self.primaryTexts = primaryTexts
+            self.referenceFiles = referenceFiles
             self.title = title
             self.url = url
             self.urlParameters = urlParameters
@@ -65,6 +69,7 @@ extension Requests {
             self.descriptions = try container.decodeIfPresent([CreateAdsRequestDescriptionsItem].self, forKey: .descriptions)
             self.headlines = try container.decodeIfPresent([CreateAdsRequestHeadlinesItem].self, forKey: .headlines)
             self.primaryTexts = try container.decodeIfPresent([CreateAdsRequestPrimaryTextsItem].self, forKey: .primaryTexts)
+            self.referenceFiles = try container.decodeIfPresent([CreateAdsRequestReferenceFilesItem].self, forKey: .referenceFiles)
             self.title = try container.decodeIfPresent(String.self, forKey: .title)
             self.url = try container.decodeIfPresent(String.self, forKey: .url)
             self.urlParameters = try container.decodeIfPresent([String: JSONValue].self, forKey: .urlParameters)
@@ -82,6 +87,7 @@ extension Requests {
             try container.encodeIfPresent(self.descriptions, forKey: .descriptions)
             try container.encodeIfPresent(self.headlines, forKey: .headlines)
             try container.encodeIfPresent(self.primaryTexts, forKey: .primaryTexts)
+            try container.encodeIfPresent(self.referenceFiles, forKey: .referenceFiles)
             try container.encodeIfPresent(self.title, forKey: .title)
             try container.encodeIfPresent(self.url, forKey: .url)
             try container.encodeIfPresent(self.urlParameters, forKey: .urlParameters)
@@ -97,6 +103,7 @@ extension Requests {
             case descriptions
             case headlines
             case primaryTexts = "primary_texts"
+            case referenceFiles = "reference_files"
             case title
             case url
             case urlParameters = "url_parameters"

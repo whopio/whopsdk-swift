@@ -26,6 +26,7 @@ public struct PostAdUpdatedPayloadData: Codable, Hashable, Sendable {
     public let id: String
     public let issues: [AdPlatformIssue]
     public let primaryTexts: [AdText]
+    public let referenceFiles: [File]
     /// Whether the ad is enabled. `active` and `paused` are set by you. `in_review` and `rejected` come from ad review. An ad that another user adds to the campaign starts as `pending_approval`. It becomes `active` when the business approves it. It becomes `declined` when the business declines it.
     public let status: PostAdUpdatedPayloadDataStatus
     /// Display title of the ad.
@@ -55,6 +56,7 @@ public struct PostAdUpdatedPayloadData: Codable, Hashable, Sendable {
         id: String,
         issues: [AdPlatformIssue],
         primaryTexts: [AdText],
+        referenceFiles: [File],
         status: PostAdUpdatedPayloadDataStatus,
         title: Nullable<String>,
         updatedAt: String,
@@ -77,6 +79,7 @@ public struct PostAdUpdatedPayloadData: Codable, Hashable, Sendable {
         self.id = id
         self.issues = issues
         self.primaryTexts = primaryTexts
+        self.referenceFiles = referenceFiles
         self.status = status
         self.title = title
         self.updatedAt = updatedAt
@@ -102,6 +105,7 @@ public struct PostAdUpdatedPayloadData: Codable, Hashable, Sendable {
         self.id = try container.decode(String.self, forKey: .id)
         self.issues = try container.decode([AdPlatformIssue].self, forKey: .issues)
         self.primaryTexts = try container.decode([AdText].self, forKey: .primaryTexts)
+        self.referenceFiles = try container.decode([File].self, forKey: .referenceFiles)
         self.status = try container.decode(PostAdUpdatedPayloadDataStatus.self, forKey: .status)
         self.title = try container.decode(Nullable<String>.self, forKey: .title)
         self.updatedAt = try container.decode(String.self, forKey: .updatedAt)
@@ -128,6 +132,7 @@ public struct PostAdUpdatedPayloadData: Codable, Hashable, Sendable {
         try container.encode(self.id, forKey: .id)
         try container.encode(self.issues, forKey: .issues)
         try container.encode(self.primaryTexts, forKey: .primaryTexts)
+        try container.encode(self.referenceFiles, forKey: .referenceFiles)
         try container.encode(self.status, forKey: .status)
         try container.encode(self.title, forKey: .title)
         try container.encode(self.updatedAt, forKey: .updatedAt)
@@ -152,6 +157,7 @@ public struct PostAdUpdatedPayloadData: Codable, Hashable, Sendable {
         case id
         case issues
         case primaryTexts = "primary_texts"
+        case referenceFiles = "reference_files"
         case status
         case title
         case updatedAt = "updated_at"

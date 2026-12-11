@@ -426,6 +426,38 @@ import WhopSDK
                       "purchase_value": 9462,
                       "purchases": 38,
                       "reach": 0,
+                      "reference_files": [
+                        {
+                          "blurhash": null,
+                          "content_type": "application/pdf",
+                          "created_at": "2026-01-01T12:00:00.000Z",
+                          "duration_seconds": null,
+                          "filename": "evidence.pdf",
+                          "height": null,
+                          "id": "file_xxxxxxxxxxxxxx",
+                          "multipart_chunk_size": 5242880,
+                          "multipart_upload_id": "upload-id",
+                          "multipart_upload_urls": [
+                            {
+                              "part_number": 1,
+                              "url": "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf"
+                            }
+                          ],
+                          "object": "file",
+                          "optimized_url": null,
+                          "removed_by_moderation": false,
+                          "size": 9670,
+                          "upload_headers": {
+                            "key": "value"
+                          },
+                          "upload_status": "pending",
+                          "upload_url": "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf",
+                          "url": "https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                          "visibility": "public",
+                          "waveform_url": null,
+                          "width": null
+                        }
+                      ],
                       "result_event": "purchase",
                       "result_event_name": "booked_detail",
                       "results": 38,
@@ -575,6 +607,38 @@ import WhopSDK
                     purchaseValue: 9462,
                     purchases: 38,
                     reach: 0,
+                    referenceFiles: [
+                        File(
+                            blurhash: .null,
+                            contentType: Nullable<String>.value("application/pdf"),
+                            createdAt: "2026-01-01T12:00:00.000Z",
+                            durationSeconds: .null,
+                            filename: Nullable<String>.value("evidence.pdf"),
+                            height: .null,
+                            id: "file_xxxxxxxxxxxxxx",
+                            multipartChunkSize: Optional(Nullable<Int>.value(5242880)),
+                            multipartUploadId: Optional(Nullable<String>.value("upload-id")),
+                            multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                                FileMultipartUrl(
+                                    partNumber: 1,
+                                    url: "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf"
+                                )
+                            ])),
+                            object: "file",
+                            optimizedUrl: .null,
+                            removedByModeration: false,
+                            size: Nullable<Int>.value(9670),
+                            uploadHeaders: Optional([
+                                "key": JSONValue.string("value")
+                            ]),
+                            uploadStatus: FileUploadStatus.pending,
+                            uploadUrl: Optional(Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf")),
+                            url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                            visibility: FileVisibility.public,
+                            waveformUrl: .null,
+                            width: .null
+                        )
+                    ],
                     resultEvent: Nullable<AdResultEvent>.value(AdResultEvent.purchase),
                     resultEventName: Nullable<String>.value("booked_detail"),
                     results: Nullable<Double>.value(38),
@@ -781,6 +845,80 @@ import WhopSDK
                       "purchase_value": 1.1,
                       "purchases": 1.1,
                       "reach": 1.1,
+                      "reference_files": [
+                        {
+                          "blurhash": "blurhash",
+                          "content_type": "content_type",
+                          "created_at": "created_at",
+                          "duration_seconds": 1.1,
+                          "filename": "filename",
+                          "height": 1,
+                          "id": "id",
+                          "multipart_chunk_size": 1,
+                          "multipart_upload_id": "multipart_upload_id",
+                          "multipart_upload_urls": [
+                            {
+                              "part_number": 1,
+                              "url": "url"
+                            },
+                            {
+                              "part_number": 1,
+                              "url": "url"
+                            }
+                          ],
+                          "object": "object",
+                          "optimized_url": "optimized_url",
+                          "removed_by_moderation": true,
+                          "size": 1,
+                          "upload_headers": {
+                            "upload_headers": {
+                              "key": "value"
+                            }
+                          },
+                          "upload_status": "pending",
+                          "upload_url": "upload_url",
+                          "url": "url",
+                          "visibility": "public",
+                          "waveform_url": "waveform_url",
+                          "width": 1
+                        },
+                        {
+                          "blurhash": "blurhash",
+                          "content_type": "content_type",
+                          "created_at": "created_at",
+                          "duration_seconds": 1.1,
+                          "filename": "filename",
+                          "height": 1,
+                          "id": "id",
+                          "multipart_chunk_size": 1,
+                          "multipart_upload_id": "multipart_upload_id",
+                          "multipart_upload_urls": [
+                            {
+                              "part_number": 1,
+                              "url": "url"
+                            },
+                            {
+                              "part_number": 1,
+                              "url": "url"
+                            }
+                          ],
+                          "object": "object",
+                          "optimized_url": "optimized_url",
+                          "removed_by_moderation": true,
+                          "size": 1,
+                          "upload_headers": {
+                            "upload_headers": {
+                              "key": "value"
+                            }
+                          },
+                          "upload_status": "pending",
+                          "upload_url": "upload_url",
+                          "url": "url",
+                          "visibility": "public",
+                          "waveform_url": "waveform_url",
+                          "width": 1
+                        }
+                      ],
                       "result_event": "purchase",
                       "result_event_name": "result_event_name",
                       "results": 1.1,
@@ -960,6 +1098,80 @@ import WhopSDK
                       "purchase_value": 1.1,
                       "purchases": 1.1,
                       "reach": 1.1,
+                      "reference_files": [
+                        {
+                          "blurhash": "blurhash",
+                          "content_type": "content_type",
+                          "created_at": "created_at",
+                          "duration_seconds": 1.1,
+                          "filename": "filename",
+                          "height": 1,
+                          "id": "id",
+                          "multipart_chunk_size": 1,
+                          "multipart_upload_id": "multipart_upload_id",
+                          "multipart_upload_urls": [
+                            {
+                              "part_number": 1,
+                              "url": "url"
+                            },
+                            {
+                              "part_number": 1,
+                              "url": "url"
+                            }
+                          ],
+                          "object": "object",
+                          "optimized_url": "optimized_url",
+                          "removed_by_moderation": true,
+                          "size": 1,
+                          "upload_headers": {
+                            "upload_headers": {
+                              "key": "value"
+                            }
+                          },
+                          "upload_status": "pending",
+                          "upload_url": "upload_url",
+                          "url": "url",
+                          "visibility": "public",
+                          "waveform_url": "waveform_url",
+                          "width": 1
+                        },
+                        {
+                          "blurhash": "blurhash",
+                          "content_type": "content_type",
+                          "created_at": "created_at",
+                          "duration_seconds": 1.1,
+                          "filename": "filename",
+                          "height": 1,
+                          "id": "id",
+                          "multipart_chunk_size": 1,
+                          "multipart_upload_id": "multipart_upload_id",
+                          "multipart_upload_urls": [
+                            {
+                              "part_number": 1,
+                              "url": "url"
+                            },
+                            {
+                              "part_number": 1,
+                              "url": "url"
+                            }
+                          ],
+                          "object": "object",
+                          "optimized_url": "optimized_url",
+                          "removed_by_moderation": true,
+                          "size": 1,
+                          "upload_headers": {
+                            "upload_headers": {
+                              "key": "value"
+                            }
+                          },
+                          "upload_status": "pending",
+                          "upload_url": "upload_url",
+                          "url": "url",
+                          "visibility": "public",
+                          "waveform_url": "waveform_url",
+                          "width": 1
+                        }
+                      ],
                       "result_event": "purchase",
                       "result_event_name": "result_event_name",
                       "results": 1.1,
@@ -1163,6 +1375,84 @@ import WhopSDK
                     purchaseValue: 1.1,
                     purchases: 1.1,
                     reach: 1.1,
+                    referenceFiles: [
+                        File(
+                            blurhash: Nullable<String>.value("blurhash"),
+                            contentType: Nullable<String>.value("content_type"),
+                            createdAt: "created_at",
+                            durationSeconds: Nullable<Double>.value(1.1),
+                            filename: Nullable<String>.value("filename"),
+                            height: Nullable<Int>.value(1),
+                            id: "id",
+                            multipartChunkSize: Optional(Nullable<Int>.value(1)),
+                            multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
+                            multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                                FileMultipartUrl(
+                                    partNumber: 1,
+                                    url: "url"
+                                ),
+                                FileMultipartUrl(
+                                    partNumber: 1,
+                                    url: "url"
+                                )
+                            ])),
+                            object: "object",
+                            optimizedUrl: Nullable<String>.value("optimized_url"),
+                            removedByModeration: true,
+                            size: Nullable<Int>.value(1),
+                            uploadHeaders: Optional([
+                                "upload_headers": JSONValue.object(
+                                    [
+                                        "key": JSONValue.string("value")
+                                    ]
+                                )
+                            ]),
+                            uploadStatus: FileUploadStatus.pending,
+                            uploadUrl: Optional(Nullable<String>.value("upload_url")),
+                            url: Nullable<String>.value("url"),
+                            visibility: FileVisibility.public,
+                            waveformUrl: Nullable<String>.value("waveform_url"),
+                            width: Nullable<Int>.value(1)
+                        ),
+                        File(
+                            blurhash: Nullable<String>.value("blurhash"),
+                            contentType: Nullable<String>.value("content_type"),
+                            createdAt: "created_at",
+                            durationSeconds: Nullable<Double>.value(1.1),
+                            filename: Nullable<String>.value("filename"),
+                            height: Nullable<Int>.value(1),
+                            id: "id",
+                            multipartChunkSize: Optional(Nullable<Int>.value(1)),
+                            multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
+                            multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                                FileMultipartUrl(
+                                    partNumber: 1,
+                                    url: "url"
+                                ),
+                                FileMultipartUrl(
+                                    partNumber: 1,
+                                    url: "url"
+                                )
+                            ])),
+                            object: "object",
+                            optimizedUrl: Nullable<String>.value("optimized_url"),
+                            removedByModeration: true,
+                            size: Nullable<Int>.value(1),
+                            uploadHeaders: Optional([
+                                "upload_headers": JSONValue.object(
+                                    [
+                                        "key": JSONValue.string("value")
+                                    ]
+                                )
+                            ]),
+                            uploadStatus: FileUploadStatus.pending,
+                            uploadUrl: Optional(Nullable<String>.value("upload_url")),
+                            url: Nullable<String>.value("url"),
+                            visibility: FileVisibility.public,
+                            waveformUrl: Nullable<String>.value("waveform_url"),
+                            width: Nullable<Int>.value(1)
+                        )
+                    ],
                     resultEvent: Nullable<AdResultEvent>.value(AdResultEvent.purchase),
                     resultEventName: Nullable<String>.value("result_event_name"),
                     results: Nullable<Double>.value(1.1),
@@ -1348,6 +1638,84 @@ import WhopSDK
                     purchaseValue: 1.1,
                     purchases: 1.1,
                     reach: 1.1,
+                    referenceFiles: [
+                        File(
+                            blurhash: Nullable<String>.value("blurhash"),
+                            contentType: Nullable<String>.value("content_type"),
+                            createdAt: "created_at",
+                            durationSeconds: Nullable<Double>.value(1.1),
+                            filename: Nullable<String>.value("filename"),
+                            height: Nullable<Int>.value(1),
+                            id: "id",
+                            multipartChunkSize: Optional(Nullable<Int>.value(1)),
+                            multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
+                            multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                                FileMultipartUrl(
+                                    partNumber: 1,
+                                    url: "url"
+                                ),
+                                FileMultipartUrl(
+                                    partNumber: 1,
+                                    url: "url"
+                                )
+                            ])),
+                            object: "object",
+                            optimizedUrl: Nullable<String>.value("optimized_url"),
+                            removedByModeration: true,
+                            size: Nullable<Int>.value(1),
+                            uploadHeaders: Optional([
+                                "upload_headers": JSONValue.object(
+                                    [
+                                        "key": JSONValue.string("value")
+                                    ]
+                                )
+                            ]),
+                            uploadStatus: FileUploadStatus.pending,
+                            uploadUrl: Optional(Nullable<String>.value("upload_url")),
+                            url: Nullable<String>.value("url"),
+                            visibility: FileVisibility.public,
+                            waveformUrl: Nullable<String>.value("waveform_url"),
+                            width: Nullable<Int>.value(1)
+                        ),
+                        File(
+                            blurhash: Nullable<String>.value("blurhash"),
+                            contentType: Nullable<String>.value("content_type"),
+                            createdAt: "created_at",
+                            durationSeconds: Nullable<Double>.value(1.1),
+                            filename: Nullable<String>.value("filename"),
+                            height: Nullable<Int>.value(1),
+                            id: "id",
+                            multipartChunkSize: Optional(Nullable<Int>.value(1)),
+                            multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
+                            multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                                FileMultipartUrl(
+                                    partNumber: 1,
+                                    url: "url"
+                                ),
+                                FileMultipartUrl(
+                                    partNumber: 1,
+                                    url: "url"
+                                )
+                            ])),
+                            object: "object",
+                            optimizedUrl: Nullable<String>.value("optimized_url"),
+                            removedByModeration: true,
+                            size: Nullable<Int>.value(1),
+                            uploadHeaders: Optional([
+                                "upload_headers": JSONValue.object(
+                                    [
+                                        "key": JSONValue.string("value")
+                                    ]
+                                )
+                            ]),
+                            uploadStatus: FileUploadStatus.pending,
+                            uploadUrl: Optional(Nullable<String>.value("upload_url")),
+                            url: Nullable<String>.value("url"),
+                            visibility: FileVisibility.public,
+                            waveformUrl: Nullable<String>.value("waveform_url"),
+                            width: Nullable<Int>.value(1)
+                        )
+                    ],
                     resultEvent: Nullable<AdResultEvent>.value(AdResultEvent.purchase),
                     resultEventName: Nullable<String>.value("result_event_name"),
                     results: Nullable<Double>.value(1.1),
@@ -1500,6 +1868,38 @@ import WhopSDK
                   "purchase_value": 9462,
                   "purchases": 38,
                   "reach": 0,
+                  "reference_files": [
+                    {
+                      "blurhash": "blurhash",
+                      "content_type": "application/pdf",
+                      "created_at": "2026-01-01T12:00:00.000Z",
+                      "duration_seconds": 1.1,
+                      "filename": "evidence.pdf",
+                      "height": 1,
+                      "id": "file_xxxxxxxxxxxxxx",
+                      "multipart_chunk_size": 5242880,
+                      "multipart_upload_id": "upload-id",
+                      "multipart_upload_urls": [
+                        {
+                          "part_number": 1,
+                          "url": "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf"
+                        }
+                      ],
+                      "object": "file",
+                      "optimized_url": "optimized_url",
+                      "removed_by_moderation": false,
+                      "size": 9670,
+                      "upload_headers": {
+                        "key": "value"
+                      },
+                      "upload_status": "pending",
+                      "upload_url": "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf",
+                      "url": "https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                      "visibility": "public",
+                      "waveform_url": "waveform_url",
+                      "width": 1
+                    }
+                  ],
                   "result_event": "purchase",
                   "result_event_name": "booked_detail",
                   "results": 38,
@@ -1637,6 +2037,38 @@ import WhopSDK
             purchaseValue: 9462,
             purchases: 38,
             reach: 0,
+            referenceFiles: [
+                File(
+                    blurhash: Nullable<String>.value("blurhash"),
+                    contentType: Nullable<String>.value("application/pdf"),
+                    createdAt: "2026-01-01T12:00:00.000Z",
+                    durationSeconds: Nullable<Double>.value(1.1),
+                    filename: Nullable<String>.value("evidence.pdf"),
+                    height: Nullable<Int>.value(1),
+                    id: "file_xxxxxxxxxxxxxx",
+                    multipartChunkSize: Optional(Nullable<Int>.value(5242880)),
+                    multipartUploadId: Optional(Nullable<String>.value("upload-id")),
+                    multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf"
+                        )
+                    ])),
+                    object: "file",
+                    optimizedUrl: Nullable<String>.value("optimized_url"),
+                    removedByModeration: false,
+                    size: Nullable<Int>.value(9670),
+                    uploadHeaders: Optional([
+                        "key": JSONValue.string("value")
+                    ]),
+                    uploadStatus: FileUploadStatus.pending,
+                    uploadUrl: Optional(Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf")),
+                    url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                    visibility: FileVisibility.public,
+                    waveformUrl: Nullable<String>.value("waveform_url"),
+                    width: Nullable<Int>.value(1)
+                )
+            ],
             resultEvent: Nullable<AdResultEvent>.value(AdResultEvent.purchase),
             resultEventName: Nullable<String>.value("booked_detail"),
             results: Nullable<Double>.value(38),
@@ -1826,6 +2258,80 @@ import WhopSDK
                   "purchase_value": 1.1,
                   "purchases": 1.1,
                   "reach": 1.1,
+                  "reference_files": [
+                    {
+                      "blurhash": "blurhash",
+                      "content_type": "content_type",
+                      "created_at": "created_at",
+                      "duration_seconds": 1.1,
+                      "filename": "filename",
+                      "height": 1,
+                      "id": "id",
+                      "multipart_chunk_size": 1,
+                      "multipart_upload_id": "multipart_upload_id",
+                      "multipart_upload_urls": [
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        },
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        }
+                      ],
+                      "object": "object",
+                      "optimized_url": "optimized_url",
+                      "removed_by_moderation": true,
+                      "size": 1,
+                      "upload_headers": {
+                        "upload_headers": {
+                          "key": "value"
+                        }
+                      },
+                      "upload_status": "pending",
+                      "upload_url": "upload_url",
+                      "url": "url",
+                      "visibility": "public",
+                      "waveform_url": "waveform_url",
+                      "width": 1
+                    },
+                    {
+                      "blurhash": "blurhash",
+                      "content_type": "content_type",
+                      "created_at": "created_at",
+                      "duration_seconds": 1.1,
+                      "filename": "filename",
+                      "height": 1,
+                      "id": "id",
+                      "multipart_chunk_size": 1,
+                      "multipart_upload_id": "multipart_upload_id",
+                      "multipart_upload_urls": [
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        },
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        }
+                      ],
+                      "object": "object",
+                      "optimized_url": "optimized_url",
+                      "removed_by_moderation": true,
+                      "size": 1,
+                      "upload_headers": {
+                        "upload_headers": {
+                          "key": "value"
+                        }
+                      },
+                      "upload_status": "pending",
+                      "upload_url": "upload_url",
+                      "url": "url",
+                      "visibility": "public",
+                      "waveform_url": "waveform_url",
+                      "width": 1
+                    }
+                  ],
                   "result_event": "purchase",
                   "result_event_name": "result_event_name",
                   "results": 1.1,
@@ -2017,6 +2523,84 @@ import WhopSDK
             purchaseValue: 1.1,
             purchases: 1.1,
             reach: 1.1,
+            referenceFiles: [
+                File(
+                    blurhash: Nullable<String>.value("blurhash"),
+                    contentType: Nullable<String>.value("content_type"),
+                    createdAt: "created_at",
+                    durationSeconds: Nullable<Double>.value(1.1),
+                    filename: Nullable<String>.value("filename"),
+                    height: Nullable<Int>.value(1),
+                    id: "id",
+                    multipartChunkSize: Optional(Nullable<Int>.value(1)),
+                    multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
+                    multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        ),
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        )
+                    ])),
+                    object: "object",
+                    optimizedUrl: Nullable<String>.value("optimized_url"),
+                    removedByModeration: true,
+                    size: Nullable<Int>.value(1),
+                    uploadHeaders: Optional([
+                        "upload_headers": JSONValue.object(
+                            [
+                                "key": JSONValue.string("value")
+                            ]
+                        )
+                    ]),
+                    uploadStatus: FileUploadStatus.pending,
+                    uploadUrl: Optional(Nullable<String>.value("upload_url")),
+                    url: Nullable<String>.value("url"),
+                    visibility: FileVisibility.public,
+                    waveformUrl: Nullable<String>.value("waveform_url"),
+                    width: Nullable<Int>.value(1)
+                ),
+                File(
+                    blurhash: Nullable<String>.value("blurhash"),
+                    contentType: Nullable<String>.value("content_type"),
+                    createdAt: "created_at",
+                    durationSeconds: Nullable<Double>.value(1.1),
+                    filename: Nullable<String>.value("filename"),
+                    height: Nullable<Int>.value(1),
+                    id: "id",
+                    multipartChunkSize: Optional(Nullable<Int>.value(1)),
+                    multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
+                    multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        ),
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        )
+                    ])),
+                    object: "object",
+                    optimizedUrl: Nullable<String>.value("optimized_url"),
+                    removedByModeration: true,
+                    size: Nullable<Int>.value(1),
+                    uploadHeaders: Optional([
+                        "upload_headers": JSONValue.object(
+                            [
+                                "key": JSONValue.string("value")
+                            ]
+                        )
+                    ]),
+                    uploadStatus: FileUploadStatus.pending,
+                    uploadUrl: Optional(Nullable<String>.value("upload_url")),
+                    url: Nullable<String>.value("url"),
+                    visibility: FileVisibility.public,
+                    waveformUrl: Nullable<String>.value("waveform_url"),
+                    width: Nullable<Int>.value(1)
+                )
+            ],
             resultEvent: Nullable<AdResultEvent>.value(AdResultEvent.purchase),
             resultEventName: Nullable<String>.value("result_event_name"),
             results: Nullable<Double>.value(1.1),
@@ -2162,6 +2746,38 @@ import WhopSDK
                   "purchase_value": 9462,
                   "purchases": 38,
                   "reach": 0,
+                  "reference_files": [
+                    {
+                      "blurhash": "blurhash",
+                      "content_type": "application/pdf",
+                      "created_at": "2026-01-01T12:00:00.000Z",
+                      "duration_seconds": 1.1,
+                      "filename": "evidence.pdf",
+                      "height": 1,
+                      "id": "file_xxxxxxxxxxxxxx",
+                      "multipart_chunk_size": 5242880,
+                      "multipart_upload_id": "upload-id",
+                      "multipart_upload_urls": [
+                        {
+                          "part_number": 1,
+                          "url": "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf"
+                        }
+                      ],
+                      "object": "file",
+                      "optimized_url": "optimized_url",
+                      "removed_by_moderation": false,
+                      "size": 9670,
+                      "upload_headers": {
+                        "key": "value"
+                      },
+                      "upload_status": "pending",
+                      "upload_url": "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf",
+                      "url": "https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                      "visibility": "public",
+                      "waveform_url": "waveform_url",
+                      "width": 1
+                    }
+                  ],
                   "result_event": "purchase",
                   "result_event_name": "booked_detail",
                   "results": 38,
@@ -2299,6 +2915,38 @@ import WhopSDK
             purchaseValue: 9462,
             purchases: 38,
             reach: 0,
+            referenceFiles: [
+                File(
+                    blurhash: Nullable<String>.value("blurhash"),
+                    contentType: Nullable<String>.value("application/pdf"),
+                    createdAt: "2026-01-01T12:00:00.000Z",
+                    durationSeconds: Nullable<Double>.value(1.1),
+                    filename: Nullable<String>.value("evidence.pdf"),
+                    height: Nullable<Int>.value(1),
+                    id: "file_xxxxxxxxxxxxxx",
+                    multipartChunkSize: Optional(Nullable<Int>.value(5242880)),
+                    multipartUploadId: Optional(Nullable<String>.value("upload-id")),
+                    multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf"
+                        )
+                    ])),
+                    object: "file",
+                    optimizedUrl: Nullable<String>.value("optimized_url"),
+                    removedByModeration: false,
+                    size: Nullable<Int>.value(9670),
+                    uploadHeaders: Optional([
+                        "key": JSONValue.string("value")
+                    ]),
+                    uploadStatus: FileUploadStatus.pending,
+                    uploadUrl: Optional(Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf")),
+                    url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                    visibility: FileVisibility.public,
+                    waveformUrl: Nullable<String>.value("waveform_url"),
+                    width: Nullable<Int>.value(1)
+                )
+            ],
             resultEvent: Nullable<AdResultEvent>.value(AdResultEvent.purchase),
             resultEventName: Nullable<String>.value("booked_detail"),
             results: Nullable<Double>.value(38),
@@ -2488,6 +3136,80 @@ import WhopSDK
                   "purchase_value": 1.1,
                   "purchases": 1.1,
                   "reach": 1.1,
+                  "reference_files": [
+                    {
+                      "blurhash": "blurhash",
+                      "content_type": "content_type",
+                      "created_at": "created_at",
+                      "duration_seconds": 1.1,
+                      "filename": "filename",
+                      "height": 1,
+                      "id": "id",
+                      "multipart_chunk_size": 1,
+                      "multipart_upload_id": "multipart_upload_id",
+                      "multipart_upload_urls": [
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        },
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        }
+                      ],
+                      "object": "object",
+                      "optimized_url": "optimized_url",
+                      "removed_by_moderation": true,
+                      "size": 1,
+                      "upload_headers": {
+                        "upload_headers": {
+                          "key": "value"
+                        }
+                      },
+                      "upload_status": "pending",
+                      "upload_url": "upload_url",
+                      "url": "url",
+                      "visibility": "public",
+                      "waveform_url": "waveform_url",
+                      "width": 1
+                    },
+                    {
+                      "blurhash": "blurhash",
+                      "content_type": "content_type",
+                      "created_at": "created_at",
+                      "duration_seconds": 1.1,
+                      "filename": "filename",
+                      "height": 1,
+                      "id": "id",
+                      "multipart_chunk_size": 1,
+                      "multipart_upload_id": "multipart_upload_id",
+                      "multipart_upload_urls": [
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        },
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        }
+                      ],
+                      "object": "object",
+                      "optimized_url": "optimized_url",
+                      "removed_by_moderation": true,
+                      "size": 1,
+                      "upload_headers": {
+                        "upload_headers": {
+                          "key": "value"
+                        }
+                      },
+                      "upload_status": "pending",
+                      "upload_url": "upload_url",
+                      "url": "url",
+                      "visibility": "public",
+                      "waveform_url": "waveform_url",
+                      "width": 1
+                    }
+                  ],
                   "result_event": "purchase",
                   "result_event_name": "result_event_name",
                   "results": 1.1,
@@ -2679,6 +3401,84 @@ import WhopSDK
             purchaseValue: 1.1,
             purchases: 1.1,
             reach: 1.1,
+            referenceFiles: [
+                File(
+                    blurhash: Nullable<String>.value("blurhash"),
+                    contentType: Nullable<String>.value("content_type"),
+                    createdAt: "created_at",
+                    durationSeconds: Nullable<Double>.value(1.1),
+                    filename: Nullable<String>.value("filename"),
+                    height: Nullable<Int>.value(1),
+                    id: "id",
+                    multipartChunkSize: Optional(Nullable<Int>.value(1)),
+                    multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
+                    multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        ),
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        )
+                    ])),
+                    object: "object",
+                    optimizedUrl: Nullable<String>.value("optimized_url"),
+                    removedByModeration: true,
+                    size: Nullable<Int>.value(1),
+                    uploadHeaders: Optional([
+                        "upload_headers": JSONValue.object(
+                            [
+                                "key": JSONValue.string("value")
+                            ]
+                        )
+                    ]),
+                    uploadStatus: FileUploadStatus.pending,
+                    uploadUrl: Optional(Nullable<String>.value("upload_url")),
+                    url: Nullable<String>.value("url"),
+                    visibility: FileVisibility.public,
+                    waveformUrl: Nullable<String>.value("waveform_url"),
+                    width: Nullable<Int>.value(1)
+                ),
+                File(
+                    blurhash: Nullable<String>.value("blurhash"),
+                    contentType: Nullable<String>.value("content_type"),
+                    createdAt: "created_at",
+                    durationSeconds: Nullable<Double>.value(1.1),
+                    filename: Nullable<String>.value("filename"),
+                    height: Nullable<Int>.value(1),
+                    id: "id",
+                    multipartChunkSize: Optional(Nullable<Int>.value(1)),
+                    multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
+                    multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        ),
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        )
+                    ])),
+                    object: "object",
+                    optimizedUrl: Nullable<String>.value("optimized_url"),
+                    removedByModeration: true,
+                    size: Nullable<Int>.value(1),
+                    uploadHeaders: Optional([
+                        "upload_headers": JSONValue.object(
+                            [
+                                "key": JSONValue.string("value")
+                            ]
+                        )
+                    ]),
+                    uploadStatus: FileUploadStatus.pending,
+                    uploadUrl: Optional(Nullable<String>.value("upload_url")),
+                    url: Nullable<String>.value("url"),
+                    visibility: FileVisibility.public,
+                    waveformUrl: Nullable<String>.value("waveform_url"),
+                    width: Nullable<Int>.value(1)
+                )
+            ],
             resultEvent: Nullable<AdResultEvent>.value(AdResultEvent.purchase),
             resultEventName: Nullable<String>.value("result_event_name"),
             results: Nullable<Double>.value(1.1),
@@ -2880,6 +3680,38 @@ import WhopSDK
                   "purchase_value": 9462,
                   "purchases": 38,
                   "reach": 0,
+                  "reference_files": [
+                    {
+                      "blurhash": "blurhash",
+                      "content_type": "application/pdf",
+                      "created_at": "2026-01-01T12:00:00.000Z",
+                      "duration_seconds": 1.1,
+                      "filename": "evidence.pdf",
+                      "height": 1,
+                      "id": "file_xxxxxxxxxxxxxx",
+                      "multipart_chunk_size": 5242880,
+                      "multipart_upload_id": "upload-id",
+                      "multipart_upload_urls": [
+                        {
+                          "part_number": 1,
+                          "url": "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf"
+                        }
+                      ],
+                      "object": "file",
+                      "optimized_url": "optimized_url",
+                      "removed_by_moderation": false,
+                      "size": 9670,
+                      "upload_headers": {
+                        "key": "value"
+                      },
+                      "upload_status": "pending",
+                      "upload_url": "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf",
+                      "url": "https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                      "visibility": "public",
+                      "waveform_url": "waveform_url",
+                      "width": 1
+                    }
+                  ],
                   "result_event": "purchase",
                   "result_event_name": "booked_detail",
                   "results": 38,
@@ -3017,6 +3849,38 @@ import WhopSDK
             purchaseValue: 9462,
             purchases: 38,
             reach: 0,
+            referenceFiles: [
+                File(
+                    blurhash: Nullable<String>.value("blurhash"),
+                    contentType: Nullable<String>.value("application/pdf"),
+                    createdAt: "2026-01-01T12:00:00.000Z",
+                    durationSeconds: Nullable<Double>.value(1.1),
+                    filename: Nullable<String>.value("evidence.pdf"),
+                    height: Nullable<Int>.value(1),
+                    id: "file_xxxxxxxxxxxxxx",
+                    multipartChunkSize: Optional(Nullable<Int>.value(5242880)),
+                    multipartUploadId: Optional(Nullable<String>.value("upload-id")),
+                    multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf"
+                        )
+                    ])),
+                    object: "file",
+                    optimizedUrl: Nullable<String>.value("optimized_url"),
+                    removedByModeration: false,
+                    size: Nullable<Int>.value(9670),
+                    uploadHeaders: Optional([
+                        "key": JSONValue.string("value")
+                    ]),
+                    uploadStatus: FileUploadStatus.pending,
+                    uploadUrl: Optional(Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf")),
+                    url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                    visibility: FileVisibility.public,
+                    waveformUrl: Nullable<String>.value("waveform_url"),
+                    width: Nullable<Int>.value(1)
+                )
+            ],
             resultEvent: Nullable<AdResultEvent>.value(AdResultEvent.purchase),
             resultEventName: Nullable<String>.value("booked_detail"),
             results: Nullable<Double>.value(38),
@@ -3207,6 +4071,80 @@ import WhopSDK
                   "purchase_value": 1.1,
                   "purchases": 1.1,
                   "reach": 1.1,
+                  "reference_files": [
+                    {
+                      "blurhash": "blurhash",
+                      "content_type": "content_type",
+                      "created_at": "created_at",
+                      "duration_seconds": 1.1,
+                      "filename": "filename",
+                      "height": 1,
+                      "id": "id",
+                      "multipart_chunk_size": 1,
+                      "multipart_upload_id": "multipart_upload_id",
+                      "multipart_upload_urls": [
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        },
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        }
+                      ],
+                      "object": "object",
+                      "optimized_url": "optimized_url",
+                      "removed_by_moderation": true,
+                      "size": 1,
+                      "upload_headers": {
+                        "upload_headers": {
+                          "key": "value"
+                        }
+                      },
+                      "upload_status": "pending",
+                      "upload_url": "upload_url",
+                      "url": "url",
+                      "visibility": "public",
+                      "waveform_url": "waveform_url",
+                      "width": 1
+                    },
+                    {
+                      "blurhash": "blurhash",
+                      "content_type": "content_type",
+                      "created_at": "created_at",
+                      "duration_seconds": 1.1,
+                      "filename": "filename",
+                      "height": 1,
+                      "id": "id",
+                      "multipart_chunk_size": 1,
+                      "multipart_upload_id": "multipart_upload_id",
+                      "multipart_upload_urls": [
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        },
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        }
+                      ],
+                      "object": "object",
+                      "optimized_url": "optimized_url",
+                      "removed_by_moderation": true,
+                      "size": 1,
+                      "upload_headers": {
+                        "upload_headers": {
+                          "key": "value"
+                        }
+                      },
+                      "upload_status": "pending",
+                      "upload_url": "upload_url",
+                      "url": "url",
+                      "visibility": "public",
+                      "waveform_url": "waveform_url",
+                      "width": 1
+                    }
+                  ],
                   "result_event": "purchase",
                   "result_event_name": "result_event_name",
                   "results": 1.1,
@@ -3398,6 +4336,84 @@ import WhopSDK
             purchaseValue: 1.1,
             purchases: 1.1,
             reach: 1.1,
+            referenceFiles: [
+                File(
+                    blurhash: Nullable<String>.value("blurhash"),
+                    contentType: Nullable<String>.value("content_type"),
+                    createdAt: "created_at",
+                    durationSeconds: Nullable<Double>.value(1.1),
+                    filename: Nullable<String>.value("filename"),
+                    height: Nullable<Int>.value(1),
+                    id: "id",
+                    multipartChunkSize: Optional(Nullable<Int>.value(1)),
+                    multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
+                    multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        ),
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        )
+                    ])),
+                    object: "object",
+                    optimizedUrl: Nullable<String>.value("optimized_url"),
+                    removedByModeration: true,
+                    size: Nullable<Int>.value(1),
+                    uploadHeaders: Optional([
+                        "upload_headers": JSONValue.object(
+                            [
+                                "key": JSONValue.string("value")
+                            ]
+                        )
+                    ]),
+                    uploadStatus: FileUploadStatus.pending,
+                    uploadUrl: Optional(Nullable<String>.value("upload_url")),
+                    url: Nullable<String>.value("url"),
+                    visibility: FileVisibility.public,
+                    waveformUrl: Nullable<String>.value("waveform_url"),
+                    width: Nullable<Int>.value(1)
+                ),
+                File(
+                    blurhash: Nullable<String>.value("blurhash"),
+                    contentType: Nullable<String>.value("content_type"),
+                    createdAt: "created_at",
+                    durationSeconds: Nullable<Double>.value(1.1),
+                    filename: Nullable<String>.value("filename"),
+                    height: Nullable<Int>.value(1),
+                    id: "id",
+                    multipartChunkSize: Optional(Nullable<Int>.value(1)),
+                    multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
+                    multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        ),
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        )
+                    ])),
+                    object: "object",
+                    optimizedUrl: Nullable<String>.value("optimized_url"),
+                    removedByModeration: true,
+                    size: Nullable<Int>.value(1),
+                    uploadHeaders: Optional([
+                        "upload_headers": JSONValue.object(
+                            [
+                                "key": JSONValue.string("value")
+                            ]
+                        )
+                    ]),
+                    uploadStatus: FileUploadStatus.pending,
+                    uploadUrl: Optional(Nullable<String>.value("upload_url")),
+                    url: Nullable<String>.value("url"),
+                    visibility: FileVisibility.public,
+                    waveformUrl: Nullable<String>.value("waveform_url"),
+                    width: Nullable<Int>.value(1)
+                )
+            ],
             resultEvent: Nullable<AdResultEvent>.value(AdResultEvent.purchase),
             resultEventName: Nullable<String>.value("result_event_name"),
             results: Nullable<Double>.value(1.1),
@@ -3544,6 +4560,38 @@ import WhopSDK
                   "purchase_value": 9462,
                   "purchases": 38,
                   "reach": 0,
+                  "reference_files": [
+                    {
+                      "blurhash": "blurhash",
+                      "content_type": "application/pdf",
+                      "created_at": "2026-01-01T12:00:00.000Z",
+                      "duration_seconds": 1.1,
+                      "filename": "evidence.pdf",
+                      "height": 1,
+                      "id": "file_xxxxxxxxxxxxxx",
+                      "multipart_chunk_size": 5242880,
+                      "multipart_upload_id": "upload-id",
+                      "multipart_upload_urls": [
+                        {
+                          "part_number": 1,
+                          "url": "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf"
+                        }
+                      ],
+                      "object": "file",
+                      "optimized_url": "optimized_url",
+                      "removed_by_moderation": false,
+                      "size": 9670,
+                      "upload_headers": {
+                        "key": "value"
+                      },
+                      "upload_status": "pending",
+                      "upload_url": "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf",
+                      "url": "https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                      "visibility": "public",
+                      "waveform_url": "waveform_url",
+                      "width": 1
+                    }
+                  ],
                   "result_event": "purchase",
                   "result_event_name": "booked_detail",
                   "results": 38,
@@ -3681,6 +4729,38 @@ import WhopSDK
             purchaseValue: 9462,
             purchases: 38,
             reach: 0,
+            referenceFiles: [
+                File(
+                    blurhash: Nullable<String>.value("blurhash"),
+                    contentType: Nullable<String>.value("application/pdf"),
+                    createdAt: "2026-01-01T12:00:00.000Z",
+                    durationSeconds: Nullable<Double>.value(1.1),
+                    filename: Nullable<String>.value("evidence.pdf"),
+                    height: Nullable<Int>.value(1),
+                    id: "file_xxxxxxxxxxxxxx",
+                    multipartChunkSize: Optional(Nullable<Int>.value(5242880)),
+                    multipartUploadId: Optional(Nullable<String>.value("upload-id")),
+                    multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf"
+                        )
+                    ])),
+                    object: "file",
+                    optimizedUrl: Nullable<String>.value("optimized_url"),
+                    removedByModeration: false,
+                    size: Nullable<Int>.value(9670),
+                    uploadHeaders: Optional([
+                        "key": JSONValue.string("value")
+                    ]),
+                    uploadStatus: FileUploadStatus.pending,
+                    uploadUrl: Optional(Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf")),
+                    url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                    visibility: FileVisibility.public,
+                    waveformUrl: Nullable<String>.value("waveform_url"),
+                    width: Nullable<Int>.value(1)
+                )
+            ],
             resultEvent: Nullable<AdResultEvent>.value(AdResultEvent.purchase),
             resultEventName: Nullable<String>.value("booked_detail"),
             results: Nullable<Double>.value(38),
@@ -3871,6 +4951,80 @@ import WhopSDK
                   "purchase_value": 1.1,
                   "purchases": 1.1,
                   "reach": 1.1,
+                  "reference_files": [
+                    {
+                      "blurhash": "blurhash",
+                      "content_type": "content_type",
+                      "created_at": "created_at",
+                      "duration_seconds": 1.1,
+                      "filename": "filename",
+                      "height": 1,
+                      "id": "id",
+                      "multipart_chunk_size": 1,
+                      "multipart_upload_id": "multipart_upload_id",
+                      "multipart_upload_urls": [
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        },
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        }
+                      ],
+                      "object": "object",
+                      "optimized_url": "optimized_url",
+                      "removed_by_moderation": true,
+                      "size": 1,
+                      "upload_headers": {
+                        "upload_headers": {
+                          "key": "value"
+                        }
+                      },
+                      "upload_status": "pending",
+                      "upload_url": "upload_url",
+                      "url": "url",
+                      "visibility": "public",
+                      "waveform_url": "waveform_url",
+                      "width": 1
+                    },
+                    {
+                      "blurhash": "blurhash",
+                      "content_type": "content_type",
+                      "created_at": "created_at",
+                      "duration_seconds": 1.1,
+                      "filename": "filename",
+                      "height": 1,
+                      "id": "id",
+                      "multipart_chunk_size": 1,
+                      "multipart_upload_id": "multipart_upload_id",
+                      "multipart_upload_urls": [
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        },
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        }
+                      ],
+                      "object": "object",
+                      "optimized_url": "optimized_url",
+                      "removed_by_moderation": true,
+                      "size": 1,
+                      "upload_headers": {
+                        "upload_headers": {
+                          "key": "value"
+                        }
+                      },
+                      "upload_status": "pending",
+                      "upload_url": "upload_url",
+                      "url": "url",
+                      "visibility": "public",
+                      "waveform_url": "waveform_url",
+                      "width": 1
+                    }
+                  ],
                   "result_event": "purchase",
                   "result_event_name": "result_event_name",
                   "results": 1.1,
@@ -4062,6 +5216,84 @@ import WhopSDK
             purchaseValue: 1.1,
             purchases: 1.1,
             reach: 1.1,
+            referenceFiles: [
+                File(
+                    blurhash: Nullable<String>.value("blurhash"),
+                    contentType: Nullable<String>.value("content_type"),
+                    createdAt: "created_at",
+                    durationSeconds: Nullable<Double>.value(1.1),
+                    filename: Nullable<String>.value("filename"),
+                    height: Nullable<Int>.value(1),
+                    id: "id",
+                    multipartChunkSize: Optional(Nullable<Int>.value(1)),
+                    multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
+                    multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        ),
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        )
+                    ])),
+                    object: "object",
+                    optimizedUrl: Nullable<String>.value("optimized_url"),
+                    removedByModeration: true,
+                    size: Nullable<Int>.value(1),
+                    uploadHeaders: Optional([
+                        "upload_headers": JSONValue.object(
+                            [
+                                "key": JSONValue.string("value")
+                            ]
+                        )
+                    ]),
+                    uploadStatus: FileUploadStatus.pending,
+                    uploadUrl: Optional(Nullable<String>.value("upload_url")),
+                    url: Nullable<String>.value("url"),
+                    visibility: FileVisibility.public,
+                    waveformUrl: Nullable<String>.value("waveform_url"),
+                    width: Nullable<Int>.value(1)
+                ),
+                File(
+                    blurhash: Nullable<String>.value("blurhash"),
+                    contentType: Nullable<String>.value("content_type"),
+                    createdAt: "created_at",
+                    durationSeconds: Nullable<Double>.value(1.1),
+                    filename: Nullable<String>.value("filename"),
+                    height: Nullable<Int>.value(1),
+                    id: "id",
+                    multipartChunkSize: Optional(Nullable<Int>.value(1)),
+                    multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
+                    multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        ),
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        )
+                    ])),
+                    object: "object",
+                    optimizedUrl: Nullable<String>.value("optimized_url"),
+                    removedByModeration: true,
+                    size: Nullable<Int>.value(1),
+                    uploadHeaders: Optional([
+                        "upload_headers": JSONValue.object(
+                            [
+                                "key": JSONValue.string("value")
+                            ]
+                        )
+                    ]),
+                    uploadStatus: FileUploadStatus.pending,
+                    uploadUrl: Optional(Nullable<String>.value("upload_url")),
+                    url: Nullable<String>.value("url"),
+                    visibility: FileVisibility.public,
+                    waveformUrl: Nullable<String>.value("waveform_url"),
+                    width: Nullable<Int>.value(1)
+                )
+            ],
             resultEvent: Nullable<AdResultEvent>.value(AdResultEvent.purchase),
             resultEventName: Nullable<String>.value("result_event_name"),
             results: Nullable<Double>.value(1.1),
@@ -4208,6 +5440,38 @@ import WhopSDK
                   "purchase_value": 9462,
                   "purchases": 38,
                   "reach": 0,
+                  "reference_files": [
+                    {
+                      "blurhash": "blurhash",
+                      "content_type": "application/pdf",
+                      "created_at": "2026-01-01T12:00:00.000Z",
+                      "duration_seconds": 1.1,
+                      "filename": "evidence.pdf",
+                      "height": 1,
+                      "id": "file_xxxxxxxxxxxxxx",
+                      "multipart_chunk_size": 5242880,
+                      "multipart_upload_id": "upload-id",
+                      "multipart_upload_urls": [
+                        {
+                          "part_number": 1,
+                          "url": "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf"
+                        }
+                      ],
+                      "object": "file",
+                      "optimized_url": "optimized_url",
+                      "removed_by_moderation": false,
+                      "size": 9670,
+                      "upload_headers": {
+                        "key": "value"
+                      },
+                      "upload_status": "pending",
+                      "upload_url": "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf",
+                      "url": "https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                      "visibility": "public",
+                      "waveform_url": "waveform_url",
+                      "width": 1
+                    }
+                  ],
                   "result_event": "purchase",
                   "result_event_name": "booked_detail",
                   "results": 38,
@@ -4345,6 +5609,38 @@ import WhopSDK
             purchaseValue: 9462,
             purchases: 38,
             reach: 0,
+            referenceFiles: [
+                File(
+                    blurhash: Nullable<String>.value("blurhash"),
+                    contentType: Nullable<String>.value("application/pdf"),
+                    createdAt: "2026-01-01T12:00:00.000Z",
+                    durationSeconds: Nullable<Double>.value(1.1),
+                    filename: Nullable<String>.value("evidence.pdf"),
+                    height: Nullable<Int>.value(1),
+                    id: "file_xxxxxxxxxxxxxx",
+                    multipartChunkSize: Optional(Nullable<Int>.value(5242880)),
+                    multipartUploadId: Optional(Nullable<String>.value("upload-id")),
+                    multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf"
+                        )
+                    ])),
+                    object: "file",
+                    optimizedUrl: Nullable<String>.value("optimized_url"),
+                    removedByModeration: false,
+                    size: Nullable<Int>.value(9670),
+                    uploadHeaders: Optional([
+                        "key": JSONValue.string("value")
+                    ]),
+                    uploadStatus: FileUploadStatus.pending,
+                    uploadUrl: Optional(Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf")),
+                    url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                    visibility: FileVisibility.public,
+                    waveformUrl: Nullable<String>.value("waveform_url"),
+                    width: Nullable<Int>.value(1)
+                )
+            ],
             resultEvent: Nullable<AdResultEvent>.value(AdResultEvent.purchase),
             resultEventName: Nullable<String>.value("booked_detail"),
             results: Nullable<Double>.value(38),
@@ -4534,6 +5830,80 @@ import WhopSDK
                   "purchase_value": 1.1,
                   "purchases": 1.1,
                   "reach": 1.1,
+                  "reference_files": [
+                    {
+                      "blurhash": "blurhash",
+                      "content_type": "content_type",
+                      "created_at": "created_at",
+                      "duration_seconds": 1.1,
+                      "filename": "filename",
+                      "height": 1,
+                      "id": "id",
+                      "multipart_chunk_size": 1,
+                      "multipart_upload_id": "multipart_upload_id",
+                      "multipart_upload_urls": [
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        },
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        }
+                      ],
+                      "object": "object",
+                      "optimized_url": "optimized_url",
+                      "removed_by_moderation": true,
+                      "size": 1,
+                      "upload_headers": {
+                        "upload_headers": {
+                          "key": "value"
+                        }
+                      },
+                      "upload_status": "pending",
+                      "upload_url": "upload_url",
+                      "url": "url",
+                      "visibility": "public",
+                      "waveform_url": "waveform_url",
+                      "width": 1
+                    },
+                    {
+                      "blurhash": "blurhash",
+                      "content_type": "content_type",
+                      "created_at": "created_at",
+                      "duration_seconds": 1.1,
+                      "filename": "filename",
+                      "height": 1,
+                      "id": "id",
+                      "multipart_chunk_size": 1,
+                      "multipart_upload_id": "multipart_upload_id",
+                      "multipart_upload_urls": [
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        },
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        }
+                      ],
+                      "object": "object",
+                      "optimized_url": "optimized_url",
+                      "removed_by_moderation": true,
+                      "size": 1,
+                      "upload_headers": {
+                        "upload_headers": {
+                          "key": "value"
+                        }
+                      },
+                      "upload_status": "pending",
+                      "upload_url": "upload_url",
+                      "url": "url",
+                      "visibility": "public",
+                      "waveform_url": "waveform_url",
+                      "width": 1
+                    }
+                  ],
                   "result_event": "purchase",
                   "result_event_name": "result_event_name",
                   "results": 1.1,
@@ -4725,6 +6095,84 @@ import WhopSDK
             purchaseValue: 1.1,
             purchases: 1.1,
             reach: 1.1,
+            referenceFiles: [
+                File(
+                    blurhash: Nullable<String>.value("blurhash"),
+                    contentType: Nullable<String>.value("content_type"),
+                    createdAt: "created_at",
+                    durationSeconds: Nullable<Double>.value(1.1),
+                    filename: Nullable<String>.value("filename"),
+                    height: Nullable<Int>.value(1),
+                    id: "id",
+                    multipartChunkSize: Optional(Nullable<Int>.value(1)),
+                    multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
+                    multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        ),
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        )
+                    ])),
+                    object: "object",
+                    optimizedUrl: Nullable<String>.value("optimized_url"),
+                    removedByModeration: true,
+                    size: Nullable<Int>.value(1),
+                    uploadHeaders: Optional([
+                        "upload_headers": JSONValue.object(
+                            [
+                                "key": JSONValue.string("value")
+                            ]
+                        )
+                    ]),
+                    uploadStatus: FileUploadStatus.pending,
+                    uploadUrl: Optional(Nullable<String>.value("upload_url")),
+                    url: Nullable<String>.value("url"),
+                    visibility: FileVisibility.public,
+                    waveformUrl: Nullable<String>.value("waveform_url"),
+                    width: Nullable<Int>.value(1)
+                ),
+                File(
+                    blurhash: Nullable<String>.value("blurhash"),
+                    contentType: Nullable<String>.value("content_type"),
+                    createdAt: "created_at",
+                    durationSeconds: Nullable<Double>.value(1.1),
+                    filename: Nullable<String>.value("filename"),
+                    height: Nullable<Int>.value(1),
+                    id: "id",
+                    multipartChunkSize: Optional(Nullable<Int>.value(1)),
+                    multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
+                    multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        ),
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        )
+                    ])),
+                    object: "object",
+                    optimizedUrl: Nullable<String>.value("optimized_url"),
+                    removedByModeration: true,
+                    size: Nullable<Int>.value(1),
+                    uploadHeaders: Optional([
+                        "upload_headers": JSONValue.object(
+                            [
+                                "key": JSONValue.string("value")
+                            ]
+                        )
+                    ]),
+                    uploadStatus: FileUploadStatus.pending,
+                    uploadUrl: Optional(Nullable<String>.value("upload_url")),
+                    url: Nullable<String>.value("url"),
+                    visibility: FileVisibility.public,
+                    waveformUrl: Nullable<String>.value("waveform_url"),
+                    width: Nullable<Int>.value(1)
+                )
+            ],
             resultEvent: Nullable<AdResultEvent>.value(AdResultEvent.purchase),
             resultEventName: Nullable<String>.value("result_event_name"),
             results: Nullable<Double>.value(1.1),
@@ -4870,6 +6318,38 @@ import WhopSDK
                   "purchase_value": 9462,
                   "purchases": 38,
                   "reach": 0,
+                  "reference_files": [
+                    {
+                      "blurhash": "blurhash",
+                      "content_type": "application/pdf",
+                      "created_at": "2026-01-01T12:00:00.000Z",
+                      "duration_seconds": 1.1,
+                      "filename": "evidence.pdf",
+                      "height": 1,
+                      "id": "file_xxxxxxxxxxxxxx",
+                      "multipart_chunk_size": 5242880,
+                      "multipart_upload_id": "upload-id",
+                      "multipart_upload_urls": [
+                        {
+                          "part_number": 1,
+                          "url": "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf"
+                        }
+                      ],
+                      "object": "file",
+                      "optimized_url": "optimized_url",
+                      "removed_by_moderation": false,
+                      "size": 9670,
+                      "upload_headers": {
+                        "key": "value"
+                      },
+                      "upload_status": "pending",
+                      "upload_url": "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf",
+                      "url": "https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                      "visibility": "public",
+                      "waveform_url": "waveform_url",
+                      "width": 1
+                    }
+                  ],
                   "result_event": "purchase",
                   "result_event_name": "booked_detail",
                   "results": 38,
@@ -5007,6 +6487,38 @@ import WhopSDK
             purchaseValue: 9462,
             purchases: 38,
             reach: 0,
+            referenceFiles: [
+                File(
+                    blurhash: Nullable<String>.value("blurhash"),
+                    contentType: Nullable<String>.value("application/pdf"),
+                    createdAt: "2026-01-01T12:00:00.000Z",
+                    durationSeconds: Nullable<Double>.value(1.1),
+                    filename: Nullable<String>.value("evidence.pdf"),
+                    height: Nullable<Int>.value(1),
+                    id: "file_xxxxxxxxxxxxxx",
+                    multipartChunkSize: Optional(Nullable<Int>.value(5242880)),
+                    multipartUploadId: Optional(Nullable<String>.value("upload-id")),
+                    multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf"
+                        )
+                    ])),
+                    object: "file",
+                    optimizedUrl: Nullable<String>.value("optimized_url"),
+                    removedByModeration: false,
+                    size: Nullable<Int>.value(9670),
+                    uploadHeaders: Optional([
+                        "key": JSONValue.string("value")
+                    ]),
+                    uploadStatus: FileUploadStatus.pending,
+                    uploadUrl: Optional(Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf")),
+                    url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                    visibility: FileVisibility.public,
+                    waveformUrl: Nullable<String>.value("waveform_url"),
+                    width: Nullable<Int>.value(1)
+                )
+            ],
             resultEvent: Nullable<AdResultEvent>.value(AdResultEvent.purchase),
             resultEventName: Nullable<String>.value("booked_detail"),
             results: Nullable<Double>.value(38),
@@ -5200,6 +6712,80 @@ import WhopSDK
                   "purchase_value": 1.1,
                   "purchases": 1.1,
                   "reach": 1.1,
+                  "reference_files": [
+                    {
+                      "blurhash": "blurhash",
+                      "content_type": "content_type",
+                      "created_at": "created_at",
+                      "duration_seconds": 1.1,
+                      "filename": "filename",
+                      "height": 1,
+                      "id": "id",
+                      "multipart_chunk_size": 1,
+                      "multipart_upload_id": "multipart_upload_id",
+                      "multipart_upload_urls": [
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        },
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        }
+                      ],
+                      "object": "object",
+                      "optimized_url": "optimized_url",
+                      "removed_by_moderation": true,
+                      "size": 1,
+                      "upload_headers": {
+                        "upload_headers": {
+                          "key": "value"
+                        }
+                      },
+                      "upload_status": "pending",
+                      "upload_url": "upload_url",
+                      "url": "url",
+                      "visibility": "public",
+                      "waveform_url": "waveform_url",
+                      "width": 1
+                    },
+                    {
+                      "blurhash": "blurhash",
+                      "content_type": "content_type",
+                      "created_at": "created_at",
+                      "duration_seconds": 1.1,
+                      "filename": "filename",
+                      "height": 1,
+                      "id": "id",
+                      "multipart_chunk_size": 1,
+                      "multipart_upload_id": "multipart_upload_id",
+                      "multipart_upload_urls": [
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        },
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        }
+                      ],
+                      "object": "object",
+                      "optimized_url": "optimized_url",
+                      "removed_by_moderation": true,
+                      "size": 1,
+                      "upload_headers": {
+                        "upload_headers": {
+                          "key": "value"
+                        }
+                      },
+                      "upload_status": "pending",
+                      "upload_url": "upload_url",
+                      "url": "url",
+                      "visibility": "public",
+                      "waveform_url": "waveform_url",
+                      "width": 1
+                    }
+                  ],
                   "result_event": "purchase",
                   "result_event_name": "result_event_name",
                   "results": 1.1,
@@ -5391,6 +6977,84 @@ import WhopSDK
             purchaseValue: 1.1,
             purchases: 1.1,
             reach: 1.1,
+            referenceFiles: [
+                File(
+                    blurhash: Nullable<String>.value("blurhash"),
+                    contentType: Nullable<String>.value("content_type"),
+                    createdAt: "created_at",
+                    durationSeconds: Nullable<Double>.value(1.1),
+                    filename: Nullable<String>.value("filename"),
+                    height: Nullable<Int>.value(1),
+                    id: "id",
+                    multipartChunkSize: Optional(Nullable<Int>.value(1)),
+                    multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
+                    multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        ),
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        )
+                    ])),
+                    object: "object",
+                    optimizedUrl: Nullable<String>.value("optimized_url"),
+                    removedByModeration: true,
+                    size: Nullable<Int>.value(1),
+                    uploadHeaders: Optional([
+                        "upload_headers": JSONValue.object(
+                            [
+                                "key": JSONValue.string("value")
+                            ]
+                        )
+                    ]),
+                    uploadStatus: FileUploadStatus.pending,
+                    uploadUrl: Optional(Nullable<String>.value("upload_url")),
+                    url: Nullable<String>.value("url"),
+                    visibility: FileVisibility.public,
+                    waveformUrl: Nullable<String>.value("waveform_url"),
+                    width: Nullable<Int>.value(1)
+                ),
+                File(
+                    blurhash: Nullable<String>.value("blurhash"),
+                    contentType: Nullable<String>.value("content_type"),
+                    createdAt: "created_at",
+                    durationSeconds: Nullable<Double>.value(1.1),
+                    filename: Nullable<String>.value("filename"),
+                    height: Nullable<Int>.value(1),
+                    id: "id",
+                    multipartChunkSize: Optional(Nullable<Int>.value(1)),
+                    multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
+                    multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        ),
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        )
+                    ])),
+                    object: "object",
+                    optimizedUrl: Nullable<String>.value("optimized_url"),
+                    removedByModeration: true,
+                    size: Nullable<Int>.value(1),
+                    uploadHeaders: Optional([
+                        "upload_headers": JSONValue.object(
+                            [
+                                "key": JSONValue.string("value")
+                            ]
+                        )
+                    ]),
+                    uploadStatus: FileUploadStatus.pending,
+                    uploadUrl: Optional(Nullable<String>.value("upload_url")),
+                    url: Nullable<String>.value("url"),
+                    visibility: FileVisibility.public,
+                    waveformUrl: Nullable<String>.value("waveform_url"),
+                    width: Nullable<Int>.value(1)
+                )
+            ],
             resultEvent: Nullable<AdResultEvent>.value(AdResultEvent.purchase),
             resultEventName: Nullable<String>.value("result_event_name"),
             results: Nullable<Double>.value(1.1),
@@ -5542,6 +7206,38 @@ import WhopSDK
                       "purchase_value": 9462,
                       "purchases": 38,
                       "reach": 0,
+                      "reference_files": [
+                        {
+                          "blurhash": null,
+                          "content_type": "application/pdf",
+                          "created_at": "2026-01-01T12:00:00.000Z",
+                          "duration_seconds": null,
+                          "filename": "evidence.pdf",
+                          "height": null,
+                          "id": "file_xxxxxxxxxxxxxx",
+                          "multipart_chunk_size": 5242880,
+                          "multipart_upload_id": "upload-id",
+                          "multipart_upload_urls": [
+                            {
+                              "part_number": 1,
+                              "url": "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf"
+                            }
+                          ],
+                          "object": "file",
+                          "optimized_url": null,
+                          "removed_by_moderation": false,
+                          "size": 9670,
+                          "upload_headers": {
+                            "key": "value"
+                          },
+                          "upload_status": "pending",
+                          "upload_url": "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf",
+                          "url": "https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                          "visibility": "public",
+                          "waveform_url": null,
+                          "width": null
+                        }
+                      ],
                       "result_event": "purchase",
                       "result_event_name": "booked_detail",
                       "results": 38,
@@ -5683,6 +7379,38 @@ import WhopSDK
                     purchaseValue: 9462,
                     purchases: 38,
                     reach: 0,
+                    referenceFiles: [
+                        File(
+                            blurhash: .null,
+                            contentType: Nullable<String>.value("application/pdf"),
+                            createdAt: "2026-01-01T12:00:00.000Z",
+                            durationSeconds: .null,
+                            filename: Nullable<String>.value("evidence.pdf"),
+                            height: .null,
+                            id: "file_xxxxxxxxxxxxxx",
+                            multipartChunkSize: Optional(Nullable<Int>.value(5242880)),
+                            multipartUploadId: Optional(Nullable<String>.value("upload-id")),
+                            multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                                FileMultipartUrl(
+                                    partNumber: 1,
+                                    url: "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf"
+                                )
+                            ])),
+                            object: "file",
+                            optimizedUrl: .null,
+                            removedByModeration: false,
+                            size: Nullable<Int>.value(9670),
+                            uploadHeaders: Optional([
+                                "key": JSONValue.string("value")
+                            ]),
+                            uploadStatus: FileUploadStatus.pending,
+                            uploadUrl: Optional(Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf")),
+                            url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                            visibility: FileVisibility.public,
+                            waveformUrl: .null,
+                            width: .null
+                        )
+                    ],
                     resultEvent: Nullable<AdResultEvent>.value(AdResultEvent.purchase),
                     resultEventName: Nullable<String>.value("booked_detail"),
                     results: Nullable<Double>.value(38),
@@ -5877,6 +7605,80 @@ import WhopSDK
                       "purchase_value": 1.1,
                       "purchases": 1.1,
                       "reach": 1.1,
+                      "reference_files": [
+                        {
+                          "blurhash": "blurhash",
+                          "content_type": "content_type",
+                          "created_at": "created_at",
+                          "duration_seconds": 1.1,
+                          "filename": "filename",
+                          "height": 1,
+                          "id": "id",
+                          "multipart_chunk_size": 1,
+                          "multipart_upload_id": "multipart_upload_id",
+                          "multipart_upload_urls": [
+                            {
+                              "part_number": 1,
+                              "url": "url"
+                            },
+                            {
+                              "part_number": 1,
+                              "url": "url"
+                            }
+                          ],
+                          "object": "object",
+                          "optimized_url": "optimized_url",
+                          "removed_by_moderation": true,
+                          "size": 1,
+                          "upload_headers": {
+                            "upload_headers": {
+                              "key": "value"
+                            }
+                          },
+                          "upload_status": "pending",
+                          "upload_url": "upload_url",
+                          "url": "url",
+                          "visibility": "public",
+                          "waveform_url": "waveform_url",
+                          "width": 1
+                        },
+                        {
+                          "blurhash": "blurhash",
+                          "content_type": "content_type",
+                          "created_at": "created_at",
+                          "duration_seconds": 1.1,
+                          "filename": "filename",
+                          "height": 1,
+                          "id": "id",
+                          "multipart_chunk_size": 1,
+                          "multipart_upload_id": "multipart_upload_id",
+                          "multipart_upload_urls": [
+                            {
+                              "part_number": 1,
+                              "url": "url"
+                            },
+                            {
+                              "part_number": 1,
+                              "url": "url"
+                            }
+                          ],
+                          "object": "object",
+                          "optimized_url": "optimized_url",
+                          "removed_by_moderation": true,
+                          "size": 1,
+                          "upload_headers": {
+                            "upload_headers": {
+                              "key": "value"
+                            }
+                          },
+                          "upload_status": "pending",
+                          "upload_url": "upload_url",
+                          "url": "url",
+                          "visibility": "public",
+                          "waveform_url": "waveform_url",
+                          "width": 1
+                        }
+                      ],
                       "result_event": "purchase",
                       "result_event_name": "result_event_name",
                       "results": 1.1,
@@ -6056,6 +7858,80 @@ import WhopSDK
                       "purchase_value": 1.1,
                       "purchases": 1.1,
                       "reach": 1.1,
+                      "reference_files": [
+                        {
+                          "blurhash": "blurhash",
+                          "content_type": "content_type",
+                          "created_at": "created_at",
+                          "duration_seconds": 1.1,
+                          "filename": "filename",
+                          "height": 1,
+                          "id": "id",
+                          "multipart_chunk_size": 1,
+                          "multipart_upload_id": "multipart_upload_id",
+                          "multipart_upload_urls": [
+                            {
+                              "part_number": 1,
+                              "url": "url"
+                            },
+                            {
+                              "part_number": 1,
+                              "url": "url"
+                            }
+                          ],
+                          "object": "object",
+                          "optimized_url": "optimized_url",
+                          "removed_by_moderation": true,
+                          "size": 1,
+                          "upload_headers": {
+                            "upload_headers": {
+                              "key": "value"
+                            }
+                          },
+                          "upload_status": "pending",
+                          "upload_url": "upload_url",
+                          "url": "url",
+                          "visibility": "public",
+                          "waveform_url": "waveform_url",
+                          "width": 1
+                        },
+                        {
+                          "blurhash": "blurhash",
+                          "content_type": "content_type",
+                          "created_at": "created_at",
+                          "duration_seconds": 1.1,
+                          "filename": "filename",
+                          "height": 1,
+                          "id": "id",
+                          "multipart_chunk_size": 1,
+                          "multipart_upload_id": "multipart_upload_id",
+                          "multipart_upload_urls": [
+                            {
+                              "part_number": 1,
+                              "url": "url"
+                            },
+                            {
+                              "part_number": 1,
+                              "url": "url"
+                            }
+                          ],
+                          "object": "object",
+                          "optimized_url": "optimized_url",
+                          "removed_by_moderation": true,
+                          "size": 1,
+                          "upload_headers": {
+                            "upload_headers": {
+                              "key": "value"
+                            }
+                          },
+                          "upload_status": "pending",
+                          "upload_url": "upload_url",
+                          "url": "url",
+                          "visibility": "public",
+                          "waveform_url": "waveform_url",
+                          "width": 1
+                        }
+                      ],
                       "result_event": "purchase",
                       "result_event_name": "result_event_name",
                       "results": 1.1,
@@ -6251,6 +8127,84 @@ import WhopSDK
                     purchaseValue: 1.1,
                     purchases: 1.1,
                     reach: 1.1,
+                    referenceFiles: [
+                        File(
+                            blurhash: Nullable<String>.value("blurhash"),
+                            contentType: Nullable<String>.value("content_type"),
+                            createdAt: "created_at",
+                            durationSeconds: Nullable<Double>.value(1.1),
+                            filename: Nullable<String>.value("filename"),
+                            height: Nullable<Int>.value(1),
+                            id: "id",
+                            multipartChunkSize: Optional(Nullable<Int>.value(1)),
+                            multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
+                            multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                                FileMultipartUrl(
+                                    partNumber: 1,
+                                    url: "url"
+                                ),
+                                FileMultipartUrl(
+                                    partNumber: 1,
+                                    url: "url"
+                                )
+                            ])),
+                            object: "object",
+                            optimizedUrl: Nullable<String>.value("optimized_url"),
+                            removedByModeration: true,
+                            size: Nullable<Int>.value(1),
+                            uploadHeaders: Optional([
+                                "upload_headers": JSONValue.object(
+                                    [
+                                        "key": JSONValue.string("value")
+                                    ]
+                                )
+                            ]),
+                            uploadStatus: FileUploadStatus.pending,
+                            uploadUrl: Optional(Nullable<String>.value("upload_url")),
+                            url: Nullable<String>.value("url"),
+                            visibility: FileVisibility.public,
+                            waveformUrl: Nullable<String>.value("waveform_url"),
+                            width: Nullable<Int>.value(1)
+                        ),
+                        File(
+                            blurhash: Nullable<String>.value("blurhash"),
+                            contentType: Nullable<String>.value("content_type"),
+                            createdAt: "created_at",
+                            durationSeconds: Nullable<Double>.value(1.1),
+                            filename: Nullable<String>.value("filename"),
+                            height: Nullable<Int>.value(1),
+                            id: "id",
+                            multipartChunkSize: Optional(Nullable<Int>.value(1)),
+                            multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
+                            multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                                FileMultipartUrl(
+                                    partNumber: 1,
+                                    url: "url"
+                                ),
+                                FileMultipartUrl(
+                                    partNumber: 1,
+                                    url: "url"
+                                )
+                            ])),
+                            object: "object",
+                            optimizedUrl: Nullable<String>.value("optimized_url"),
+                            removedByModeration: true,
+                            size: Nullable<Int>.value(1),
+                            uploadHeaders: Optional([
+                                "upload_headers": JSONValue.object(
+                                    [
+                                        "key": JSONValue.string("value")
+                                    ]
+                                )
+                            ]),
+                            uploadStatus: FileUploadStatus.pending,
+                            uploadUrl: Optional(Nullable<String>.value("upload_url")),
+                            url: Nullable<String>.value("url"),
+                            visibility: FileVisibility.public,
+                            waveformUrl: Nullable<String>.value("waveform_url"),
+                            width: Nullable<Int>.value(1)
+                        )
+                    ],
                     resultEvent: Nullable<AdResultEvent>.value(AdResultEvent.purchase),
                     resultEventName: Nullable<String>.value("result_event_name"),
                     results: Nullable<Double>.value(1.1),
@@ -6436,6 +8390,84 @@ import WhopSDK
                     purchaseValue: 1.1,
                     purchases: 1.1,
                     reach: 1.1,
+                    referenceFiles: [
+                        File(
+                            blurhash: Nullable<String>.value("blurhash"),
+                            contentType: Nullable<String>.value("content_type"),
+                            createdAt: "created_at",
+                            durationSeconds: Nullable<Double>.value(1.1),
+                            filename: Nullable<String>.value("filename"),
+                            height: Nullable<Int>.value(1),
+                            id: "id",
+                            multipartChunkSize: Optional(Nullable<Int>.value(1)),
+                            multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
+                            multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                                FileMultipartUrl(
+                                    partNumber: 1,
+                                    url: "url"
+                                ),
+                                FileMultipartUrl(
+                                    partNumber: 1,
+                                    url: "url"
+                                )
+                            ])),
+                            object: "object",
+                            optimizedUrl: Nullable<String>.value("optimized_url"),
+                            removedByModeration: true,
+                            size: Nullable<Int>.value(1),
+                            uploadHeaders: Optional([
+                                "upload_headers": JSONValue.object(
+                                    [
+                                        "key": JSONValue.string("value")
+                                    ]
+                                )
+                            ]),
+                            uploadStatus: FileUploadStatus.pending,
+                            uploadUrl: Optional(Nullable<String>.value("upload_url")),
+                            url: Nullable<String>.value("url"),
+                            visibility: FileVisibility.public,
+                            waveformUrl: Nullable<String>.value("waveform_url"),
+                            width: Nullable<Int>.value(1)
+                        ),
+                        File(
+                            blurhash: Nullable<String>.value("blurhash"),
+                            contentType: Nullable<String>.value("content_type"),
+                            createdAt: "created_at",
+                            durationSeconds: Nullable<Double>.value(1.1),
+                            filename: Nullable<String>.value("filename"),
+                            height: Nullable<Int>.value(1),
+                            id: "id",
+                            multipartChunkSize: Optional(Nullable<Int>.value(1)),
+                            multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
+                            multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                                FileMultipartUrl(
+                                    partNumber: 1,
+                                    url: "url"
+                                ),
+                                FileMultipartUrl(
+                                    partNumber: 1,
+                                    url: "url"
+                                )
+                            ])),
+                            object: "object",
+                            optimizedUrl: Nullable<String>.value("optimized_url"),
+                            removedByModeration: true,
+                            size: Nullable<Int>.value(1),
+                            uploadHeaders: Optional([
+                                "upload_headers": JSONValue.object(
+                                    [
+                                        "key": JSONValue.string("value")
+                                    ]
+                                )
+                            ]),
+                            uploadStatus: FileUploadStatus.pending,
+                            uploadUrl: Optional(Nullable<String>.value("upload_url")),
+                            url: Nullable<String>.value("url"),
+                            visibility: FileVisibility.public,
+                            waveformUrl: Nullable<String>.value("waveform_url"),
+                            width: Nullable<Int>.value(1)
+                        )
+                    ],
                     resultEvent: Nullable<AdResultEvent>.value(AdResultEvent.purchase),
                     resultEventName: Nullable<String>.value("result_event_name"),
                     results: Nullable<Double>.value(1.1),
@@ -6584,6 +8616,38 @@ import WhopSDK
                   "purchase_value": 9462,
                   "purchases": 38,
                   "reach": 0,
+                  "reference_files": [
+                    {
+                      "blurhash": "blurhash",
+                      "content_type": "application/pdf",
+                      "created_at": "2026-01-01T12:00:00.000Z",
+                      "duration_seconds": 1.1,
+                      "filename": "evidence.pdf",
+                      "height": 1,
+                      "id": "file_xxxxxxxxxxxxxx",
+                      "multipart_chunk_size": 5242880,
+                      "multipart_upload_id": "upload-id",
+                      "multipart_upload_urls": [
+                        {
+                          "part_number": 1,
+                          "url": "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf"
+                        }
+                      ],
+                      "object": "file",
+                      "optimized_url": "optimized_url",
+                      "removed_by_moderation": false,
+                      "size": 9670,
+                      "upload_headers": {
+                        "key": "value"
+                      },
+                      "upload_status": "pending",
+                      "upload_url": "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf",
+                      "url": "https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                      "visibility": "public",
+                      "waveform_url": "waveform_url",
+                      "width": 1
+                    }
+                  ],
                   "result_event": "purchase",
                   "result_event_name": "booked_detail",
                   "results": 38,
@@ -6721,6 +8785,38 @@ import WhopSDK
             purchaseValue: 9462,
             purchases: 38,
             reach: 0,
+            referenceFiles: [
+                File(
+                    blurhash: Nullable<String>.value("blurhash"),
+                    contentType: Nullable<String>.value("application/pdf"),
+                    createdAt: "2026-01-01T12:00:00.000Z",
+                    durationSeconds: Nullable<Double>.value(1.1),
+                    filename: Nullable<String>.value("evidence.pdf"),
+                    height: Nullable<Int>.value(1),
+                    id: "file_xxxxxxxxxxxxxx",
+                    multipartChunkSize: Optional(Nullable<Int>.value(5242880)),
+                    multipartUploadId: Optional(Nullable<String>.value("upload-id")),
+                    multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf"
+                        )
+                    ])),
+                    object: "file",
+                    optimizedUrl: Nullable<String>.value("optimized_url"),
+                    removedByModeration: false,
+                    size: Nullable<Int>.value(9670),
+                    uploadHeaders: Optional([
+                        "key": JSONValue.string("value")
+                    ]),
+                    uploadStatus: FileUploadStatus.pending,
+                    uploadUrl: Optional(Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf")),
+                    url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                    visibility: FileVisibility.public,
+                    waveformUrl: Nullable<String>.value("waveform_url"),
+                    width: Nullable<Int>.value(1)
+                )
+            ],
             resultEvent: Nullable<AdResultEvent>.value(AdResultEvent.purchase),
             resultEventName: Nullable<String>.value("booked_detail"),
             results: Nullable<Double>.value(38),
@@ -6910,6 +9006,80 @@ import WhopSDK
                   "purchase_value": 1.1,
                   "purchases": 1.1,
                   "reach": 1.1,
+                  "reference_files": [
+                    {
+                      "blurhash": "blurhash",
+                      "content_type": "content_type",
+                      "created_at": "created_at",
+                      "duration_seconds": 1.1,
+                      "filename": "filename",
+                      "height": 1,
+                      "id": "id",
+                      "multipart_chunk_size": 1,
+                      "multipart_upload_id": "multipart_upload_id",
+                      "multipart_upload_urls": [
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        },
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        }
+                      ],
+                      "object": "object",
+                      "optimized_url": "optimized_url",
+                      "removed_by_moderation": true,
+                      "size": 1,
+                      "upload_headers": {
+                        "upload_headers": {
+                          "key": "value"
+                        }
+                      },
+                      "upload_status": "pending",
+                      "upload_url": "upload_url",
+                      "url": "url",
+                      "visibility": "public",
+                      "waveform_url": "waveform_url",
+                      "width": 1
+                    },
+                    {
+                      "blurhash": "blurhash",
+                      "content_type": "content_type",
+                      "created_at": "created_at",
+                      "duration_seconds": 1.1,
+                      "filename": "filename",
+                      "height": 1,
+                      "id": "id",
+                      "multipart_chunk_size": 1,
+                      "multipart_upload_id": "multipart_upload_id",
+                      "multipart_upload_urls": [
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        },
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        }
+                      ],
+                      "object": "object",
+                      "optimized_url": "optimized_url",
+                      "removed_by_moderation": true,
+                      "size": 1,
+                      "upload_headers": {
+                        "upload_headers": {
+                          "key": "value"
+                        }
+                      },
+                      "upload_status": "pending",
+                      "upload_url": "upload_url",
+                      "url": "url",
+                      "visibility": "public",
+                      "waveform_url": "waveform_url",
+                      "width": 1
+                    }
+                  ],
                   "result_event": "purchase",
                   "result_event_name": "result_event_name",
                   "results": 1.1,
@@ -7101,6 +9271,84 @@ import WhopSDK
             purchaseValue: 1.1,
             purchases: 1.1,
             reach: 1.1,
+            referenceFiles: [
+                File(
+                    blurhash: Nullable<String>.value("blurhash"),
+                    contentType: Nullable<String>.value("content_type"),
+                    createdAt: "created_at",
+                    durationSeconds: Nullable<Double>.value(1.1),
+                    filename: Nullable<String>.value("filename"),
+                    height: Nullable<Int>.value(1),
+                    id: "id",
+                    multipartChunkSize: Optional(Nullable<Int>.value(1)),
+                    multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
+                    multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        ),
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        )
+                    ])),
+                    object: "object",
+                    optimizedUrl: Nullable<String>.value("optimized_url"),
+                    removedByModeration: true,
+                    size: Nullable<Int>.value(1),
+                    uploadHeaders: Optional([
+                        "upload_headers": JSONValue.object(
+                            [
+                                "key": JSONValue.string("value")
+                            ]
+                        )
+                    ]),
+                    uploadStatus: FileUploadStatus.pending,
+                    uploadUrl: Optional(Nullable<String>.value("upload_url")),
+                    url: Nullable<String>.value("url"),
+                    visibility: FileVisibility.public,
+                    waveformUrl: Nullable<String>.value("waveform_url"),
+                    width: Nullable<Int>.value(1)
+                ),
+                File(
+                    blurhash: Nullable<String>.value("blurhash"),
+                    contentType: Nullable<String>.value("content_type"),
+                    createdAt: "created_at",
+                    durationSeconds: Nullable<Double>.value(1.1),
+                    filename: Nullable<String>.value("filename"),
+                    height: Nullable<Int>.value(1),
+                    id: "id",
+                    multipartChunkSize: Optional(Nullable<Int>.value(1)),
+                    multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
+                    multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        ),
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        )
+                    ])),
+                    object: "object",
+                    optimizedUrl: Nullable<String>.value("optimized_url"),
+                    removedByModeration: true,
+                    size: Nullable<Int>.value(1),
+                    uploadHeaders: Optional([
+                        "upload_headers": JSONValue.object(
+                            [
+                                "key": JSONValue.string("value")
+                            ]
+                        )
+                    ]),
+                    uploadStatus: FileUploadStatus.pending,
+                    uploadUrl: Optional(Nullable<String>.value("upload_url")),
+                    url: Nullable<String>.value("url"),
+                    visibility: FileVisibility.public,
+                    waveformUrl: Nullable<String>.value("waveform_url"),
+                    width: Nullable<Int>.value(1)
+                )
+            ],
             resultEvent: Nullable<AdResultEvent>.value(AdResultEvent.purchase),
             resultEventName: Nullable<String>.value("result_event_name"),
             results: Nullable<Double>.value(1.1),
@@ -7246,6 +9494,38 @@ import WhopSDK
                   "purchase_value": 9462,
                   "purchases": 38,
                   "reach": 0,
+                  "reference_files": [
+                    {
+                      "blurhash": "blurhash",
+                      "content_type": "application/pdf",
+                      "created_at": "2026-01-01T12:00:00.000Z",
+                      "duration_seconds": 1.1,
+                      "filename": "evidence.pdf",
+                      "height": 1,
+                      "id": "file_xxxxxxxxxxxxxx",
+                      "multipart_chunk_size": 5242880,
+                      "multipart_upload_id": "upload-id",
+                      "multipart_upload_urls": [
+                        {
+                          "part_number": 1,
+                          "url": "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf"
+                        }
+                      ],
+                      "object": "file",
+                      "optimized_url": "optimized_url",
+                      "removed_by_moderation": false,
+                      "size": 9670,
+                      "upload_headers": {
+                        "key": "value"
+                      },
+                      "upload_status": "pending",
+                      "upload_url": "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf",
+                      "url": "https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                      "visibility": "public",
+                      "waveform_url": "waveform_url",
+                      "width": 1
+                    }
+                  ],
                   "result_event": "purchase",
                   "result_event_name": "booked_detail",
                   "results": 38,
@@ -7383,6 +9663,38 @@ import WhopSDK
             purchaseValue: 9462,
             purchases: 38,
             reach: 0,
+            referenceFiles: [
+                File(
+                    blurhash: Nullable<String>.value("blurhash"),
+                    contentType: Nullable<String>.value("application/pdf"),
+                    createdAt: "2026-01-01T12:00:00.000Z",
+                    durationSeconds: Nullable<Double>.value(1.1),
+                    filename: Nullable<String>.value("evidence.pdf"),
+                    height: Nullable<Int>.value(1),
+                    id: "file_xxxxxxxxxxxxxx",
+                    multipartChunkSize: Optional(Nullable<Int>.value(5242880)),
+                    multipartUploadId: Optional(Nullable<String>.value("upload-id")),
+                    multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf"
+                        )
+                    ])),
+                    object: "file",
+                    optimizedUrl: Nullable<String>.value("optimized_url"),
+                    removedByModeration: false,
+                    size: Nullable<Int>.value(9670),
+                    uploadHeaders: Optional([
+                        "key": JSONValue.string("value")
+                    ]),
+                    uploadStatus: FileUploadStatus.pending,
+                    uploadUrl: Optional(Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf")),
+                    url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                    visibility: FileVisibility.public,
+                    waveformUrl: Nullable<String>.value("waveform_url"),
+                    width: Nullable<Int>.value(1)
+                )
+            ],
             resultEvent: Nullable<AdResultEvent>.value(AdResultEvent.purchase),
             resultEventName: Nullable<String>.value("booked_detail"),
             results: Nullable<Double>.value(38),
@@ -7572,6 +9884,80 @@ import WhopSDK
                   "purchase_value": 1.1,
                   "purchases": 1.1,
                   "reach": 1.1,
+                  "reference_files": [
+                    {
+                      "blurhash": "blurhash",
+                      "content_type": "content_type",
+                      "created_at": "created_at",
+                      "duration_seconds": 1.1,
+                      "filename": "filename",
+                      "height": 1,
+                      "id": "id",
+                      "multipart_chunk_size": 1,
+                      "multipart_upload_id": "multipart_upload_id",
+                      "multipart_upload_urls": [
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        },
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        }
+                      ],
+                      "object": "object",
+                      "optimized_url": "optimized_url",
+                      "removed_by_moderation": true,
+                      "size": 1,
+                      "upload_headers": {
+                        "upload_headers": {
+                          "key": "value"
+                        }
+                      },
+                      "upload_status": "pending",
+                      "upload_url": "upload_url",
+                      "url": "url",
+                      "visibility": "public",
+                      "waveform_url": "waveform_url",
+                      "width": 1
+                    },
+                    {
+                      "blurhash": "blurhash",
+                      "content_type": "content_type",
+                      "created_at": "created_at",
+                      "duration_seconds": 1.1,
+                      "filename": "filename",
+                      "height": 1,
+                      "id": "id",
+                      "multipart_chunk_size": 1,
+                      "multipart_upload_id": "multipart_upload_id",
+                      "multipart_upload_urls": [
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        },
+                        {
+                          "part_number": 1,
+                          "url": "url"
+                        }
+                      ],
+                      "object": "object",
+                      "optimized_url": "optimized_url",
+                      "removed_by_moderation": true,
+                      "size": 1,
+                      "upload_headers": {
+                        "upload_headers": {
+                          "key": "value"
+                        }
+                      },
+                      "upload_status": "pending",
+                      "upload_url": "upload_url",
+                      "url": "url",
+                      "visibility": "public",
+                      "waveform_url": "waveform_url",
+                      "width": 1
+                    }
+                  ],
                   "result_event": "purchase",
                   "result_event_name": "result_event_name",
                   "results": 1.1,
@@ -7763,6 +10149,84 @@ import WhopSDK
             purchaseValue: 1.1,
             purchases: 1.1,
             reach: 1.1,
+            referenceFiles: [
+                File(
+                    blurhash: Nullable<String>.value("blurhash"),
+                    contentType: Nullable<String>.value("content_type"),
+                    createdAt: "created_at",
+                    durationSeconds: Nullable<Double>.value(1.1),
+                    filename: Nullable<String>.value("filename"),
+                    height: Nullable<Int>.value(1),
+                    id: "id",
+                    multipartChunkSize: Optional(Nullable<Int>.value(1)),
+                    multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
+                    multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        ),
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        )
+                    ])),
+                    object: "object",
+                    optimizedUrl: Nullable<String>.value("optimized_url"),
+                    removedByModeration: true,
+                    size: Nullable<Int>.value(1),
+                    uploadHeaders: Optional([
+                        "upload_headers": JSONValue.object(
+                            [
+                                "key": JSONValue.string("value")
+                            ]
+                        )
+                    ]),
+                    uploadStatus: FileUploadStatus.pending,
+                    uploadUrl: Optional(Nullable<String>.value("upload_url")),
+                    url: Nullable<String>.value("url"),
+                    visibility: FileVisibility.public,
+                    waveformUrl: Nullable<String>.value("waveform_url"),
+                    width: Nullable<Int>.value(1)
+                ),
+                File(
+                    blurhash: Nullable<String>.value("blurhash"),
+                    contentType: Nullable<String>.value("content_type"),
+                    createdAt: "created_at",
+                    durationSeconds: Nullable<Double>.value(1.1),
+                    filename: Nullable<String>.value("filename"),
+                    height: Nullable<Int>.value(1),
+                    id: "id",
+                    multipartChunkSize: Optional(Nullable<Int>.value(1)),
+                    multipartUploadId: Optional(Nullable<String>.value("multipart_upload_id")),
+                    multipartUploadUrls: Optional(Nullable<[FileMultipartUrl]>.value([
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        ),
+                        FileMultipartUrl(
+                            partNumber: 1,
+                            url: "url"
+                        )
+                    ])),
+                    object: "object",
+                    optimizedUrl: Nullable<String>.value("optimized_url"),
+                    removedByModeration: true,
+                    size: Nullable<Int>.value(1),
+                    uploadHeaders: Optional([
+                        "upload_headers": JSONValue.object(
+                            [
+                                "key": JSONValue.string("value")
+                            ]
+                        )
+                    ]),
+                    uploadStatus: FileUploadStatus.pending,
+                    uploadUrl: Optional(Nullable<String>.value("upload_url")),
+                    url: Nullable<String>.value("url"),
+                    visibility: FileVisibility.public,
+                    waveformUrl: Nullable<String>.value("waveform_url"),
+                    width: Nullable<Int>.value(1)
+                )
+            ],
             resultEvent: Nullable<AdResultEvent>.value(AdResultEvent.purchase),
             resultEventName: Nullable<String>.value("result_event_name"),
             results: Nullable<Double>.value(1.1),

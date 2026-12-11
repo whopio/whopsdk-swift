@@ -88,6 +88,7 @@ public struct Ad: Codable, Hashable, Sendable {
     public let purchases: Double
     /// The number of unique people who saw this.
     public let reach: Double
+    public let referenceFiles: [File]
     /// The Whop pixel event whose attributed count represents results. It's the optimization goal, or the highest-volume attributed event for a campaign that budgets per ad group. `impressions` counts reported impressions. `null` when the goal isn't a Whop-attributed event.
     public let resultEvent: Nullable<AdResultEvent>
     /// The merchant-defined event name when result_event is custom; null for the standard events.
@@ -176,6 +177,7 @@ public struct Ad: Codable, Hashable, Sendable {
         purchaseValue: Double,
         purchases: Double,
         reach: Double,
+        referenceFiles: [File],
         resultEvent: Nullable<AdResultEvent>,
         resultEventName: Nullable<String>,
         results: Nullable<Double>,
@@ -243,6 +245,7 @@ public struct Ad: Codable, Hashable, Sendable {
         self.purchaseValue = purchaseValue
         self.purchases = purchases
         self.reach = reach
+        self.referenceFiles = referenceFiles
         self.resultEvent = resultEvent
         self.resultEventName = resultEventName
         self.results = results
@@ -313,6 +316,7 @@ public struct Ad: Codable, Hashable, Sendable {
         self.purchaseValue = try container.decode(Double.self, forKey: .purchaseValue)
         self.purchases = try container.decode(Double.self, forKey: .purchases)
         self.reach = try container.decode(Double.self, forKey: .reach)
+        self.referenceFiles = try container.decode([File].self, forKey: .referenceFiles)
         self.resultEvent = try container.decode(Nullable<AdResultEvent>.self, forKey: .resultEvent)
         self.resultEventName = try container.decode(Nullable<String>.self, forKey: .resultEventName)
         self.results = try container.decode(Nullable<Double>.self, forKey: .results)
@@ -384,6 +388,7 @@ public struct Ad: Codable, Hashable, Sendable {
         try container.encode(self.purchaseValue, forKey: .purchaseValue)
         try container.encode(self.purchases, forKey: .purchases)
         try container.encode(self.reach, forKey: .reach)
+        try container.encode(self.referenceFiles, forKey: .referenceFiles)
         try container.encode(self.resultEvent, forKey: .resultEvent)
         try container.encode(self.resultEventName, forKey: .resultEventName)
         try container.encode(self.results, forKey: .results)
@@ -453,6 +458,7 @@ public struct Ad: Codable, Hashable, Sendable {
         case purchaseValue = "purchase_value"
         case purchases
         case reach
+        case referenceFiles = "reference_files"
         case resultEvent = "result_event"
         case resultEventName = "result_event_name"
         case results

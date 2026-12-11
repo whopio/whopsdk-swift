@@ -920,6 +920,7 @@ Sources/Schemas/CreateAdsRequestCreativesItemFormat.swift
 Sources/Schemas/CreateAdsRequestDescriptionsItem.swift
 Sources/Schemas/CreateAdsRequestHeadlinesItem.swift
 Sources/Schemas/CreateAdsRequestPrimaryTextsItem.swift
+Sources/Schemas/CreateAdsRequestReferenceFilesItem.swift
 Sources/Schemas/CreateAiChatsRequestMessageAttachmentsItem.swift
 Sources/Schemas/CreateAimerceExternalAccount.swift
 Sources/Schemas/CreateApiKeysRequestApiVersionDate.swift
@@ -3942,6 +3943,7 @@ Sources/Schemas/UpdateAdsRequestCreativesItemFormat.swift
 Sources/Schemas/UpdateAdsRequestDescriptionsItem.swift
 Sources/Schemas/UpdateAdsRequestHeadlinesItem.swift
 Sources/Schemas/UpdateAdsRequestPrimaryTextsItem.swift
+Sources/Schemas/UpdateAdsRequestReferenceFilesItem.swift
 Sources/Schemas/UpdateApiKeysRequestApiVersionDate.swift
 Sources/Schemas/UpdateApiKeysRequestPermissions.swift
 Sources/Schemas/UpdateApiKeysRequestPermissionsStatementsItem.swift

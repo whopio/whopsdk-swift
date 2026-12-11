@@ -4,7 +4,7 @@ extension Requests {
     public struct UpdateAdsRequest: Codable, Hashable, Sendable {
         /// The call-to-action button shown on the ad.
         public let callToAction: UpdateAdsRequestCallToAction?
-        /// The ad's creative assets. Each entry is an uploaded file id with an optional format; omit format for the original asset. Replaces a live ad's creative. Entries with no format replace it with a carousel's ordered cards.
+        /// The ad's creative assets. Each entry is an uploaded file id with an optional format. Omit format for the original asset. Replaces a live ad's creative. Entries with no format replace it with a carousel's ordered cards. Send an empty list to remove the creative.
         public let creatives: [UpdateAdsRequestCreativesItem]?
         /// The description shown on the ad.
         public let descriptions: [UpdateAdsRequestDescriptionsItem]?
@@ -12,6 +12,8 @@ extension Requests {
         public let headlines: [UpdateAdsRequestHeadlinesItem]?
         /// The primary text shown in the ad body. Several entries make text variations.
         public let primaryTexts: [UpdateAdsRequestPrimaryTextsItem]?
+        /// Files that give context for the ad, such as a brief, product photos, or brand guidelines. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. Replaces the ad's reference files. Send an empty list to remove them.
+        public let referenceFiles: [UpdateAdsRequestReferenceFilesItem]?
         /// The display name of the ad.
         public let title: String?
         /// The URL the ad links to. Query parameters are merged into url_parameters, so the stored URL is always bare.
@@ -27,6 +29,7 @@ extension Requests {
             descriptions: [UpdateAdsRequestDescriptionsItem]? = nil,
             headlines: [UpdateAdsRequestHeadlinesItem]? = nil,
             primaryTexts: [UpdateAdsRequestPrimaryTextsItem]? = nil,
+            referenceFiles: [UpdateAdsRequestReferenceFilesItem]? = nil,
             title: String? = nil,
             url: String? = nil,
             urlParameters: [String: JSONValue]? = nil,
@@ -37,6 +40,7 @@ extension Requests {
             self.descriptions = descriptions
             self.headlines = headlines
             self.primaryTexts = primaryTexts
+            self.referenceFiles = referenceFiles
             self.title = title
             self.url = url
             self.urlParameters = urlParameters
@@ -50,6 +54,7 @@ extension Requests {
             self.descriptions = try container.decodeIfPresent([UpdateAdsRequestDescriptionsItem].self, forKey: .descriptions)
             self.headlines = try container.decodeIfPresent([UpdateAdsRequestHeadlinesItem].self, forKey: .headlines)
             self.primaryTexts = try container.decodeIfPresent([UpdateAdsRequestPrimaryTextsItem].self, forKey: .primaryTexts)
+            self.referenceFiles = try container.decodeIfPresent([UpdateAdsRequestReferenceFilesItem].self, forKey: .referenceFiles)
             self.title = try container.decodeIfPresent(String.self, forKey: .title)
             self.url = try container.decodeIfPresent(String.self, forKey: .url)
             self.urlParameters = try container.decodeIfPresent([String: JSONValue].self, forKey: .urlParameters)
@@ -64,6 +69,7 @@ extension Requests {
             try container.encodeIfPresent(self.descriptions, forKey: .descriptions)
             try container.encodeIfPresent(self.headlines, forKey: .headlines)
             try container.encodeIfPresent(self.primaryTexts, forKey: .primaryTexts)
+            try container.encodeIfPresent(self.referenceFiles, forKey: .referenceFiles)
             try container.encodeIfPresent(self.title, forKey: .title)
             try container.encodeIfPresent(self.url, forKey: .url)
             try container.encodeIfPresent(self.urlParameters, forKey: .urlParameters)
@@ -76,6 +82,7 @@ extension Requests {
             case descriptions
             case headlines
             case primaryTexts = "primary_texts"
+            case referenceFiles = "reference_files"
             case title
             case url
             case urlParameters = "url_parameters"
