@@ -156,6 +156,8 @@ public enum LedgerActivityLineType: String, Codable, Hashable, CaseIterable, Sen
     case cardInterchange = "card_interchange"
     case platformInterchangeShareExpense = "platform_interchange_share_expense"
     case platformInterchangeSharePayable = "platform_interchange_share_payable"
+    case cardIssuingFee = "card_issuing_fee"
+    case pspCardIssuingFee = "psp_card_issuing_fee"
     case accountSettlement = "account_settlement"
     case currencyConversionOutgoing = "currency_conversion_outgoing"
     case currencyConversionIncoming = "currency_conversion_incoming"
