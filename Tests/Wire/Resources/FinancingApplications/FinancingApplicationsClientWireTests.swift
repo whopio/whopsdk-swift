@@ -24,12 +24,12 @@ import WhopSDK
                           "file_collection_type": "none",
                           "files": [
                             {
-                              "blurhash": null,
-                              "content_type": "application/pdf",
+                              "blurhash": "LA6bDXT$E3b:R6i+RibEIWbp%ej1",
+                              "content_type": "image/png",
                               "created_at": "2026-01-01T12:00:00.000Z",
                               "duration_seconds": null,
-                              "filename": "evidence.pdf",
-                              "height": null,
+                              "filename": "coating-manual.pdf",
+                              "height": 100,
                               "id": "file_xxxxxxxxxxxxxx",
                               "multipart_chunk_size": 5242880,
                               "multipart_upload_id": "upload-id",
@@ -42,16 +42,16 @@ import WhopSDK
                               "object": "file",
                               "optimized_url": null,
                               "removed_by_moderation": false,
-                              "size": 9670,
+                              "size": 76,
                               "upload_headers": {
                                 "key": "value"
                               },
                               "upload_status": "pending",
                               "upload_url": "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf",
-                              "url": "https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                              "url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                               "visibility": "public",
                               "waveform_url": null,
-                              "width": null
+                              "width": 100
                             }
                           ],
                           "id": "inrqi_xxxxxxxxxxxxxx",
@@ -119,12 +119,12 @@ import WhopSDK
                             fileCollectionType: FinancingRequirementFileCollectionType.none,
                             files: [
                                 File(
-                                    blurhash: .null,
-                                    contentType: Nullable<String>.value("application/pdf"),
+                                    blurhash: Nullable<String>.value("LA6bDXT$E3b:R6i+RibEIWbp%ej1"),
+                                    contentType: Nullable<String>.value("image/png"),
                                     createdAt: "2026-01-01T12:00:00.000Z",
                                     durationSeconds: .null,
-                                    filename: Nullable<String>.value("evidence.pdf"),
-                                    height: .null,
+                                    filename: Nullable<String>.value("coating-manual.pdf"),
+                                    height: Nullable<Int>.value(100),
                                     id: "file_xxxxxxxxxxxxxx",
                                     multipartChunkSize: Optional(Nullable<Int>.value(5242880)),
                                     multipartUploadId: Optional(Nullable<String>.value("upload-id")),
@@ -137,16 +137,16 @@ import WhopSDK
                                     object: "file",
                                     optimizedUrl: .null,
                                     removedByModeration: false,
-                                    size: Nullable<Int>.value(9670),
+                                    size: Nullable<Int>.value(76),
                                     uploadHeaders: Optional([
                                         "key": JSONValue.string("value")
                                     ]),
                                     uploadStatus: FileUploadStatus.pending,
                                     uploadUrl: Optional(Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf")),
-                                    url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                                    url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                                     visibility: FileVisibility.public,
                                     waveformUrl: .null,
-                                    width: .null
+                                    width: Nullable<Int>.value(100)
                                 )
                             ],
                             id: "inrqi_xxxxxxxxxxxxxx",
@@ -1022,12 +1022,12 @@ import WhopSDK
                       "file_collection_type": "none",
                       "files": [
                         {
-                          "blurhash": null,
-                          "content_type": "application/pdf",
+                          "blurhash": "LA6bDXT$E3b:R6i+RibEIWbp%ej1",
+                          "content_type": "image/png",
                           "created_at": "2026-01-01T12:00:00.000Z",
                           "duration_seconds": null,
-                          "filename": "evidence.pdf",
-                          "height": null,
+                          "filename": "coating-manual.pdf",
+                          "height": 100,
                           "id": "file_xxxxxxxxxxxxxx",
                           "multipart_chunk_size": 5242880,
                           "multipart_upload_id": "upload-id",
@@ -1040,16 +1040,16 @@ import WhopSDK
                           "object": "file",
                           "optimized_url": null,
                           "removed_by_moderation": false,
-                          "size": 9670,
+                          "size": 76,
                           "upload_headers": {
                             "key": "value"
                           },
                           "upload_status": "pending",
                           "upload_url": "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf",
-                          "url": "https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                          "url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                           "visibility": "public",
                           "waveform_url": null,
-                          "width": null
+                          "width": 100
                         }
                       ],
                       "id": "inrqi_xxxxxxxxxxxxxx",
@@ -1107,12 +1107,12 @@ import WhopSDK
                     fileCollectionType: FinancingRequirementFileCollectionType.none,
                     files: [
                         File(
-                            blurhash: .null,
-                            contentType: Nullable<String>.value("application/pdf"),
+                            blurhash: Nullable<String>.value("LA6bDXT$E3b:R6i+RibEIWbp%ej1"),
+                            contentType: Nullable<String>.value("image/png"),
                             createdAt: "2026-01-01T12:00:00.000Z",
                             durationSeconds: .null,
-                            filename: Nullable<String>.value("evidence.pdf"),
-                            height: .null,
+                            filename: Nullable<String>.value("coating-manual.pdf"),
+                            height: Nullable<Int>.value(100),
                             id: "file_xxxxxxxxxxxxxx",
                             multipartChunkSize: Optional(Nullable<Int>.value(5242880)),
                             multipartUploadId: Optional(Nullable<String>.value("upload-id")),
@@ -1125,16 +1125,16 @@ import WhopSDK
                             object: "file",
                             optimizedUrl: .null,
                             removedByModeration: false,
-                            size: Nullable<Int>.value(9670),
+                            size: Nullable<Int>.value(76),
                             uploadHeaders: Optional([
                                 "key": JSONValue.string("value")
                             ]),
                             uploadStatus: FileUploadStatus.pending,
                             uploadUrl: Optional(Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf")),
-                            url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                            url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                             visibility: FileVisibility.public,
                             waveformUrl: .null,
-                            width: .null
+                            width: Nullable<Int>.value(100)
                         )
                     ],
                     id: "inrqi_xxxxxxxxxxxxxx",
@@ -1674,12 +1674,12 @@ import WhopSDK
                       "file_collection_type": "none",
                       "files": [
                         {
-                          "blurhash": null,
-                          "content_type": "application/pdf",
+                          "blurhash": "LA6bDXT$E3b:R6i+RibEIWbp%ej1",
+                          "content_type": "image/png",
                           "created_at": "2026-01-01T12:00:00.000Z",
                           "duration_seconds": null,
-                          "filename": "evidence.pdf",
-                          "height": null,
+                          "filename": "coating-manual.pdf",
+                          "height": 100,
                           "id": "file_xxxxxxxxxxxxxx",
                           "multipart_chunk_size": 5242880,
                           "multipart_upload_id": "upload-id",
@@ -1692,16 +1692,16 @@ import WhopSDK
                           "object": "file",
                           "optimized_url": null,
                           "removed_by_moderation": false,
-                          "size": 9670,
+                          "size": 76,
                           "upload_headers": {
                             "key": "value"
                           },
                           "upload_status": "pending",
                           "upload_url": "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf",
-                          "url": "https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                          "url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                           "visibility": "public",
                           "waveform_url": null,
-                          "width": null
+                          "width": 100
                         }
                       ],
                       "id": "inrqi_xxxxxxxxxxxxxx",
@@ -1759,12 +1759,12 @@ import WhopSDK
                     fileCollectionType: FinancingRequirementFileCollectionType.none,
                     files: [
                         File(
-                            blurhash: .null,
-                            contentType: Nullable<String>.value("application/pdf"),
+                            blurhash: Nullable<String>.value("LA6bDXT$E3b:R6i+RibEIWbp%ej1"),
+                            contentType: Nullable<String>.value("image/png"),
                             createdAt: "2026-01-01T12:00:00.000Z",
                             durationSeconds: .null,
-                            filename: Nullable<String>.value("evidence.pdf"),
-                            height: .null,
+                            filename: Nullable<String>.value("coating-manual.pdf"),
+                            height: Nullable<Int>.value(100),
                             id: "file_xxxxxxxxxxxxxx",
                             multipartChunkSize: Optional(Nullable<Int>.value(5242880)),
                             multipartUploadId: Optional(Nullable<String>.value("upload-id")),
@@ -1777,16 +1777,16 @@ import WhopSDK
                             object: "file",
                             optimizedUrl: .null,
                             removedByModeration: false,
-                            size: Nullable<Int>.value(9670),
+                            size: Nullable<Int>.value(76),
                             uploadHeaders: Optional([
                                 "key": JSONValue.string("value")
                             ]),
                             uploadStatus: FileUploadStatus.pending,
                             uploadUrl: Optional(Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf")),
-                            url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                            url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                             visibility: FileVisibility.public,
                             waveformUrl: .null,
-                            width: .null
+                            width: Nullable<Int>.value(100)
                         )
                     ],
                     id: "inrqi_xxxxxxxxxxxxxx",
@@ -2326,12 +2326,12 @@ import WhopSDK
                       "file_collection_type": "none",
                       "files": [
                         {
-                          "blurhash": null,
-                          "content_type": "application/pdf",
+                          "blurhash": "LA6bDXT$E3b:R6i+RibEIWbp%ej1",
+                          "content_type": "image/png",
                           "created_at": "2026-01-01T12:00:00.000Z",
                           "duration_seconds": null,
-                          "filename": "evidence.pdf",
-                          "height": null,
+                          "filename": "coating-manual.pdf",
+                          "height": 100,
                           "id": "file_xxxxxxxxxxxxxx",
                           "multipart_chunk_size": 5242880,
                           "multipart_upload_id": "upload-id",
@@ -2344,16 +2344,16 @@ import WhopSDK
                           "object": "file",
                           "optimized_url": null,
                           "removed_by_moderation": false,
-                          "size": 9670,
+                          "size": 76,
                           "upload_headers": {
                             "key": "value"
                           },
                           "upload_status": "pending",
                           "upload_url": "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf",
-                          "url": "https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                          "url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                           "visibility": "public",
                           "waveform_url": null,
-                          "width": null
+                          "width": 100
                         }
                       ],
                       "id": "inrqi_xxxxxxxxxxxxxx",
@@ -2411,12 +2411,12 @@ import WhopSDK
                     fileCollectionType: FinancingRequirementFileCollectionType.none,
                     files: [
                         File(
-                            blurhash: .null,
-                            contentType: Nullable<String>.value("application/pdf"),
+                            blurhash: Nullable<String>.value("LA6bDXT$E3b:R6i+RibEIWbp%ej1"),
+                            contentType: Nullable<String>.value("image/png"),
                             createdAt: "2026-01-01T12:00:00.000Z",
                             durationSeconds: .null,
-                            filename: Nullable<String>.value("evidence.pdf"),
-                            height: .null,
+                            filename: Nullable<String>.value("coating-manual.pdf"),
+                            height: Nullable<Int>.value(100),
                             id: "file_xxxxxxxxxxxxxx",
                             multipartChunkSize: Optional(Nullable<Int>.value(5242880)),
                             multipartUploadId: Optional(Nullable<String>.value("upload-id")),
@@ -2429,16 +2429,16 @@ import WhopSDK
                             object: "file",
                             optimizedUrl: .null,
                             removedByModeration: false,
-                            size: Nullable<Int>.value(9670),
+                            size: Nullable<Int>.value(76),
                             uploadHeaders: Optional([
                                 "key": JSONValue.string("value")
                             ]),
                             uploadStatus: FileUploadStatus.pending,
                             uploadUrl: Optional(Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf")),
-                            url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                            url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                             visibility: FileVisibility.public,
                             waveformUrl: .null,
-                            width: .null
+                            width: Nullable<Int>.value(100)
                         )
                     ],
                     id: "inrqi_xxxxxxxxxxxxxx",
@@ -2991,12 +2991,12 @@ import WhopSDK
                       "file_collection_type": "none",
                       "files": [
                         {
-                          "blurhash": null,
-                          "content_type": "application/pdf",
+                          "blurhash": "LA6bDXT$E3b:R6i+RibEIWbp%ej1",
+                          "content_type": "image/png",
                           "created_at": "2026-01-01T12:00:00.000Z",
                           "duration_seconds": null,
-                          "filename": "evidence.pdf",
-                          "height": null,
+                          "filename": "coating-manual.pdf",
+                          "height": 100,
                           "id": "file_xxxxxxxxxxxxxx",
                           "multipart_chunk_size": 5242880,
                           "multipart_upload_id": "upload-id",
@@ -3009,16 +3009,16 @@ import WhopSDK
                           "object": "file",
                           "optimized_url": null,
                           "removed_by_moderation": false,
-                          "size": 9670,
+                          "size": 76,
                           "upload_headers": {
                             "key": "value"
                           },
                           "upload_status": "pending",
                           "upload_url": "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf",
-                          "url": "https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                          "url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                           "visibility": "public",
                           "waveform_url": null,
-                          "width": null
+                          "width": 100
                         }
                       ],
                       "id": "inrqi_xxxxxxxxxxxxxx",
@@ -3076,12 +3076,12 @@ import WhopSDK
                     fileCollectionType: FinancingRequirementFileCollectionType.none,
                     files: [
                         File(
-                            blurhash: .null,
-                            contentType: Nullable<String>.value("application/pdf"),
+                            blurhash: Nullable<String>.value("LA6bDXT$E3b:R6i+RibEIWbp%ej1"),
+                            contentType: Nullable<String>.value("image/png"),
                             createdAt: "2026-01-01T12:00:00.000Z",
                             durationSeconds: .null,
-                            filename: Nullable<String>.value("evidence.pdf"),
-                            height: .null,
+                            filename: Nullable<String>.value("coating-manual.pdf"),
+                            height: Nullable<Int>.value(100),
                             id: "file_xxxxxxxxxxxxxx",
                             multipartChunkSize: Optional(Nullable<Int>.value(5242880)),
                             multipartUploadId: Optional(Nullable<String>.value("upload-id")),
@@ -3094,16 +3094,16 @@ import WhopSDK
                             object: "file",
                             optimizedUrl: .null,
                             removedByModeration: false,
-                            size: Nullable<Int>.value(9670),
+                            size: Nullable<Int>.value(76),
                             uploadHeaders: Optional([
                                 "key": JSONValue.string("value")
                             ]),
                             uploadStatus: FileUploadStatus.pending,
                             uploadUrl: Optional(Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf")),
-                            url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+                            url: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                             visibility: FileVisibility.public,
                             waveformUrl: .null,
-                            width: .null
+                            width: Nullable<Int>.value(100)
                         )
                     ],
                     id: "inrqi_xxxxxxxxxxxxxx",

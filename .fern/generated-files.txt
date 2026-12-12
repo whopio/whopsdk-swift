@@ -62,6 +62,7 @@ Sources/Requests/Requests+CreateAiChatsRequest.swift
 Sources/Requests/Requests+CreateApiKeysRequest.swift
 Sources/Requests/Requests+CreateAppBuildsRequest.swift
 Sources/Requests/Requests+CreateAppsRequest.swift
+Sources/Requests/Requests+CreateArticlesRequest.swift
 Sources/Requests/Requests+CreateAudiencesRequest.swift
 Sources/Requests/Requests+CreateAuthorizedUsersRequest.swift
 Sources/Requests/Requests+CreateAutomationStepsRequest.swift
@@ -185,6 +186,7 @@ Sources/Requests/Requests+UpdateAiChatsRequest.swift
 Sources/Requests/Requests+UpdateApiKeysRequest.swift
 Sources/Requests/Requests+UpdateAppInstallationsRequest.swift
 Sources/Requests/Requests+UpdateAppsRequest.swift
+Sources/Requests/Requests+UpdateArticlesRequest.swift
 Sources/Requests/Requests+UpdateAudiencesRequest.swift
 Sources/Requests/Requests+UpdateAutomationStepsRequest.swift
 Sources/Requests/Requests+UpdateAutomationsRequest.swift
@@ -257,6 +259,7 @@ Sources/Resources/AppBuilds/AppBuildsClient.swift
 Sources/Resources/AppInstallations/AppInstallationsClient.swift
 Sources/Resources/Apps/AppsClient.swift
 Sources/Resources/Apps/Categories/CategoriesClient.swift
+Sources/Resources/Articles/ArticlesClient.swift
 Sources/Resources/Audiences/AudiencesClient.swift
 Sources/Resources/AuthorizedUsers/AuthorizedUsersClient.swift
 Sources/Resources/AutomationEnrollments/AutomationEnrollmentsClient.swift
@@ -646,6 +649,7 @@ Sources/Schemas/AppViewTypes.swift
 Sources/Schemas/AppealAdsRequestType.swift
 Sources/Schemas/AppealResolutionCenterCasesRequestAttachmentsItem.swift
 Sources/Schemas/ApproveAllWaitlistEntriesResponse.swift
+Sources/Schemas/Article.swift
 Sources/Schemas/AssignAffiliateMembershipsRequestCommissionType.swift
 Sources/Schemas/Audience.swift
 Sources/Schemas/AudienceAudienceType.swift
@@ -934,6 +938,8 @@ Sources/Schemas/CreateAppBuildsRequestSourceAttachment.swift
 Sources/Schemas/CreateAppBuildsRequestSupportedAppViewTypesItem.swift
 Sources/Schemas/CreateAppsRequestAppType.swift
 Sources/Schemas/CreateAppsRequestIcon.swift
+Sources/Schemas/CreateArticlesRequestAttachmentsItem.swift
+Sources/Schemas/CreateArticlesRequestThumbnail.swift
 Sources/Schemas/CreateAudiencesRequestAudienceType.swift
 Sources/Schemas/CreateAudiencesRequestColumnMapping.swift
 Sources/Schemas/CreateAudiencesRequestSourceType.swift
@@ -1291,6 +1297,7 @@ Sources/Schemas/DeleteAdPixelsResponse.swift
 Sources/Schemas/DeleteAdsResponse.swift
 Sources/Schemas/DeleteApiKeysResponse.swift
 Sources/Schemas/DeleteAppsResponse.swift
+Sources/Schemas/DeleteArticlesResponse.swift
 Sources/Schemas/DeleteAudiencesResponse.swift
 Sources/Schemas/DeleteBountySubmissionsResponse.swift
 Sources/Schemas/DeleteBusinessesResponse.swift
@@ -1772,6 +1779,10 @@ Sources/Schemas/ListAppsRequestOrder.swift
 Sources/Schemas/ListAppsRequestViewType.swift
 Sources/Schemas/ListAppsResponse.swift
 Sources/Schemas/ListAppsResponsePageInfo.swift
+Sources/Schemas/ListArticlesRequestDirection.swift
+Sources/Schemas/ListArticlesRequestOrder.swift
+Sources/Schemas/ListArticlesResponse.swift
+Sources/Schemas/ListArticlesResponsePageInfo.swift
 Sources/Schemas/ListAudiencesRequestAudienceType.swift
 Sources/Schemas/ListAudiencesRequestSourceType.swift
 Sources/Schemas/ListAudiencesResponse.swift
@@ -3956,6 +3967,8 @@ Sources/Schemas/UpdateAppsRequestAppType.swift
 Sources/Schemas/UpdateAppsRequestIcon.swift
 Sources/Schemas/UpdateAppsRequestOauthClientType.swift
 Sources/Schemas/UpdateAppsRequestStatus.swift
+Sources/Schemas/UpdateArticlesRequestAttachmentsItem.swift
+Sources/Schemas/UpdateArticlesRequestThumbnail.swift
 Sources/Schemas/UpdateAutomationStepsRequestActionType.swift
 Sources/Schemas/UpdateAutomationsRequestStatus.swift
 Sources/Schemas/UpdateAutomationsRequestTriggerEvent.swift
@@ -4357,6 +4370,7 @@ Tests/Wire/Resources/AppBuilds/AppBuildsClientWireTests.swift
 Tests/Wire/Resources/AppInstallations/AppInstallationsClientWireTests.swift
 Tests/Wire/Resources/Apps/AppsClientWireTests.swift
 Tests/Wire/Resources/Apps/Categories/CategoriesClientWireTests.swift
+Tests/Wire/Resources/Articles/ArticlesClientWireTests.swift
 Tests/Wire/Resources/Audiences/AudiencesClientWireTests.swift
 Tests/Wire/Resources/AuthorizedUsers/AuthorizedUsersClientWireTests.swift
 Tests/Wire/Resources/AutomationEnrollments/AutomationEnrollmentsClientWireTests.swift
