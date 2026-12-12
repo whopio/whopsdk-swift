@@ -23,6 +23,15 @@ import WhopSDK
                         "lifetime": "0.00"
                       },
                       "email": "marcus@shinetime.example",
+                      "external_resources": [
+                        {
+                          "external_account_id": "external_account_id",
+                          "external_id": "external_id",
+                          "linked_by_user_id": null,
+                          "name": null,
+                          "type": "chat"
+                        }
+                      ],
                       "id": "mber_xxxxxxxxxxxxxx",
                       "joined_at": "2026-01-01T12:00:00.000Z",
                       "last_accessed_at": "2026-01-01T12:00:00.000Z",
@@ -98,6 +107,15 @@ import WhopSDK
                         lifetime: "0.00"
                     )),
                     email: Nullable<String>.value("marcus@shinetime.example"),
+                    externalResources: Nullable<[MemberExternalResource]>.value([
+                        MemberExternalResource(
+                            externalAccountId: "external_account_id",
+                            externalId: "external_id",
+                            linkedByUserId: .null,
+                            name: .null,
+                            type: MemberExternalResourceType.chat
+                        )
+                    ]),
                     id: "mber_xxxxxxxxxxxxxx",
                     joinedAt: "2026-01-01T12:00:00.000Z",
                     lastAccessedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -196,6 +214,22 @@ import WhopSDK
                         "lifetime": "lifetime"
                       },
                       "email": "email",
+                      "external_resources": [
+                        {
+                          "external_account_id": "external_account_id",
+                          "external_id": "external_id",
+                          "linked_by_user_id": "linked_by_user_id",
+                          "name": "name",
+                          "type": "chat"
+                        },
+                        {
+                          "external_account_id": "external_account_id",
+                          "external_id": "external_id",
+                          "linked_by_user_id": "linked_by_user_id",
+                          "name": "name",
+                          "type": "chat"
+                        }
+                      ],
                       "id": "id",
                       "joined_at": "joined_at",
                       "last_accessed_at": "last_accessed_at",
@@ -256,6 +290,22 @@ import WhopSDK
                         "lifetime": "lifetime"
                       },
                       "email": "email",
+                      "external_resources": [
+                        {
+                          "external_account_id": "external_account_id",
+                          "external_id": "external_id",
+                          "linked_by_user_id": "linked_by_user_id",
+                          "name": "name",
+                          "type": "chat"
+                        },
+                        {
+                          "external_account_id": "external_account_id",
+                          "external_id": "external_id",
+                          "linked_by_user_id": "linked_by_user_id",
+                          "name": "name",
+                          "type": "chat"
+                        }
+                      ],
                       "id": "id",
                       "joined_at": "joined_at",
                       "last_accessed_at": "last_accessed_at",
@@ -336,6 +386,22 @@ import WhopSDK
                         lifetime: "lifetime"
                     )),
                     email: Nullable<String>.value("email"),
+                    externalResources: Nullable<[MemberExternalResource]>.value([
+                        MemberExternalResource(
+                            externalAccountId: "external_account_id",
+                            externalId: "external_id",
+                            linkedByUserId: Nullable<String>.value("linked_by_user_id"),
+                            name: Nullable<String>.value("name"),
+                            type: MemberExternalResourceType.chat
+                        ),
+                        MemberExternalResource(
+                            externalAccountId: "external_account_id",
+                            externalId: "external_id",
+                            linkedByUserId: Nullable<String>.value("linked_by_user_id"),
+                            name: Nullable<String>.value("name"),
+                            type: MemberExternalResourceType.chat
+                        )
+                    ]),
                     id: "id",
                     joinedAt: "joined_at",
                     lastAccessedAt: Nullable<String>.value("last_accessed_at"),
@@ -402,6 +468,22 @@ import WhopSDK
                         lifetime: "lifetime"
                     )),
                     email: Nullable<String>.value("email"),
+                    externalResources: Nullable<[MemberExternalResource]>.value([
+                        MemberExternalResource(
+                            externalAccountId: "external_account_id",
+                            externalId: "external_id",
+                            linkedByUserId: Nullable<String>.value("linked_by_user_id"),
+                            name: Nullable<String>.value("name"),
+                            type: MemberExternalResourceType.chat
+                        ),
+                        MemberExternalResource(
+                            externalAccountId: "external_account_id",
+                            externalId: "external_id",
+                            linkedByUserId: Nullable<String>.value("linked_by_user_id"),
+                            name: Nullable<String>.value("name"),
+                            type: MemberExternalResourceType.chat
+                        )
+                    ]),
                     id: "id",
                     joinedAt: "joined_at",
                     lastAccessedAt: Nullable<String>.value("last_accessed_at"),
@@ -487,6 +569,15 @@ import WhopSDK
                     "lifetime": "0.00"
                   },
                   "email": "marcus@shinetime.example",
+                  "external_resources": [
+                    {
+                      "external_account_id": "external_account_id",
+                      "external_id": "external_id",
+                      "linked_by_user_id": "linked_by_user_id",
+                      "name": "name",
+                      "type": "chat"
+                    }
+                  ],
                   "id": "mber_xxxxxxxxxxxxxx",
                   "joined_at": "2026-01-01T12:00:00.000Z",
                   "last_accessed_at": "2026-01-01T12:00:00.000Z",
@@ -550,6 +641,15 @@ import WhopSDK
                 lifetime: "0.00"
             )),
             email: Nullable<String>.value("marcus@shinetime.example"),
+            externalResources: Nullable<[MemberExternalResource]>.value([
+                MemberExternalResource(
+                    externalAccountId: "external_account_id",
+                    externalId: "external_id",
+                    linkedByUserId: Nullable<String>.value("linked_by_user_id"),
+                    name: Nullable<String>.value("name"),
+                    type: MemberExternalResourceType.chat
+                )
+            ]),
             id: "mber_xxxxxxxxxxxxxx",
             joinedAt: "2026-01-01T12:00:00.000Z",
             lastAccessedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -621,6 +721,22 @@ import WhopSDK
                     "lifetime": "lifetime"
                   },
                   "email": "email",
+                  "external_resources": [
+                    {
+                      "external_account_id": "external_account_id",
+                      "external_id": "external_id",
+                      "linked_by_user_id": "linked_by_user_id",
+                      "name": "name",
+                      "type": "chat"
+                    },
+                    {
+                      "external_account_id": "external_account_id",
+                      "external_id": "external_id",
+                      "linked_by_user_id": "linked_by_user_id",
+                      "name": "name",
+                      "type": "chat"
+                    }
+                  ],
                   "id": "id",
                   "joined_at": "joined_at",
                   "last_accessed_at": "last_accessed_at",
@@ -689,6 +805,22 @@ import WhopSDK
                 lifetime: "lifetime"
             )),
             email: Nullable<String>.value("email"),
+            externalResources: Nullable<[MemberExternalResource]>.value([
+                MemberExternalResource(
+                    externalAccountId: "external_account_id",
+                    externalId: "external_id",
+                    linkedByUserId: Nullable<String>.value("linked_by_user_id"),
+                    name: Nullable<String>.value("name"),
+                    type: MemberExternalResourceType.chat
+                ),
+                MemberExternalResource(
+                    externalAccountId: "external_account_id",
+                    externalId: "external_id",
+                    linkedByUserId: Nullable<String>.value("linked_by_user_id"),
+                    name: Nullable<String>.value("name"),
+                    type: MemberExternalResourceType.chat
+                )
+            ]),
             id: "id",
             joinedAt: "joined_at",
             lastAccessedAt: Nullable<String>.value("last_accessed_at"),
@@ -767,6 +899,15 @@ import WhopSDK
                     "lifetime": "0.00"
                   },
                   "email": "marcus@shinetime.example",
+                  "external_resources": [
+                    {
+                      "external_account_id": "external_account_id",
+                      "external_id": "external_id",
+                      "linked_by_user_id": "linked_by_user_id",
+                      "name": "name",
+                      "type": "chat"
+                    }
+                  ],
                   "id": "mber_xxxxxxxxxxxxxx",
                   "joined_at": "2026-01-01T12:00:00.000Z",
                   "last_accessed_at": "2026-01-01T12:00:00.000Z",
@@ -830,6 +971,15 @@ import WhopSDK
                 lifetime: "0.00"
             )),
             email: Nullable<String>.value("marcus@shinetime.example"),
+            externalResources: Nullable<[MemberExternalResource]>.value([
+                MemberExternalResource(
+                    externalAccountId: "external_account_id",
+                    externalId: "external_id",
+                    linkedByUserId: Nullable<String>.value("linked_by_user_id"),
+                    name: Nullable<String>.value("name"),
+                    type: MemberExternalResourceType.chat
+                )
+            ]),
             id: "mber_xxxxxxxxxxxxxx",
             joinedAt: "2026-01-01T12:00:00.000Z",
             lastAccessedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -901,6 +1051,22 @@ import WhopSDK
                     "lifetime": "lifetime"
                   },
                   "email": "email",
+                  "external_resources": [
+                    {
+                      "external_account_id": "external_account_id",
+                      "external_id": "external_id",
+                      "linked_by_user_id": "linked_by_user_id",
+                      "name": "name",
+                      "type": "chat"
+                    },
+                    {
+                      "external_account_id": "external_account_id",
+                      "external_id": "external_id",
+                      "linked_by_user_id": "linked_by_user_id",
+                      "name": "name",
+                      "type": "chat"
+                    }
+                  ],
                   "id": "id",
                   "joined_at": "joined_at",
                   "last_accessed_at": "last_accessed_at",
@@ -969,6 +1135,22 @@ import WhopSDK
                 lifetime: "lifetime"
             )),
             email: Nullable<String>.value("email"),
+            externalResources: Nullable<[MemberExternalResource]>.value([
+                MemberExternalResource(
+                    externalAccountId: "external_account_id",
+                    externalId: "external_id",
+                    linkedByUserId: Nullable<String>.value("linked_by_user_id"),
+                    name: Nullable<String>.value("name"),
+                    type: MemberExternalResourceType.chat
+                ),
+                MemberExternalResource(
+                    externalAccountId: "external_account_id",
+                    externalId: "external_id",
+                    linkedByUserId: Nullable<String>.value("linked_by_user_id"),
+                    name: Nullable<String>.value("name"),
+                    type: MemberExternalResourceType.chat
+                )
+            ]),
             id: "id",
             joinedAt: "joined_at",
             lastAccessedAt: Nullable<String>.value("last_accessed_at"),
@@ -1047,6 +1229,15 @@ import WhopSDK
                     "lifetime": "0.00"
                   },
                   "email": "marcus@shinetime.example",
+                  "external_resources": [
+                    {
+                      "external_account_id": "external_account_id",
+                      "external_id": "external_id",
+                      "linked_by_user_id": "linked_by_user_id",
+                      "name": "name",
+                      "type": "chat"
+                    }
+                  ],
                   "id": "mber_xxxxxxxxxxxxxx",
                   "joined_at": "2026-01-01T12:00:00.000Z",
                   "last_accessed_at": "2026-01-01T12:00:00.000Z",
@@ -1110,6 +1301,15 @@ import WhopSDK
                 lifetime: "0.00"
             )),
             email: Nullable<String>.value("marcus@shinetime.example"),
+            externalResources: Nullable<[MemberExternalResource]>.value([
+                MemberExternalResource(
+                    externalAccountId: "external_account_id",
+                    externalId: "external_id",
+                    linkedByUserId: Nullable<String>.value("linked_by_user_id"),
+                    name: Nullable<String>.value("name"),
+                    type: MemberExternalResourceType.chat
+                )
+            ]),
             id: "mber_xxxxxxxxxxxxxx",
             joinedAt: "2026-01-01T12:00:00.000Z",
             lastAccessedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
@@ -1182,6 +1382,22 @@ import WhopSDK
                     "lifetime": "lifetime"
                   },
                   "email": "email",
+                  "external_resources": [
+                    {
+                      "external_account_id": "external_account_id",
+                      "external_id": "external_id",
+                      "linked_by_user_id": "linked_by_user_id",
+                      "name": "name",
+                      "type": "chat"
+                    },
+                    {
+                      "external_account_id": "external_account_id",
+                      "external_id": "external_id",
+                      "linked_by_user_id": "linked_by_user_id",
+                      "name": "name",
+                      "type": "chat"
+                    }
+                  ],
                   "id": "id",
                   "joined_at": "joined_at",
                   "last_accessed_at": "last_accessed_at",
@@ -1250,6 +1466,22 @@ import WhopSDK
                 lifetime: "lifetime"
             )),
             email: Nullable<String>.value("email"),
+            externalResources: Nullable<[MemberExternalResource]>.value([
+                MemberExternalResource(
+                    externalAccountId: "external_account_id",
+                    externalId: "external_id",
+                    linkedByUserId: Nullable<String>.value("linked_by_user_id"),
+                    name: Nullable<String>.value("name"),
+                    type: MemberExternalResourceType.chat
+                ),
+                MemberExternalResource(
+                    externalAccountId: "external_account_id",
+                    externalId: "external_id",
+                    linkedByUserId: Nullable<String>.value("linked_by_user_id"),
+                    name: Nullable<String>.value("name"),
+                    type: MemberExternalResourceType.chat
+                )
+            ]),
             id: "id",
             joinedAt: "joined_at",
             lastAccessedAt: Nullable<String>.value("last_accessed_at"),

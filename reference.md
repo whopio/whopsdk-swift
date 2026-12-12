@@ -50439,6 +50439,116 @@ try await main()
 </dl>
 </details>
 
+## ExternalAccounts Resources
+<details><summary><code>client.externalAccounts.resources.<a href="/Sources/Resources/ExternalAccounts/Resources/ResourcesClient.swift">list</a>(id: String, accountId: String, type: ListResourcesRequestType?, first: Int?, after: String?, requestOptions: RequestOptions?) -> ListResourcesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists what a connected account can link to a customer with `external_resources` on `PATCH /members/{id}`. For Slack, the `chat` resources are the channels the teammate who connected it is in. Only that teammate can list them.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.externalAccounts.resources.list(
+        id: "id",
+        accountId: "account_id"
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The connected Slack account, prefixed `sacc_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**accountId:** `String` — The account the external account is connected to, prefixed `biz_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**type:** `ListResourcesRequestType?` — Only list resources of this type. Optional when the account's platform has one type.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first:** `Int?` — Number of results to return from the start of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**after:** `String?` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## FinancialReports Breakdown
 <details><summary><code>client.financialReports.breakdown.<a href="/Sources/Resources/FinancialReports/Breakdown/BreakdownClient.swift">retrieve</a>(accountId: String, bucket: RetrieveBreakdownRequestBucket, direction: RetrieveBreakdownRequestDirection, currency: String, from: Date, to: Date, groupBy: RetrieveBreakdownRequestGroupBy?, timezone: String?, requestOptions: RequestOptions?) -> RetrieveBreakdownResponse</code></summary>
 <dl>

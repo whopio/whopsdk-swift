@@ -1,9 +1,11 @@
 import Foundation
 
 public final class ExternalAccountsClient: Sendable {
+    public let resources: ResourcesClient
     private let httpClient: HTTPClient
 
     init(config: ClientConfig) {
+        self.resources = ResourcesClient(config: config)
         self.httpClient = HTTPClient(config: config)
     }
 

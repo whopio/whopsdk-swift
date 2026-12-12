@@ -15,6 +15,7 @@ public struct Member: Codable, Hashable, Sendable {
     public let earningsUsd: Nullable<UserEarningsAmount>
     /// The user's email address. `null` without `member:email:read` on the account, when the buyer is another business, or when the user has no assigned email.
     public let email: Nullable<String>
+    public let externalResources: Nullable<[MemberExternalResource]>
     /// Member ID, prefixed `mber_`.
     public let id: String
     /// When the member first joined the account, as an ISO 8601 timestamp.
@@ -56,6 +57,7 @@ public struct Member: Codable, Hashable, Sendable {
         displayName: String,
         earningsUsd: Nullable<UserEarningsAmount>,
         email: Nullable<String>,
+        externalResources: Nullable<[MemberExternalResource]>,
         id: String,
         joinedAt: String,
         lastAccessedAt: Nullable<String>,
@@ -80,6 +82,7 @@ public struct Member: Codable, Hashable, Sendable {
         self.displayName = displayName
         self.earningsUsd = earningsUsd
         self.email = email
+        self.externalResources = externalResources
         self.id = id
         self.joinedAt = joinedAt
         self.lastAccessedAt = lastAccessedAt
@@ -107,6 +110,7 @@ public struct Member: Codable, Hashable, Sendable {
         self.displayName = try container.decode(String.self, forKey: .displayName)
         self.earningsUsd = try container.decode(Nullable<UserEarningsAmount>.self, forKey: .earningsUsd)
         self.email = try container.decode(Nullable<String>.self, forKey: .email)
+        self.externalResources = try container.decode(Nullable<[MemberExternalResource]>.self, forKey: .externalResources)
         self.id = try container.decode(String.self, forKey: .id)
         self.joinedAt = try container.decode(String.self, forKey: .joinedAt)
         self.lastAccessedAt = try container.decode(Nullable<String>.self, forKey: .lastAccessedAt)
@@ -135,6 +139,7 @@ public struct Member: Codable, Hashable, Sendable {
         try container.encode(self.displayName, forKey: .displayName)
         try container.encode(self.earningsUsd, forKey: .earningsUsd)
         try container.encode(self.email, forKey: .email)
+        try container.encode(self.externalResources, forKey: .externalResources)
         try container.encode(self.id, forKey: .id)
         try container.encode(self.joinedAt, forKey: .joinedAt)
         try container.encode(self.lastAccessedAt, forKey: .lastAccessedAt)
@@ -161,6 +166,7 @@ public struct Member: Codable, Hashable, Sendable {
         case displayName = "display_name"
         case earningsUsd = "earnings_usd"
         case email
+        case externalResources = "external_resources"
         case id
         case joinedAt = "joined_at"
         case lastAccessedAt = "last_accessed_at"

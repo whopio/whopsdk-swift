@@ -294,6 +294,7 @@ Sources/Resources/Experiences/ExperiencesClient.swift
 Sources/Resources/Experiments/ExperimentsClient.swift
 Sources/Resources/Exports/ExportsClient.swift
 Sources/Resources/ExternalAccounts/ExternalAccountsClient.swift
+Sources/Resources/ExternalAccounts/Resources/ResourcesClient.swift
 Sources/Resources/FeeMarkups/FeeMarkupsClient.swift
 Sources/Resources/FeedbackSubmissions/FeedbackSubmissionsClient.swift
 Sources/Resources/Files/FilesClient.swift
@@ -1508,6 +1509,8 @@ Sources/Schemas/ExternalAccountConnectionStatus.swift
 Sources/Schemas/ExternalAccountParent.swift
 Sources/Schemas/ExternalAccountParentPlatform.swift
 Sources/Schemas/ExternalAccountPlatform.swift
+Sources/Schemas/ExternalAccountResource.swift
+Sources/Schemas/ExternalAccountResourceType.swift
 Sources/Schemas/ExternalMessage.swift
 Sources/Schemas/ExternalMessageEmail.swift
 Sources/Schemas/ExternalMessageEmailObject.swift
@@ -2227,6 +2230,8 @@ Sources/Schemas/ListResolutionCenterCasesRequestReasonItem.swift
 Sources/Schemas/ListResolutionCenterCasesRequestStatusItem.swift
 Sources/Schemas/ListResolutionCenterCasesResponse.swift
 Sources/Schemas/ListResolutionCenterCasesResponsePageInfo.swift
+Sources/Schemas/ListResourcesRequestType.swift
+Sources/Schemas/ListResourcesResponse.swift
 Sources/Schemas/ListReviewReportsRequestDirection.swift
 Sources/Schemas/ListReviewReportsRequestOrder.swift
 Sources/Schemas/ListReviewReportsRequestStatus.swift
@@ -2394,6 +2399,8 @@ Sources/Schemas/MediaAssetStatus.swift
 Sources/Schemas/MediaAssetsAdVideo.swift
 Sources/Schemas/Member.swift
 Sources/Schemas/MemberAccessLevel.swift
+Sources/Schemas/MemberExternalResource.swift
+Sources/Schemas/MemberExternalResourceType.swift
 Sources/Schemas/MemberLastActivity.swift
 Sources/Schemas/MemberLastActivityEvent.swift
 Sources/Schemas/MemberLastActivityEventEventName.swift
@@ -4129,6 +4136,8 @@ Sources/Schemas/UpdateInvoicesRequestItemsItemVariantVisibility.swift
 Sources/Schemas/UpdateInvoicesRequestPaymentMethodConfiguration.swift
 Sources/Schemas/UpdateMeUsersRequestBanner.swift
 Sources/Schemas/UpdateMeUsersRequestProfilePicture.swift
+Sources/Schemas/UpdateMembersRequestExternalResourcesItem.swift
+Sources/Schemas/UpdateMembersRequestExternalResourcesItemType.swift
 Sources/Schemas/UpdateMembersRequestMetadataValue.swift
 Sources/Schemas/UpdateMembersRequestUnsubscribeStatus.swift
 Sources/Schemas/UpdateMessagesRequestAttachmentsItem.swift
@@ -4405,6 +4414,7 @@ Tests/Wire/Resources/Experiences/ExperiencesClientWireTests.swift
 Tests/Wire/Resources/Experiments/ExperimentsClientWireTests.swift
 Tests/Wire/Resources/Exports/ExportsClientWireTests.swift
 Tests/Wire/Resources/ExternalAccounts/ExternalAccountsClientWireTests.swift
+Tests/Wire/Resources/ExternalAccounts/Resources/ResourcesClientWireTests.swift
 Tests/Wire/Resources/FeeMarkups/FeeMarkupsClientWireTests.swift
 Tests/Wire/Resources/FeedbackSubmissions/FeedbackSubmissionsClientWireTests.swift
 Tests/Wire/Resources/Files/FilesClientWireTests.swift

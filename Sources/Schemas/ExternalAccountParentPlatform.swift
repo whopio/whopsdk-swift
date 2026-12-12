@@ -15,4 +15,5 @@ public enum ExternalAccountParentPlatform: String, Codable, Hashable, CaseIterab
     case stripe
     case shopify
     case square
+    case slack
 }
