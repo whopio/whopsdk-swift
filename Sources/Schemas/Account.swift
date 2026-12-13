@@ -23,6 +23,8 @@ public struct Account: Codable, Hashable, Sendable {
     public let cardPresentReadiness: Nullable<[AccountCardPresentReadiness]>
     /// Whop Cards application details for the account. Returned on `list`, `retrieve`, and `me` for callers with `company:balance:read` scope; `null` otherwise, or when the account has no card application or blocking application review.
     public let cards: Nullable<AccountCards>
+    /// The maximum total price, in USD, a buyer can pay in a single checkout for this account. A subaccount inherits its parent platform's limit when the platform has a higher one. Bank wire and ACH push payments can exceed this limit on a one-time USD purchase.
+    public let checkoutLimitUsd: Int
     /// The account's saved preference for offering optional buyer VAT/tax ID entry. Checkouts where Whop collects and remits tax offer entry automatically, regardless of this preference. Does not require a VAT ID to purchase.
     public let collectVatId: Bool
     /// Company formation state for the account, managed through [Form Company](/api-reference/accounts/form-company). A `draft` `status` until the formation checkout is paid, then filing progress with downloadable documents and signatures awaiting action. Empty when the formation state is temporarily unavailable.
@@ -178,6 +180,7 @@ public struct Account: Codable, Hashable, Sendable {
         capabilities: Nullable<AccountCapabilities>,
         cardPresentReadiness: Nullable<[AccountCardPresentReadiness]>,
         cards: Nullable<AccountCards>,
+        checkoutLimitUsd: Int,
         collectVatId: Bool,
         companyFormation: AccountCompanyFormation,
         country: Nullable<String>,
@@ -265,6 +268,7 @@ public struct Account: Codable, Hashable, Sendable {
         self.capabilities = capabilities
         self.cardPresentReadiness = cardPresentReadiness
         self.cards = cards
+        self.checkoutLimitUsd = checkoutLimitUsd
         self.collectVatId = collectVatId
         self.companyFormation = companyFormation
         self.country = country
@@ -355,6 +359,7 @@ public struct Account: Codable, Hashable, Sendable {
         self.capabilities = try container.decode(Nullable<AccountCapabilities>.self, forKey: .capabilities)
         self.cardPresentReadiness = try container.decode(Nullable<[AccountCardPresentReadiness]>.self, forKey: .cardPresentReadiness)
         self.cards = try container.decode(Nullable<AccountCards>.self, forKey: .cards)
+        self.checkoutLimitUsd = try container.decode(Int.self, forKey: .checkoutLimitUsd)
         self.collectVatId = try container.decode(Bool.self, forKey: .collectVatId)
         self.companyFormation = try container.decode(AccountCompanyFormation.self, forKey: .companyFormation)
         self.country = try container.decode(Nullable<String>.self, forKey: .country)
@@ -446,6 +451,7 @@ public struct Account: Codable, Hashable, Sendable {
         try container.encode(self.capabilities, forKey: .capabilities)
         try container.encode(self.cardPresentReadiness, forKey: .cardPresentReadiness)
         try container.encode(self.cards, forKey: .cards)
+        try container.encode(self.checkoutLimitUsd, forKey: .checkoutLimitUsd)
         try container.encode(self.collectVatId, forKey: .collectVatId)
         try container.encode(self.companyFormation, forKey: .companyFormation)
         try container.encode(self.country, forKey: .country)
@@ -535,6 +541,7 @@ public struct Account: Codable, Hashable, Sendable {
         case capabilities
         case cardPresentReadiness = "card_present_readiness"
         case cards
+        case checkoutLimitUsd = "checkout_limit_usd"
         case collectVatId = "collect_vat_id"
         case companyFormation = "company_formation"
         case country

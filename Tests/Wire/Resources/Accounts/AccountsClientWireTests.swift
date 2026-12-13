@@ -108,6 +108,7 @@ import WhopSDK
                         "kind": null,
                         "status": "approved"
                       },
+                      "checkout_limit_usd": 2500,
                       "collect_vat_id": false,
                       "company_formation": {
                         "documents": [
@@ -814,6 +815,7 @@ import WhopSDK
                         kind: .null,
                         status: AccountCardsStatus.approved
                     )),
+                    checkoutLimitUsd: 2500,
                     collectVatId: false,
                     companyFormation: AccountCompanyFormation(
                         documents: Optional([
@@ -1563,6 +1565,7 @@ import WhopSDK
                         "kind": "individual",
                         "status": "approved"
                       },
+                      "checkout_limit_usd": 1,
                       "collect_vat_id": true,
                       "company_formation": {
                         "documents": [
@@ -2381,6 +2384,7 @@ import WhopSDK
                         "kind": "individual",
                         "status": "approved"
                       },
+                      "checkout_limit_usd": 1,
                       "collect_vat_id": true,
                       "company_formation": {
                         "documents": [
@@ -3221,6 +3225,7 @@ import WhopSDK
                         kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                         status: AccountCardsStatus.approved
                     )),
+                    checkoutLimitUsd: 1,
                     collectVatId: true,
                     companyFormation: AccountCompanyFormation(
                         documents: Optional([
@@ -4063,6 +4068,7 @@ import WhopSDK
                         kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                         status: AccountCardsStatus.approved
                     )),
+                    checkoutLimitUsd: 1,
                     collectVatId: true,
                     companyFormation: AccountCompanyFormation(
                         documents: Optional([
@@ -4876,6 +4882,7 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
+                  "checkout_limit_usd": 2500,
                   "collect_vat_id": false,
                   "company_formation": {
                     "documents": [
@@ -5576,6 +5583,7 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
+            checkoutLimitUsd: 2500,
             collectVatId: false,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
@@ -6322,6 +6330,7 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
+                  "checkout_limit_usd": 1,
                   "collect_vat_id": true,
                   "company_formation": {
                     "documents": [
@@ -7215,6 +7224,7 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
+            checkoutLimitUsd: 1,
             collectVatId: true,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
@@ -8086,6 +8096,7 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
+                  "checkout_limit_usd": 2500,
                   "collect_vat_id": false,
                   "company_formation": {
                     "documents": [
@@ -8786,6 +8797,7 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
+            checkoutLimitUsd: 2500,
             collectVatId: false,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
@@ -9529,6 +9541,7 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
+                  "checkout_limit_usd": 1,
                   "collect_vat_id": true,
                   "company_formation": {
                     "documents": [
@@ -10422,6 +10435,7 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
+            checkoutLimitUsd: 1,
             collectVatId: true,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
@@ -11406,6 +11420,7 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
+                  "checkout_limit_usd": 2500,
                   "collect_vat_id": false,
                   "company_formation": {
                     "documents": [
@@ -12106,6 +12121,7 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
+            checkoutLimitUsd: 2500,
             collectVatId: false,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
@@ -12852,6 +12868,7 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
+                  "checkout_limit_usd": 1,
                   "collect_vat_id": true,
                   "company_formation": {
                     "documents": [
@@ -13745,6 +13762,7 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
+            checkoutLimitUsd: 1,
             collectVatId: true,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
@@ -14672,6 +14690,7 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
+                  "checkout_limit_usd": 2500,
                   "collect_vat_id": false,
                   "company_formation": {
                     "documents": [
@@ -15372,6 +15391,7 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
+            checkoutLimitUsd: 2500,
             collectVatId: false,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
@@ -16119,6 +16139,7 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
+                  "checkout_limit_usd": 1,
                   "collect_vat_id": true,
                   "company_formation": {
                     "documents": [
@@ -17012,6 +17033,7 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
+            checkoutLimitUsd: 1,
             collectVatId: true,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
@@ -18083,6 +18105,7 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
+                  "checkout_limit_usd": 2500,
                   "collect_vat_id": false,
                   "company_formation": {
                     "documents": [
@@ -18783,6 +18806,7 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
+            checkoutLimitUsd: 2500,
             collectVatId: false,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
@@ -19529,6 +19553,7 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
+                  "checkout_limit_usd": 1,
                   "collect_vat_id": true,
                   "company_formation": {
                     "documents": [
@@ -20422,6 +20447,7 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
+            checkoutLimitUsd: 1,
             collectVatId: true,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
