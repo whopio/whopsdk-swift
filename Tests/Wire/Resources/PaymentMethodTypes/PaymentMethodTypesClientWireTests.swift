@@ -94,6 +94,7 @@ import WhopSDK
                   "object": "payment_method_type_session",
                   "session": {
                     "location_id": "reader_location",
+                    "merchant_name": "Jack Sharkey the 5th",
                     "on_behalf_of_account": "on_behalf_of_account",
                     "platform": "ios",
                     "secret": "reader_session_secret"
@@ -112,6 +113,7 @@ import WhopSDK
             object: CreateCardPresentSessionPaymentMethodTypesResponseObject.paymentMethodTypeSession,
             session: PaymentMethodTypeSessionCardPresentReader(
                 locationId: "reader_location",
+                merchantName: "Jack Sharkey the 5th",
                 onBehalfOfAccount: Nullable<String>.value("on_behalf_of_account"),
                 platform: PaymentMethodTypeSessionCardPresentReaderPlatform.ios,
                 secret: "reader_session_secret"
@@ -137,6 +139,7 @@ import WhopSDK
                   "object": "payment_method_type_session",
                   "session": {
                     "location_id": "location_id",
+                    "merchant_name": "merchant_name",
                     "on_behalf_of_account": "on_behalf_of_account",
                     "platform": "ios",
                     "secret": "secret"
@@ -155,6 +158,7 @@ import WhopSDK
             object: CreateCardPresentSessionPaymentMethodTypesResponseObject.paymentMethodTypeSession,
             session: PaymentMethodTypeSessionCardPresentReader(
                 locationId: "location_id",
+                merchantName: "merchant_name",
                 onBehalfOfAccount: Nullable<String>.value("on_behalf_of_account"),
                 platform: PaymentMethodTypeSessionCardPresentReaderPlatform.ios,
                 secret: "secret"
