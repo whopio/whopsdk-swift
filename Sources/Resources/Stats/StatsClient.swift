@@ -96,9 +96,9 @@ public final class StatsClient: Sendable {
     /// - Parameter page: Filter traffic metrics to one page — a hostname plus normalized path, for example shop.example.com/pricing. Pair with breakdown_by=page to split by page.
     /// - Parameter deviceType: Filter traffic metrics to one device type: desktop, mobile, tablet, or unknown. Pair with breakdown_by=device_type to split by device.
     /// - Parameter countryCode: Filter traffic metrics to one visitor country (uppercase ISO 3166-1 alpha-2, for example US). Pair with breakdown_by=country_code to split by country.
-    /// - Parameter eventName: Filter the events metric to one tracked event name, for example pixel.page or pixel.custom. Pair with breakdown_by=event_name to split by event.
-    /// - Parameter eventType: Filter the events metric to a canonical group of events: page_view (pixel page views plus whop.com store views), checkout_start (hosted and embedded checkout views), or other. Pair with breakdown_by=event_type to split by group.
-    /// - Parameter customName: Filter the events metric to one merchant-defined custom event name. Only valid alongside event_name=pixel.custom. Pair with breakdown_by=custom_name to split custom events by name.
+    /// - Parameter eventName: Filter `traffic_events` by event name, such as `pixel.page` or `pixel.custom`. Use `breakdown_by=event_name` to split by event.
+    /// - Parameter eventType: Filter `traffic_events` by group. `page_view` counts pixel page views and whop.com store views. `checkout_start` counts hosted and embedded checkout views. `other` counts the remaining events. Use `breakdown_by=event_type` to split by group.
+    /// - Parameter customName: Filter `traffic_events` by custom event name. Requires `event_name=pixel.custom`. Use `breakdown_by=custom_name` to split by name.
     /// - Parameter segment: Filter to a single wallet-balance segment, for example available. Pair with breakdown_by=segment to split the balance. Available on metrics that list segment.
     /// - Parameter category: Filter to a single balance-activity category, for example payments. Pair with breakdown_by=category to split the activity. Available on metrics that list category.
     /// - Parameter merchant: Filter to a single cashback merchant bucket, for example whop-ads. Pair with breakdown_by=merchant to split cashback by merchant. Available on metrics that list merchant.
