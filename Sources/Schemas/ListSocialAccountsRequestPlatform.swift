@@ -16,5 +16,6 @@ public enum ListSocialAccountsRequestPlatform: String, Codable, Hashable, CaseIt
     case stripe
     case shopify
     case square
+    case paypal
     case slack
 }
