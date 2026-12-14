@@ -116,6 +116,7 @@ import WhopSDK
                       "split_pay_current_payments": 1,
                       "split_pay_required_payments": 1,
                       "status": "trialing",
+                      "top_up_eligible": false,
                       "updated_at": "2026-01-01T12:00:00.000Z",
                       "user_id": "user_xxxxxxxxxxxxxx",
                       "variant_id": "plan_xxxxxxxxxxxxxx"
@@ -246,6 +247,7 @@ import WhopSDK
                     splitPayCurrentPayments: Nullable<Int>.value(1),
                     splitPayRequiredPayments: Nullable<Int>.value(1),
                     status: MembershipStatus.trialing,
+                    topUpEligible: false,
                     updatedAt: "2026-01-01T12:00:00.000Z",
                     userId: Nullable<String>.value("user_xxxxxxxxxxxxxx"),
                     variantId: "plan_xxxxxxxxxxxxxx"
@@ -396,6 +398,7 @@ import WhopSDK
                       "split_pay_current_payments": 1,
                       "split_pay_required_payments": 1,
                       "status": "trialing",
+                      "top_up_eligible": true,
                       "updated_at": "updated_at",
                       "user_id": "user_id",
                       "variant_id": "variant_id"
@@ -513,6 +516,7 @@ import WhopSDK
                       "split_pay_current_payments": 1,
                       "split_pay_required_payments": 1,
                       "status": "trialing",
+                      "top_up_eligible": true,
                       "updated_at": "updated_at",
                       "user_id": "user_id",
                       "variant_id": "variant_id"
@@ -652,6 +656,7 @@ import WhopSDK
                     splitPayCurrentPayments: Nullable<Int>.value(1),
                     splitPayRequiredPayments: Nullable<Int>.value(1),
                     status: MembershipStatus.trialing,
+                    topUpEligible: true,
                     updatedAt: "updated_at",
                     userId: Nullable<String>.value("user_id"),
                     variantId: "variant_id"
@@ -771,6 +776,7 @@ import WhopSDK
                     splitPayCurrentPayments: Nullable<Int>.value(1),
                     splitPayRequiredPayments: Nullable<Int>.value(1),
                     status: MembershipStatus.trialing,
+                    topUpEligible: true,
                     updatedAt: "updated_at",
                     userId: Nullable<String>.value("user_id"),
                     variantId: "variant_id"
@@ -952,6 +958,7 @@ import WhopSDK
                   "split_pay_current_payments": 1,
                   "split_pay_required_payments": 1,
                   "status": "trialing",
+                  "top_up_eligible": false,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user_id": "user_xxxxxxxxxxxxxx",
                   "variant_id": "plan_xxxxxxxxxxxxxx"
@@ -1070,6 +1077,7 @@ import WhopSDK
             splitPayCurrentPayments: Nullable<Int>.value(1),
             splitPayRequiredPayments: Nullable<Int>.value(1),
             status: MembershipStatus.trialing,
+            topUpEligible: false,
             updatedAt: "2026-01-01T12:00:00.000Z",
             userId: Nullable<String>.value("user_xxxxxxxxxxxxxx"),
             variantId: "plan_xxxxxxxxxxxxxx"
@@ -1199,6 +1207,7 @@ import WhopSDK
                   "split_pay_current_payments": 1,
                   "split_pay_required_payments": 1,
                   "status": "trialing",
+                  "top_up_eligible": true,
                   "updated_at": "updated_at",
                   "user_id": "user_id",
                   "variant_id": "variant_id"
@@ -1326,6 +1335,7 @@ import WhopSDK
             splitPayCurrentPayments: Nullable<Int>.value(1),
             splitPayRequiredPayments: Nullable<Int>.value(1),
             status: MembershipStatus.trialing,
+            topUpEligible: true,
             updatedAt: "updated_at",
             userId: Nullable<String>.value("user_id"),
             variantId: "variant_id"
@@ -1448,6 +1458,7 @@ import WhopSDK
                   "split_pay_current_payments": 1,
                   "split_pay_required_payments": 1,
                   "status": "trialing",
+                  "top_up_eligible": false,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user_id": "user_xxxxxxxxxxxxxx",
                   "variant_id": "plan_xxxxxxxxxxxxxx"
@@ -1566,6 +1577,7 @@ import WhopSDK
             splitPayCurrentPayments: Nullable<Int>.value(1),
             splitPayRequiredPayments: Nullable<Int>.value(1),
             status: MembershipStatus.trialing,
+            topUpEligible: false,
             updatedAt: "2026-01-01T12:00:00.000Z",
             userId: Nullable<String>.value("user_xxxxxxxxxxxxxx"),
             variantId: "plan_xxxxxxxxxxxxxx"
@@ -1689,6 +1701,7 @@ import WhopSDK
                   "split_pay_current_payments": 1,
                   "split_pay_required_payments": 1,
                   "status": "trialing",
+                  "top_up_eligible": false,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user_id": "user_xxxxxxxxxxxxxx",
                   "variant_id": "plan_xxxxxxxxxxxxxx"
@@ -1807,6 +1820,7 @@ import WhopSDK
             splitPayCurrentPayments: Nullable<Int>.value(1),
             splitPayRequiredPayments: Nullable<Int>.value(1),
             status: MembershipStatus.trialing,
+            topUpEligible: false,
             updatedAt: "2026-01-01T12:00:00.000Z",
             userId: Nullable<String>.value("user_xxxxxxxxxxxxxx"),
             variantId: "plan_xxxxxxxxxxxxxx"
@@ -1930,6 +1944,7 @@ import WhopSDK
                   "split_pay_current_payments": 1,
                   "split_pay_required_payments": 1,
                   "status": "trialing",
+                  "top_up_eligible": false,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user_id": "user_xxxxxxxxxxxxxx",
                   "variant_id": "plan_xxxxxxxxxxxxxx"
@@ -2048,6 +2063,7 @@ import WhopSDK
             splitPayCurrentPayments: Nullable<Int>.value(1),
             splitPayRequiredPayments: Nullable<Int>.value(1),
             status: MembershipStatus.trialing,
+            topUpEligible: false,
             updatedAt: "2026-01-01T12:00:00.000Z",
             userId: Nullable<String>.value("user_xxxxxxxxxxxxxx"),
             variantId: "plan_xxxxxxxxxxxxxx"
@@ -2171,6 +2187,7 @@ import WhopSDK
                   "split_pay_current_payments": 1,
                   "split_pay_required_payments": 1,
                   "status": "trialing",
+                  "top_up_eligible": false,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user_id": "user_xxxxxxxxxxxxxx",
                   "variant_id": "plan_xxxxxxxxxxxxxx"
@@ -2289,6 +2306,7 @@ import WhopSDK
             splitPayCurrentPayments: Nullable<Int>.value(1),
             splitPayRequiredPayments: Nullable<Int>.value(1),
             status: MembershipStatus.trialing,
+            topUpEligible: false,
             updatedAt: "2026-01-01T12:00:00.000Z",
             userId: Nullable<String>.value("user_xxxxxxxxxxxxxx"),
             variantId: "plan_xxxxxxxxxxxxxx"
@@ -2412,6 +2430,7 @@ import WhopSDK
                   "split_pay_current_payments": 1,
                   "split_pay_required_payments": 1,
                   "status": "trialing",
+                  "top_up_eligible": false,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user_id": "user_xxxxxxxxxxxxxx",
                   "variant_id": "plan_xxxxxxxxxxxxxx"
@@ -2530,6 +2549,7 @@ import WhopSDK
             splitPayCurrentPayments: Nullable<Int>.value(1),
             splitPayRequiredPayments: Nullable<Int>.value(1),
             status: MembershipStatus.trialing,
+            topUpEligible: false,
             updatedAt: "2026-01-01T12:00:00.000Z",
             userId: Nullable<String>.value("user_xxxxxxxxxxxxxx"),
             variantId: "plan_xxxxxxxxxxxxxx"
@@ -2660,6 +2680,7 @@ import WhopSDK
                   "split_pay_current_payments": 1,
                   "split_pay_required_payments": 1,
                   "status": "trialing",
+                  "top_up_eligible": true,
                   "updated_at": "updated_at",
                   "user_id": "user_id",
                   "variant_id": "variant_id"
@@ -2787,6 +2808,7 @@ import WhopSDK
             splitPayCurrentPayments: Nullable<Int>.value(1),
             splitPayRequiredPayments: Nullable<Int>.value(1),
             status: MembershipStatus.trialing,
+            topUpEligible: true,
             updatedAt: "updated_at",
             userId: Nullable<String>.value("user_id"),
             variantId: "variant_id"
@@ -2910,6 +2932,7 @@ import WhopSDK
                   "split_pay_current_payments": 1,
                   "split_pay_required_payments": 1,
                   "status": "trialing",
+                  "top_up_eligible": false,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user_id": "user_xxxxxxxxxxxxxx",
                   "variant_id": "plan_xxxxxxxxxxxxxx"
@@ -3028,6 +3051,7 @@ import WhopSDK
             splitPayCurrentPayments: Nullable<Int>.value(1),
             splitPayRequiredPayments: Nullable<Int>.value(1),
             status: MembershipStatus.trialing,
+            topUpEligible: false,
             updatedAt: "2026-01-01T12:00:00.000Z",
             userId: Nullable<String>.value("user_xxxxxxxxxxxxxx"),
             variantId: "plan_xxxxxxxxxxxxxx"
@@ -3158,6 +3182,7 @@ import WhopSDK
                   "split_pay_current_payments": 1,
                   "split_pay_required_payments": 1,
                   "status": "trialing",
+                  "top_up_eligible": true,
                   "updated_at": "updated_at",
                   "user_id": "user_id",
                   "variant_id": "variant_id"
@@ -3285,6 +3310,7 @@ import WhopSDK
             splitPayCurrentPayments: Nullable<Int>.value(1),
             splitPayRequiredPayments: Nullable<Int>.value(1),
             status: MembershipStatus.trialing,
+            topUpEligible: true,
             updatedAt: "updated_at",
             userId: Nullable<String>.value("user_id"),
             variantId: "variant_id"
@@ -3408,6 +3434,7 @@ import WhopSDK
                   "split_pay_current_payments": 1,
                   "split_pay_required_payments": 1,
                   "status": "trialing",
+                  "top_up_eligible": false,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user_id": "user_xxxxxxxxxxxxxx",
                   "variant_id": "plan_xxxxxxxxxxxxxx"
@@ -3526,6 +3553,7 @@ import WhopSDK
             splitPayCurrentPayments: Nullable<Int>.value(1),
             splitPayRequiredPayments: Nullable<Int>.value(1),
             status: MembershipStatus.trialing,
+            topUpEligible: false,
             updatedAt: "2026-01-01T12:00:00.000Z",
             userId: Nullable<String>.value("user_xxxxxxxxxxxxxx"),
             variantId: "plan_xxxxxxxxxxxxxx"
@@ -3653,6 +3681,7 @@ import WhopSDK
                   "split_pay_current_payments": 1,
                   "split_pay_required_payments": 1,
                   "status": "trialing",
+                  "top_up_eligible": false,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user_id": "user_xxxxxxxxxxxxxx",
                   "variant_id": "plan_xxxxxxxxxxxxxx"
@@ -3771,6 +3800,7 @@ import WhopSDK
             splitPayCurrentPayments: Nullable<Int>.value(1),
             splitPayRequiredPayments: Nullable<Int>.value(1),
             status: MembershipStatus.trialing,
+            topUpEligible: false,
             updatedAt: "2026-01-01T12:00:00.000Z",
             userId: Nullable<String>.value("user_xxxxxxxxxxxxxx"),
             variantId: "plan_xxxxxxxxxxxxxx"
@@ -3905,6 +3935,7 @@ import WhopSDK
                   "split_pay_current_payments": 1,
                   "split_pay_required_payments": 1,
                   "status": "trialing",
+                  "top_up_eligible": true,
                   "updated_at": "updated_at",
                   "user_id": "user_id",
                   "variant_id": "variant_id"
@@ -4032,6 +4063,7 @@ import WhopSDK
             splitPayCurrentPayments: Nullable<Int>.value(1),
             splitPayRequiredPayments: Nullable<Int>.value(1),
             status: MembershipStatus.trialing,
+            topUpEligible: true,
             updatedAt: "updated_at",
             userId: Nullable<String>.value("user_id"),
             variantId: "variant_id"
@@ -4158,6 +4190,7 @@ import WhopSDK
                   "split_pay_current_payments": 1,
                   "split_pay_required_payments": 1,
                   "status": "trialing",
+                  "top_up_eligible": false,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user_id": "user_xxxxxxxxxxxxxx",
                   "variant_id": "plan_xxxxxxxxxxxxxx"
@@ -4276,6 +4309,7 @@ import WhopSDK
             splitPayCurrentPayments: Nullable<Int>.value(1),
             splitPayRequiredPayments: Nullable<Int>.value(1),
             status: MembershipStatus.trialing,
+            topUpEligible: false,
             updatedAt: "2026-01-01T12:00:00.000Z",
             userId: Nullable<String>.value("user_xxxxxxxxxxxxxx"),
             variantId: "plan_xxxxxxxxxxxxxx"
@@ -4406,6 +4440,7 @@ import WhopSDK
                   "split_pay_current_payments": 1,
                   "split_pay_required_payments": 1,
                   "status": "trialing",
+                  "top_up_eligible": true,
                   "updated_at": "updated_at",
                   "user_id": "user_id",
                   "variant_id": "variant_id"
@@ -4533,6 +4568,7 @@ import WhopSDK
             splitPayCurrentPayments: Nullable<Int>.value(1),
             splitPayRequiredPayments: Nullable<Int>.value(1),
             status: MembershipStatus.trialing,
+            topUpEligible: true,
             updatedAt: "updated_at",
             userId: Nullable<String>.value("user_id"),
             variantId: "variant_id"
@@ -4608,6 +4644,7 @@ import WhopSDK
                   "split_pay_current_payments": null,
                   "split_pay_required_payments": null,
                   "status": "active",
+                  "top_up_eligible": false,
                   "updated_at": "2026-01-11T12:00:00.000Z",
                   "user_id": "user_xxxxxxxxxxxxxx",
                   "variant_id": "plan_proxxxxxxxxxxx"
@@ -4678,6 +4715,7 @@ import WhopSDK
             splitPayCurrentPayments: .null,
             splitPayRequiredPayments: .null,
             status: MembershipStatus.active,
+            topUpEligible: false,
             updatedAt: "2026-01-11T12:00:00.000Z",
             userId: Nullable<String>.value("user_xxxxxxxxxxxxxx"),
             variantId: "plan_proxxxxxxxxxxx"
@@ -4753,6 +4791,7 @@ import WhopSDK
                   "split_pay_current_payments": null,
                   "split_pay_required_payments": null,
                   "status": "active",
+                  "top_up_eligible": false,
                   "updated_at": "2026-01-11T12:00:00.000Z",
                   "user_id": "user_xxxxxxxxxxxxxx",
                   "variant_id": "plan_proxxxxxxxxxxx"
@@ -4823,6 +4862,7 @@ import WhopSDK
             splitPayCurrentPayments: .null,
             splitPayRequiredPayments: .null,
             status: MembershipStatus.active,
+            topUpEligible: false,
             updatedAt: "2026-01-11T12:00:00.000Z",
             userId: Nullable<String>.value("user_xxxxxxxxxxxxxx"),
             variantId: "plan_proxxxxxxxxxxx"
@@ -4956,6 +4996,7 @@ import WhopSDK
                   "split_pay_current_payments": 1,
                   "split_pay_required_payments": 1,
                   "status": "trialing",
+                  "top_up_eligible": true,
                   "updated_at": "updated_at",
                   "user_id": "user_id",
                   "variant_id": "variant_id"
@@ -5083,6 +5124,7 @@ import WhopSDK
             splitPayCurrentPayments: Nullable<Int>.value(1),
             splitPayRequiredPayments: Nullable<Int>.value(1),
             status: MembershipStatus.trialing,
+            topUpEligible: true,
             updatedAt: "updated_at",
             userId: Nullable<String>.value("user_id"),
             variantId: "variant_id"
@@ -5206,6 +5248,7 @@ import WhopSDK
                   "split_pay_current_payments": 1,
                   "split_pay_required_payments": 1,
                   "status": "trialing",
+                  "top_up_eligible": false,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user_id": "user_xxxxxxxxxxxxxx",
                   "variant_id": "plan_xxxxxxxxxxxxxx"
@@ -5324,6 +5367,7 @@ import WhopSDK
             splitPayCurrentPayments: Nullable<Int>.value(1),
             splitPayRequiredPayments: Nullable<Int>.value(1),
             status: MembershipStatus.trialing,
+            topUpEligible: false,
             updatedAt: "2026-01-01T12:00:00.000Z",
             userId: Nullable<String>.value("user_xxxxxxxxxxxxxx"),
             variantId: "plan_xxxxxxxxxxxxxx"
@@ -5454,6 +5498,7 @@ import WhopSDK
                   "split_pay_current_payments": 1,
                   "split_pay_required_payments": 1,
                   "status": "trialing",
+                  "top_up_eligible": true,
                   "updated_at": "updated_at",
                   "user_id": "user_id",
                   "variant_id": "variant_id"
@@ -5581,6 +5626,7 @@ import WhopSDK
             splitPayCurrentPayments: Nullable<Int>.value(1),
             splitPayRequiredPayments: Nullable<Int>.value(1),
             status: MembershipStatus.trialing,
+            topUpEligible: true,
             updatedAt: "updated_at",
             userId: Nullable<String>.value("user_id"),
             variantId: "variant_id"
@@ -5704,6 +5750,7 @@ import WhopSDK
                   "split_pay_current_payments": 1,
                   "split_pay_required_payments": 1,
                   "status": "trialing",
+                  "top_up_eligible": false,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user_id": "user_xxxxxxxxxxxxxx",
                   "variant_id": "plan_xxxxxxxxxxxxxx"
@@ -5822,6 +5869,7 @@ import WhopSDK
             splitPayCurrentPayments: Nullable<Int>.value(1),
             splitPayRequiredPayments: Nullable<Int>.value(1),
             status: MembershipStatus.trialing,
+            topUpEligible: false,
             updatedAt: "2026-01-01T12:00:00.000Z",
             userId: Nullable<String>.value("user_xxxxxxxxxxxxxx"),
             variantId: "plan_xxxxxxxxxxxxxx"
@@ -5952,6 +6000,7 @@ import WhopSDK
                   "split_pay_current_payments": 1,
                   "split_pay_required_payments": 1,
                   "status": "trialing",
+                  "top_up_eligible": true,
                   "updated_at": "updated_at",
                   "user_id": "user_id",
                   "variant_id": "variant_id"
@@ -6079,6 +6128,7 @@ import WhopSDK
             splitPayCurrentPayments: Nullable<Int>.value(1),
             splitPayRequiredPayments: Nullable<Int>.value(1),
             status: MembershipStatus.trialing,
+            topUpEligible: true,
             updatedAt: "updated_at",
             userId: Nullable<String>.value("user_id"),
             variantId: "variant_id"
@@ -6202,6 +6252,7 @@ import WhopSDK
                   "split_pay_current_payments": 1,
                   "split_pay_required_payments": 1,
                   "status": "trialing",
+                  "top_up_eligible": false,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user_id": "user_xxxxxxxxxxxxxx",
                   "variant_id": "plan_xxxxxxxxxxxxxx"
@@ -6320,6 +6371,7 @@ import WhopSDK
             splitPayCurrentPayments: Nullable<Int>.value(1),
             splitPayRequiredPayments: Nullable<Int>.value(1),
             status: MembershipStatus.trialing,
+            topUpEligible: false,
             updatedAt: "2026-01-01T12:00:00.000Z",
             userId: Nullable<String>.value("user_xxxxxxxxxxxxxx"),
             variantId: "plan_xxxxxxxxxxxxxx"
@@ -6450,6 +6502,7 @@ import WhopSDK
                   "split_pay_current_payments": 1,
                   "split_pay_required_payments": 1,
                   "status": "trialing",
+                  "top_up_eligible": true,
                   "updated_at": "updated_at",
                   "user_id": "user_id",
                   "variant_id": "variant_id"
@@ -6577,6 +6630,7 @@ import WhopSDK
             splitPayCurrentPayments: Nullable<Int>.value(1),
             splitPayRequiredPayments: Nullable<Int>.value(1),
             status: MembershipStatus.trialing,
+            topUpEligible: true,
             updatedAt: "updated_at",
             userId: Nullable<String>.value("user_id"),
             variantId: "variant_id"
@@ -6700,6 +6754,7 @@ import WhopSDK
                   "split_pay_current_payments": 1,
                   "split_pay_required_payments": 1,
                   "status": "trialing",
+                  "top_up_eligible": false,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user_id": "user_xxxxxxxxxxxxxx",
                   "variant_id": "plan_xxxxxxxxxxxxxx"
@@ -6818,6 +6873,7 @@ import WhopSDK
             splitPayCurrentPayments: Nullable<Int>.value(1),
             splitPayRequiredPayments: Nullable<Int>.value(1),
             status: MembershipStatus.trialing,
+            topUpEligible: false,
             updatedAt: "2026-01-01T12:00:00.000Z",
             userId: Nullable<String>.value("user_xxxxxxxxxxxxxx"),
             variantId: "plan_xxxxxxxxxxxxxx"
@@ -6947,6 +7003,7 @@ import WhopSDK
                   "split_pay_current_payments": 1,
                   "split_pay_required_payments": 1,
                   "status": "trialing",
+                  "top_up_eligible": true,
                   "updated_at": "updated_at",
                   "user_id": "user_id",
                   "variant_id": "variant_id"
@@ -7074,6 +7131,7 @@ import WhopSDK
             splitPayCurrentPayments: Nullable<Int>.value(1),
             splitPayRequiredPayments: Nullable<Int>.value(1),
             status: MembershipStatus.trialing,
+            topUpEligible: true,
             updatedAt: "updated_at",
             userId: Nullable<String>.value("user_id"),
             variantId: "variant_id"
@@ -7196,6 +7254,7 @@ import WhopSDK
                   "split_pay_current_payments": 1,
                   "split_pay_required_payments": 1,
                   "status": "trialing",
+                  "top_up_eligible": false,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user_id": "user_xxxxxxxxxxxxxx",
                   "variant_id": "plan_xxxxxxxxxxxxxx"
@@ -7314,6 +7373,7 @@ import WhopSDK
             splitPayCurrentPayments: Nullable<Int>.value(1),
             splitPayRequiredPayments: Nullable<Int>.value(1),
             status: MembershipStatus.trialing,
+            topUpEligible: false,
             updatedAt: "2026-01-01T12:00:00.000Z",
             userId: Nullable<String>.value("user_xxxxxxxxxxxxxx"),
             variantId: "plan_xxxxxxxxxxxxxx"
@@ -7443,6 +7503,7 @@ import WhopSDK
                   "split_pay_current_payments": 1,
                   "split_pay_required_payments": 1,
                   "status": "trialing",
+                  "top_up_eligible": true,
                   "updated_at": "updated_at",
                   "user_id": "user_id",
                   "variant_id": "variant_id"
@@ -7570,6 +7631,7 @@ import WhopSDK
             splitPayCurrentPayments: Nullable<Int>.value(1),
             splitPayRequiredPayments: Nullable<Int>.value(1),
             status: MembershipStatus.trialing,
+            topUpEligible: true,
             updatedAt: "updated_at",
             userId: Nullable<String>.value("user_id"),
             variantId: "variant_id"

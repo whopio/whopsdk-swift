@@ -70,6 +70,8 @@ public struct Membership: Codable, Hashable, Sendable {
     public let splitPayRequiredPayments: Nullable<Int>
     /// Billing state of the membership. `active` and `trialing` memberships grant access. `past_due` is the grace period after a failed payment. `completed` one-time purchases keep access. `scheduled` memberships wait for their variant's start date, when the first charge runs and access starts. `canceled` and `expired` memberships do not grant access.
     public let status: MembershipStatus
+    /// Whether the buyer can pay now to add another term to this membership. To do this, create a checkout session for its variant and set `top_up_membership` to this membership. Only memberships on an expiring one-time variant are eligible.
+    public let topUpEligible: Bool
     /// When the membership was last changed, as an ISO 8601 timestamp. Reflects the most recent change to the membership itself, so you can reconcile against webhook retries, replays, and backfills.
     public let updatedAt: String
     /// The buyer, prefixed `user_`. `null` when the buyer is another business or the membership is unclaimed.
@@ -115,6 +117,7 @@ public struct Membership: Codable, Hashable, Sendable {
         splitPayCurrentPayments: Nullable<Int>,
         splitPayRequiredPayments: Nullable<Int>,
         status: MembershipStatus,
+        topUpEligible: Bool,
         updatedAt: String,
         userId: Nullable<String>,
         variantId: String,
@@ -155,6 +158,7 @@ public struct Membership: Codable, Hashable, Sendable {
         self.splitPayCurrentPayments = splitPayCurrentPayments
         self.splitPayRequiredPayments = splitPayRequiredPayments
         self.status = status
+        self.topUpEligible = topUpEligible
         self.updatedAt = updatedAt
         self.userId = userId
         self.variantId = variantId
@@ -198,6 +202,7 @@ public struct Membership: Codable, Hashable, Sendable {
         self.splitPayCurrentPayments = try container.decode(Nullable<Int>.self, forKey: .splitPayCurrentPayments)
         self.splitPayRequiredPayments = try container.decode(Nullable<Int>.self, forKey: .splitPayRequiredPayments)
         self.status = try container.decode(MembershipStatus.self, forKey: .status)
+        self.topUpEligible = try container.decode(Bool.self, forKey: .topUpEligible)
         self.updatedAt = try container.decode(String.self, forKey: .updatedAt)
         self.userId = try container.decode(Nullable<String>.self, forKey: .userId)
         self.variantId = try container.decode(String.self, forKey: .variantId)
@@ -242,6 +247,7 @@ public struct Membership: Codable, Hashable, Sendable {
         try container.encode(self.splitPayCurrentPayments, forKey: .splitPayCurrentPayments)
         try container.encode(self.splitPayRequiredPayments, forKey: .splitPayRequiredPayments)
         try container.encode(self.status, forKey: .status)
+        try container.encode(self.topUpEligible, forKey: .topUpEligible)
         try container.encode(self.updatedAt, forKey: .updatedAt)
         try container.encode(self.userId, forKey: .userId)
         try container.encode(self.variantId, forKey: .variantId)
@@ -284,6 +290,7 @@ public struct Membership: Codable, Hashable, Sendable {
         case splitPayCurrentPayments = "split_pay_current_payments"
         case splitPayRequiredPayments = "split_pay_required_payments"
         case status
+        case topUpEligible = "top_up_eligible"
         case updatedAt = "updated_at"
         case userId = "user_id"
         case variantId = "variant_id"
