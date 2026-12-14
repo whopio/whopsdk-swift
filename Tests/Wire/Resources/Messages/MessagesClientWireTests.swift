@@ -120,9 +120,11 @@ import WhopSDK
                         }
                       ],
                       "external_message": {
+                        "clicked_at": null,
                         "from_address": null,
                         "id": "id",
                         "object": "email_message",
+                        "opened_at": null,
                         "status": "received",
                         "subject": null,
                         "to_address": null
@@ -309,9 +311,11 @@ import WhopSDK
                         )
                     ],
                     externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                        clickedAt: .null,
                         fromAddress: .null,
                         id: "id",
                         object: ExternalMessageEmailObject.emailMessage,
+                        openedAt: .null,
                         status: ExternalMessageEmailStatus.received,
                         subject: .null,
                         toAddress: .null
@@ -607,9 +611,11 @@ import WhopSDK
                         }
                       ],
                       "external_message": {
+                        "clicked_at": "clicked_at",
                         "from_address": "from_address",
                         "id": "id",
                         "object": "email_message",
+                        "opened_at": "opened_at",
                         "status": "received",
                         "subject": "subject",
                         "to_address": "to_address"
@@ -881,9 +887,11 @@ import WhopSDK
                           }
                         ],
                         "external_message": {
+                          "clicked_at": "clicked_at",
                           "from_address": "from_address",
                           "id": "id",
                           "object": "email_message",
+                          "opened_at": "opened_at",
                           "status": "received",
                           "subject": "subject",
                           "to_address": "to_address"
@@ -1231,9 +1239,11 @@ import WhopSDK
                         }
                       ],
                       "external_message": {
+                        "clicked_at": "clicked_at",
                         "from_address": "from_address",
                         "id": "id",
                         "object": "email_message",
+                        "opened_at": "opened_at",
                         "status": "received",
                         "subject": "subject",
                         "to_address": "to_address"
@@ -1505,9 +1515,11 @@ import WhopSDK
                           }
                         ],
                         "external_message": {
+                          "clicked_at": "clicked_at",
                           "from_address": "from_address",
                           "id": "id",
                           "object": "email_message",
+                          "opened_at": "opened_at",
                           "status": "received",
                           "subject": "subject",
                           "to_address": "to_address"
@@ -1879,9 +1891,11 @@ import WhopSDK
                         )
                     ],
                     externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                        clickedAt: Nullable<String>.value("clicked_at"),
                         fromAddress: Nullable<String>.value("from_address"),
                         id: "id",
                         object: ExternalMessageEmailObject.emailMessage,
+                        openedAt: Nullable<String>.value("opened_at"),
                         status: ExternalMessageEmailStatus.received,
                         subject: Nullable<String>.value("subject"),
                         toAddress: Nullable<String>.value("to_address")
@@ -2157,9 +2171,11 @@ import WhopSDK
                             )
                         ],
                         externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                            clickedAt: Nullable<String>.value("clicked_at"),
                             fromAddress: Nullable<String>.value("from_address"),
                             id: "id",
                             object: ExternalMessageEmailObject.emailMessage,
+                            openedAt: Nullable<String>.value("opened_at"),
                             status: ExternalMessageEmailStatus.received,
                             subject: Nullable<String>.value("subject"),
                             toAddress: Nullable<String>.value("to_address")
@@ -2513,9 +2529,11 @@ import WhopSDK
                         )
                     ],
                     externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                        clickedAt: Nullable<String>.value("clicked_at"),
                         fromAddress: Nullable<String>.value("from_address"),
                         id: "id",
                         object: ExternalMessageEmailObject.emailMessage,
+                        openedAt: Nullable<String>.value("opened_at"),
                         status: ExternalMessageEmailStatus.received,
                         subject: Nullable<String>.value("subject"),
                         toAddress: Nullable<String>.value("to_address")
@@ -2791,9 +2809,11 @@ import WhopSDK
                             )
                         ],
                         externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                            clickedAt: Nullable<String>.value("clicked_at"),
                             fromAddress: Nullable<String>.value("from_address"),
                             id: "id",
                             object: ExternalMessageEmailObject.emailMessage,
+                            openedAt: Nullable<String>.value("opened_at"),
                             status: ExternalMessageEmailStatus.received,
                             subject: Nullable<String>.value("subject"),
                             toAddress: Nullable<String>.value("to_address")
@@ -3069,9 +3089,11 @@ import WhopSDK
                     }
                   ],
                   "external_message": {
+                    "clicked_at": "clicked_at",
                     "from_address": "from_address",
                     "id": "id",
                     "object": "email_message",
+                    "opened_at": "opened_at",
                     "status": "received",
                     "subject": "subject",
                     "to_address": "to_address"
@@ -3265,9 +3287,11 @@ import WhopSDK
                 )
             ],
             externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                clickedAt: Nullable<String>.value("clicked_at"),
                 fromAddress: Nullable<String>.value("from_address"),
                 id: "id",
                 object: ExternalMessageEmailObject.emailMessage,
+                openedAt: Nullable<String>.value("opened_at"),
                 status: ExternalMessageEmailStatus.received,
                 subject: Nullable<String>.value("subject"),
                 toAddress: Nullable<String>.value("to_address")
@@ -3569,9 +3593,11 @@ import WhopSDK
                     }
                   ],
                   "external_message": {
+                    "clicked_at": "clicked_at",
                     "from_address": "from_address",
                     "id": "id",
                     "object": "email_message",
+                    "opened_at": "opened_at",
                     "status": "received",
                     "subject": "subject",
                     "to_address": "to_address"
@@ -3880,9 +3906,11 @@ import WhopSDK
                       }
                     ],
                     "external_message": {
+                      "clicked_at": "clicked_at",
                       "from_address": "from_address",
                       "id": "id",
                       "object": "email_message",
+                      "opened_at": "opened_at",
                       "status": "received",
                       "subject": "subject",
                       "to_address": "to_address"
@@ -4253,9 +4281,11 @@ import WhopSDK
                 )
             ],
             externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                clickedAt: Nullable<String>.value("clicked_at"),
                 fromAddress: Nullable<String>.value("from_address"),
                 id: "id",
                 object: ExternalMessageEmailObject.emailMessage,
+                openedAt: Nullable<String>.value("opened_at"),
                 status: ExternalMessageEmailStatus.received,
                 subject: Nullable<String>.value("subject"),
                 toAddress: Nullable<String>.value("to_address")
@@ -4570,9 +4600,11 @@ import WhopSDK
                     )
                 ],
                 externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                    clickedAt: Nullable<String>.value("clicked_at"),
                     fromAddress: Nullable<String>.value("from_address"),
                     id: "id",
                     object: ExternalMessageEmailObject.emailMessage,
+                    openedAt: Nullable<String>.value("opened_at"),
                     status: ExternalMessageEmailStatus.received,
                     subject: Nullable<String>.value("subject"),
                     toAddress: Nullable<String>.value("to_address")
@@ -4832,9 +4864,11 @@ import WhopSDK
                         }
                       ],
                       "external_message": {
+                        "clicked_at": null,
                         "from_address": null,
                         "id": "id",
                         "object": "email_message",
+                        "opened_at": null,
                         "status": "received",
                         "subject": null,
                         "to_address": null
@@ -5021,9 +5055,11 @@ import WhopSDK
                         )
                     ],
                     externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                        clickedAt: .null,
                         fromAddress: .null,
                         id: "id",
                         object: ExternalMessageEmailObject.emailMessage,
+                        openedAt: .null,
                         status: ExternalMessageEmailStatus.received,
                         subject: .null,
                         toAddress: .null
@@ -5316,9 +5352,11 @@ import WhopSDK
                         }
                       ],
                       "external_message": {
+                        "clicked_at": "clicked_at",
                         "from_address": "from_address",
                         "id": "id",
                         "object": "email_message",
+                        "opened_at": "opened_at",
                         "status": "received",
                         "subject": "subject",
                         "to_address": "to_address"
@@ -5590,9 +5628,11 @@ import WhopSDK
                           }
                         ],
                         "external_message": {
+                          "clicked_at": "clicked_at",
                           "from_address": "from_address",
                           "id": "id",
                           "object": "email_message",
+                          "opened_at": "opened_at",
                           "status": "received",
                           "subject": "subject",
                           "to_address": "to_address"
@@ -5940,9 +5980,11 @@ import WhopSDK
                         }
                       ],
                       "external_message": {
+                        "clicked_at": "clicked_at",
                         "from_address": "from_address",
                         "id": "id",
                         "object": "email_message",
+                        "opened_at": "opened_at",
                         "status": "received",
                         "subject": "subject",
                         "to_address": "to_address"
@@ -6214,9 +6256,11 @@ import WhopSDK
                           }
                         ],
                         "external_message": {
+                          "clicked_at": "clicked_at",
                           "from_address": "from_address",
                           "id": "id",
                           "object": "email_message",
+                          "opened_at": "opened_at",
                           "status": "received",
                           "subject": "subject",
                           "to_address": "to_address"
@@ -6588,9 +6632,11 @@ import WhopSDK
                         )
                     ],
                     externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                        clickedAt: Nullable<String>.value("clicked_at"),
                         fromAddress: Nullable<String>.value("from_address"),
                         id: "id",
                         object: ExternalMessageEmailObject.emailMessage,
+                        openedAt: Nullable<String>.value("opened_at"),
                         status: ExternalMessageEmailStatus.received,
                         subject: Nullable<String>.value("subject"),
                         toAddress: Nullable<String>.value("to_address")
@@ -6866,9 +6912,11 @@ import WhopSDK
                             )
                         ],
                         externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                            clickedAt: Nullable<String>.value("clicked_at"),
                             fromAddress: Nullable<String>.value("from_address"),
                             id: "id",
                             object: ExternalMessageEmailObject.emailMessage,
+                            openedAt: Nullable<String>.value("opened_at"),
                             status: ExternalMessageEmailStatus.received,
                             subject: Nullable<String>.value("subject"),
                             toAddress: Nullable<String>.value("to_address")
@@ -7222,9 +7270,11 @@ import WhopSDK
                         )
                     ],
                     externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                        clickedAt: Nullable<String>.value("clicked_at"),
                         fromAddress: Nullable<String>.value("from_address"),
                         id: "id",
                         object: ExternalMessageEmailObject.emailMessage,
+                        openedAt: Nullable<String>.value("opened_at"),
                         status: ExternalMessageEmailStatus.received,
                         subject: Nullable<String>.value("subject"),
                         toAddress: Nullable<String>.value("to_address")
@@ -7500,9 +7550,11 @@ import WhopSDK
                             )
                         ],
                         externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                            clickedAt: Nullable<String>.value("clicked_at"),
                             fromAddress: Nullable<String>.value("from_address"),
                             id: "id",
                             object: ExternalMessageEmailObject.emailMessage,
+                            openedAt: Nullable<String>.value("opened_at"),
                             status: ExternalMessageEmailStatus.received,
                             subject: Nullable<String>.value("subject"),
                             toAddress: Nullable<String>.value("to_address")
@@ -7775,9 +7827,11 @@ import WhopSDK
                     }
                   ],
                   "external_message": {
+                    "clicked_at": "clicked_at",
                     "from_address": "from_address",
                     "id": "id",
                     "object": "email_message",
+                    "opened_at": "opened_at",
                     "status": "received",
                     "subject": "subject",
                     "to_address": "to_address"
@@ -7971,9 +8025,11 @@ import WhopSDK
                 )
             ],
             externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                clickedAt: Nullable<String>.value("clicked_at"),
                 fromAddress: Nullable<String>.value("from_address"),
                 id: "id",
                 object: ExternalMessageEmailObject.emailMessage,
+                openedAt: Nullable<String>.value("opened_at"),
                 status: ExternalMessageEmailStatus.received,
                 subject: Nullable<String>.value("subject"),
                 toAddress: Nullable<String>.value("to_address")
@@ -8272,9 +8328,11 @@ import WhopSDK
                     }
                   ],
                   "external_message": {
+                    "clicked_at": "clicked_at",
                     "from_address": "from_address",
                     "id": "id",
                     "object": "email_message",
+                    "opened_at": "opened_at",
                     "status": "received",
                     "subject": "subject",
                     "to_address": "to_address"
@@ -8583,9 +8641,11 @@ import WhopSDK
                       }
                     ],
                     "external_message": {
+                      "clicked_at": "clicked_at",
                       "from_address": "from_address",
                       "id": "id",
                       "object": "email_message",
+                      "opened_at": "opened_at",
                       "status": "received",
                       "subject": "subject",
                       "to_address": "to_address"
@@ -8956,9 +9016,11 @@ import WhopSDK
                 )
             ],
             externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                clickedAt: Nullable<String>.value("clicked_at"),
                 fromAddress: Nullable<String>.value("from_address"),
                 id: "id",
                 object: ExternalMessageEmailObject.emailMessage,
+                openedAt: Nullable<String>.value("opened_at"),
                 status: ExternalMessageEmailStatus.received,
                 subject: Nullable<String>.value("subject"),
                 toAddress: Nullable<String>.value("to_address")
@@ -9273,9 +9335,11 @@ import WhopSDK
                     )
                 ],
                 externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                    clickedAt: Nullable<String>.value("clicked_at"),
                     fromAddress: Nullable<String>.value("from_address"),
                     id: "id",
                     object: ExternalMessageEmailObject.emailMessage,
+                    openedAt: Nullable<String>.value("opened_at"),
                     status: ExternalMessageEmailStatus.received,
                     subject: Nullable<String>.value("subject"),
                     toAddress: Nullable<String>.value("to_address")
@@ -9543,9 +9607,11 @@ import WhopSDK
                     }
                   ],
                   "external_message": {
+                    "clicked_at": "clicked_at",
                     "from_address": "from_address",
                     "id": "id",
                     "object": "email_message",
+                    "opened_at": "opened_at",
                     "status": "received",
                     "subject": "subject",
                     "to_address": "to_address"
@@ -9739,9 +9805,11 @@ import WhopSDK
                 )
             ],
             externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                clickedAt: Nullable<String>.value("clicked_at"),
                 fromAddress: Nullable<String>.value("from_address"),
                 id: "id",
                 object: ExternalMessageEmailObject.emailMessage,
+                openedAt: Nullable<String>.value("opened_at"),
                 status: ExternalMessageEmailStatus.received,
                 subject: Nullable<String>.value("subject"),
                 toAddress: Nullable<String>.value("to_address")
@@ -10041,9 +10109,11 @@ import WhopSDK
                     }
                   ],
                   "external_message": {
+                    "clicked_at": "clicked_at",
                     "from_address": "from_address",
                     "id": "id",
                     "object": "email_message",
+                    "opened_at": "opened_at",
                     "status": "received",
                     "subject": "subject",
                     "to_address": "to_address"
@@ -10352,9 +10422,11 @@ import WhopSDK
                       }
                     ],
                     "external_message": {
+                      "clicked_at": "clicked_at",
                       "from_address": "from_address",
                       "id": "id",
                       "object": "email_message",
+                      "opened_at": "opened_at",
                       "status": "received",
                       "subject": "subject",
                       "to_address": "to_address"
@@ -10725,9 +10797,11 @@ import WhopSDK
                 )
             ],
             externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                clickedAt: Nullable<String>.value("clicked_at"),
                 fromAddress: Nullable<String>.value("from_address"),
                 id: "id",
                 object: ExternalMessageEmailObject.emailMessage,
+                openedAt: Nullable<String>.value("opened_at"),
                 status: ExternalMessageEmailStatus.received,
                 subject: Nullable<String>.value("subject"),
                 toAddress: Nullable<String>.value("to_address")
@@ -11042,9 +11116,11 @@ import WhopSDK
                     )
                 ],
                 externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                    clickedAt: Nullable<String>.value("clicked_at"),
                     fromAddress: Nullable<String>.value("from_address"),
                     id: "id",
                     object: ExternalMessageEmailObject.emailMessage,
+                    openedAt: Nullable<String>.value("opened_at"),
                     status: ExternalMessageEmailStatus.received,
                     subject: Nullable<String>.value("subject"),
                     toAddress: Nullable<String>.value("to_address")
@@ -11313,9 +11389,11 @@ import WhopSDK
                     }
                   ],
                   "external_message": {
+                    "clicked_at": "clicked_at",
                     "from_address": "from_address",
                     "id": "id",
                     "object": "email_message",
+                    "opened_at": "opened_at",
                     "status": "received",
                     "subject": "subject",
                     "to_address": "to_address"
@@ -11509,9 +11587,11 @@ import WhopSDK
                 )
             ],
             externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                clickedAt: Nullable<String>.value("clicked_at"),
                 fromAddress: Nullable<String>.value("from_address"),
                 id: "id",
                 object: ExternalMessageEmailObject.emailMessage,
+                openedAt: Nullable<String>.value("opened_at"),
                 status: ExternalMessageEmailStatus.received,
                 subject: Nullable<String>.value("subject"),
                 toAddress: Nullable<String>.value("to_address")
@@ -11810,9 +11890,11 @@ import WhopSDK
                     }
                   ],
                   "external_message": {
+                    "clicked_at": "clicked_at",
                     "from_address": "from_address",
                     "id": "id",
                     "object": "email_message",
+                    "opened_at": "opened_at",
                     "status": "received",
                     "subject": "subject",
                     "to_address": "to_address"
@@ -12121,9 +12203,11 @@ import WhopSDK
                       }
                     ],
                     "external_message": {
+                      "clicked_at": "clicked_at",
                       "from_address": "from_address",
                       "id": "id",
                       "object": "email_message",
+                      "opened_at": "opened_at",
                       "status": "received",
                       "subject": "subject",
                       "to_address": "to_address"
@@ -12494,9 +12578,11 @@ import WhopSDK
                 )
             ],
             externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                clickedAt: Nullable<String>.value("clicked_at"),
                 fromAddress: Nullable<String>.value("from_address"),
                 id: "id",
                 object: ExternalMessageEmailObject.emailMessage,
+                openedAt: Nullable<String>.value("opened_at"),
                 status: ExternalMessageEmailStatus.received,
                 subject: Nullable<String>.value("subject"),
                 toAddress: Nullable<String>.value("to_address")
@@ -12811,9 +12897,11 @@ import WhopSDK
                     )
                 ],
                 externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                    clickedAt: Nullable<String>.value("clicked_at"),
                     fromAddress: Nullable<String>.value("from_address"),
                     id: "id",
                     object: ExternalMessageEmailObject.emailMessage,
+                    openedAt: Nullable<String>.value("opened_at"),
                     status: ExternalMessageEmailStatus.received,
                     subject: Nullable<String>.value("subject"),
                     toAddress: Nullable<String>.value("to_address")
@@ -13081,9 +13169,11 @@ import WhopSDK
                     }
                   ],
                   "external_message": {
+                    "clicked_at": "clicked_at",
                     "from_address": "from_address",
                     "id": "id",
                     "object": "email_message",
+                    "opened_at": "opened_at",
                     "status": "received",
                     "subject": "subject",
                     "to_address": "to_address"
@@ -13277,9 +13367,11 @@ import WhopSDK
                 )
             ],
             externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                clickedAt: Nullable<String>.value("clicked_at"),
                 fromAddress: Nullable<String>.value("from_address"),
                 id: "id",
                 object: ExternalMessageEmailObject.emailMessage,
+                openedAt: Nullable<String>.value("opened_at"),
                 status: ExternalMessageEmailStatus.received,
                 subject: Nullable<String>.value("subject"),
                 toAddress: Nullable<String>.value("to_address")
@@ -13579,9 +13671,11 @@ import WhopSDK
                     }
                   ],
                   "external_message": {
+                    "clicked_at": "clicked_at",
                     "from_address": "from_address",
                     "id": "id",
                     "object": "email_message",
+                    "opened_at": "opened_at",
                     "status": "received",
                     "subject": "subject",
                     "to_address": "to_address"
@@ -13890,9 +13984,11 @@ import WhopSDK
                       }
                     ],
                     "external_message": {
+                      "clicked_at": "clicked_at",
                       "from_address": "from_address",
                       "id": "id",
                       "object": "email_message",
+                      "opened_at": "opened_at",
                       "status": "received",
                       "subject": "subject",
                       "to_address": "to_address"
@@ -14263,9 +14359,11 @@ import WhopSDK
                 )
             ],
             externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                clickedAt: Nullable<String>.value("clicked_at"),
                 fromAddress: Nullable<String>.value("from_address"),
                 id: "id",
                 object: ExternalMessageEmailObject.emailMessage,
+                openedAt: Nullable<String>.value("opened_at"),
                 status: ExternalMessageEmailStatus.received,
                 subject: Nullable<String>.value("subject"),
                 toAddress: Nullable<String>.value("to_address")
@@ -14580,9 +14678,11 @@ import WhopSDK
                     )
                 ],
                 externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                    clickedAt: Nullable<String>.value("clicked_at"),
                     fromAddress: Nullable<String>.value("from_address"),
                     id: "id",
                     object: ExternalMessageEmailObject.emailMessage,
+                    openedAt: Nullable<String>.value("opened_at"),
                     status: ExternalMessageEmailStatus.received,
                     subject: Nullable<String>.value("subject"),
                     toAddress: Nullable<String>.value("to_address")
@@ -15051,9 +15151,11 @@ import WhopSDK
                     }
                   ],
                   "external_message": {
+                    "clicked_at": "clicked_at",
                     "from_address": "from_address",
                     "id": "id",
                     "object": "email_message",
+                    "opened_at": "opened_at",
                     "status": "received",
                     "subject": "subject",
                     "to_address": "to_address"
@@ -15247,9 +15349,11 @@ import WhopSDK
                 )
             ],
             externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                clickedAt: Nullable<String>.value("clicked_at"),
                 fromAddress: Nullable<String>.value("from_address"),
                 id: "id",
                 object: ExternalMessageEmailObject.emailMessage,
+                openedAt: Nullable<String>.value("opened_at"),
                 status: ExternalMessageEmailStatus.received,
                 subject: Nullable<String>.value("subject"),
                 toAddress: Nullable<String>.value("to_address")
@@ -15548,9 +15652,11 @@ import WhopSDK
                     }
                   ],
                   "external_message": {
+                    "clicked_at": "clicked_at",
                     "from_address": "from_address",
                     "id": "id",
                     "object": "email_message",
+                    "opened_at": "opened_at",
                     "status": "received",
                     "subject": "subject",
                     "to_address": "to_address"
@@ -15859,9 +15965,11 @@ import WhopSDK
                       }
                     ],
                     "external_message": {
+                      "clicked_at": "clicked_at",
                       "from_address": "from_address",
                       "id": "id",
                       "object": "email_message",
+                      "opened_at": "opened_at",
                       "status": "received",
                       "subject": "subject",
                       "to_address": "to_address"
@@ -16232,9 +16340,11 @@ import WhopSDK
                 )
             ],
             externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                clickedAt: Nullable<String>.value("clicked_at"),
                 fromAddress: Nullable<String>.value("from_address"),
                 id: "id",
                 object: ExternalMessageEmailObject.emailMessage,
+                openedAt: Nullable<String>.value("opened_at"),
                 status: ExternalMessageEmailStatus.received,
                 subject: Nullable<String>.value("subject"),
                 toAddress: Nullable<String>.value("to_address")
@@ -16549,9 +16659,11 @@ import WhopSDK
                     )
                 ],
                 externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                    clickedAt: Nullable<String>.value("clicked_at"),
                     fromAddress: Nullable<String>.value("from_address"),
                     id: "id",
                     object: ExternalMessageEmailObject.emailMessage,
+                    openedAt: Nullable<String>.value("opened_at"),
                     status: ExternalMessageEmailStatus.received,
                     subject: Nullable<String>.value("subject"),
                     toAddress: Nullable<String>.value("to_address")
@@ -16819,9 +16931,11 @@ import WhopSDK
                     }
                   ],
                   "external_message": {
+                    "clicked_at": "clicked_at",
                     "from_address": "from_address",
                     "id": "id",
                     "object": "email_message",
+                    "opened_at": "opened_at",
                     "status": "received",
                     "subject": "subject",
                     "to_address": "to_address"
@@ -17015,9 +17129,11 @@ import WhopSDK
                 )
             ],
             externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                clickedAt: Nullable<String>.value("clicked_at"),
                 fromAddress: Nullable<String>.value("from_address"),
                 id: "id",
                 object: ExternalMessageEmailObject.emailMessage,
+                openedAt: Nullable<String>.value("opened_at"),
                 status: ExternalMessageEmailStatus.received,
                 subject: Nullable<String>.value("subject"),
                 toAddress: Nullable<String>.value("to_address")
@@ -17317,9 +17433,11 @@ import WhopSDK
                     }
                   ],
                   "external_message": {
+                    "clicked_at": "clicked_at",
                     "from_address": "from_address",
                     "id": "id",
                     "object": "email_message",
+                    "opened_at": "opened_at",
                     "status": "received",
                     "subject": "subject",
                     "to_address": "to_address"
@@ -17628,9 +17746,11 @@ import WhopSDK
                       }
                     ],
                     "external_message": {
+                      "clicked_at": "clicked_at",
                       "from_address": "from_address",
                       "id": "id",
                       "object": "email_message",
+                      "opened_at": "opened_at",
                       "status": "received",
                       "subject": "subject",
                       "to_address": "to_address"
@@ -18001,9 +18121,11 @@ import WhopSDK
                 )
             ],
             externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                clickedAt: Nullable<String>.value("clicked_at"),
                 fromAddress: Nullable<String>.value("from_address"),
                 id: "id",
                 object: ExternalMessageEmailObject.emailMessage,
+                openedAt: Nullable<String>.value("opened_at"),
                 status: ExternalMessageEmailStatus.received,
                 subject: Nullable<String>.value("subject"),
                 toAddress: Nullable<String>.value("to_address")
@@ -18318,9 +18440,11 @@ import WhopSDK
                     )
                 ],
                 externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                    clickedAt: Nullable<String>.value("clicked_at"),
                     fromAddress: Nullable<String>.value("from_address"),
                     id: "id",
                     object: ExternalMessageEmailObject.emailMessage,
+                    openedAt: Nullable<String>.value("opened_at"),
                     status: ExternalMessageEmailStatus.received,
                     subject: Nullable<String>.value("subject"),
                     toAddress: Nullable<String>.value("to_address")
@@ -18589,9 +18713,11 @@ import WhopSDK
                     }
                   ],
                   "external_message": {
+                    "clicked_at": "clicked_at",
                     "from_address": "from_address",
                     "id": "id",
                     "object": "email_message",
+                    "opened_at": "opened_at",
                     "status": "received",
                     "subject": "subject",
                     "to_address": "to_address"
@@ -18785,9 +18911,11 @@ import WhopSDK
                 )
             ],
             externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                clickedAt: Nullable<String>.value("clicked_at"),
                 fromAddress: Nullable<String>.value("from_address"),
                 id: "id",
                 object: ExternalMessageEmailObject.emailMessage,
+                openedAt: Nullable<String>.value("opened_at"),
                 status: ExternalMessageEmailStatus.received,
                 subject: Nullable<String>.value("subject"),
                 toAddress: Nullable<String>.value("to_address")
@@ -19087,9 +19215,11 @@ import WhopSDK
                     }
                   ],
                   "external_message": {
+                    "clicked_at": "clicked_at",
                     "from_address": "from_address",
                     "id": "id",
                     "object": "email_message",
+                    "opened_at": "opened_at",
                     "status": "received",
                     "subject": "subject",
                     "to_address": "to_address"
@@ -19398,9 +19528,11 @@ import WhopSDK
                       }
                     ],
                     "external_message": {
+                      "clicked_at": "clicked_at",
                       "from_address": "from_address",
                       "id": "id",
                       "object": "email_message",
+                      "opened_at": "opened_at",
                       "status": "received",
                       "subject": "subject",
                       "to_address": "to_address"
@@ -19771,9 +19903,11 @@ import WhopSDK
                 )
             ],
             externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                clickedAt: Nullable<String>.value("clicked_at"),
                 fromAddress: Nullable<String>.value("from_address"),
                 id: "id",
                 object: ExternalMessageEmailObject.emailMessage,
+                openedAt: Nullable<String>.value("opened_at"),
                 status: ExternalMessageEmailStatus.received,
                 subject: Nullable<String>.value("subject"),
                 toAddress: Nullable<String>.value("to_address")
@@ -20088,9 +20222,11 @@ import WhopSDK
                     )
                 ],
                 externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
+                    clickedAt: Nullable<String>.value("clicked_at"),
                     fromAddress: Nullable<String>.value("from_address"),
                     id: "id",
                     object: ExternalMessageEmailObject.emailMessage,
+                    openedAt: Nullable<String>.value("opened_at"),
                     status: ExternalMessageEmailStatus.received,
                     subject: Nullable<String>.value("subject"),
                     toAddress: Nullable<String>.value("to_address")
