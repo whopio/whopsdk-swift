@@ -22,8 +22,13 @@ public enum RecommendedActionType: String, Codable, Hashable, CaseIterable, Send
     case addOrderBump = "add_order_bump"
     case addLeadCapture = "add_lead_capture"
     case addCompetitorComparison = "add_competitor_comparison"
+    case addAnnualPlan = "add_annual_plan"
+    case addPaymentPlan = "add_payment_plan"
+    case addFreeTrial = "add_free_trial"
+    case addSocialProof = "add_social_proof"
     case optimizeCheckout = "optimize_checkout"
     case addPaymentMethod = "add_payment_method"
     case makeCheckoutOnbrand = "make_checkout_onbrand"
     case createAndLaunchAdCampaign = "create_and_launch_ad_campaign"
+    case refreshAdCreative = "refresh_ad_creative"
 }
