@@ -110,6 +110,7 @@ Sources/Requests/Requests+CreatePlansRequest.swift
 Sources/Requests/Requests+CreateProductsRequest.swift
 Sources/Requests/Requests+CreatePromoCodesRequest.swift
 Sources/Requests/Requests+CreateQuotePayoutsRequest.swift
+Sources/Requests/Requests+CreateQuoteShipmentsRequest.swift
 Sources/Requests/Requests+CreateQuoteSwapsRequest.swift
 Sources/Requests/Requests+CreateReactionsRequest.swift
 Sources/Requests/Requests+CreateResolutionCenterCasesRequest.swift
@@ -1192,6 +1193,13 @@ Sources/Schemas/CreateQuotePayoutsResponse.swift
 Sources/Schemas/CreateQuotePayoutsResponseConversion.swift
 Sources/Schemas/CreateQuotePayoutsResponseObject.swift
 Sources/Schemas/CreateQuotePayoutsResponseRecommendedMethod.swift
+Sources/Schemas/CreateQuoteShipmentsRequestLineItemsItem.swift
+Sources/Schemas/CreateQuoteShipmentsRequestParcel.swift
+Sources/Schemas/CreateQuoteShipmentsRequestParcelDimensionUnit.swift
+Sources/Schemas/CreateQuoteShipmentsRequestParcelWeightUnit.swift
+Sources/Schemas/CreateQuoteShipmentsRequestShipFrom.swift
+Sources/Schemas/CreateQuoteShipmentsRequestShipFromCountry.swift
+Sources/Schemas/CreateQuoteShipmentsResponse.swift
 Sources/Schemas/CreateQuoteSwapsRequestFromChain.swift
 Sources/Schemas/CreateQuoteSwapsRequestToChain.swift
 Sources/Schemas/CreateQuoteSwapsResponse.swift
@@ -1203,6 +1211,7 @@ Sources/Schemas/CreateResolutionCenterCasesRequestAttachmentsItem.swift
 Sources/Schemas/CreateResolutionCenterCasesRequestReason.swift
 Sources/Schemas/CreateSetupIntentsRequestPurpose.swift
 Sources/Schemas/CreateSetupIntentsRequestThreeDsLevel.swift
+Sources/Schemas/CreateShipmentsRequestLabel.swift
 Sources/Schemas/CreateShipmentsRequestLineItemsItem.swift
 Sources/Schemas/CreateShopifyExternalAccount.swift
 Sources/Schemas/CreateSocialAccountsRequestBody.swift
@@ -3777,6 +3786,15 @@ Sources/Schemas/SetupStatusStatus.swift
 Sources/Schemas/Shipment.swift
 Sources/Schemas/ShipmentCheckpoint.swift
 Sources/Schemas/ShipmentCheckpointStatus.swift
+Sources/Schemas/ShipmentLabel.swift
+Sources/Schemas/ShipmentLabelAddress.swift
+Sources/Schemas/ShipmentLabelAddressCountry.swift
+Sources/Schemas/ShipmentLabelLabelFormat.swift
+Sources/Schemas/ShipmentLabelParcel.swift
+Sources/Schemas/ShipmentLabelParcelDimensionUnit.swift
+Sources/Schemas/ShipmentLabelParcelWeightUnit.swift
+Sources/Schemas/ShipmentLabelSource.swift
+Sources/Schemas/ShipmentLabelStatus.swift
 Sources/Schemas/ShipmentLegacy.swift
 Sources/Schemas/ShipmentLegacyPayment.swift
 Sources/Schemas/ShipmentLineItem.swift
@@ -3784,6 +3802,7 @@ Sources/Schemas/ShipmentListItem.swift
 Sources/Schemas/ShipmentListItemPayment.swift
 Sources/Schemas/ShipmentLookup.swift
 Sources/Schemas/ShipmentProduct.swift
+Sources/Schemas/ShipmentRate.swift
 Sources/Schemas/ShipmentStatus.swift
 Sources/Schemas/ShipmentStatuses.swift
 Sources/Schemas/ShipmentSubstatuses.swift
@@ -4235,6 +4254,7 @@ Sources/Schemas/UpdateProductsRequestWeightUnit.swift
 Sources/Schemas/UpdateRecommendedActionsRequestWorkflow.swift
 Sources/Schemas/UpdateRecommendedActionsRequestWorkflowStepsItem.swift
 Sources/Schemas/UpdateRecommendedActionsRequestWorkflowStepsItemStatus.swift
+Sources/Schemas/UpdateShipmentsRequestLabel.swift
 Sources/Schemas/UpdateShipmentsRequestLineItemsItem.swift
 Sources/Schemas/UpdateTeamMembersRequestRole.swift
 Sources/Schemas/UpdateUsersRequestBanner.swift

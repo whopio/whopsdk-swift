@@ -1,6 +1,6 @@
 import Foundation
 
-/// Currency used for setup-mode payment method availability; defaults to `usd` when omitted.
+/// Currency used for setup-mode payment method availability. Defaults to `usd` when omitted.
 public enum CheckoutConfigurationCurrency: String, Codable, Hashable, CaseIterable, Sendable {
     case usd
     case sgd

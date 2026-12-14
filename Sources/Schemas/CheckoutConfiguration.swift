@@ -7,7 +7,7 @@ public struct CheckoutConfiguration: Codable, Hashable, Sendable {
     public let affiliateCode: Nullable<String>
     /// When the checkout configuration was created, as an ISO 8601 timestamp.
     public let createdAt: String
-    /// Currency used for setup-mode payment method availability; defaults to `usd` when omitted.
+    /// Currency used for setup-mode payment method availability. Defaults to `usd` when omitted.
     public let currency: Nullable<CheckoutConfigurationCurrency>
     /// The configuration governing a checkout mounted from this configuration, resolved through every layer (its own overrides, the variant's, and the account's) — the shape a session's `payment_method_configuration` carries. Apply it over the payment method types catalogue for the offerable set. `null` means platform defaults; `payment_method_configuration` stays this configuration's own editable override.
     public let effectivePaymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>
@@ -22,7 +22,7 @@ public struct CheckoutConfiguration: Codable, Hashable, Sendable {
     public let purchaseUrl: Nullable<String>
     /// URL customers are sent to after checkout, or `null` when no redirect is configured.
     public let redirectUrl: Nullable<String>
-    /// 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy.
+    /// 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy.
     public let threeDsLevel: Nullable<CheckoutConfigurationThreeDsLevel>
     /// Free trial eligibility for the checkout variant. `once_per_variant` skips the trial if the buyer previously held the variant. `always` applies the configured trial regardless of buyer history.
     public let trialEligibility: CheckoutConfigurationTrialEligibility
