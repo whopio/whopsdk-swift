@@ -627,7 +627,7 @@ Sources/Schemas/AppDomainStatus.swift
 Sources/Schemas/AppElementsUsedItem.swift
 Sources/Schemas/AppIcon.swift
 Sources/Schemas/AppInstallation.swift
-Sources/Schemas/AppInstallationWebsiteScript.swift
+Sources/Schemas/AppInstallationAppScript.swift
 Sources/Schemas/AppListItem.swift
 Sources/Schemas/AppListItemAppType.swift
 Sources/Schemas/AppListItemStatus.swift
@@ -3996,7 +3996,7 @@ Sources/Schemas/UpdateApiKeysRequestApiVersionDate.swift
 Sources/Schemas/UpdateApiKeysRequestPermissions.swift
 Sources/Schemas/UpdateApiKeysRequestPermissionsStatementsItem.swift
 Sources/Schemas/UpdateApiKeysRequestPermissionsSystemRole.swift
-Sources/Schemas/UpdateAppInstallationsRequestWebsiteScript.swift
+Sources/Schemas/UpdateAppInstallationsRequestAppScript.swift
 Sources/Schemas/UpdateAppsRequestAppType.swift
 Sources/Schemas/UpdateAppsRequestIcon.swift
 Sources/Schemas/UpdateAppsRequestOauthClientType.swift

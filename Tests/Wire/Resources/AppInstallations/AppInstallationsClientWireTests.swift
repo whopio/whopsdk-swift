@@ -26,6 +26,11 @@ import WhopSDK
                         "id": "app_xxxxxxxxxxxxxx",
                         "name": "Shine Time Alerts"
                       },
+                      "app_script": {
+                        "allowed_app_ids": [
+                          "allowed_app_ids"
+                        ]
+                      },
                       "created_at": "2026-01-01T12:00:00.000Z",
                       "external_id": "shine-time-austin",
                       "id": "aag_xxxxxxxxxxxxxx",
@@ -34,13 +39,7 @@ import WhopSDK
                         "quickbooks_realm_id": "9341452712"
                       },
                       "requesting_reauthorization": false,
-                      "updated_at": "2026-01-01T12:00:00.000Z",
-                      "website_script": {
-                        "all_websites": true,
-                        "website_ids": [
-                          "website_ids"
-                        ]
-                      }
+                      "updated_at": "2026-01-01T12:00:00.000Z"
                     }
                   ],
                   "page_info": {
@@ -78,6 +77,11 @@ import WhopSDK
                         id: "app_xxxxxxxxxxxxxx",
                         name: "Shine Time Alerts"
                     ),
+                    appScript: Nullable<AppInstallationAppScript>.value(AppInstallationAppScript(
+                        allowedAppIds: [
+                            "allowed_app_ids"
+                        ]
+                    )),
                     createdAt: "2026-01-01T12:00:00.000Z",
                     externalId: Nullable<String>.value("shine-time-austin"),
                     id: "aag_xxxxxxxxxxxxxx",
@@ -86,13 +90,7 @@ import WhopSDK
                         "quickbooks_realm_id": Nullable<String>.value("9341452712")
                     ]),
                     requestingReauthorization: false,
-                    updatedAt: "2026-01-01T12:00:00.000Z",
-                    websiteScript: Nullable<AppInstallationWebsiteScript>.value(AppInstallationWebsiteScript(
-                        allWebsites: true,
-                        websiteIds: [
-                            "website_ids"
-                        ]
-                    ))
+                    updatedAt: "2026-01-01T12:00:00.000Z"
                 )
             ],
             pageInfo: ListAppInstallationsResponsePageInfo(
@@ -131,6 +129,12 @@ import WhopSDK
                         "id": "id",
                         "name": "name"
                       },
+                      "app_script": {
+                        "allowed_app_ids": [
+                          "allowed_app_ids",
+                          "allowed_app_ids"
+                        ]
+                      },
                       "created_at": "created_at",
                       "external_id": "external_id",
                       "id": "id",
@@ -138,14 +142,7 @@ import WhopSDK
                         "metadata": "metadata"
                       },
                       "requesting_reauthorization": true,
-                      "updated_at": "updated_at",
-                      "website_script": {
-                        "all_websites": true,
-                        "website_ids": [
-                          "website_ids",
-                          "website_ids"
-                        ]
-                      }
+                      "updated_at": "updated_at"
                     },
                     {
                       "account": {
@@ -163,6 +160,12 @@ import WhopSDK
                         "id": "id",
                         "name": "name"
                       },
+                      "app_script": {
+                        "allowed_app_ids": [
+                          "allowed_app_ids",
+                          "allowed_app_ids"
+                        ]
+                      },
                       "created_at": "created_at",
                       "external_id": "external_id",
                       "id": "id",
@@ -170,14 +173,7 @@ import WhopSDK
                         "metadata": "metadata"
                       },
                       "requesting_reauthorization": true,
-                      "updated_at": "updated_at",
-                      "website_script": {
-                        "all_websites": true,
-                        "website_ids": [
-                          "website_ids",
-                          "website_ids"
-                        ]
-                      }
+                      "updated_at": "updated_at"
                     }
                   ],
                   "page_info": {
@@ -215,6 +211,12 @@ import WhopSDK
                         id: "id",
                         name: "name"
                     ),
+                    appScript: Nullable<AppInstallationAppScript>.value(AppInstallationAppScript(
+                        allowedAppIds: [
+                            "allowed_app_ids",
+                            "allowed_app_ids"
+                        ]
+                    )),
                     createdAt: "created_at",
                     externalId: Nullable<String>.value("external_id"),
                     id: "id",
@@ -222,14 +224,7 @@ import WhopSDK
                         "metadata": Nullable<String>.value("metadata")
                     ]),
                     requestingReauthorization: true,
-                    updatedAt: "updated_at",
-                    websiteScript: Nullable<AppInstallationWebsiteScript>.value(AppInstallationWebsiteScript(
-                        allWebsites: true,
-                        websiteIds: [
-                            "website_ids",
-                            "website_ids"
-                        ]
-                    ))
+                    updatedAt: "updated_at"
                 ),
                 AppInstallation(
                     account: AccountSummary(
@@ -247,6 +242,12 @@ import WhopSDK
                         id: "id",
                         name: "name"
                     ),
+                    appScript: Nullable<AppInstallationAppScript>.value(AppInstallationAppScript(
+                        allowedAppIds: [
+                            "allowed_app_ids",
+                            "allowed_app_ids"
+                        ]
+                    )),
                     createdAt: "created_at",
                     externalId: Nullable<String>.value("external_id"),
                     id: "id",
@@ -254,14 +255,7 @@ import WhopSDK
                         "metadata": Nullable<String>.value("metadata")
                     ]),
                     requestingReauthorization: true,
-                    updatedAt: "updated_at",
-                    websiteScript: Nullable<AppInstallationWebsiteScript>.value(AppInstallationWebsiteScript(
-                        allWebsites: true,
-                        websiteIds: [
-                            "website_ids",
-                            "website_ids"
-                        ]
-                    ))
+                    updatedAt: "updated_at"
                 )
             ],
             pageInfo: ListAppInstallationsResponsePageInfo(
@@ -298,6 +292,11 @@ import WhopSDK
                     "id": "app_xxxxxxxxxxxxxx",
                     "name": "Shine Time Alerts"
                   },
+                  "app_script": {
+                    "allowed_app_ids": [
+                      "allowed_app_ids"
+                    ]
+                  },
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "external_id": "shine-time-austin",
                   "id": "aag_xxxxxxxxxxxxxx",
@@ -306,13 +305,7 @@ import WhopSDK
                     "quickbooks_realm_id": "9341452712"
                   },
                   "requesting_reauthorization": false,
-                  "updated_at": "2026-01-01T12:00:00.000Z",
-                  "website_script": {
-                    "all_websites": true,
-                    "website_ids": [
-                      "website_ids"
-                    ]
-                  }
+                  "updated_at": "2026-01-01T12:00:00.000Z"
                 }
                 """#.utf8
             )
@@ -338,6 +331,11 @@ import WhopSDK
                 id: "app_xxxxxxxxxxxxxx",
                 name: "Shine Time Alerts"
             ),
+            appScript: Nullable<AppInstallationAppScript>.value(AppInstallationAppScript(
+                allowedAppIds: [
+                    "allowed_app_ids"
+                ]
+            )),
             createdAt: "2026-01-01T12:00:00.000Z",
             externalId: Nullable<String>.value("shine-time-austin"),
             id: "aag_xxxxxxxxxxxxxx",
@@ -346,13 +344,7 @@ import WhopSDK
                 "quickbooks_realm_id": Nullable<String>.value("9341452712")
             ]),
             requestingReauthorization: false,
-            updatedAt: "2026-01-01T12:00:00.000Z",
-            websiteScript: Nullable<AppInstallationWebsiteScript>.value(AppInstallationWebsiteScript(
-                allWebsites: true,
-                websiteIds: [
-                    "website_ids"
-                ]
-            ))
+            updatedAt: "2026-01-01T12:00:00.000Z"
         )
         let response = try await client.appInstallations.retrieve(
             id: "id",
@@ -382,6 +374,12 @@ import WhopSDK
                     "id": "id",
                     "name": "name"
                   },
+                  "app_script": {
+                    "allowed_app_ids": [
+                      "allowed_app_ids",
+                      "allowed_app_ids"
+                    ]
+                  },
                   "created_at": "created_at",
                   "external_id": "external_id",
                   "id": "id",
@@ -389,14 +387,7 @@ import WhopSDK
                     "metadata": "metadata"
                   },
                   "requesting_reauthorization": true,
-                  "updated_at": "updated_at",
-                  "website_script": {
-                    "all_websites": true,
-                    "website_ids": [
-                      "website_ids",
-                      "website_ids"
-                    ]
-                  }
+                  "updated_at": "updated_at"
                 }
                 """#.utf8
             )
@@ -422,6 +413,12 @@ import WhopSDK
                 id: "id",
                 name: "name"
             ),
+            appScript: Nullable<AppInstallationAppScript>.value(AppInstallationAppScript(
+                allowedAppIds: [
+                    "allowed_app_ids",
+                    "allowed_app_ids"
+                ]
+            )),
             createdAt: "created_at",
             externalId: Nullable<String>.value("external_id"),
             id: "id",
@@ -429,14 +426,7 @@ import WhopSDK
                 "metadata": Nullable<String>.value("metadata")
             ]),
             requestingReauthorization: true,
-            updatedAt: "updated_at",
-            websiteScript: Nullable<AppInstallationWebsiteScript>.value(AppInstallationWebsiteScript(
-                allWebsites: true,
-                websiteIds: [
-                    "website_ids",
-                    "website_ids"
-                ]
-            ))
+            updatedAt: "updated_at"
         )
         let response = try await client.appInstallations.retrieve(
             id: "id",
@@ -466,6 +456,11 @@ import WhopSDK
                     "id": "app_xxxxxxxxxxxxxx",
                     "name": "Shine Time Alerts"
                   },
+                  "app_script": {
+                    "allowed_app_ids": [
+                      "allowed_app_ids"
+                    ]
+                  },
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "external_id": "shine-time-austin",
                   "id": "aag_xxxxxxxxxxxxxx",
@@ -474,13 +469,7 @@ import WhopSDK
                     "quickbooks_realm_id": "9341452712"
                   },
                   "requesting_reauthorization": false,
-                  "updated_at": "2026-01-01T12:00:00.000Z",
-                  "website_script": {
-                    "all_websites": true,
-                    "website_ids": [
-                      "website_ids"
-                    ]
-                  }
+                  "updated_at": "2026-01-01T12:00:00.000Z"
                 }
                 """#.utf8
             )
@@ -506,6 +495,11 @@ import WhopSDK
                 id: "app_xxxxxxxxxxxxxx",
                 name: "Shine Time Alerts"
             ),
+            appScript: Nullable<AppInstallationAppScript>.value(AppInstallationAppScript(
+                allowedAppIds: [
+                    "allowed_app_ids"
+                ]
+            )),
             createdAt: "2026-01-01T12:00:00.000Z",
             externalId: Nullable<String>.value("shine-time-austin"),
             id: "aag_xxxxxxxxxxxxxx",
@@ -514,13 +508,7 @@ import WhopSDK
                 "quickbooks_realm_id": Nullable<String>.value("9341452712")
             ]),
             requestingReauthorization: false,
-            updatedAt: "2026-01-01T12:00:00.000Z",
-            websiteScript: Nullable<AppInstallationWebsiteScript>.value(AppInstallationWebsiteScript(
-                allWebsites: true,
-                websiteIds: [
-                    "website_ids"
-                ]
-            ))
+            updatedAt: "2026-01-01T12:00:00.000Z"
         )
         let response = try await client.appInstallations.update(
             id: "id",
@@ -551,6 +539,12 @@ import WhopSDK
                     "id": "id",
                     "name": "name"
                   },
+                  "app_script": {
+                    "allowed_app_ids": [
+                      "allowed_app_ids",
+                      "allowed_app_ids"
+                    ]
+                  },
                   "created_at": "created_at",
                   "external_id": "external_id",
                   "id": "id",
@@ -558,14 +552,7 @@ import WhopSDK
                     "metadata": "metadata"
                   },
                   "requesting_reauthorization": true,
-                  "updated_at": "updated_at",
-                  "website_script": {
-                    "all_websites": true,
-                    "website_ids": [
-                      "website_ids",
-                      "website_ids"
-                    ]
-                  }
+                  "updated_at": "updated_at"
                 }
                 """#.utf8
             )
@@ -591,6 +578,12 @@ import WhopSDK
                 id: "id",
                 name: "name"
             ),
+            appScript: Nullable<AppInstallationAppScript>.value(AppInstallationAppScript(
+                allowedAppIds: [
+                    "allowed_app_ids",
+                    "allowed_app_ids"
+                ]
+            )),
             createdAt: "created_at",
             externalId: Nullable<String>.value("external_id"),
             id: "id",
@@ -598,14 +591,7 @@ import WhopSDK
                 "metadata": Nullable<String>.value("metadata")
             ]),
             requestingReauthorization: true,
-            updatedAt: "updated_at",
-            websiteScript: Nullable<AppInstallationWebsiteScript>.value(AppInstallationWebsiteScript(
-                allWebsites: true,
-                websiteIds: [
-                    "website_ids",
-                    "website_ids"
-                ]
-            ))
+            updatedAt: "updated_at"
         )
         let response = try await client.appInstallations.update(
             id: "id",

@@ -2,6 +2,8 @@ import Foundation
 
 extension Requests {
     public struct UpdateAppsRequest: Codable, Hashable, Sendable {
+        /// The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. Set to `null` to stop adding it.
+        public let appScriptUrl: Nullable<String>?
         /// The detailed description shown on the app store's in-depth app view page.
         public let appStoreDescription: String?
         /// The type of end-user the app is built for. Cannot be changed on an app whose type is already `website`.
@@ -50,12 +52,11 @@ extension Requests {
         public let skillsPath: Nullable<String>?
         /// Controls whether the app is published on Whop discovery or accessible only through its direct link. Publishing requires a name, icon, and description.
         public let status: UpdateAppsRequestStatus?
-        /// The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. Set to `null` to stop adding it.
-        public let websiteScriptUrl: Nullable<String>?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
         public init(
+            appScriptUrl: Nullable<String>? = nil,
             appStoreDescription: String? = nil,
             appType: UpdateAppsRequestAppType? = nil,
             baseUrl: Nullable<String>? = nil,
@@ -80,9 +81,9 @@ extension Requests {
             secrets: [String: JSONValue]? = nil,
             skillsPath: Nullable<String>? = nil,
             status: UpdateAppsRequestStatus? = nil,
-            websiteScriptUrl: Nullable<String>? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
+            self.appScriptUrl = appScriptUrl
             self.appStoreDescription = appStoreDescription
             self.appType = appType
             self.baseUrl = baseUrl
@@ -107,12 +108,12 @@ extension Requests {
             self.secrets = secrets
             self.skillsPath = skillsPath
             self.status = status
-            self.websiteScriptUrl = websiteScriptUrl
             self.additionalProperties = additionalProperties
         }
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.appScriptUrl = try container.decodeNullableIfPresent(String.self, forKey: .appScriptUrl)
             self.appStoreDescription = try container.decodeIfPresent(String.self, forKey: .appStoreDescription)
             self.appType = try container.decodeIfPresent(UpdateAppsRequestAppType.self, forKey: .appType)
             self.baseUrl = try container.decodeNullableIfPresent(String.self, forKey: .baseUrl)
@@ -137,13 +138,13 @@ extension Requests {
             self.secrets = try container.decodeIfPresent([String: JSONValue].self, forKey: .secrets)
             self.skillsPath = try container.decodeNullableIfPresent(String.self, forKey: .skillsPath)
             self.status = try container.decodeIfPresent(UpdateAppsRequestStatus.self, forKey: .status)
-            self.websiteScriptUrl = try container.decodeNullableIfPresent(String.self, forKey: .websiteScriptUrl)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
 
         public func encode(to encoder: Encoder) throws -> Void {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try encoder.encodeAdditionalProperties(self.additionalProperties)
+            try container.encodeNullableIfPresent(self.appScriptUrl, forKey: .appScriptUrl)
             try container.encodeIfPresent(self.appStoreDescription, forKey: .appStoreDescription)
             try container.encodeIfPresent(self.appType, forKey: .appType)
             try container.encodeNullableIfPresent(self.baseUrl, forKey: .baseUrl)
@@ -168,11 +169,11 @@ extension Requests {
             try container.encodeIfPresent(self.secrets, forKey: .secrets)
             try container.encodeNullableIfPresent(self.skillsPath, forKey: .skillsPath)
             try container.encodeIfPresent(self.status, forKey: .status)
-            try container.encodeNullableIfPresent(self.websiteScriptUrl, forKey: .websiteScriptUrl)
         }
 
         /// Keys for encoding/decoding struct properties.
         enum CodingKeys: String, CodingKey, CaseIterable {
+            case appScriptUrl = "app_script_url"
             case appStoreDescription = "app_store_description"
             case appType = "app_type"
             case baseUrl = "base_url"
@@ -197,7 +198,6 @@ extension Requests {
             case secrets
             case skillsPath = "skills_path"
             case status
-            case websiteScriptUrl = "website_script_url"
         }
     }
 }

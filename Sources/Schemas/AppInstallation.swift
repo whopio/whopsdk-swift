@@ -5,6 +5,8 @@ public struct AppInstallation: Codable, Hashable, Sendable {
     public let account: AccountSummary
     /// App that is installed.
     public let app: AppSummary
+    /// The account's website apps this app's script is allowed to load on. `null` when the app adds no script.
+    public let appScript: Nullable<AppInstallationAppScript>
     /// When the app was first installed on the account, as an ISO 8601 timestamp. Installing the app again later keeps the original time.
     public let createdAt: String
     /// Your app's own identifier for this installation, such as the ID of the linked account in another system, or `null` when none is set. At most 255 characters and unique across your app's installations, so you can find an installation with `GET /app_installations?external_id=`; setting one another installation already has returns a `409`. Only the app and its developer see it; for the account the app is installed on it is always `null`.
@@ -17,32 +19,30 @@ public struct AppInstallation: Codable, Hashable, Sendable {
     public let requestingReauthorization: Bool
     /// When the installation last changed, such as a `metadata` update or the account changing the app's permissions, as an ISO 8601 timestamp.
     public let updatedAt: String
-    /// The websites of the account this app adds its script to. `null` when the app adds no script.
-    public let websiteScript: Nullable<AppInstallationWebsiteScript>
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
     public init(
         account: AccountSummary,
         app: AppSummary,
+        appScript: Nullable<AppInstallationAppScript>,
         createdAt: String,
         externalId: Nullable<String>,
         id: String,
         metadata: Nullable<[String: Nullable<String>]>,
         requestingReauthorization: Bool,
         updatedAt: String,
-        websiteScript: Nullable<AppInstallationWebsiteScript>,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.account = account
         self.app = app
+        self.appScript = appScript
         self.createdAt = createdAt
         self.externalId = externalId
         self.id = id
         self.metadata = metadata
         self.requestingReauthorization = requestingReauthorization
         self.updatedAt = updatedAt
-        self.websiteScript = websiteScript
         self.additionalProperties = additionalProperties
     }
 
@@ -50,13 +50,13 @@ public struct AppInstallation: Codable, Hashable, Sendable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.account = try container.decode(AccountSummary.self, forKey: .account)
         self.app = try container.decode(AppSummary.self, forKey: .app)
+        self.appScript = try container.decode(Nullable<AppInstallationAppScript>.self, forKey: .appScript)
         self.createdAt = try container.decode(String.self, forKey: .createdAt)
         self.externalId = try container.decode(Nullable<String>.self, forKey: .externalId)
         self.id = try container.decode(String.self, forKey: .id)
         self.metadata = try container.decode(Nullable<[String: Nullable<String>]>.self, forKey: .metadata)
         self.requestingReauthorization = try container.decode(Bool.self, forKey: .requestingReauthorization)
         self.updatedAt = try container.decode(String.self, forKey: .updatedAt)
-        self.websiteScript = try container.decode(Nullable<AppInstallationWebsiteScript>.self, forKey: .websiteScript)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -65,25 +65,25 @@ public struct AppInstallation: Codable, Hashable, Sendable {
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.account, forKey: .account)
         try container.encode(self.app, forKey: .app)
+        try container.encode(self.appScript, forKey: .appScript)
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.externalId, forKey: .externalId)
         try container.encode(self.id, forKey: .id)
         try container.encode(self.metadata, forKey: .metadata)
         try container.encode(self.requestingReauthorization, forKey: .requestingReauthorization)
         try container.encode(self.updatedAt, forKey: .updatedAt)
-        try container.encode(self.websiteScript, forKey: .websiteScript)
     }
 
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
         case account
         case app
+        case appScript = "app_script"
         case createdAt = "created_at"
         case externalId = "external_id"
         case id
         case metadata
         case requestingReauthorization = "requesting_reauthorization"
         case updatedAt = "updated_at"
-        case websiteScript = "website_script"
     }
 }

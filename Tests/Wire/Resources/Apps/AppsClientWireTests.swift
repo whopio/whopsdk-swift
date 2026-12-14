@@ -563,6 +563,7 @@ import WhopSDK
                     "created_at": "2026-01-01T12:00:00.000Z",
                     "token": "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx"
                   },
+                  "app_script_url": "https://cdn.shinetime.example/pixel.js",
                   "app_store_description": "Shine Time Booking turns a whop into a booking calendar. Members pick a package, choose a slot that fits the day's route, and pay up front. A reminder goes out the night before and the receipt lands as soon as the job is signed off.",
                   "app_type": "b2b_app",
                   "average_review_rating": 0,
@@ -690,8 +691,7 @@ import WhopSDK
                   },
                   "skills_path": "/skills",
                   "status": "live",
-                  "verified": false,
-                  "website_script_url": "https://cdn.shinetime.example/pixel.js"
+                  "verified": false
                 }
                 """#.utf8
             )
@@ -722,6 +722,7 @@ import WhopSDK
                 createdAt: "2026-01-01T12:00:00.000Z",
                 token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx"
             )),
+            appScriptUrl: Nullable<String>.value("https://cdn.shinetime.example/pixel.js"),
             appStoreDescription: Nullable<String>.value("Shine Time Booking turns a whop into a booking calendar. Members pick a package, choose a slot that fits the day's route, and pay up front. A reminder goes out the night before and the receipt lands as soon as the job is signed off."),
             appType: AppAppType.b2BApp,
             averageReviewRating: 0,
@@ -849,8 +850,7 @@ import WhopSDK
             ]),
             skillsPath: Nullable<String>.value("/skills"),
             status: AppStatus.live,
-            verified: false,
-            websiteScriptUrl: Nullable<String>.value("https://cdn.shinetime.example/pixel.js")
+            verified: false
         )
         let response = try await client.apps.create(
             request: .init(name: "Shine Time Booking"),
@@ -881,6 +881,7 @@ import WhopSDK
                     "created_at": "created_at",
                     "token": "token"
                   },
+                  "app_script_url": "app_script_url",
                   "app_store_description": "app_store_description",
                   "app_type": "b2b_app",
                   "average_review_rating": 1.1,
@@ -1027,8 +1028,7 @@ import WhopSDK
                   },
                   "skills_path": "skills_path",
                   "status": "live",
-                  "verified": true,
-                  "website_script_url": "website_script_url"
+                  "verified": true
                 }
                 """#.utf8
             )
@@ -1055,6 +1055,7 @@ import WhopSDK
                 createdAt: "created_at",
                 token: "token"
             )),
+            appScriptUrl: Nullable<String>.value("app_script_url"),
             appStoreDescription: Nullable<String>.value("app_store_description"),
             appType: AppAppType.b2BApp,
             averageReviewRating: 1.1,
@@ -1203,8 +1204,7 @@ import WhopSDK
             ]),
             skillsPath: Nullable<String>.value("skills_path"),
             status: AppStatus.live,
-            verified: true,
-            websiteScriptUrl: Nullable<String>.value("website_script_url")
+            verified: true
         )
         let response = try await client.apps.create(
             request: .init(name: "name"),
@@ -1239,6 +1239,7 @@ import WhopSDK
                     "created_at": "2026-01-01T12:00:00.000Z",
                     "token": "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx"
                   },
+                  "app_script_url": "https://cdn.shinetime.example/pixel.js",
                   "app_store_description": "Shine Time Booking turns a whop into a booking calendar. Members pick a package, choose a slot that fits the day's route, and pay up front. A reminder goes out the night before and the receipt lands as soon as the job is signed off.",
                   "app_type": "b2b_app",
                   "average_review_rating": 0,
@@ -1366,8 +1367,7 @@ import WhopSDK
                   },
                   "skills_path": "/skills",
                   "status": "live",
-                  "verified": false,
-                  "website_script_url": "https://cdn.shinetime.example/pixel.js"
+                  "verified": false
                 }
                 """#.utf8
             )
@@ -1398,6 +1398,7 @@ import WhopSDK
                 createdAt: "2026-01-01T12:00:00.000Z",
                 token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx"
             )),
+            appScriptUrl: Nullable<String>.value("https://cdn.shinetime.example/pixel.js"),
             appStoreDescription: Nullable<String>.value("Shine Time Booking turns a whop into a booking calendar. Members pick a package, choose a slot that fits the day's route, and pay up front. A reminder goes out the night before and the receipt lands as soon as the job is signed off."),
             appType: AppAppType.b2BApp,
             averageReviewRating: 0,
@@ -1525,8 +1526,7 @@ import WhopSDK
             ]),
             skillsPath: Nullable<String>.value("/skills"),
             status: AppStatus.live,
-            verified: false,
-            websiteScriptUrl: Nullable<String>.value("https://cdn.shinetime.example/pixel.js")
+            verified: false
         )
         let response = try await client.apps.retrieve(
             id: "id",
@@ -1557,6 +1557,7 @@ import WhopSDK
                     "created_at": "created_at",
                     "token": "token"
                   },
+                  "app_script_url": "app_script_url",
                   "app_store_description": "app_store_description",
                   "app_type": "b2b_app",
                   "average_review_rating": 1.1,
@@ -1703,8 +1704,7 @@ import WhopSDK
                   },
                   "skills_path": "skills_path",
                   "status": "live",
-                  "verified": true,
-                  "website_script_url": "website_script_url"
+                  "verified": true
                 }
                 """#.utf8
             )
@@ -1731,6 +1731,7 @@ import WhopSDK
                 createdAt: "created_at",
                 token: "token"
             )),
+            appScriptUrl: Nullable<String>.value("app_script_url"),
             appStoreDescription: Nullable<String>.value("app_store_description"),
             appType: AppAppType.b2BApp,
             averageReviewRating: 1.1,
@@ -1879,8 +1880,7 @@ import WhopSDK
             ]),
             skillsPath: Nullable<String>.value("skills_path"),
             status: AppStatus.live,
-            verified: true,
-            websiteScriptUrl: Nullable<String>.value("website_script_url")
+            verified: true
         )
         let response = try await client.apps.retrieve(
             id: "id",
@@ -1971,6 +1971,7 @@ import WhopSDK
                     "created_at": "2026-01-01T12:00:00.000Z",
                     "token": "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx"
                   },
+                  "app_script_url": "https://cdn.shinetime.example/pixel.js",
                   "app_store_description": "Shine Time Booking turns a whop into a booking calendar. Members pick a package, choose a slot that fits the day's route, and pay up front. A reminder goes out the night before and the receipt lands as soon as the job is signed off.",
                   "app_type": "b2b_app",
                   "average_review_rating": 0,
@@ -2098,8 +2099,7 @@ import WhopSDK
                   },
                   "skills_path": "/skills",
                   "status": "live",
-                  "verified": false,
-                  "website_script_url": "https://cdn.shinetime.example/pixel.js"
+                  "verified": false
                 }
                 """#.utf8
             )
@@ -2130,6 +2130,7 @@ import WhopSDK
                 createdAt: "2026-01-01T12:00:00.000Z",
                 token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx"
             )),
+            appScriptUrl: Nullable<String>.value("https://cdn.shinetime.example/pixel.js"),
             appStoreDescription: Nullable<String>.value("Shine Time Booking turns a whop into a booking calendar. Members pick a package, choose a slot that fits the day's route, and pay up front. A reminder goes out the night before and the receipt lands as soon as the job is signed off."),
             appType: AppAppType.b2BApp,
             averageReviewRating: 0,
@@ -2257,8 +2258,7 @@ import WhopSDK
             ]),
             skillsPath: Nullable<String>.value("/skills"),
             status: AppStatus.live,
-            verified: false,
-            websiteScriptUrl: Nullable<String>.value("https://cdn.shinetime.example/pixel.js")
+            verified: false
         )
         let response = try await client.apps.update(
             id: "id",
@@ -2290,6 +2290,7 @@ import WhopSDK
                     "created_at": "created_at",
                     "token": "token"
                   },
+                  "app_script_url": "app_script_url",
                   "app_store_description": "app_store_description",
                   "app_type": "b2b_app",
                   "average_review_rating": 1.1,
@@ -2436,8 +2437,7 @@ import WhopSDK
                   },
                   "skills_path": "skills_path",
                   "status": "live",
-                  "verified": true,
-                  "website_script_url": "website_script_url"
+                  "verified": true
                 }
                 """#.utf8
             )
@@ -2464,6 +2464,7 @@ import WhopSDK
                 createdAt: "created_at",
                 token: "token"
             )),
+            appScriptUrl: Nullable<String>.value("app_script_url"),
             appStoreDescription: Nullable<String>.value("app_store_description"),
             appType: AppAppType.b2BApp,
             averageReviewRating: 1.1,
@@ -2612,8 +2613,7 @@ import WhopSDK
             ]),
             skillsPath: Nullable<String>.value("skills_path"),
             status: AppStatus.live,
-            verified: true,
-            websiteScriptUrl: Nullable<String>.value("website_script_url")
+            verified: true
         )
         let response = try await client.apps.update(
             id: "id",
@@ -2929,6 +2929,7 @@ import WhopSDK
                     "created_at": "2026-01-01T12:00:00.000Z",
                     "token": "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx"
                   },
+                  "app_script_url": "https://cdn.shinetime.example/pixel.js",
                   "app_store_description": "Shine Time Booking turns a whop into a booking calendar. Members pick a package, choose a slot that fits the day's route, and pay up front. A reminder goes out the night before and the receipt lands as soon as the job is signed off.",
                   "app_type": "b2b_app",
                   "average_review_rating": 0,
@@ -3056,8 +3057,7 @@ import WhopSDK
                   },
                   "skills_path": "/skills",
                   "status": "live",
-                  "verified": false,
-                  "website_script_url": "https://cdn.shinetime.example/pixel.js"
+                  "verified": false
                 }
                 """#.utf8
             )
@@ -3088,6 +3088,7 @@ import WhopSDK
                 createdAt: "2026-01-01T12:00:00.000Z",
                 token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx"
             )),
+            appScriptUrl: Nullable<String>.value("https://cdn.shinetime.example/pixel.js"),
             appStoreDescription: Nullable<String>.value("Shine Time Booking turns a whop into a booking calendar. Members pick a package, choose a slot that fits the day's route, and pay up front. A reminder goes out the night before and the receipt lands as soon as the job is signed off."),
             appType: AppAppType.b2BApp,
             averageReviewRating: 0,
@@ -3215,8 +3216,7 @@ import WhopSDK
             ]),
             skillsPath: Nullable<String>.value("/skills"),
             status: AppStatus.live,
-            verified: false,
-            websiteScriptUrl: Nullable<String>.value("https://cdn.shinetime.example/pixel.js")
+            verified: false
         )
         let response = try await client.apps.updatePermissions(
             id: "id",
@@ -3254,6 +3254,7 @@ import WhopSDK
                     "created_at": "created_at",
                     "token": "token"
                   },
+                  "app_script_url": "app_script_url",
                   "app_store_description": "app_store_description",
                   "app_type": "b2b_app",
                   "average_review_rating": 1.1,
@@ -3400,8 +3401,7 @@ import WhopSDK
                   },
                   "skills_path": "skills_path",
                   "status": "live",
-                  "verified": true,
-                  "website_script_url": "website_script_url"
+                  "verified": true
                 }
                 """#.utf8
             )
@@ -3428,6 +3428,7 @@ import WhopSDK
                 createdAt: "created_at",
                 token: "token"
             )),
+            appScriptUrl: Nullable<String>.value("app_script_url"),
             appStoreDescription: Nullable<String>.value("app_store_description"),
             appType: AppAppType.b2BApp,
             averageReviewRating: 1.1,
@@ -3576,8 +3577,7 @@ import WhopSDK
             ]),
             skillsPath: Nullable<String>.value("skills_path"),
             status: AppStatus.live,
-            verified: true,
-            websiteScriptUrl: Nullable<String>.value("website_script_url")
+            verified: true
         )
         let response = try await client.apps.updatePermissions(
             id: "id",
