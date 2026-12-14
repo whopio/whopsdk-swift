@@ -41,6 +41,7 @@ import WhopSDK
                       "purchase_url": "https://whop.com/checkout/ch_xxxxxxxxxxxxxx/",
                       "redirect_url": "https://shinetime.example/thanks",
                       "three_ds_level": "mandate_challenge",
+                      "trial_eligibility": "once_per_variant",
                       "updated_at": "2026-01-01T12:00:00.000Z",
                       "variant": {
                         "adaptive_pricing_enabled": true,
@@ -106,6 +107,7 @@ import WhopSDK
                     purchaseUrl: Optional(Nullable<String>.value("https://whop.com/checkout/ch_xxxxxxxxxxxxxx/")),
                     redirectUrl: Optional(Nullable<String>.value("https://shinetime.example/thanks")),
                     threeDsLevel: Optional(Nullable<ListCheckoutConfigurationsResponseDataItemThreeDsLevel>.value(ListCheckoutConfigurationsResponseDataItemThreeDsLevel.mandateChallenge)),
+                    trialEligibility: ListCheckoutConfigurationsResponseDataItemTrialEligibility.oncePerVariant,
                     updatedAt: "2026-01-01T12:00:00.000Z",
                     variant: Optional(Nullable<ListCheckoutConfigurationsResponseDataItemVariant>.value(ListCheckoutConfigurationsResponseDataItemVariant(
                         adaptivePricingEnabled: true,
@@ -181,6 +183,7 @@ import WhopSDK
                       "purchase_url": "purchase_url",
                       "redirect_url": "redirect_url",
                       "three_ds_level": "mandate_challenge",
+                      "trial_eligibility": "once_per_variant",
                       "updated_at": "updated_at",
                       "variant": {
                         "adaptive_pricing_enabled": true,
@@ -234,6 +237,7 @@ import WhopSDK
                       "purchase_url": "purchase_url",
                       "redirect_url": "redirect_url",
                       "three_ds_level": "mandate_challenge",
+                      "trial_eligibility": "once_per_variant",
                       "updated_at": "updated_at",
                       "variant": {
                         "adaptive_pricing_enabled": true,
@@ -307,6 +311,7 @@ import WhopSDK
                     purchaseUrl: Optional(Nullable<String>.value("purchase_url")),
                     redirectUrl: Optional(Nullable<String>.value("redirect_url")),
                     threeDsLevel: Optional(Nullable<ListCheckoutConfigurationsResponseDataItemThreeDsLevel>.value(ListCheckoutConfigurationsResponseDataItemThreeDsLevel.mandateChallenge)),
+                    trialEligibility: ListCheckoutConfigurationsResponseDataItemTrialEligibility.oncePerVariant,
                     updatedAt: "updated_at",
                     variant: Optional(Nullable<ListCheckoutConfigurationsResponseDataItemVariant>.value(ListCheckoutConfigurationsResponseDataItemVariant(
                         adaptivePricingEnabled: true,
@@ -362,6 +367,7 @@ import WhopSDK
                     purchaseUrl: Optional(Nullable<String>.value("purchase_url")),
                     redirectUrl: Optional(Nullable<String>.value("redirect_url")),
                     threeDsLevel: Optional(Nullable<ListCheckoutConfigurationsResponseDataItemThreeDsLevel>.value(ListCheckoutConfigurationsResponseDataItemThreeDsLevel.mandateChallenge)),
+                    trialEligibility: ListCheckoutConfigurationsResponseDataItemTrialEligibility.oncePerVariant,
                     updatedAt: "updated_at",
                     variant: Optional(Nullable<ListCheckoutConfigurationsResponseDataItemVariant>.value(ListCheckoutConfigurationsResponseDataItemVariant(
                         adaptivePricingEnabled: true,
@@ -429,6 +435,7 @@ import WhopSDK
                   "purchase_url": "https://whop.com/checkout/ch_xxxxxxxxxxxxxx/",
                   "redirect_url": "https://shinetime.example/thanks",
                   "three_ds_level": "mandate_challenge",
+                  "trial_eligibility": "once_per_variant",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "variant": {
                     "adaptive_pricing_enabled": true,
@@ -484,6 +491,7 @@ import WhopSDK
             purchaseUrl: Optional(Nullable<String>.value("https://whop.com/checkout/ch_xxxxxxxxxxxxxx/")),
             redirectUrl: Optional(Nullable<String>.value("https://shinetime.example/thanks")),
             threeDsLevel: Optional(Nullable<CreateCheckoutConfigurationsResponseThreeDsLevel>.value(CreateCheckoutConfigurationsResponseThreeDsLevel.mandateChallenge)),
+            trialEligibility: CreateCheckoutConfigurationsResponseTrialEligibility.oncePerVariant,
             updatedAt: "2026-01-01T12:00:00.000Z",
             variant: Optional(Nullable<CreateCheckoutConfigurationsResponseVariant>.value(CreateCheckoutConfigurationsResponseVariant(
                 adaptivePricingEnabled: true,
@@ -552,6 +560,7 @@ import WhopSDK
                   "purchase_url": "purchase_url",
                   "redirect_url": "redirect_url",
                   "three_ds_level": "mandate_challenge",
+                  "trial_eligibility": "once_per_variant",
                   "updated_at": "updated_at",
                   "variant": {
                     "adaptive_pricing_enabled": true,
@@ -615,6 +624,7 @@ import WhopSDK
             purchaseUrl: Optional(Nullable<String>.value("purchase_url")),
             redirectUrl: Optional(Nullable<String>.value("redirect_url")),
             threeDsLevel: Optional(Nullable<CreateCheckoutConfigurationsResponseThreeDsLevel>.value(CreateCheckoutConfigurationsResponseThreeDsLevel.mandateChallenge)),
+            trialEligibility: CreateCheckoutConfigurationsResponseTrialEligibility.oncePerVariant,
             updatedAt: "updated_at",
             variant: Optional(Nullable<CreateCheckoutConfigurationsResponseVariant>.value(CreateCheckoutConfigurationsResponseVariant(
                 adaptivePricingEnabled: true,
@@ -674,6 +684,7 @@ import WhopSDK
                   "purchase_url": "https://whop.com/checkout/ch_xxxxxxxxxxxxxx/",
                   "redirect_url": "https://shinetime.example/thanks",
                   "three_ds_level": "mandate_challenge",
+                  "trial_eligibility": "once_per_variant",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "variant": {
                     "adaptive_pricing_enabled": true,
@@ -729,6 +740,7 @@ import WhopSDK
             purchaseUrl: Optional(Nullable<String>.value("https://whop.com/checkout/ch_xxxxxxxxxxxxxx/")),
             redirectUrl: Optional(Nullable<String>.value("https://shinetime.example/thanks")),
             threeDsLevel: Optional(Nullable<RetrieveCheckoutConfigurationsResponseThreeDsLevel>.value(RetrieveCheckoutConfigurationsResponseThreeDsLevel.mandateChallenge)),
+            trialEligibility: RetrieveCheckoutConfigurationsResponseTrialEligibility.oncePerVariant,
             updatedAt: "2026-01-01T12:00:00.000Z",
             variant: Optional(Nullable<RetrieveCheckoutConfigurationsResponseVariant>.value(RetrieveCheckoutConfigurationsResponseVariant(
                 adaptivePricingEnabled: true,
@@ -794,6 +806,7 @@ import WhopSDK
                   "purchase_url": "purchase_url",
                   "redirect_url": "redirect_url",
                   "three_ds_level": "mandate_challenge",
+                  "trial_eligibility": "once_per_variant",
                   "updated_at": "updated_at",
                   "variant": {
                     "adaptive_pricing_enabled": true,
@@ -857,6 +870,7 @@ import WhopSDK
             purchaseUrl: Optional(Nullable<String>.value("purchase_url")),
             redirectUrl: Optional(Nullable<String>.value("redirect_url")),
             threeDsLevel: Optional(Nullable<RetrieveCheckoutConfigurationsResponseThreeDsLevel>.value(RetrieveCheckoutConfigurationsResponseThreeDsLevel.mandateChallenge)),
+            trialEligibility: RetrieveCheckoutConfigurationsResponseTrialEligibility.oncePerVariant,
             updatedAt: "updated_at",
             variant: Optional(Nullable<RetrieveCheckoutConfigurationsResponseVariant>.value(RetrieveCheckoutConfigurationsResponseVariant(
                 adaptivePricingEnabled: true,

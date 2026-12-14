@@ -20,6 +20,8 @@ extension Requests {
         public let redirectUrl: Nullable<String>?
         /// 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy.
         public let threeDsLevel: Nullable<CreateCheckoutConfigurationsRequestThreeDsLevel>?
+        /// `once_per_variant` skips repeat trials. `always` ignores history and requires `plan:update`.
+        public let trialEligibility: CreateCheckoutConfigurationsRequestTrialEligibility?
         /// Variant attributes used to create or find a variant for this checkout configuration. Mutually exclusive with `variant_id`.
         public let variant: Nullable<CreateCheckoutConfigurationsRequestVariant>?
         /// Existing variant ID, prefixed `plan_`. Mutually exclusive with `variant`.
@@ -37,6 +39,7 @@ extension Requests {
             paymentMethodConfiguration: Nullable<CreateCheckoutConfigurationsRequestPaymentMethodConfiguration>? = nil,
             redirectUrl: Nullable<String>? = nil,
             threeDsLevel: Nullable<CreateCheckoutConfigurationsRequestThreeDsLevel>? = nil,
+            trialEligibility: CreateCheckoutConfigurationsRequestTrialEligibility? = nil,
             variant: Nullable<CreateCheckoutConfigurationsRequestVariant>? = nil,
             variantId: Nullable<String>? = nil,
             additionalProperties: [String: JSONValue] = .init()
@@ -50,6 +53,7 @@ extension Requests {
             self.paymentMethodConfiguration = paymentMethodConfiguration
             self.redirectUrl = redirectUrl
             self.threeDsLevel = threeDsLevel
+            self.trialEligibility = trialEligibility
             self.variant = variant
             self.variantId = variantId
             self.additionalProperties = additionalProperties
@@ -66,6 +70,7 @@ extension Requests {
             self.paymentMethodConfiguration = try container.decodeNullableIfPresent(CreateCheckoutConfigurationsRequestPaymentMethodConfiguration.self, forKey: .paymentMethodConfiguration)
             self.redirectUrl = try container.decodeNullableIfPresent(String.self, forKey: .redirectUrl)
             self.threeDsLevel = try container.decodeNullableIfPresent(CreateCheckoutConfigurationsRequestThreeDsLevel.self, forKey: .threeDsLevel)
+            self.trialEligibility = try container.decodeIfPresent(CreateCheckoutConfigurationsRequestTrialEligibility.self, forKey: .trialEligibility)
             self.variant = try container.decodeNullableIfPresent(CreateCheckoutConfigurationsRequestVariant.self, forKey: .variant)
             self.variantId = try container.decodeNullableIfPresent(String.self, forKey: .variantId)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -83,6 +88,7 @@ extension Requests {
             try container.encodeNullableIfPresent(self.paymentMethodConfiguration, forKey: .paymentMethodConfiguration)
             try container.encodeNullableIfPresent(self.redirectUrl, forKey: .redirectUrl)
             try container.encodeNullableIfPresent(self.threeDsLevel, forKey: .threeDsLevel)
+            try container.encodeIfPresent(self.trialEligibility, forKey: .trialEligibility)
             try container.encodeNullableIfPresent(self.variant, forKey: .variant)
             try container.encodeNullableIfPresent(self.variantId, forKey: .variantId)
         }
@@ -98,6 +104,7 @@ extension Requests {
             case paymentMethodConfiguration = "payment_method_configuration"
             case redirectUrl = "redirect_url"
             case threeDsLevel = "three_ds_level"
+            case trialEligibility = "trial_eligibility"
             case variant
             case variantId = "variant_id"
         }

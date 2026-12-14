@@ -24,6 +24,8 @@ public struct CheckoutConfiguration: Codable, Hashable, Sendable {
     public let redirectUrl: Nullable<String>
     /// 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy.
     public let threeDsLevel: Nullable<CheckoutConfigurationThreeDsLevel>
+    /// Free trial eligibility for the checkout variant. `once_per_variant` skips the trial if the buyer previously held the variant. `always` applies the configured trial regardless of buyer history.
+    public let trialEligibility: CheckoutConfigurationTrialEligibility
     /// When the checkout configuration was last updated, as an ISO 8601 timestamp.
     public let updatedAt: String
     /// Variant used for payment checkout. `null` in setup mode.
@@ -44,6 +46,7 @@ public struct CheckoutConfiguration: Codable, Hashable, Sendable {
         purchaseUrl: Nullable<String>,
         redirectUrl: Nullable<String>,
         threeDsLevel: Nullable<CheckoutConfigurationThreeDsLevel>,
+        trialEligibility: CheckoutConfigurationTrialEligibility,
         updatedAt: String,
         variant: Nullable<CheckoutConfigurationVariant>,
         additionalProperties: [String: JSONValue] = .init()
@@ -60,6 +63,7 @@ public struct CheckoutConfiguration: Codable, Hashable, Sendable {
         self.purchaseUrl = purchaseUrl
         self.redirectUrl = redirectUrl
         self.threeDsLevel = threeDsLevel
+        self.trialEligibility = trialEligibility
         self.updatedAt = updatedAt
         self.variant = variant
         self.additionalProperties = additionalProperties
@@ -79,6 +83,7 @@ public struct CheckoutConfiguration: Codable, Hashable, Sendable {
         self.purchaseUrl = try container.decode(Nullable<String>.self, forKey: .purchaseUrl)
         self.redirectUrl = try container.decode(Nullable<String>.self, forKey: .redirectUrl)
         self.threeDsLevel = try container.decode(Nullable<CheckoutConfigurationThreeDsLevel>.self, forKey: .threeDsLevel)
+        self.trialEligibility = try container.decode(CheckoutConfigurationTrialEligibility.self, forKey: .trialEligibility)
         self.updatedAt = try container.decode(String.self, forKey: .updatedAt)
         self.variant = try container.decode(Nullable<CheckoutConfigurationVariant>.self, forKey: .variant)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -99,6 +104,7 @@ public struct CheckoutConfiguration: Codable, Hashable, Sendable {
         try container.encode(self.purchaseUrl, forKey: .purchaseUrl)
         try container.encode(self.redirectUrl, forKey: .redirectUrl)
         try container.encode(self.threeDsLevel, forKey: .threeDsLevel)
+        try container.encode(self.trialEligibility, forKey: .trialEligibility)
         try container.encode(self.updatedAt, forKey: .updatedAt)
         try container.encode(self.variant, forKey: .variant)
     }
@@ -117,6 +123,7 @@ public struct CheckoutConfiguration: Codable, Hashable, Sendable {
         case purchaseUrl = "purchase_url"
         case redirectUrl = "redirect_url"
         case threeDsLevel = "three_ds_level"
+        case trialEligibility = "trial_eligibility"
         case updatedAt = "updated_at"
         case variant
     }
