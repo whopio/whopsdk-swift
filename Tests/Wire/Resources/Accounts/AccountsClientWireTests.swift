@@ -282,7 +282,8 @@ import WhopSDK
                         "pending_balance_delay_days": 0,
                         "reserve": {
                           "hold_period_days": 14,
-                          "percentage": 15
+                          "percentage": 15,
+                          "set_by": "whop"
                         },
                         "resolution_center_auto_refund": {
                           "card_threshold_usd": 49.99,
@@ -994,7 +995,8 @@ import WhopSDK
                         pendingBalanceDelayDays: 0,
                         reserve: AccountReserveControl(
                             holdPeriodDays: 14,
-                            percentage: Nullable<Double>.value(15)
+                            percentage: Nullable<Double>.value(15),
+                            setBy: AccountReserveControlSetBy.whop
                         ),
                         resolutionCenterAutoRefund: AccountResolutionCenterAutoRefundControl(
                             cardThresholdUsd: Nullable<Double>.value(49.99),
@@ -1777,7 +1779,8 @@ import WhopSDK
                         "pending_balance_delay_days": 1,
                         "reserve": {
                           "hold_period_days": 1,
-                          "percentage": 1.1
+                          "percentage": 1.1,
+                          "set_by": "whop"
                         },
                         "resolution_center_auto_refund": {
                           "card_threshold_usd": 1.1,
@@ -2601,7 +2604,8 @@ import WhopSDK
                         "pending_balance_delay_days": 1,
                         "reserve": {
                           "hold_period_days": 1,
-                          "percentage": 1.1
+                          "percentage": 1.1,
+                          "set_by": "whop"
                         },
                         "resolution_center_auto_refund": {
                           "card_threshold_usd": 1.1,
@@ -3455,7 +3459,8 @@ import WhopSDK
                         pendingBalanceDelayDays: 1,
                         reserve: AccountReserveControl(
                             holdPeriodDays: 1,
-                            percentage: Nullable<Double>.value(1.1)
+                            percentage: Nullable<Double>.value(1.1),
+                            setBy: AccountReserveControlSetBy.whop
                         ),
                         resolutionCenterAutoRefund: AccountResolutionCenterAutoRefundControl(
                             cardThresholdUsd: Nullable<Double>.value(1.1),
@@ -4303,7 +4308,8 @@ import WhopSDK
                         pendingBalanceDelayDays: 1,
                         reserve: AccountReserveControl(
                             holdPeriodDays: 1,
-                            percentage: Nullable<Double>.value(1.1)
+                            percentage: Nullable<Double>.value(1.1),
+                            setBy: AccountReserveControlSetBy.whop
                         ),
                         resolutionCenterAutoRefund: AccountResolutionCenterAutoRefundControl(
                             cardThresholdUsd: Nullable<Double>.value(1.1),
@@ -5090,7 +5096,8 @@ import WhopSDK
                     "pending_balance_delay_days": 0,
                     "reserve": {
                       "hold_period_days": 14,
-                      "percentage": 15
+                      "percentage": 15,
+                      "set_by": "whop"
                     },
                     "resolution_center_auto_refund": {
                       "card_threshold_usd": 49.99,
@@ -5796,7 +5803,8 @@ import WhopSDK
                 pendingBalanceDelayDays: 0,
                 reserve: AccountReserveControl(
                     holdPeriodDays: 14,
-                    percentage: Nullable<Double>.value(15)
+                    percentage: Nullable<Double>.value(15),
+                    setBy: AccountReserveControlSetBy.whop
                 ),
                 resolutionCenterAutoRefund: AccountResolutionCenterAutoRefundControl(
                     cardThresholdUsd: Nullable<Double>.value(49.99),
@@ -6572,7 +6580,8 @@ import WhopSDK
                     "pending_balance_delay_days": 1,
                     "reserve": {
                       "hold_period_days": 1,
-                      "percentage": 1.1
+                      "percentage": 1.1,
+                      "set_by": "whop"
                     },
                     "resolution_center_auto_refund": {
                       "card_threshold_usd": 1.1,
@@ -7479,7 +7488,8 @@ import WhopSDK
                 pendingBalanceDelayDays: 1,
                 reserve: AccountReserveControl(
                     holdPeriodDays: 1,
-                    percentage: Nullable<Double>.value(1.1)
+                    percentage: Nullable<Double>.value(1.1),
+                    setBy: AccountReserveControlSetBy.whop
                 ),
                 resolutionCenterAutoRefund: AccountResolutionCenterAutoRefundControl(
                     cardThresholdUsd: Nullable<Double>.value(1.1),
@@ -8324,7 +8334,8 @@ import WhopSDK
                     "pending_balance_delay_days": 0,
                     "reserve": {
                       "hold_period_days": 14,
-                      "percentage": 15
+                      "percentage": 15,
+                      "set_by": "whop"
                     },
                     "resolution_center_auto_refund": {
                       "card_threshold_usd": 49.99,
@@ -9030,7 +9041,8 @@ import WhopSDK
                 pendingBalanceDelayDays: 0,
                 reserve: AccountReserveControl(
                     holdPeriodDays: 14,
-                    percentage: Nullable<Double>.value(15)
+                    percentage: Nullable<Double>.value(15),
+                    setBy: AccountReserveControlSetBy.whop
                 ),
                 resolutionCenterAutoRefund: AccountResolutionCenterAutoRefundControl(
                     cardThresholdUsd: Nullable<Double>.value(49.99),
@@ -9803,7 +9815,8 @@ import WhopSDK
                     "pending_balance_delay_days": 1,
                     "reserve": {
                       "hold_period_days": 1,
-                      "percentage": 1.1
+                      "percentage": 1.1,
+                      "set_by": "whop"
                     },
                     "resolution_center_auto_refund": {
                       "card_threshold_usd": 1.1,
@@ -10710,7 +10723,8 @@ import WhopSDK
                 pendingBalanceDelayDays: 1,
                 reserve: AccountReserveControl(
                     holdPeriodDays: 1,
-                    percentage: Nullable<Double>.value(1.1)
+                    percentage: Nullable<Double>.value(1.1),
+                    setBy: AccountReserveControlSetBy.whop
                 ),
                 resolutionCenterAutoRefund: AccountResolutionCenterAutoRefundControl(
                     cardThresholdUsd: Nullable<Double>.value(1.1),
@@ -11668,7 +11682,8 @@ import WhopSDK
                     "pending_balance_delay_days": 0,
                     "reserve": {
                       "hold_period_days": 14,
-                      "percentage": 15
+                      "percentage": 15,
+                      "set_by": "whop"
                     },
                     "resolution_center_auto_refund": {
                       "card_threshold_usd": 49.99,
@@ -12374,7 +12389,8 @@ import WhopSDK
                 pendingBalanceDelayDays: 0,
                 reserve: AccountReserveControl(
                     holdPeriodDays: 14,
-                    percentage: Nullable<Double>.value(15)
+                    percentage: Nullable<Double>.value(15),
+                    setBy: AccountReserveControlSetBy.whop
                 ),
                 resolutionCenterAutoRefund: AccountResolutionCenterAutoRefundControl(
                     cardThresholdUsd: Nullable<Double>.value(49.99),
@@ -13150,7 +13166,8 @@ import WhopSDK
                     "pending_balance_delay_days": 1,
                     "reserve": {
                       "hold_period_days": 1,
-                      "percentage": 1.1
+                      "percentage": 1.1,
+                      "set_by": "whop"
                     },
                     "resolution_center_auto_refund": {
                       "card_threshold_usd": 1.1,
@@ -14057,7 +14074,8 @@ import WhopSDK
                 pendingBalanceDelayDays: 1,
                 reserve: AccountReserveControl(
                     holdPeriodDays: 1,
-                    percentage: Nullable<Double>.value(1.1)
+                    percentage: Nullable<Double>.value(1.1),
+                    setBy: AccountReserveControlSetBy.whop
                 ),
                 resolutionCenterAutoRefund: AccountResolutionCenterAutoRefundControl(
                     cardThresholdUsd: Nullable<Double>.value(1.1),
@@ -14958,7 +14976,8 @@ import WhopSDK
                     "pending_balance_delay_days": 0,
                     "reserve": {
                       "hold_period_days": 14,
-                      "percentage": 15
+                      "percentage": 15,
+                      "set_by": "whop"
                     },
                     "resolution_center_auto_refund": {
                       "card_threshold_usd": 49.99,
@@ -15664,7 +15683,8 @@ import WhopSDK
                 pendingBalanceDelayDays: 0,
                 reserve: AccountReserveControl(
                     holdPeriodDays: 14,
-                    percentage: Nullable<Double>.value(15)
+                    percentage: Nullable<Double>.value(15),
+                    setBy: AccountReserveControlSetBy.whop
                 ),
                 resolutionCenterAutoRefund: AccountResolutionCenterAutoRefundControl(
                     cardThresholdUsd: Nullable<Double>.value(49.99),
@@ -16441,7 +16461,8 @@ import WhopSDK
                     "pending_balance_delay_days": 1,
                     "reserve": {
                       "hold_period_days": 1,
-                      "percentage": 1.1
+                      "percentage": 1.1,
+                      "set_by": "whop"
                     },
                     "resolution_center_auto_refund": {
                       "card_threshold_usd": 1.1,
@@ -17348,7 +17369,8 @@ import WhopSDK
                 pendingBalanceDelayDays: 1,
                 reserve: AccountReserveControl(
                     holdPeriodDays: 1,
-                    percentage: Nullable<Double>.value(1.1)
+                    percentage: Nullable<Double>.value(1.1),
+                    setBy: AccountReserveControlSetBy.whop
                 ),
                 resolutionCenterAutoRefund: AccountResolutionCenterAutoRefundControl(
                     cardThresholdUsd: Nullable<Double>.value(1.1),
@@ -18393,7 +18415,8 @@ import WhopSDK
                     "pending_balance_delay_days": 0,
                     "reserve": {
                       "hold_period_days": 14,
-                      "percentage": 15
+                      "percentage": 15,
+                      "set_by": "whop"
                     },
                     "resolution_center_auto_refund": {
                       "card_threshold_usd": 49.99,
@@ -19099,7 +19122,8 @@ import WhopSDK
                 pendingBalanceDelayDays: 0,
                 reserve: AccountReserveControl(
                     holdPeriodDays: 14,
-                    percentage: Nullable<Double>.value(15)
+                    percentage: Nullable<Double>.value(15),
+                    setBy: AccountReserveControlSetBy.whop
                 ),
                 resolutionCenterAutoRefund: AccountResolutionCenterAutoRefundControl(
                     cardThresholdUsd: Nullable<Double>.value(49.99),
@@ -19875,7 +19899,8 @@ import WhopSDK
                     "pending_balance_delay_days": 1,
                     "reserve": {
                       "hold_period_days": 1,
-                      "percentage": 1.1
+                      "percentage": 1.1,
+                      "set_by": "whop"
                     },
                     "resolution_center_auto_refund": {
                       "card_threshold_usd": 1.1,
@@ -20782,7 +20807,8 @@ import WhopSDK
                 pendingBalanceDelayDays: 1,
                 reserve: AccountReserveControl(
                     holdPeriodDays: 1,
-                    percentage: Nullable<Double>.value(1.1)
+                    percentage: Nullable<Double>.value(1.1),
+                    setBy: AccountReserveControlSetBy.whop
                 ),
                 resolutionCenterAutoRefund: AccountResolutionCenterAutoRefundControl(
                     cardThresholdUsd: Nullable<Double>.value(1.1),
