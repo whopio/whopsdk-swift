@@ -1,6 +1,8 @@
 import Foundation
 
 public struct AccountPaymentControls: Codable, Hashable, Sendable {
+    /// Highest amount a buyer can pay in one purchase at this account. A purchase in another currency is converted to USD and checked against it. Bank wire and ACH push payments can go above it. The account cannot change it itself. `null` when unavailable.
+    public let checkoutLimit: Nullable<Money>
     /// Automatic refund settings for pre-chargeback dispute alerts.
     public let disputeAlertAutoRefund: AccountDisputeAlertAutoRefundControl
     /// Fee charged for each dispute alert in USD. `null` when unavailable.
@@ -31,6 +33,7 @@ public struct AccountPaymentControls: Codable, Hashable, Sendable {
     public let additionalProperties: [String: JSONValue]
 
     public init(
+        checkoutLimit: Nullable<Money>,
         disputeAlertAutoRefund: AccountDisputeAlertAutoRefundControl,
         disputeAlertFeeUsd: Nullable<Double>,
         disputeInsurance: Nullable<AccountDisputeInsurance>,
@@ -47,6 +50,7 @@ public struct AccountPaymentControls: Codable, Hashable, Sendable {
         withdrawalSchedule: AccountWithdrawalScheduleControl,
         additionalProperties: [String: JSONValue] = .init()
     ) {
+        self.checkoutLimit = checkoutLimit
         self.disputeAlertAutoRefund = disputeAlertAutoRefund
         self.disputeAlertFeeUsd = disputeAlertFeeUsd
         self.disputeInsurance = disputeInsurance
@@ -66,6 +70,7 @@ public struct AccountPaymentControls: Codable, Hashable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.checkoutLimit = try container.decode(Nullable<Money>.self, forKey: .checkoutLimit)
         self.disputeAlertAutoRefund = try container.decode(AccountDisputeAlertAutoRefundControl.self, forKey: .disputeAlertAutoRefund)
         self.disputeAlertFeeUsd = try container.decode(Nullable<Double>.self, forKey: .disputeAlertFeeUsd)
         self.disputeInsurance = try container.decode(Nullable<AccountDisputeInsurance>.self, forKey: .disputeInsurance)
@@ -86,6 +91,7 @@ public struct AccountPaymentControls: Codable, Hashable, Sendable {
     public func encode(to encoder: Encoder) throws -> Void {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
+        try container.encode(self.checkoutLimit, forKey: .checkoutLimit)
         try container.encode(self.disputeAlertAutoRefund, forKey: .disputeAlertAutoRefund)
         try container.encode(self.disputeAlertFeeUsd, forKey: .disputeAlertFeeUsd)
         try container.encode(self.disputeInsurance, forKey: .disputeInsurance)
@@ -104,6 +110,7 @@ public struct AccountPaymentControls: Codable, Hashable, Sendable {
 
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
+        case checkoutLimit = "checkout_limit"
         case disputeAlertAutoRefund = "dispute_alert_auto_refund"
         case disputeAlertFeeUsd = "dispute_alert_fee_usd"
         case disputeInsurance = "dispute_insurance"

@@ -108,7 +108,6 @@ import WhopSDK
                         "kind": null,
                         "status": "approved"
                       },
-                      "checkout_limit_usd": 2500,
                       "collect_vat_id": false,
                       "company_formation": {
                         "documents": [
@@ -259,6 +258,12 @@ import WhopSDK
                         "whop_partner_verified_at": null
                       },
                       "payment_controls": {
+                        "checkout_limit": {
+                          "amount": "-1234.56",
+                          "currency": "usd",
+                          "decimals": 2,
+                          "display_decimals": 2
+                        },
                         "dispute_alert_auto_refund": {
                           "locked": false,
                           "threshold_usd": 500
@@ -815,7 +820,6 @@ import WhopSDK
                         kind: .null,
                         status: AccountCardsStatus.approved
                     )),
-                    checkoutLimitUsd: 2500,
                     collectVatId: false,
                     companyFormation: AccountCompanyFormation(
                         documents: Optional([
@@ -966,6 +970,12 @@ import WhopSDK
                         whopPartnerVerifiedAt: .null
                     ))),
                     paymentControls: Nullable<AccountPaymentControls>.value(AccountPaymentControls(
+                        checkoutLimit: Nullable<Money>.value(Money(
+                            amount: "-1234.56",
+                            currency: "usd",
+                            decimals: 2,
+                            displayDecimals: 2
+                        )),
                         disputeAlertAutoRefund: AccountDisputeAlertAutoRefundControl(
                             locked: false,
                             thresholdUsd: Nullable<Double>.value(500)
@@ -1565,7 +1575,6 @@ import WhopSDK
                         "kind": "individual",
                         "status": "approved"
                       },
-                      "checkout_limit_usd": 1,
                       "collect_vat_id": true,
                       "company_formation": {
                         "documents": [
@@ -1734,6 +1743,12 @@ import WhopSDK
                         "whop_partner_verified_at": "whop_partner_verified_at"
                       },
                       "payment_controls": {
+                        "checkout_limit": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        },
                         "dispute_alert_auto_refund": {
                           "locked": true,
                           "threshold_usd": 1.1
@@ -2384,7 +2399,6 @@ import WhopSDK
                         "kind": "individual",
                         "status": "approved"
                       },
-                      "checkout_limit_usd": 1,
                       "collect_vat_id": true,
                       "company_formation": {
                         "documents": [
@@ -2553,6 +2567,12 @@ import WhopSDK
                         "whop_partner_verified_at": "whop_partner_verified_at"
                       },
                       "payment_controls": {
+                        "checkout_limit": {
+                          "amount": "amount",
+                          "currency": "currency",
+                          "decimals": 1,
+                          "display_decimals": 1
+                        },
                         "dispute_alert_auto_refund": {
                           "locked": true,
                           "threshold_usd": 1.1
@@ -3225,7 +3245,6 @@ import WhopSDK
                         kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                         status: AccountCardsStatus.approved
                     )),
-                    checkoutLimitUsd: 1,
                     collectVatId: true,
                     companyFormation: AccountCompanyFormation(
                         documents: Optional([
@@ -3398,6 +3417,12 @@ import WhopSDK
                         whopPartnerVerifiedAt: Nullable<String>.value("whop_partner_verified_at")
                     ))),
                     paymentControls: Nullable<AccountPaymentControls>.value(AccountPaymentControls(
+                        checkoutLimit: Nullable<Money>.value(Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        )),
                         disputeAlertAutoRefund: AccountDisputeAlertAutoRefundControl(
                             locked: true,
                             thresholdUsd: Nullable<Double>.value(1.1)
@@ -4068,7 +4093,6 @@ import WhopSDK
                         kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                         status: AccountCardsStatus.approved
                     )),
-                    checkoutLimitUsd: 1,
                     collectVatId: true,
                     companyFormation: AccountCompanyFormation(
                         documents: Optional([
@@ -4241,6 +4265,12 @@ import WhopSDK
                         whopPartnerVerifiedAt: Nullable<String>.value("whop_partner_verified_at")
                     ))),
                     paymentControls: Nullable<AccountPaymentControls>.value(AccountPaymentControls(
+                        checkoutLimit: Nullable<Money>.value(Money(
+                            amount: "amount",
+                            currency: "currency",
+                            decimals: 1,
+                            displayDecimals: 1
+                        )),
                         disputeAlertAutoRefund: AccountDisputeAlertAutoRefundControl(
                             locked: true,
                             thresholdUsd: Nullable<Double>.value(1.1)
@@ -4882,7 +4912,6 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
-                  "checkout_limit_usd": 2500,
                   "collect_vat_id": false,
                   "company_formation": {
                     "documents": [
@@ -5034,6 +5063,12 @@ import WhopSDK
                     "whop_partner_verified_at": "whop_partner_verified_at"
                   },
                   "payment_controls": {
+                    "checkout_limit": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
                     "dispute_alert_auto_refund": {
                       "locked": false,
                       "threshold_usd": 500
@@ -5583,7 +5618,6 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
-            checkoutLimitUsd: 2500,
             collectVatId: false,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
@@ -5735,6 +5769,12 @@ import WhopSDK
                 whopPartnerVerifiedAt: Nullable<String>.value("whop_partner_verified_at")
             ))),
             paymentControls: Nullable<AccountPaymentControls>.value(AccountPaymentControls(
+                checkoutLimit: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
                 disputeAlertAutoRefund: AccountDisputeAlertAutoRefundControl(
                     locked: false,
                     thresholdUsd: Nullable<Double>.value(500)
@@ -6330,7 +6370,6 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
-                  "checkout_limit_usd": 1,
                   "collect_vat_id": true,
                   "company_formation": {
                     "documents": [
@@ -6499,6 +6538,12 @@ import WhopSDK
                     "whop_partner_verified_at": "whop_partner_verified_at"
                   },
                   "payment_controls": {
+                    "checkout_limit": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
                     "dispute_alert_auto_refund": {
                       "locked": true,
                       "threshold_usd": 1.1
@@ -7224,7 +7269,6 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
-            checkoutLimitUsd: 1,
             collectVatId: true,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
@@ -7397,6 +7441,12 @@ import WhopSDK
                 whopPartnerVerifiedAt: Nullable<String>.value("whop_partner_verified_at")
             ))),
             paymentControls: Nullable<AccountPaymentControls>.value(AccountPaymentControls(
+                checkoutLimit: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
                 disputeAlertAutoRefund: AccountDisputeAlertAutoRefundControl(
                     locked: true,
                     thresholdUsd: Nullable<Double>.value(1.1)
@@ -8096,7 +8146,6 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
-                  "checkout_limit_usd": 2500,
                   "collect_vat_id": false,
                   "company_formation": {
                     "documents": [
@@ -8248,6 +8297,12 @@ import WhopSDK
                     "whop_partner_verified_at": "whop_partner_verified_at"
                   },
                   "payment_controls": {
+                    "checkout_limit": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
                     "dispute_alert_auto_refund": {
                       "locked": false,
                       "threshold_usd": 500
@@ -8797,7 +8852,6 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
-            checkoutLimitUsd: 2500,
             collectVatId: false,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
@@ -8949,6 +9003,12 @@ import WhopSDK
                 whopPartnerVerifiedAt: Nullable<String>.value("whop_partner_verified_at")
             ))),
             paymentControls: Nullable<AccountPaymentControls>.value(AccountPaymentControls(
+                checkoutLimit: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
                 disputeAlertAutoRefund: AccountDisputeAlertAutoRefundControl(
                     locked: false,
                     thresholdUsd: Nullable<Double>.value(500)
@@ -9541,7 +9601,6 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
-                  "checkout_limit_usd": 1,
                   "collect_vat_id": true,
                   "company_formation": {
                     "documents": [
@@ -9710,6 +9769,12 @@ import WhopSDK
                     "whop_partner_verified_at": "whop_partner_verified_at"
                   },
                   "payment_controls": {
+                    "checkout_limit": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
                     "dispute_alert_auto_refund": {
                       "locked": true,
                       "threshold_usd": 1.1
@@ -10435,7 +10500,6 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
-            checkoutLimitUsd: 1,
             collectVatId: true,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
@@ -10608,6 +10672,12 @@ import WhopSDK
                 whopPartnerVerifiedAt: Nullable<String>.value("whop_partner_verified_at")
             ))),
             paymentControls: Nullable<AccountPaymentControls>.value(AccountPaymentControls(
+                checkoutLimit: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
                 disputeAlertAutoRefund: AccountDisputeAlertAutoRefundControl(
                     locked: true,
                     thresholdUsd: Nullable<Double>.value(1.1)
@@ -11420,7 +11490,6 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
-                  "checkout_limit_usd": 2500,
                   "collect_vat_id": false,
                   "company_formation": {
                     "documents": [
@@ -11572,6 +11641,12 @@ import WhopSDK
                     "whop_partner_verified_at": "whop_partner_verified_at"
                   },
                   "payment_controls": {
+                    "checkout_limit": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
                     "dispute_alert_auto_refund": {
                       "locked": false,
                       "threshold_usd": 500
@@ -12121,7 +12196,6 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
-            checkoutLimitUsd: 2500,
             collectVatId: false,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
@@ -12273,6 +12347,12 @@ import WhopSDK
                 whopPartnerVerifiedAt: Nullable<String>.value("whop_partner_verified_at")
             ))),
             paymentControls: Nullable<AccountPaymentControls>.value(AccountPaymentControls(
+                checkoutLimit: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
                 disputeAlertAutoRefund: AccountDisputeAlertAutoRefundControl(
                     locked: false,
                     thresholdUsd: Nullable<Double>.value(500)
@@ -12868,7 +12948,6 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
-                  "checkout_limit_usd": 1,
                   "collect_vat_id": true,
                   "company_formation": {
                     "documents": [
@@ -13037,6 +13116,12 @@ import WhopSDK
                     "whop_partner_verified_at": "whop_partner_verified_at"
                   },
                   "payment_controls": {
+                    "checkout_limit": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
                     "dispute_alert_auto_refund": {
                       "locked": true,
                       "threshold_usd": 1.1
@@ -13762,7 +13847,6 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
-            checkoutLimitUsd: 1,
             collectVatId: true,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
@@ -13935,6 +14019,12 @@ import WhopSDK
                 whopPartnerVerifiedAt: Nullable<String>.value("whop_partner_verified_at")
             ))),
             paymentControls: Nullable<AccountPaymentControls>.value(AccountPaymentControls(
+                checkoutLimit: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
                 disputeAlertAutoRefund: AccountDisputeAlertAutoRefundControl(
                     locked: true,
                     thresholdUsd: Nullable<Double>.value(1.1)
@@ -14690,7 +14780,6 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
-                  "checkout_limit_usd": 2500,
                   "collect_vat_id": false,
                   "company_formation": {
                     "documents": [
@@ -14842,6 +14931,12 @@ import WhopSDK
                     "whop_partner_verified_at": "whop_partner_verified_at"
                   },
                   "payment_controls": {
+                    "checkout_limit": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
                     "dispute_alert_auto_refund": {
                       "locked": false,
                       "threshold_usd": 500
@@ -15391,7 +15486,6 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
-            checkoutLimitUsd: 2500,
             collectVatId: false,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
@@ -15543,6 +15637,12 @@ import WhopSDK
                 whopPartnerVerifiedAt: Nullable<String>.value("whop_partner_verified_at")
             ))),
             paymentControls: Nullable<AccountPaymentControls>.value(AccountPaymentControls(
+                checkoutLimit: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
                 disputeAlertAutoRefund: AccountDisputeAlertAutoRefundControl(
                     locked: false,
                     thresholdUsd: Nullable<Double>.value(500)
@@ -16139,7 +16239,6 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
-                  "checkout_limit_usd": 1,
                   "collect_vat_id": true,
                   "company_formation": {
                     "documents": [
@@ -16308,6 +16407,12 @@ import WhopSDK
                     "whop_partner_verified_at": "whop_partner_verified_at"
                   },
                   "payment_controls": {
+                    "checkout_limit": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
                     "dispute_alert_auto_refund": {
                       "locked": true,
                       "threshold_usd": 1.1
@@ -17033,7 +17138,6 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
-            checkoutLimitUsd: 1,
             collectVatId: true,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
@@ -17206,6 +17310,12 @@ import WhopSDK
                 whopPartnerVerifiedAt: Nullable<String>.value("whop_partner_verified_at")
             ))),
             paymentControls: Nullable<AccountPaymentControls>.value(AccountPaymentControls(
+                checkoutLimit: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
                 disputeAlertAutoRefund: AccountDisputeAlertAutoRefundControl(
                     locked: true,
                     thresholdUsd: Nullable<Double>.value(1.1)
@@ -18105,7 +18215,6 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
-                  "checkout_limit_usd": 2500,
                   "collect_vat_id": false,
                   "company_formation": {
                     "documents": [
@@ -18257,6 +18366,12 @@ import WhopSDK
                     "whop_partner_verified_at": "whop_partner_verified_at"
                   },
                   "payment_controls": {
+                    "checkout_limit": {
+                      "amount": "-1234.56",
+                      "currency": "usd",
+                      "decimals": 2,
+                      "display_decimals": 2
+                    },
                     "dispute_alert_auto_refund": {
                       "locked": false,
                       "threshold_usd": 500
@@ -18806,7 +18921,6 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
-            checkoutLimitUsd: 2500,
             collectVatId: false,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
@@ -18958,6 +19072,12 @@ import WhopSDK
                 whopPartnerVerifiedAt: Nullable<String>.value("whop_partner_verified_at")
             ))),
             paymentControls: Nullable<AccountPaymentControls>.value(AccountPaymentControls(
+                checkoutLimit: Nullable<Money>.value(Money(
+                    amount: "-1234.56",
+                    currency: "usd",
+                    decimals: 2,
+                    displayDecimals: 2
+                )),
                 disputeAlertAutoRefund: AccountDisputeAlertAutoRefundControl(
                     locked: false,
                     thresholdUsd: Nullable<Double>.value(500)
@@ -19553,7 +19673,6 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
-                  "checkout_limit_usd": 1,
                   "collect_vat_id": true,
                   "company_formation": {
                     "documents": [
@@ -19722,6 +19841,12 @@ import WhopSDK
                     "whop_partner_verified_at": "whop_partner_verified_at"
                   },
                   "payment_controls": {
+                    "checkout_limit": {
+                      "amount": "amount",
+                      "currency": "currency",
+                      "decimals": 1,
+                      "display_decimals": 1
+                    },
                     "dispute_alert_auto_refund": {
                       "locked": true,
                       "threshold_usd": 1.1
@@ -20447,7 +20572,6 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
-            checkoutLimitUsd: 1,
             collectVatId: true,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
@@ -20620,6 +20744,12 @@ import WhopSDK
                 whopPartnerVerifiedAt: Nullable<String>.value("whop_partner_verified_at")
             ))),
             paymentControls: Nullable<AccountPaymentControls>.value(AccountPaymentControls(
+                checkoutLimit: Nullable<Money>.value(Money(
+                    amount: "amount",
+                    currency: "currency",
+                    decimals: 1,
+                    displayDecimals: 1
+                )),
                 disputeAlertAutoRefund: AccountDisputeAlertAutoRefundControl(
                     locked: true,
                     thresholdUsd: Nullable<Double>.value(1.1)
