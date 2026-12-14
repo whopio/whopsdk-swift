@@ -12,7 +12,7 @@ public struct PaymentInputVariant: Codable, Hashable, Sendable {
     public let billingType: Nullable<PaymentInputVariantBillingType>?
     /// Currency code for the variant prices.
     public let currency: PaymentInputVariantCurrency
-    /// Variant description.
+    /// Variant description. Maximum 1000 characters.
     public let description: Nullable<String>?
     /// Days until access expires.
     public let expirationDays: Nullable<Int>?

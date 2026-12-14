@@ -12,13 +12,13 @@ public struct CreateCheckoutConfigurationsRequestVariant: Codable, Hashable, Sen
     public let billingType: Nullable<CreateCheckoutConfigurationsRequestVariantBillingType>?
     /// Three-letter ISO currency code for the variant's prices.
     public let currency: Nullable<String>?
-    /// Customer-visible variant description.
+    /// Customer-visible variant description. Maximum 1000 characters.
     public let description: Nullable<String>?
     /// Access duration in days for expiration-based variants.
     public let expirationDays: Nullable<Int>?
     /// Whether to create a new variant instead of reusing a matching one.
     public let forceCreateNewPlan: Nullable<Bool>?
-    /// Initial purchase price in the variant currency.
+    /// Initial purchase price in the variant currency. Omit it for 0.
     public let initialPrice: Nullable<Double>?
     /// Custom key-value metadata stored on the variant.
     public let metadata: Nullable<[String: JSONValue]>?
@@ -30,9 +30,9 @@ public struct CreateCheckoutConfigurationsRequestVariant: Codable, Hashable, Sen
     public let productId: Nullable<String>?
     /// Sales method for the variant.
     public let releaseMethod: Nullable<CreateCheckoutConfigurationsRequestVariantReleaseMethod>?
-    /// Recurring price charged each billing period.
+    /// Recurring price charged each billing period. Omit it for 0.
     public let renewalPrice: Nullable<Double>?
-    /// Units available for purchase.
+    /// Units available for purchase. Omit it for unlimited stock.
     public let stock: Nullable<Int>?
     /// 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default.
     public let threeDsLevel: Nullable<CreateCheckoutConfigurationsRequestVariantThreeDsLevel>?

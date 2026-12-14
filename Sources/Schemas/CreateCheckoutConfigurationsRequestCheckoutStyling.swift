@@ -5,6 +5,7 @@ public struct CreateCheckoutConfigurationsRequestCheckoutStyling: Codable, Hasha
     public let backgroundColor: Nullable<String>?
     public let borderStyle: Nullable<CreateCheckoutConfigurationsRequestCheckoutStylingBorderStyle>?
     public let buttonColor: Nullable<String>?
+    /// One of `system`, `roboto`, `open_sans`.
     public let fontFamily: Nullable<String>?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]

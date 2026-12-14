@@ -5,7 +5,7 @@ public struct CreateVariantsRequestCustomFieldsItem: Codable, Hashable, Sendable
     public let fieldType: CreateVariantsRequestCustomFieldsItemFieldType?
     /// The ID of the custom field (if being updated).
     public let id: String?
-    /// The name of the custom field.
+    /// The question shown at checkout. Required for a new field.
     public let name: String?
     /// The order of the field.
     public let order: Int?

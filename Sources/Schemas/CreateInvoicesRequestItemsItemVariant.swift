@@ -12,7 +12,7 @@ public struct CreateInvoicesRequestItemsItemVariant: Codable, Hashable, Sendable
     public let billingType: Nullable<CreateInvoicesRequestItemsItemVariantBillingType>?
     /// Currency code for the variant prices.
     public let currency: CreateInvoicesRequestItemsItemVariantCurrency
-    /// Variant description.
+    /// Variant description. Maximum 1000 characters.
     public let description: Nullable<String>?
     /// Days until access expires.
     public let expirationDays: Nullable<Int>?
