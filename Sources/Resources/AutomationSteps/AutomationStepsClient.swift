@@ -192,7 +192,7 @@ public final class AutomationStepsClient: Sendable {
     ///
     ///     _ = try await client.automationSteps.preview(
     ///         id: "id",
-    ///         request: .init(memberId: "mber_xxxxxxxxxxxxxx")
+    ///         request: .init()
     ///     )
     /// }
     ///

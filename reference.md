@@ -9822,7 +9822,7 @@ private func main() async throws {
 
     _ = try await client.automationSteps.preview(
         id: "id",
-        request: .init(memberId: "mber_xxxxxxxxxxxxxx")
+        request: .init()
     )
 }
 

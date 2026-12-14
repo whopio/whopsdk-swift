@@ -908,7 +908,7 @@ import WhopSDK
         )
         let response = try await client.automationSteps.preview(
             id: "id",
-            request: .init(memberId: "mber_xxxxxxxxxxxxxx"),
+            request: .init(),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -949,7 +949,7 @@ import WhopSDK
         )
         let response = try await client.automationSteps.preview(
             id: "id",
-            request: .init(memberId: "member_id"),
+            request: .init(),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
