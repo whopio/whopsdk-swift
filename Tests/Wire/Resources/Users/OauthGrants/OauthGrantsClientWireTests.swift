@@ -255,4 +255,94 @@ import WhopSDK
         )
         try #require(response == expectedResponse)
     }
+
+    @Test func revoke1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "account_id": "biz_xxxxxxxxxxxxxx",
+                  "app_id": "app_xxxxxxxxxxxxxx",
+                  "authorized_at": "2026-01-01T12:00:00.000Z",
+                  "created_at": "2026-01-01T12:00:00.000Z",
+                  "id": "oag_xxxxxxxxxxxxxx",
+                  "redirect_url": "https://Booking.Shinetime.example:8443/oauth/Callback/",
+                  "revoked_at": "2026-01-01T12:00:00.000Z",
+                  "scopes": [
+                    "email"
+                  ]
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = OauthGrant(
+            accountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
+            appId: "app_xxxxxxxxxxxxxx",
+            authorizedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            createdAt: "2026-01-01T12:00:00.000Z",
+            id: "oag_xxxxxxxxxxxxxx",
+            redirectUrl: Optional("https://Booking.Shinetime.example:8443/oauth/Callback/"),
+            revokedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            scopes: [
+                "email"
+            ]
+        )
+        let response = try await client.users.oauthGrants.revoke(
+            id: "id",
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func revoke2() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "account_id": "account_id",
+                  "app_id": "app_id",
+                  "authorized_at": "authorized_at",
+                  "created_at": "created_at",
+                  "id": "id",
+                  "redirect_url": "redirect_url",
+                  "revoked_at": "revoked_at",
+                  "scopes": [
+                    "scopes",
+                    "scopes"
+                  ]
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = OauthGrant(
+            accountId: Nullable<String>.value("account_id"),
+            appId: "app_id",
+            authorizedAt: Nullable<String>.value("authorized_at"),
+            createdAt: "created_at",
+            id: "id",
+            redirectUrl: Optional("redirect_url"),
+            revokedAt: Nullable<String>.value("revoked_at"),
+            scopes: [
+                "scopes",
+                "scopes"
+            ]
+        )
+        let response = try await client.users.oauthGrants.revoke(
+            id: "id",
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
 }

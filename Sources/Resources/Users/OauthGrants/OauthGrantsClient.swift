@@ -85,4 +85,33 @@ public final class OauthGrantsClient: Sendable {
             responseType: OauthGrant.self
         )
     }
+
+    /// Revokes one of the authenticated user's own OAuth grants. The app's refresh tokens stop working immediately. An access token the app already has stays valid until it expires, at most one hour later. The grant stays in the list with `revoked_at` set and no `scopes`. The app must ask the user to authorize it again to get access back. Revoking a grant that is already revoked changes nothing. A grant that belongs to another user returns 404. Requires a user session. An API key or an OAuth token is refused.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import WhopSDK
+    ///
+    /// private func main() async throws {
+    ///     let client = Whop(
+    ///         baseURL: "https://api.whop.com/api/v1",
+    ///         token: "<token>"
+    ///     )
+    ///
+    ///     _ = try await client.users.oauthGrants.revoke(id: "id")
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter id: The ID of the grant to revoke, prefixed `oag_`.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func revoke(id: String, requestOptions: RequestOptions? = nil) async throws -> OauthGrant {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/users/me/oauth_grants/\(id)/revoke",
+            requestOptions: requestOptions,
+            responseType: OauthGrant.self
+        )
+    }
 }
