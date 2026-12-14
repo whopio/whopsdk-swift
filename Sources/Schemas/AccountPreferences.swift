@@ -53,9 +53,11 @@ public struct AccountPreferences: Codable, Hashable, Sendable {
     public let economicIntelligenceOffers: [AccountEconomicIntelligenceOffer]
     /// The account's last Economic Intelligence period, once it has ended. `null` while Economic Intelligence is on, or when it has never been on.
     public let economicIntelligencePreviousPeriod: Nullable<AccountEconomicIntelligencePreviousPeriod>
-    /// Whether Whop emails members when a renewal payment fails or needs them to verify it. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. Subscriptions billed by invoice still get the invoice and its past-due reminders, since that is how the member pays. These emails also stop while the account's `send_customer_emails` is `false`.
+    /// Whether Whop emails members when a renewal payment fails or needs them to verify it. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. Subscriptions billed by invoice still get the invoice, since that is how the member pays, and its past due reminders unless `invoice_reminder_emails` is `false`. These emails also stop while the account's `send_customer_emails` is `false`.
     public let failedPaymentEmails: Bool
     public let feedbackOptions: [FeedbackOption]
+    /// Whether Whop emails customers past due reminders for unpaid invoices, from the day after the due date up to 60 days after it. `true` by default. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent.
+    public let invoiceReminderEmails: Bool
     /// The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record.
     public let merchantOfRecord: Nullable<AccountPreferencesMerchantOfRecord>
     /// Whether all of this account's payment rules apply to off-session charges, including subscription renewals. Off by default, when renewals skip the rules and other off-session charges use only block and allow rules. Off-session payments still skip 3D Secure rule actions, and review requires an eligible card payment.
@@ -109,6 +111,7 @@ public struct AccountPreferences: Codable, Hashable, Sendable {
         economicIntelligencePreviousPeriod: Nullable<AccountEconomicIntelligencePreviousPeriod>,
         failedPaymentEmails: Bool,
         feedbackOptions: [FeedbackOption],
+        invoiceReminderEmails: Bool,
         merchantOfRecord: Nullable<AccountPreferencesMerchantOfRecord>,
         offSessionPaymentRules: Bool,
         posReceipt: PosReceiptPreferences,
@@ -150,6 +153,7 @@ public struct AccountPreferences: Codable, Hashable, Sendable {
         self.economicIntelligencePreviousPeriod = economicIntelligencePreviousPeriod
         self.failedPaymentEmails = failedPaymentEmails
         self.feedbackOptions = feedbackOptions
+        self.invoiceReminderEmails = invoiceReminderEmails
         self.merchantOfRecord = merchantOfRecord
         self.offSessionPaymentRules = offSessionPaymentRules
         self.posReceipt = posReceipt
@@ -194,6 +198,7 @@ public struct AccountPreferences: Codable, Hashable, Sendable {
         self.economicIntelligencePreviousPeriod = try container.decode(Nullable<AccountEconomicIntelligencePreviousPeriod>.self, forKey: .economicIntelligencePreviousPeriod)
         self.failedPaymentEmails = try container.decode(Bool.self, forKey: .failedPaymentEmails)
         self.feedbackOptions = try container.decode([FeedbackOption].self, forKey: .feedbackOptions)
+        self.invoiceReminderEmails = try container.decode(Bool.self, forKey: .invoiceReminderEmails)
         self.merchantOfRecord = try container.decode(Nullable<AccountPreferencesMerchantOfRecord>.self, forKey: .merchantOfRecord)
         self.offSessionPaymentRules = try container.decode(Bool.self, forKey: .offSessionPaymentRules)
         self.posReceipt = try container.decode(PosReceiptPreferences.self, forKey: .posReceipt)
@@ -239,6 +244,7 @@ public struct AccountPreferences: Codable, Hashable, Sendable {
         try container.encode(self.economicIntelligencePreviousPeriod, forKey: .economicIntelligencePreviousPeriod)
         try container.encode(self.failedPaymentEmails, forKey: .failedPaymentEmails)
         try container.encode(self.feedbackOptions, forKey: .feedbackOptions)
+        try container.encode(self.invoiceReminderEmails, forKey: .invoiceReminderEmails)
         try container.encode(self.merchantOfRecord, forKey: .merchantOfRecord)
         try container.encode(self.offSessionPaymentRules, forKey: .offSessionPaymentRules)
         try container.encode(self.posReceipt, forKey: .posReceipt)
@@ -282,6 +288,7 @@ public struct AccountPreferences: Codable, Hashable, Sendable {
         case economicIntelligencePreviousPeriod = "economic_intelligence_previous_period"
         case failedPaymentEmails = "failed_payment_emails"
         case feedbackOptions = "feedback_options"
+        case invoiceReminderEmails = "invoice_reminder_emails"
         case merchantOfRecord = "merchant_of_record"
         case offSessionPaymentRules = "off_session_payment_rules"
         case posReceipt = "pos_receipt"

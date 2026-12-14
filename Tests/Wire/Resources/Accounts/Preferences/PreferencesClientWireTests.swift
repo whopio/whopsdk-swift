@@ -127,6 +127,7 @@ import WhopSDK
                       "label": "I don't get my car detailed often enough"
                     }
                   ],
+                  "invoice_reminder_emails": true,
                   "merchant_of_record": "whop",
                   "off_session_payment_rules": false,
                   "pos_receipt": {
@@ -285,6 +286,7 @@ import WhopSDK
                     label: "I don't get my car detailed often enough"
                 )
             ],
+            invoiceReminderEmails: true,
             merchantOfRecord: Nullable<RetrievePreferencesResponseMerchantOfRecord>.value(RetrievePreferencesResponseMerchantOfRecord.whop),
             offSessionPaymentRules: false,
             posReceipt: PosReceiptPreferences(
@@ -482,6 +484,7 @@ import WhopSDK
                       "label": "label"
                     }
                   ],
+                  "invoice_reminder_emails": true,
                   "merchant_of_record": "whop",
                   "off_session_payment_rules": true,
                   "pos_receipt": {
@@ -680,6 +683,7 @@ import WhopSDK
                     label: "label"
                 )
             ],
+            invoiceReminderEmails: true,
             merchantOfRecord: Nullable<RetrievePreferencesResponseMerchantOfRecord>.value(RetrievePreferencesResponseMerchantOfRecord.whop),
             offSessionPaymentRules: true,
             posReceipt: PosReceiptPreferences(
@@ -847,6 +851,7 @@ import WhopSDK
                       "label": "The detail missed spots"
                     }
                   ],
+                  "invoice_reminder_emails": true,
                   "merchant_of_record": "whop",
                   "off_session_payment_rules": false,
                   "pos_receipt": {
@@ -1005,6 +1010,7 @@ import WhopSDK
                     label: "The detail missed spots"
                 )
             ],
+            invoiceReminderEmails: true,
             merchantOfRecord: Nullable<UpdatePreferencesResponseMerchantOfRecord>.value(UpdatePreferencesResponseMerchantOfRecord.whop),
             offSessionPaymentRules: false,
             posReceipt: PosReceiptPreferences(
@@ -1203,6 +1209,7 @@ import WhopSDK
                       "label": "label"
                     }
                   ],
+                  "invoice_reminder_emails": true,
                   "merchant_of_record": "whop",
                   "off_session_payment_rules": true,
                   "pos_receipt": {
@@ -1401,6 +1408,7 @@ import WhopSDK
                     label: "label"
                 )
             ],
+            invoiceReminderEmails: true,
             merchantOfRecord: Nullable<UpdatePreferencesResponseMerchantOfRecord>.value(UpdatePreferencesResponseMerchantOfRecord.whop),
             offSessionPaymentRules: true,
             posReceipt: PosReceiptPreferences(
