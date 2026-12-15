@@ -26,6 +26,7 @@ public enum RecommendedActionType: String, Codable, Hashable, CaseIterable, Send
     case fixBrokenWebsite = "fix_broken_website"
     case improveSeo = "improve_seo"
     case improveSiteSpeed = "improve_site_speed"
+    case generateBlogPosts = "generate_blog_posts"
     case createWebsite = "create_website"
     case addSeasonalCampaign = "add_seasonal_campaign"
     case addOrderBump = "add_order_bump"
