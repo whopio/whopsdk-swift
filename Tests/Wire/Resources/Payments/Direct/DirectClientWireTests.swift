@@ -130,30 +130,30 @@ import WhopSDK
                     "icons": {
                       "card": {
                         "dark": {
-                          "png_1x": "https://content.whop.com/payment_methods/card/icons/card_dark_30.png",
-                          "png_2x": "https://content.whop.com/payment_methods/card/icons/card_dark_60.png",
-                          "png_4x": "https://content.whop.com/payment_methods/card/icons/card_dark_120.png",
-                          "svg": "https://content.whop.com/payment_methods/card/icons/card_dark.svg"
+                          "png_1x": "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                          "png_2x": "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                          "png_4x": "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                          "svg": "https://content.whop.com/payment_methods/ach/icons/card_dark.svg"
                         },
                         "light": {
-                          "png_1x": "https://content.whop.com/payment_methods/card/icons/card_dark_30.png",
-                          "png_2x": "https://content.whop.com/payment_methods/card/icons/card_dark_60.png",
-                          "png_4x": "https://content.whop.com/payment_methods/card/icons/card_dark_120.png",
-                          "svg": "https://content.whop.com/payment_methods/card/icons/card_dark.svg"
+                          "png_1x": "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                          "png_2x": "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                          "png_4x": "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                          "svg": "https://content.whop.com/payment_methods/ach/icons/card_dark.svg"
                         }
                       },
                       "square": {
                         "dark": {
-                          "png_1x": "https://content.whop.com/payment_methods/card/icons/card_dark_30.png",
-                          "png_2x": "https://content.whop.com/payment_methods/card/icons/card_dark_60.png",
-                          "png_4x": "https://content.whop.com/payment_methods/card/icons/card_dark_120.png",
-                          "svg": "https://content.whop.com/payment_methods/card/icons/card_dark.svg"
+                          "png_1x": "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                          "png_2x": "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                          "png_4x": "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                          "svg": "https://content.whop.com/payment_methods/ach/icons/card_dark.svg"
                         },
                         "light": {
-                          "png_1x": "https://content.whop.com/payment_methods/card/icons/card_dark_30.png",
-                          "png_2x": "https://content.whop.com/payment_methods/card/icons/card_dark_60.png",
-                          "png_4x": "https://content.whop.com/payment_methods/card/icons/card_dark_120.png",
-                          "svg": "https://content.whop.com/payment_methods/card/icons/card_dark.svg"
+                          "png_1x": "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                          "png_2x": "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                          "png_4x": "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                          "svg": "https://content.whop.com/payment_methods/ach/icons/card_dark.svg"
                         }
                       }
                     },
@@ -445,30 +445,30 @@ import WhopSDK
                 icons: PaymentMethodIcons(
                     card: PaymentMethodIconVariants(
                         dark: PaymentMethodIconFiles(
-                            png1X: "https://content.whop.com/payment_methods/card/icons/card_dark_30.png",
-                            png2X: "https://content.whop.com/payment_methods/card/icons/card_dark_60.png",
-                            png4X: "https://content.whop.com/payment_methods/card/icons/card_dark_120.png",
-                            svg: "https://content.whop.com/payment_methods/card/icons/card_dark.svg"
+                            png1X: "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                            png2X: "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                            png4X: "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                            svg: "https://content.whop.com/payment_methods/ach/icons/card_dark.svg"
                         ),
                         light: PaymentMethodIconFiles(
-                            png1X: "https://content.whop.com/payment_methods/card/icons/card_dark_30.png",
-                            png2X: "https://content.whop.com/payment_methods/card/icons/card_dark_60.png",
-                            png4X: "https://content.whop.com/payment_methods/card/icons/card_dark_120.png",
-                            svg: "https://content.whop.com/payment_methods/card/icons/card_dark.svg"
+                            png1X: "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                            png2X: "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                            png4X: "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                            svg: "https://content.whop.com/payment_methods/ach/icons/card_dark.svg"
                         )
                     ),
                     square: PaymentMethodIconVariants(
                         dark: PaymentMethodIconFiles(
-                            png1X: "https://content.whop.com/payment_methods/card/icons/card_dark_30.png",
-                            png2X: "https://content.whop.com/payment_methods/card/icons/card_dark_60.png",
-                            png4X: "https://content.whop.com/payment_methods/card/icons/card_dark_120.png",
-                            svg: "https://content.whop.com/payment_methods/card/icons/card_dark.svg"
+                            png1X: "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                            png2X: "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                            png4X: "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                            svg: "https://content.whop.com/payment_methods/ach/icons/card_dark.svg"
                         ),
                         light: PaymentMethodIconFiles(
-                            png1X: "https://content.whop.com/payment_methods/card/icons/card_dark_30.png",
-                            png2X: "https://content.whop.com/payment_methods/card/icons/card_dark_60.png",
-                            png4X: "https://content.whop.com/payment_methods/card/icons/card_dark_120.png",
-                            svg: "https://content.whop.com/payment_methods/card/icons/card_dark.svg"
+                            png1X: "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                            png2X: "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                            png4X: "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                            svg: "https://content.whop.com/payment_methods/ach/icons/card_dark.svg"
                         )
                     )
                 ),

@@ -11,47 +11,47 @@ import WhopSDK
                 {
                   "data": [
                     {
-                      "created_at": "2023-12-01T05:00:00Z",
+                      "created_at": "2026-01-01T12:00:00.000Z",
                       "icons": {
                         "card": {
                           "dark": {
-                            "png_1x": "png_1x",
-                            "png_2x": "png_2x",
-                            "png_4x": "png_4x",
-                            "svg": "svg"
+                            "png_1x": "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                            "png_2x": "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                            "png_4x": "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                            "svg": "https://content.whop.com/payment_methods/ach/icons/card_dark.svg"
                           },
                           "light": {
-                            "png_1x": "png_1x",
-                            "png_2x": "png_2x",
-                            "png_4x": "png_4x",
-                            "svg": "svg"
+                            "png_1x": "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                            "png_2x": "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                            "png_4x": "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                            "svg": "https://content.whop.com/payment_methods/ach/icons/card_dark.svg"
                           }
                         },
                         "square": {
                           "dark": {
-                            "png_1x": "png_1x",
-                            "png_2x": "png_2x",
-                            "png_4x": "png_4x",
-                            "svg": "svg"
+                            "png_1x": "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                            "png_2x": "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                            "png_4x": "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                            "svg": "https://content.whop.com/payment_methods/ach/icons/card_dark.svg"
                           },
                           "light": {
-                            "png_1x": "png_1x",
-                            "png_2x": "png_2x",
-                            "png_4x": "png_4x",
-                            "svg": "svg"
+                            "png_1x": "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                            "png_2x": "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                            "png_4x": "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                            "svg": "https://content.whop.com/payment_methods/ach/icons/card_dark.svg"
                           }
                         }
                       },
-                      "id": "payt_xxxxxxxxxxxxx",
+                      "id": "payt_xxxxxxxxxxxxxx",
                       "payment_method_type": "acss_debit",
                       "typename": "BasePaymentMethod"
                     }
                   ],
                   "page_info": {
                     "end_cursor": "end_cursor",
-                    "has_next_page": true,
-                    "has_previous_page": true,
-                    "start_cursor": "start_cursor"
+                    "has_next_page": false,
+                    "has_previous_page": false,
+                    "start_cursor": "WyJjdXJzb3IiLDFd"
                   }
                 }
                 """#.utf8
@@ -66,38 +66,38 @@ import WhopSDK
             data: [
                 PaymentMethodListItem.basePaymentMethod(
                     .init(
-                        createdAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
-                        icons: PaymentMethodListItemBasePaymentMethodIcons(
-                            card: PaymentMethodListItemBasePaymentMethodIconsCard(
-                                dark: PaymentMethodListItemBasePaymentMethodIconsCardDark(
-                                    png1X: "png_1x",
-                                    png2X: "png_2x",
-                                    png4X: "png_4x",
-                                    svg: "svg"
+                        createdAt: "2026-01-01T12:00:00.000Z",
+                        icons: PaymentMethodIcons(
+                            card: PaymentMethodIconVariants(
+                                dark: PaymentMethodIconFiles(
+                                    png1X: "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                                    png2X: "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                                    png4X: "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                                    svg: "https://content.whop.com/payment_methods/ach/icons/card_dark.svg"
                                 ),
-                                light: PaymentMethodListItemBasePaymentMethodIconsCardLight(
-                                    png1X: "png_1x",
-                                    png2X: "png_2x",
-                                    png4X: "png_4x",
-                                    svg: "svg"
+                                light: PaymentMethodIconFiles(
+                                    png1X: "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                                    png2X: "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                                    png4X: "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                                    svg: "https://content.whop.com/payment_methods/ach/icons/card_dark.svg"
                                 )
                             ),
-                            square: PaymentMethodListItemBasePaymentMethodIconsSquare(
-                                dark: PaymentMethodListItemBasePaymentMethodIconsSquareDark(
-                                    png1X: "png_1x",
-                                    png2X: "png_2x",
-                                    png4X: "png_4x",
-                                    svg: "svg"
+                            square: PaymentMethodIconVariants(
+                                dark: PaymentMethodIconFiles(
+                                    png1X: "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                                    png2X: "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                                    png4X: "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                                    svg: "https://content.whop.com/payment_methods/ach/icons/card_dark.svg"
                                 ),
-                                light: PaymentMethodListItemBasePaymentMethodIconsSquareLight(
-                                    png1X: "png_1x",
-                                    png2X: "png_2x",
-                                    png4X: "png_4x",
-                                    svg: "svg"
+                                light: PaymentMethodIconFiles(
+                                    png1X: "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                                    png2X: "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                                    png4X: "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                                    svg: "https://content.whop.com/payment_methods/ach/icons/card_dark.svg"
                                 )
                             )
                         ),
-                        id: "payt_xxxxxxxxxxxxx",
+                        id: "payt_xxxxxxxxxxxxxx",
                         paymentMethodType: PaymentMethodTypes.acssDebit,
                         additionalProperties: [
                             "typename": JSONValue.string("BasePaymentMethod")
@@ -105,22 +105,14 @@ import WhopSDK
                     )
                 )
             ],
-            pageInfo: PageInfo(
+            pageInfo: ListPaymentMethodsResponsePageInfo(
                 endCursor: Nullable<String>.value("end_cursor"),
-                hasNextPage: true,
-                hasPreviousPage: true,
-                startCursor: Nullable<String>.value("start_cursor")
+                hasNextPage: false,
+                hasPreviousPage: false,
+                startCursor: Nullable<String>.value("WyJjdXJzb3IiLDFd")
             )
         )
-        let response = try await client.paymentMethods.list(
-            first: 42,
-            last: 42,
-            memberId: "mber_xxxxxxxxxxxxx",
-            createdBefore: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
-            createdAfter: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
-            accountId: "biz_xxxxxxxxxxxxxx",
-            requestOptions: RequestOptions(additionalHeaders: stub.headers)
-        )
+        let response = try await client.paymentMethods.list(requestOptions: RequestOptions(additionalHeaders: stub.headers))
         try #require(response == expectedResponse)
     }
 
@@ -133,7 +125,7 @@ import WhopSDK
                   "data": [
                     {
                       "typename": "BasePaymentMethod",
-                      "created_at": "2024-01-15T09:30:00Z",
+                      "created_at": "created_at",
                       "icons": {
                         "card": {
                           "dark": {
@@ -169,7 +161,7 @@ import WhopSDK
                     },
                     {
                       "typename": "BasePaymentMethod",
-                      "created_at": "2024-01-15T09:30:00Z",
+                      "created_at": "created_at",
                       "icons": {
                         "card": {
                           "dark": {
@@ -223,30 +215,30 @@ import WhopSDK
             data: [
                 PaymentMethodListItem.basePaymentMethod(
                     .init(
-                        createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-                        icons: PaymentMethodListItemBasePaymentMethodIcons(
-                            card: PaymentMethodListItemBasePaymentMethodIconsCard(
-                                dark: PaymentMethodListItemBasePaymentMethodIconsCardDark(
+                        createdAt: "created_at",
+                        icons: PaymentMethodIcons(
+                            card: PaymentMethodIconVariants(
+                                dark: PaymentMethodIconFiles(
                                     png1X: "png_1x",
                                     png2X: "png_2x",
                                     png4X: "png_4x",
                                     svg: "svg"
                                 ),
-                                light: PaymentMethodListItemBasePaymentMethodIconsCardLight(
+                                light: PaymentMethodIconFiles(
                                     png1X: "png_1x",
                                     png2X: "png_2x",
                                     png4X: "png_4x",
                                     svg: "svg"
                                 )
                             ),
-                            square: PaymentMethodListItemBasePaymentMethodIconsSquare(
-                                dark: PaymentMethodListItemBasePaymentMethodIconsSquareDark(
+                            square: PaymentMethodIconVariants(
+                                dark: PaymentMethodIconFiles(
                                     png1X: "png_1x",
                                     png2X: "png_2x",
                                     png4X: "png_4x",
                                     svg: "svg"
                                 ),
-                                light: PaymentMethodListItemBasePaymentMethodIconsSquareLight(
+                                light: PaymentMethodIconFiles(
                                     png1X: "png_1x",
                                     png2X: "png_2x",
                                     png4X: "png_4x",
@@ -263,30 +255,30 @@ import WhopSDK
                 ),
                 PaymentMethodListItem.basePaymentMethod(
                     .init(
-                        createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-                        icons: PaymentMethodListItemBasePaymentMethodIcons(
-                            card: PaymentMethodListItemBasePaymentMethodIconsCard(
-                                dark: PaymentMethodListItemBasePaymentMethodIconsCardDark(
+                        createdAt: "created_at",
+                        icons: PaymentMethodIcons(
+                            card: PaymentMethodIconVariants(
+                                dark: PaymentMethodIconFiles(
                                     png1X: "png_1x",
                                     png2X: "png_2x",
                                     png4X: "png_4x",
                                     svg: "svg"
                                 ),
-                                light: PaymentMethodListItemBasePaymentMethodIconsCardLight(
+                                light: PaymentMethodIconFiles(
                                     png1X: "png_1x",
                                     png2X: "png_2x",
                                     png4X: "png_4x",
                                     svg: "svg"
                                 )
                             ),
-                            square: PaymentMethodListItemBasePaymentMethodIconsSquare(
-                                dark: PaymentMethodListItemBasePaymentMethodIconsSquareDark(
+                            square: PaymentMethodIconVariants(
+                                dark: PaymentMethodIconFiles(
                                     png1X: "png_1x",
                                     png2X: "png_2x",
                                     png4X: "png_4x",
                                     svg: "svg"
                                 ),
-                                light: PaymentMethodListItemBasePaymentMethodIconsSquareLight(
+                                light: PaymentMethodIconFiles(
                                     png1X: "png_1x",
                                     png2X: "png_2x",
                                     png4X: "png_4x",
@@ -302,7 +294,7 @@ import WhopSDK
                     )
                 )
             ],
-            pageInfo: PageInfo(
+            pageInfo: ListPaymentMethodsResponsePageInfo(
                 endCursor: Nullable<String>.value("end_cursor"),
                 hasNextPage: true,
                 hasPreviousPage: true,
@@ -319,38 +311,38 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
-                  "created_at": "2023-12-01T05:00:00Z",
+                  "created_at": "2026-01-01T12:00:00.000Z",
                   "icons": {
                     "card": {
                       "dark": {
-                        "png_1x": "png_1x",
-                        "png_2x": "png_2x",
-                        "png_4x": "png_4x",
-                        "svg": "svg"
+                        "png_1x": "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                        "png_2x": "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                        "png_4x": "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                        "svg": "https://content.whop.com/payment_methods/ach/icons/card_dark.svg"
                       },
                       "light": {
-                        "png_1x": "png_1x",
-                        "png_2x": "png_2x",
-                        "png_4x": "png_4x",
-                        "svg": "svg"
+                        "png_1x": "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                        "png_2x": "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                        "png_4x": "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                        "svg": "https://content.whop.com/payment_methods/ach/icons/card_dark.svg"
                       }
                     },
                     "square": {
                       "dark": {
-                        "png_1x": "png_1x",
-                        "png_2x": "png_2x",
-                        "png_4x": "png_4x",
-                        "svg": "svg"
+                        "png_1x": "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                        "png_2x": "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                        "png_4x": "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                        "svg": "https://content.whop.com/payment_methods/ach/icons/card_dark.svg"
                       },
                       "light": {
-                        "png_1x": "png_1x",
-                        "png_2x": "png_2x",
-                        "png_4x": "png_4x",
-                        "svg": "svg"
+                        "png_1x": "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                        "png_2x": "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                        "png_4x": "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                        "svg": "https://content.whop.com/payment_methods/ach/icons/card_dark.svg"
                       }
                     }
                   },
-                  "id": "payt_xxxxxxxxxxxxx",
+                  "id": "payt_xxxxxxxxxxxxxx",
                   "payment_method_type": "acss_debit",
                   "typename": "BasePaymentMethod"
                 }
@@ -364,38 +356,38 @@ import WhopSDK
         )
         let expectedResponse = PaymentMethod.basePaymentMethod(
             .init(
-                createdAt: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
-                icons: PaymentMethodBasePaymentMethodIcons(
-                    card: PaymentMethodBasePaymentMethodIconsCard(
-                        dark: PaymentMethodBasePaymentMethodIconsCardDark(
-                            png1X: "png_1x",
-                            png2X: "png_2x",
-                            png4X: "png_4x",
-                            svg: "svg"
+                createdAt: "2026-01-01T12:00:00.000Z",
+                icons: PaymentMethodIcons(
+                    card: PaymentMethodIconVariants(
+                        dark: PaymentMethodIconFiles(
+                            png1X: "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                            png2X: "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                            png4X: "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                            svg: "https://content.whop.com/payment_methods/ach/icons/card_dark.svg"
                         ),
-                        light: PaymentMethodBasePaymentMethodIconsCardLight(
-                            png1X: "png_1x",
-                            png2X: "png_2x",
-                            png4X: "png_4x",
-                            svg: "svg"
+                        light: PaymentMethodIconFiles(
+                            png1X: "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                            png2X: "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                            png4X: "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                            svg: "https://content.whop.com/payment_methods/ach/icons/card_dark.svg"
                         )
                     ),
-                    square: PaymentMethodBasePaymentMethodIconsSquare(
-                        dark: PaymentMethodBasePaymentMethodIconsSquareDark(
-                            png1X: "png_1x",
-                            png2X: "png_2x",
-                            png4X: "png_4x",
-                            svg: "svg"
+                    square: PaymentMethodIconVariants(
+                        dark: PaymentMethodIconFiles(
+                            png1X: "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                            png2X: "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                            png4X: "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                            svg: "https://content.whop.com/payment_methods/ach/icons/card_dark.svg"
                         ),
-                        light: PaymentMethodBasePaymentMethodIconsSquareLight(
-                            png1X: "png_1x",
-                            png2X: "png_2x",
-                            png4X: "png_4x",
-                            svg: "svg"
+                        light: PaymentMethodIconFiles(
+                            png1X: "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                            png2X: "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                            png4X: "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                            svg: "https://content.whop.com/payment_methods/ach/icons/card_dark.svg"
                         )
                     )
                 ),
-                id: "payt_xxxxxxxxxxxxx",
+                id: "payt_xxxxxxxxxxxxxx",
                 paymentMethodType: PaymentMethodTypes.acssDebit,
                 additionalProperties: [
                     "typename": JSONValue.string("BasePaymentMethod")
@@ -403,9 +395,7 @@ import WhopSDK
             )
         )
         let response = try await client.paymentMethods.retrieve(
-            id: "payt_xxxxxxxxxxxxx",
-            memberId: "mber_xxxxxxxxxxxxx",
-            accountId: "biz_xxxxxxxxxxxxxx",
+            id: "id",
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -418,7 +408,7 @@ import WhopSDK
                 #"""
                 {
                   "typename": "BasePaymentMethod",
-                  "created_at": "2024-01-15T09:30:00Z",
+                  "created_at": "created_at",
                   "icons": {
                     "card": {
                       "dark": {
@@ -462,30 +452,30 @@ import WhopSDK
         )
         let expectedResponse = PaymentMethod.basePaymentMethod(
             .init(
-                createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-                icons: PaymentMethodBasePaymentMethodIcons(
-                    card: PaymentMethodBasePaymentMethodIconsCard(
-                        dark: PaymentMethodBasePaymentMethodIconsCardDark(
+                createdAt: "created_at",
+                icons: PaymentMethodIcons(
+                    card: PaymentMethodIconVariants(
+                        dark: PaymentMethodIconFiles(
                             png1X: "png_1x",
                             png2X: "png_2x",
                             png4X: "png_4x",
                             svg: "svg"
                         ),
-                        light: PaymentMethodBasePaymentMethodIconsCardLight(
+                        light: PaymentMethodIconFiles(
                             png1X: "png_1x",
                             png2X: "png_2x",
                             png4X: "png_4x",
                             svg: "svg"
                         )
                     ),
-                    square: PaymentMethodBasePaymentMethodIconsSquare(
-                        dark: PaymentMethodBasePaymentMethodIconsSquareDark(
+                    square: PaymentMethodIconVariants(
+                        dark: PaymentMethodIconFiles(
                             png1X: "png_1x",
                             png2X: "png_2x",
                             png4X: "png_4x",
                             svg: "svg"
                         ),
-                        light: PaymentMethodBasePaymentMethodIconsSquareLight(
+                        light: PaymentMethodIconFiles(
                             png1X: "png_1x",
                             png2X: "png_2x",
                             png4X: "png_4x",
@@ -512,7 +502,10 @@ import WhopSDK
         stub.setResponse(
             body: Foundation.Data(
                 #"""
-                true
+                {
+                  "deleted": true,
+                  "id": "payt_xxxxxxxxxxxxxx"
+                }
                 """#.utf8
             )
         )
@@ -521,11 +514,12 @@ import WhopSDK
             token: "<token>",
             urlSession: stub.urlSession
         )
-        let expectedResponse = true
+        let expectedResponse = DeletePaymentMethodResponse(
+            deleted: true,
+            id: "payt_xxxxxxxxxxxxxx"
+        )
         let response = try await client.paymentMethods.deletePaymentMethod(
-            id: "payt_xxxxxxxxxxxxx",
-            memberId: "mber_xxxxxxxxxxxxx",
-            accountId: "biz_xxxxxxxxxxxxxx",
+            id: "id",
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -536,7 +530,10 @@ import WhopSDK
         stub.setResponse(
             body: Foundation.Data(
                 #"""
-                true
+                {
+                  "deleted": true,
+                  "id": "id"
+                }
                 """#.utf8
             )
         )
@@ -545,7 +542,10 @@ import WhopSDK
             token: "<token>",
             urlSession: stub.urlSession
         )
-        let expectedResponse = true
+        let expectedResponse = DeletePaymentMethodResponse(
+            deleted: true,
+            id: "id"
+        )
         let response = try await client.paymentMethods.deletePaymentMethod(
             id: "id",
             requestOptions: RequestOptions(additionalHeaders: stub.headers)

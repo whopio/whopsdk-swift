@@ -1,35 +1,30 @@
 import Foundation
 
+/// A saved payment method in a list. `typename` picks the schema, and each type keeps its details under a key of its own, such as `card`.
 public enum PaymentMethodListItem: Codable, Hashable, Sendable {
-    /// A saved payment method with no type-specific details available.
-    case basePaymentMethod(PaymentMethodListItemBasePaymentMethod)
-    /// A saved card payment method, including brand, last four digits, and expiration details.
-    case cardPaymentMethod(PaymentMethodListItemCardPaymentMethod)
-    /// A saved Cash App payment method, including the buyer's cashtag and unique identifier.
-    case cashappPaymentMethod(PaymentMethodListItemCashappPaymentMethod)
-    /// A saved iDEAL payment method, including the customer's bank name and BIC code.
-    case idealPaymentMethod(PaymentMethodListItemIdealPaymentMethod)
-    /// A saved SEPA Direct Debit payment method, including the bank code, country, and last four IBAN digits.
-    case sepaDebitPaymentMethod(PaymentMethodListItemSepaDebitPaymentMethod)
-    /// A saved US bank account payment method, including bank name, last four digits, and account type.
-    case usBankAccountPaymentMethod(PaymentMethodListItemUsBankAccountPaymentMethod)
+    case basePaymentMethod(BasePaymentMethod)
+    case cardPaymentMethod(CardPaymentMethod)
+    case cashappPaymentMethod(CashappPaymentMethod)
+    case idealPaymentMethod(IdealPaymentMethod)
+    case sepaDebitPaymentMethod(SepaDebitPaymentMethod)
+    case usBankAccountPaymentMethod(UsBankAccountPaymentMethod)
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let discriminant = try container.decode(String.self, forKey: .typename)
         switch discriminant {
         case "BasePaymentMethod":
-            self = .basePaymentMethod(try PaymentMethodListItemBasePaymentMethod(from: decoder))
+            self = .basePaymentMethod(try BasePaymentMethod(from: decoder))
         case "CardPaymentMethod":
-            self = .cardPaymentMethod(try PaymentMethodListItemCardPaymentMethod(from: decoder))
+            self = .cardPaymentMethod(try CardPaymentMethod(from: decoder))
         case "CashappPaymentMethod":
-            self = .cashappPaymentMethod(try PaymentMethodListItemCashappPaymentMethod(from: decoder))
+            self = .cashappPaymentMethod(try CashappPaymentMethod(from: decoder))
         case "IdealPaymentMethod":
-            self = .idealPaymentMethod(try PaymentMethodListItemIdealPaymentMethod(from: decoder))
+            self = .idealPaymentMethod(try IdealPaymentMethod(from: decoder))
         case "SepaDebitPaymentMethod":
-            self = .sepaDebitPaymentMethod(try PaymentMethodListItemSepaDebitPaymentMethod(from: decoder))
+            self = .sepaDebitPaymentMethod(try SepaDebitPaymentMethod(from: decoder))
         case "UsBankAccountPaymentMethod":
-            self = .usBankAccountPaymentMethod(try PaymentMethodListItemUsBankAccountPaymentMethod(from: decoder))
+            self = .usBankAccountPaymentMethod(try UsBankAccountPaymentMethod(from: decoder))
         default:
             throw DecodingError.dataCorrupted(
                 DecodingError.Context(

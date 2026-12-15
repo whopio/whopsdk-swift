@@ -32369,8 +32369,8 @@ try await main()
 </dl>
 </details>
 
-## PaymentMethods
-<details><summary><code>client.paymentMethods.<a href="/Sources/Resources/PaymentMethods/PaymentMethodsClient.swift">list</a>(after: String?, before: String?, first: Int?, last: Int?, memberId: String?, direction: Direction?, createdBefore: Date?, createdAfter: Date?, futureUsage: FutureUsageTypes?, paymentMethodTypes: [PaymentMethodTypes]?, cardBrands: [CardBrands]?, cardFundingTypes: [CardFundingTypes]?, hasPayerDocument: Bool?, expired: Bool?, broken: Bool?, accountId: String?, requestOptions: RequestOptions?) -> ListPaymentMethodsResponse</code></summary>
+## Payment Methods
+<details><summary><code>client.paymentMethods.<a href="/Sources/Resources/PaymentMethods/PaymentMethodsClient.swift">list</a>(memberId: String?, accountId: String?, createdBefore: Date?, createdAfter: Date?, futureUsage: ListPaymentMethodsRequestFutureUsage?, paymentMethodTypes: [PaymentMethodTypes]?, cardBrands: [CardBrands]?, cardFundingTypes: [CardFundingTypes]?, hasPayerDocument: Bool?, expired: Bool?, broken: Bool?, order: ListPaymentMethodsRequestOrder?, direction: ListPaymentMethodsRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, requestOptions: RequestOptions?) -> ListPaymentMethodsResponse</code></summary>
 <dl>
 <dd>
 
@@ -32382,10 +32382,7 @@ try await main()
 <dl>
 <dd>
 
-Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.
-
-Required permissions:
- - `member:payment_methods:read`
+Lists saved payment methods, newest first. Pass `member_id` for a member's wallet, or `account_id` for the account's own wallet. Pass neither to list your own saved payment methods.
 </dd>
 </dl>
 </dd>
@@ -32409,14 +32406,7 @@ private func main() async throws {
         token: "<token>"
     )
 
-    _ = try await client.paymentMethods.list(
-        first: 42,
-        last: 42,
-        memberId: "mber_xxxxxxxxxxxxx",
-        createdBefore: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
-        createdAfter: try! Date("2023-12-01T05:00:00Z", strategy: .iso8601),
-        accountId: "biz_xxxxxxxxxxxxxx"
-    )
+    _ = try await client.paymentMethods.list()
 }
 
 try await main()
@@ -32434,7 +32424,7 @@ try await main()
 <dl>
 <dd>
 
-**after:** `String?` — Returns the elements in the list that come after the specified cursor.
+**memberId:** `String?` — The member whose wallet to list, prefixed `mber_`. Provide this or `account_id`, not both.
     
 </dd>
 </dl>
@@ -32442,7 +32432,7 @@ try await main()
 <dl>
 <dd>
 
-**before:** `String?` — Returns the elements in the list that come before the specified cursor.
+**accountId:** `String?` — The account whose own wallet to list, prefixed `biz_`. Provide this or `member_id`, not both.
     
 </dd>
 </dl>
@@ -32450,7 +32440,7 @@ try await main()
 <dl>
 <dd>
 
-**first:** `Int?` — Returns the first _n_ elements from the list.
+**createdBefore:** `Date?` — Only payment methods saved before this ISO 8601 timestamp.
     
 </dd>
 </dl>
@@ -32458,7 +32448,7 @@ try await main()
 <dl>
 <dd>
 
-**last:** `Int?` — Returns the last _n_ elements from the list.
+**createdAfter:** `Date?` — Only payment methods saved after this ISO 8601 timestamp.
     
 </dd>
 </dl>
@@ -32466,7 +32456,7 @@ try await main()
 <dl>
 <dd>
 
-**memberId:** `String?` — The unique identifier of the member to list payment methods for. Omit this and account_id to list your own saved payment methods.
+**futureUsage:** `ListPaymentMethodsRequestFutureUsage?` — Only payment methods that can be charged this way. `on_session` leaves out saved Apple Pay and Google Pay cards. They cannot be charged again while the buyer is present. `off_session` keeps every saved payment method.
     
 </dd>
 </dl>
@@ -32474,7 +32464,7 @@ try await main()
 <dl>
 <dd>
 
-**direction:** `Direction?` 
+**paymentMethodTypes:** `[PaymentMethodTypes]?` — Only payment methods of these types. Pass the eligible `type` values from the payment method types catalogue, so the list holds only methods the purchase can take.
     
 </dd>
 </dl>
@@ -32482,7 +32472,7 @@ try await main()
 <dl>
 <dd>
 
-**createdBefore:** `Date?` — Only return payment methods created before this timestamp.
+**cardBrands:** `[CardBrands]?` — Only cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are not filtered.
     
 </dd>
 </dl>
@@ -32490,7 +32480,7 @@ try await main()
 <dl>
 <dd>
 
-**createdAfter:** `Date?` — Only return payment methods created after this timestamp.
+**cardFundingTypes:** `[CardFundingTypes]?` — Only cards funded this way. A card with an unknown funding type is left out. Payment methods that are not cards are not filtered.
     
 </dd>
 </dl>
@@ -32498,7 +32488,7 @@ try await main()
 <dl>
 <dd>
 
-**futureUsage:** `FutureUsageTypes?` 
+**hasPayerDocument:** `Bool?` — Filter cards by whether they have the payer identity document that their payment provider requires. Payment methods that are not cards are not filtered.
     
 </dd>
 </dl>
@@ -32506,7 +32496,7 @@ try await main()
 <dl>
 <dd>
 
-**paymentMethodTypes:** `[PaymentMethodTypes]?` — Only return payment methods of these types. Pass the eligible `type` values from the payment method types catalogue so the list holds nothing the purchase cannot take. An empty list returns no payment methods.
+**expired:** `Bool?` — Filter by expiry. Only a card can expire. `false` keeps every payment method that is not past its expiration month, and `true` returns only expired cards.
     
 </dd>
 </dl>
@@ -32514,7 +32504,7 @@ try await main()
 <dl>
 <dd>
 
-**cardBrands:** `[CardBrands]?` — Only return cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are unaffected.
+**broken:** `Bool?` — Filter by whether the saved payment method can no longer be charged, such as a vault entry that its provider closed.
     
 </dd>
 </dl>
@@ -32522,7 +32512,7 @@ try await main()
 <dl>
 <dd>
 
-**cardFundingTypes:** `[CardFundingTypes]?` — Only return cards funded this way. A card whose funding could not be determined is excluded, and payment methods that are not cards are unaffected.
+**order:** `ListPaymentMethodsRequestOrder?` — The field to sort by.
     
 </dd>
 </dl>
@@ -32530,7 +32520,7 @@ try await main()
 <dl>
 <dd>
 
-**hasPayerDocument:** `Bool?` — Filter cards by whether they carry the payer identity document their payment provider requires. Payment methods that are not cards are unaffected.
+**direction:** `ListPaymentMethodsRequestDirection?` — The sort direction.
     
 </dd>
 </dl>
@@ -32538,7 +32528,7 @@ try await main()
 <dl>
 <dd>
 
-**expired:** `Bool?` — Filter by expiry. Only a card can expire, so `false` keeps every payment method that is not past its expiration month and `true` returns expired cards alone.
+**first:** `Int?` — Number of results to return from the start of the range.
     
 </dd>
 </dl>
@@ -32546,7 +32536,7 @@ try await main()
 <dl>
 <dd>
 
-**broken:** `Bool?` — Filter by whether the stored credential has permanently stopped charging, such as a vault entry its provider closed.
+**after:** `String?` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     
 </dd>
 </dl>
@@ -32554,7 +32544,15 @@ try await main()
 <dl>
 <dd>
 
-**accountId:** `String?` — The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+**last:** `Int?` — Number of results to return from the end of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**before:** `String?` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
     
 </dd>
 </dl>
@@ -32586,10 +32584,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves a saved payment method from a member's wallet when you pass `member_id` or `account_id`, or from your own otherwise.
-
-Required permissions:
- - `member:payment_methods:read`
+Retrieves a saved payment method. Pass `member_id` or `account_id` to look in that wallet. Pass neither to look in your own saved payment methods.
 </dd>
 </dl>
 </dd>
@@ -32613,11 +32608,7 @@ private func main() async throws {
         token: "<token>"
     )
 
-    _ = try await client.paymentMethods.retrieve(
-        id: "payt_xxxxxxxxxxxxx",
-        memberId: "mber_xxxxxxxxxxxxx",
-        accountId: "biz_xxxxxxxxxxxxxx"
-    )
+    _ = try await client.paymentMethods.retrieve(id: "id")
 }
 
 try await main()
@@ -32635,7 +32626,7 @@ try await main()
 <dl>
 <dd>
 
-**id:** `String` — The unique identifier of the payment method.
+**id:** `String` — The ID of the payment method, prefixed `payt_`.
     
 </dd>
 </dl>
@@ -32643,7 +32634,7 @@ try await main()
 <dl>
 <dd>
 
-**memberId:** `String?` — The unique identifier of the member. Provide either this or account_id, not both. Omit both to address your own saved payment methods.
+**memberId:** `String?` — The member whose wallet holds the payment method, prefixed `mber_`. Provide this or `account_id`, not both.
     
 </dd>
 </dl>
@@ -32651,7 +32642,7 @@ try await main()
 <dl>
 <dd>
 
-**accountId:** `String?` — The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+**accountId:** `String?` — The account whose own wallet holds the payment method, prefixed `biz_`. Provide this or `member_id`, not both.
     
 </dd>
 </dl>
@@ -32671,7 +32662,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.paymentMethods.<a href="/Sources/Resources/PaymentMethods/PaymentMethodsClient.swift">deletePaymentMethod</a>(id: String, memberId: String?, accountId: String?, requestOptions: RequestOptions?) -> Bool</code></summary>
+<details><summary><code>client.paymentMethods.<a href="/Sources/Resources/PaymentMethods/PaymentMethodsClient.swift">deletePaymentMethod</a>(id: String, memberId: String?, requestOptions: RequestOptions?) -> DeletePaymentMethodResponse</code></summary>
 <dl>
 <dd>
 
@@ -32683,10 +32674,7 @@ try await main()
 <dl>
 <dd>
 
-Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-
-Required permissions:
- - `member:payment_methods:manage`
+Deletes a saved payment method. Pass `member_id` to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted.
 </dd>
 </dl>
 </dd>
@@ -32710,11 +32698,7 @@ private func main() async throws {
         token: "<token>"
     )
 
-    _ = try await client.paymentMethods.deletePaymentMethod(
-        id: "payt_xxxxxxxxxxxxx",
-        memberId: "mber_xxxxxxxxxxxxx",
-        accountId: "biz_xxxxxxxxxxxxxx"
-    )
+    _ = try await client.paymentMethods.deletePaymentMethod(id: "id")
 }
 
 try await main()
@@ -32732,7 +32716,7 @@ try await main()
 <dl>
 <dd>
 
-**id:** `String` — The unique identifier of the payment method to delete.
+**id:** `String` — The ID of the payment method, prefixed `payt_`.
     
 </dd>
 </dl>
@@ -32740,15 +32724,7 @@ try await main()
 <dl>
 <dd>
 
-**memberId:** `String?` — The unique identifier of the member. Provide either this or account_id, not both. Omit both to address your own saved payment methods.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**accountId:** `String?` — The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+**memberId:** `String?` — The member whose wallet to remove the payment method from, prefixed `mber_`.
     
 </dd>
 </dl>

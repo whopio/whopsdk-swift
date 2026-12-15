@@ -147,4 +147,5 @@ public enum ApiKeyApiVersionDate: String, Codable, Hashable, CaseIterable, Senda
     case twoThousandTwentySix1213 = "2026-12-13"
     case twoThousandTwentySix12131 = "2026-12-13-1"
     case twoThousandTwentySix1214 = "2026-12-14"
+    case twoThousandTwentySix1215 = "2026-12-15"
 }

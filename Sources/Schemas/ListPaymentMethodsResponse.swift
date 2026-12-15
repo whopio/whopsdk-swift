@@ -1,17 +1,14 @@
 import Foundation
 
-/// The connection type for PaymentMethodInterface.
 public struct ListPaymentMethodsResponse: Codable, Hashable, Sendable {
-    /// A list of nodes.
     public let data: [PaymentMethodListItem]
-    /// Information to aid in pagination.
-    public let pageInfo: PageInfo
+    public let pageInfo: ListPaymentMethodsResponsePageInfo
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
     public init(
         data: [PaymentMethodListItem],
-        pageInfo: PageInfo,
+        pageInfo: ListPaymentMethodsResponsePageInfo,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.data = data
@@ -22,7 +19,7 @@ public struct ListPaymentMethodsResponse: Codable, Hashable, Sendable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.data = try container.decode([PaymentMethodListItem].self, forKey: .data)
-        self.pageInfo = try container.decode(PageInfo.self, forKey: .pageInfo)
+        self.pageInfo = try container.decode(ListPaymentMethodsResponsePageInfo.self, forKey: .pageInfo)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
