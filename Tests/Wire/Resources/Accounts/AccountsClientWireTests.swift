@@ -281,6 +281,12 @@ import WhopSDK
                         "pending_auto_topup_fee_percentage": 2,
                         "pending_balance_delay_days": 0,
                         "reserve": {
+                          "amount": {
+                            "amount": "-1234.56",
+                            "currency": "usd",
+                            "decimals": 2,
+                            "display_decimals": 2
+                          },
                           "hold_period_days": 14,
                           "percentage": 15,
                           "set_by": "whop"
@@ -994,6 +1000,12 @@ import WhopSDK
                         pendingAutoTopupFeePercentage: 2,
                         pendingBalanceDelayDays: 0,
                         reserve: AccountReserveControl(
+                            amount: Nullable<Money>.value(Money(
+                                amount: "-1234.56",
+                                currency: "usd",
+                                decimals: 2,
+                                displayDecimals: 2
+                            )),
                             holdPeriodDays: 14,
                             percentage: Nullable<Double>.value(15),
                             setBy: AccountReserveControlSetBy.whop
@@ -1778,6 +1790,12 @@ import WhopSDK
                         "pending_auto_topup_fee_percentage": 1.1,
                         "pending_balance_delay_days": 1,
                         "reserve": {
+                          "amount": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
                           "hold_period_days": 1,
                           "percentage": 1.1,
                           "set_by": "whop"
@@ -2603,6 +2621,12 @@ import WhopSDK
                         "pending_auto_topup_fee_percentage": 1.1,
                         "pending_balance_delay_days": 1,
                         "reserve": {
+                          "amount": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
                           "hold_period_days": 1,
                           "percentage": 1.1,
                           "set_by": "whop"
@@ -3458,6 +3482,12 @@ import WhopSDK
                         pendingAutoTopupFeePercentage: 1.1,
                         pendingBalanceDelayDays: 1,
                         reserve: AccountReserveControl(
+                            amount: Nullable<Money>.value(Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )),
                             holdPeriodDays: 1,
                             percentage: Nullable<Double>.value(1.1),
                             setBy: AccountReserveControlSetBy.whop
@@ -4307,6 +4337,12 @@ import WhopSDK
                         pendingAutoTopupFeePercentage: 1.1,
                         pendingBalanceDelayDays: 1,
                         reserve: AccountReserveControl(
+                            amount: Nullable<Money>.value(Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            )),
                             holdPeriodDays: 1,
                             percentage: Nullable<Double>.value(1.1),
                             setBy: AccountReserveControlSetBy.whop
@@ -5095,6 +5131,12 @@ import WhopSDK
                     "pending_auto_topup_fee_percentage": 2,
                     "pending_balance_delay_days": 0,
                     "reserve": {
+                      "amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
                       "hold_period_days": 14,
                       "percentage": 15,
                       "set_by": "whop"
@@ -5802,6 +5844,12 @@ import WhopSDK
                 pendingAutoTopupFeePercentage: 2,
                 pendingBalanceDelayDays: 0,
                 reserve: AccountReserveControl(
+                    amount: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
                     holdPeriodDays: 14,
                     percentage: Nullable<Double>.value(15),
                     setBy: AccountReserveControlSetBy.whop
@@ -6579,6 +6627,12 @@ import WhopSDK
                     "pending_auto_topup_fee_percentage": 1.1,
                     "pending_balance_delay_days": 1,
                     "reserve": {
+                      "amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "hold_period_days": 1,
                       "percentage": 1.1,
                       "set_by": "whop"
@@ -7487,6 +7541,12 @@ import WhopSDK
                 pendingAutoTopupFeePercentage: 1.1,
                 pendingBalanceDelayDays: 1,
                 reserve: AccountReserveControl(
+                    amount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     holdPeriodDays: 1,
                     percentage: Nullable<Double>.value(1.1),
                     setBy: AccountReserveControlSetBy.whop
@@ -8333,6 +8393,12 @@ import WhopSDK
                     "pending_auto_topup_fee_percentage": 2,
                     "pending_balance_delay_days": 0,
                     "reserve": {
+                      "amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
                       "hold_period_days": 14,
                       "percentage": 15,
                       "set_by": "whop"
@@ -9040,6 +9106,12 @@ import WhopSDK
                 pendingAutoTopupFeePercentage: 2,
                 pendingBalanceDelayDays: 0,
                 reserve: AccountReserveControl(
+                    amount: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
                     holdPeriodDays: 14,
                     percentage: Nullable<Double>.value(15),
                     setBy: AccountReserveControlSetBy.whop
@@ -9814,6 +9886,12 @@ import WhopSDK
                     "pending_auto_topup_fee_percentage": 1.1,
                     "pending_balance_delay_days": 1,
                     "reserve": {
+                      "amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "hold_period_days": 1,
                       "percentage": 1.1,
                       "set_by": "whop"
@@ -10722,6 +10800,12 @@ import WhopSDK
                 pendingAutoTopupFeePercentage: 1.1,
                 pendingBalanceDelayDays: 1,
                 reserve: AccountReserveControl(
+                    amount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     holdPeriodDays: 1,
                     percentage: Nullable<Double>.value(1.1),
                     setBy: AccountReserveControlSetBy.whop
@@ -11681,6 +11765,12 @@ import WhopSDK
                     "pending_auto_topup_fee_percentage": 2,
                     "pending_balance_delay_days": 0,
                     "reserve": {
+                      "amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
                       "hold_period_days": 14,
                       "percentage": 15,
                       "set_by": "whop"
@@ -12388,6 +12478,12 @@ import WhopSDK
                 pendingAutoTopupFeePercentage: 2,
                 pendingBalanceDelayDays: 0,
                 reserve: AccountReserveControl(
+                    amount: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
                     holdPeriodDays: 14,
                     percentage: Nullable<Double>.value(15),
                     setBy: AccountReserveControlSetBy.whop
@@ -13165,6 +13261,12 @@ import WhopSDK
                     "pending_auto_topup_fee_percentage": 1.1,
                     "pending_balance_delay_days": 1,
                     "reserve": {
+                      "amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "hold_period_days": 1,
                       "percentage": 1.1,
                       "set_by": "whop"
@@ -14073,6 +14175,12 @@ import WhopSDK
                 pendingAutoTopupFeePercentage: 1.1,
                 pendingBalanceDelayDays: 1,
                 reserve: AccountReserveControl(
+                    amount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     holdPeriodDays: 1,
                     percentage: Nullable<Double>.value(1.1),
                     setBy: AccountReserveControlSetBy.whop
@@ -14975,6 +15083,12 @@ import WhopSDK
                     "pending_auto_topup_fee_percentage": 2,
                     "pending_balance_delay_days": 0,
                     "reserve": {
+                      "amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
                       "hold_period_days": 14,
                       "percentage": 15,
                       "set_by": "whop"
@@ -15682,6 +15796,12 @@ import WhopSDK
                 pendingAutoTopupFeePercentage: 2,
                 pendingBalanceDelayDays: 0,
                 reserve: AccountReserveControl(
+                    amount: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
                     holdPeriodDays: 14,
                     percentage: Nullable<Double>.value(15),
                     setBy: AccountReserveControlSetBy.whop
@@ -16460,6 +16580,12 @@ import WhopSDK
                     "pending_auto_topup_fee_percentage": 1.1,
                     "pending_balance_delay_days": 1,
                     "reserve": {
+                      "amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "hold_period_days": 1,
                       "percentage": 1.1,
                       "set_by": "whop"
@@ -17368,6 +17494,12 @@ import WhopSDK
                 pendingAutoTopupFeePercentage: 1.1,
                 pendingBalanceDelayDays: 1,
                 reserve: AccountReserveControl(
+                    amount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     holdPeriodDays: 1,
                     percentage: Nullable<Double>.value(1.1),
                     setBy: AccountReserveControlSetBy.whop
@@ -18414,6 +18546,12 @@ import WhopSDK
                     "pending_auto_topup_fee_percentage": 2,
                     "pending_balance_delay_days": 0,
                     "reserve": {
+                      "amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
                       "hold_period_days": 14,
                       "percentage": 15,
                       "set_by": "whop"
@@ -19121,6 +19259,12 @@ import WhopSDK
                 pendingAutoTopupFeePercentage: 2,
                 pendingBalanceDelayDays: 0,
                 reserve: AccountReserveControl(
+                    amount: Nullable<Money>.value(Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    )),
                     holdPeriodDays: 14,
                     percentage: Nullable<Double>.value(15),
                     setBy: AccountReserveControlSetBy.whop
@@ -19898,6 +20042,12 @@ import WhopSDK
                     "pending_auto_topup_fee_percentage": 1.1,
                     "pending_balance_delay_days": 1,
                     "reserve": {
+                      "amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "hold_period_days": 1,
                       "percentage": 1.1,
                       "set_by": "whop"
@@ -20806,6 +20956,12 @@ import WhopSDK
                 pendingAutoTopupFeePercentage: 1.1,
                 pendingBalanceDelayDays: 1,
                 reserve: AccountReserveControl(
+                    amount: Nullable<Money>.value(Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    )),
                     holdPeriodDays: 1,
                     percentage: Nullable<Double>.value(1.1),
                     setBy: AccountReserveControlSetBy.whop
