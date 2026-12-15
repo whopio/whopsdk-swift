@@ -27,7 +27,7 @@ import WhopSDK
                     ],
                     "columns": [
                       {
-                        "key": "network_volume_usd",
+                        "key": "network_volume",
                         "type": "property"
                       }
                     ],
@@ -62,7 +62,7 @@ import WhopSDK
                 ],
                 columns: [
                     StatsColumn(
-                        key: "network_volume_usd",
+                        key: "network_volume",
                         type: StatsColumnType.property
                     )
                 ],

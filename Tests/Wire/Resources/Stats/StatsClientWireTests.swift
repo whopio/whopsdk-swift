@@ -38,7 +38,7 @@ import WhopSDK
                         "week"
                       ],
                       "is_live": true,
-                      "key": "gmv_usd",
+                      "key": "gmv",
                       "mode_params": [
                         {
                           "mode": "global",
@@ -104,7 +104,7 @@ import WhopSDK
                         "week"
                     ],
                     isLive: true,
-                    key: "gmv_usd",
+                    key: "gmv",
                     modeParams: [
                         ListStatsResponseDataItemModeParamsItem(
                             mode: ListStatsResponseDataItemModeParamsItemMode.global,

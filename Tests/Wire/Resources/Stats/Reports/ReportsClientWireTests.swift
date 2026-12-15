@@ -1895,7 +1895,7 @@ import WhopSDK
                     "breakdown_by": "source",
                     "columns": [
                       {
-                        "key": "network_volume_usd",
+                        "key": "network_volume",
                         "type": "property"
                       }
                     ],
@@ -1910,7 +1910,7 @@ import WhopSDK
                         },
                         "rows": [
                           {
-                            "network_volume_usd": {
+                            "network_volume": {
                               "amount": "300.00",
                               "currency": "usd",
                               "decimals": 2,
@@ -1945,7 +1945,7 @@ import WhopSDK
                 breakdownBy: Nullable<String>.value("source"),
                 columns: [
                     StatsColumn(
-                        key: "network_volume_usd",
+                        key: "network_volume",
                         type: StatsColumnType.property
                     )
                 ],
@@ -1960,7 +1960,7 @@ import WhopSDK
                         ),
                         rows: [
                             [
-                                "network_volume_usd": Nullable<StatsReportValue>.value(StatsReportValue.money(
+                                "network_volume": Nullable<StatsReportValue>.value(StatsReportValue.money(
                                     Money(
                                         amount: "300.00",
                                         currency: "usd",

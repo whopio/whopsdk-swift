@@ -498,7 +498,7 @@ import WhopSDK
                     "breakdown_by": "source",
                     "columns": [
                       {
-                        "key": "network_volume_usd",
+                        "key": "network_volume",
                         "type": "property"
                       }
                     ],
@@ -534,7 +534,7 @@ import WhopSDK
                 breakdownBy: Nullable<String>.value("source"),
                 columns: [
                     StatsColumn(
-                        key: "network_volume_usd",
+                        key: "network_volume",
                         type: StatsColumnType.property
                     )
                 ],
