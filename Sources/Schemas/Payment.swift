@@ -21,6 +21,8 @@ public struct Payment: Codable, Hashable, Sendable {
     public let checkoutConfigurationId: Nullable<String>
     /// The scheme and host of the website where the buyer opened the checkout, such as `https://store.example.com`. Use it to tell apart payments from different websites on one account. Null when the website was not recorded, including for payments made without the buyer present.
     public let checkoutOrigin: Nullable<String>
+    /// The checkout session the buyer paid through, prefixed `chs_`. The `checkout_started` event for that session ends its `id` with this ID. Null when the payment did not come from a checkout session, such as a renewal.
+    public let checkoutSessionId: Nullable<String>
     /// The checkout experience that produced this payment, such as `embedded_checkout` for a checkout on the account's own website or `off_session` for a subscription renewal. Null when the checkout was not recorded.
     public let checkoutSurface: Nullable<PaymentCheckoutSurface>
     /// The credential a buyer's surface presents to poll this payment, set its return URL and resume it when the bank asked the customer to authenticate. Only on payments created from a confirmation token or waiting on that authentication, null when you read the payment as its buyer, and always null in list responses — retrieve the payment for it.
@@ -159,6 +161,7 @@ public struct Payment: Codable, Hashable, Sendable {
         captureExpiresAt: Nullable<String>,
         checkoutConfigurationId: Nullable<String>,
         checkoutOrigin: Nullable<String>,
+        checkoutSessionId: Nullable<String>,
         checkoutSurface: Nullable<PaymentCheckoutSurface>,
         clientSecret: Nullable<String>,
         createdAt: String,
@@ -234,6 +237,7 @@ public struct Payment: Codable, Hashable, Sendable {
         self.captureExpiresAt = captureExpiresAt
         self.checkoutConfigurationId = checkoutConfigurationId
         self.checkoutOrigin = checkoutOrigin
+        self.checkoutSessionId = checkoutSessionId
         self.checkoutSurface = checkoutSurface
         self.clientSecret = clientSecret
         self.createdAt = createdAt
@@ -312,6 +316,7 @@ public struct Payment: Codable, Hashable, Sendable {
         self.captureExpiresAt = try container.decode(Nullable<String>.self, forKey: .captureExpiresAt)
         self.checkoutConfigurationId = try container.decode(Nullable<String>.self, forKey: .checkoutConfigurationId)
         self.checkoutOrigin = try container.decode(Nullable<String>.self, forKey: .checkoutOrigin)
+        self.checkoutSessionId = try container.decode(Nullable<String>.self, forKey: .checkoutSessionId)
         self.checkoutSurface = try container.decode(Nullable<PaymentCheckoutSurface>.self, forKey: .checkoutSurface)
         self.clientSecret = try container.decode(Nullable<String>.self, forKey: .clientSecret)
         self.createdAt = try container.decode(String.self, forKey: .createdAt)
@@ -391,6 +396,7 @@ public struct Payment: Codable, Hashable, Sendable {
         try container.encode(self.captureExpiresAt, forKey: .captureExpiresAt)
         try container.encode(self.checkoutConfigurationId, forKey: .checkoutConfigurationId)
         try container.encode(self.checkoutOrigin, forKey: .checkoutOrigin)
+        try container.encode(self.checkoutSessionId, forKey: .checkoutSessionId)
         try container.encode(self.checkoutSurface, forKey: .checkoutSurface)
         try container.encode(self.clientSecret, forKey: .clientSecret)
         try container.encode(self.createdAt, forKey: .createdAt)
@@ -468,6 +474,7 @@ public struct Payment: Codable, Hashable, Sendable {
         case captureExpiresAt = "capture_expires_at"
         case checkoutConfigurationId = "checkout_configuration_id"
         case checkoutOrigin = "checkout_origin"
+        case checkoutSessionId = "checkout_session_id"
         case checkoutSurface = "checkout_surface"
         case clientSecret = "client_secret"
         case createdAt = "created_at"
