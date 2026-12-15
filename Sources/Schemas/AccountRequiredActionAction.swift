@@ -20,4 +20,5 @@ public enum AccountRequiredActionAction: String, Codable, Hashable, CaseIterable
     case enableTwoFactorAuthentication = "enable_two_factor_authentication"
     case respondToAbuseReport = "respond_to_abuse_report"
     case updateExternalAccount = "update_external_account"
+    case negativeBalanceRepayment = "negative_balance_repayment"
 }
