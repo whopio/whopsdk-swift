@@ -16,6 +16,8 @@ extension Requests {
         public let externalId: Nullable<String>?
         /// Arbitrary key/value metadata to store on the account. When `external_id` is not sent, an `external_id` key here sets `external_id` and follows its rules. It must be unique among your subaccounts unless `reassign_external_id` is `true`. It stays in `metadata` as sent. Changing it later does not change `external_id`.
         public let metadata: [String: JSONValue]?
+        /// Who is liable when this subaccount can't pay back a negative balance: `platform` or `whop`. Defaults to your platform's `covers_subaccount_negative_balances`.
+        public let negativeBalanceLiability: CreateAccountsRequestNegativeBalanceLiability?
         /// Whether payment orchestration is enabled for this account. Requires payout:account:update. Omit to preserve the existing setting or creation default.
         public let orchestrationEnabled: Bool?
         /// Pass `true` to move `external_id` to the new subaccount when another of your subaccounts already has it. Without it, that request returns a 409. The subaccount that had it is not deleted. It stays active with `external_id` set to `null`, and its `metadata` is unchanged. Requires `external_id`. Also requires the `company:update` permission on your platform account, in addition to `company:create_child`. Ignored when the same `email` already has the `external_id`, which returns that account.
@@ -39,6 +41,7 @@ extension Requests {
             email: String? = nil,
             externalId: Nullable<String>? = nil,
             metadata: [String: JSONValue]? = nil,
+            negativeBalanceLiability: CreateAccountsRequestNegativeBalanceLiability? = nil,
             orchestrationEnabled: Bool? = nil,
             reassignExternalId: Bool? = nil,
             sendCustomerEmails: Bool? = nil,
@@ -54,6 +57,7 @@ extension Requests {
             self.email = email
             self.externalId = externalId
             self.metadata = metadata
+            self.negativeBalanceLiability = negativeBalanceLiability
             self.orchestrationEnabled = orchestrationEnabled
             self.reassignExternalId = reassignExternalId
             self.sendCustomerEmails = sendCustomerEmails
@@ -72,6 +76,7 @@ extension Requests {
             self.email = try container.decodeIfPresent(String.self, forKey: .email)
             self.externalId = try container.decodeNullableIfPresent(String.self, forKey: .externalId)
             self.metadata = try container.decodeIfPresent([String: JSONValue].self, forKey: .metadata)
+            self.negativeBalanceLiability = try container.decodeIfPresent(CreateAccountsRequestNegativeBalanceLiability.self, forKey: .negativeBalanceLiability)
             self.orchestrationEnabled = try container.decodeIfPresent(Bool.self, forKey: .orchestrationEnabled)
             self.reassignExternalId = try container.decodeIfPresent(Bool.self, forKey: .reassignExternalId)
             self.sendCustomerEmails = try container.decodeIfPresent(Bool.self, forKey: .sendCustomerEmails)
@@ -91,6 +96,7 @@ extension Requests {
             try container.encodeIfPresent(self.email, forKey: .email)
             try container.encodeNullableIfPresent(self.externalId, forKey: .externalId)
             try container.encodeIfPresent(self.metadata, forKey: .metadata)
+            try container.encodeIfPresent(self.negativeBalanceLiability, forKey: .negativeBalanceLiability)
             try container.encodeIfPresent(self.orchestrationEnabled, forKey: .orchestrationEnabled)
             try container.encodeIfPresent(self.reassignExternalId, forKey: .reassignExternalId)
             try container.encodeIfPresent(self.sendCustomerEmails, forKey: .sendCustomerEmails)
@@ -108,6 +114,7 @@ extension Requests {
             case email
             case externalId = "external_id"
             case metadata
+            case negativeBalanceLiability = "negative_balance_liability"
             case orchestrationEnabled = "orchestration_enabled"
             case reassignExternalId = "reassign_external_id"
             case sendCustomerEmails = "send_customer_emails"

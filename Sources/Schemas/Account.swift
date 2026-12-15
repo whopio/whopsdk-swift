@@ -68,6 +68,8 @@ public struct Account: Codable, Hashable, Sendable {
     public let merchantOfRecord: Nullable<AccountMerchantOfRecord>
     /// Arbitrary key/value metadata supplied at account creation.
     public let metadata: [String: JSONValue]
+    /// Who is responsible for payment-related negative balances on this subaccount. `platform`: the platform is liable when this subaccount can't pay back negative balances resulting from payments, and holds them as a reserve. `whop`: Whop is liable when this subaccount can't pay back negative balances resulting from payments. The platform sets it when it creates the subaccount, and after that only Whop can change it. Null for an account that isn't a subaccount.
+    public let negativeBalanceLiability: Nullable<AccountNegativeBalanceLiability>
     /// Type of onboarding the account has completed.
     public let onboardingType: Nullable<AccountOnboardingType>
     /// Account Open Graph image URL.
@@ -201,6 +203,7 @@ public struct Account: Codable, Hashable, Sendable {
         logoUrl: Nullable<String>,
         merchantOfRecord: Nullable<AccountMerchantOfRecord>,
         metadata: [String: JSONValue],
+        negativeBalanceLiability: Nullable<AccountNegativeBalanceLiability>,
         onboardingType: Nullable<AccountOnboardingType>,
         opengraphImageUrl: Nullable<String>,
         opengraphImageVariant: Nullable<AccountOpengraphImageVariant>,
@@ -288,6 +291,7 @@ public struct Account: Codable, Hashable, Sendable {
         self.logoUrl = logoUrl
         self.merchantOfRecord = merchantOfRecord
         self.metadata = metadata
+        self.negativeBalanceLiability = negativeBalanceLiability
         self.onboardingType = onboardingType
         self.opengraphImageUrl = opengraphImageUrl
         self.opengraphImageVariant = opengraphImageVariant
@@ -378,6 +382,7 @@ public struct Account: Codable, Hashable, Sendable {
         self.logoUrl = try container.decode(Nullable<String>.self, forKey: .logoUrl)
         self.merchantOfRecord = try container.decode(Nullable<AccountMerchantOfRecord>.self, forKey: .merchantOfRecord)
         self.metadata = try container.decode([String: JSONValue].self, forKey: .metadata)
+        self.negativeBalanceLiability = try container.decode(Nullable<AccountNegativeBalanceLiability>.self, forKey: .negativeBalanceLiability)
         self.onboardingType = try container.decode(Nullable<AccountOnboardingType>.self, forKey: .onboardingType)
         self.opengraphImageUrl = try container.decode(Nullable<String>.self, forKey: .opengraphImageUrl)
         self.opengraphImageVariant = try container.decode(Nullable<AccountOpengraphImageVariant>.self, forKey: .opengraphImageVariant)
@@ -469,6 +474,7 @@ public struct Account: Codable, Hashable, Sendable {
         try container.encode(self.logoUrl, forKey: .logoUrl)
         try container.encode(self.merchantOfRecord, forKey: .merchantOfRecord)
         try container.encode(self.metadata, forKey: .metadata)
+        try container.encode(self.negativeBalanceLiability, forKey: .negativeBalanceLiability)
         try container.encode(self.onboardingType, forKey: .onboardingType)
         try container.encode(self.opengraphImageUrl, forKey: .opengraphImageUrl)
         try container.encode(self.opengraphImageVariant, forKey: .opengraphImageVariant)
@@ -558,6 +564,7 @@ public struct Account: Codable, Hashable, Sendable {
         case logoUrl = "logo_url"
         case merchantOfRecord = "merchant_of_record"
         case metadata
+        case negativeBalanceLiability = "negative_balance_liability"
         case onboardingType = "onboarding_type"
         case opengraphImageUrl = "opengraph_image_url"
         case opengraphImageVariant = "opengraph_image_variant"

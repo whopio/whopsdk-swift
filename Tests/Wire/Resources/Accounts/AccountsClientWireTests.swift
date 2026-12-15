@@ -203,6 +203,7 @@ import WhopSDK
                       "metadata": {
                         "external_id": "connected_account_123"
                       },
+                      "negative_balance_liability": "whop",
                       "onboarding_type": "platform",
                       "opengraph_image_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                       "opengraph_image_variant": "white",
@@ -922,6 +923,7 @@ import WhopSDK
                     metadata: [
                         "external_id": JSONValue.string("connected_account_123")
                     ],
+                    negativeBalanceLiability: Nullable<AccountNegativeBalanceLiability>.value(AccountNegativeBalanceLiability.whop),
                     onboardingType: Nullable<AccountOnboardingType>.value(AccountOnboardingType.platform),
                     opengraphImageUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
                     opengraphImageVariant: Nullable<AccountOpengraphImageVariant>.value(AccountOpengraphImageVariant.white),
@@ -1700,6 +1702,7 @@ import WhopSDK
                           "key": "value"
                         }
                       },
+                      "negative_balance_liability": "whop",
                       "onboarding_type": "platform",
                       "opengraph_image_url": "opengraph_image_url",
                       "opengraph_image_variant": "white",
@@ -2531,6 +2534,7 @@ import WhopSDK
                           "key": "value"
                         }
                       },
+                      "negative_balance_liability": "whop",
                       "onboarding_type": "platform",
                       "opengraph_image_url": "opengraph_image_url",
                       "opengraph_image_variant": "white",
@@ -3388,6 +3392,7 @@ import WhopSDK
                             ]
                         )
                     ],
+                    negativeBalanceLiability: Nullable<AccountNegativeBalanceLiability>.value(AccountNegativeBalanceLiability.whop),
                     onboardingType: Nullable<AccountOnboardingType>.value(AccountOnboardingType.platform),
                     opengraphImageUrl: Nullable<String>.value("opengraph_image_url"),
                     opengraphImageVariant: Nullable<AccountOpengraphImageVariant>.value(AccountOpengraphImageVariant.white),
@@ -4243,6 +4248,7 @@ import WhopSDK
                             ]
                         )
                     ],
+                    negativeBalanceLiability: Nullable<AccountNegativeBalanceLiability>.value(AccountNegativeBalanceLiability.whop),
                     onboardingType: Nullable<AccountOnboardingType>.value(AccountOnboardingType.platform),
                     opengraphImageUrl: Nullable<String>.value("opengraph_image_url"),
                     opengraphImageVariant: Nullable<AccountOpengraphImageVariant>.value(AccountOpengraphImageVariant.white),
@@ -5050,6 +5056,7 @@ import WhopSDK
                   "metadata": {
                     "external_id": "connected_account_123"
                   },
+                  "negative_balance_liability": "whop",
                   "onboarding_type": "platform",
                   "opengraph_image_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                   "opengraph_image_variant": "white",
@@ -5763,6 +5770,7 @@ import WhopSDK
             metadata: [
                 "external_id": JSONValue.string("connected_account_123")
             ],
+            negativeBalanceLiability: Nullable<AccountNegativeBalanceLiability>.value(AccountNegativeBalanceLiability.whop),
             onboardingType: Nullable<AccountOnboardingType>.value(AccountOnboardingType.platform),
             opengraphImageUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
             opengraphImageVariant: Nullable<AccountOpengraphImageVariant>.value(AccountOpengraphImageVariant.white),
@@ -6537,6 +6545,7 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "negative_balance_liability": "whop",
                   "onboarding_type": "platform",
                   "opengraph_image_url": "opengraph_image_url",
                   "opengraph_image_variant": "white",
@@ -7447,6 +7456,7 @@ import WhopSDK
                     ]
                 )
             ],
+            negativeBalanceLiability: Nullable<AccountNegativeBalanceLiability>.value(AccountNegativeBalanceLiability.whop),
             onboardingType: Nullable<AccountOnboardingType>.value(AccountOnboardingType.platform),
             opengraphImageUrl: Nullable<String>.value("opengraph_image_url"),
             opengraphImageVariant: Nullable<AccountOpengraphImageVariant>.value(AccountOpengraphImageVariant.white),
@@ -8312,6 +8322,7 @@ import WhopSDK
                   "metadata": {
                     "external_id": "connected_account_123"
                   },
+                  "negative_balance_liability": "whop",
                   "onboarding_type": "platform",
                   "opengraph_image_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                   "opengraph_image_variant": "white",
@@ -9025,6 +9036,7 @@ import WhopSDK
             metadata: [
                 "external_id": JSONValue.string("connected_account_123")
             ],
+            negativeBalanceLiability: Nullable<AccountNegativeBalanceLiability>.value(AccountNegativeBalanceLiability.whop),
             onboardingType: Nullable<AccountOnboardingType>.value(AccountOnboardingType.platform),
             opengraphImageUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
             opengraphImageVariant: Nullable<AccountOpengraphImageVariant>.value(AccountOpengraphImageVariant.white),
@@ -9796,6 +9808,7 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "negative_balance_liability": "whop",
                   "onboarding_type": "platform",
                   "opengraph_image_url": "opengraph_image_url",
                   "opengraph_image_variant": "white",
@@ -10706,6 +10719,7 @@ import WhopSDK
                     ]
                 )
             ],
+            negativeBalanceLiability: Nullable<AccountNegativeBalanceLiability>.value(AccountNegativeBalanceLiability.whop),
             onboardingType: Nullable<AccountOnboardingType>.value(AccountOnboardingType.platform),
             opengraphImageUrl: Nullable<String>.value("opengraph_image_url"),
             opengraphImageVariant: Nullable<AccountOpengraphImageVariant>.value(AccountOpengraphImageVariant.white),
@@ -11684,6 +11698,7 @@ import WhopSDK
                   "metadata": {
                     "external_id": "connected_account_123"
                   },
+                  "negative_balance_liability": "whop",
                   "onboarding_type": "platform",
                   "opengraph_image_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                   "opengraph_image_variant": "white",
@@ -12397,6 +12412,7 @@ import WhopSDK
             metadata: [
                 "external_id": JSONValue.string("connected_account_123")
             ],
+            negativeBalanceLiability: Nullable<AccountNegativeBalanceLiability>.value(AccountNegativeBalanceLiability.whop),
             onboardingType: Nullable<AccountOnboardingType>.value(AccountOnboardingType.platform),
             opengraphImageUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
             opengraphImageVariant: Nullable<AccountOpengraphImageVariant>.value(AccountOpengraphImageVariant.white),
@@ -13171,6 +13187,7 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "negative_balance_liability": "whop",
                   "onboarding_type": "platform",
                   "opengraph_image_url": "opengraph_image_url",
                   "opengraph_image_variant": "white",
@@ -14081,6 +14098,7 @@ import WhopSDK
                     ]
                 )
             ],
+            negativeBalanceLiability: Nullable<AccountNegativeBalanceLiability>.value(AccountNegativeBalanceLiability.whop),
             onboardingType: Nullable<AccountOnboardingType>.value(AccountOnboardingType.platform),
             opengraphImageUrl: Nullable<String>.value("opengraph_image_url"),
             opengraphImageVariant: Nullable<AccountOpengraphImageVariant>.value(AccountOpengraphImageVariant.white),
@@ -15002,6 +15020,7 @@ import WhopSDK
                   "metadata": {
                     "external_id": "connected_account_123"
                   },
+                  "negative_balance_liability": "whop",
                   "onboarding_type": "platform",
                   "opengraph_image_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                   "opengraph_image_variant": "white",
@@ -15715,6 +15734,7 @@ import WhopSDK
             metadata: [
                 "external_id": JSONValue.string("connected_account_123")
             ],
+            negativeBalanceLiability: Nullable<AccountNegativeBalanceLiability>.value(AccountNegativeBalanceLiability.whop),
             onboardingType: Nullable<AccountOnboardingType>.value(AccountOnboardingType.platform),
             opengraphImageUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
             opengraphImageVariant: Nullable<AccountOpengraphImageVariant>.value(AccountOpengraphImageVariant.white),
@@ -16490,6 +16510,7 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "negative_balance_liability": "whop",
                   "onboarding_type": "platform",
                   "opengraph_image_url": "opengraph_image_url",
                   "opengraph_image_variant": "white",
@@ -17400,6 +17421,7 @@ import WhopSDK
                     ]
                 )
             ],
+            negativeBalanceLiability: Nullable<AccountNegativeBalanceLiability>.value(AccountNegativeBalanceLiability.whop),
             onboardingType: Nullable<AccountOnboardingType>.value(AccountOnboardingType.platform),
             opengraphImageUrl: Nullable<String>.value("opengraph_image_url"),
             opengraphImageVariant: Nullable<AccountOpengraphImageVariant>.value(AccountOpengraphImageVariant.white),
@@ -18465,6 +18487,7 @@ import WhopSDK
                   "metadata": {
                     "external_id": "connected_account_123"
                   },
+                  "negative_balance_liability": "whop",
                   "onboarding_type": "platform",
                   "opengraph_image_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                   "opengraph_image_variant": "white",
@@ -19178,6 +19201,7 @@ import WhopSDK
             metadata: [
                 "external_id": JSONValue.string("connected_account_123")
             ],
+            negativeBalanceLiability: Nullable<AccountNegativeBalanceLiability>.value(AccountNegativeBalanceLiability.whop),
             onboardingType: Nullable<AccountOnboardingType>.value(AccountOnboardingType.platform),
             opengraphImageUrl: Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
             opengraphImageVariant: Nullable<AccountOpengraphImageVariant>.value(AccountOpengraphImageVariant.white),
@@ -19952,6 +19976,7 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "negative_balance_liability": "whop",
                   "onboarding_type": "platform",
                   "opengraph_image_url": "opengraph_image_url",
                   "opengraph_image_variant": "white",
@@ -20862,6 +20887,7 @@ import WhopSDK
                     ]
                 )
             ],
+            negativeBalanceLiability: Nullable<AccountNegativeBalanceLiability>.value(AccountNegativeBalanceLiability.whop),
             onboardingType: Nullable<AccountOnboardingType>.value(AccountOnboardingType.platform),
             opengraphImageUrl: Nullable<String>.value("opengraph_image_url"),
             opengraphImageVariant: Nullable<AccountOpengraphImageVariant>.value(AccountOpengraphImageVariant.white),

@@ -449,6 +449,7 @@ Sources/Schemas/AccountLevel.swift
 Sources/Schemas/AccountLink.swift
 Sources/Schemas/AccountLinkUseCases.swift
 Sources/Schemas/AccountMerchantOfRecord.swift
+Sources/Schemas/AccountNegativeBalanceLiability.swift
 Sources/Schemas/AccountOnboardingType.swift
 Sources/Schemas/AccountOpengraphImageVariant.swift
 Sources/Schemas/AccountParent.swift
@@ -893,6 +894,7 @@ Sources/Schemas/CourseStudentUserProfilePicture.swift
 Sources/Schemas/CourseThumbnail.swift
 Sources/Schemas/CourseVisibilities.swift
 Sources/Schemas/CoursesAssessmentQuestionTypes.swift
+Sources/Schemas/CreateAccountsRequestNegativeBalanceLiability.swift
 Sources/Schemas/CreateAdCampaignsRequestBudgetOptimization.swift
 Sources/Schemas/CreateAdCampaignsRequestBudgetType.swift
 Sources/Schemas/CreateAdCampaignsRequestCampaignType.swift
