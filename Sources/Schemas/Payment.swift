@@ -61,7 +61,7 @@ public struct Payment: Codable, Hashable, Sendable {
     public let memberId: Nullable<String>
     /// The membership this payment is billed against, prefixed `mem_`. Null for one-off purchases, or without the member:basic:read permission unless you are the buyer.
     public let membershipId: Nullable<String>
-    /// Your own key-value data attached when the payment was created. Null when you read the payment as its buyer.
+    /// Your own key-value data on the payment, as it is now. You set it when you create the payment and change it with Update Payment. Null when you read the payment as its buyer.
     public let metadata: Nullable<[String: JSONValue]>
     /// True for a paid payment with a shipping address, no shipment, and no full refund. Null without the shipment:basic:read permission.
     public let missingTracking: Nullable<Bool>
