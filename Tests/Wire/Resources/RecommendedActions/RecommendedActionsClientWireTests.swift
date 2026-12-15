@@ -17,6 +17,7 @@ import WhopSDK
                       "id": "reca_8kQ2mZtV4nLp",
                       "preview": {
                         "app_id": "app_Wq81LmZr0aXk",
+                        "arm": "ei_change",
                         "base_build_id": "apbu_Base7Kp2Vn",
                         "changed_resources": [
                           {
@@ -25,6 +26,7 @@ import WhopSDK
                           }
                         ],
                         "draft_build_id": "apbu_Draft9Qe4Ls",
+                        "flag_key": "ei_reca_8kq2mztv4nlp",
                         "page_paths": [
                           "/"
                         ],
@@ -75,14 +77,17 @@ import WhopSDK
                           },
                           {
                             "arguments": {
+                              "id": "apbu_Draft9Qe4Ls"
+                            },
+                            "error": null,
+                            "operation": "promoteAppBuild",
+                            "status": "pending",
+                            "title": "Lead your home page with before and after detailing photos"
+                          },
+                          {
+                            "arguments": {
                               "account_id": "biz_3xV9cT7rQwLm",
                               "bucket_by": "anonymous",
-                              "control": {
-                                "related_resource": {
-                                  "id": "apbu_Base7Kp2Vn",
-                                  "object": "app_build"
-                                }
-                              },
                               "flag_key": "ei_reca_8kq2mztv4nlp",
                               "hypothesis": "If we make this change to the website for visitors, then more of them will buy, because 62% leave the home page before they scroll to the pricing section. Created by Economic Intelligence.",
                               "kind": "experiment",
@@ -109,10 +114,6 @@ import WhopSDK
                               "variants": [
                                 {
                                   "name": "ei_change",
-                                  "related_resource": {
-                                    "id": "apbu_Draft9Qe4Ls",
-                                    "object": "app_build"
-                                  },
                                   "weight": 50
                                 }
                               ]
@@ -125,7 +126,7 @@ import WhopSDK
                           {
                             "arguments": {
                               "duration_days": 7,
-                              "id": "{{steps[2].id}}"
+                              "id": "{{steps[3].id}}"
                             },
                             "error": null,
                             "operation": "activateExperiment",
@@ -161,6 +162,7 @@ import WhopSDK
                     preview: Nullable<RecommendedActionPreview>.value(RecommendedActionPreview.recommendedActionWebsitePreview(
                         RecommendedActionWebsitePreview(
                             appId: "app_Wq81LmZr0aXk",
+                            arm: Nullable<String>.value("ei_change"),
                             baseBuildId: Nullable<String>.value("apbu_Base7Kp2Vn"),
                             changedResources: [
                                 RecommendedActionChangedResource(
@@ -169,6 +171,7 @@ import WhopSDK
                                 )
                             ],
                             draftBuildId: "apbu_Draft9Qe4Ls",
+                            flagKey: Nullable<String>.value("ei_reca_8kq2mztv4nlp"),
                             pagePaths: [
                                 "/"
                             ],
@@ -220,18 +223,17 @@ import WhopSDK
                             ),
                             RecommendedActionWorkflowStep(
                                 arguments: [
+                                    "id": JSONValue.string("apbu_Draft9Qe4Ls")
+                                ],
+                                error: .null,
+                                operation: "promoteAppBuild",
+                                status: RecommendedActionWorkflowStepStatus.pending,
+                                title: "Lead your home page with before and after detailing photos"
+                            ),
+                            RecommendedActionWorkflowStep(
+                                arguments: [
                                     "account_id": JSONValue.string("biz_3xV9cT7rQwLm"), 
                                     "bucket_by": JSONValue.string("anonymous"), 
-                                    "control": JSONValue.object(
-                                        [
-                                            "related_resource": JSONValue.object(
-                                                [
-                                                    "id": JSONValue.string("apbu_Base7Kp2Vn"), 
-                                                    "object": JSONValue.string("app_build")
-                                                ]
-                                            )
-                                        ]
-                                    ), 
                                     "flag_key": JSONValue.string("ei_reca_8kq2mztv4nlp"), 
                                     "hypothesis": JSONValue.string("If we make this change to the website for visitors, then more of them will buy, because 62% leave the home page before they scroll to the pricing section. Created by Economic Intelligence."), 
                                     "kind": JSONValue.string("experiment"), 
@@ -267,12 +269,6 @@ import WhopSDK
                                         JSONValue.object(
                                             [
                                                 "name": JSONValue.string("ei_change"), 
-                                                "related_resource": JSONValue.object(
-                                                    [
-                                                        "id": JSONValue.string("apbu_Draft9Qe4Ls"), 
-                                                        "object": JSONValue.string("app_build")
-                                                    ]
-                                                ), 
                                                 "weight": JSONValue.number(50)
                                             ]
                                         )
@@ -286,7 +282,7 @@ import WhopSDK
                             RecommendedActionWorkflowStep(
                                 arguments: [
                                     "duration_days": JSONValue.number(7), 
-                                    "id": JSONValue.string("{{steps[2].id}}")
+                                    "id": JSONValue.string("{{steps[3].id}}")
                                 ],
                                 error: .null,
                                 operation: "activateExperiment",
@@ -322,6 +318,7 @@ import WhopSDK
                       "id": "id",
                       "preview": {
                         "app_id": "app_id",
+                        "arm": "arm",
                         "base_build_id": "base_build_id",
                         "changed_resources": [
                           {
@@ -334,6 +331,7 @@ import WhopSDK
                           }
                         ],
                         "draft_build_id": "draft_build_id",
+                        "flag_key": "flag_key",
                         "page_paths": [
                           "page_paths",
                           "page_paths"
@@ -405,6 +403,7 @@ import WhopSDK
                       "id": "id",
                       "preview": {
                         "app_id": "app_id",
+                        "arm": "arm",
                         "base_build_id": "base_build_id",
                         "changed_resources": [
                           {
@@ -417,6 +416,7 @@ import WhopSDK
                           }
                         ],
                         "draft_build_id": "draft_build_id",
+                        "flag_key": "flag_key",
                         "page_paths": [
                           "page_paths",
                           "page_paths"
@@ -507,6 +507,7 @@ import WhopSDK
                     preview: Nullable<RecommendedActionPreview>.value(RecommendedActionPreview.recommendedActionWebsitePreview(
                         RecommendedActionWebsitePreview(
                             appId: "app_id",
+                            arm: Nullable<String>.value("arm"),
                             baseBuildId: Nullable<String>.value("base_build_id"),
                             changedResources: [
                                 RecommendedActionChangedResource(
@@ -519,6 +520,7 @@ import WhopSDK
                                 )
                             ],
                             draftBuildId: "draft_build_id",
+                            flagKey: Nullable<String>.value("flag_key"),
                             pagePaths: [
                                 "page_paths",
                                 "page_paths"
@@ -600,6 +602,7 @@ import WhopSDK
                     preview: Nullable<RecommendedActionPreview>.value(RecommendedActionPreview.recommendedActionWebsitePreview(
                         RecommendedActionWebsitePreview(
                             appId: "app_id",
+                            arm: Nullable<String>.value("arm"),
                             baseBuildId: Nullable<String>.value("base_build_id"),
                             changedResources: [
                                 RecommendedActionChangedResource(
@@ -612,6 +615,7 @@ import WhopSDK
                                 )
                             ],
                             draftBuildId: "draft_build_id",
+                            flagKey: Nullable<String>.value("flag_key"),
                             pagePaths: [
                                 "page_paths",
                                 "page_paths"
@@ -709,6 +713,7 @@ import WhopSDK
                   "id": "reca_8kQ2mZtV4nLp",
                   "preview": {
                     "app_id": "app_Wq81LmZr0aXk",
+                    "arm": "ei_change",
                     "base_build_id": "apbu_Base7Kp2Vn",
                     "changed_resources": [
                       {
@@ -717,6 +722,7 @@ import WhopSDK
                       }
                     ],
                     "draft_build_id": "apbu_Draft9Qe4Ls",
+                    "flag_key": "ei_reca_8kq2mztv4nlp",
                     "page_paths": [
                       "/"
                     ],
@@ -767,14 +773,17 @@ import WhopSDK
                       },
                       {
                         "arguments": {
+                          "id": "apbu_Draft9Qe4Ls"
+                        },
+                        "error": null,
+                        "operation": "promoteAppBuild",
+                        "status": "pending",
+                        "title": "Lead your home page with before and after detailing photos"
+                      },
+                      {
+                        "arguments": {
                           "account_id": "biz_3xV9cT7rQwLm",
                           "bucket_by": "anonymous",
-                          "control": {
-                            "related_resource": {
-                              "id": "apbu_Base7Kp2Vn",
-                              "object": "app_build"
-                            }
-                          },
                           "flag_key": "ei_reca_8kq2mztv4nlp",
                           "hypothesis": "If we make this change to the website for visitors, then more of them will buy, because 62% leave the home page before they scroll to the pricing section. Created by Economic Intelligence.",
                           "kind": "experiment",
@@ -801,10 +810,6 @@ import WhopSDK
                           "variants": [
                             {
                               "name": "ei_change",
-                              "related_resource": {
-                                "id": "apbu_Draft9Qe4Ls",
-                                "object": "app_build"
-                              },
                               "weight": 50
                             }
                           ]
@@ -817,7 +822,7 @@ import WhopSDK
                       {
                         "arguments": {
                           "duration_days": 7,
-                          "id": "{{steps[2].id}}"
+                          "id": "{{steps[3].id}}"
                         },
                         "error": null,
                         "operation": "activateExperiment",
@@ -843,6 +848,7 @@ import WhopSDK
             preview: Nullable<RecommendedActionPreview>.value(RecommendedActionPreview.recommendedActionWebsitePreview(
                 RecommendedActionWebsitePreview(
                     appId: "app_Wq81LmZr0aXk",
+                    arm: Nullable<String>.value("ei_change"),
                     baseBuildId: Nullable<String>.value("apbu_Base7Kp2Vn"),
                     changedResources: [
                         RecommendedActionChangedResource(
@@ -851,6 +857,7 @@ import WhopSDK
                         )
                     ],
                     draftBuildId: "apbu_Draft9Qe4Ls",
+                    flagKey: Nullable<String>.value("ei_reca_8kq2mztv4nlp"),
                     pagePaths: [
                         "/"
                     ],
@@ -902,18 +909,17 @@ import WhopSDK
                     ),
                     RecommendedActionWorkflowStep(
                         arguments: [
+                            "id": JSONValue.string("apbu_Draft9Qe4Ls")
+                        ],
+                        error: .null,
+                        operation: "promoteAppBuild",
+                        status: RecommendedActionWorkflowStepStatus.pending,
+                        title: "Lead your home page with before and after detailing photos"
+                    ),
+                    RecommendedActionWorkflowStep(
+                        arguments: [
                             "account_id": JSONValue.string("biz_3xV9cT7rQwLm"), 
                             "bucket_by": JSONValue.string("anonymous"), 
-                            "control": JSONValue.object(
-                                [
-                                    "related_resource": JSONValue.object(
-                                        [
-                                            "id": JSONValue.string("apbu_Base7Kp2Vn"), 
-                                            "object": JSONValue.string("app_build")
-                                        ]
-                                    )
-                                ]
-                            ), 
                             "flag_key": JSONValue.string("ei_reca_8kq2mztv4nlp"), 
                             "hypothesis": JSONValue.string("If we make this change to the website for visitors, then more of them will buy, because 62% leave the home page before they scroll to the pricing section. Created by Economic Intelligence."), 
                             "kind": JSONValue.string("experiment"), 
@@ -949,12 +955,6 @@ import WhopSDK
                                 JSONValue.object(
                                     [
                                         "name": JSONValue.string("ei_change"), 
-                                        "related_resource": JSONValue.object(
-                                            [
-                                                "id": JSONValue.string("apbu_Draft9Qe4Ls"), 
-                                                "object": JSONValue.string("app_build")
-                                            ]
-                                        ), 
                                         "weight": JSONValue.number(50)
                                     ]
                                 )
@@ -968,7 +968,7 @@ import WhopSDK
                     RecommendedActionWorkflowStep(
                         arguments: [
                             "duration_days": JSONValue.number(7), 
-                            "id": JSONValue.string("{{steps[2].id}}")
+                            "id": JSONValue.string("{{steps[3].id}}")
                         ],
                         error: .null,
                         operation: "activateExperiment",
@@ -997,6 +997,7 @@ import WhopSDK
                   "id": "id",
                   "preview": {
                     "app_id": "app_id",
+                    "arm": "arm",
                     "base_build_id": "base_build_id",
                     "changed_resources": [
                       {
@@ -1009,6 +1010,7 @@ import WhopSDK
                       }
                     ],
                     "draft_build_id": "draft_build_id",
+                    "flag_key": "flag_key",
                     "page_paths": [
                       "page_paths",
                       "page_paths"
@@ -1089,6 +1091,7 @@ import WhopSDK
             preview: Nullable<RecommendedActionPreview>.value(RecommendedActionPreview.recommendedActionWebsitePreview(
                 RecommendedActionWebsitePreview(
                     appId: "app_id",
+                    arm: Nullable<String>.value("arm"),
                     baseBuildId: Nullable<String>.value("base_build_id"),
                     changedResources: [
                         RecommendedActionChangedResource(
@@ -1101,6 +1104,7 @@ import WhopSDK
                         )
                     ],
                     draftBuildId: "draft_build_id",
+                    flagKey: Nullable<String>.value("flag_key"),
                     pagePaths: [
                         "page_paths",
                         "page_paths"
@@ -1193,6 +1197,7 @@ import WhopSDK
                   "id": "reca_xxxxxxxxxxxxxx",
                   "preview": {
                     "app_id": "app_xxxxxxxxxxxxxx",
+                    "arm": "ei_change",
                     "base_build_id": "apbu_xxxxxxxxxxxxxx",
                     "changed_resources": [
                       {
@@ -1201,6 +1206,7 @@ import WhopSDK
                       }
                     ],
                     "draft_build_id": "apbu_xxxxxxxxxxxxxx",
+                    "flag_key": "ei_reca_xxxxxxxxxxxxxx",
                     "page_paths": [
                       "/"
                     ],
@@ -1259,6 +1265,7 @@ import WhopSDK
             preview: Nullable<RecommendedActionPreview>.value(RecommendedActionPreview.recommendedActionWebsitePreview(
                 RecommendedActionWebsitePreview(
                     appId: "app_xxxxxxxxxxxxxx",
+                    arm: Nullable<String>.value("ei_change"),
                     baseBuildId: Nullable<String>.value("apbu_xxxxxxxxxxxxxx"),
                     changedResources: [
                         RecommendedActionChangedResource(
@@ -1267,6 +1274,7 @@ import WhopSDK
                         )
                     ],
                     draftBuildId: "apbu_xxxxxxxxxxxxxx",
+                    flagKey: Nullable<String>.value("ei_reca_xxxxxxxxxxxxxx"),
                     pagePaths: [
                         "/"
                     ],
@@ -1336,6 +1344,7 @@ import WhopSDK
                   "id": "id",
                   "preview": {
                     "app_id": "app_id",
+                    "arm": "arm",
                     "base_build_id": "base_build_id",
                     "changed_resources": [
                       {
@@ -1348,6 +1357,7 @@ import WhopSDK
                       }
                     ],
                     "draft_build_id": "draft_build_id",
+                    "flag_key": "flag_key",
                     "page_paths": [
                       "page_paths",
                       "page_paths"
@@ -1428,6 +1438,7 @@ import WhopSDK
             preview: Nullable<RecommendedActionPreview>.value(RecommendedActionPreview.recommendedActionWebsitePreview(
                 RecommendedActionWebsitePreview(
                     appId: "app_id",
+                    arm: Nullable<String>.value("arm"),
                     baseBuildId: Nullable<String>.value("base_build_id"),
                     changedResources: [
                         RecommendedActionChangedResource(
@@ -1440,6 +1451,7 @@ import WhopSDK
                         )
                     ],
                     draftBuildId: "draft_build_id",
+                    flagKey: Nullable<String>.value("flag_key"),
                     pagePaths: [
                         "page_paths",
                         "page_paths"
@@ -1542,6 +1554,7 @@ import WhopSDK
                   "id": "reca_8kQ2mZtV4nLp",
                   "preview": {
                     "app_id": "app_Wq81LmZr0aXk",
+                    "arm": "ei_change",
                     "base_build_id": "apbu_Base7Kp2Vn",
                     "changed_resources": [
                       {
@@ -1550,6 +1563,7 @@ import WhopSDK
                       }
                     ],
                     "draft_build_id": "apbu_Draft9Qe4Ls",
+                    "flag_key": "ei_reca_8kq2mztv4nlp",
                     "page_paths": [
                       "/"
                     ],
@@ -1600,14 +1614,17 @@ import WhopSDK
                       },
                       {
                         "arguments": {
+                          "id": "apbu_Draft9Qe4Ls"
+                        },
+                        "error": null,
+                        "operation": "promoteAppBuild",
+                        "status": "pending",
+                        "title": "Lead your home page with before and after detailing photos"
+                      },
+                      {
+                        "arguments": {
                           "account_id": "biz_3xV9cT7rQwLm",
                           "bucket_by": "anonymous",
-                          "control": {
-                            "related_resource": {
-                              "id": "apbu_Base7Kp2Vn",
-                              "object": "app_build"
-                            }
-                          },
                           "flag_key": "ei_reca_8kq2mztv4nlp",
                           "hypothesis": "If we make this change to the website for visitors, then more of them will buy, because 62% leave the home page before they scroll to the pricing section. Created by Economic Intelligence.",
                           "kind": "experiment",
@@ -1634,10 +1651,6 @@ import WhopSDK
                           "variants": [
                             {
                               "name": "ei_change",
-                              "related_resource": {
-                                "id": "apbu_Draft9Qe4Ls",
-                                "object": "app_build"
-                              },
                               "weight": 50
                             }
                           ]
@@ -1650,7 +1663,7 @@ import WhopSDK
                       {
                         "arguments": {
                           "duration_days": 7,
-                          "id": "{{steps[2].id}}"
+                          "id": "{{steps[3].id}}"
                         },
                         "error": null,
                         "operation": "activateExperiment",
@@ -1676,6 +1689,7 @@ import WhopSDK
             preview: Nullable<RecommendedActionPreview>.value(RecommendedActionPreview.recommendedActionWebsitePreview(
                 RecommendedActionWebsitePreview(
                     appId: "app_Wq81LmZr0aXk",
+                    arm: Nullable<String>.value("ei_change"),
                     baseBuildId: Nullable<String>.value("apbu_Base7Kp2Vn"),
                     changedResources: [
                         RecommendedActionChangedResource(
@@ -1684,6 +1698,7 @@ import WhopSDK
                         )
                     ],
                     draftBuildId: "apbu_Draft9Qe4Ls",
+                    flagKey: Nullable<String>.value("ei_reca_8kq2mztv4nlp"),
                     pagePaths: [
                         "/"
                     ],
@@ -1735,18 +1750,17 @@ import WhopSDK
                     ),
                     RecommendedActionWorkflowStep(
                         arguments: [
+                            "id": JSONValue.string("apbu_Draft9Qe4Ls")
+                        ],
+                        error: .null,
+                        operation: "promoteAppBuild",
+                        status: RecommendedActionWorkflowStepStatus.pending,
+                        title: "Lead your home page with before and after detailing photos"
+                    ),
+                    RecommendedActionWorkflowStep(
+                        arguments: [
                             "account_id": JSONValue.string("biz_3xV9cT7rQwLm"), 
                             "bucket_by": JSONValue.string("anonymous"), 
-                            "control": JSONValue.object(
-                                [
-                                    "related_resource": JSONValue.object(
-                                        [
-                                            "id": JSONValue.string("apbu_Base7Kp2Vn"), 
-                                            "object": JSONValue.string("app_build")
-                                        ]
-                                    )
-                                ]
-                            ), 
                             "flag_key": JSONValue.string("ei_reca_8kq2mztv4nlp"), 
                             "hypothesis": JSONValue.string("If we make this change to the website for visitors, then more of them will buy, because 62% leave the home page before they scroll to the pricing section. Created by Economic Intelligence."), 
                             "kind": JSONValue.string("experiment"), 
@@ -1782,12 +1796,6 @@ import WhopSDK
                                 JSONValue.object(
                                     [
                                         "name": JSONValue.string("ei_change"), 
-                                        "related_resource": JSONValue.object(
-                                            [
-                                                "id": JSONValue.string("apbu_Draft9Qe4Ls"), 
-                                                "object": JSONValue.string("app_build")
-                                            ]
-                                        ), 
                                         "weight": JSONValue.number(50)
                                     ]
                                 )
@@ -1801,7 +1809,7 @@ import WhopSDK
                     RecommendedActionWorkflowStep(
                         arguments: [
                             "duration_days": JSONValue.number(7), 
-                            "id": JSONValue.string("{{steps[2].id}}")
+                            "id": JSONValue.string("{{steps[3].id}}")
                         ],
                         error: .null,
                         operation: "activateExperiment",
@@ -1830,6 +1838,7 @@ import WhopSDK
                   "id": "id",
                   "preview": {
                     "app_id": "app_id",
+                    "arm": "arm",
                     "base_build_id": "base_build_id",
                     "changed_resources": [
                       {
@@ -1842,6 +1851,7 @@ import WhopSDK
                       }
                     ],
                     "draft_build_id": "draft_build_id",
+                    "flag_key": "flag_key",
                     "page_paths": [
                       "page_paths",
                       "page_paths"
@@ -1922,6 +1932,7 @@ import WhopSDK
             preview: Nullable<RecommendedActionPreview>.value(RecommendedActionPreview.recommendedActionWebsitePreview(
                 RecommendedActionWebsitePreview(
                     appId: "app_id",
+                    arm: Nullable<String>.value("arm"),
                     baseBuildId: Nullable<String>.value("base_build_id"),
                     changedResources: [
                         RecommendedActionChangedResource(
@@ -1934,6 +1945,7 @@ import WhopSDK
                         )
                     ],
                     draftBuildId: "draft_build_id",
+                    flagKey: Nullable<String>.value("flag_key"),
                     pagePaths: [
                         "page_paths",
                         "page_paths"
@@ -2026,6 +2038,7 @@ import WhopSDK
                   "id": "reca_8kQ2mZtV4nLp",
                   "preview": {
                     "app_id": "app_Wq81LmZr0aXk",
+                    "arm": "ei_change",
                     "base_build_id": "apbu_Base7Kp2Vn",
                     "changed_resources": [
                       {
@@ -2034,6 +2047,7 @@ import WhopSDK
                       }
                     ],
                     "draft_build_id": "apbu_Draft9Qe4Ls",
+                    "flag_key": "ei_reca_8kq2mztv4nlp",
                     "page_paths": [
                       "/"
                     ],
@@ -2084,14 +2098,17 @@ import WhopSDK
                       },
                       {
                         "arguments": {
+                          "id": "apbu_Draft9Qe4Ls"
+                        },
+                        "error": null,
+                        "operation": "promoteAppBuild",
+                        "status": "pending",
+                        "title": "Lead your home page with before and after detailing photos"
+                      },
+                      {
+                        "arguments": {
                           "account_id": "biz_3xV9cT7rQwLm",
                           "bucket_by": "anonymous",
-                          "control": {
-                            "related_resource": {
-                              "id": "apbu_Base7Kp2Vn",
-                              "object": "app_build"
-                            }
-                          },
                           "flag_key": "ei_reca_8kq2mztv4nlp",
                           "hypothesis": "If we make this change to the website for visitors, then more of them will buy, because 62% leave the home page before they scroll to the pricing section. Created by Economic Intelligence.",
                           "kind": "experiment",
@@ -2118,10 +2135,6 @@ import WhopSDK
                           "variants": [
                             {
                               "name": "ei_change",
-                              "related_resource": {
-                                "id": "apbu_Draft9Qe4Ls",
-                                "object": "app_build"
-                              },
                               "weight": 50
                             }
                           ]
@@ -2134,7 +2147,7 @@ import WhopSDK
                       {
                         "arguments": {
                           "duration_days": 7,
-                          "id": "{{steps[2].id}}"
+                          "id": "{{steps[3].id}}"
                         },
                         "error": null,
                         "operation": "activateExperiment",
@@ -2160,6 +2173,7 @@ import WhopSDK
             preview: Nullable<RecommendedActionPreview>.value(RecommendedActionPreview.recommendedActionWebsitePreview(
                 RecommendedActionWebsitePreview(
                     appId: "app_Wq81LmZr0aXk",
+                    arm: Nullable<String>.value("ei_change"),
                     baseBuildId: Nullable<String>.value("apbu_Base7Kp2Vn"),
                     changedResources: [
                         RecommendedActionChangedResource(
@@ -2168,6 +2182,7 @@ import WhopSDK
                         )
                     ],
                     draftBuildId: "apbu_Draft9Qe4Ls",
+                    flagKey: Nullable<String>.value("ei_reca_8kq2mztv4nlp"),
                     pagePaths: [
                         "/"
                     ],
@@ -2219,18 +2234,17 @@ import WhopSDK
                     ),
                     RecommendedActionWorkflowStep(
                         arguments: [
+                            "id": JSONValue.string("apbu_Draft9Qe4Ls")
+                        ],
+                        error: .null,
+                        operation: "promoteAppBuild",
+                        status: RecommendedActionWorkflowStepStatus.pending,
+                        title: "Lead your home page with before and after detailing photos"
+                    ),
+                    RecommendedActionWorkflowStep(
+                        arguments: [
                             "account_id": JSONValue.string("biz_3xV9cT7rQwLm"), 
                             "bucket_by": JSONValue.string("anonymous"), 
-                            "control": JSONValue.object(
-                                [
-                                    "related_resource": JSONValue.object(
-                                        [
-                                            "id": JSONValue.string("apbu_Base7Kp2Vn"), 
-                                            "object": JSONValue.string("app_build")
-                                        ]
-                                    )
-                                ]
-                            ), 
                             "flag_key": JSONValue.string("ei_reca_8kq2mztv4nlp"), 
                             "hypothesis": JSONValue.string("If we make this change to the website for visitors, then more of them will buy, because 62% leave the home page before they scroll to the pricing section. Created by Economic Intelligence."), 
                             "kind": JSONValue.string("experiment"), 
@@ -2266,12 +2280,6 @@ import WhopSDK
                                 JSONValue.object(
                                     [
                                         "name": JSONValue.string("ei_change"), 
-                                        "related_resource": JSONValue.object(
-                                            [
-                                                "id": JSONValue.string("apbu_Draft9Qe4Ls"), 
-                                                "object": JSONValue.string("app_build")
-                                            ]
-                                        ), 
                                         "weight": JSONValue.number(50)
                                     ]
                                 )
@@ -2285,7 +2293,7 @@ import WhopSDK
                     RecommendedActionWorkflowStep(
                         arguments: [
                             "duration_days": JSONValue.number(7), 
-                            "id": JSONValue.string("{{steps[2].id}}")
+                            "id": JSONValue.string("{{steps[3].id}}")
                         ],
                         error: .null,
                         operation: "activateExperiment",
@@ -2314,6 +2322,7 @@ import WhopSDK
                   "id": "id",
                   "preview": {
                     "app_id": "app_id",
+                    "arm": "arm",
                     "base_build_id": "base_build_id",
                     "changed_resources": [
                       {
@@ -2326,6 +2335,7 @@ import WhopSDK
                       }
                     ],
                     "draft_build_id": "draft_build_id",
+                    "flag_key": "flag_key",
                     "page_paths": [
                       "page_paths",
                       "page_paths"
@@ -2406,6 +2416,7 @@ import WhopSDK
             preview: Nullable<RecommendedActionPreview>.value(RecommendedActionPreview.recommendedActionWebsitePreview(
                 RecommendedActionWebsitePreview(
                     appId: "app_id",
+                    arm: Nullable<String>.value("arm"),
                     baseBuildId: Nullable<String>.value("base_build_id"),
                     changedResources: [
                         RecommendedActionChangedResource(
@@ -2418,6 +2429,7 @@ import WhopSDK
                         )
                     ],
                     draftBuildId: "draft_build_id",
+                    flagKey: Nullable<String>.value("flag_key"),
                     pagePaths: [
                         "page_paths",
                         "page_paths"
