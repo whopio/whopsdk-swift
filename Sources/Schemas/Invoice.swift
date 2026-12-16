@@ -48,7 +48,9 @@ public struct Invoice: Codable, Hashable, Sendable {
     /// The `collection_method` a draft's scheduled send applies when it fires. `null` when the draft has no scheduled send or it was scheduled without one, and once the invoice is issued.
     public let scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>
     public let scheduledSendAt: Nullable<String>
-    /// Whether this draft is issued automatically when its `due_at` arrives. Issuing it charges its `payment_method_id`, or emails its payment link to its `recipient_emails`. `false` for an invoice that is not a draft, for a draft with a scheduled send, and for a draft sent as a quote. `false` while sending the draft would fail for missing recipients or an unavailable payment link. `false` for a draft that had no future `due_at` when it was last saved. `false` for a draft created before 2026-11-12T22:00:00Z.
+    /// Why a scheduled draft could not be sent. Null without invoice read permission, before failure, after issuance, or after scheduling it again.
+    public let scheduledSendError: Nullable<InvoiceScheduledSendError>
+    /// Whether this draft is issued automatically when its `due_at` arrives. Issuing it charges its `payment_method_id`, or emails its payment link to its `recipient_emails`. `false` for an invoice that is not a draft, for a draft with a scheduled send, and for a draft sent as a quote. `false` while sending the draft would fail for missing recipients or an unavailable payment link. `false` after a scheduled send fails, until you send the draft or schedule it again. `false` for a draft that had no future `due_at` when it was last saved. `false` for a draft created before 2026-11-12T22:00:00Z.
     public let sendsOnDueDate: Bool
     public let status: InvoiceStatus
     /// When the first billing period of the invoice's recurring items starts, as an ISO 8601 timestamp. Renewals count from this moment. `null` starts the period when the invoice is paid, and so does a time that has passed by then. An invoice with a start date skips its variants' free trial. With `charge_at_subscription_start`, the subscription and its access begin at this moment instead.
@@ -100,6 +102,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         scheduledChargeAt: Nullable<String>,
         scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>,
         scheduledSendAt: Nullable<String>,
+        scheduledSendError: Nullable<InvoiceScheduledSendError>,
         sendsOnDueDate: Bool,
         status: InvoiceStatus,
         subscriptionStartsAt: Nullable<String>,
@@ -145,6 +148,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         self.scheduledChargeAt = scheduledChargeAt
         self.scheduledCollectionMethod = scheduledCollectionMethod
         self.scheduledSendAt = scheduledSendAt
+        self.scheduledSendError = scheduledSendError
         self.sendsOnDueDate = sendsOnDueDate
         self.status = status
         self.subscriptionStartsAt = subscriptionStartsAt
@@ -193,6 +197,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         self.scheduledChargeAt = try container.decode(Nullable<String>.self, forKey: .scheduledChargeAt)
         self.scheduledCollectionMethod = try container.decode(Nullable<InvoiceScheduledCollectionMethod>.self, forKey: .scheduledCollectionMethod)
         self.scheduledSendAt = try container.decode(Nullable<String>.self, forKey: .scheduledSendAt)
+        self.scheduledSendError = try container.decode(Nullable<InvoiceScheduledSendError>.self, forKey: .scheduledSendError)
         self.sendsOnDueDate = try container.decode(Bool.self, forKey: .sendsOnDueDate)
         self.status = try container.decode(InvoiceStatus.self, forKey: .status)
         self.subscriptionStartsAt = try container.decode(Nullable<String>.self, forKey: .subscriptionStartsAt)
@@ -242,6 +247,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         try container.encode(self.scheduledChargeAt, forKey: .scheduledChargeAt)
         try container.encode(self.scheduledCollectionMethod, forKey: .scheduledCollectionMethod)
         try container.encode(self.scheduledSendAt, forKey: .scheduledSendAt)
+        try container.encode(self.scheduledSendError, forKey: .scheduledSendError)
         try container.encode(self.sendsOnDueDate, forKey: .sendsOnDueDate)
         try container.encode(self.status, forKey: .status)
         try container.encode(self.subscriptionStartsAt, forKey: .subscriptionStartsAt)
@@ -289,6 +295,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         case scheduledChargeAt = "scheduled_charge_at"
         case scheduledCollectionMethod = "scheduled_collection_method"
         case scheduledSendAt = "scheduled_send_at"
+        case scheduledSendError = "scheduled_send_error"
         case sendsOnDueDate = "sends_on_due_date"
         case status
         case subscriptionStartsAt = "subscription_starts_at"

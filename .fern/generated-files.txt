@@ -1656,6 +1656,7 @@ Sources/Schemas/InvoiceObject.swift
 Sources/Schemas/InvoicePdf.swift
 Sources/Schemas/InvoiceQuote.swift
 Sources/Schemas/InvoiceScheduledCollectionMethod.swift
+Sources/Schemas/InvoiceScheduledSendError.swift
 Sources/Schemas/InvoiceSend.swift
 Sources/Schemas/InvoiceSendKind.swift
 Sources/Schemas/InvoiceStatus.swift

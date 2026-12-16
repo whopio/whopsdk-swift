@@ -147,6 +147,10 @@ import WhopSDK
                       "scheduled_charge_at": "scheduled_charge_at",
                       "scheduled_collection_method": "charge_automatically",
                       "scheduled_send_at": "scheduled_send_at",
+                      "scheduled_send_error": {
+                        "code": "code",
+                        "message": "message"
+                      },
                       "sends_on_due_date": false,
                       "status": "draft",
                       "subscription_starts_at": "subscription_starts_at",
@@ -329,6 +333,10 @@ import WhopSDK
                     scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
                     scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
                     scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
+                    scheduledSendError: Nullable<InvoiceScheduledSendError>.value(InvoiceScheduledSendError(
+                        code: "code",
+                        message: "message"
+                    )),
                     sendsOnDueDate: false,
                     status: InvoiceStatus.draft,
                     subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
@@ -555,6 +563,10 @@ import WhopSDK
                       "scheduled_charge_at": "scheduled_charge_at",
                       "scheduled_collection_method": "charge_automatically",
                       "scheduled_send_at": "scheduled_send_at",
+                      "scheduled_send_error": {
+                        "code": "code",
+                        "message": "message"
+                      },
                       "sends_on_due_date": true,
                       "status": "draft",
                       "subscription_starts_at": "subscription_starts_at",
@@ -760,6 +772,10 @@ import WhopSDK
                       "scheduled_charge_at": "scheduled_charge_at",
                       "scheduled_collection_method": "charge_automatically",
                       "scheduled_send_at": "scheduled_send_at",
+                      "scheduled_send_error": {
+                        "code": "code",
+                        "message": "message"
+                      },
                       "sends_on_due_date": true,
                       "status": "draft",
                       "subscription_starts_at": "subscription_starts_at",
@@ -985,6 +1001,10 @@ import WhopSDK
                     scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
                     scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
                     scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
+                    scheduledSendError: Nullable<InvoiceScheduledSendError>.value(InvoiceScheduledSendError(
+                        code: "code",
+                        message: "message"
+                    )),
                     sendsOnDueDate: true,
                     status: InvoiceStatus.draft,
                     subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
@@ -1190,6 +1210,10 @@ import WhopSDK
                     scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
                     scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
                     scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
+                    scheduledSendError: Nullable<InvoiceScheduledSendError>.value(InvoiceScheduledSendError(
+                        code: "code",
+                        message: "message"
+                    )),
                     sendsOnDueDate: true,
                     status: InvoiceStatus.draft,
                     subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
@@ -1371,6 +1395,10 @@ import WhopSDK
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
+                  "scheduled_send_error": {
+                    "code": "code",
+                    "message": "message"
+                  },
                   "sends_on_due_date": false,
                   "status": "draft",
                   "subscription_starts_at": "subscription_starts_at",
@@ -1541,6 +1569,10 @@ import WhopSDK
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
+            scheduledSendError: Nullable<InvoiceScheduledSendError>.value(InvoiceScheduledSendError(
+                code: "code",
+                message: "message"
+            )),
             sendsOnDueDate: false,
             status: InvoiceStatus.draft,
             subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
@@ -1765,6 +1797,10 @@ import WhopSDK
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
+                  "scheduled_send_error": {
+                    "code": "code",
+                    "message": "message"
+                  },
                   "sends_on_due_date": true,
                   "status": "draft",
                   "subscription_starts_at": "subscription_starts_at",
@@ -1978,6 +2014,10 @@ import WhopSDK
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
+            scheduledSendError: Nullable<InvoiceScheduledSendError>.value(InvoiceScheduledSendError(
+                code: "code",
+                message: "message"
+            )),
             sendsOnDueDate: true,
             status: InvoiceStatus.draft,
             subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
@@ -2162,6 +2202,10 @@ import WhopSDK
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
+                  "scheduled_send_error": {
+                    "code": "code",
+                    "message": "message"
+                  },
                   "sends_on_due_date": false,
                   "status": "draft",
                   "subscription_starts_at": "subscription_starts_at",
@@ -2332,6 +2376,10 @@ import WhopSDK
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
+            scheduledSendError: Nullable<InvoiceScheduledSendError>.value(InvoiceScheduledSendError(
+                code: "code",
+                message: "message"
+            )),
             sendsOnDueDate: false,
             status: InvoiceStatus.draft,
             subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
@@ -2549,6 +2597,10 @@ import WhopSDK
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
+                  "scheduled_send_error": {
+                    "code": "code",
+                    "message": "message"
+                  },
                   "sends_on_due_date": true,
                   "status": "draft",
                   "subscription_starts_at": "subscription_starts_at",
@@ -2762,6 +2814,10 @@ import WhopSDK
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
+            scheduledSendError: Nullable<InvoiceScheduledSendError>.value(InvoiceScheduledSendError(
+                code: "code",
+                message: "message"
+            )),
             sendsOnDueDate: true,
             status: InvoiceStatus.draft,
             subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
@@ -2992,6 +3048,10 @@ import WhopSDK
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
+                  "scheduled_send_error": {
+                    "code": "code",
+                    "message": "message"
+                  },
                   "sends_on_due_date": false,
                   "status": "draft",
                   "subscription_starts_at": "subscription_starts_at",
@@ -3162,6 +3222,10 @@ import WhopSDK
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
+            scheduledSendError: Nullable<InvoiceScheduledSendError>.value(InvoiceScheduledSendError(
+                code: "code",
+                message: "message"
+            )),
             sendsOnDueDate: false,
             status: InvoiceStatus.draft,
             subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
@@ -3380,6 +3444,10 @@ import WhopSDK
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
+                  "scheduled_send_error": {
+                    "code": "code",
+                    "message": "message"
+                  },
                   "sends_on_due_date": true,
                   "status": "draft",
                   "subscription_starts_at": "subscription_starts_at",
@@ -3593,6 +3661,10 @@ import WhopSDK
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
+            scheduledSendError: Nullable<InvoiceScheduledSendError>.value(InvoiceScheduledSendError(
+                code: "code",
+                message: "message"
+            )),
             sendsOnDueDate: true,
             status: InvoiceStatus.draft,
             subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
@@ -3768,6 +3840,10 @@ import WhopSDK
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
+                  "scheduled_send_error": {
+                    "code": "code",
+                    "message": "message"
+                  },
                   "sends_on_due_date": false,
                   "status": "draft",
                   "subscription_starts_at": "subscription_starts_at",
@@ -3938,6 +4014,10 @@ import WhopSDK
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
+            scheduledSendError: Nullable<InvoiceScheduledSendError>.value(InvoiceScheduledSendError(
+                code: "code",
+                message: "message"
+            )),
             sendsOnDueDate: false,
             status: InvoiceStatus.draft,
             subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
@@ -4156,6 +4236,10 @@ import WhopSDK
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
+                  "scheduled_send_error": {
+                    "code": "code",
+                    "message": "message"
+                  },
                   "sends_on_due_date": true,
                   "status": "draft",
                   "subscription_starts_at": "subscription_starts_at",
@@ -4369,6 +4453,10 @@ import WhopSDK
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
+            scheduledSendError: Nullable<InvoiceScheduledSendError>.value(InvoiceScheduledSendError(
+                code: "code",
+                message: "message"
+            )),
             sendsOnDueDate: true,
             status: InvoiceStatus.draft,
             subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
@@ -4602,6 +4690,10 @@ import WhopSDK
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
+                  "scheduled_send_error": {
+                    "code": "code",
+                    "message": "message"
+                  },
                   "sends_on_due_date": false,
                   "status": "draft",
                   "subscription_starts_at": "subscription_starts_at",
@@ -4772,6 +4864,10 @@ import WhopSDK
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
+            scheduledSendError: Nullable<InvoiceScheduledSendError>.value(InvoiceScheduledSendError(
+                code: "code",
+                message: "message"
+            )),
             sendsOnDueDate: false,
             status: InvoiceStatus.draft,
             subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
@@ -4990,6 +5086,10 @@ import WhopSDK
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
+                  "scheduled_send_error": {
+                    "code": "code",
+                    "message": "message"
+                  },
                   "sends_on_due_date": true,
                   "status": "draft",
                   "subscription_starts_at": "subscription_starts_at",
@@ -5203,6 +5303,10 @@ import WhopSDK
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
+            scheduledSendError: Nullable<InvoiceScheduledSendError>.value(InvoiceScheduledSendError(
+                code: "code",
+                message: "message"
+            )),
             sendsOnDueDate: true,
             status: InvoiceStatus.draft,
             subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
@@ -5378,6 +5482,10 @@ import WhopSDK
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
+                  "scheduled_send_error": {
+                    "code": "code",
+                    "message": "message"
+                  },
                   "sends_on_due_date": false,
                   "status": "draft",
                   "subscription_starts_at": "subscription_starts_at",
@@ -5548,6 +5656,10 @@ import WhopSDK
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
+            scheduledSendError: Nullable<InvoiceScheduledSendError>.value(InvoiceScheduledSendError(
+                code: "code",
+                message: "message"
+            )),
             sendsOnDueDate: false,
             status: InvoiceStatus.draft,
             subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
@@ -5765,6 +5877,10 @@ import WhopSDK
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
+                  "scheduled_send_error": {
+                    "code": "code",
+                    "message": "message"
+                  },
                   "sends_on_due_date": true,
                   "status": "draft",
                   "subscription_starts_at": "subscription_starts_at",
@@ -5978,6 +6094,10 @@ import WhopSDK
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
+            scheduledSendError: Nullable<InvoiceScheduledSendError>.value(InvoiceScheduledSendError(
+                code: "code",
+                message: "message"
+            )),
             sendsOnDueDate: true,
             status: InvoiceStatus.draft,
             subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
@@ -6152,6 +6272,10 @@ import WhopSDK
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
+                  "scheduled_send_error": {
+                    "code": "code",
+                    "message": "message"
+                  },
                   "sends_on_due_date": false,
                   "status": "draft",
                   "subscription_starts_at": "subscription_starts_at",
@@ -6322,6 +6446,10 @@ import WhopSDK
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
+            scheduledSendError: Nullable<InvoiceScheduledSendError>.value(InvoiceScheduledSendError(
+                code: "code",
+                message: "message"
+            )),
             sendsOnDueDate: false,
             status: InvoiceStatus.draft,
             subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
@@ -6540,6 +6668,10 @@ import WhopSDK
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
+                  "scheduled_send_error": {
+                    "code": "code",
+                    "message": "message"
+                  },
                   "sends_on_due_date": true,
                   "status": "draft",
                   "subscription_starts_at": "subscription_starts_at",
@@ -6753,6 +6885,10 @@ import WhopSDK
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
+            scheduledSendError: Nullable<InvoiceScheduledSendError>.value(InvoiceScheduledSendError(
+                code: "code",
+                message: "message"
+            )),
             sendsOnDueDate: true,
             status: InvoiceStatus.draft,
             subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
@@ -6928,6 +7064,10 @@ import WhopSDK
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
+                  "scheduled_send_error": {
+                    "code": "code",
+                    "message": "message"
+                  },
                   "sends_on_due_date": false,
                   "status": "draft",
                   "subscription_starts_at": "subscription_starts_at",
@@ -7098,6 +7238,10 @@ import WhopSDK
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
+            scheduledSendError: Nullable<InvoiceScheduledSendError>.value(InvoiceScheduledSendError(
+                code: "code",
+                message: "message"
+            )),
             sendsOnDueDate: false,
             status: InvoiceStatus.draft,
             subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
@@ -7315,6 +7459,10 @@ import WhopSDK
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
+                  "scheduled_send_error": {
+                    "code": "code",
+                    "message": "message"
+                  },
                   "sends_on_due_date": true,
                   "status": "draft",
                   "subscription_starts_at": "subscription_starts_at",
@@ -7528,6 +7676,10 @@ import WhopSDK
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
+            scheduledSendError: Nullable<InvoiceScheduledSendError>.value(InvoiceScheduledSendError(
+                code: "code",
+                message: "message"
+            )),
             sendsOnDueDate: true,
             status: InvoiceStatus.draft,
             subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
@@ -7702,6 +7854,10 @@ import WhopSDK
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
+                  "scheduled_send_error": {
+                    "code": "code",
+                    "message": "message"
+                  },
                   "sends_on_due_date": false,
                   "status": "draft",
                   "subscription_starts_at": "subscription_starts_at",
@@ -7872,6 +8028,10 @@ import WhopSDK
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
+            scheduledSendError: Nullable<InvoiceScheduledSendError>.value(InvoiceScheduledSendError(
+                code: "code",
+                message: "message"
+            )),
             sendsOnDueDate: false,
             status: InvoiceStatus.draft,
             subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
@@ -8089,6 +8249,10 @@ import WhopSDK
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
+                  "scheduled_send_error": {
+                    "code": "code",
+                    "message": "message"
+                  },
                   "sends_on_due_date": true,
                   "status": "draft",
                   "subscription_starts_at": "subscription_starts_at",
@@ -8302,6 +8466,10 @@ import WhopSDK
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
+            scheduledSendError: Nullable<InvoiceScheduledSendError>.value(InvoiceScheduledSendError(
+                code: "code",
+                message: "message"
+            )),
             sendsOnDueDate: true,
             status: InvoiceStatus.draft,
             subscriptionStartsAt: Nullable<String>.value("subscription_starts_at"),
