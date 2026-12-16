@@ -30,7 +30,7 @@ import WhopSDK
                         "id": "id",
                         "type": "email_address"
                       },
-                      "source_code": "export default () => message.skip();",
+                      "source_code": "import { message } from \"whop:message\";\nexport const example = {};\nexport const load = () => example;\nexport default () => message.send({ subject: \"Hi\", text: \"Hello\" });\n",
                       "updated_at": "2026-01-01T12:00:00.000Z",
                       "version": 1,
                       "waiting_enrollments_count": 0
@@ -79,7 +79,7 @@ import WhopSDK
                             ]
                         )
                     )),
-                    sourceCode: Nullable<String>.value("export default () => message.skip();"),
+                    sourceCode: Nullable<String>.value("import { message } from \"whop:message\";\nexport const example = {};\nexport const load = () => example;\nexport default () => message.send({ subject: \"Hi\", text: \"Hello\" });\n"),
                     updatedAt: "2026-01-01T12:00:00.000Z",
                     version: 1,
                     waitingEnrollmentsCount: 0
@@ -274,7 +274,7 @@ import WhopSDK
                     "id": "id",
                     "type": "email_address"
                   },
-                  "source_code": "export default () => message.skip();",
+                  "source_code": "import { message } from \"whop:message\";\nexport const example = {};\nexport const load = () => example;\nexport default () => message.send({ subject: \"Hi\", text: \"Hello\" });\n",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "version": 1,
                   "waiting_enrollments_count": 0
@@ -313,7 +313,7 @@ import WhopSDK
                     ]
                 )
             )),
-            sourceCode: Nullable<String>.value("export default () => message.skip();"),
+            sourceCode: Nullable<String>.value("import { message } from \"whop:message\";\nexport const example = {};\nexport const load = () => example;\nexport default () => message.send({ subject: \"Hi\", text: \"Hello\" });\n"),
             updatedAt: "2026-01-01T12:00:00.000Z",
             version: 1,
             waitingEnrollmentsCount: 0
@@ -434,7 +434,7 @@ import WhopSDK
                     "id": "id",
                     "type": "email_address"
                   },
-                  "source_code": "export default () => message.skip();",
+                  "source_code": "import { message } from \"whop:message\";\nexport const example = {};\nexport const load = () => example;\nexport default () => message.send({ subject: \"Hi\", text: \"Hello\" });\n",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "version": 1,
                   "waiting_enrollments_count": 0
@@ -473,7 +473,7 @@ import WhopSDK
                     ]
                 )
             )),
-            sourceCode: Nullable<String>.value("export default () => message.skip();"),
+            sourceCode: Nullable<String>.value("import { message } from \"whop:message\";\nexport const example = {};\nexport const load = () => example;\nexport default () => message.send({ subject: \"Hi\", text: \"Hello\" });\n"),
             updatedAt: "2026-01-01T12:00:00.000Z",
             version: 1,
             waitingEnrollmentsCount: 0
@@ -588,7 +588,7 @@ import WhopSDK
                     "id": "id",
                     "type": "email_address"
                   },
-                  "source_code": "export default () => message.skip();",
+                  "source_code": "import { message } from \"whop:message\";\nexport const example = {};\nexport const load = () => example;\nexport default () => message.send({ subject: \"Hi\", text: \"Hello\" });\n",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "version": 1,
                   "waiting_enrollments_count": 0
@@ -627,7 +627,7 @@ import WhopSDK
                     ]
                 )
             )),
-            sourceCode: Nullable<String>.value("export default () => message.skip();"),
+            sourceCode: Nullable<String>.value("import { message } from \"whop:message\";\nexport const example = {};\nexport const load = () => example;\nexport default () => message.send({ subject: \"Hi\", text: \"Hello\" });\n"),
             updatedAt: "2026-01-01T12:00:00.000Z",
             version: 1,
             waitingEnrollmentsCount: 0
@@ -742,7 +742,7 @@ import WhopSDK
                     "id": "id",
                     "type": "email_address"
                   },
-                  "source_code": "export default () => message.skip();",
+                  "source_code": "import { message } from \"whop:message\";\nexport const example = {};\nexport const load = () => example;\nexport default () => message.send({ subject: \"Hi\", text: \"Hello\" });\n",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "version": 1,
                   "waiting_enrollments_count": 0
@@ -781,7 +781,7 @@ import WhopSDK
                     ]
                 )
             )),
-            sourceCode: Nullable<String>.value("export default () => message.skip();"),
+            sourceCode: Nullable<String>.value("import { message } from \"whop:message\";\nexport const example = {};\nexport const load = () => example;\nexport default () => message.send({ subject: \"Hi\", text: \"Hello\" });\n"),
             updatedAt: "2026-01-01T12:00:00.000Z",
             version: 1,
             waitingEnrollmentsCount: 0
