@@ -3,6 +3,7 @@ import Foundation
 public struct AutomationStepPreview: Codable, Hashable, Sendable {
     /// The step's action type: `email`, `message` or `logic_branch`.
     public let actionType: AutomationStepPreviewActionType
+    public let attachments: [File]
     /// The branch the member takes. `null` unless a `logic_branch` step branched.
     public let branch: Nullable<String>
     /// The email's HTML, with Whop's footer. Its unsubscribe link is a placeholder until the email is sent. `null` unless an `email` step sends.
@@ -22,6 +23,7 @@ public struct AutomationStepPreview: Codable, Hashable, Sendable {
 
     public init(
         actionType: AutomationStepPreviewActionType,
+        attachments: [File],
         branch: Nullable<String>,
         html: Nullable<String>,
         outcome: AutomationStepPreviewOutcome,
@@ -32,6 +34,7 @@ public struct AutomationStepPreview: Codable, Hashable, Sendable {
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.actionType = actionType
+        self.attachments = attachments
         self.branch = branch
         self.html = html
         self.outcome = outcome
@@ -45,6 +48,7 @@ public struct AutomationStepPreview: Codable, Hashable, Sendable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.actionType = try container.decode(AutomationStepPreviewActionType.self, forKey: .actionType)
+        self.attachments = try container.decode([File].self, forKey: .attachments)
         self.branch = try container.decode(Nullable<String>.self, forKey: .branch)
         self.html = try container.decode(Nullable<String>.self, forKey: .html)
         self.outcome = try container.decode(AutomationStepPreviewOutcome.self, forKey: .outcome)
@@ -59,6 +63,7 @@ public struct AutomationStepPreview: Codable, Hashable, Sendable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.actionType, forKey: .actionType)
+        try container.encode(self.attachments, forKey: .attachments)
         try container.encode(self.branch, forKey: .branch)
         try container.encode(self.html, forKey: .html)
         try container.encode(self.outcome, forKey: .outcome)
@@ -71,6 +76,7 @@ public struct AutomationStepPreview: Codable, Hashable, Sendable {
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
         case actionType = "action_type"
+        case attachments
         case branch
         case html
         case outcome
