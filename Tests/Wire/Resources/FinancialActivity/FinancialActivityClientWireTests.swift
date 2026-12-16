@@ -365,6 +365,7 @@ import WhopSDK
                         "fee_type": "exclusive",
                         "from_amount": "from_amount",
                         "from_currency": "from_currency",
+                        "has_more_payment_ids": true,
                         "id": "id",
                         "notes": "notes",
                         "object": "object",
@@ -375,6 +376,10 @@ import WhopSDK
                           "decimals": 1,
                           "display_decimals": 1
                         },
+                        "payment_ids": [
+                          "payment_ids",
+                          "payment_ids"
+                        ],
                         "payment_method_type": "payment_method_type",
                         "payment_processor": "payment_processor",
                         "payout_amount": {
@@ -498,6 +503,7 @@ import WhopSDK
                         "fee_type": "exclusive",
                         "from_amount": "from_amount",
                         "from_currency": "from_currency",
+                        "has_more_payment_ids": true,
                         "id": "id",
                         "notes": "notes",
                         "object": "object",
@@ -508,6 +514,10 @@ import WhopSDK
                           "decimals": 1,
                           "display_decimals": 1
                         },
+                        "payment_ids": [
+                          "payment_ids",
+                          "payment_ids"
+                        ],
                         "payment_method_type": "payment_method_type",
                         "payment_processor": "payment_processor",
                         "payout_amount": {
@@ -655,6 +665,7 @@ import WhopSDK
                         feeType: Optional(Nullable<LedgerActivitySourceFeeType>.value(LedgerActivitySourceFeeType.exclusive)),
                         fromAmount: Optional(Nullable<String>.value("from_amount")),
                         fromCurrency: Optional(Nullable<String>.value("from_currency")),
+                        hasMorePaymentIds: Optional(true),
                         id: "id",
                         notes: Optional(Nullable<String>.value("notes")),
                         object: "object",
@@ -665,6 +676,10 @@ import WhopSDK
                             decimals: 1,
                             displayDecimals: 1
                         ))),
+                        paymentIds: Optional([
+                            "payment_ids",
+                            "payment_ids"
+                        ]),
                         paymentMethodType: Optional(Nullable<String>.value("payment_method_type")),
                         paymentProcessor: Optional(Nullable<String>.value("payment_processor")),
                         payoutAmount: Optional(Nullable<Money>.value(Money(
@@ -794,6 +809,7 @@ import WhopSDK
                         feeType: Optional(Nullable<LedgerActivitySourceFeeType>.value(LedgerActivitySourceFeeType.exclusive)),
                         fromAmount: Optional(Nullable<String>.value("from_amount")),
                         fromCurrency: Optional(Nullable<String>.value("from_currency")),
+                        hasMorePaymentIds: Optional(true),
                         id: "id",
                         notes: Optional(Nullable<String>.value("notes")),
                         object: "object",
@@ -804,6 +820,10 @@ import WhopSDK
                             decimals: 1,
                             displayDecimals: 1
                         ))),
+                        paymentIds: Optional([
+                            "payment_ids",
+                            "payment_ids"
+                        ]),
                         paymentMethodType: Optional(Nullable<String>.value("payment_method_type")),
                         paymentProcessor: Optional(Nullable<String>.value("payment_processor")),
                         payoutAmount: Optional(Nullable<Money>.value(Money(

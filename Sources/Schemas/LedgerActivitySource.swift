@@ -30,6 +30,8 @@ public struct LedgerActivitySource: Codable, Hashable, Sendable {
     public let fromAmount: Nullable<String>?
     /// Lowercase currency code converted from (swap sources only).
     public let fromCurrency: Nullable<String>?
+    /// Whether the settlement moved more payments than `payment_ids` lists. Present only on settlement sources in `financial_activity.funds_available`.
+    public let hasMorePaymentIds: Bool?
     public let id: String
     /// Memo attached to the transfer, payout, or bank_deposit source, or null when none was provided (on payout sources requires payout:withdrawal:read).
     public let notes: Nullable<String>?
@@ -38,6 +40,8 @@ public struct LedgerActivitySource: Codable, Hashable, Sendable {
     public let payerName: Nullable<String>?
     /// Total charged by the payment source.
     public let paymentAmount: Nullable<Money>?
+    /// IDs of the payments whose funds this settlement moved to the available balance, prefixed `pay_`, up to 1,000. Present only on settlement sources in `financial_activity.funds_available`.
+    public let paymentIds: [String]?
     /// Payment method used by the payment source. On bank_deposit sources, the transfer rail: `wire`, `ach`, or `rtp`.
     public let paymentMethodType: Nullable<String>?
     /// Processor used by the payment source.
@@ -84,11 +88,13 @@ public struct LedgerActivitySource: Codable, Hashable, Sendable {
         feeType: Nullable<LedgerActivitySourceFeeType>? = nil,
         fromAmount: Nullable<String>? = nil,
         fromCurrency: Nullable<String>? = nil,
+        hasMorePaymentIds: Bool? = nil,
         id: String,
         notes: Nullable<String>? = nil,
         object: String,
         payerName: Nullable<String>? = nil,
         paymentAmount: Nullable<Money>? = nil,
+        paymentIds: [String]? = nil,
         paymentMethodType: Nullable<String>? = nil,
         paymentProcessor: Nullable<String>? = nil,
         payoutAmount: Nullable<Money>? = nil,
@@ -119,11 +125,13 @@ public struct LedgerActivitySource: Codable, Hashable, Sendable {
         self.feeType = feeType
         self.fromAmount = fromAmount
         self.fromCurrency = fromCurrency
+        self.hasMorePaymentIds = hasMorePaymentIds
         self.id = id
         self.notes = notes
         self.object = object
         self.payerName = payerName
         self.paymentAmount = paymentAmount
+        self.paymentIds = paymentIds
         self.paymentMethodType = paymentMethodType
         self.paymentProcessor = paymentProcessor
         self.payoutAmount = payoutAmount
@@ -157,11 +165,13 @@ public struct LedgerActivitySource: Codable, Hashable, Sendable {
         self.feeType = try container.decodeNullableIfPresent(LedgerActivitySourceFeeType.self, forKey: .feeType)
         self.fromAmount = try container.decodeNullableIfPresent(String.self, forKey: .fromAmount)
         self.fromCurrency = try container.decodeNullableIfPresent(String.self, forKey: .fromCurrency)
+        self.hasMorePaymentIds = try container.decodeIfPresent(Bool.self, forKey: .hasMorePaymentIds)
         self.id = try container.decode(String.self, forKey: .id)
         self.notes = try container.decodeNullableIfPresent(String.self, forKey: .notes)
         self.object = try container.decode(String.self, forKey: .object)
         self.payerName = try container.decodeNullableIfPresent(String.self, forKey: .payerName)
         self.paymentAmount = try container.decodeNullableIfPresent(Money.self, forKey: .paymentAmount)
+        self.paymentIds = try container.decodeIfPresent([String].self, forKey: .paymentIds)
         self.paymentMethodType = try container.decodeNullableIfPresent(String.self, forKey: .paymentMethodType)
         self.paymentProcessor = try container.decodeNullableIfPresent(String.self, forKey: .paymentProcessor)
         self.payoutAmount = try container.decodeNullableIfPresent(Money.self, forKey: .payoutAmount)
@@ -196,11 +206,13 @@ public struct LedgerActivitySource: Codable, Hashable, Sendable {
         try container.encodeNullableIfPresent(self.feeType, forKey: .feeType)
         try container.encodeNullableIfPresent(self.fromAmount, forKey: .fromAmount)
         try container.encodeNullableIfPresent(self.fromCurrency, forKey: .fromCurrency)
+        try container.encodeIfPresent(self.hasMorePaymentIds, forKey: .hasMorePaymentIds)
         try container.encode(self.id, forKey: .id)
         try container.encodeNullableIfPresent(self.notes, forKey: .notes)
         try container.encode(self.object, forKey: .object)
         try container.encodeNullableIfPresent(self.payerName, forKey: .payerName)
         try container.encodeNullableIfPresent(self.paymentAmount, forKey: .paymentAmount)
+        try container.encodeIfPresent(self.paymentIds, forKey: .paymentIds)
         try container.encodeNullableIfPresent(self.paymentMethodType, forKey: .paymentMethodType)
         try container.encodeNullableIfPresent(self.paymentProcessor, forKey: .paymentProcessor)
         try container.encodeNullableIfPresent(self.payoutAmount, forKey: .payoutAmount)
@@ -233,11 +245,13 @@ public struct LedgerActivitySource: Codable, Hashable, Sendable {
         case feeType = "fee_type"
         case fromAmount = "from_amount"
         case fromCurrency = "from_currency"
+        case hasMorePaymentIds = "has_more_payment_ids"
         case id
         case notes
         case object
         case payerName = "payer_name"
         case paymentAmount = "payment_amount"
+        case paymentIds = "payment_ids"
         case paymentMethodType = "payment_method_type"
         case paymentProcessor = "payment_processor"
         case payoutAmount = "payout_amount"
