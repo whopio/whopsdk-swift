@@ -171,6 +171,8 @@ import WhopSDK
                         }
                       ],
                       "state": "Texas",
+                      "suspended": false,
+                      "suspension_code": "fraudulent_activity",
                       "total_usd": "6320.75",
                       "trading": {
                         "account_id": null,
@@ -503,6 +505,8 @@ import WhopSDK
                         )
                     ],
                     state: Nullable<String>.value("Texas"),
+                    suspended: Nullable<Bool>.value(false),
+                    suspensionCode: Nullable<UserSuspensionCode>.value(UserSuspensionCode.fraudulentActivity),
                     totalUsd: Nullable<String>.value("6320.75"),
                     trading: Nullable<TradingAccount>.value(TradingAccount(
                         accountId: .null,
@@ -925,6 +929,8 @@ import WhopSDK
                         }
                       ],
                       "state": "state",
+                      "suspended": true,
+                      "suspension_code": "fraudulent_activity",
                       "total_usd": "total_usd",
                       "trading": {
                         "account_id": "account_id",
@@ -1286,6 +1292,8 @@ import WhopSDK
                         }
                       ],
                       "state": "state",
+                      "suspended": true,
+                      "suspension_code": "fraudulent_activity",
                       "total_usd": "total_usd",
                       "trading": {
                         "account_id": "account_id",
@@ -1665,6 +1673,8 @@ import WhopSDK
                         )
                     ],
                     state: Nullable<String>.value("state"),
+                    suspended: Nullable<Bool>.value(true),
+                    suspensionCode: Nullable<UserSuspensionCode>.value(UserSuspensionCode.fraudulentActivity),
                     totalUsd: Nullable<String>.value("total_usd"),
                     trading: Nullable<TradingAccount>.value(TradingAccount(
                         accountId: Nullable<String>.value("account_id"),
@@ -2028,6 +2038,8 @@ import WhopSDK
                         )
                     ],
                     state: Nullable<String>.value("state"),
+                    suspended: Nullable<Bool>.value(true),
+                    suspensionCode: Nullable<UserSuspensionCode>.value(UserSuspensionCode.fraudulentActivity),
                     totalUsd: Nullable<String>.value("total_usd"),
                     trading: Nullable<TradingAccount>.value(TradingAccount(
                         accountId: Nullable<String>.value("account_id"),
@@ -2319,6 +2331,8 @@ import WhopSDK
                     }
                   ],
                   "state": "Texas",
+                  "suspended": false,
+                  "suspension_code": "fraudulent_activity",
                   "total_usd": "6320.75",
                   "trading": {
                     "account_id": "account_id",
@@ -2641,6 +2655,8 @@ import WhopSDK
                 )
             ],
             state: Nullable<String>.value("Texas"),
+            suspended: Nullable<Bool>.value(false),
+            suspensionCode: Nullable<UserSuspensionCode>.value(UserSuspensionCode.fraudulentActivity),
             totalUsd: Nullable<String>.value("6320.75"),
             trading: Nullable<TradingAccount>.value(TradingAccount(
                 accountId: Nullable<String>.value("account_id"),
@@ -3053,6 +3069,8 @@ import WhopSDK
                     }
                   ],
                   "state": "state",
+                  "suspended": true,
+                  "suspension_code": "fraudulent_activity",
                   "total_usd": "total_usd",
                   "trading": {
                     "account_id": "account_id",
@@ -3485,6 +3503,8 @@ import WhopSDK
                 )
             ],
             state: Nullable<String>.value("state"),
+            suspended: Nullable<Bool>.value(true),
+            suspensionCode: Nullable<UserSuspensionCode>.value(UserSuspensionCode.fraudulentActivity),
             totalUsd: Nullable<String>.value("total_usd"),
             trading: Nullable<TradingAccount>.value(TradingAccount(
                 accountId: Nullable<String>.value("account_id"),
@@ -3831,6 +3851,8 @@ import WhopSDK
                     }
                   ],
                   "state": "Texas",
+                  "suspended": false,
+                  "suspension_code": "fraudulent_activity",
                   "total_usd": "6320.75",
                   "trading": {
                     "account_id": "account_id",
@@ -4153,6 +4175,8 @@ import WhopSDK
                 )
             ],
             state: Nullable<String>.value("Texas"),
+            suspended: Nullable<Bool>.value(false),
+            suspensionCode: Nullable<UserSuspensionCode>.value(UserSuspensionCode.fraudulentActivity),
             totalUsd: Nullable<String>.value("6320.75"),
             trading: Nullable<TradingAccount>.value(TradingAccount(
                 accountId: Nullable<String>.value("account_id"),
@@ -4568,6 +4592,8 @@ import WhopSDK
                     }
                   ],
                   "state": "state",
+                  "suspended": true,
+                  "suspension_code": "fraudulent_activity",
                   "total_usd": "total_usd",
                   "trading": {
                     "account_id": "account_id",
@@ -5000,6 +5026,8 @@ import WhopSDK
                 )
             ],
             state: Nullable<String>.value("state"),
+            suspended: Nullable<Bool>.value(true),
+            suspensionCode: Nullable<UserSuspensionCode>.value(UserSuspensionCode.fraudulentActivity),
             totalUsd: Nullable<String>.value("total_usd"),
             trading: Nullable<TradingAccount>.value(TradingAccount(
                 accountId: Nullable<String>.value("account_id"),
@@ -5349,6 +5377,8 @@ import WhopSDK
                     }
                   ],
                   "state": "Texas",
+                  "suspended": false,
+                  "suspension_code": "fraudulent_activity",
                   "total_usd": "6320.75",
                   "trading": {
                     "account_id": "account_id",
@@ -5671,6 +5701,8 @@ import WhopSDK
                 )
             ],
             state: Nullable<String>.value("Texas"),
+            suspended: Nullable<Bool>.value(false),
+            suspensionCode: Nullable<UserSuspensionCode>.value(UserSuspensionCode.fraudulentActivity),
             totalUsd: Nullable<String>.value("6320.75"),
             trading: Nullable<TradingAccount>.value(TradingAccount(
                 accountId: Nullable<String>.value("account_id"),
@@ -6086,6 +6118,8 @@ import WhopSDK
                     }
                   ],
                   "state": "state",
+                  "suspended": true,
+                  "suspension_code": "fraudulent_activity",
                   "total_usd": "total_usd",
                   "trading": {
                     "account_id": "account_id",
@@ -6518,6 +6552,8 @@ import WhopSDK
                 )
             ],
             state: Nullable<String>.value("state"),
+            suspended: Nullable<Bool>.value(true),
+            suspensionCode: Nullable<UserSuspensionCode>.value(UserSuspensionCode.fraudulentActivity),
             totalUsd: Nullable<String>.value("total_usd"),
             trading: Nullable<TradingAccount>.value(TradingAccount(
                 accountId: Nullable<String>.value("account_id"),
@@ -6867,6 +6903,8 @@ import WhopSDK
                     }
                   ],
                   "state": "Texas",
+                  "suspended": false,
+                  "suspension_code": "fraudulent_activity",
                   "total_usd": "6320.75",
                   "trading": {
                     "account_id": "account_id",
@@ -7189,6 +7227,8 @@ import WhopSDK
                 )
             ],
             state: Nullable<String>.value("Texas"),
+            suspended: Nullable<Bool>.value(false),
+            suspensionCode: Nullable<UserSuspensionCode>.value(UserSuspensionCode.fraudulentActivity),
             totalUsd: Nullable<String>.value("6320.75"),
             trading: Nullable<TradingAccount>.value(TradingAccount(
                 accountId: Nullable<String>.value("account_id"),
@@ -7605,6 +7645,8 @@ import WhopSDK
                     }
                   ],
                   "state": "state",
+                  "suspended": true,
+                  "suspension_code": "fraudulent_activity",
                   "total_usd": "total_usd",
                   "trading": {
                     "account_id": "account_id",
@@ -8037,6 +8079,8 @@ import WhopSDK
                 )
             ],
             state: Nullable<String>.value("state"),
+            suspended: Nullable<Bool>.value(true),
+            suspensionCode: Nullable<UserSuspensionCode>.value(UserSuspensionCode.fraudulentActivity),
             totalUsd: Nullable<String>.value("total_usd"),
             trading: Nullable<TradingAccount>.value(TradingAccount(
                 accountId: Nullable<String>.value("account_id"),

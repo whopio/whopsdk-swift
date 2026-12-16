@@ -38,6 +38,10 @@ public struct User: Codable, Hashable, Sendable {
     public let socialLinks: [UserSocialLink]
     /// The user's state or region, derived from their IP address. `null` when unknown or the user turned off location sharing.
     public let state: Nullable<String>
+    /// Whether Whop suspended the user's account. The API refuses most writes from a suspended user. Populated only on the self view (retrieved with the reserved id `me`) for callers with the `user:email:read` scope. `null` otherwise.
+    public let suspended: Nullable<Bool>
+    /// Why Whop suspended the user's account. Populated only on the self view (retrieved with the reserved id `me`) for callers with the `user:email:read` scope. `null` otherwise, when the account is not suspended, or when the suspension has no current code.
+    public let suspensionCode: Nullable<UserSuspensionCode>
     /// Total USD value of the user's personal holdings in `balances`, across those with known exchange rates. Computed only on the self view (retrieved with the reserved id `me`) for callers with balance-read scope; `null` otherwise, when `include_balance=false`, or when the balance source is unavailable.
     public let totalUsd: Nullable<String>
     /// The trading account address, a snapshot of its margin and open positions, and its WebSocket subscriptions. Opt in with `include_trading=true` when retrieving `me`. `null` otherwise, without trading permission, or without an Ethereum wallet.
@@ -78,6 +82,8 @@ public struct User: Codable, Hashable, Sendable {
         profilePicture: UserProfilePicture,
         socialLinks: [UserSocialLink],
         state: Nullable<String>,
+        suspended: Nullable<Bool>,
+        suspensionCode: Nullable<UserSuspensionCode>,
         totalUsd: Nullable<String>,
         trading: Nullable<TradingAccount>,
         username: String,
@@ -108,6 +114,8 @@ public struct User: Codable, Hashable, Sendable {
         self.profilePicture = profilePicture
         self.socialLinks = socialLinks
         self.state = state
+        self.suspended = suspended
+        self.suspensionCode = suspensionCode
         self.totalUsd = totalUsd
         self.trading = trading
         self.username = username
@@ -141,6 +149,8 @@ public struct User: Codable, Hashable, Sendable {
         self.profilePicture = try container.decode(UserProfilePicture.self, forKey: .profilePicture)
         self.socialLinks = try container.decode([UserSocialLink].self, forKey: .socialLinks)
         self.state = try container.decode(Nullable<String>.self, forKey: .state)
+        self.suspended = try container.decode(Nullable<Bool>.self, forKey: .suspended)
+        self.suspensionCode = try container.decode(Nullable<UserSuspensionCode>.self, forKey: .suspensionCode)
         self.totalUsd = try container.decode(Nullable<String>.self, forKey: .totalUsd)
         self.trading = try container.decode(Nullable<TradingAccount>.self, forKey: .trading)
         self.username = try container.decode(String.self, forKey: .username)
@@ -175,6 +185,8 @@ public struct User: Codable, Hashable, Sendable {
         try container.encode(self.profilePicture, forKey: .profilePicture)
         try container.encode(self.socialLinks, forKey: .socialLinks)
         try container.encode(self.state, forKey: .state)
+        try container.encode(self.suspended, forKey: .suspended)
+        try container.encode(self.suspensionCode, forKey: .suspensionCode)
         try container.encode(self.totalUsd, forKey: .totalUsd)
         try container.encode(self.trading, forKey: .trading)
         try container.encode(self.username, forKey: .username)
@@ -207,6 +219,8 @@ public struct User: Codable, Hashable, Sendable {
         case profilePicture = "profile_picture"
         case socialLinks = "social_links"
         case state
+        case suspended
+        case suspensionCode = "suspension_code"
         case totalUsd = "total_usd"
         case trading
         case username

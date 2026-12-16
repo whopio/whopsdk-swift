@@ -4252,6 +4252,7 @@ Sources/Schemas/UserRecommendedActionStatus.swift
 Sources/Schemas/UserSocialLink.swift
 Sources/Schemas/UserSocialLinkWebsite.swift
 Sources/Schemas/UserSummary.swift
+Sources/Schemas/UserSuspensionCode.swift
 Sources/Schemas/V1ErrorResponse.swift
 Sources/Schemas/V1ErrorResponseError.swift
 Sources/Schemas/Variant.swift
