@@ -1176,6 +1176,8 @@ Sources/Schemas/CreatePayoutsResponsePayoutMethodType.swift
 Sources/Schemas/CreatePayoutsResponseSource.swift
 Sources/Schemas/CreatePayoutsResponseSpeed.swift
 Sources/Schemas/CreatePayoutsResponseStatus.swift
+Sources/Schemas/CreatePaypalLinkSessionsRequestNameMatch.swift
+Sources/Schemas/CreatePaypalLinkSessionsRequestNameMatchOnMismatch.swift
 Sources/Schemas/CreatePaypalLinkSessionsResponse.swift
 Sources/Schemas/CreatePlansRequestCustomFieldsItem.swift
 Sources/Schemas/CreatePlansRequestCustomFieldsItemFieldType.swift

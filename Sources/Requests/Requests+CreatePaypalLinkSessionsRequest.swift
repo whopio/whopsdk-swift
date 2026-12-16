@@ -6,6 +6,8 @@ extension Requests {
         public let accountId: String?
         /// Currency the PayPal payout method will deliver payouts in.
         public let destinationCurrency: String?
+        /// Name matching for this PayPal login session on a business account.
+        public let nameMatch: CreatePaypalLinkSessionsRequestNameMatch?
         /// Where to send the holder once the PayPal login finishes. Must be an `https` URL whose host is a domain added to the account, or to its platform, with `POST /domains` and `verification: {}`; the domain doesn't need to finish verifying. Whop's own pages and `https://localhost` are also accepted; they're the only options for a `user_id` session. It receives `paypal_link_token` on success or `error` on failure.
         public let returnUrl: String
         /// The PayPal supported payout method to connect (a `podst_` identifier whose `supports_paypal_login` is true).
@@ -18,6 +20,7 @@ extension Requests {
         public init(
             accountId: String? = nil,
             destinationCurrency: String? = nil,
+            nameMatch: CreatePaypalLinkSessionsRequestNameMatch? = nil,
             returnUrl: String,
             supportedPayoutMethodId: String,
             userId: String? = nil,
@@ -25,6 +28,7 @@ extension Requests {
         ) {
             self.accountId = accountId
             self.destinationCurrency = destinationCurrency
+            self.nameMatch = nameMatch
             self.returnUrl = returnUrl
             self.supportedPayoutMethodId = supportedPayoutMethodId
             self.userId = userId
@@ -35,6 +39,7 @@ extension Requests {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.accountId = try container.decodeIfPresent(String.self, forKey: .accountId)
             self.destinationCurrency = try container.decodeIfPresent(String.self, forKey: .destinationCurrency)
+            self.nameMatch = try container.decodeIfPresent(CreatePaypalLinkSessionsRequestNameMatch.self, forKey: .nameMatch)
             self.returnUrl = try container.decode(String.self, forKey: .returnUrl)
             self.supportedPayoutMethodId = try container.decode(String.self, forKey: .supportedPayoutMethodId)
             self.userId = try container.decodeIfPresent(String.self, forKey: .userId)
@@ -46,6 +51,7 @@ extension Requests {
             try encoder.encodeAdditionalProperties(self.additionalProperties)
             try container.encodeIfPresent(self.accountId, forKey: .accountId)
             try container.encodeIfPresent(self.destinationCurrency, forKey: .destinationCurrency)
+            try container.encodeIfPresent(self.nameMatch, forKey: .nameMatch)
             try container.encode(self.returnUrl, forKey: .returnUrl)
             try container.encode(self.supportedPayoutMethodId, forKey: .supportedPayoutMethodId)
             try container.encodeIfPresent(self.userId, forKey: .userId)
@@ -55,6 +61,7 @@ extension Requests {
         enum CodingKeys: String, CodingKey, CaseIterable {
             case accountId = "account_id"
             case destinationCurrency = "destination_currency"
+            case nameMatch = "name_match"
             case returnUrl = "return_url"
             case supportedPayoutMethodId = "supported_payout_method_id"
             case userId = "user_id"

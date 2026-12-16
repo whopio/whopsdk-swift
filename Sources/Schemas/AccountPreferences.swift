@@ -70,8 +70,6 @@ public struct AccountPreferences: Codable, Hashable, Sendable {
     public let preferredSettlementCurrencyChangeableAt: Nullable<String>
     /// Whether Whop emails members the day before their membership renews or their free trial converts. `true` by default. Set it to `false` to stop that reminder. Members still get the reminders card networks require. They go out 7 days before a trial over 7 days converts, and 30 days before a 6-month or longer plan renews. All stop while `send_customer_emails` is `false`.
     public let renewalReminderEmails: Bool
-    /// Whether a name match is required when connecting a payout method with PayPal login. The default is `false`. Subaccounts inherit this preference from their platform.
-    public let requirePaypalPayoutNameMatch: Bool
     /// Whether Whop emails customers after a purchase asking them to leave a review. `true` by default. Set it to `false` to stop these emails, including ones already scheduled. They also stop while the account's `send_customer_emails` is `false`.
     public let reviewRequestEmails: Bool
     /// Whether Whop emails and notifies the teams of this account's subaccounts. `true` by default. Set it to `false` to stop Whop's emails, push, and in-app notifications to them. These include payout, verification, dispute, and card alerts about their accounts. `null` when the account has no subaccounts.
@@ -120,7 +118,6 @@ public struct AccountPreferences: Codable, Hashable, Sendable {
         preferredSettlementCurrency: Nullable<AccountPreferencesPreferredSettlementCurrency>,
         preferredSettlementCurrencyChangeableAt: Nullable<String>,
         renewalReminderEmails: Bool,
-        requirePaypalPayoutNameMatch: Bool,
         reviewRequestEmails: Bool,
         subaccountNotifications: Nullable<Bool>,
         subaccountTeamViewOnly: Nullable<Bool>,
@@ -163,7 +160,6 @@ public struct AccountPreferences: Codable, Hashable, Sendable {
         self.preferredSettlementCurrency = preferredSettlementCurrency
         self.preferredSettlementCurrencyChangeableAt = preferredSettlementCurrencyChangeableAt
         self.renewalReminderEmails = renewalReminderEmails
-        self.requirePaypalPayoutNameMatch = requirePaypalPayoutNameMatch
         self.reviewRequestEmails = reviewRequestEmails
         self.subaccountNotifications = subaccountNotifications
         self.subaccountTeamViewOnly = subaccountTeamViewOnly
@@ -209,7 +205,6 @@ public struct AccountPreferences: Codable, Hashable, Sendable {
         self.preferredSettlementCurrency = try container.decode(Nullable<AccountPreferencesPreferredSettlementCurrency>.self, forKey: .preferredSettlementCurrency)
         self.preferredSettlementCurrencyChangeableAt = try container.decode(Nullable<String>.self, forKey: .preferredSettlementCurrencyChangeableAt)
         self.renewalReminderEmails = try container.decode(Bool.self, forKey: .renewalReminderEmails)
-        self.requirePaypalPayoutNameMatch = try container.decode(Bool.self, forKey: .requirePaypalPayoutNameMatch)
         self.reviewRequestEmails = try container.decode(Bool.self, forKey: .reviewRequestEmails)
         self.subaccountNotifications = try container.decode(Nullable<Bool>.self, forKey: .subaccountNotifications)
         self.subaccountTeamViewOnly = try container.decode(Nullable<Bool>.self, forKey: .subaccountTeamViewOnly)
@@ -256,7 +251,6 @@ public struct AccountPreferences: Codable, Hashable, Sendable {
         try container.encode(self.preferredSettlementCurrency, forKey: .preferredSettlementCurrency)
         try container.encode(self.preferredSettlementCurrencyChangeableAt, forKey: .preferredSettlementCurrencyChangeableAt)
         try container.encode(self.renewalReminderEmails, forKey: .renewalReminderEmails)
-        try container.encode(self.requirePaypalPayoutNameMatch, forKey: .requirePaypalPayoutNameMatch)
         try container.encode(self.reviewRequestEmails, forKey: .reviewRequestEmails)
         try container.encode(self.subaccountNotifications, forKey: .subaccountNotifications)
         try container.encode(self.subaccountTeamViewOnly, forKey: .subaccountTeamViewOnly)
@@ -301,7 +295,6 @@ public struct AccountPreferences: Codable, Hashable, Sendable {
         case preferredSettlementCurrency = "preferred_settlement_currency"
         case preferredSettlementCurrencyChangeableAt = "preferred_settlement_currency_changeable_at"
         case renewalReminderEmails = "renewal_reminder_emails"
-        case requirePaypalPayoutNameMatch = "require_paypal_payout_name_match"
         case reviewRequestEmails = "review_request_emails"
         case subaccountNotifications = "subaccount_notifications"
         case subaccountTeamViewOnly = "subaccount_team_view_only"

@@ -56,8 +56,6 @@ extension Requests {
         public let preferredSettlementCurrency: Nullable<UpdatePreferencesRequestPreferredSettlementCurrency>?
         /// Whether Whop emails members the day before their membership renews or their free trial converts. Set it to `false` to stop that reminder. Members still get the reminders card networks require. Requires the `company:update` scope on your API key.
         public let renewalReminderEmails: Bool?
-        /// Require matching names when connecting payout methods with PayPal login. Set this preference on the platform account. It applies to the platform and its subaccounts. Requires the `payout:account:update` scope.
-        public let requirePaypalPayoutNameMatch: Bool?
         /// Whether Whop emails customers after a purchase asking them to leave a review. Set it to `false` to stop these emails, including ones already scheduled. Requires the `company:update` scope on your API key.
         public let reviewRequestEmails: Bool?
         /// Whether Whop emails and notifies the teams of this account's subaccounts. Set it to `false` to stop Whop's emails, push, and in-app notifications to them. These include payout, verification, dispute, and card alerts about their accounts. Only accounts with subaccounts can set it. Requires the `company:update` scope on your API key.
@@ -97,7 +95,6 @@ extension Requests {
             posReceipt: UpdatePreferencesRequestPosReceipt? = nil,
             preferredSettlementCurrency: Nullable<UpdatePreferencesRequestPreferredSettlementCurrency>? = nil,
             renewalReminderEmails: Bool? = nil,
-            requirePaypalPayoutNameMatch: Bool? = nil,
             reviewRequestEmails: Bool? = nil,
             subaccountNotifications: Bool? = nil,
             subaccountTeamViewOnly: Bool? = nil,
@@ -131,7 +128,6 @@ extension Requests {
             self.posReceipt = posReceipt
             self.preferredSettlementCurrency = preferredSettlementCurrency
             self.renewalReminderEmails = renewalReminderEmails
-            self.requirePaypalPayoutNameMatch = requirePaypalPayoutNameMatch
             self.reviewRequestEmails = reviewRequestEmails
             self.subaccountNotifications = subaccountNotifications
             self.subaccountTeamViewOnly = subaccountTeamViewOnly
@@ -168,7 +164,6 @@ extension Requests {
             self.posReceipt = try container.decodeIfPresent(UpdatePreferencesRequestPosReceipt.self, forKey: .posReceipt)
             self.preferredSettlementCurrency = try container.decodeNullableIfPresent(UpdatePreferencesRequestPreferredSettlementCurrency.self, forKey: .preferredSettlementCurrency)
             self.renewalReminderEmails = try container.decodeIfPresent(Bool.self, forKey: .renewalReminderEmails)
-            self.requirePaypalPayoutNameMatch = try container.decodeIfPresent(Bool.self, forKey: .requirePaypalPayoutNameMatch)
             self.reviewRequestEmails = try container.decodeIfPresent(Bool.self, forKey: .reviewRequestEmails)
             self.subaccountNotifications = try container.decodeIfPresent(Bool.self, forKey: .subaccountNotifications)
             self.subaccountTeamViewOnly = try container.decodeIfPresent(Bool.self, forKey: .subaccountTeamViewOnly)
@@ -206,7 +201,6 @@ extension Requests {
             try container.encodeIfPresent(self.posReceipt, forKey: .posReceipt)
             try container.encodeNullableIfPresent(self.preferredSettlementCurrency, forKey: .preferredSettlementCurrency)
             try container.encodeIfPresent(self.renewalReminderEmails, forKey: .renewalReminderEmails)
-            try container.encodeIfPresent(self.requirePaypalPayoutNameMatch, forKey: .requirePaypalPayoutNameMatch)
             try container.encodeIfPresent(self.reviewRequestEmails, forKey: .reviewRequestEmails)
             try container.encodeIfPresent(self.subaccountNotifications, forKey: .subaccountNotifications)
             try container.encodeIfPresent(self.subaccountTeamViewOnly, forKey: .subaccountTeamViewOnly)
@@ -242,7 +236,6 @@ extension Requests {
             case posReceipt = "pos_receipt"
             case preferredSettlementCurrency = "preferred_settlement_currency"
             case renewalReminderEmails = "renewal_reminder_emails"
-            case requirePaypalPayoutNameMatch = "require_paypal_payout_name_match"
             case reviewRequestEmails = "review_request_emails"
             case subaccountNotifications = "subaccount_notifications"
             case subaccountTeamViewOnly = "subaccount_team_view_only"
