@@ -187,6 +187,7 @@ public enum SummaryPaymentsRequestPaymentMethodsItem: String, Codable, Hashable,
     case vipps
     case webpay
     case wechatPay = "wechat_pay"
+    case wero
     case whopPay = "whop_pay"
     case yape
     case zip
