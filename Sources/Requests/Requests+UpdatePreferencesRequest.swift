@@ -18,6 +18,8 @@ extension Requests {
         public let appleIapFeePayer: UpdatePreferencesRequestAppleIapFeePayer?
         /// Whether Whop emails members when their membership is canceled or terminated. Set it to `false` to stop these emails while keeping the account's other customer emails. Requires the `company:update` scope on your API key.
         public let cancellationEmails: Bool?
+        /// The card image on the hosted card application of this account and its subaccounts, in place of the Whop Card, replaced as a whole. Pass a JSON object containing an `id` from [Create File](/api-reference/files/create-file). Use a PNG, JPEG or WebP of at most 5 MB. It is cropped to the card's 330:208 shape, so 1320 × 832 pixels fits best. Pass `null` to remove it, so the account shows its parent's image or the Whop Card. The account needs custom cards turned on by Whop first. Until then, setting an image is refused. Requires the `payout:account:update` scope on your API key.
+        public let cardApplicationImage: Nullable<UpdatePreferencesRequestCardApplicationImage>?
         /// Set it to `true` to turn on Tap to Pay for the account. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. Sending `true` again refreshes a `pending` account. Setting it to `false` is not supported and returns a `400`. Requires the `payout:account:update` scope on your API key.
         public let cardPresentEnabled: Bool?
         /// The card surcharge a point of sale adds to credit card payments, replaced as a whole. You can always turn it off. You can turn it on only when `card_surcharge.maximum_percentage` is not null. Requires the `company:update` scope on your API key.
@@ -76,6 +78,7 @@ extension Requests {
             affiliateProgram: UpdatePreferencesRequestAffiliateProgram? = nil,
             appleIapFeePayer: UpdatePreferencesRequestAppleIapFeePayer? = nil,
             cancellationEmails: Bool? = nil,
+            cardApplicationImage: Nullable<UpdatePreferencesRequestCardApplicationImage>? = nil,
             cardPresentEnabled: Bool? = nil,
             cardSurcharge: UpdatePreferencesRequestCardSurcharge? = nil,
             cardsAutoTopUp: Bool? = nil,
@@ -109,6 +112,7 @@ extension Requests {
             self.affiliateProgram = affiliateProgram
             self.appleIapFeePayer = appleIapFeePayer
             self.cancellationEmails = cancellationEmails
+            self.cardApplicationImage = cardApplicationImage
             self.cardPresentEnabled = cardPresentEnabled
             self.cardSurcharge = cardSurcharge
             self.cardsAutoTopUp = cardsAutoTopUp
@@ -145,6 +149,7 @@ extension Requests {
             self.affiliateProgram = try container.decodeIfPresent(UpdatePreferencesRequestAffiliateProgram.self, forKey: .affiliateProgram)
             self.appleIapFeePayer = try container.decodeIfPresent(UpdatePreferencesRequestAppleIapFeePayer.self, forKey: .appleIapFeePayer)
             self.cancellationEmails = try container.decodeIfPresent(Bool.self, forKey: .cancellationEmails)
+            self.cardApplicationImage = try container.decodeNullableIfPresent(UpdatePreferencesRequestCardApplicationImage.self, forKey: .cardApplicationImage)
             self.cardPresentEnabled = try container.decodeIfPresent(Bool.self, forKey: .cardPresentEnabled)
             self.cardSurcharge = try container.decodeIfPresent(UpdatePreferencesRequestCardSurcharge.self, forKey: .cardSurcharge)
             self.cardsAutoTopUp = try container.decodeIfPresent(Bool.self, forKey: .cardsAutoTopUp)
@@ -182,6 +187,7 @@ extension Requests {
             try container.encodeIfPresent(self.affiliateProgram, forKey: .affiliateProgram)
             try container.encodeIfPresent(self.appleIapFeePayer, forKey: .appleIapFeePayer)
             try container.encodeIfPresent(self.cancellationEmails, forKey: .cancellationEmails)
+            try container.encodeNullableIfPresent(self.cardApplicationImage, forKey: .cardApplicationImage)
             try container.encodeIfPresent(self.cardPresentEnabled, forKey: .cardPresentEnabled)
             try container.encodeIfPresent(self.cardSurcharge, forKey: .cardSurcharge)
             try container.encodeIfPresent(self.cardsAutoTopUp, forKey: .cardsAutoTopUp)
@@ -217,6 +223,7 @@ extension Requests {
             case affiliateProgram = "affiliate_program"
             case appleIapFeePayer = "apple_iap_fee_payer"
             case cancellationEmails = "cancellation_emails"
+            case cardApplicationImage = "card_application_image"
             case cardPresentEnabled = "card_present_enabled"
             case cardSurcharge = "card_surcharge"
             case cardsAutoTopUp = "cards_auto_top_up"

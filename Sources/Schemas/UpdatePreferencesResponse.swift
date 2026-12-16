@@ -19,6 +19,10 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
     public let appleIapFeePayer: UpdatePreferencesResponseAppleIapFeePayer
     /// Whether Whop emails members when their membership is canceled or terminated. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. They also stop while the account's `send_customer_emails` is `false`.
     public let cancellationEmails: Bool
+    /// ID of the account whose card image `card_application_image_url` shows: this account, or its parent when it has no image of its own. Show that account's name and logo beside the image. `null` when the application shows the Whop Card.
+    public let cardApplicationImageAccountId: Nullable<String>
+    /// URL of the card image on this account's hosted card application, in place of the Whop Card. Set it with `card_application_image`. An account without its own image shows its parent's, so a platform's image reaches its subaccounts. `null` when the application shows the Whop Card.
+    public let cardApplicationImageUrl: Nullable<String>
     /// Whether Tap to Pay is on for the account. Set it to `true` to turn it on. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. It can stay `false` when Whop does not offer Tap to Pay to the account. Setting it to `false` is not supported and returns a `400`. Read `card_present_readiness` on the account for the status on each platform.
     public let cardPresentEnabled: Bool
     /// The card surcharge a point of sale adds to credit card payments. Debit and prepaid cards never pay it.
@@ -94,6 +98,8 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
         affiliateProgram: AccountAffiliateProgram,
         appleIapFeePayer: UpdatePreferencesResponseAppleIapFeePayer,
         cancellationEmails: Bool,
+        cardApplicationImageAccountId: Nullable<String>,
+        cardApplicationImageUrl: Nullable<String>,
         cardPresentEnabled: Bool,
         cardSurcharge: CardSurchargePreferences,
         cardsAutoTopUp: Bool,
@@ -136,6 +142,8 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
         self.affiliateProgram = affiliateProgram
         self.appleIapFeePayer = appleIapFeePayer
         self.cancellationEmails = cancellationEmails
+        self.cardApplicationImageAccountId = cardApplicationImageAccountId
+        self.cardApplicationImageUrl = cardApplicationImageUrl
         self.cardPresentEnabled = cardPresentEnabled
         self.cardSurcharge = cardSurcharge
         self.cardsAutoTopUp = cardsAutoTopUp
@@ -181,6 +189,8 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
         self.affiliateProgram = try container.decode(AccountAffiliateProgram.self, forKey: .affiliateProgram)
         self.appleIapFeePayer = try container.decode(UpdatePreferencesResponseAppleIapFeePayer.self, forKey: .appleIapFeePayer)
         self.cancellationEmails = try container.decode(Bool.self, forKey: .cancellationEmails)
+        self.cardApplicationImageAccountId = try container.decode(Nullable<String>.self, forKey: .cardApplicationImageAccountId)
+        self.cardApplicationImageUrl = try container.decode(Nullable<String>.self, forKey: .cardApplicationImageUrl)
         self.cardPresentEnabled = try container.decode(Bool.self, forKey: .cardPresentEnabled)
         self.cardSurcharge = try container.decode(CardSurchargePreferences.self, forKey: .cardSurcharge)
         self.cardsAutoTopUp = try container.decode(Bool.self, forKey: .cardsAutoTopUp)
@@ -227,6 +237,8 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
         try container.encode(self.affiliateProgram, forKey: .affiliateProgram)
         try container.encode(self.appleIapFeePayer, forKey: .appleIapFeePayer)
         try container.encode(self.cancellationEmails, forKey: .cancellationEmails)
+        try container.encode(self.cardApplicationImageAccountId, forKey: .cardApplicationImageAccountId)
+        try container.encode(self.cardApplicationImageUrl, forKey: .cardApplicationImageUrl)
         try container.encode(self.cardPresentEnabled, forKey: .cardPresentEnabled)
         try container.encode(self.cardSurcharge, forKey: .cardSurcharge)
         try container.encode(self.cardsAutoTopUp, forKey: .cardsAutoTopUp)
@@ -271,6 +283,8 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
         case affiliateProgram = "affiliate_program"
         case appleIapFeePayer = "apple_iap_fee_payer"
         case cancellationEmails = "cancellation_emails"
+        case cardApplicationImageAccountId = "card_application_image_account_id"
+        case cardApplicationImageUrl = "card_application_image_url"
         case cardPresentEnabled = "card_present_enabled"
         case cardSurcharge = "card_surcharge"
         case cardsAutoTopUp = "cards_auto_top_up"

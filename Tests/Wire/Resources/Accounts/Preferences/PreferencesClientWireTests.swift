@@ -75,6 +75,8 @@ import WhopSDK
                   },
                   "apple_iap_fee_payer": "buyer",
                   "cancellation_emails": true,
+                  "card_application_image_account_id": "card_application_image_account_id",
+                  "card_application_image_url": "card_application_image_url",
                   "card_present_enabled": false,
                   "card_surcharge": {
                     "enabled": true,
@@ -234,6 +236,8 @@ import WhopSDK
             ),
             appleIapFeePayer: RetrievePreferencesResponseAppleIapFeePayer.buyer,
             cancellationEmails: true,
+            cardApplicationImageAccountId: Nullable<String>.value("card_application_image_account_id"),
+            cardApplicationImageUrl: Nullable<String>.value("card_application_image_url"),
             cardPresentEnabled: false,
             cardSurcharge: CardSurchargePreferences(
                 enabled: true,
@@ -419,6 +423,8 @@ import WhopSDK
                   },
                   "apple_iap_fee_payer": "buyer",
                   "cancellation_emails": true,
+                  "card_application_image_account_id": "card_application_image_account_id",
+                  "card_application_image_url": "card_application_image_url",
                   "card_present_enabled": true,
                   "card_surcharge": {
                     "enabled": true,
@@ -618,6 +624,8 @@ import WhopSDK
             ),
             appleIapFeePayer: RetrievePreferencesResponseAppleIapFeePayer.buyer,
             cancellationEmails: true,
+            cardApplicationImageAccountId: Nullable<String>.value("card_application_image_account_id"),
+            cardApplicationImageUrl: Nullable<String>.value("card_application_image_url"),
             cardPresentEnabled: true,
             cardSurcharge: CardSurchargePreferences(
                 enabled: true,
@@ -799,6 +807,8 @@ import WhopSDK
                   },
                   "apple_iap_fee_payer": "buyer",
                   "cancellation_emails": true,
+                  "card_application_image_account_id": "card_application_image_account_id",
+                  "card_application_image_url": "card_application_image_url",
                   "card_present_enabled": false,
                   "card_surcharge": {
                     "enabled": true,
@@ -958,6 +968,8 @@ import WhopSDK
             ),
             appleIapFeePayer: UpdatePreferencesResponseAppleIapFeePayer.buyer,
             cancellationEmails: true,
+            cardApplicationImageAccountId: Nullable<String>.value("card_application_image_account_id"),
+            cardApplicationImageUrl: Nullable<String>.value("card_application_image_url"),
             cardPresentEnabled: false,
             cardSurcharge: CardSurchargePreferences(
                 enabled: true,
@@ -1144,6 +1156,8 @@ import WhopSDK
                   },
                   "apple_iap_fee_payer": "buyer",
                   "cancellation_emails": true,
+                  "card_application_image_account_id": "card_application_image_account_id",
+                  "card_application_image_url": "card_application_image_url",
                   "card_present_enabled": true,
                   "card_surcharge": {
                     "enabled": true,
@@ -1343,6 +1357,8 @@ import WhopSDK
             ),
             appleIapFeePayer: UpdatePreferencesResponseAppleIapFeePayer.buyer,
             cancellationEmails: true,
+            cardApplicationImageAccountId: Nullable<String>.value("card_application_image_account_id"),
+            cardApplicationImageUrl: Nullable<String>.value("card_application_image_url"),
             cardPresentEnabled: true,
             cardSurcharge: CardSurchargePreferences(
                 enabled: true,
