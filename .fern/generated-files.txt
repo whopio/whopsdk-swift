@@ -2147,6 +2147,7 @@ Sources/Schemas/ListPaymentMethodDomainsRequestProvider.swift
 Sources/Schemas/ListPaymentMethodDomainsRequestStatus.swift
 Sources/Schemas/ListPaymentMethodDomainsResponse.swift
 Sources/Schemas/ListPaymentMethodDomainsResponsePageInfo.swift
+Sources/Schemas/ListPaymentMethodsRequestBillingAddressLevel.swift
 Sources/Schemas/ListPaymentMethodsRequestDirection.swift
 Sources/Schemas/ListPaymentMethodsRequestFutureUsage.swift
 Sources/Schemas/ListPaymentMethodsRequestOrder.swift

@@ -34,6 +34,7 @@ public final class PaymentMethodsClient: Sendable {
     /// - Parameter cardBrands: Only cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are not filtered.
     /// - Parameter cardFundingTypes: Only cards funded this way. A card with an unknown funding type is left out. Payment methods that are not cards are not filtered.
     /// - Parameter hasPayerDocument: Filter cards by whether they have the payer identity document that their payment provider requires. Payment methods that are not cards are not filtered.
+    /// - Parameter billingAddressLevel: Only cards whose saved billing address meets this level. Pass the `billing_address_collection` of the checkout session. `minimal` needs a country, and a postal code if the country uses postal codes. `full` also needs the complete address for that country. In a country where cards need no full billing address, `full` is the same as `minimal`. `none` keeps every card. Payment methods that are not cards are not filtered.
     /// - Parameter expired: Filter by expiry. Only a card can expire. `false` keeps every payment method that is not past its expiration month, and `true` returns only expired cards.
     /// - Parameter broken: Filter by whether the saved payment method can no longer be charged, such as a vault entry that its provider closed.
     /// - Parameter order: The field to sort by.
@@ -43,7 +44,7 @@ public final class PaymentMethodsClient: Sendable {
     /// - Parameter last: Number of results to return from the end of the range.
     /// - Parameter before: Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func list(memberId: String? = nil, accountId: String? = nil, createdBefore: Date? = nil, createdAfter: Date? = nil, futureUsage: ListPaymentMethodsRequestFutureUsage? = nil, paymentMethodTypes: [PaymentMethodTypes]? = nil, cardBrands: [CardBrands]? = nil, cardFundingTypes: [CardFundingTypes]? = nil, hasPayerDocument: Bool? = nil, expired: Bool? = nil, broken: Bool? = nil, order: ListPaymentMethodsRequestOrder? = nil, direction: ListPaymentMethodsRequestDirection? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListPaymentMethodsResponse {
+    public func list(memberId: String? = nil, accountId: String? = nil, createdBefore: Date? = nil, createdAfter: Date? = nil, futureUsage: ListPaymentMethodsRequestFutureUsage? = nil, paymentMethodTypes: [PaymentMethodTypes]? = nil, cardBrands: [CardBrands]? = nil, cardFundingTypes: [CardFundingTypes]? = nil, hasPayerDocument: Bool? = nil, billingAddressLevel: ListPaymentMethodsRequestBillingAddressLevel? = nil, expired: Bool? = nil, broken: Bool? = nil, order: ListPaymentMethodsRequestOrder? = nil, direction: ListPaymentMethodsRequestDirection? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListPaymentMethodsResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/payment_methods",
@@ -57,6 +58,7 @@ public final class PaymentMethodsClient: Sendable {
                 "card_brands": cardBrands.map { .unknown($0) }, 
                 "card_funding_types": cardFundingTypes.map { .unknown($0) }, 
                 "has_payer_document": hasPayerDocument.map { .bool($0) }, 
+                "billing_address_level": billingAddressLevel.map { .string($0.rawValue) }, 
                 "expired": expired.map { .bool($0) }, 
                 "broken": broken.map { .bool($0) }, 
                 "order": order.map { .string($0.rawValue) }, 

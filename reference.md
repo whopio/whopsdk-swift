@@ -32370,7 +32370,7 @@ try await main()
 </details>
 
 ## Payment Methods
-<details><summary><code>client.paymentMethods.<a href="/Sources/Resources/PaymentMethods/PaymentMethodsClient.swift">list</a>(memberId: String?, accountId: String?, createdBefore: Date?, createdAfter: Date?, futureUsage: ListPaymentMethodsRequestFutureUsage?, paymentMethodTypes: [PaymentMethodTypes]?, cardBrands: [CardBrands]?, cardFundingTypes: [CardFundingTypes]?, hasPayerDocument: Bool?, expired: Bool?, broken: Bool?, order: ListPaymentMethodsRequestOrder?, direction: ListPaymentMethodsRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, requestOptions: RequestOptions?) -> ListPaymentMethodsResponse</code></summary>
+<details><summary><code>client.paymentMethods.<a href="/Sources/Resources/PaymentMethods/PaymentMethodsClient.swift">list</a>(memberId: String?, accountId: String?, createdBefore: Date?, createdAfter: Date?, futureUsage: ListPaymentMethodsRequestFutureUsage?, paymentMethodTypes: [PaymentMethodTypes]?, cardBrands: [CardBrands]?, cardFundingTypes: [CardFundingTypes]?, hasPayerDocument: Bool?, billingAddressLevel: ListPaymentMethodsRequestBillingAddressLevel?, expired: Bool?, broken: Bool?, order: ListPaymentMethodsRequestOrder?, direction: ListPaymentMethodsRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, requestOptions: RequestOptions?) -> ListPaymentMethodsResponse</code></summary>
 <dl>
 <dd>
 
@@ -32489,6 +32489,14 @@ try await main()
 <dd>
 
 **hasPayerDocument:** `Bool?` — Filter cards by whether they have the payer identity document that their payment provider requires. Payment methods that are not cards are not filtered.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**billingAddressLevel:** `ListPaymentMethodsRequestBillingAddressLevel?` — Only cards whose saved billing address meets this level. Pass the `billing_address_collection` of the checkout session. `minimal` needs a country, and a postal code if the country uses postal codes. `full` also needs the complete address for that country. In a country where cards need no full billing address, `full` is the same as `minimal`. `none` keeps every card. Payment methods that are not cards are not filtered.
     
 </dd>
 </dl>
