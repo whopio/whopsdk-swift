@@ -1,6 +1,6 @@
 import Foundation
 
-/// Deprecated: lifetime budgets have ended. Every new campaign has a daily budget. `lifetime` returns a `400`.
+/// Whether the budget is spent per day (`daily`) or over the campaign's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the campaign launches.
 public enum CreateAdCampaignsRequestBudgetType: String, Codable, Hashable, CaseIterable, Sendable {
     case daily
     case lifetime

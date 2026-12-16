@@ -12,7 +12,7 @@ extension Requests {
         public let budgetAmountLocal: Double?
         /// Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). Defaults to `ad_group`.
         public let budgetOptimization: CreateAdCampaignsRequestBudgetOptimization?
-        /// Deprecated: lifetime budgets have ended. Every new campaign has a daily budget. `lifetime` returns a `400`.
+        /// Whether the budget is spent per day (`daily`) or over the campaign's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the campaign launches.
         public let budgetType: CreateAdCampaignsRequestBudgetType?
         /// The type of campaign. Defaults to `standard`. It can't change after the campaign is created.
         public let campaignType: CreateAdCampaignsRequestCampaignType?
