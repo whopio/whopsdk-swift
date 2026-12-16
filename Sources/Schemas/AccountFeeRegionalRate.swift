@@ -1,17 +1,17 @@
 import Foundation
 
 public struct AccountFeeRegionalRate: Codable, Hashable, Sendable {
-    /// The platform rate for this region before custom or inherited pricing is applied.
+    /// The platform rate for this region before custom or inherited pricing applies. Components that depend on the payout destination are `null`.
     public let `default`: AccountFeeRate
-    /// The amount charged per event in effect. `null` when the fee has no fixed component.
+    /// The amount charged per event in effect. `null` when unavailable or when the payout destination sets the amount.
     public let fixed: Nullable<Money>
     /// The highest regional rate the caller may set. `null` when the fee is not adjustable or the caller is not capped.
     public let maximum: Nullable<AccountFeeRate>
     /// The lowest regional rate the caller may set, present only when the fee is adjustable.
     public let minimum: Nullable<AccountFeeRate>
-    /// The percentage of the transaction in effect, where `2` means 2%. `null` when the fee has no percentage component.
+    /// The percentage of the transaction in effect, where `2` means 2%. `null` when unavailable or when the payout destination sets the rate.
     public let percentage: Nullable<Double>
-    /// The regional rate that takes effect when this account's custom rate is cleared, including inherited pricing.
+    /// The regional rate that takes effect after you clear the custom rate. Components that depend on the payout destination are `null`.
     public let reset: AccountFeeRate
     /// Where the regional rate in effect comes from: `default` is the platform rate, `custom` a rate negotiated for this account, and `inherited` a rate negotiated by the platform this account is connected to.
     public let source: Nullable<AccountFeeRegionalRateSource>
