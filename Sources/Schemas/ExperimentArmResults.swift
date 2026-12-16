@@ -13,7 +13,7 @@ public struct ExperimentArmResults: Codable, Hashable, Sendable {
     public let params: Nullable<[String: Nullable<String>]>?
     /// How many entered the measure on this arm, such as the visitors shown this version for a funnel. `null` when the measure has no such count.
     public let sampleSize: Nullable<Int>?
-    /// Whether `lift_confidence_interval` excludes zero, so the lift is unlikely to be noise. `false` while the interval is unknown. `null` on the control.
+    /// Whether the change is statistically significant. If the control has no conversions, this tests the absolute change in conversion rate. Otherwise, `lift_confidence_interval` must exclude zero. `false` for insufficient data. `null` on the control.
     public let statisticallySignificant: Nullable<Bool>?
     /// The measure on this arm, in the reading's unit. `null` when unknown.
     public let value: Nullable<Double>
