@@ -7,4 +7,5 @@ public enum CreateDepositsResponseMethodsBankCurrenciesItemRailsItem: String, Co
     case fps
     case chaps
     case swift
+    case spei
 }
