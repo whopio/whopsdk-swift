@@ -56,6 +56,7 @@ import WhopSDK
                       },
                       "max_redemptions": 1,
                       "member_id": "member_id",
+                      "message": "message",
                       "name": "Prerit's Link 1",
                       "partner": {
                         "badges": [
@@ -176,6 +177,7 @@ import WhopSDK
                     )),
                     maxRedemptions: Nullable<Int>.value(1),
                     memberId: Nullable<String>.value("member_id"),
+                    message: Nullable<String>.value("message"),
                     name: Nullable<String>.value("Prerit's Link 1"),
                     partner: UserSummary(
                         badges: [
@@ -300,6 +302,7 @@ import WhopSDK
                       },
                       "max_redemptions": 1,
                       "member_id": "member_id",
+                      "message": "message",
                       "name": "name",
                       "partner": {
                         "badges": [
@@ -429,6 +432,7 @@ import WhopSDK
                       },
                       "max_redemptions": 1,
                       "member_id": "member_id",
+                      "message": "message",
                       "name": "name",
                       "partner": {
                         "badges": [
@@ -576,6 +580,7 @@ import WhopSDK
                     )),
                     maxRedemptions: Nullable<Int>.value(1),
                     memberId: Nullable<String>.value("member_id"),
+                    message: Nullable<String>.value("message"),
                     name: Nullable<String>.value("name"),
                     partner: UserSummary(
                         badges: [
@@ -705,6 +710,7 @@ import WhopSDK
                     )),
                     maxRedemptions: Nullable<Int>.value(1),
                     memberId: Nullable<String>.value("member_id"),
+                    message: Nullable<String>.value("message"),
                     name: Nullable<String>.value("name"),
                     partner: UserSummary(
                         badges: [
@@ -848,6 +854,7 @@ import WhopSDK
                   },
                   "max_redemptions": 1,
                   "member_id": "member_id",
+                  "message": "message",
                   "name": "Prerit's Link 1",
                   "partner": {
                     "badges": [
@@ -958,6 +965,7 @@ import WhopSDK
             )),
             maxRedemptions: Nullable<Int>.value(1),
             memberId: Nullable<String>.value("member_id"),
+            message: Nullable<String>.value("message"),
             name: Nullable<String>.value("Prerit's Link 1"),
             partner: UserSummary(
                 badges: [
@@ -1079,6 +1087,7 @@ import WhopSDK
                   },
                   "max_redemptions": 1,
                   "member_id": "member_id",
+                  "message": "message",
                   "name": "name",
                   "partner": {
                     "badges": [
@@ -1216,6 +1225,7 @@ import WhopSDK
             )),
             maxRedemptions: Nullable<Int>.value(1),
             memberId: Nullable<String>.value("member_id"),
+            message: Nullable<String>.value("message"),
             name: Nullable<String>.value("name"),
             partner: UserSummary(
                 badges: [
@@ -1358,6 +1368,7 @@ import WhopSDK
                   },
                   "max_redemptions": 1,
                   "member_id": "member_id",
+                  "message": "message",
                   "name": "Prerit's Link 1",
                   "partner": {
                     "badges": [
@@ -1468,6 +1479,7 @@ import WhopSDK
             )),
             maxRedemptions: Nullable<Int>.value(1),
             memberId: Nullable<String>.value("member_id"),
+            message: Nullable<String>.value("message"),
             name: Nullable<String>.value("Prerit's Link 1"),
             partner: UserSummary(
                 badges: [
@@ -1585,6 +1597,7 @@ import WhopSDK
                   },
                   "max_redemptions": 1,
                   "member_id": "member_id",
+                  "message": "message",
                   "name": "name",
                   "partner": {
                     "badges": [
@@ -1722,6 +1735,7 @@ import WhopSDK
             )),
             maxRedemptions: Nullable<Int>.value(1),
             memberId: Nullable<String>.value("member_id"),
+            message: Nullable<String>.value("message"),
             name: Nullable<String>.value("name"),
             partner: UserSummary(
                 badges: [
@@ -1860,6 +1874,7 @@ import WhopSDK
                   },
                   "max_redemptions": 1,
                   "member_id": "member_id",
+                  "message": "message",
                   "name": "Prerit's Link 1",
                   "partner": {
                     "badges": [
@@ -1970,6 +1985,7 @@ import WhopSDK
             )),
             maxRedemptions: Nullable<Int>.value(1),
             memberId: Nullable<String>.value("member_id"),
+            message: Nullable<String>.value("message"),
             name: Nullable<String>.value("Prerit's Link 1"),
             partner: UserSummary(
                 badges: [
@@ -2088,6 +2104,7 @@ import WhopSDK
                   },
                   "max_redemptions": 1,
                   "member_id": "member_id",
+                  "message": "message",
                   "name": "name",
                   "partner": {
                     "badges": [
@@ -2225,6 +2242,7 @@ import WhopSDK
             )),
             maxRedemptions: Nullable<Int>.value(1),
             memberId: Nullable<String>.value("member_id"),
+            message: Nullable<String>.value("message"),
             name: Nullable<String>.value("name"),
             partner: UserSummary(
                 badges: [
@@ -2364,6 +2382,7 @@ import WhopSDK
                   },
                   "max_redemptions": 1,
                   "member_id": "member_id",
+                  "message": "message",
                   "name": "Prerit's Link 1",
                   "partner": {
                     "badges": [
@@ -2474,6 +2493,7 @@ import WhopSDK
             )),
             maxRedemptions: Nullable<Int>.value(1),
             memberId: Nullable<String>.value("member_id"),
+            message: Nullable<String>.value("message"),
             name: Nullable<String>.value("Prerit's Link 1"),
             partner: UserSummary(
                 badges: [
@@ -2591,6 +2611,7 @@ import WhopSDK
                   },
                   "max_redemptions": 1,
                   "member_id": "member_id",
+                  "message": "message",
                   "name": "name",
                   "partner": {
                     "badges": [
@@ -2728,6 +2749,7 @@ import WhopSDK
             )),
             maxRedemptions: Nullable<Int>.value(1),
             memberId: Nullable<String>.value("member_id"),
+            message: Nullable<String>.value("message"),
             name: Nullable<String>.value("name"),
             partner: UserSummary(
                 badges: [
@@ -2866,6 +2888,7 @@ import WhopSDK
                   },
                   "max_redemptions": 1,
                   "member_id": "member_id",
+                  "message": "message",
                   "name": "Prerit's Link 1",
                   "partner": {
                     "badges": [
@@ -2976,6 +2999,7 @@ import WhopSDK
             )),
             maxRedemptions: Nullable<Int>.value(1),
             memberId: Nullable<String>.value("member_id"),
+            message: Nullable<String>.value("message"),
             name: Nullable<String>.value("Prerit's Link 1"),
             partner: UserSummary(
                 badges: [
@@ -3093,6 +3117,7 @@ import WhopSDK
                   },
                   "max_redemptions": 1,
                   "member_id": "member_id",
+                  "message": "message",
                   "name": "name",
                   "partner": {
                     "badges": [
@@ -3230,6 +3255,7 @@ import WhopSDK
             )),
             maxRedemptions: Nullable<Int>.value(1),
             memberId: Nullable<String>.value("member_id"),
+            message: Nullable<String>.value("message"),
             name: Nullable<String>.value("name"),
             partner: UserSummary(
                 badges: [
@@ -3368,6 +3394,7 @@ import WhopSDK
                   },
                   "max_redemptions": 1,
                   "member_id": "member_id",
+                  "message": "message",
                   "name": "Prerit's Link 1",
                   "partner": {
                     "badges": [
@@ -3478,6 +3505,7 @@ import WhopSDK
             )),
             maxRedemptions: Nullable<Int>.value(1),
             memberId: Nullable<String>.value("member_id"),
+            message: Nullable<String>.value("message"),
             name: Nullable<String>.value("Prerit's Link 1"),
             partner: UserSummary(
                 badges: [
@@ -3595,6 +3623,7 @@ import WhopSDK
                   },
                   "max_redemptions": 1,
                   "member_id": "member_id",
+                  "message": "message",
                   "name": "name",
                   "partner": {
                     "badges": [
@@ -3732,6 +3761,7 @@ import WhopSDK
             )),
             maxRedemptions: Nullable<Int>.value(1),
             memberId: Nullable<String>.value("member_id"),
+            message: Nullable<String>.value("message"),
             name: Nullable<String>.value("name"),
             partner: UserSummary(
                 badges: [

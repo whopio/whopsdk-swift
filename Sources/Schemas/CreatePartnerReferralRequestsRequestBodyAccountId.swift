@@ -7,6 +7,8 @@ public struct CreatePartnerReferralRequestsRequestBodyAccountId: Codable, Hashab
     public let authorizedUserId: String?
     /// Your member record on the business this referral is made for, prefixed `mber_`, when your role there is held on your member record. Send this or `authorized_user_id`, not both.
     public let memberId: String?
+    /// Message to the business owner, up to 500 characters. The API removes surrounding spaces and saves a blank message as `null`.
+    public let message: String?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -14,11 +16,13 @@ public struct CreatePartnerReferralRequestsRequestBodyAccountId: Codable, Hashab
         accountId: String,
         authorizedUserId: String? = nil,
         memberId: String? = nil,
+        message: String? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.accountId = accountId
         self.authorizedUserId = authorizedUserId
         self.memberId = memberId
+        self.message = message
         self.additionalProperties = additionalProperties
     }
 
@@ -27,6 +31,7 @@ public struct CreatePartnerReferralRequestsRequestBodyAccountId: Codable, Hashab
         self.accountId = try container.decode(String.self, forKey: .accountId)
         self.authorizedUserId = try container.decodeIfPresent(String.self, forKey: .authorizedUserId)
         self.memberId = try container.decodeIfPresent(String.self, forKey: .memberId)
+        self.message = try container.decodeIfPresent(String.self, forKey: .message)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -36,6 +41,7 @@ public struct CreatePartnerReferralRequestsRequestBodyAccountId: Codable, Hashab
         try container.encode(self.accountId, forKey: .accountId)
         try container.encodeIfPresent(self.authorizedUserId, forKey: .authorizedUserId)
         try container.encodeIfPresent(self.memberId, forKey: .memberId)
+        try container.encodeIfPresent(self.message, forKey: .message)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -43,5 +49,6 @@ public struct CreatePartnerReferralRequestsRequestBodyAccountId: Codable, Hashab
         case accountId = "account_id"
         case authorizedUserId = "authorized_user_id"
         case memberId = "member_id"
+        case message
     }
 }

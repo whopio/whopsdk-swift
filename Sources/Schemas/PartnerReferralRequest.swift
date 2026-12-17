@@ -19,6 +19,8 @@ public struct PartnerReferralRequest: Codable, Hashable, Sendable {
     public let maxRedemptions: Nullable<Int>
     /// The partner's member record this referral was created for, prefixed `mber_`, when their role on that business is held on their member record. `null` otherwise.
     public let memberId: Nullable<String>
+    /// Message from the partner to the business owner, sent with an attribution request. `null` when the partner sent no message.
+    public let message: Nullable<String>
     /// Name of the referral link, up to 255 characters. `null` when the link has no name or the request is not a link.
     public let name: Nullable<String>
     /// Public profile of the partner associated with this referral request.
@@ -50,6 +52,7 @@ public struct PartnerReferralRequest: Codable, Hashable, Sendable {
         lead: Nullable<PartnerReferralRequestLead>,
         maxRedemptions: Nullable<Int>,
         memberId: Nullable<String>,
+        message: Nullable<String>,
         name: Nullable<String>,
         partner: UserSummary,
         referringAccount: Nullable<AccountSummary>,
@@ -70,6 +73,7 @@ public struct PartnerReferralRequest: Codable, Hashable, Sendable {
         self.lead = lead
         self.maxRedemptions = maxRedemptions
         self.memberId = memberId
+        self.message = message
         self.name = name
         self.partner = partner
         self.referringAccount = referringAccount
@@ -93,6 +97,7 @@ public struct PartnerReferralRequest: Codable, Hashable, Sendable {
         self.lead = try container.decode(Nullable<PartnerReferralRequestLead>.self, forKey: .lead)
         self.maxRedemptions = try container.decode(Nullable<Int>.self, forKey: .maxRedemptions)
         self.memberId = try container.decode(Nullable<String>.self, forKey: .memberId)
+        self.message = try container.decode(Nullable<String>.self, forKey: .message)
         self.name = try container.decode(Nullable<String>.self, forKey: .name)
         self.partner = try container.decode(UserSummary.self, forKey: .partner)
         self.referringAccount = try container.decode(Nullable<AccountSummary>.self, forKey: .referringAccount)
@@ -117,6 +122,7 @@ public struct PartnerReferralRequest: Codable, Hashable, Sendable {
         try container.encode(self.lead, forKey: .lead)
         try container.encode(self.maxRedemptions, forKey: .maxRedemptions)
         try container.encode(self.memberId, forKey: .memberId)
+        try container.encode(self.message, forKey: .message)
         try container.encode(self.name, forKey: .name)
         try container.encode(self.partner, forKey: .partner)
         try container.encode(self.referringAccount, forKey: .referringAccount)
@@ -139,6 +145,7 @@ public struct PartnerReferralRequest: Codable, Hashable, Sendable {
         case lead
         case maxRedemptions = "max_redemptions"
         case memberId = "member_id"
+        case message
         case name
         case partner
         case referringAccount = "referring_account"
