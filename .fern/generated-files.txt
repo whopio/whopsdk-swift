@@ -94,6 +94,7 @@ Sources/Requests/Requests+CreateForumPostsRequest.swift
 Sources/Requests/Requests+CreateImportsRequest.swift
 Sources/Requests/Requests+CreateInvoicesRequest.swift
 Sources/Requests/Requests+CreateMembersRequest.swift
+Sources/Requests/Requests+CreateMembershipsRequest.swift
 Sources/Requests/Requests+CreateMessagesRequest.swift
 Sources/Requests/Requests+CreateMethodsRequest.swift
 Sources/Requests/Requests+CreateNotesRequest.swift

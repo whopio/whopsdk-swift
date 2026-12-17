@@ -88,6 +88,38 @@ public final class MembershipsClient: Sendable {
         )
     }
 
+    /// Adds a member of the account to a free variant without checkout, and returns the new membership. The user must already be a member of the variant's account. Users banned from the account or the product cannot be added.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import WhopSDK
+    ///
+    /// private func main() async throws {
+    ///     let client = Whop(
+    ///         baseURL: "https://api.whop.com/api/v1",
+    ///         token: "<token>"
+    ///     )
+    ///
+    ///     _ = try await client.memberships.create(request: .init(
+    ///         userId: "user_xxxxxxxxxxxxxx",
+    ///         variantId: "plan_xxxxxxxxxxxxxx"
+    ///     ))
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func create(request: Requests.CreateMembershipsRequest, requestOptions: RequestOptions? = nil) async throws -> Membership {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/memberships",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: Membership.self
+        )
+    }
+
     /// Emails one recipient an invitation to a free variant's membership. The invitation is bound to that recipient; after signing in, accepting it immediately grants the membership without checkout. This Experimental endpoint is available only to accounts enabled for membership invitations.
     ///
     /// ```swift

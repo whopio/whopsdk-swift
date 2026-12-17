@@ -28089,6 +28089,83 @@ try await main()
 </dl>
 </details>
 
+<details><summary><code>client.memberships.<a href="/Sources/Resources/Memberships/MembershipsClient.swift">create</a>(request: Requests.CreateMembershipsRequest, requestOptions: RequestOptions?) -> Membership</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Adds a member of the account to a free variant without checkout, and returns the new membership. The user must already be a member of the variant's account. Users banned from the account or the product cannot be added.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.memberships.create(request: .init(
+        userId: "user_xxxxxxxxxxxxxx",
+        variantId: "plan_xxxxxxxxxxxxxx"
+    ))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Requests.CreateMembershipsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.memberships.<a href="/Sources/Resources/Memberships/MembershipsClient.swift">invite</a>(request: Requests.InviteMembershipsRequest, requestOptions: RequestOptions?) -> InviteMembershipsResponse</code></summary>
 <dl>
 <dd>
