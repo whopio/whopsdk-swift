@@ -160,6 +160,17 @@ import WhopSDK
                     "installment_count": 1.1,
                     "payment_method_type": "card"
                   },
+                  "payment_method_details": {
+                    "card_issuer_currency": "card_issuer_currency",
+                    "card_prepaid": true,
+                    "card_regulated": true,
+                    "card_sca_required": true,
+                    "card_segment": "card_segment",
+                    "liability_shifted": true,
+                    "three_ds_electronic_commerce_indicator": "three_ds_electronic_commerce_indicator",
+                    "three_ds_pares_status": "three_ds_pares_status",
+                    "three_ds_version": "three_ds_version"
+                  },
                   "payment_method_id": "payt_xxxxxxxxxxxxxx",
                   "payment_method_type": "acss_debit",
                   "payment_rule_matches": [
@@ -197,6 +208,20 @@ import WhopSDK
                   "resolution_center_ineligible_reason": "already_opened",
                   "response_due_at": "response_due_at",
                   "retryable": true,
+                  "risk_analysis": {
+                    "authorization_rate": 1.1,
+                    "billing_country_matches_ip": true,
+                    "ip_address": "ip_address",
+                    "ip_city": "ip_city",
+                    "ip_country": "ip_country",
+                    "ip_latitude": 1.1,
+                    "ip_longitude": 1.1,
+                    "ip_region": "ip_region",
+                    "name_email_similarity": 0.31,
+                    "related_customers_count": 0,
+                    "related_payments_count": 0,
+                    "shipping_country_matches_ip": true
+                  },
                   "risk_score": 1.1,
                   "risk_signals": {
                     "key": "value"
@@ -475,6 +500,17 @@ import WhopSDK
                 installmentCount: Nullable<Double>.value(1.1),
                 paymentMethodType: "card"
             )),
+            paymentMethodDetails: Optional(PaymentPaymentMethodDetails(
+                cardIssuerCurrency: Nullable<String>.value("card_issuer_currency"),
+                cardPrepaid: Nullable<Bool>.value(true),
+                cardRegulated: Nullable<Bool>.value(true),
+                cardScaRequired: Nullable<Bool>.value(true),
+                cardSegment: Nullable<String>.value("card_segment"),
+                liabilityShifted: Nullable<Bool>.value(true),
+                threeDsElectronicCommerceIndicator: Nullable<String>.value("three_ds_electronic_commerce_indicator"),
+                threeDsParesStatus: Nullable<String>.value("three_ds_pares_status"),
+                threeDsVersion: Nullable<String>.value("three_ds_version")
+            )),
             paymentMethodId: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
             paymentMethodType: Nullable<PaymentMethodTypes>.value(PaymentMethodTypes.acssDebit),
             paymentRuleMatches: [
@@ -512,6 +548,20 @@ import WhopSDK
             resolutionCenterIneligibleReason: Nullable<PaymentResolutionCenterIneligibleReason>.value(PaymentResolutionCenterIneligibleReason.alreadyOpened),
             responseDueAt: Nullable<String>.value("response_due_at"),
             retryable: true,
+            riskAnalysis: Optional(PaymentRiskAnalysis(
+                authorizationRate: Nullable<Double>.value(1.1),
+                billingCountryMatchesIp: Nullable<Bool>.value(true),
+                ipAddress: Nullable<String>.value("ip_address"),
+                ipCity: Nullable<String>.value("ip_city"),
+                ipCountry: Nullable<String>.value("ip_country"),
+                ipLatitude: Nullable<Double>.value(1.1),
+                ipLongitude: Nullable<Double>.value(1.1),
+                ipRegion: Nullable<String>.value("ip_region"),
+                nameEmailSimilarity: Nullable<Double>.value(0.31),
+                relatedCustomersCount: Nullable<Int>.value(0),
+                relatedPaymentsCount: Nullable<Int>.value(0),
+                shippingCountryMatchesIp: Nullable<Bool>.value(true)
+            )),
             riskScore: Nullable<Double>.value(1.1),
             riskSignals: Nullable<[String: JSONValue]>.value([
                 "key": JSONValue.string("value")
@@ -845,6 +895,17 @@ import WhopSDK
                     "installment_count": 1.1,
                     "payment_method_type": "payment_method_type"
                   },
+                  "payment_method_details": {
+                    "card_issuer_currency": "card_issuer_currency",
+                    "card_prepaid": true,
+                    "card_regulated": true,
+                    "card_sca_required": true,
+                    "card_segment": "card_segment",
+                    "liability_shifted": true,
+                    "three_ds_electronic_commerce_indicator": "three_ds_electronic_commerce_indicator",
+                    "three_ds_pares_status": "three_ds_pares_status",
+                    "three_ds_version": "three_ds_version"
+                  },
                   "payment_method_id": "payment_method_id",
                   "payment_method_type": "acss_debit",
                   "payment_rule_matches": [
@@ -887,6 +948,20 @@ import WhopSDK
                   "resolution_center_ineligible_reason": "already_opened",
                   "response_due_at": "response_due_at",
                   "retryable": true,
+                  "risk_analysis": {
+                    "authorization_rate": 1.1,
+                    "billing_country_matches_ip": true,
+                    "ip_address": "ip_address",
+                    "ip_city": "ip_city",
+                    "ip_country": "ip_country",
+                    "ip_latitude": 1.1,
+                    "ip_longitude": 1.1,
+                    "ip_region": "ip_region",
+                    "name_email_similarity": 1.1,
+                    "related_customers_count": 1,
+                    "related_payments_count": 1,
+                    "shipping_country_matches_ip": true
+                  },
                   "risk_score": 1.1,
                   "risk_signals": {
                     "risk_signals": {
@@ -1229,6 +1304,17 @@ import WhopSDK
                 installmentCount: Nullable<Double>.value(1.1),
                 paymentMethodType: "payment_method_type"
             )),
+            paymentMethodDetails: Optional(PaymentPaymentMethodDetails(
+                cardIssuerCurrency: Nullable<String>.value("card_issuer_currency"),
+                cardPrepaid: Nullable<Bool>.value(true),
+                cardRegulated: Nullable<Bool>.value(true),
+                cardScaRequired: Nullable<Bool>.value(true),
+                cardSegment: Nullable<String>.value("card_segment"),
+                liabilityShifted: Nullable<Bool>.value(true),
+                threeDsElectronicCommerceIndicator: Nullable<String>.value("three_ds_electronic_commerce_indicator"),
+                threeDsParesStatus: Nullable<String>.value("three_ds_pares_status"),
+                threeDsVersion: Nullable<String>.value("three_ds_version")
+            )),
             paymentMethodId: Nullable<String>.value("payment_method_id"),
             paymentMethodType: Nullable<PaymentMethodTypes>.value(PaymentMethodTypes.acssDebit),
             paymentRuleMatches: [
@@ -1271,6 +1357,20 @@ import WhopSDK
             resolutionCenterIneligibleReason: Nullable<PaymentResolutionCenterIneligibleReason>.value(PaymentResolutionCenterIneligibleReason.alreadyOpened),
             responseDueAt: Nullable<String>.value("response_due_at"),
             retryable: true,
+            riskAnalysis: Optional(PaymentRiskAnalysis(
+                authorizationRate: Nullable<Double>.value(1.1),
+                billingCountryMatchesIp: Nullable<Bool>.value(true),
+                ipAddress: Nullable<String>.value("ip_address"),
+                ipCity: Nullable<String>.value("ip_city"),
+                ipCountry: Nullable<String>.value("ip_country"),
+                ipLatitude: Nullable<Double>.value(1.1),
+                ipLongitude: Nullable<Double>.value(1.1),
+                ipRegion: Nullable<String>.value("ip_region"),
+                nameEmailSimilarity: Nullable<Double>.value(1.1),
+                relatedCustomersCount: Nullable<Int>.value(1),
+                relatedPaymentsCount: Nullable<Int>.value(1),
+                shippingCountryMatchesIp: Nullable<Bool>.value(true)
+            )),
             riskScore: Nullable<Double>.value(1.1),
             riskSignals: Nullable<[String: JSONValue]>.value([
                 "risk_signals": JSONValue.object(

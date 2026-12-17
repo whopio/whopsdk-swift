@@ -2694,6 +2694,7 @@ Sources/Schemas/PaymentNextActionDisplayInstructionsRenderItem.swift
 Sources/Schemas/PaymentNextActionRedirect.swift
 Sources/Schemas/PaymentNextActionRedirectData.swift
 Sources/Schemas/PaymentNextActionRedirectRenderItem.swift
+Sources/Schemas/PaymentPaymentMethodDetails.swift
 Sources/Schemas/PaymentPdf.swift
 Sources/Schemas/PaymentProcessingDetails.swift
 Sources/Schemas/PaymentProviders.swift
@@ -2713,6 +2714,7 @@ Sources/Schemas/PaymentRequiredErrorBody.swift
 Sources/Schemas/PaymentRequiredErrorBodyError.swift
 Sources/Schemas/PaymentRequiredErrorBodyErrorType.swift
 Sources/Schemas/PaymentResolutionCenterIneligibleReason.swift
+Sources/Schemas/PaymentRiskAnalysis.swift
 Sources/Schemas/PaymentRule.swift
 Sources/Schemas/PaymentRuleAction.swift
 Sources/Schemas/PaymentRuleCondition.swift

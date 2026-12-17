@@ -73,6 +73,8 @@ public struct Payment: Codable, Hashable, Sendable {
     public let paidAt: Nullable<String>
     /// The instrument shaped for display: a buyer-facing name, the standard icon set, and when it was a card, the card's brand, last four, issuer identification number, and the network transaction id the account uses for the card. The network transaction id is null when you read the payment as its buyer.
     public let paymentInstrument: Nullable<PaymentInstrument>
+    /// Card facts for the payment method and the charge's 3D Secure result. Included when you retrieve the payment. Omitted when you read the payment as its buyer. Omitted from list responses.
+    public let paymentMethodDetails: PaymentPaymentMethodDetails?
     /// The stored payment method that was charged, prefixed `payt_`. Null when the method was not saved.
     public let paymentMethodId: Nullable<String>
     /// The kind of instrument used, for example `card`, `apple_pay`, `klarna`, or `us_bank_account`.
@@ -104,6 +106,8 @@ public struct Payment: Codable, Hashable, Sendable {
     public let responseDueAt: Nullable<String>
     /// True when the payment can be retried by hand with `POST /payments/{id}/retry`. The payment must be `open` and not paid through an invoice payment link. Its membership must be `active`, `trialing`, or `past_due`, or the payment must be a failed first payment on a `drafted` membership. Its one manual retry must not be used up. A retry can still be refused when the account cannot currently accept payments.
     public let retryable: Bool
+    /// This payment's customer and location risk facts for the account. Included when you retrieve the payment. Omitted when you read the payment as its buyer. Omitted from list responses.
+    public let riskAnalysis: PaymentRiskAnalysis?
     /// Whop's published risk index from 0 (lowest) to 100 (highest), including enforced decision floors. This is not a fraud probability. Null when no score is available or you read the payment as its buyer.
     public let riskScore: Nullable<Double>
     /// Deprecated. Risk score explanations are no longer provided; always null.
@@ -188,6 +192,7 @@ public struct Payment: Codable, Hashable, Sendable {
         nextPaymentAttemptAt: Nullable<String>,
         paidAt: Nullable<String>,
         paymentInstrument: Nullable<PaymentInstrument>,
+        paymentMethodDetails: PaymentPaymentMethodDetails? = nil,
         paymentMethodId: Nullable<String>,
         paymentMethodType: Nullable<PaymentMethodTypes>,
         paymentRuleMatches: [PaymentRuleMatch],
@@ -204,6 +209,7 @@ public struct Payment: Codable, Hashable, Sendable {
         resolutionCenterIneligibleReason: Nullable<PaymentResolutionCenterIneligibleReason>,
         responseDueAt: Nullable<String>,
         retryable: Bool,
+        riskAnalysis: PaymentRiskAnalysis? = nil,
         riskScore: Nullable<Double>,
         riskSignals: Nullable<[String: JSONValue]>,
         settlementTimeAt: Nullable<String>,
@@ -264,6 +270,7 @@ public struct Payment: Codable, Hashable, Sendable {
         self.nextPaymentAttemptAt = nextPaymentAttemptAt
         self.paidAt = paidAt
         self.paymentInstrument = paymentInstrument
+        self.paymentMethodDetails = paymentMethodDetails
         self.paymentMethodId = paymentMethodId
         self.paymentMethodType = paymentMethodType
         self.paymentRuleMatches = paymentRuleMatches
@@ -280,6 +287,7 @@ public struct Payment: Codable, Hashable, Sendable {
         self.resolutionCenterIneligibleReason = resolutionCenterIneligibleReason
         self.responseDueAt = responseDueAt
         self.retryable = retryable
+        self.riskAnalysis = riskAnalysis
         self.riskScore = riskScore
         self.riskSignals = riskSignals
         self.settlementTimeAt = settlementTimeAt
@@ -343,6 +351,7 @@ public struct Payment: Codable, Hashable, Sendable {
         self.nextPaymentAttemptAt = try container.decode(Nullable<String>.self, forKey: .nextPaymentAttemptAt)
         self.paidAt = try container.decode(Nullable<String>.self, forKey: .paidAt)
         self.paymentInstrument = try container.decode(Nullable<PaymentInstrument>.self, forKey: .paymentInstrument)
+        self.paymentMethodDetails = try container.decodeIfPresent(PaymentPaymentMethodDetails.self, forKey: .paymentMethodDetails)
         self.paymentMethodId = try container.decode(Nullable<String>.self, forKey: .paymentMethodId)
         self.paymentMethodType = try container.decode(Nullable<PaymentMethodTypes>.self, forKey: .paymentMethodType)
         self.paymentRuleMatches = try container.decode([PaymentRuleMatch].self, forKey: .paymentRuleMatches)
@@ -359,6 +368,7 @@ public struct Payment: Codable, Hashable, Sendable {
         self.resolutionCenterIneligibleReason = try container.decode(Nullable<PaymentResolutionCenterIneligibleReason>.self, forKey: .resolutionCenterIneligibleReason)
         self.responseDueAt = try container.decode(Nullable<String>.self, forKey: .responseDueAt)
         self.retryable = try container.decode(Bool.self, forKey: .retryable)
+        self.riskAnalysis = try container.decodeIfPresent(PaymentRiskAnalysis.self, forKey: .riskAnalysis)
         self.riskScore = try container.decode(Nullable<Double>.self, forKey: .riskScore)
         self.riskSignals = try container.decode(Nullable<[String: JSONValue]>.self, forKey: .riskSignals)
         self.settlementTimeAt = try container.decode(Nullable<String>.self, forKey: .settlementTimeAt)
@@ -423,6 +433,7 @@ public struct Payment: Codable, Hashable, Sendable {
         try container.encode(self.nextPaymentAttemptAt, forKey: .nextPaymentAttemptAt)
         try container.encode(self.paidAt, forKey: .paidAt)
         try container.encode(self.paymentInstrument, forKey: .paymentInstrument)
+        try container.encodeIfPresent(self.paymentMethodDetails, forKey: .paymentMethodDetails)
         try container.encode(self.paymentMethodId, forKey: .paymentMethodId)
         try container.encode(self.paymentMethodType, forKey: .paymentMethodType)
         try container.encode(self.paymentRuleMatches, forKey: .paymentRuleMatches)
@@ -439,6 +450,7 @@ public struct Payment: Codable, Hashable, Sendable {
         try container.encode(self.resolutionCenterIneligibleReason, forKey: .resolutionCenterIneligibleReason)
         try container.encode(self.responseDueAt, forKey: .responseDueAt)
         try container.encode(self.retryable, forKey: .retryable)
+        try container.encodeIfPresent(self.riskAnalysis, forKey: .riskAnalysis)
         try container.encode(self.riskScore, forKey: .riskScore)
         try container.encode(self.riskSignals, forKey: .riskSignals)
         try container.encode(self.settlementTimeAt, forKey: .settlementTimeAt)
@@ -501,6 +513,7 @@ public struct Payment: Codable, Hashable, Sendable {
         case nextPaymentAttemptAt = "next_payment_attempt_at"
         case paidAt = "paid_at"
         case paymentInstrument = "payment_instrument"
+        case paymentMethodDetails = "payment_method_details"
         case paymentMethodId = "payment_method_id"
         case paymentMethodType = "payment_method_type"
         case paymentRuleMatches = "payment_rule_matches"
@@ -517,6 +530,7 @@ public struct Payment: Codable, Hashable, Sendable {
         case resolutionCenterIneligibleReason = "resolution_center_ineligible_reason"
         case responseDueAt = "response_due_at"
         case retryable
+        case riskAnalysis = "risk_analysis"
         case riskScore = "risk_score"
         case riskSignals = "risk_signals"
         case settlementTimeAt = "settlement_time_at"
