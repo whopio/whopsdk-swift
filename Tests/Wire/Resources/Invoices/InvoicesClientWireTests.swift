@@ -43,6 +43,12 @@ import WhopSDK
                       "created_at": "2026-01-01T12:00:00.000Z",
                       "customer_name": "Dana",
                       "deletable": false,
+                      "discount_amount": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
                       "due_at": "due_at",
                       "email_address": "marcus@shinetime.example",
                       "id": "pay_xxxxxxxxxxxxxx",
@@ -59,6 +65,12 @@ import WhopSDK
                           },
                           "id": "li_xxxxxxxxxxxxxx",
                           "initial_price": {
+                            "amount": "-1234.56",
+                            "currency": "usd",
+                            "decimals": 2,
+                            "display_decimals": 2
+                          },
+                          "item_discount_amount": {
                             "amount": "-1234.56",
                             "currency": "usd",
                             "decimals": 2,
@@ -230,6 +242,12 @@ import WhopSDK
                     createdAt: "2026-01-01T12:00:00.000Z",
                     customerName: Nullable<String>.value("Dana"),
                     deletable: false,
+                    discountAmount: Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    ),
                     dueAt: Nullable<String>.value("due_at"),
                     emailAddress: Nullable<String>.value("marcus@shinetime.example"),
                     id: "pay_xxxxxxxxxxxxxx",
@@ -251,6 +269,12 @@ import WhopSDK
                                 decimals: 2,
                                 displayDecimals: 2
                             )),
+                            itemDiscountAmount: Money(
+                                amount: "-1234.56",
+                                currency: "usd",
+                                decimals: 2,
+                                displayDecimals: 2
+                            ),
                             label: Nullable<String>.value("Deposit (30%)"),
                             productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                             quantity: 1,
@@ -418,6 +442,12 @@ import WhopSDK
                       "created_at": "created_at",
                       "customer_name": "customer_name",
                       "deletable": true,
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "due_at": "due_at",
                       "email_address": "email_address",
                       "id": "id",
@@ -434,6 +464,12 @@ import WhopSDK
                           },
                           "id": "id",
                           "initial_price": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
+                          "item_discount_amount": {
                             "amount": "amount",
                             "currency": "currency",
                             "decimals": 1,
@@ -473,6 +509,12 @@ import WhopSDK
                           },
                           "id": "id",
                           "initial_price": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
+                          "item_discount_amount": {
                             "amount": "amount",
                             "currency": "currency",
                             "decimals": 1,
@@ -628,6 +670,12 @@ import WhopSDK
                       "created_at": "created_at",
                       "customer_name": "customer_name",
                       "deletable": true,
+                      "discount_amount": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
                       "due_at": "due_at",
                       "email_address": "email_address",
                       "id": "id",
@@ -644,6 +692,12 @@ import WhopSDK
                           },
                           "id": "id",
                           "initial_price": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
+                          "item_discount_amount": {
                             "amount": "amount",
                             "currency": "currency",
                             "decimals": 1,
@@ -683,6 +737,12 @@ import WhopSDK
                           },
                           "id": "id",
                           "initial_price": {
+                            "amount": "amount",
+                            "currency": "currency",
+                            "decimals": 1,
+                            "display_decimals": 1
+                          },
+                          "item_discount_amount": {
                             "amount": "amount",
                             "currency": "currency",
                             "decimals": 1,
@@ -858,6 +918,12 @@ import WhopSDK
                     createdAt: "created_at",
                     customerName: Nullable<String>.value("customer_name"),
                     deletable: true,
+                    discountAmount: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    ),
                     dueAt: Nullable<String>.value("due_at"),
                     emailAddress: Nullable<String>.value("email_address"),
                     id: "id",
@@ -879,6 +945,12 @@ import WhopSDK
                                 decimals: 1,
                                 displayDecimals: 1
                             )),
+                            itemDiscountAmount: Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            ),
                             label: Nullable<String>.value("label"),
                             productId: Nullable<String>.value("product_id"),
                             quantity: 1.1,
@@ -918,6 +990,12 @@ import WhopSDK
                                 decimals: 1,
                                 displayDecimals: 1
                             )),
+                            itemDiscountAmount: Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            ),
                             label: Nullable<String>.value("label"),
                             productId: Nullable<String>.value("product_id"),
                             quantity: 1.1,
@@ -1068,6 +1146,12 @@ import WhopSDK
                     createdAt: "created_at",
                     customerName: Nullable<String>.value("customer_name"),
                     deletable: true,
+                    discountAmount: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    ),
                     dueAt: Nullable<String>.value("due_at"),
                     emailAddress: Nullable<String>.value("email_address"),
                     id: "id",
@@ -1089,6 +1173,12 @@ import WhopSDK
                                 decimals: 1,
                                 displayDecimals: 1
                             )),
+                            itemDiscountAmount: Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            ),
                             label: Nullable<String>.value("label"),
                             productId: Nullable<String>.value("product_id"),
                             quantity: 1.1,
@@ -1128,6 +1218,12 @@ import WhopSDK
                                 decimals: 1,
                                 displayDecimals: 1
                             )),
+                            itemDiscountAmount: Money(
+                                amount: "amount",
+                                currency: "currency",
+                                decimals: 1,
+                                displayDecimals: 1
+                            ),
                             label: Nullable<String>.value("label"),
                             productId: Nullable<String>.value("product_id"),
                             quantity: 1.1,
@@ -1297,6 +1393,12 @@ import WhopSDK
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "customer_name": "Dana",
                   "deletable": false,
+                  "discount_amount": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
                   "due_at": "due_at",
                   "email_address": "marcus@shinetime.example",
                   "id": "pay_xxxxxxxxxxxxxx",
@@ -1313,6 +1415,12 @@ import WhopSDK
                       },
                       "id": "li_xxxxxxxxxxxxxx",
                       "initial_price": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "item_discount_amount": {
                         "amount": "-1234.56",
                         "currency": "usd",
                         "decimals": 2,
@@ -1472,6 +1580,12 @@ import WhopSDK
             createdAt: "2026-01-01T12:00:00.000Z",
             customerName: Nullable<String>.value("Dana"),
             deletable: false,
+            discountAmount: Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            ),
             dueAt: Nullable<String>.value("due_at"),
             emailAddress: Nullable<String>.value("marcus@shinetime.example"),
             id: "pay_xxxxxxxxxxxxxx",
@@ -1493,6 +1607,12 @@ import WhopSDK
                         decimals: 2,
                         displayDecimals: 2
                     )),
+                    itemDiscountAmount: Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    ),
                     label: Nullable<String>.value("Deposit (30%)"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                     quantity: 1,
@@ -1658,6 +1778,12 @@ import WhopSDK
                   "created_at": "created_at",
                   "customer_name": "customer_name",
                   "deletable": true,
+                  "discount_amount": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
                   "due_at": "due_at",
                   "email_address": "email_address",
                   "id": "id",
@@ -1674,6 +1800,12 @@ import WhopSDK
                       },
                       "id": "id",
                       "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "item_discount_amount": {
                         "amount": "amount",
                         "currency": "currency",
                         "decimals": 1,
@@ -1713,6 +1845,12 @@ import WhopSDK
                       },
                       "id": "id",
                       "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "item_discount_amount": {
                         "amount": "amount",
                         "currency": "currency",
                         "decimals": 1,
@@ -1876,6 +2014,12 @@ import WhopSDK
             createdAt: "created_at",
             customerName: Nullable<String>.value("customer_name"),
             deletable: true,
+            discountAmount: Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            ),
             dueAt: Nullable<String>.value("due_at"),
             emailAddress: Nullable<String>.value("email_address"),
             id: "id",
@@ -1897,6 +2041,12 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    itemDiscountAmount: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    ),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -1936,6 +2086,12 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    itemDiscountAmount: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    ),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -2108,6 +2264,12 @@ import WhopSDK
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "customer_name": "Dana",
                   "deletable": false,
+                  "discount_amount": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
                   "due_at": "due_at",
                   "email_address": "marcus@shinetime.example",
                   "id": "pay_xxxxxxxxxxxxxx",
@@ -2124,6 +2286,12 @@ import WhopSDK
                       },
                       "id": "li_xxxxxxxxxxxxxx",
                       "initial_price": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "item_discount_amount": {
                         "amount": "-1234.56",
                         "currency": "usd",
                         "decimals": 2,
@@ -2283,6 +2451,12 @@ import WhopSDK
             createdAt: "2026-01-01T12:00:00.000Z",
             customerName: Nullable<String>.value("Dana"),
             deletable: false,
+            discountAmount: Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            ),
             dueAt: Nullable<String>.value("due_at"),
             emailAddress: Nullable<String>.value("marcus@shinetime.example"),
             id: "pay_xxxxxxxxxxxxxx",
@@ -2304,6 +2478,12 @@ import WhopSDK
                         decimals: 2,
                         displayDecimals: 2
                     )),
+                    itemDiscountAmount: Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    ),
                     label: Nullable<String>.value("Deposit (30%)"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                     quantity: 1,
@@ -2462,6 +2642,12 @@ import WhopSDK
                   "created_at": "created_at",
                   "customer_name": "customer_name",
                   "deletable": true,
+                  "discount_amount": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
                   "due_at": "due_at",
                   "email_address": "email_address",
                   "id": "id",
@@ -2478,6 +2664,12 @@ import WhopSDK
                       },
                       "id": "id",
                       "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "item_discount_amount": {
                         "amount": "amount",
                         "currency": "currency",
                         "decimals": 1,
@@ -2517,6 +2709,12 @@ import WhopSDK
                       },
                       "id": "id",
                       "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "item_discount_amount": {
                         "amount": "amount",
                         "currency": "currency",
                         "decimals": 1,
@@ -2680,6 +2878,12 @@ import WhopSDK
             createdAt: "created_at",
             customerName: Nullable<String>.value("customer_name"),
             deletable: true,
+            discountAmount: Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            ),
             dueAt: Nullable<String>.value("due_at"),
             emailAddress: Nullable<String>.value("email_address"),
             id: "id",
@@ -2701,6 +2905,12 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    itemDiscountAmount: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    ),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -2740,6 +2950,12 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    itemDiscountAmount: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    ),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -2958,6 +3174,12 @@ import WhopSDK
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "customer_name": "Dana",
                   "deletable": false,
+                  "discount_amount": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
                   "due_at": "due_at",
                   "email_address": "marcus@shinetime.example",
                   "id": "pay_xxxxxxxxxxxxxx",
@@ -2974,6 +3196,12 @@ import WhopSDK
                       },
                       "id": "li_xxxxxxxxxxxxxx",
                       "initial_price": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "item_discount_amount": {
                         "amount": "-1234.56",
                         "currency": "usd",
                         "decimals": 2,
@@ -3133,6 +3361,12 @@ import WhopSDK
             createdAt: "2026-01-01T12:00:00.000Z",
             customerName: Nullable<String>.value("Dana"),
             deletable: false,
+            discountAmount: Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            ),
             dueAt: Nullable<String>.value("due_at"),
             emailAddress: Nullable<String>.value("marcus@shinetime.example"),
             id: "pay_xxxxxxxxxxxxxx",
@@ -3154,6 +3388,12 @@ import WhopSDK
                         decimals: 2,
                         displayDecimals: 2
                     )),
+                    itemDiscountAmount: Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    ),
                     label: Nullable<String>.value("Deposit (30%)"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                     quantity: 1,
@@ -3313,6 +3553,12 @@ import WhopSDK
                   "created_at": "created_at",
                   "customer_name": "customer_name",
                   "deletable": true,
+                  "discount_amount": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
                   "due_at": "due_at",
                   "email_address": "email_address",
                   "id": "id",
@@ -3329,6 +3575,12 @@ import WhopSDK
                       },
                       "id": "id",
                       "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "item_discount_amount": {
                         "amount": "amount",
                         "currency": "currency",
                         "decimals": 1,
@@ -3368,6 +3620,12 @@ import WhopSDK
                       },
                       "id": "id",
                       "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "item_discount_amount": {
                         "amount": "amount",
                         "currency": "currency",
                         "decimals": 1,
@@ -3531,6 +3789,12 @@ import WhopSDK
             createdAt: "created_at",
             customerName: Nullable<String>.value("customer_name"),
             deletable: true,
+            discountAmount: Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            ),
             dueAt: Nullable<String>.value("due_at"),
             emailAddress: Nullable<String>.value("email_address"),
             id: "id",
@@ -3552,6 +3816,12 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    itemDiscountAmount: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    ),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -3591,6 +3861,12 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    itemDiscountAmount: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    ),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -3754,6 +4030,12 @@ import WhopSDK
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "customer_name": "Dana",
                   "deletable": false,
+                  "discount_amount": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
                   "due_at": "due_at",
                   "email_address": "marcus@shinetime.example",
                   "id": "pay_xxxxxxxxxxxxxx",
@@ -3770,6 +4052,12 @@ import WhopSDK
                       },
                       "id": "li_xxxxxxxxxxxxxx",
                       "initial_price": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "item_discount_amount": {
                         "amount": "-1234.56",
                         "currency": "usd",
                         "decimals": 2,
@@ -3929,6 +4217,12 @@ import WhopSDK
             createdAt: "2026-01-01T12:00:00.000Z",
             customerName: Nullable<String>.value("Dana"),
             deletable: false,
+            discountAmount: Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            ),
             dueAt: Nullable<String>.value("due_at"),
             emailAddress: Nullable<String>.value("marcus@shinetime.example"),
             id: "pay_xxxxxxxxxxxxxx",
@@ -3950,6 +4244,12 @@ import WhopSDK
                         decimals: 2,
                         displayDecimals: 2
                     )),
+                    itemDiscountAmount: Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    ),
                     label: Nullable<String>.value("Deposit (30%)"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                     quantity: 1,
@@ -4109,6 +4409,12 @@ import WhopSDK
                   "created_at": "created_at",
                   "customer_name": "customer_name",
                   "deletable": true,
+                  "discount_amount": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
                   "due_at": "due_at",
                   "email_address": "email_address",
                   "id": "id",
@@ -4125,6 +4431,12 @@ import WhopSDK
                       },
                       "id": "id",
                       "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "item_discount_amount": {
                         "amount": "amount",
                         "currency": "currency",
                         "decimals": 1,
@@ -4164,6 +4476,12 @@ import WhopSDK
                       },
                       "id": "id",
                       "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "item_discount_amount": {
                         "amount": "amount",
                         "currency": "currency",
                         "decimals": 1,
@@ -4327,6 +4645,12 @@ import WhopSDK
             createdAt: "created_at",
             customerName: Nullable<String>.value("customer_name"),
             deletable: true,
+            discountAmount: Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            ),
             dueAt: Nullable<String>.value("due_at"),
             emailAddress: Nullable<String>.value("email_address"),
             id: "id",
@@ -4348,6 +4672,12 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    itemDiscountAmount: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    ),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -4387,6 +4717,12 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    itemDiscountAmount: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    ),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -4608,6 +4944,12 @@ import WhopSDK
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "customer_name": "Dana",
                   "deletable": false,
+                  "discount_amount": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
                   "due_at": "due_at",
                   "email_address": "marcus@shinetime.example",
                   "id": "pay_xxxxxxxxxxxxxx",
@@ -4624,6 +4966,12 @@ import WhopSDK
                       },
                       "id": "li_xxxxxxxxxxxxxx",
                       "initial_price": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "item_discount_amount": {
                         "amount": "-1234.56",
                         "currency": "usd",
                         "decimals": 2,
@@ -4783,6 +5131,12 @@ import WhopSDK
             createdAt: "2026-01-01T12:00:00.000Z",
             customerName: Nullable<String>.value("Dana"),
             deletable: false,
+            discountAmount: Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            ),
             dueAt: Nullable<String>.value("due_at"),
             emailAddress: Nullable<String>.value("marcus@shinetime.example"),
             id: "pay_xxxxxxxxxxxxxx",
@@ -4804,6 +5158,12 @@ import WhopSDK
                         decimals: 2,
                         displayDecimals: 2
                     )),
+                    itemDiscountAmount: Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    ),
                     label: Nullable<String>.value("Deposit (30%)"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                     quantity: 1,
@@ -4963,6 +5323,12 @@ import WhopSDK
                   "created_at": "created_at",
                   "customer_name": "customer_name",
                   "deletable": true,
+                  "discount_amount": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
                   "due_at": "due_at",
                   "email_address": "email_address",
                   "id": "id",
@@ -4979,6 +5345,12 @@ import WhopSDK
                       },
                       "id": "id",
                       "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "item_discount_amount": {
                         "amount": "amount",
                         "currency": "currency",
                         "decimals": 1,
@@ -5018,6 +5390,12 @@ import WhopSDK
                       },
                       "id": "id",
                       "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "item_discount_amount": {
                         "amount": "amount",
                         "currency": "currency",
                         "decimals": 1,
@@ -5181,6 +5559,12 @@ import WhopSDK
             createdAt: "created_at",
             customerName: Nullable<String>.value("customer_name"),
             deletable: true,
+            discountAmount: Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            ),
             dueAt: Nullable<String>.value("due_at"),
             emailAddress: Nullable<String>.value("email_address"),
             id: "id",
@@ -5202,6 +5586,12 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    itemDiscountAmount: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    ),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -5241,6 +5631,12 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    itemDiscountAmount: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    ),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -5404,6 +5800,12 @@ import WhopSDK
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "customer_name": "Dana",
                   "deletable": false,
+                  "discount_amount": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
                   "due_at": "due_at",
                   "email_address": "marcus@shinetime.example",
                   "id": "pay_xxxxxxxxxxxxxx",
@@ -5420,6 +5822,12 @@ import WhopSDK
                       },
                       "id": "li_xxxxxxxxxxxxxx",
                       "initial_price": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "item_discount_amount": {
                         "amount": "-1234.56",
                         "currency": "usd",
                         "decimals": 2,
@@ -5579,6 +5987,12 @@ import WhopSDK
             createdAt: "2026-01-01T12:00:00.000Z",
             customerName: Nullable<String>.value("Dana"),
             deletable: false,
+            discountAmount: Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            ),
             dueAt: Nullable<String>.value("due_at"),
             emailAddress: Nullable<String>.value("marcus@shinetime.example"),
             id: "pay_xxxxxxxxxxxxxx",
@@ -5600,6 +6014,12 @@ import WhopSDK
                         decimals: 2,
                         displayDecimals: 2
                     )),
+                    itemDiscountAmount: Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    ),
                     label: Nullable<String>.value("Deposit (30%)"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                     quantity: 1,
@@ -5758,6 +6178,12 @@ import WhopSDK
                   "created_at": "created_at",
                   "customer_name": "customer_name",
                   "deletable": true,
+                  "discount_amount": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
                   "due_at": "due_at",
                   "email_address": "email_address",
                   "id": "id",
@@ -5774,6 +6200,12 @@ import WhopSDK
                       },
                       "id": "id",
                       "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "item_discount_amount": {
                         "amount": "amount",
                         "currency": "currency",
                         "decimals": 1,
@@ -5813,6 +6245,12 @@ import WhopSDK
                       },
                       "id": "id",
                       "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "item_discount_amount": {
                         "amount": "amount",
                         "currency": "currency",
                         "decimals": 1,
@@ -5976,6 +6414,12 @@ import WhopSDK
             createdAt: "created_at",
             customerName: Nullable<String>.value("customer_name"),
             deletable: true,
+            discountAmount: Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            ),
             dueAt: Nullable<String>.value("due_at"),
             emailAddress: Nullable<String>.value("email_address"),
             id: "id",
@@ -5997,6 +6441,12 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    itemDiscountAmount: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    ),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -6036,6 +6486,12 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    itemDiscountAmount: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    ),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -6198,6 +6654,12 @@ import WhopSDK
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "customer_name": "Dana",
                   "deletable": false,
+                  "discount_amount": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
                   "due_at": "due_at",
                   "email_address": "marcus@shinetime.example",
                   "id": "pay_xxxxxxxxxxxxxx",
@@ -6214,6 +6676,12 @@ import WhopSDK
                       },
                       "id": "li_xxxxxxxxxxxxxx",
                       "initial_price": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "item_discount_amount": {
                         "amount": "-1234.56",
                         "currency": "usd",
                         "decimals": 2,
@@ -6373,6 +6841,12 @@ import WhopSDK
             createdAt: "2026-01-01T12:00:00.000Z",
             customerName: Nullable<String>.value("Dana"),
             deletable: false,
+            discountAmount: Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            ),
             dueAt: Nullable<String>.value("due_at"),
             emailAddress: Nullable<String>.value("marcus@shinetime.example"),
             id: "pay_xxxxxxxxxxxxxx",
@@ -6394,6 +6868,12 @@ import WhopSDK
                         decimals: 2,
                         displayDecimals: 2
                     )),
+                    itemDiscountAmount: Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    ),
                     label: Nullable<String>.value("Deposit (30%)"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                     quantity: 1,
@@ -6553,6 +7033,12 @@ import WhopSDK
                   "created_at": "created_at",
                   "customer_name": "customer_name",
                   "deletable": true,
+                  "discount_amount": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
                   "due_at": "due_at",
                   "email_address": "email_address",
                   "id": "id",
@@ -6569,6 +7055,12 @@ import WhopSDK
                       },
                       "id": "id",
                       "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "item_discount_amount": {
                         "amount": "amount",
                         "currency": "currency",
                         "decimals": 1,
@@ -6608,6 +7100,12 @@ import WhopSDK
                       },
                       "id": "id",
                       "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "item_discount_amount": {
                         "amount": "amount",
                         "currency": "currency",
                         "decimals": 1,
@@ -6771,6 +7269,12 @@ import WhopSDK
             createdAt: "created_at",
             customerName: Nullable<String>.value("customer_name"),
             deletable: true,
+            discountAmount: Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            ),
             dueAt: Nullable<String>.value("due_at"),
             emailAddress: Nullable<String>.value("email_address"),
             id: "id",
@@ -6792,6 +7296,12 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    itemDiscountAmount: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    ),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -6831,6 +7341,12 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    itemDiscountAmount: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    ),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -6994,6 +7510,12 @@ import WhopSDK
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "customer_name": "Dana",
                   "deletable": false,
+                  "discount_amount": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
                   "due_at": "due_at",
                   "email_address": "marcus@shinetime.example",
                   "id": "pay_xxxxxxxxxxxxxx",
@@ -7010,6 +7532,12 @@ import WhopSDK
                       },
                       "id": "li_xxxxxxxxxxxxxx",
                       "initial_price": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "item_discount_amount": {
                         "amount": "-1234.56",
                         "currency": "usd",
                         "decimals": 2,
@@ -7169,6 +7697,12 @@ import WhopSDK
             createdAt: "2026-01-01T12:00:00.000Z",
             customerName: Nullable<String>.value("Dana"),
             deletable: false,
+            discountAmount: Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            ),
             dueAt: Nullable<String>.value("due_at"),
             emailAddress: Nullable<String>.value("marcus@shinetime.example"),
             id: "pay_xxxxxxxxxxxxxx",
@@ -7190,6 +7724,12 @@ import WhopSDK
                         decimals: 2,
                         displayDecimals: 2
                     )),
+                    itemDiscountAmount: Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    ),
                     label: Nullable<String>.value("Deposit (30%)"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                     quantity: 1,
@@ -7348,6 +7888,12 @@ import WhopSDK
                   "created_at": "created_at",
                   "customer_name": "customer_name",
                   "deletable": true,
+                  "discount_amount": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
                   "due_at": "due_at",
                   "email_address": "email_address",
                   "id": "id",
@@ -7364,6 +7910,12 @@ import WhopSDK
                       },
                       "id": "id",
                       "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "item_discount_amount": {
                         "amount": "amount",
                         "currency": "currency",
                         "decimals": 1,
@@ -7403,6 +7955,12 @@ import WhopSDK
                       },
                       "id": "id",
                       "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "item_discount_amount": {
                         "amount": "amount",
                         "currency": "currency",
                         "decimals": 1,
@@ -7566,6 +8124,12 @@ import WhopSDK
             createdAt: "created_at",
             customerName: Nullable<String>.value("customer_name"),
             deletable: true,
+            discountAmount: Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            ),
             dueAt: Nullable<String>.value("due_at"),
             emailAddress: Nullable<String>.value("email_address"),
             id: "id",
@@ -7587,6 +8151,12 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    itemDiscountAmount: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    ),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -7626,6 +8196,12 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    itemDiscountAmount: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    ),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -7788,6 +8364,12 @@ import WhopSDK
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "customer_name": "Dana",
                   "deletable": false,
+                  "discount_amount": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
                   "due_at": "due_at",
                   "email_address": "marcus@shinetime.example",
                   "id": "pay_xxxxxxxxxxxxxx",
@@ -7804,6 +8386,12 @@ import WhopSDK
                       },
                       "id": "li_xxxxxxxxxxxxxx",
                       "initial_price": {
+                        "amount": "-1234.56",
+                        "currency": "usd",
+                        "decimals": 2,
+                        "display_decimals": 2
+                      },
+                      "item_discount_amount": {
                         "amount": "-1234.56",
                         "currency": "usd",
                         "decimals": 2,
@@ -7963,6 +8551,12 @@ import WhopSDK
             createdAt: "2026-01-01T12:00:00.000Z",
             customerName: Nullable<String>.value("Dana"),
             deletable: false,
+            discountAmount: Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            ),
             dueAt: Nullable<String>.value("due_at"),
             emailAddress: Nullable<String>.value("marcus@shinetime.example"),
             id: "pay_xxxxxxxxxxxxxx",
@@ -7984,6 +8578,12 @@ import WhopSDK
                         decimals: 2,
                         displayDecimals: 2
                     )),
+                    itemDiscountAmount: Money(
+                        amount: "-1234.56",
+                        currency: "usd",
+                        decimals: 2,
+                        displayDecimals: 2
+                    ),
                     label: Nullable<String>.value("Deposit (30%)"),
                     productId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                     quantity: 1,
@@ -8142,6 +8742,12 @@ import WhopSDK
                   "created_at": "created_at",
                   "customer_name": "customer_name",
                   "deletable": true,
+                  "discount_amount": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
                   "due_at": "due_at",
                   "email_address": "email_address",
                   "id": "id",
@@ -8158,6 +8764,12 @@ import WhopSDK
                       },
                       "id": "id",
                       "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "item_discount_amount": {
                         "amount": "amount",
                         "currency": "currency",
                         "decimals": 1,
@@ -8197,6 +8809,12 @@ import WhopSDK
                       },
                       "id": "id",
                       "initial_price": {
+                        "amount": "amount",
+                        "currency": "currency",
+                        "decimals": 1,
+                        "display_decimals": 1
+                      },
+                      "item_discount_amount": {
                         "amount": "amount",
                         "currency": "currency",
                         "decimals": 1,
@@ -8360,6 +8978,12 @@ import WhopSDK
             createdAt: "created_at",
             customerName: Nullable<String>.value("customer_name"),
             deletable: true,
+            discountAmount: Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            ),
             dueAt: Nullable<String>.value("due_at"),
             emailAddress: Nullable<String>.value("email_address"),
             id: "id",
@@ -8381,6 +9005,12 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    itemDiscountAmount: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    ),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,
@@ -8420,6 +9050,12 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     )),
+                    itemDiscountAmount: Money(
+                        amount: "amount",
+                        currency: "currency",
+                        decimals: 1,
+                        displayDecimals: 1
+                    ),
                     label: Nullable<String>.value("label"),
                     productId: Nullable<String>.value("product_id"),
                     quantity: 1.1,

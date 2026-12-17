@@ -12,6 +12,8 @@ extension Requests {
         public let chargeAtSubscriptionStart: Bool?
         /// The contact name when creating an email-only member.
         public let customerName: Nullable<String>?
+        /// An amount taken off the invoice's items, in their currency. The items share it by what each has left after its own `discount_amount`, and the buyer fee is charged on what is left. It can't be more than the items come to after their own discounts. What is left must be 0, or at least $1.00 in the invoice's currency. It applies to this invoice only, never to renewals. `null` or `0` removes it. Can be updated on drafts. Above 0, requires plan:create. So does keeping it while items are added, removed or come to less, or while the first charge moves, unless the request removes it.
+        public let discountAmount: Nullable<Double>?
         /// When payment is due, as an ISO 8601 timestamp.
         public let dueAt: Nullable<Date>?
         /// Resolve or create the member for this email, creating a Whop user when none exists. Mutually exclusive with member_id.
@@ -47,6 +49,7 @@ extension Requests {
             buyerFeePercentage: Double? = nil,
             chargeAtSubscriptionStart: Bool? = nil,
             customerName: Nullable<String>? = nil,
+            discountAmount: Nullable<Double>? = nil,
             dueAt: Nullable<Date>? = nil,
             emailAddress: Nullable<String>? = nil,
             items: [CreateInvoicesRequestItemsItem],
@@ -67,6 +70,7 @@ extension Requests {
             self.buyerFeePercentage = buyerFeePercentage
             self.chargeAtSubscriptionStart = chargeAtSubscriptionStart
             self.customerName = customerName
+            self.discountAmount = discountAmount
             self.dueAt = dueAt
             self.emailAddress = emailAddress
             self.items = items
@@ -90,6 +94,7 @@ extension Requests {
             self.buyerFeePercentage = try container.decodeIfPresent(Double.self, forKey: .buyerFeePercentage)
             self.chargeAtSubscriptionStart = try container.decodeIfPresent(Bool.self, forKey: .chargeAtSubscriptionStart)
             self.customerName = try container.decodeNullableIfPresent(String.self, forKey: .customerName)
+            self.discountAmount = try container.decodeNullableIfPresent(Double.self, forKey: .discountAmount)
             self.dueAt = try container.decodeNullableIfPresent(Date.self, forKey: .dueAt)
             self.emailAddress = try container.decodeNullableIfPresent(String.self, forKey: .emailAddress)
             self.items = try container.decode([CreateInvoicesRequestItemsItem].self, forKey: .items)
@@ -114,6 +119,7 @@ extension Requests {
             try container.encodeIfPresent(self.buyerFeePercentage, forKey: .buyerFeePercentage)
             try container.encodeIfPresent(self.chargeAtSubscriptionStart, forKey: .chargeAtSubscriptionStart)
             try container.encodeNullableIfPresent(self.customerName, forKey: .customerName)
+            try container.encodeNullableIfPresent(self.discountAmount, forKey: .discountAmount)
             try container.encodeNullableIfPresent(self.dueAt, forKey: .dueAt)
             try container.encodeNullableIfPresent(self.emailAddress, forKey: .emailAddress)
             try container.encode(self.items, forKey: .items)
@@ -136,6 +142,7 @@ extension Requests {
             case buyerFeePercentage = "buyer_fee_percentage"
             case chargeAtSubscriptionStart = "charge_at_subscription_start"
             case customerName = "customer_name"
+            case discountAmount = "discount_amount"
             case dueAt = "due_at"
             case emailAddress = "email_address"
             case items

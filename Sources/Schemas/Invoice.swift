@@ -16,6 +16,8 @@ public struct Invoice: Codable, Hashable, Sendable {
     public let customerName: Nullable<String>
     /// True when `DELETE /invoices/{id}` can delete this invoice. A draft qualifies unless it is scheduled or bills a subscription. A void invoice qualifies unless it collected money or still awaits a bank wire.
     public let deletable: Bool
+    /// The invoice's own discount, as written with `discount_amount`, before it is shared across the line items. Each line item's `item_discount_amount` is taken off on top of it. On a renewal invoice, what the subscription's promo code takes off. `0` when there is none.
+    public let discountAmount: Money
     public let dueAt: Nullable<String>
     public let emailAddress: Nullable<String>
     public let id: String
@@ -81,6 +83,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         createdAt: String,
         customerName: Nullable<String>,
         deletable: Bool,
+        discountAmount: Money,
         dueAt: Nullable<String>,
         emailAddress: Nullable<String>,
         id: String,
@@ -128,6 +131,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         self.createdAt = createdAt
         self.customerName = customerName
         self.deletable = deletable
+        self.discountAmount = discountAmount
         self.dueAt = dueAt
         self.emailAddress = emailAddress
         self.id = id
@@ -178,6 +182,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         self.createdAt = try container.decode(String.self, forKey: .createdAt)
         self.customerName = try container.decode(Nullable<String>.self, forKey: .customerName)
         self.deletable = try container.decode(Bool.self, forKey: .deletable)
+        self.discountAmount = try container.decode(Money.self, forKey: .discountAmount)
         self.dueAt = try container.decode(Nullable<String>.self, forKey: .dueAt)
         self.emailAddress = try container.decode(Nullable<String>.self, forKey: .emailAddress)
         self.id = try container.decode(String.self, forKey: .id)
@@ -229,6 +234,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.customerName, forKey: .customerName)
         try container.encode(self.deletable, forKey: .deletable)
+        try container.encode(self.discountAmount, forKey: .discountAmount)
         try container.encode(self.dueAt, forKey: .dueAt)
         try container.encode(self.emailAddress, forKey: .emailAddress)
         try container.encode(self.id, forKey: .id)
@@ -278,6 +284,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         case createdAt = "created_at"
         case customerName = "customer_name"
         case deletable
+        case discountAmount = "discount_amount"
         case dueAt = "due_at"
         case emailAddress = "email_address"
         case id

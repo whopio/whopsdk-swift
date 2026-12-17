@@ -8,6 +8,8 @@ extension Requests {
         public let buyerFeePercentage: Double?
         /// When true, the customer pays only each item's initial fee now, and their payment method is first charged the renewal price at `subscription_starts_at`. The membership is `scheduled` and has no access until then. Needs `subscription_starts_at`, items that all renew, no split pay, and renewals that charge the payment method. With nothing due now, it also needs `payment_method_id`. Defaults to `false`. Can be updated on drafts.
         public let chargeAtSubscriptionStart: Bool?
+        /// An amount taken off the invoice's items, in their currency. The items share it by what each has left after its own `discount_amount`, and the buyer fee is charged on what is left. It can't be more than the items come to after their own discounts. What is left must be 0, or at least $1.00 in the invoice's currency. It applies to this invoice only, never to renewals. `null` or `0` removes it. Can be updated on drafts. Above 0, requires plan:create. So does keeping it while items are added, removed or come to less, or while the first charge moves, unless the request removes it.
+        public let discountAmount: Nullable<Double>?
         /// When payment is due, as an ISO 8601 timestamp.
         public let dueAt: Nullable<Date>?
         /// The variants being invoiced, all in the same currency. Each variant may appear once. Use quantity for multiple units. A recurring variant must belong to a product. Its first invoice charges `initial_price` plus `renewal_price`. Later invoices charge only `renewal_price`. When the variant has `trial_period_days`, the first invoice charges only `initial_price`. Paying it starts the trial, and the first renewal is billed when the trial ends. A customer who already had a subscription to the variant gets no trial, so paying starts a paid billing period immediately. Renewal invoices never start a trial. When the trial leaves nothing due, issuing or sending needs a `payment_method_id` or the `send_invoice` collection method. The subscription uses the `collection_method` the invoice was sent or issued with. A finite payment count includes the first paid invoice. With several items, every item that has a product must be a regular product, and all items need compatible payment, tax, access, and trial settings.
@@ -39,6 +41,7 @@ extension Requests {
             billingAddress: Nullable<UpdateInvoicesRequestBillingAddress>? = nil,
             buyerFeePercentage: Double? = nil,
             chargeAtSubscriptionStart: Bool? = nil,
+            discountAmount: Nullable<Double>? = nil,
             dueAt: Nullable<Date>? = nil,
             items: [UpdateInvoicesRequestItemsItem]? = nil,
             mailingAddressId: Nullable<String>? = nil,
@@ -56,6 +59,7 @@ extension Requests {
             self.billingAddress = billingAddress
             self.buyerFeePercentage = buyerFeePercentage
             self.chargeAtSubscriptionStart = chargeAtSubscriptionStart
+            self.discountAmount = discountAmount
             self.dueAt = dueAt
             self.items = items
             self.mailingAddressId = mailingAddressId
@@ -76,6 +80,7 @@ extension Requests {
             self.billingAddress = try container.decodeNullableIfPresent(UpdateInvoicesRequestBillingAddress.self, forKey: .billingAddress)
             self.buyerFeePercentage = try container.decodeIfPresent(Double.self, forKey: .buyerFeePercentage)
             self.chargeAtSubscriptionStart = try container.decodeIfPresent(Bool.self, forKey: .chargeAtSubscriptionStart)
+            self.discountAmount = try container.decodeNullableIfPresent(Double.self, forKey: .discountAmount)
             self.dueAt = try container.decodeNullableIfPresent(Date.self, forKey: .dueAt)
             self.items = try container.decodeIfPresent([UpdateInvoicesRequestItemsItem].self, forKey: .items)
             self.mailingAddressId = try container.decodeNullableIfPresent(String.self, forKey: .mailingAddressId)
@@ -97,6 +102,7 @@ extension Requests {
             try container.encodeNullableIfPresent(self.billingAddress, forKey: .billingAddress)
             try container.encodeIfPresent(self.buyerFeePercentage, forKey: .buyerFeePercentage)
             try container.encodeIfPresent(self.chargeAtSubscriptionStart, forKey: .chargeAtSubscriptionStart)
+            try container.encodeNullableIfPresent(self.discountAmount, forKey: .discountAmount)
             try container.encodeNullableIfPresent(self.dueAt, forKey: .dueAt)
             try container.encodeIfPresent(self.items, forKey: .items)
             try container.encodeNullableIfPresent(self.mailingAddressId, forKey: .mailingAddressId)
@@ -116,6 +122,7 @@ extension Requests {
             case billingAddress = "billing_address"
             case buyerFeePercentage = "buyer_fee_percentage"
             case chargeAtSubscriptionStart = "charge_at_subscription_start"
+            case discountAmount = "discount_amount"
             case dueAt = "due_at"
             case items
             case mailingAddressId = "mailing_address_id"

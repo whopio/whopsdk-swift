@@ -3,12 +3,14 @@ import Foundation
 public struct InvoiceLineItem: Codable, Hashable, Sendable {
     /// Text shown under the item on the invoice, its email, and its PDF, read from the variant's `description`. A custom charge sets it with the item's `description`. A product variant keeps its own. Null when the variant has none or has since been deleted.
     public let description: Nullable<String>
-    /// The promo discount applied to this item, in the payment's `currency`. Null when no discount was recorded.
+    /// Everything taken off this item, in the payment's `currency`: its `item_discount_amount` plus its share of the invoice's own discount. Null when no discount was recorded.
     public let discountAmount: Nullable<Money>
     /// Line item ID, prefixed `li_`. Null when the payment predates item snapshots and the item is read from the payment's variant.
     public let id: Nullable<String>
     /// The part of `unit_amount` that is a recurring variant's one-time upfront fee, the variant's `initial_price`, charged on this invoice only. The rest of `unit_amount` is the first billing period. A trial has no first-period charge. Null for one-time items, renewal invoices, items with no upfront fee, and items whose variant prices changed after the invoice was priced.
     public let initialPrice: Nullable<Money>
+    /// The amount taken off this item by itself, set with the item's `discount_amount` when the invoice was written, in the payment's `currency`. `0` when the item has none.
+    public let itemDiscountAmount: Money
     /// The item's name as shown at checkout (the product title, else the variant title).
     public let label: Nullable<String>
     /// The product the variant belongs to, prefixed `prod_`. Null for a variant with no product.
@@ -33,6 +35,7 @@ public struct InvoiceLineItem: Codable, Hashable, Sendable {
         discountAmount: Nullable<Money>,
         id: Nullable<String>,
         initialPrice: Nullable<Money>,
+        itemDiscountAmount: Money,
         label: Nullable<String>,
         productId: Nullable<String>,
         quantity: Double,
@@ -47,6 +50,7 @@ public struct InvoiceLineItem: Codable, Hashable, Sendable {
         self.discountAmount = discountAmount
         self.id = id
         self.initialPrice = initialPrice
+        self.itemDiscountAmount = itemDiscountAmount
         self.label = label
         self.productId = productId
         self.quantity = quantity
@@ -64,6 +68,7 @@ public struct InvoiceLineItem: Codable, Hashable, Sendable {
         self.discountAmount = try container.decode(Nullable<Money>.self, forKey: .discountAmount)
         self.id = try container.decode(Nullable<String>.self, forKey: .id)
         self.initialPrice = try container.decode(Nullable<Money>.self, forKey: .initialPrice)
+        self.itemDiscountAmount = try container.decode(Money.self, forKey: .itemDiscountAmount)
         self.label = try container.decode(Nullable<String>.self, forKey: .label)
         self.productId = try container.decode(Nullable<String>.self, forKey: .productId)
         self.quantity = try container.decode(Double.self, forKey: .quantity)
@@ -82,6 +87,7 @@ public struct InvoiceLineItem: Codable, Hashable, Sendable {
         try container.encode(self.discountAmount, forKey: .discountAmount)
         try container.encode(self.id, forKey: .id)
         try container.encode(self.initialPrice, forKey: .initialPrice)
+        try container.encode(self.itemDiscountAmount, forKey: .itemDiscountAmount)
         try container.encode(self.label, forKey: .label)
         try container.encode(self.productId, forKey: .productId)
         try container.encode(self.quantity, forKey: .quantity)
@@ -98,6 +104,7 @@ public struct InvoiceLineItem: Codable, Hashable, Sendable {
         case discountAmount = "discount_amount"
         case id
         case initialPrice = "initial_price"
+        case itemDiscountAmount = "item_discount_amount"
         case label
         case productId = "product_id"
         case quantity
