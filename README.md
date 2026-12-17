@@ -5,13 +5,16 @@ Use Swift 5.7 or later and iOS 15 or later.
 
 ## Install
 
+No release carries this README's API yet.
+The only tag, `1.0.11`, takes a `baseURL` and has no `environment`, so install the `main` branch.
+
 In Xcode, add `https://github.com/whopio/whopsdk-swift` as a package.
-Select version `2.9.0`.
+Select the `main` branch.
 
 For SwiftPM, add this entry to `dependencies` in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/whopio/whopsdk-swift", from: "2.9.0")
+.package(url: "https://github.com/whopio/whopsdk-swift", branch: "main")
 ```
 
 Add `.product(name: "WhopSDK", package: "whopsdk-swift")` to your target dependencies.
