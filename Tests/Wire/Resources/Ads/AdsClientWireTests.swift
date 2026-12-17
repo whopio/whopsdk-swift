@@ -13,7 +13,7 @@ import WhopSDK
                     {
                       "created_at": "2026-01-01T12:00:00.000Z",
                       "id": "adiss_xxxxxxxxxxxxxx",
-                      "message": "Your ad was rejected in ad review for misleading claims. Edit the ad's text or creative to follow advertising policies, then resubmit.",
+                      "message": "Some claims in this ad may be misleading.",
                       "policy": "misleading",
                       "reason": "content_rejected",
                       "resource_id": "ad_xxxxxxxxxxxxxx",
@@ -35,7 +35,7 @@ import WhopSDK
                 AdIssue(
                     createdAt: "2026-01-01T12:00:00.000Z",
                     id: "adiss_xxxxxxxxxxxxxx",
-                    message: "Your ad was rejected in ad review for misleading claims. Edit the ad's text or creative to follow advertising policies, then resubmit.",
+                    message: "Some claims in this ad may be misleading.",
                     policy: Nullable<AdIssuePolicy>.value(AdIssuePolicy.misleading),
                     reason: AdIssueReason.contentRejected,
                     resourceId: Nullable<String>.value("ad_xxxxxxxxxxxxxx"),
@@ -411,7 +411,7 @@ import WhopSDK
                           "message": "Your ad didn't pass our content review. Update it to follow our ad guidelines and resubmit.",
                           "resource_id": "ad_xxxxxxxxxxxxxx",
                           "resource_type": "ad_campaign",
-                          "title": "Ad issue"
+                          "title": "Content review"
                         }
                       ],
                       "lead_value": 1180,
@@ -592,7 +592,7 @@ import WhopSDK
                             message: "Your ad didn't pass our content review. Update it to follow our ad guidelines and resubmit.",
                             resourceId: Nullable<String>.value("ad_xxxxxxxxxxxxxx"),
                             resourceType: AdPlatformIssueResourceType.adCampaign,
-                            title: "Ad issue"
+                            title: "Content review"
                         )
                     ],
                     leadValue: 1180,
@@ -1853,7 +1853,7 @@ import WhopSDK
                       "message": "Your ad didn't pass our content review. Update it to follow our ad guidelines and resubmit.",
                       "resource_id": "ad_xxxxxxxxxxxxxx",
                       "resource_type": "ad_campaign",
-                      "title": "Ad issue"
+                      "title": "Content review"
                     }
                   ],
                   "lead_value": 1180,
@@ -2022,7 +2022,7 @@ import WhopSDK
                     message: "Your ad didn't pass our content review. Update it to follow our ad guidelines and resubmit.",
                     resourceId: Nullable<String>.value("ad_xxxxxxxxxxxxxx"),
                     resourceType: AdPlatformIssueResourceType.adCampaign,
-                    title: "Ad issue"
+                    title: "Content review"
                 )
             ],
             leadValue: 1180,
@@ -2731,7 +2731,7 @@ import WhopSDK
                       "message": "Your ad didn't pass our content review. Update it to follow our ad guidelines and resubmit.",
                       "resource_id": "ad_xxxxxxxxxxxxxx",
                       "resource_type": "ad_campaign",
-                      "title": "Ad issue"
+                      "title": "Content review"
                     }
                   ],
                   "lead_value": 1180,
@@ -2900,7 +2900,7 @@ import WhopSDK
                     message: "Your ad didn't pass our content review. Update it to follow our ad guidelines and resubmit.",
                     resourceId: Nullable<String>.value("ad_xxxxxxxxxxxxxx"),
                     resourceType: AdPlatformIssueResourceType.adCampaign,
-                    title: "Ad issue"
+                    title: "Content review"
                 )
             ],
             leadValue: 1180,
@@ -3665,7 +3665,7 @@ import WhopSDK
                       "message": "Your ad didn't pass our content review. Update it to follow our ad guidelines and resubmit.",
                       "resource_id": "ad_xxxxxxxxxxxxxx",
                       "resource_type": "ad_campaign",
-                      "title": "Ad issue"
+                      "title": "Content review"
                     }
                   ],
                   "lead_value": 1180,
@@ -3834,7 +3834,7 @@ import WhopSDK
                     message: "Your ad didn't pass our content review. Update it to follow our ad guidelines and resubmit.",
                     resourceId: Nullable<String>.value("ad_xxxxxxxxxxxxxx"),
                     resourceType: AdPlatformIssueResourceType.adCampaign,
-                    title: "Ad issue"
+                    title: "Content review"
                 )
             ],
             leadValue: 1180,
@@ -4545,7 +4545,7 @@ import WhopSDK
                       "message": "Your ad didn't pass our content review. Update it to follow our ad guidelines and resubmit.",
                       "resource_id": "ad_xxxxxxxxxxxxxx",
                       "resource_type": "ad_campaign",
-                      "title": "Ad issue"
+                      "title": "Content review"
                     }
                   ],
                   "lead_value": 1180,
@@ -4714,7 +4714,7 @@ import WhopSDK
                     message: "Your ad didn't pass our content review. Update it to follow our ad guidelines and resubmit.",
                     resourceId: Nullable<String>.value("ad_xxxxxxxxxxxxxx"),
                     resourceType: AdPlatformIssueResourceType.adCampaign,
-                    title: "Ad issue"
+                    title: "Content review"
                 )
             ],
             leadValue: 1180,
@@ -5425,7 +5425,7 @@ import WhopSDK
                       "message": "Your ad didn't pass our content review. Update it to follow our ad guidelines and resubmit.",
                       "resource_id": "ad_xxxxxxxxxxxxxx",
                       "resource_type": "ad_campaign",
-                      "title": "Ad issue"
+                      "title": "Content review"
                     }
                   ],
                   "lead_value": 1180,
@@ -5594,7 +5594,7 @@ import WhopSDK
                     message: "Your ad didn't pass our content review. Update it to follow our ad guidelines and resubmit.",
                     resourceId: Nullable<String>.value("ad_xxxxxxxxxxxxxx"),
                     resourceType: AdPlatformIssueResourceType.adCampaign,
-                    title: "Ad issue"
+                    title: "Content review"
                 )
             ],
             leadValue: 1180,
@@ -6303,7 +6303,7 @@ import WhopSDK
                       "message": "Your ad didn't pass our content review. Update it to follow our ad guidelines and resubmit.",
                       "resource_id": "ad_xxxxxxxxxxxxxx",
                       "resource_type": "ad_campaign",
-                      "title": "Ad issue"
+                      "title": "Content review"
                     }
                   ],
                   "lead_value": 1180,
@@ -6472,7 +6472,7 @@ import WhopSDK
                     message: "Your ad didn't pass our content review. Update it to follow our ad guidelines and resubmit.",
                     resourceId: Nullable<String>.value("ad_xxxxxxxxxxxxxx"),
                     resourceType: AdPlatformIssueResourceType.adCampaign,
-                    title: "Ad issue"
+                    title: "Content review"
                 )
             ],
             leadValue: 1180,
@@ -7191,7 +7191,7 @@ import WhopSDK
                           "message": "Your ad didn't pass our content review. Update it to follow our ad guidelines and resubmit.",
                           "resource_id": "ad_xxxxxxxxxxxxxx",
                           "resource_type": "ad_campaign",
-                          "title": "Ad issue"
+                          "title": "Content review"
                         }
                       ],
                       "lead_value": 1180,
@@ -7364,7 +7364,7 @@ import WhopSDK
                             message: "Your ad didn't pass our content review. Update it to follow our ad guidelines and resubmit.",
                             resourceId: Nullable<String>.value("ad_xxxxxxxxxxxxxx"),
                             resourceType: AdPlatformIssueResourceType.adCampaign,
-                            title: "Ad issue"
+                            title: "Content review"
                         )
                     ],
                     leadValue: 1180,
@@ -8601,7 +8601,7 @@ import WhopSDK
                       "message": "Your ad didn't pass our content review. Update it to follow our ad guidelines and resubmit.",
                       "resource_id": "ad_xxxxxxxxxxxxxx",
                       "resource_type": "ad_campaign",
-                      "title": "Ad issue"
+                      "title": "Content review"
                     }
                   ],
                   "lead_value": 1180,
@@ -8770,7 +8770,7 @@ import WhopSDK
                     message: "Your ad didn't pass our content review. Update it to follow our ad guidelines and resubmit.",
                     resourceId: Nullable<String>.value("ad_xxxxxxxxxxxxxx"),
                     resourceType: AdPlatformIssueResourceType.adCampaign,
-                    title: "Ad issue"
+                    title: "Content review"
                 )
             ],
             leadValue: 1180,
@@ -9479,7 +9479,7 @@ import WhopSDK
                       "message": "Your ad didn't pass our content review. Update it to follow our ad guidelines and resubmit.",
                       "resource_id": "ad_xxxxxxxxxxxxxx",
                       "resource_type": "ad_campaign",
-                      "title": "Ad issue"
+                      "title": "Content review"
                     }
                   ],
                   "lead_value": 1180,
@@ -9648,7 +9648,7 @@ import WhopSDK
                     message: "Your ad didn't pass our content review. Update it to follow our ad guidelines and resubmit.",
                     resourceId: Nullable<String>.value("ad_xxxxxxxxxxxxxx"),
                     resourceType: AdPlatformIssueResourceType.adCampaign,
-                    title: "Ad issue"
+                    title: "Content review"
                 )
             ],
             leadValue: 1180,
