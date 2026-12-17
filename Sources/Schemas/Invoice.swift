@@ -43,6 +43,8 @@ public struct Invoice: Codable, Hashable, Sendable {
     /// The quote this draft was emailed as: when it was sent and signed, its deposit, and the invoices that bill it. `null` until the draft is first sent with `send_as` set to `quote`. That send also sets the deposit, so an invoice without a quote has no deposit.
     public let quote: Nullable<InvoiceQuote>
     public let recipientEmails: [String]
+    /// Whether past due reminders are on for this invoice. Whop sends them to the customer from the day after the due date up to 60 days after it. `true` by default. `false` stops them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. The invoice itself is still sent.
+    public let remindersEnabled: Bool
     /// When the invoice's saved payment method will be charged, as an ISO 8601 timestamp. It is the `charge_at` the invoice was sent or issued with. Without one, it is `due_at` when an invoice with a `payment_method_id` is sent or issued before it is due. On a draft, it is the `charge_at` of its scheduled send. `null` otherwise, once the charge starts, and once the invoice is paid, void, or uncollectible.
     public let scheduledChargeAt: Nullable<String>
     /// The `collection_method` a draft's scheduled send applies when it fires. `null` when the draft has no scheduled send or it was scheduled without one, and once the invoice is issued.
@@ -99,6 +101,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         pdfDownloadUrl: Nullable<String>,
         quote: Nullable<InvoiceQuote>,
         recipientEmails: [String],
+        remindersEnabled: Bool,
         scheduledChargeAt: Nullable<String>,
         scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>,
         scheduledSendAt: Nullable<String>,
@@ -145,6 +148,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         self.pdfDownloadUrl = pdfDownloadUrl
         self.quote = quote
         self.recipientEmails = recipientEmails
+        self.remindersEnabled = remindersEnabled
         self.scheduledChargeAt = scheduledChargeAt
         self.scheduledCollectionMethod = scheduledCollectionMethod
         self.scheduledSendAt = scheduledSendAt
@@ -194,6 +198,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         self.pdfDownloadUrl = try container.decode(Nullable<String>.self, forKey: .pdfDownloadUrl)
         self.quote = try container.decode(Nullable<InvoiceQuote>.self, forKey: .quote)
         self.recipientEmails = try container.decode([String].self, forKey: .recipientEmails)
+        self.remindersEnabled = try container.decode(Bool.self, forKey: .remindersEnabled)
         self.scheduledChargeAt = try container.decode(Nullable<String>.self, forKey: .scheduledChargeAt)
         self.scheduledCollectionMethod = try container.decode(Nullable<InvoiceScheduledCollectionMethod>.self, forKey: .scheduledCollectionMethod)
         self.scheduledSendAt = try container.decode(Nullable<String>.self, forKey: .scheduledSendAt)
@@ -244,6 +249,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         try container.encode(self.pdfDownloadUrl, forKey: .pdfDownloadUrl)
         try container.encode(self.quote, forKey: .quote)
         try container.encode(self.recipientEmails, forKey: .recipientEmails)
+        try container.encode(self.remindersEnabled, forKey: .remindersEnabled)
         try container.encode(self.scheduledChargeAt, forKey: .scheduledChargeAt)
         try container.encode(self.scheduledCollectionMethod, forKey: .scheduledCollectionMethod)
         try container.encode(self.scheduledSendAt, forKey: .scheduledSendAt)
@@ -292,6 +298,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         case pdfDownloadUrl = "pdf_download_url"
         case quote
         case recipientEmails = "recipient_emails"
+        case remindersEnabled = "reminders_enabled"
         case scheduledChargeAt = "scheduled_charge_at"
         case scheduledCollectionMethod = "scheduled_collection_method"
         case scheduledSendAt = "scheduled_send_at"

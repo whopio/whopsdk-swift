@@ -32,6 +32,8 @@ extension Requests {
         public let paymentMethodId: Nullable<String>?
         /// Email addresses saved for invoice delivery, independent of the billed customer. Saving them sends no email. Defaults to the customer email when omitted on create. Can be updated on draft, open, or uncollectible invoices.
         public let recipientEmails: [String]?
+        /// Whether past due reminders are on for this invoice. Defaults to `true`. Set it to `false` to stop them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. The invoice itself is still sent. Can be updated on draft, open, or uncollectible invoices.
+        public let remindersEnabled: Bool?
         /// When the first billing period of the invoice's recurring items starts, as an ISO 8601 timestamp in the future. Renewals count from this moment. `null` starts the period when the invoice is paid. Needs a recurring item. Can be updated on drafts. A start date replaces a variant's free trial, and the invoice bills the full price. With `charge_at_subscription_start`, the subscription, its first renewal charge and its access begin at this moment instead.
         public let subscriptionStartsAt: Nullable<Date>?
         /// The IANA time zone for the dates on the invoice's email and PDF. Set it so the due date reads as the day you picked. When omitted, a new invoice uses the time zone Whop has for the user creating it, else UTC. Can be updated on drafts.
@@ -55,6 +57,7 @@ extension Requests {
             paymentMethodConfiguration: Nullable<CreateInvoicesRequestPaymentMethodConfiguration>? = nil,
             paymentMethodId: Nullable<String>? = nil,
             recipientEmails: [String]? = nil,
+            remindersEnabled: Bool? = nil,
             subscriptionStartsAt: Nullable<Date>? = nil,
             timeZone: Nullable<String>? = nil,
             additionalProperties: [String: JSONValue] = .init()
@@ -74,6 +77,7 @@ extension Requests {
             self.paymentMethodConfiguration = paymentMethodConfiguration
             self.paymentMethodId = paymentMethodId
             self.recipientEmails = recipientEmails
+            self.remindersEnabled = remindersEnabled
             self.subscriptionStartsAt = subscriptionStartsAt
             self.timeZone = timeZone
             self.additionalProperties = additionalProperties
@@ -96,6 +100,7 @@ extension Requests {
             self.paymentMethodConfiguration = try container.decodeNullableIfPresent(CreateInvoicesRequestPaymentMethodConfiguration.self, forKey: .paymentMethodConfiguration)
             self.paymentMethodId = try container.decodeNullableIfPresent(String.self, forKey: .paymentMethodId)
             self.recipientEmails = try container.decodeIfPresent([String].self, forKey: .recipientEmails)
+            self.remindersEnabled = try container.decodeIfPresent(Bool.self, forKey: .remindersEnabled)
             self.subscriptionStartsAt = try container.decodeNullableIfPresent(Date.self, forKey: .subscriptionStartsAt)
             self.timeZone = try container.decodeNullableIfPresent(String.self, forKey: .timeZone)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -119,6 +124,7 @@ extension Requests {
             try container.encodeNullableIfPresent(self.paymentMethodConfiguration, forKey: .paymentMethodConfiguration)
             try container.encodeNullableIfPresent(self.paymentMethodId, forKey: .paymentMethodId)
             try container.encodeIfPresent(self.recipientEmails, forKey: .recipientEmails)
+            try container.encodeIfPresent(self.remindersEnabled, forKey: .remindersEnabled)
             try container.encodeNullableIfPresent(self.subscriptionStartsAt, forKey: .subscriptionStartsAt)
             try container.encodeNullableIfPresent(self.timeZone, forKey: .timeZone)
         }
@@ -140,6 +146,7 @@ extension Requests {
             case paymentMethodConfiguration = "payment_method_configuration"
             case paymentMethodId = "payment_method_id"
             case recipientEmails = "recipient_emails"
+            case remindersEnabled = "reminders_enabled"
             case subscriptionStartsAt = "subscription_starts_at"
             case timeZone = "time_zone"
         }

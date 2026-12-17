@@ -144,6 +144,7 @@ import WhopSDK
                       "recipient_emails": [
                         "marcus@shinetime.example"
                       ],
+                      "reminders_enabled": true,
                       "scheduled_charge_at": "scheduled_charge_at",
                       "scheduled_collection_method": "charge_automatically",
                       "scheduled_send_at": "scheduled_send_at",
@@ -330,6 +331,7 @@ import WhopSDK
                     recipientEmails: [
                         "marcus@shinetime.example"
                     ],
+                    remindersEnabled: true,
                     scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
                     scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
                     scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
@@ -560,6 +562,7 @@ import WhopSDK
                         "recipient_emails",
                         "recipient_emails"
                       ],
+                      "reminders_enabled": true,
                       "scheduled_charge_at": "scheduled_charge_at",
                       "scheduled_collection_method": "charge_automatically",
                       "scheduled_send_at": "scheduled_send_at",
@@ -769,6 +772,7 @@ import WhopSDK
                         "recipient_emails",
                         "recipient_emails"
                       ],
+                      "reminders_enabled": true,
                       "scheduled_charge_at": "scheduled_charge_at",
                       "scheduled_collection_method": "charge_automatically",
                       "scheduled_send_at": "scheduled_send_at",
@@ -998,6 +1002,7 @@ import WhopSDK
                         "recipient_emails",
                         "recipient_emails"
                     ],
+                    remindersEnabled: true,
                     scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
                     scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
                     scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
@@ -1207,6 +1212,7 @@ import WhopSDK
                         "recipient_emails",
                         "recipient_emails"
                     ],
+                    remindersEnabled: true,
                     scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
                     scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
                     scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
@@ -1392,6 +1398,7 @@ import WhopSDK
                   "recipient_emails": [
                     "marcus@shinetime.example"
                   ],
+                  "reminders_enabled": true,
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
@@ -1566,6 +1573,7 @@ import WhopSDK
             recipientEmails: [
                 "marcus@shinetime.example"
             ],
+            remindersEnabled: true,
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
@@ -1794,6 +1802,7 @@ import WhopSDK
                     "recipient_emails",
                     "recipient_emails"
                   ],
+                  "reminders_enabled": true,
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
@@ -2011,6 +2020,7 @@ import WhopSDK
                 "recipient_emails",
                 "recipient_emails"
             ],
+            remindersEnabled: true,
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
@@ -2199,6 +2209,7 @@ import WhopSDK
                   "recipient_emails": [
                     "marcus@shinetime.example"
                   ],
+                  "reminders_enabled": true,
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
@@ -2373,6 +2384,7 @@ import WhopSDK
             recipientEmails: [
                 "marcus@shinetime.example"
             ],
+            remindersEnabled: true,
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
@@ -2594,6 +2606,7 @@ import WhopSDK
                     "recipient_emails",
                     "recipient_emails"
                   ],
+                  "reminders_enabled": true,
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
@@ -2811,6 +2824,7 @@ import WhopSDK
                 "recipient_emails",
                 "recipient_emails"
             ],
+            remindersEnabled: true,
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
@@ -3045,6 +3059,7 @@ import WhopSDK
                   "recipient_emails": [
                     "marcus@shinetime.example"
                   ],
+                  "reminders_enabled": true,
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
@@ -3219,6 +3234,7 @@ import WhopSDK
             recipientEmails: [
                 "marcus@shinetime.example"
             ],
+            remindersEnabled: true,
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
@@ -3441,6 +3457,7 @@ import WhopSDK
                     "recipient_emails",
                     "recipient_emails"
                   ],
+                  "reminders_enabled": true,
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
@@ -3658,6 +3675,7 @@ import WhopSDK
                 "recipient_emails",
                 "recipient_emails"
             ],
+            remindersEnabled: true,
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
@@ -3837,6 +3855,7 @@ import WhopSDK
                   "recipient_emails": [
                     "marcus@shinetime.example"
                   ],
+                  "reminders_enabled": true,
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
@@ -4011,6 +4030,7 @@ import WhopSDK
             recipientEmails: [
                 "marcus@shinetime.example"
             ],
+            remindersEnabled: true,
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
@@ -4233,6 +4253,7 @@ import WhopSDK
                     "recipient_emails",
                     "recipient_emails"
                   ],
+                  "reminders_enabled": true,
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
@@ -4450,6 +4471,7 @@ import WhopSDK
                 "recipient_emails",
                 "recipient_emails"
             ],
+            remindersEnabled: true,
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
@@ -4687,6 +4709,7 @@ import WhopSDK
                   "recipient_emails": [
                     "marcus@shinetime.example"
                   ],
+                  "reminders_enabled": true,
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
@@ -4861,6 +4884,7 @@ import WhopSDK
             recipientEmails: [
                 "marcus@shinetime.example"
             ],
+            remindersEnabled: true,
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
@@ -5083,6 +5107,7 @@ import WhopSDK
                     "recipient_emails",
                     "recipient_emails"
                   ],
+                  "reminders_enabled": true,
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
@@ -5300,6 +5325,7 @@ import WhopSDK
                 "recipient_emails",
                 "recipient_emails"
             ],
+            remindersEnabled: true,
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
@@ -5479,6 +5505,7 @@ import WhopSDK
                   "recipient_emails": [
                     "marcus@shinetime.example"
                   ],
+                  "reminders_enabled": true,
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
@@ -5653,6 +5680,7 @@ import WhopSDK
             recipientEmails: [
                 "marcus@shinetime.example"
             ],
+            remindersEnabled: true,
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
@@ -5874,6 +5902,7 @@ import WhopSDK
                     "recipient_emails",
                     "recipient_emails"
                   ],
+                  "reminders_enabled": true,
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
@@ -6091,6 +6120,7 @@ import WhopSDK
                 "recipient_emails",
                 "recipient_emails"
             ],
+            remindersEnabled: true,
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
@@ -6269,6 +6299,7 @@ import WhopSDK
                   "recipient_emails": [
                     "marcus@shinetime.example"
                   ],
+                  "reminders_enabled": true,
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
@@ -6443,6 +6474,7 @@ import WhopSDK
             recipientEmails: [
                 "marcus@shinetime.example"
             ],
+            remindersEnabled: true,
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
@@ -6665,6 +6697,7 @@ import WhopSDK
                     "recipient_emails",
                     "recipient_emails"
                   ],
+                  "reminders_enabled": true,
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
@@ -6882,6 +6915,7 @@ import WhopSDK
                 "recipient_emails",
                 "recipient_emails"
             ],
+            remindersEnabled: true,
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
@@ -7061,6 +7095,7 @@ import WhopSDK
                   "recipient_emails": [
                     "marcus@shinetime.example"
                   ],
+                  "reminders_enabled": true,
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
@@ -7235,6 +7270,7 @@ import WhopSDK
             recipientEmails: [
                 "marcus@shinetime.example"
             ],
+            remindersEnabled: true,
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
@@ -7456,6 +7492,7 @@ import WhopSDK
                     "recipient_emails",
                     "recipient_emails"
                   ],
+                  "reminders_enabled": true,
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
@@ -7673,6 +7710,7 @@ import WhopSDK
                 "recipient_emails",
                 "recipient_emails"
             ],
+            remindersEnabled: true,
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
@@ -7851,6 +7889,7 @@ import WhopSDK
                   "recipient_emails": [
                     "marcus@shinetime.example"
                   ],
+                  "reminders_enabled": true,
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
@@ -8025,6 +8064,7 @@ import WhopSDK
             recipientEmails: [
                 "marcus@shinetime.example"
             ],
+            remindersEnabled: true,
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
@@ -8246,6 +8286,7 @@ import WhopSDK
                     "recipient_emails",
                     "recipient_emails"
                   ],
+                  "reminders_enabled": true,
                   "scheduled_charge_at": "scheduled_charge_at",
                   "scheduled_collection_method": "charge_automatically",
                   "scheduled_send_at": "scheduled_send_at",
@@ -8463,6 +8504,7 @@ import WhopSDK
                 "recipient_emails",
                 "recipient_emails"
             ],
+            remindersEnabled: true,
             scheduledChargeAt: Nullable<String>.value("scheduled_charge_at"),
             scheduledCollectionMethod: Nullable<InvoiceScheduledCollectionMethod>.value(InvoiceScheduledCollectionMethod.chargeAutomatically),
             scheduledSendAt: Nullable<String>.value("scheduled_send_at"),
