@@ -5,6 +5,9 @@ public enum PlatformTrendsReportsResponseDataColumnsItemUnit: String, Codable, H
     case money
     case count
     case rate
+    case seconds
+    case days
+    case weeks
     case months
     case years
 }
