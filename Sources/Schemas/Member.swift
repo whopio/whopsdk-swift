@@ -5,6 +5,11 @@ public struct Member: Codable, Hashable, Sendable {
     public let accessLevel: MemberAccessLevel
     /// The account this member belongs to, prefixed `biz_`.
     public let accountId: String
+    /// Why the account banned this member. `null` when `banned_at` is `null`.
+    public let banReason: Nullable<MemberBanReason>
+    /// When the account banned this member, as an ISO 8601 timestamp. `null` when the member is not banned from the whole account. A ban from one product does not set it.
+    public let bannedAt: Nullable<String>
+    public let bannedProductIds: [String]
     /// The business that bought, prefixed `biz_`. `null` when the buyer is a person.
     public let buyerAccountId: Nullable<String>
     /// When the member record was created, as an ISO 8601 timestamp.
@@ -52,6 +57,9 @@ public struct Member: Codable, Hashable, Sendable {
     public init(
         accessLevel: MemberAccessLevel,
         accountId: String,
+        banReason: Nullable<MemberBanReason>,
+        bannedAt: Nullable<String>,
+        bannedProductIds: [String],
         buyerAccountId: Nullable<String>,
         createdAt: String,
         displayName: String,
@@ -77,6 +85,9 @@ public struct Member: Codable, Hashable, Sendable {
     ) {
         self.accessLevel = accessLevel
         self.accountId = accountId
+        self.banReason = banReason
+        self.bannedAt = bannedAt
+        self.bannedProductIds = bannedProductIds
         self.buyerAccountId = buyerAccountId
         self.createdAt = createdAt
         self.displayName = displayName
@@ -105,6 +116,9 @@ public struct Member: Codable, Hashable, Sendable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.accessLevel = try container.decode(MemberAccessLevel.self, forKey: .accessLevel)
         self.accountId = try container.decode(String.self, forKey: .accountId)
+        self.banReason = try container.decode(Nullable<MemberBanReason>.self, forKey: .banReason)
+        self.bannedAt = try container.decode(Nullable<String>.self, forKey: .bannedAt)
+        self.bannedProductIds = try container.decode([String].self, forKey: .bannedProductIds)
         self.buyerAccountId = try container.decode(Nullable<String>.self, forKey: .buyerAccountId)
         self.createdAt = try container.decode(String.self, forKey: .createdAt)
         self.displayName = try container.decode(String.self, forKey: .displayName)
@@ -134,6 +148,9 @@ public struct Member: Codable, Hashable, Sendable {
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.accessLevel, forKey: .accessLevel)
         try container.encode(self.accountId, forKey: .accountId)
+        try container.encode(self.banReason, forKey: .banReason)
+        try container.encode(self.bannedAt, forKey: .bannedAt)
+        try container.encode(self.bannedProductIds, forKey: .bannedProductIds)
         try container.encode(self.buyerAccountId, forKey: .buyerAccountId)
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.displayName, forKey: .displayName)
@@ -161,6 +178,9 @@ public struct Member: Codable, Hashable, Sendable {
     enum CodingKeys: String, CodingKey, CaseIterable {
         case accessLevel = "access_level"
         case accountId = "account_id"
+        case banReason = "ban_reason"
+        case bannedAt = "banned_at"
+        case bannedProductIds = "banned_product_ids"
         case buyerAccountId = "buyer_account_id"
         case createdAt = "created_at"
         case displayName = "display_name"

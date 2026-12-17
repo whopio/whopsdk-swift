@@ -27266,7 +27266,7 @@ try await main()
 </details>
 
 ## Members
-<details><summary><code>client.members.<a href="/Sources/Resources/Members/MembersClient.swift">list</a>(accountId: String?, accessLevel: ListMembersRequestAccessLevel?, status: ListMembersRequestStatus?, userIds: [String]?, mostRecentActions: [ListMembersRequestMostRecentActionsItem]?, membershipStatus: ListMembersRequestMembershipStatus?, productIds: [String]?, variantIds: [String]?, promoCodeIds: [String]?, affiliateId: String?, buyerAccountIds: [String]?, metadata: String?, supportStatus: ListMembersRequestSupportStatus?, query: String?, createdAfter: String?, createdBefore: String?, order: ListMembersRequestOrder?, direction: ListMembersRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, includeTotalCount: Bool?, requestOptions: RequestOptions?) -> ListMembersResponse</code></summary>
+<details><summary><code>client.members.<a href="/Sources/Resources/Members/MembersClient.swift">list</a>(accountId: String?, accessLevel: ListMembersRequestAccessLevel?, status: ListMembersRequestStatus?, userIds: [String]?, mostRecentActions: [ListMembersRequestMostRecentActionsItem]?, membershipStatus: ListMembersRequestMembershipStatus?, productIds: [String]?, variantIds: [String]?, promoCodeIds: [String]?, affiliateId: String?, buyerAccountIds: [String]?, metadata: String?, supportStatus: ListMembersRequestSupportStatus?, banned: Bool?, query: String?, createdAfter: String?, createdBefore: String?, order: ListMembersRequestOrder?, direction: ListMembersRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, includeTotalCount: Bool?, requestOptions: RequestOptions?) -> ListMembersResponse</code></summary>
 <dl>
 <dd>
 
@@ -27434,6 +27434,14 @@ try await main()
 <dd>
 
 **supportStatus:** `ListMembersRequestSupportStatus?` — Only return customers whose support chat with the account is in this state. `needs_reply` means the customer wrote last and the chat is unresolved. `responded` means the team wrote last and the chat is unresolved. `resolved` means the chat was resolved. Combines with the other filters. Requires `support_chat:read`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**banned:** `Bool?` — `true` returns only members banned from the whole account. `false` returns only members without such a ban. A ban from one product does not count.
     
 </dd>
 </dl>
@@ -27747,6 +27755,179 @@ try await main()
 <dd>
 
 **request:** `Requests.UpdateMembersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.members.<a href="/Sources/Resources/Members/MembersClient.swift">ban</a>(id: String, request: Requests.BanMembersRequest, requestOptions: RequestOptions?) -> Member</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Bans a member from the account or from one product. A ban from the account stops the member from buying again and ends their memberships. Their memberships end in the background, so the response can still show `status: joined`. Retrieve the member to see `status` change to `left` once every membership has ended. A ban from one product stops them from buying that product. Team members cannot be banned. Banning a member who is already banned from the account, or from the product named, changes nothing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.members.ban(
+        id: "id",
+        request: .init(
+            customReason: "Posted the same link in every channel.",
+            reason: .spamming
+        )
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Member ID, prefixed `mber_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.BanMembersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.members.<a href="/Sources/Resources/Members/MembersClient.swift">unban</a>(id: String, request: Requests.UnbanMembersRequest, requestOptions: RequestOptions?) -> Member</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Removes a member's bans on the account. The member can buy again. Memberships that the ban ended stay ended.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.members.unban(
+        id: "id",
+        request: .init()
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Member ID, prefixed `mber_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.UnbanMembersRequest` 
     
 </dd>
 </dl>

@@ -59,6 +59,7 @@ public final class MembersClient: Sendable {
     /// - Parameter buyerAccountIds: Only return members bought by these accounts, prefixed `biz_`. Unknown IDs match nothing.
     /// - Parameter metadata: JSON-encoded object of key and value pairs. Only returns members whose own metadata holds every pair with exactly that value, for example `{"utm_source":"twitter"}`. Takes up to 5 keys. Only the account's newest 50,000 members are searched, and a search that takes over 5 seconds returns a 400. Stored numbers and true or false values match their text. Nested query keys such as `metadata[utm_source]=twitter` also work.
     /// - Parameter supportStatus: Only return customers whose support chat with the account is in this state. `needs_reply` means the customer wrote last and the chat is unresolved. `responded` means the team wrote last and the chat is unresolved. `resolved` means the chat was resolved. Combines with the other filters. Requires `support_chat:read`.
+    /// - Parameter banned: `true` returns only members banned from the whole account. `false` returns only members without such a ban. A ban from one product does not count.
     /// - Parameter query: Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.
     /// - Parameter createdAfter: Only members who joined after this ISO 8601 timestamp.
     /// - Parameter createdBefore: Only members who joined before this ISO 8601 timestamp.
@@ -70,7 +71,7 @@ public final class MembersClient: Sendable {
     /// - Parameter before: Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
     /// - Parameter includeTotalCount: Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func list(accountId: String? = nil, accessLevel: ListMembersRequestAccessLevel? = nil, status: ListMembersRequestStatus? = nil, userIds: [String]? = nil, mostRecentActions: [ListMembersRequestMostRecentActionsItem]? = nil, membershipStatus: ListMembersRequestMembershipStatus? = nil, productIds: [String]? = nil, variantIds: [String]? = nil, promoCodeIds: [String]? = nil, affiliateId: String? = nil, buyerAccountIds: [String]? = nil, metadata: String? = nil, supportStatus: ListMembersRequestSupportStatus? = nil, query: String? = nil, createdAfter: String? = nil, createdBefore: String? = nil, order: ListMembersRequestOrder? = nil, direction: ListMembersRequestDirection? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, includeTotalCount: Bool? = nil, requestOptions: RequestOptions? = nil) async throws -> ListMembersResponse {
+    public func list(accountId: String? = nil, accessLevel: ListMembersRequestAccessLevel? = nil, status: ListMembersRequestStatus? = nil, userIds: [String]? = nil, mostRecentActions: [ListMembersRequestMostRecentActionsItem]? = nil, membershipStatus: ListMembersRequestMembershipStatus? = nil, productIds: [String]? = nil, variantIds: [String]? = nil, promoCodeIds: [String]? = nil, affiliateId: String? = nil, buyerAccountIds: [String]? = nil, metadata: String? = nil, supportStatus: ListMembersRequestSupportStatus? = nil, banned: Bool? = nil, query: String? = nil, createdAfter: String? = nil, createdBefore: String? = nil, order: ListMembersRequestOrder? = nil, direction: ListMembersRequestDirection? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, includeTotalCount: Bool? = nil, requestOptions: RequestOptions? = nil) async throws -> ListMembersResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/members",
@@ -88,6 +89,7 @@ public final class MembersClient: Sendable {
                 "buyer_account_ids": buyerAccountIds.map { .stringArray($0) }, 
                 "metadata": metadata.map { .string($0) }, 
                 "support_status": supportStatus.map { .string($0.rawValue) }, 
+                "banned": banned.map { .bool($0) }, 
                 "query": query.map { .string($0) }, 
                 "created_after": createdAfter.map { .string($0) }, 
                 "created_before": createdBefore.map { .string($0) }, 
@@ -189,6 +191,75 @@ public final class MembersClient: Sendable {
         return try await httpClient.performRequest(
             method: .patch,
             path: "/members/\(id)",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: Member.self
+        )
+    }
+
+    /// Bans a member from the account or from one product. A ban from the account stops the member from buying again and ends their memberships. Their memberships end in the background, so the response can still show `status: joined`. Retrieve the member to see `status` change to `left` once every membership has ended. A ban from one product stops them from buying that product. Team members cannot be banned. Banning a member who is already banned from the account, or from the product named, changes nothing.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import WhopSDK
+    ///
+    /// private func main() async throws {
+    ///     let client = Whop(
+    ///         baseURL: "https://api.whop.com/api/v1",
+    ///         token: "<token>"
+    ///     )
+    ///
+    ///     _ = try await client.members.ban(
+    ///         id: "id",
+    ///         request: .init(
+    ///             customReason: "Posted the same link in every channel.",
+    ///             reason: .spamming
+    ///         )
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter id: Member ID, prefixed `mber_`.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func ban(id: String, request: Requests.BanMembersRequest, requestOptions: RequestOptions? = nil) async throws -> Member {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/members/\(id)/ban",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: Member.self
+        )
+    }
+
+    /// Removes a member's bans on the account. The member can buy again. Memberships that the ban ended stay ended.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import WhopSDK
+    ///
+    /// private func main() async throws {
+    ///     let client = Whop(
+    ///         baseURL: "https://api.whop.com/api/v1",
+    ///         token: "<token>"
+    ///     )
+    ///
+    ///     _ = try await client.members.unban(
+    ///         id: "id",
+    ///         request: .init()
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter id: Member ID, prefixed `mber_`.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func unban(id: String, request: Requests.UnbanMembersRequest, requestOptions: RequestOptions? = nil) async throws -> Member {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/members/\(id)/unban",
             body: request,
             requestOptions: requestOptions,
             responseType: Member.self

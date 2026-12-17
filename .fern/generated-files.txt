@@ -38,6 +38,7 @@ Sources/Requests/Requests+ApproveAllWaitlistEntriesRequest.swift
 Sources/Requests/Requests+AssignAffiliateMembershipsRequest.swift
 Sources/Requests/Requests+AttachBuyerPaymentsRequest.swift
 Sources/Requests/Requests+AttachExperiencesRequest.swift
+Sources/Requests/Requests+BanMembersRequest.swift
 Sources/Requests/Requests+CalculateTaxPlansRequest.swift
 Sources/Requests/Requests+CalculateTaxVariantsRequest.swift
 Sources/Requests/Requests+CancelMembershipsRequest.swift
@@ -178,6 +179,7 @@ Sources/Requests/Requests+SubmitFinancingApplicationsRequest.swift
 Sources/Requests/Requests+TestWebhooksRequest.swift
 Sources/Requests/Requests+TransferOwnershipAccountsRequest.swift
 Sources/Requests/Requests+TriggerAutomationsRequest.swift
+Sources/Requests/Requests+UnbanMembersRequest.swift
 Sources/Requests/Requests+UnreactMessagesRequest.swift
 Sources/Requests/Requests+UpdateAccountsRequest.swift
 Sources/Requests/Requests+UpdateAdCampaignsRequest.swift
@@ -692,6 +694,7 @@ Sources/Schemas/AutomationTriggerEvent.swift
 Sources/Schemas/BadRequestErrorBody.swift
 Sources/Schemas/BadRequestErrorBodyError.swift
 Sources/Schemas/BadgesNotificationsResponse.swift
+Sources/Schemas/BanMembersRequestReason.swift
 Sources/Schemas/BasePaymentMethod.swift
 Sources/Schemas/BillingReasons.swift
 Sources/Schemas/Bounty.swift
@@ -2429,6 +2432,7 @@ Sources/Schemas/MediaAssetStatus.swift
 Sources/Schemas/MediaAssetsAdVideo.swift
 Sources/Schemas/Member.swift
 Sources/Schemas/MemberAccessLevel.swift
+Sources/Schemas/MemberBanReason.swift
 Sources/Schemas/MemberExternalResource.swift
 Sources/Schemas/MemberExternalResourceType.swift
 Sources/Schemas/MemberLastActivity.swift

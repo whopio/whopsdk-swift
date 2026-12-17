@@ -13,6 +13,11 @@ import WhopSDK
                     {
                       "access_level": "no_access",
                       "account_id": "biz_xxxxxxxxxxxxxx",
+                      "ban_reason": "spamming",
+                      "banned_at": "2026-01-01T12:00:00.000Z",
+                      "banned_product_ids": [
+                        "banned_product_ids"
+                      ],
                       "buyer_account_id": "biz_xxxxxxxxxxxxxx",
                       "created_at": "2026-01-01T12:00:00.000Z",
                       "display_name": "Dana Whitfield",
@@ -97,6 +102,11 @@ import WhopSDK
                 Member(
                     accessLevel: MemberAccessLevel.noAccess,
                     accountId: "biz_xxxxxxxxxxxxxx",
+                    banReason: Nullable<MemberBanReason>.value(MemberBanReason.spamming),
+                    bannedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+                    bannedProductIds: [
+                        "banned_product_ids"
+                    ],
                     buyerAccountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
                     createdAt: "2026-01-01T12:00:00.000Z",
                     displayName: "Dana Whitfield",
@@ -204,6 +214,12 @@ import WhopSDK
                     {
                       "access_level": "no_access",
                       "account_id": "account_id",
+                      "ban_reason": "spamming",
+                      "banned_at": "banned_at",
+                      "banned_product_ids": [
+                        "banned_product_ids",
+                        "banned_product_ids"
+                      ],
                       "buyer_account_id": "buyer_account_id",
                       "created_at": "created_at",
                       "display_name": "display_name",
@@ -280,6 +296,12 @@ import WhopSDK
                     {
                       "access_level": "no_access",
                       "account_id": "account_id",
+                      "ban_reason": "spamming",
+                      "banned_at": "banned_at",
+                      "banned_product_ids": [
+                        "banned_product_ids",
+                        "banned_product_ids"
+                      ],
                       "buyer_account_id": "buyer_account_id",
                       "created_at": "created_at",
                       "display_name": "display_name",
@@ -376,6 +398,12 @@ import WhopSDK
                 Member(
                     accessLevel: MemberAccessLevel.noAccess,
                     accountId: "account_id",
+                    banReason: Nullable<MemberBanReason>.value(MemberBanReason.spamming),
+                    bannedAt: Nullable<String>.value("banned_at"),
+                    bannedProductIds: [
+                        "banned_product_ids",
+                        "banned_product_ids"
+                    ],
                     buyerAccountId: Nullable<String>.value("buyer_account_id"),
                     createdAt: "created_at",
                     displayName: "display_name",
@@ -458,6 +486,12 @@ import WhopSDK
                 Member(
                     accessLevel: MemberAccessLevel.noAccess,
                     accountId: "account_id",
+                    banReason: Nullable<MemberBanReason>.value(MemberBanReason.spamming),
+                    bannedAt: Nullable<String>.value("banned_at"),
+                    bannedProductIds: [
+                        "banned_product_ids",
+                        "banned_product_ids"
+                    ],
                     buyerAccountId: Nullable<String>.value("buyer_account_id"),
                     createdAt: "created_at",
                     displayName: "display_name",
@@ -559,6 +593,11 @@ import WhopSDK
                 {
                   "access_level": "no_access",
                   "account_id": "biz_xxxxxxxxxxxxxx",
+                  "ban_reason": "spamming",
+                  "banned_at": "2026-01-01T12:00:00.000Z",
+                  "banned_product_ids": [
+                    "banned_product_ids"
+                  ],
                   "buyer_account_id": "biz_xxxxxxxxxxxxxx",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "display_name": "Dana Whitfield",
@@ -631,6 +670,11 @@ import WhopSDK
         let expectedResponse = Member(
             accessLevel: MemberAccessLevel.noAccess,
             accountId: "biz_xxxxxxxxxxxxxx",
+            banReason: Nullable<MemberBanReason>.value(MemberBanReason.spamming),
+            bannedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            bannedProductIds: [
+                "banned_product_ids"
+            ],
             buyerAccountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
             createdAt: "2026-01-01T12:00:00.000Z",
             displayName: "Dana Whitfield",
@@ -711,6 +755,12 @@ import WhopSDK
                 {
                   "access_level": "no_access",
                   "account_id": "account_id",
+                  "ban_reason": "spamming",
+                  "banned_at": "banned_at",
+                  "banned_product_ids": [
+                    "banned_product_ids",
+                    "banned_product_ids"
+                  ],
                   "buyer_account_id": "buyer_account_id",
                   "created_at": "created_at",
                   "display_name": "display_name",
@@ -795,6 +845,12 @@ import WhopSDK
         let expectedResponse = Member(
             accessLevel: MemberAccessLevel.noAccess,
             accountId: "account_id",
+            banReason: Nullable<MemberBanReason>.value(MemberBanReason.spamming),
+            bannedAt: Nullable<String>.value("banned_at"),
+            bannedProductIds: [
+                "banned_product_ids",
+                "banned_product_ids"
+            ],
             buyerAccountId: Nullable<String>.value("buyer_account_id"),
             createdAt: "created_at",
             displayName: "display_name",
@@ -889,6 +945,11 @@ import WhopSDK
                 {
                   "access_level": "no_access",
                   "account_id": "biz_xxxxxxxxxxxxxx",
+                  "ban_reason": "spamming",
+                  "banned_at": "2026-01-01T12:00:00.000Z",
+                  "banned_product_ids": [
+                    "banned_product_ids"
+                  ],
                   "buyer_account_id": "biz_xxxxxxxxxxxxxx",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "display_name": "Dana Whitfield",
@@ -961,6 +1022,11 @@ import WhopSDK
         let expectedResponse = Member(
             accessLevel: MemberAccessLevel.noAccess,
             accountId: "biz_xxxxxxxxxxxxxx",
+            banReason: Nullable<MemberBanReason>.value(MemberBanReason.spamming),
+            bannedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            bannedProductIds: [
+                "banned_product_ids"
+            ],
             buyerAccountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
             createdAt: "2026-01-01T12:00:00.000Z",
             displayName: "Dana Whitfield",
@@ -1041,6 +1107,12 @@ import WhopSDK
                 {
                   "access_level": "no_access",
                   "account_id": "account_id",
+                  "ban_reason": "spamming",
+                  "banned_at": "banned_at",
+                  "banned_product_ids": [
+                    "banned_product_ids",
+                    "banned_product_ids"
+                  ],
                   "buyer_account_id": "buyer_account_id",
                   "created_at": "created_at",
                   "display_name": "display_name",
@@ -1125,6 +1197,12 @@ import WhopSDK
         let expectedResponse = Member(
             accessLevel: MemberAccessLevel.noAccess,
             accountId: "account_id",
+            banReason: Nullable<MemberBanReason>.value(MemberBanReason.spamming),
+            bannedAt: Nullable<String>.value("banned_at"),
+            bannedProductIds: [
+                "banned_product_ids",
+                "banned_product_ids"
+            ],
             buyerAccountId: Nullable<String>.value("buyer_account_id"),
             createdAt: "created_at",
             displayName: "display_name",
@@ -1219,6 +1297,11 @@ import WhopSDK
                 {
                   "access_level": "no_access",
                   "account_id": "biz_xxxxxxxxxxxxxx",
+                  "ban_reason": "spamming",
+                  "banned_at": "2026-01-01T12:00:00.000Z",
+                  "banned_product_ids": [
+                    "banned_product_ids"
+                  ],
                   "buyer_account_id": "biz_xxxxxxxxxxxxxx",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "display_name": "Dana Whitfield",
@@ -1291,6 +1374,11 @@ import WhopSDK
         let expectedResponse = Member(
             accessLevel: MemberAccessLevel.noAccess,
             accountId: "biz_xxxxxxxxxxxxxx",
+            banReason: Nullable<MemberBanReason>.value(MemberBanReason.spamming),
+            bannedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            bannedProductIds: [
+                "banned_product_ids"
+            ],
             buyerAccountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
             createdAt: "2026-01-01T12:00:00.000Z",
             displayName: "Dana Whitfield",
@@ -1372,6 +1460,12 @@ import WhopSDK
                 {
                   "access_level": "no_access",
                   "account_id": "account_id",
+                  "ban_reason": "spamming",
+                  "banned_at": "banned_at",
+                  "banned_product_ids": [
+                    "banned_product_ids",
+                    "banned_product_ids"
+                  ],
                   "buyer_account_id": "buyer_account_id",
                   "created_at": "created_at",
                   "display_name": "display_name",
@@ -1456,6 +1550,12 @@ import WhopSDK
         let expectedResponse = Member(
             accessLevel: MemberAccessLevel.noAccess,
             accountId: "account_id",
+            banReason: Nullable<MemberBanReason>.value(MemberBanReason.spamming),
+            bannedAt: Nullable<String>.value("banned_at"),
+            bannedProductIds: [
+                "banned_product_ids",
+                "banned_product_ids"
+            ],
             buyerAccountId: Nullable<String>.value("buyer_account_id"),
             createdAt: "created_at",
             displayName: "display_name",
@@ -1536,6 +1636,880 @@ import WhopSDK
             ))
         )
         let response = try await client.members.update(
+            id: "id",
+            request: .init(),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func ban1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "access_level": "no_access",
+                  "account_id": "biz_xxxxxxxxxxxxxx",
+                  "ban_reason": "spamming",
+                  "banned_at": "2026-01-01T12:00:00.000Z",
+                  "banned_product_ids": [
+                    "banned_product_ids"
+                  ],
+                  "buyer_account_id": "biz_xxxxxxxxxxxxxx",
+                  "created_at": "2026-01-01T12:00:00.000Z",
+                  "display_name": "Dana Whitfield",
+                  "earnings_usd": {
+                    "last_24_hours": "0.00",
+                    "last_30_days": "0.00",
+                    "last_7_days": "0.00",
+                    "lifetime": "0.00"
+                  },
+                  "email": "marcus@shinetime.example",
+                  "external_resources": [
+                    {
+                      "external_account_id": "external_account_id",
+                      "external_id": "external_id",
+                      "linked_by_user_id": "linked_by_user_id",
+                      "name": "name",
+                      "type": "chat"
+                    }
+                  ],
+                  "id": "mber_xxxxxxxxxxxxxx",
+                  "joined_at": "2026-01-01T12:00:00.000Z",
+                  "last_accessed_at": "2026-01-01T12:00:00.000Z",
+                  "last_activity": {
+                    "event_name": "payment.completed",
+                    "id": "id",
+                    "type": "event"
+                  },
+                  "last_activity_at": "2026-01-01T12:00:00.000Z",
+                  "metadata": {
+                    "key": "value"
+                  },
+                  "most_recent_action": "canceling",
+                  "most_recent_action_at": "2026-01-01T12:00:00.000Z",
+                  "name": "Austin Fleet Care",
+                  "phone_number": "+xxxxxxxxxxx",
+                  "status": "joined",
+                  "token_balance": 70.25,
+                  "unsubscribe_status": "unsubscribed",
+                  "usd_total_spent": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
+                    "city": "Austin",
+                    "country": "US",
+                    "id": "user_xxxxxxxxxxxxxx",
+                    "name": "Dana Whitfield",
+                    "profile_picture": {
+                      "url": "https://ui-avatars.com/api/"
+                    },
+                    "state": "TX",
+                    "username": "danawhitfield"
+                  }
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = Member(
+            accessLevel: MemberAccessLevel.noAccess,
+            accountId: "biz_xxxxxxxxxxxxxx",
+            banReason: Nullable<MemberBanReason>.value(MemberBanReason.spamming),
+            bannedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            bannedProductIds: [
+                "banned_product_ids"
+            ],
+            buyerAccountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
+            createdAt: "2026-01-01T12:00:00.000Z",
+            displayName: "Dana Whitfield",
+            earningsUsd: Nullable<UserEarningsAmount>.value(UserEarningsAmount(
+                last24Hours: "0.00",
+                last30Days: "0.00",
+                last7Days: "0.00",
+                lifetime: "0.00"
+            )),
+            email: Nullable<String>.value("marcus@shinetime.example"),
+            externalResources: Nullable<[MemberExternalResource]>.value([
+                MemberExternalResource(
+                    externalAccountId: "external_account_id",
+                    externalId: "external_id",
+                    linkedByUserId: Nullable<String>.value("linked_by_user_id"),
+                    name: Nullable<String>.value("name"),
+                    type: MemberExternalResourceType.chat
+                )
+            ]),
+            id: "mber_xxxxxxxxxxxxxx",
+            joinedAt: "2026-01-01T12:00:00.000Z",
+            lastAccessedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            lastActivity: Nullable<MemberLastActivity>.value(MemberLastActivity.event(
+                .init(
+                    eventName: MemberLastActivityEventEventName.paymentCompleted,
+                    id: "id",
+                    additionalProperties: [
+                        "type": JSONValue.string("event")
+                    ]
+                )
+            )),
+            lastActivityAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            metadata: Nullable<[String: JSONValue]>.value([
+                "key": JSONValue.string("value")
+            ]),
+            mostRecentAction: Nullable<MemberMostRecentAction>.value(MemberMostRecentAction.canceling),
+            mostRecentActionAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            name: Nullable<String>.value("Austin Fleet Care"),
+            phoneNumber: Nullable<String>.value("+xxxxxxxxxxx"),
+            status: MemberStatus.joined,
+            tokenBalance: 70.25,
+            unsubscribeStatus: Nullable<MemberUnsubscribeStatus>.value(MemberUnsubscribeStatus.unsubscribed),
+            usdTotalSpent: Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            ),
+            user: Nullable<MemberUser>.value(MemberUser(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
+                city: Nullable<String>.value("Austin"),
+                country: Nullable<String>.value("US"),
+                id: "user_xxxxxxxxxxxxxx",
+                name: Nullable<String>.value("Dana Whitfield"),
+                profilePicture: UserProfilePicture(
+                    url: "https://ui-avatars.com/api/"
+                ),
+                state: Nullable<String>.value("TX"),
+                username: "danawhitfield"
+            ))
+        )
+        let response = try await client.members.ban(
+            id: "id",
+            request: .init(
+                customReason: "Posted the same link in every channel.",
+                reason: .spamming
+            ),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func ban2() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "access_level": "no_access",
+                  "account_id": "biz_xxxxxxxxxxxxxx",
+                  "ban_reason": "spamming",
+                  "banned_at": "2026-01-01T12:00:00.000Z",
+                  "banned_product_ids": [
+                    "banned_product_ids"
+                  ],
+                  "buyer_account_id": "biz_xxxxxxxxxxxxxx",
+                  "created_at": "2026-01-01T12:00:00.000Z",
+                  "display_name": "Dana Whitfield",
+                  "earnings_usd": {
+                    "last_24_hours": "0.00",
+                    "last_30_days": "0.00",
+                    "last_7_days": "0.00",
+                    "lifetime": "0.00"
+                  },
+                  "email": "marcus@shinetime.example",
+                  "external_resources": [
+                    {
+                      "external_account_id": "external_account_id",
+                      "external_id": "external_id",
+                      "linked_by_user_id": "linked_by_user_id",
+                      "name": "name",
+                      "type": "chat"
+                    }
+                  ],
+                  "id": "mber_xxxxxxxxxxxxxx",
+                  "joined_at": "2026-01-01T12:00:00.000Z",
+                  "last_accessed_at": "2026-01-01T12:00:00.000Z",
+                  "last_activity": {
+                    "event_name": "payment.completed",
+                    "id": "id",
+                    "type": "event"
+                  },
+                  "last_activity_at": "2026-01-01T12:00:00.000Z",
+                  "metadata": {
+                    "key": "value"
+                  },
+                  "most_recent_action": "canceling",
+                  "most_recent_action_at": "2026-01-01T12:00:00.000Z",
+                  "name": "Austin Fleet Care",
+                  "phone_number": "+xxxxxxxxxxx",
+                  "status": "joined",
+                  "token_balance": 70.25,
+                  "unsubscribe_status": "unsubscribed",
+                  "usd_total_spent": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
+                    "city": "Austin",
+                    "country": "US",
+                    "id": "user_xxxxxxxxxxxxxx",
+                    "name": "Dana Whitfield",
+                    "profile_picture": {
+                      "url": "https://ui-avatars.com/api/"
+                    },
+                    "state": "TX",
+                    "username": "danawhitfield"
+                  }
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = Member(
+            accessLevel: MemberAccessLevel.noAccess,
+            accountId: "biz_xxxxxxxxxxxxxx",
+            banReason: Nullable<MemberBanReason>.value(MemberBanReason.spamming),
+            bannedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            bannedProductIds: [
+                "banned_product_ids"
+            ],
+            buyerAccountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
+            createdAt: "2026-01-01T12:00:00.000Z",
+            displayName: "Dana Whitfield",
+            earningsUsd: Nullable<UserEarningsAmount>.value(UserEarningsAmount(
+                last24Hours: "0.00",
+                last30Days: "0.00",
+                last7Days: "0.00",
+                lifetime: "0.00"
+            )),
+            email: Nullable<String>.value("marcus@shinetime.example"),
+            externalResources: Nullable<[MemberExternalResource]>.value([
+                MemberExternalResource(
+                    externalAccountId: "external_account_id",
+                    externalId: "external_id",
+                    linkedByUserId: Nullable<String>.value("linked_by_user_id"),
+                    name: Nullable<String>.value("name"),
+                    type: MemberExternalResourceType.chat
+                )
+            ]),
+            id: "mber_xxxxxxxxxxxxxx",
+            joinedAt: "2026-01-01T12:00:00.000Z",
+            lastAccessedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            lastActivity: Nullable<MemberLastActivity>.value(MemberLastActivity.event(
+                .init(
+                    eventName: MemberLastActivityEventEventName.paymentCompleted,
+                    id: "id",
+                    additionalProperties: [
+                        "type": JSONValue.string("event")
+                    ]
+                )
+            )),
+            lastActivityAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            metadata: Nullable<[String: JSONValue]>.value([
+                "key": JSONValue.string("value")
+            ]),
+            mostRecentAction: Nullable<MemberMostRecentAction>.value(MemberMostRecentAction.canceling),
+            mostRecentActionAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            name: Nullable<String>.value("Austin Fleet Care"),
+            phoneNumber: Nullable<String>.value("+xxxxxxxxxxx"),
+            status: MemberStatus.joined,
+            tokenBalance: 70.25,
+            unsubscribeStatus: Nullable<MemberUnsubscribeStatus>.value(MemberUnsubscribeStatus.unsubscribed),
+            usdTotalSpent: Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            ),
+            user: Nullable<MemberUser>.value(MemberUser(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
+                city: Nullable<String>.value("Austin"),
+                country: Nullable<String>.value("US"),
+                id: "user_xxxxxxxxxxxxxx",
+                name: Nullable<String>.value("Dana Whitfield"),
+                profilePicture: UserProfilePicture(
+                    url: "https://ui-avatars.com/api/"
+                ),
+                state: Nullable<String>.value("TX"),
+                username: "danawhitfield"
+            ))
+        )
+        let response = try await client.members.ban(
+            id: "id",
+            request: .init(productId: "prod_xxxxxxxxxxxxx"),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func ban3() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "access_level": "no_access",
+                  "account_id": "account_id",
+                  "ban_reason": "spamming",
+                  "banned_at": "banned_at",
+                  "banned_product_ids": [
+                    "banned_product_ids",
+                    "banned_product_ids"
+                  ],
+                  "buyer_account_id": "buyer_account_id",
+                  "created_at": "created_at",
+                  "display_name": "display_name",
+                  "earnings_usd": {
+                    "last_24_hours": "last_24_hours",
+                    "last_30_days": "last_30_days",
+                    "last_7_days": "last_7_days",
+                    "lifetime": "lifetime"
+                  },
+                  "email": "email",
+                  "external_resources": [
+                    {
+                      "external_account_id": "external_account_id",
+                      "external_id": "external_id",
+                      "linked_by_user_id": "linked_by_user_id",
+                      "name": "name",
+                      "type": "chat"
+                    },
+                    {
+                      "external_account_id": "external_account_id",
+                      "external_id": "external_id",
+                      "linked_by_user_id": "linked_by_user_id",
+                      "name": "name",
+                      "type": "chat"
+                    }
+                  ],
+                  "id": "id",
+                  "joined_at": "joined_at",
+                  "last_accessed_at": "last_accessed_at",
+                  "last_activity": {
+                    "type": "event",
+                    "event_name": "payment.completed",
+                    "id": "id"
+                  },
+                  "last_activity_at": "last_activity_at",
+                  "metadata": {
+                    "metadata": {
+                      "key": "value"
+                    }
+                  },
+                  "most_recent_action": "canceling",
+                  "most_recent_action_at": "most_recent_action_at",
+                  "name": "name",
+                  "phone_number": "phone_number",
+                  "status": "joined",
+                  "token_balance": 1.1,
+                  "unsubscribe_status": "unsubscribed",
+                  "usd_total_spent": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
+                    "city": "city",
+                    "country": "country",
+                    "id": "id",
+                    "name": "name",
+                    "profile_picture": {
+                      "url": "url"
+                    },
+                    "state": "state",
+                    "username": "username"
+                  }
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = Member(
+            accessLevel: MemberAccessLevel.noAccess,
+            accountId: "account_id",
+            banReason: Nullable<MemberBanReason>.value(MemberBanReason.spamming),
+            bannedAt: Nullable<String>.value("banned_at"),
+            bannedProductIds: [
+                "banned_product_ids",
+                "banned_product_ids"
+            ],
+            buyerAccountId: Nullable<String>.value("buyer_account_id"),
+            createdAt: "created_at",
+            displayName: "display_name",
+            earningsUsd: Nullable<UserEarningsAmount>.value(UserEarningsAmount(
+                last24Hours: "last_24_hours",
+                last30Days: "last_30_days",
+                last7Days: "last_7_days",
+                lifetime: "lifetime"
+            )),
+            email: Nullable<String>.value("email"),
+            externalResources: Nullable<[MemberExternalResource]>.value([
+                MemberExternalResource(
+                    externalAccountId: "external_account_id",
+                    externalId: "external_id",
+                    linkedByUserId: Nullable<String>.value("linked_by_user_id"),
+                    name: Nullable<String>.value("name"),
+                    type: MemberExternalResourceType.chat
+                ),
+                MemberExternalResource(
+                    externalAccountId: "external_account_id",
+                    externalId: "external_id",
+                    linkedByUserId: Nullable<String>.value("linked_by_user_id"),
+                    name: Nullable<String>.value("name"),
+                    type: MemberExternalResourceType.chat
+                )
+            ]),
+            id: "id",
+            joinedAt: "joined_at",
+            lastAccessedAt: Nullable<String>.value("last_accessed_at"),
+            lastActivity: Nullable<MemberLastActivity>.value(MemberLastActivity.event(
+                .init(
+                    eventName: MemberLastActivityEventEventName.paymentCompleted,
+                    id: "id",
+                    additionalProperties: [
+                        "type": JSONValue.string("event")
+                    ]
+                )
+            )),
+            lastActivityAt: Nullable<String>.value("last_activity_at"),
+            metadata: Nullable<[String: JSONValue]>.value([
+                "metadata": JSONValue.object(
+                    [
+                        "key": JSONValue.string("value")
+                    ]
+                )
+            ]),
+            mostRecentAction: Nullable<MemberMostRecentAction>.value(MemberMostRecentAction.canceling),
+            mostRecentActionAt: Nullable<String>.value("most_recent_action_at"),
+            name: Nullable<String>.value("name"),
+            phoneNumber: Nullable<String>.value("phone_number"),
+            status: MemberStatus.joined,
+            tokenBalance: 1.1,
+            unsubscribeStatus: Nullable<MemberUnsubscribeStatus>.value(MemberUnsubscribeStatus.unsubscribed),
+            usdTotalSpent: Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            ),
+            user: Nullable<MemberUser>.value(MemberUser(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
+                city: Nullable<String>.value("city"),
+                country: Nullable<String>.value("country"),
+                id: "id",
+                name: Nullable<String>.value("name"),
+                profilePicture: UserProfilePicture(
+                    url: "url"
+                ),
+                state: Nullable<String>.value("state"),
+                username: "username"
+            ))
+        )
+        let response = try await client.members.ban(
+            id: "id",
+            request: .init(),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func unban1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "access_level": "no_access",
+                  "account_id": "biz_xxxxxxxxxxxxxx",
+                  "ban_reason": "spamming",
+                  "banned_at": "2026-01-01T12:00:00.000Z",
+                  "banned_product_ids": [
+                    "banned_product_ids"
+                  ],
+                  "buyer_account_id": "biz_xxxxxxxxxxxxxx",
+                  "created_at": "2026-01-01T12:00:00.000Z",
+                  "display_name": "Dana Whitfield",
+                  "earnings_usd": {
+                    "last_24_hours": "0.00",
+                    "last_30_days": "0.00",
+                    "last_7_days": "0.00",
+                    "lifetime": "0.00"
+                  },
+                  "email": "marcus@shinetime.example",
+                  "external_resources": [
+                    {
+                      "external_account_id": "external_account_id",
+                      "external_id": "external_id",
+                      "linked_by_user_id": "linked_by_user_id",
+                      "name": "name",
+                      "type": "chat"
+                    }
+                  ],
+                  "id": "mber_xxxxxxxxxxxxxx",
+                  "joined_at": "2026-01-01T12:00:00.000Z",
+                  "last_accessed_at": "2026-01-01T12:00:00.000Z",
+                  "last_activity": {
+                    "event_name": "payment.completed",
+                    "id": "id",
+                    "type": "event"
+                  },
+                  "last_activity_at": "2026-01-01T12:00:00.000Z",
+                  "metadata": {
+                    "key": "value"
+                  },
+                  "most_recent_action": "canceling",
+                  "most_recent_action_at": "2026-01-01T12:00:00.000Z",
+                  "name": "Austin Fleet Care",
+                  "phone_number": "+xxxxxxxxxxx",
+                  "status": "joined",
+                  "token_balance": 70.25,
+                  "unsubscribe_status": "unsubscribed",
+                  "usd_total_spent": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
+                    "city": "Austin",
+                    "country": "US",
+                    "id": "user_xxxxxxxxxxxxxx",
+                    "name": "Dana Whitfield",
+                    "profile_picture": {
+                      "url": "https://ui-avatars.com/api/"
+                    },
+                    "state": "TX",
+                    "username": "danawhitfield"
+                  }
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = Member(
+            accessLevel: MemberAccessLevel.noAccess,
+            accountId: "biz_xxxxxxxxxxxxxx",
+            banReason: Nullable<MemberBanReason>.value(MemberBanReason.spamming),
+            bannedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            bannedProductIds: [
+                "banned_product_ids"
+            ],
+            buyerAccountId: Nullable<String>.value("biz_xxxxxxxxxxxxxx"),
+            createdAt: "2026-01-01T12:00:00.000Z",
+            displayName: "Dana Whitfield",
+            earningsUsd: Nullable<UserEarningsAmount>.value(UserEarningsAmount(
+                last24Hours: "0.00",
+                last30Days: "0.00",
+                last7Days: "0.00",
+                lifetime: "0.00"
+            )),
+            email: Nullable<String>.value("marcus@shinetime.example"),
+            externalResources: Nullable<[MemberExternalResource]>.value([
+                MemberExternalResource(
+                    externalAccountId: "external_account_id",
+                    externalId: "external_id",
+                    linkedByUserId: Nullable<String>.value("linked_by_user_id"),
+                    name: Nullable<String>.value("name"),
+                    type: MemberExternalResourceType.chat
+                )
+            ]),
+            id: "mber_xxxxxxxxxxxxxx",
+            joinedAt: "2026-01-01T12:00:00.000Z",
+            lastAccessedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            lastActivity: Nullable<MemberLastActivity>.value(MemberLastActivity.event(
+                .init(
+                    eventName: MemberLastActivityEventEventName.paymentCompleted,
+                    id: "id",
+                    additionalProperties: [
+                        "type": JSONValue.string("event")
+                    ]
+                )
+            )),
+            lastActivityAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            metadata: Nullable<[String: JSONValue]>.value([
+                "key": JSONValue.string("value")
+            ]),
+            mostRecentAction: Nullable<MemberMostRecentAction>.value(MemberMostRecentAction.canceling),
+            mostRecentActionAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
+            name: Nullable<String>.value("Austin Fleet Care"),
+            phoneNumber: Nullable<String>.value("+xxxxxxxxxxx"),
+            status: MemberStatus.joined,
+            tokenBalance: 70.25,
+            unsubscribeStatus: Nullable<MemberUnsubscribeStatus>.value(MemberUnsubscribeStatus.unsubscribed),
+            usdTotalSpent: Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            ),
+            user: Nullable<MemberUser>.value(MemberUser(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
+                city: Nullable<String>.value("Austin"),
+                country: Nullable<String>.value("US"),
+                id: "user_xxxxxxxxxxxxxx",
+                name: Nullable<String>.value("Dana Whitfield"),
+                profilePicture: UserProfilePicture(
+                    url: "https://ui-avatars.com/api/"
+                ),
+                state: Nullable<String>.value("TX"),
+                username: "danawhitfield"
+            ))
+        )
+        let response = try await client.members.unban(
+            id: "id",
+            request: .init(),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func unban2() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "access_level": "no_access",
+                  "account_id": "account_id",
+                  "ban_reason": "spamming",
+                  "banned_at": "banned_at",
+                  "banned_product_ids": [
+                    "banned_product_ids",
+                    "banned_product_ids"
+                  ],
+                  "buyer_account_id": "buyer_account_id",
+                  "created_at": "created_at",
+                  "display_name": "display_name",
+                  "earnings_usd": {
+                    "last_24_hours": "last_24_hours",
+                    "last_30_days": "last_30_days",
+                    "last_7_days": "last_7_days",
+                    "lifetime": "lifetime"
+                  },
+                  "email": "email",
+                  "external_resources": [
+                    {
+                      "external_account_id": "external_account_id",
+                      "external_id": "external_id",
+                      "linked_by_user_id": "linked_by_user_id",
+                      "name": "name",
+                      "type": "chat"
+                    },
+                    {
+                      "external_account_id": "external_account_id",
+                      "external_id": "external_id",
+                      "linked_by_user_id": "linked_by_user_id",
+                      "name": "name",
+                      "type": "chat"
+                    }
+                  ],
+                  "id": "id",
+                  "joined_at": "joined_at",
+                  "last_accessed_at": "last_accessed_at",
+                  "last_activity": {
+                    "type": "event",
+                    "event_name": "payment.completed",
+                    "id": "id"
+                  },
+                  "last_activity_at": "last_activity_at",
+                  "metadata": {
+                    "metadata": {
+                      "key": "value"
+                    }
+                  },
+                  "most_recent_action": "canceling",
+                  "most_recent_action_at": "most_recent_action_at",
+                  "name": "name",
+                  "phone_number": "phone_number",
+                  "status": "joined",
+                  "token_balance": 1.1,
+                  "unsubscribe_status": "unsubscribed",
+                  "usd_total_spent": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
+                  "user": {
+                    "badges": [
+                      {
+                        "type": "whop_team"
+                      },
+                      {
+                        "type": "whop_team"
+                      }
+                    ],
+                    "city": "city",
+                    "country": "country",
+                    "id": "id",
+                    "name": "name",
+                    "profile_picture": {
+                      "url": "url"
+                    },
+                    "state": "state",
+                    "username": "username"
+                  }
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = Member(
+            accessLevel: MemberAccessLevel.noAccess,
+            accountId: "account_id",
+            banReason: Nullable<MemberBanReason>.value(MemberBanReason.spamming),
+            bannedAt: Nullable<String>.value("banned_at"),
+            bannedProductIds: [
+                "banned_product_ids",
+                "banned_product_ids"
+            ],
+            buyerAccountId: Nullable<String>.value("buyer_account_id"),
+            createdAt: "created_at",
+            displayName: "display_name",
+            earningsUsd: Nullable<UserEarningsAmount>.value(UserEarningsAmount(
+                last24Hours: "last_24_hours",
+                last30Days: "last_30_days",
+                last7Days: "last_7_days",
+                lifetime: "lifetime"
+            )),
+            email: Nullable<String>.value("email"),
+            externalResources: Nullable<[MemberExternalResource]>.value([
+                MemberExternalResource(
+                    externalAccountId: "external_account_id",
+                    externalId: "external_id",
+                    linkedByUserId: Nullable<String>.value("linked_by_user_id"),
+                    name: Nullable<String>.value("name"),
+                    type: MemberExternalResourceType.chat
+                ),
+                MemberExternalResource(
+                    externalAccountId: "external_account_id",
+                    externalId: "external_id",
+                    linkedByUserId: Nullable<String>.value("linked_by_user_id"),
+                    name: Nullable<String>.value("name"),
+                    type: MemberExternalResourceType.chat
+                )
+            ]),
+            id: "id",
+            joinedAt: "joined_at",
+            lastAccessedAt: Nullable<String>.value("last_accessed_at"),
+            lastActivity: Nullable<MemberLastActivity>.value(MemberLastActivity.event(
+                .init(
+                    eventName: MemberLastActivityEventEventName.paymentCompleted,
+                    id: "id",
+                    additionalProperties: [
+                        "type": JSONValue.string("event")
+                    ]
+                )
+            )),
+            lastActivityAt: Nullable<String>.value("last_activity_at"),
+            metadata: Nullable<[String: JSONValue]>.value([
+                "metadata": JSONValue.object(
+                    [
+                        "key": JSONValue.string("value")
+                    ]
+                )
+            ]),
+            mostRecentAction: Nullable<MemberMostRecentAction>.value(MemberMostRecentAction.canceling),
+            mostRecentActionAt: Nullable<String>.value("most_recent_action_at"),
+            name: Nullable<String>.value("name"),
+            phoneNumber: Nullable<String>.value("phone_number"),
+            status: MemberStatus.joined,
+            tokenBalance: 1.1,
+            unsubscribeStatus: Nullable<MemberUnsubscribeStatus>.value(MemberUnsubscribeStatus.unsubscribed),
+            usdTotalSpent: Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            ),
+            user: Nullable<MemberUser>.value(MemberUser(
+                badges: [
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    ),
+                    UserBadge(
+                        type: UserBadgeType.whopTeam
+                    )
+                ],
+                city: Nullable<String>.value("city"),
+                country: Nullable<String>.value("country"),
+                id: "id",
+                name: Nullable<String>.value("name"),
+                profilePicture: UserProfilePicture(
+                    url: "url"
+                ),
+                state: Nullable<String>.value("state"),
+                username: "username"
+            ))
+        )
+        let response = try await client.members.unban(
             id: "id",
             request: .init(),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
