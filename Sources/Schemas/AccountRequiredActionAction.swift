@@ -21,4 +21,5 @@ public enum AccountRequiredActionAction: String, Codable, Hashable, CaseIterable
     case respondToAbuseReport = "respond_to_abuse_report"
     case updateExternalAccount = "update_external_account"
     case negativeBalanceRepayment = "negative_balance_repayment"
+    case reviewSalesTaxThresholds = "review_sales_tax_thresholds"
 }
