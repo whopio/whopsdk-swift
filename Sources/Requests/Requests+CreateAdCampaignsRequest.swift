@@ -6,6 +6,8 @@ extension Requests {
         public let accountId: String?
         /// Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval.
         public let allowsOptimizations: Bool?
+        /// How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. Defaults to `minimum_cost`. Ignored when `budget_optimization` is `ad_group`, where each ad group sets its own `bid_type`. An `awareness` campaign takes only `minimum_cost`.
+        public let bidType: CreateAdCampaignsRequestBidType?
         /// The campaign's budget in USD, which is what it is stored and billed in. Required when budget_optimization is `ad_campaign` (or send budget_amount_local instead); omit when each ad group sets its own budget.
         public let budgetAmount: Double?
         /// The campaign's budget stated in the account's ads reporting currency (`budget_currency` on the response) instead of USD. Converted to USD at the current exchange rate and stored as budget_amount. Provide this or budget_amount, not both.
@@ -18,7 +20,7 @@ extension Requests {
         public let campaignType: CreateAdCampaignsRequestCampaignType?
         /// Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.
         public let deliverySchedule: Nullable<CreateAdCampaignsRequestDeliverySchedule>?
-        /// The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. Omit or send `null` for no target.
+        /// The cost per result, in USD, you want this campaign to achieve. A target only, unless `bid_type` makes it a cost cap or a bid cap. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. Omit or send `null` for no target.
         public let desiredCostPerResult: Nullable<Double>?
         /// When the campaign stops delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget.
         public let endsAt: String?
@@ -36,6 +38,7 @@ extension Requests {
         public init(
             accountId: String? = nil,
             allowsOptimizations: Bool? = nil,
+            bidType: CreateAdCampaignsRequestBidType? = nil,
             budgetAmount: Double? = nil,
             budgetAmountLocal: Double? = nil,
             budgetOptimization: CreateAdCampaignsRequestBudgetOptimization? = nil,
@@ -52,6 +55,7 @@ extension Requests {
         ) {
             self.accountId = accountId
             self.allowsOptimizations = allowsOptimizations
+            self.bidType = bidType
             self.budgetAmount = budgetAmount
             self.budgetAmountLocal = budgetAmountLocal
             self.budgetOptimization = budgetOptimization
@@ -71,6 +75,7 @@ extension Requests {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.accountId = try container.decodeIfPresent(String.self, forKey: .accountId)
             self.allowsOptimizations = try container.decodeIfPresent(Bool.self, forKey: .allowsOptimizations)
+            self.bidType = try container.decodeIfPresent(CreateAdCampaignsRequestBidType.self, forKey: .bidType)
             self.budgetAmount = try container.decodeIfPresent(Double.self, forKey: .budgetAmount)
             self.budgetAmountLocal = try container.decodeIfPresent(Double.self, forKey: .budgetAmountLocal)
             self.budgetOptimization = try container.decodeIfPresent(CreateAdCampaignsRequestBudgetOptimization.self, forKey: .budgetOptimization)
@@ -91,6 +96,7 @@ extension Requests {
             try encoder.encodeAdditionalProperties(self.additionalProperties)
             try container.encodeIfPresent(self.accountId, forKey: .accountId)
             try container.encodeIfPresent(self.allowsOptimizations, forKey: .allowsOptimizations)
+            try container.encodeIfPresent(self.bidType, forKey: .bidType)
             try container.encodeIfPresent(self.budgetAmount, forKey: .budgetAmount)
             try container.encodeIfPresent(self.budgetAmountLocal, forKey: .budgetAmountLocal)
             try container.encodeIfPresent(self.budgetOptimization, forKey: .budgetOptimization)
@@ -109,6 +115,7 @@ extension Requests {
         enum CodingKeys: String, CodingKey, CaseIterable {
             case accountId = "account_id"
             case allowsOptimizations = "allows_optimizations"
+            case bidType = "bid_type"
             case budgetAmount = "budget_amount"
             case budgetAmountLocal = "budget_amount_local"
             case budgetOptimization = "budget_optimization"

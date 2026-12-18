@@ -10,6 +10,8 @@ public struct AdCampaign: Codable, Hashable, Sendable {
     public let addedToCarts: Double
     /// Deprecated: has no effect. An ad that another user adds to this campaign waits for the business's approval.
     public let allowsOptimizations: Bool
+    /// How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. `null` when `budget_optimization` is `ad_group`, where each ad group bids by its own `bid_type`.
+    public let bidType: Nullable<AdCampaignBidType>?
     /// The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead.
     public let budgetAmount: Nullable<Double>
     /// The same budget stated in `budget_currency` at today's exchange rate, for display in the account's ads reporting currency. `null` when `budget_amount` is.
@@ -70,7 +72,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
     public let deliverySchedule: Nullable<AdGroupDeliverySchedule>
     /// Whether the campaign's ads are delivering right now, and if not, why. Content review is in_review; a campaign waiting to start is processing. Account billing failures set payment_failed without changing the configured status. Successful payment retry clears that block and recalculates delivery. When several states apply at once, the highest-precedence one is returned.
     public let deliveryStatus: AdCampaignDeliveryStatus
-    /// The cost per result, in USD, the advertiser wants this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set.
+    /// The cost per result, in USD, the advertiser wants this campaign to achieve. A target only, unless `bid_type` makes it a cost cap or a bid cap. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set.
     public let desiredCostPerResult: Nullable<Double>?
     /// When the campaign stops delivering, as an ISO 8601 timestamp. `null` when it runs until paused, or when its ad groups set their own schedule.
     public let endsAt: Nullable<String>
@@ -147,6 +149,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
         addedToCartValue: Double,
         addedToCarts: Double,
         allowsOptimizations: Bool,
+        bidType: Nullable<AdCampaignBidType>? = nil,
         budgetAmount: Nullable<Double>,
         budgetAmountLocal: Nullable<Double>,
         budgetCurrency: String,
@@ -219,6 +222,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
         self.addedToCartValue = addedToCartValue
         self.addedToCarts = addedToCarts
         self.allowsOptimizations = allowsOptimizations
+        self.bidType = bidType
         self.budgetAmount = budgetAmount
         self.budgetAmountLocal = budgetAmountLocal
         self.budgetCurrency = budgetCurrency
@@ -294,6 +298,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
         self.addedToCartValue = try container.decode(Double.self, forKey: .addedToCartValue)
         self.addedToCarts = try container.decode(Double.self, forKey: .addedToCarts)
         self.allowsOptimizations = try container.decode(Bool.self, forKey: .allowsOptimizations)
+        self.bidType = try container.decodeNullableIfPresent(AdCampaignBidType.self, forKey: .bidType)
         self.budgetAmount = try container.decode(Nullable<Double>.self, forKey: .budgetAmount)
         self.budgetAmountLocal = try container.decode(Nullable<Double>.self, forKey: .budgetAmountLocal)
         self.budgetCurrency = try container.decode(String.self, forKey: .budgetCurrency)
@@ -370,6 +375,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
         try container.encode(self.addedToCartValue, forKey: .addedToCartValue)
         try container.encode(self.addedToCarts, forKey: .addedToCarts)
         try container.encode(self.allowsOptimizations, forKey: .allowsOptimizations)
+        try container.encodeNullableIfPresent(self.bidType, forKey: .bidType)
         try container.encode(self.budgetAmount, forKey: .budgetAmount)
         try container.encode(self.budgetAmountLocal, forKey: .budgetAmountLocal)
         try container.encode(self.budgetCurrency, forKey: .budgetCurrency)
@@ -444,6 +450,7 @@ public struct AdCampaign: Codable, Hashable, Sendable {
         case addedToCartValue = "added_to_cart_value"
         case addedToCarts = "added_to_carts"
         case allowsOptimizations = "allows_optimizations"
+        case bidType = "bid_type"
         case budgetAmount = "budget_amount"
         case budgetAmountLocal = "budget_amount_local"
         case budgetCurrency = "budget_currency"

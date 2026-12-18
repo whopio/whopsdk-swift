@@ -1,0 +1,8 @@
+import Foundation
+
+/// How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. `null` when `budget_optimization` is `ad_group`, where each ad group bids by its own `bid_type`.
+public enum AdCampaignBidType: String, Codable, Hashable, CaseIterable, Sendable {
+    case minimumCost = "minimum_cost"
+    case averageTarget = "average_target"
+    case maximumTarget = "maximum_target"
+}

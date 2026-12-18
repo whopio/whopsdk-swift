@@ -139,6 +139,12 @@ import WhopSDK
                   "ad_campaign_id": "adcamp_xxxxxxxxxxxxxx",
                   "ad_group_id": "adgrp_xxxxxxxxxxxxxx",
                   "ad_id": "ad_xxxxxxxxxxxxxx",
+                  "bid_cap": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
                   "breakdowns": [
                     {
                       "dimension": "age",
@@ -153,6 +159,12 @@ import WhopSDK
                     }
                   ],
                   "clicks": 0,
+                  "cost_cap": {
+                    "amount": "-1234.56",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
                   "hour_started_at": "2026-01-01T12:00:00.000Z",
                   "impressions": 6000,
                   "spend": {
@@ -174,6 +186,12 @@ import WhopSDK
             adCampaignId: "adcamp_xxxxxxxxxxxxxx",
             adGroupId: "adgrp_xxxxxxxxxxxxxx",
             adId: "ad_xxxxxxxxxxxxxx",
+            bidCap: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
             breakdowns: [
                 AdStatBreakdown(
                     dimension: AdStatBreakdownDimension.age,
@@ -188,6 +206,12 @@ import WhopSDK
                 )
             ],
             clicks: 0,
+            costCap: Nullable<Money>.value(Money(
+                amount: "-1234.56",
+                currency: "usd",
+                decimals: 2,
+                displayDecimals: 2
+            )),
             hourStartedAt: "2026-01-01T12:00:00.000Z",
             impressions: 6000,
             spend: Money(
@@ -219,6 +243,12 @@ import WhopSDK
                   "ad_campaign_id": "ad_campaign_id",
                   "ad_group_id": "ad_group_id",
                   "ad_id": "ad_id",
+                  "bid_cap": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
                   "breakdowns": [
                     {
                       "dimension": "age",
@@ -244,6 +274,12 @@ import WhopSDK
                     }
                   ],
                   "clicks": 1,
+                  "cost_cap": {
+                    "amount": "amount",
+                    "currency": "currency",
+                    "decimals": 1,
+                    "display_decimals": 1
+                  },
                   "hour_started_at": "hour_started_at",
                   "impressions": 1,
                   "spend": {
@@ -265,6 +301,12 @@ import WhopSDK
             adCampaignId: "ad_campaign_id",
             adGroupId: "ad_group_id",
             adId: "ad_id",
+            bidCap: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
             breakdowns: [
                 AdStatBreakdown(
                     dimension: AdStatBreakdownDimension.age,
@@ -290,6 +332,12 @@ import WhopSDK
                 )
             ],
             clicks: 1,
+            costCap: Nullable<Money>.value(Money(
+                amount: "amount",
+                currency: "currency",
+                decimals: 1,
+                displayDecimals: 1
+            )),
             hourStartedAt: "hour_started_at",
             impressions: 1,
             spend: Money(

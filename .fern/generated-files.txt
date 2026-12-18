@@ -511,6 +511,7 @@ Sources/Schemas/AccountWithdrawalScheduleControlFrequency.swift
 Sources/Schemas/Ad.swift
 Sources/Schemas/AdCallToAction.swift
 Sources/Schemas/AdCampaign.swift
+Sources/Schemas/AdCampaignBidType.swift
 Sources/Schemas/AdCampaignBudgetOptimization.swift
 Sources/Schemas/AdCampaignBudgetType.swift
 Sources/Schemas/AdCampaignCampaignType.swift
@@ -902,6 +903,7 @@ Sources/Schemas/CourseThumbnail.swift
 Sources/Schemas/CourseVisibilities.swift
 Sources/Schemas/CoursesAssessmentQuestionTypes.swift
 Sources/Schemas/CreateAccountsRequestNegativeBalanceLiability.swift
+Sources/Schemas/CreateAdCampaignsRequestBidType.swift
 Sources/Schemas/CreateAdCampaignsRequestBudgetOptimization.swift
 Sources/Schemas/CreateAdCampaignsRequestBudgetType.swift
 Sources/Schemas/CreateAdCampaignsRequestCampaignType.swift
@@ -2831,6 +2833,7 @@ Sources/Schemas/PostAccountUpdatedPayloadType.swift
 Sources/Schemas/PostAdCampaignPaymentFailedPayload.swift
 Sources/Schemas/PostAdCampaignPaymentFailedPayloadApiVersion.swift
 Sources/Schemas/PostAdCampaignPaymentFailedPayloadData.swift
+Sources/Schemas/PostAdCampaignPaymentFailedPayloadDataBidType.swift
 Sources/Schemas/PostAdCampaignPaymentFailedPayloadDataBudgetOptimization.swift
 Sources/Schemas/PostAdCampaignPaymentFailedPayloadDataBudgetType.swift
 Sources/Schemas/PostAdCampaignPaymentFailedPayloadDataCampaignType.swift
@@ -2842,6 +2845,7 @@ Sources/Schemas/PostAdCampaignPaymentFailedPayloadType.swift
 Sources/Schemas/PostAdCampaignUpdatedPayload.swift
 Sources/Schemas/PostAdCampaignUpdatedPayloadApiVersion.swift
 Sources/Schemas/PostAdCampaignUpdatedPayloadData.swift
+Sources/Schemas/PostAdCampaignUpdatedPayloadDataBidType.swift
 Sources/Schemas/PostAdCampaignUpdatedPayloadDataBudgetOptimization.swift
 Sources/Schemas/PostAdCampaignUpdatedPayloadDataBudgetType.swift
 Sources/Schemas/PostAdCampaignUpdatedPayloadDataCampaignType.swift
@@ -3362,10 +3366,12 @@ Sources/Schemas/ReportIssuesAdsRequestIssuesItem.swift
 Sources/Schemas/ReportIssuesAdsRequestIssuesItemPolicy.swift
 Sources/Schemas/ReportIssuesAdsRequestIssuesItemReason.swift
 Sources/Schemas/ReportIssuesAdsResponse.swift
+Sources/Schemas/ReportStatsAdsRequestBidCap.swift
 Sources/Schemas/ReportStatsAdsRequestBreakdownsItem.swift
 Sources/Schemas/ReportStatsAdsRequestBreakdownsItemDimension.swift
 Sources/Schemas/ReportStatsAdsRequestBreakdownsItemImpressions.swift
 Sources/Schemas/ReportStatsAdsRequestBreakdownsItemSpend.swift
+Sources/Schemas/ReportStatsAdsRequestCostCap.swift
 Sources/Schemas/ReportStatsAdsRequestImpressions.swift
 Sources/Schemas/ReportStatsAdsRequestSpend.swift
 Sources/Schemas/RequestInfoResolutionCenterCasesRequestAttachmentsItem.swift
@@ -3876,6 +3882,7 @@ Sources/Schemas/UpdateAccountsRequestTaxRemittedBy.swift
 Sources/Schemas/UpdateAccountsRequestTaxType.swift
 Sources/Schemas/UpdateAccountsRequestTermsOfService.swift
 Sources/Schemas/UpdateAccountsRequestThreeDsLevel.swift
+Sources/Schemas/UpdateAdCampaignsRequestBidType.swift
 Sources/Schemas/UpdateAdCampaignsRequestBudgetOptimization.swift
 Sources/Schemas/UpdateAdCampaignsRequestBudgetType.swift
 Sources/Schemas/UpdateAdCampaignsRequestCampaignType.swift
