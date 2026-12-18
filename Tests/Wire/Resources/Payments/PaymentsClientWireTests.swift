@@ -219,7 +219,7 @@ import WhopSDK
                         "ip_latitude": null,
                         "ip_longitude": null,
                         "ip_region": null,
-                        "name_email_similarity": 0.31,
+                        "name_email_similarity": 1,
                         "related_customers_count": 0,
                         "related_payments_count": 0,
                         "shipping_country_matches_ip": null
@@ -571,7 +571,7 @@ import WhopSDK
                         ipLatitude: .null,
                         ipLongitude: .null,
                         ipRegion: .null,
-                        nameEmailSimilarity: Nullable<Double>.value(0.31),
+                        nameEmailSimilarity: Nullable<Double>.value(1),
                         relatedCustomersCount: Nullable<Int>.value(0),
                         relatedPaymentsCount: Nullable<Int>.value(0),
                         shippingCountryMatchesIp: .null
@@ -2580,7 +2580,7 @@ import WhopSDK
                     "ip_latitude": 1.1,
                     "ip_longitude": 1.1,
                     "ip_region": "ip_region",
-                    "name_email_similarity": 0.31,
+                    "name_email_similarity": 1,
                     "related_customers_count": 0,
                     "related_payments_count": 0,
                     "shipping_country_matches_ip": true
@@ -2920,7 +2920,7 @@ import WhopSDK
                 ipLatitude: Nullable<Double>.value(1.1),
                 ipLongitude: Nullable<Double>.value(1.1),
                 ipRegion: Nullable<String>.value("ip_region"),
-                nameEmailSimilarity: Nullable<Double>.value(0.31),
+                nameEmailSimilarity: Nullable<Double>.value(1),
                 relatedCustomersCount: Nullable<Int>.value(0),
                 relatedPaymentsCount: Nullable<Int>.value(0),
                 shippingCountryMatchesIp: Nullable<Bool>.value(true)
@@ -4285,7 +4285,7 @@ import WhopSDK
                     "ip_latitude": 1.1,
                     "ip_longitude": 1.1,
                     "ip_region": "ip_region",
-                    "name_email_similarity": 0.31,
+                    "name_email_similarity": 1,
                     "related_customers_count": 0,
                     "related_payments_count": 0,
                     "shipping_country_matches_ip": true
@@ -4625,7 +4625,7 @@ import WhopSDK
                 ipLatitude: Nullable<Double>.value(1.1),
                 ipLongitude: Nullable<Double>.value(1.1),
                 ipRegion: Nullable<String>.value("ip_region"),
-                nameEmailSimilarity: Nullable<Double>.value(0.31),
+                nameEmailSimilarity: Nullable<Double>.value(1),
                 relatedCustomersCount: Nullable<Int>.value(0),
                 relatedPaymentsCount: Nullable<Int>.value(0),
                 shippingCountryMatchesIp: Nullable<Bool>.value(true)
@@ -5791,7 +5791,7 @@ import WhopSDK
                     "ip_latitude": 1.1,
                     "ip_longitude": 1.1,
                     "ip_region": "ip_region",
-                    "name_email_similarity": 0.31,
+                    "name_email_similarity": 1,
                     "related_customers_count": 0,
                     "related_payments_count": 0,
                     "shipping_country_matches_ip": true
@@ -6131,7 +6131,7 @@ import WhopSDK
                 ipLatitude: Nullable<Double>.value(1.1),
                 ipLongitude: Nullable<Double>.value(1.1),
                 ipRegion: Nullable<String>.value("ip_region"),
-                nameEmailSimilarity: Nullable<Double>.value(0.31),
+                nameEmailSimilarity: Nullable<Double>.value(1),
                 relatedCustomersCount: Nullable<Int>.value(0),
                 relatedPaymentsCount: Nullable<Int>.value(0),
                 shippingCountryMatchesIp: Nullable<Bool>.value(true)
@@ -7885,7 +7885,7 @@ import WhopSDK
                     "ip_latitude": 1.1,
                     "ip_longitude": 1.1,
                     "ip_region": "ip_region",
-                    "name_email_similarity": 0.31,
+                    "name_email_similarity": 1,
                     "related_customers_count": 0,
                     "related_payments_count": 0,
                     "shipping_country_matches_ip": true
@@ -8225,7 +8225,7 @@ import WhopSDK
                 ipLatitude: Nullable<Double>.value(1.1),
                 ipLongitude: Nullable<Double>.value(1.1),
                 ipRegion: Nullable<String>.value("ip_region"),
-                nameEmailSimilarity: Nullable<Double>.value(0.31),
+                nameEmailSimilarity: Nullable<Double>.value(1),
                 relatedCustomersCount: Nullable<Int>.value(0),
                 relatedPaymentsCount: Nullable<Int>.value(0),
                 shippingCountryMatchesIp: Nullable<Bool>.value(true)
@@ -9393,7 +9393,7 @@ import WhopSDK
                     "ip_latitude": 1.1,
                     "ip_longitude": 1.1,
                     "ip_region": "ip_region",
-                    "name_email_similarity": 0.31,
+                    "name_email_similarity": 1,
                     "related_customers_count": 0,
                     "related_payments_count": 0,
                     "shipping_country_matches_ip": true
@@ -9733,7 +9733,7 @@ import WhopSDK
                 ipLatitude: Nullable<Double>.value(1.1),
                 ipLongitude: Nullable<Double>.value(1.1),
                 ipRegion: Nullable<String>.value("ip_region"),
-                nameEmailSimilarity: Nullable<Double>.value(0.31),
+                nameEmailSimilarity: Nullable<Double>.value(1),
                 relatedCustomersCount: Nullable<Int>.value(0),
                 relatedPaymentsCount: Nullable<Int>.value(0),
                 shippingCountryMatchesIp: Nullable<Bool>.value(true)
@@ -10899,7 +10899,7 @@ import WhopSDK
                     "ip_latitude": 1.1,
                     "ip_longitude": 1.1,
                     "ip_region": "ip_region",
-                    "name_email_similarity": 0.31,
+                    "name_email_similarity": 1,
                     "related_customers_count": 0,
                     "related_payments_count": 0,
                     "shipping_country_matches_ip": true
@@ -11239,7 +11239,7 @@ import WhopSDK
                 ipLatitude: Nullable<Double>.value(1.1),
                 ipLongitude: Nullable<Double>.value(1.1),
                 ipRegion: Nullable<String>.value("ip_region"),
-                nameEmailSimilarity: Nullable<Double>.value(0.31),
+                nameEmailSimilarity: Nullable<Double>.value(1),
                 relatedCustomersCount: Nullable<Int>.value(0),
                 relatedPaymentsCount: Nullable<Int>.value(0),
                 shippingCountryMatchesIp: Nullable<Bool>.value(true)
