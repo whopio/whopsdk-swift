@@ -1034,6 +1034,81 @@ import WhopSDK
                             "percentage": null
                           },
                           "source": "default"
+                        },
+                        "gh": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "ke": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "ph": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "rw": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "ug": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
                         }
                       },
                       "reset": {
@@ -1072,7 +1147,577 @@ import WhopSDK
                       "percentage": null,
                       "region": null,
                       "regions": {
+                        "ae": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "ar": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "au": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "bd": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "bo": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "br": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "ca": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "cl": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
                         "co": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "cr": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "do": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "ec": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "eu": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "gh": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "gt": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "hk": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "hn": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "id": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "il": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "in": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "jp": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "ke": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "lk": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "mx": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "my": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "ng": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "np": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "pe": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "ph": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "pk": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "rw": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "sg": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "th": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "tr": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "ug": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "uk": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "uy": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "vn": {
+                          "default": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "fixed": null,
+                          "maximum": null,
+                          "minimum": null,
+                          "percentage": null,
+                          "reset": {
+                            "fixed": null,
+                            "percentage": null
+                          },
+                          "source": "default"
+                        },
+                        "za": {
                           "default": {
                             "fixed": null,
                             "percentage": null
@@ -3973,6 +4618,81 @@ import WhopSDK
                                 percentage: .null
                             ),
                             source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "gh": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "ke": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "ph": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "rw": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "ug": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
                         )
                     ],
                     reset: AccountFeeRate(
@@ -4011,7 +4731,577 @@ import WhopSDK
                     percentage: .null,
                     region: .null,
                     regions: [
+                        "ae": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "ar": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "au": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "bd": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "bo": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "br": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "ca": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "cl": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
                         "co": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "cr": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "do": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "ec": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "eu": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "gh": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "gt": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "hk": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "hn": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "id": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "il": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "in": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "jp": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "ke": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "lk": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "mx": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "my": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "ng": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "np": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "pe": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "ph": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "pk": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "rw": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "sg": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "th": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "tr": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "ug": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "uk": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "uy": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "vn": AccountFeeRegionalRate(
+                            default: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            fixed: .null,
+                            maximum: .null,
+                            minimum: .null,
+                            percentage: .null,
+                            reset: AccountFeeRate(
+                                fixed: .null,
+                                percentage: .null
+                            ),
+                            source: Nullable<AccountFeeRegionalRateSource>.value(AccountFeeRegionalRateSource.default)
+                        ), 
+                        "za": AccountFeeRegionalRate(
                             default: AccountFeeRate(
                                 fixed: .null,
                                 percentage: .null

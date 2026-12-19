@@ -27,4 +27,21 @@ public enum AccountFeeRegion: String, Codable, Hashable, CaseIterable, Sendable 
     case py
     case bo
     case za
+    case `in`
+    case id
+    case pk
+    case ae
+    case hk
+    case np
+    case tr
+    case bd
+    case vn
+    case gh
+    case ug
+    case rw
+    case th
+    case jp
+    case sg
+    case il
+    case lk
 }
