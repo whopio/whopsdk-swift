@@ -1564,6 +1564,7 @@ Sources/Schemas/FinancingAccessChangeObject.swift
 Sources/Schemas/FinancingAccessChangeProvider.swift
 Sources/Schemas/FinancingAccessChangeReason.swift
 Sources/Schemas/FinancingApplication.swift
+Sources/Schemas/FinancingApplicationAlsoAppliedForItem.swift
 Sources/Schemas/FinancingApplicationStatus.swift
 Sources/Schemas/FinancingProvider.swift
 Sources/Schemas/FinancingProviderAction.swift

@@ -12,6 +12,9 @@ import WhopSDK
                   "data": [
                     {
                       "account_id": "biz_xxxxxxxxxxxxxx",
+                      "also_applied_for": [
+                        "paypal"
+                      ],
                       "created_at": "2026-01-01T12:00:00.000Z",
                       "feedback": "feedback",
                       "id": "inrq_xxxxxxxxxxxxxx",
@@ -107,6 +110,9 @@ import WhopSDK
             data: [
                 FinancingApplication(
                     accountId: "biz_xxxxxxxxxxxxxx",
+                    alsoAppliedFor: Optional([
+                        FinancingApplicationAlsoAppliedForItem.paypal
+                    ]),
                     createdAt: "2026-01-01T12:00:00.000Z",
                     feedback: Optional(Nullable<String>.value("feedback")),
                     id: "inrq_xxxxxxxxxxxxxx",
@@ -203,6 +209,10 @@ import WhopSDK
                   "data": [
                     {
                       "account_id": "account_id",
+                      "also_applied_for": [
+                        "paypal",
+                        "paypal"
+                      ],
                       "created_at": "created_at",
                       "feedback": "feedback",
                       "id": "id",
@@ -392,6 +402,10 @@ import WhopSDK
                     },
                     {
                       "account_id": "account_id",
+                      "also_applied_for": [
+                        "paypal",
+                        "paypal"
+                      ],
                       "created_at": "created_at",
                       "feedback": "feedback",
                       "id": "id",
@@ -599,6 +613,10 @@ import WhopSDK
             data: [
                 FinancingApplication(
                     accountId: "account_id",
+                    alsoAppliedFor: Optional([
+                        FinancingApplicationAlsoAppliedForItem.paypal,
+                        FinancingApplicationAlsoAppliedForItem.paypal
+                    ]),
                     createdAt: "created_at",
                     feedback: Optional(Nullable<String>.value("feedback")),
                     id: "id",
@@ -796,6 +814,10 @@ import WhopSDK
                 ),
                 FinancingApplication(
                     accountId: "account_id",
+                    alsoAppliedFor: Optional([
+                        FinancingApplicationAlsoAppliedForItem.paypal,
+                        FinancingApplicationAlsoAppliedForItem.paypal
+                    ]),
                     createdAt: "created_at",
                     feedback: Optional(Nullable<String>.value("feedback")),
                     id: "id",
@@ -1010,6 +1032,9 @@ import WhopSDK
                 #"""
                 {
                   "account_id": "biz_xxxxxxxxxxxxxx",
+                  "also_applied_for": [
+                    "paypal"
+                  ],
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "feedback": "feedback",
                   "id": "inrq_xxxxxxxxxxxxxx",
@@ -1095,6 +1120,9 @@ import WhopSDK
         )
         let expectedResponse = FinancingApplication(
             accountId: "biz_xxxxxxxxxxxxxx",
+            alsoAppliedFor: Optional([
+                FinancingApplicationAlsoAppliedForItem.paypal
+            ]),
             createdAt: "2026-01-01T12:00:00.000Z",
             feedback: Optional(Nullable<String>.value("feedback")),
             id: "inrq_xxxxxxxxxxxxxx",
@@ -1184,6 +1212,10 @@ import WhopSDK
                 #"""
                 {
                   "account_id": "account_id",
+                  "also_applied_for": [
+                    "paypal",
+                    "paypal"
+                  ],
                   "created_at": "created_at",
                   "feedback": "feedback",
                   "id": "id",
@@ -1417,6 +1449,10 @@ import WhopSDK
         )
         let expectedResponse = FinancingApplication(
             accountId: "account_id",
+            alsoAppliedFor: Optional([
+                FinancingApplicationAlsoAppliedForItem.paypal,
+                FinancingApplicationAlsoAppliedForItem.paypal
+            ]),
             createdAt: "created_at",
             feedback: Optional(Nullable<String>.value("feedback")),
             id: "id",
@@ -1662,6 +1698,9 @@ import WhopSDK
                 #"""
                 {
                   "account_id": "biz_xxxxxxxxxxxxxx",
+                  "also_applied_for": [
+                    "paypal"
+                  ],
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "feedback": "feedback",
                   "id": "inrq_xxxxxxxxxxxxxx",
@@ -1747,6 +1786,9 @@ import WhopSDK
         )
         let expectedResponse = FinancingApplication(
             accountId: "biz_xxxxxxxxxxxxxx",
+            alsoAppliedFor: Optional([
+                FinancingApplicationAlsoAppliedForItem.paypal
+            ]),
             createdAt: "2026-01-01T12:00:00.000Z",
             feedback: Optional(Nullable<String>.value("feedback")),
             id: "inrq_xxxxxxxxxxxxxx",
@@ -1836,6 +1878,10 @@ import WhopSDK
                 #"""
                 {
                   "account_id": "account_id",
+                  "also_applied_for": [
+                    "paypal",
+                    "paypal"
+                  ],
                   "created_at": "created_at",
                   "feedback": "feedback",
                   "id": "id",
@@ -2069,6 +2115,10 @@ import WhopSDK
         )
         let expectedResponse = FinancingApplication(
             accountId: "account_id",
+            alsoAppliedFor: Optional([
+                FinancingApplicationAlsoAppliedForItem.paypal,
+                FinancingApplicationAlsoAppliedForItem.paypal
+            ]),
             createdAt: "created_at",
             feedback: Optional(Nullable<String>.value("feedback")),
             id: "id",
@@ -2314,6 +2364,9 @@ import WhopSDK
                 #"""
                 {
                   "account_id": "biz_xxxxxxxxxxxxxx",
+                  "also_applied_for": [
+                    "paypal"
+                  ],
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "feedback": "feedback",
                   "id": "inrq_xxxxxxxxxxxxxx",
@@ -2399,6 +2452,9 @@ import WhopSDK
         )
         let expectedResponse = FinancingApplication(
             accountId: "biz_xxxxxxxxxxxxxx",
+            alsoAppliedFor: Optional([
+                FinancingApplicationAlsoAppliedForItem.paypal
+            ]),
             createdAt: "2026-01-01T12:00:00.000Z",
             feedback: Optional(Nullable<String>.value("feedback")),
             id: "inrq_xxxxxxxxxxxxxx",
@@ -2493,6 +2549,10 @@ import WhopSDK
                 #"""
                 {
                   "account_id": "account_id",
+                  "also_applied_for": [
+                    "paypal",
+                    "paypal"
+                  ],
                   "created_at": "created_at",
                   "feedback": "feedback",
                   "id": "id",
@@ -2726,6 +2786,10 @@ import WhopSDK
         )
         let expectedResponse = FinancingApplication(
             accountId: "account_id",
+            alsoAppliedFor: Optional([
+                FinancingApplicationAlsoAppliedForItem.paypal,
+                FinancingApplicationAlsoAppliedForItem.paypal
+            ]),
             createdAt: "created_at",
             feedback: Optional(Nullable<String>.value("feedback")),
             id: "id",
@@ -2979,6 +3043,9 @@ import WhopSDK
                 #"""
                 {
                   "account_id": "biz_xxxxxxxxxxxxxx",
+                  "also_applied_for": [
+                    "paypal"
+                  ],
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "feedback": "feedback",
                   "id": "inrq_xxxxxxxxxxxxxx",
@@ -3064,6 +3131,9 @@ import WhopSDK
         )
         let expectedResponse = FinancingApplication(
             accountId: "biz_xxxxxxxxxxxxxx",
+            alsoAppliedFor: Optional([
+                FinancingApplicationAlsoAppliedForItem.paypal
+            ]),
             createdAt: "2026-01-01T12:00:00.000Z",
             feedback: Optional(Nullable<String>.value("feedback")),
             id: "inrq_xxxxxxxxxxxxxx",
@@ -3157,6 +3227,10 @@ import WhopSDK
                 #"""
                 {
                   "account_id": "account_id",
+                  "also_applied_for": [
+                    "paypal",
+                    "paypal"
+                  ],
                   "created_at": "created_at",
                   "feedback": "feedback",
                   "id": "id",
@@ -3390,6 +3464,10 @@ import WhopSDK
         )
         let expectedResponse = FinancingApplication(
             accountId: "account_id",
+            alsoAppliedFor: Optional([
+                FinancingApplicationAlsoAppliedForItem.paypal,
+                FinancingApplicationAlsoAppliedForItem.paypal
+            ]),
             createdAt: "created_at",
             feedback: Optional(Nullable<String>.value("feedback")),
             id: "id",

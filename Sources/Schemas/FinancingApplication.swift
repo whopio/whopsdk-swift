@@ -3,6 +3,7 @@ import Foundation
 public struct FinancingApplication: Codable, Hashable, Sendable {
     /// The ID of the merchant account applying for payment financing, starting with biz_.
     public let accountId: String
+    public let alsoAppliedFor: [FinancingApplicationAlsoAppliedForItem]?
     /// When the application was created, as an ISO 8601 timestamp.
     public let createdAt: String
     /// Public review feedback when more information is requested or the application is denied. Internal notes are never included.
@@ -21,6 +22,7 @@ public struct FinancingApplication: Codable, Hashable, Sendable {
 
     public init(
         accountId: String,
+        alsoAppliedFor: [FinancingApplicationAlsoAppliedForItem]? = nil,
         createdAt: String,
         feedback: Nullable<String>? = nil,
         id: String,
@@ -31,6 +33,7 @@ public struct FinancingApplication: Codable, Hashable, Sendable {
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.accountId = accountId
+        self.alsoAppliedFor = alsoAppliedFor
         self.createdAt = createdAt
         self.feedback = feedback
         self.id = id
@@ -44,6 +47,7 @@ public struct FinancingApplication: Codable, Hashable, Sendable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.accountId = try container.decode(String.self, forKey: .accountId)
+        self.alsoAppliedFor = try container.decodeIfPresent([FinancingApplicationAlsoAppliedForItem].self, forKey: .alsoAppliedFor)
         self.createdAt = try container.decode(String.self, forKey: .createdAt)
         self.feedback = try container.decodeNullableIfPresent(String.self, forKey: .feedback)
         self.id = try container.decode(String.self, forKey: .id)
@@ -58,6 +62,7 @@ public struct FinancingApplication: Codable, Hashable, Sendable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.accountId, forKey: .accountId)
+        try container.encodeIfPresent(self.alsoAppliedFor, forKey: .alsoAppliedFor)
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encodeNullableIfPresent(self.feedback, forKey: .feedback)
         try container.encode(self.id, forKey: .id)
@@ -70,6 +75,7 @@ public struct FinancingApplication: Codable, Hashable, Sendable {
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
         case accountId = "account_id"
+        case alsoAppliedFor = "also_applied_for"
         case createdAt = "created_at"
         case feedback
         case id

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Price answer, such as `max_product_price`. `null` clears the price.
+/// Price answer, such as `max_product_price`. At least 2,500 USD, or the same in another currency. `null` clears the price.
 public struct UpdateFinancingApplicationsRequestAnswersItemMoney: Codable, Hashable, Sendable {
     /// Positive exact decimal amount in major units, such as 1234.56. At most 12 whole digits and the currency's fractional precision.
     public let amount: String
