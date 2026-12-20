@@ -23,8 +23,6 @@ public struct Account: Codable, Hashable, Sendable {
     public let cardPresentReadiness: Nullable<[AccountCardPresentReadiness]>
     /// Whop Cards application details for the account. Returned on `list`, `retrieve`, and `me` for callers with `company:balance:read` scope; `null` otherwise, or when the account has no card application or blocking application review.
     public let cards: Nullable<AccountCards>
-    /// The account's saved preference for offering optional buyer VAT/tax ID entry. Checkouts where Whop collects and remits tax offer entry automatically, regardless of this preference. Does not require a VAT ID to purchase.
-    public let collectVatId: Bool
     /// Company formation state for the account, managed through [Form Company](/api-reference/accounts/form-company). A `draft` `status` until the formation checkout is paid, then filing progress with downloadable documents and signatures awaiting action. Empty when the formation state is temporarily unavailable.
     public let companyFormation: AccountCompanyFormation
     /// Country where the account is located.
@@ -95,8 +93,6 @@ public struct Account: Codable, Hashable, Sendable {
     public let platformCredits: [Money]
     /// The account's privacy policy document, or `null` if they have not published one.
     public let privacyPolicy: Nullable<File>
-    /// Default tax code for the account's products. `null` when the account has no default tax code.
-    public let productTaxCode: Nullable<[String: JSONValue]>
     /// Published customer reviews across this account's products.
     public let publishedReviewsCount: Int
     /// DEPRECATED: Use the `GET /economic_intelligence?account_id={account_id}` endpoint instead.
@@ -132,12 +128,8 @@ public struct Account: Codable, Hashable, Sendable {
     public let storePageConfig: AccountStorePageConfig
     /// Target audience for this account.
     public let targetAudience: Nullable<String>
-    public let taxCollectionEnabledStates: [String]
-    public let taxIdentifiers: [AccountTaxIdentifier]
-    /// Who calculates and remits tax for the account. `whop` means Whop calculates and remits. `self` means Whop calculates, and the account collects and remits. `none` means neither, and the account is responsible. New businesses start on `whop`, and new connected accounts start on `none`. `null` means the account has no setting yet.
-    public let taxRemittedBy: Nullable<AccountTaxRemittedBy>
-    /// How tax is applied to the account's prices: `inclusive` (tax included in the listed price) or `exclusive` (tax added on top). Defaults to `exclusive` when unset; `null` only when the account has no payment connection.
-    public let taxType: Nullable<AccountTaxType>
+    /// Tax settings and registrations for this account.
+    public let tax: AccountTax
     /// The account's terms of service document, or `null` if they have not published one.
     public let termsOfService: Nullable<File>
     /// 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` uses the standard checkout flow.
@@ -180,7 +172,6 @@ public struct Account: Codable, Hashable, Sendable {
         capabilities: Nullable<AccountCapabilities>,
         cardPresentReadiness: Nullable<[AccountCardPresentReadiness]>,
         cards: Nullable<AccountCards>,
-        collectVatId: Bool,
         companyFormation: AccountCompanyFormation,
         country: Nullable<String>,
         createdAt: String,
@@ -217,7 +208,6 @@ public struct Account: Codable, Hashable, Sendable {
         paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>,
         platformCredits: [Money],
         privacyPolicy: Nullable<File>,
-        productTaxCode: Nullable<[String: JSONValue]>,
         publishedReviewsCount: Int,
         recommendedActions: Nullable<[AccountRecommendedAction]>,
         reports: TeamReports? = nil,
@@ -237,10 +227,7 @@ public struct Account: Codable, Hashable, Sendable {
         statusReason: Nullable<String>,
         storePageConfig: AccountStorePageConfig,
         targetAudience: Nullable<String>,
-        taxCollectionEnabledStates: [String],
-        taxIdentifiers: [AccountTaxIdentifier],
-        taxRemittedBy: Nullable<AccountTaxRemittedBy>,
-        taxType: Nullable<AccountTaxType>,
+        tax: AccountTax,
         termsOfService: Nullable<File>,
         threeDsLevel: Nullable<AccountThreeDsLevel>,
         title: String,
@@ -268,7 +255,6 @@ public struct Account: Codable, Hashable, Sendable {
         self.capabilities = capabilities
         self.cardPresentReadiness = cardPresentReadiness
         self.cards = cards
-        self.collectVatId = collectVatId
         self.companyFormation = companyFormation
         self.country = country
         self.createdAt = createdAt
@@ -305,7 +291,6 @@ public struct Account: Codable, Hashable, Sendable {
         self.paymentMethodConfiguration = paymentMethodConfiguration
         self.platformCredits = platformCredits
         self.privacyPolicy = privacyPolicy
-        self.productTaxCode = productTaxCode
         self.publishedReviewsCount = publishedReviewsCount
         self.recommendedActions = recommendedActions
         self.reports = reports
@@ -325,10 +310,7 @@ public struct Account: Codable, Hashable, Sendable {
         self.statusReason = statusReason
         self.storePageConfig = storePageConfig
         self.targetAudience = targetAudience
-        self.taxCollectionEnabledStates = taxCollectionEnabledStates
-        self.taxIdentifiers = taxIdentifiers
-        self.taxRemittedBy = taxRemittedBy
-        self.taxType = taxType
+        self.tax = tax
         self.termsOfService = termsOfService
         self.threeDsLevel = threeDsLevel
         self.title = title
@@ -359,7 +341,6 @@ public struct Account: Codable, Hashable, Sendable {
         self.capabilities = try container.decode(Nullable<AccountCapabilities>.self, forKey: .capabilities)
         self.cardPresentReadiness = try container.decode(Nullable<[AccountCardPresentReadiness]>.self, forKey: .cardPresentReadiness)
         self.cards = try container.decode(Nullable<AccountCards>.self, forKey: .cards)
-        self.collectVatId = try container.decode(Bool.self, forKey: .collectVatId)
         self.companyFormation = try container.decode(AccountCompanyFormation.self, forKey: .companyFormation)
         self.country = try container.decode(Nullable<String>.self, forKey: .country)
         self.createdAt = try container.decode(String.self, forKey: .createdAt)
@@ -396,7 +377,6 @@ public struct Account: Codable, Hashable, Sendable {
         self.paymentMethodConfiguration = try container.decode(Nullable<CheckoutSessionPaymentMethodConfiguration>.self, forKey: .paymentMethodConfiguration)
         self.platformCredits = try container.decode([Money].self, forKey: .platformCredits)
         self.privacyPolicy = try container.decode(Nullable<File>.self, forKey: .privacyPolicy)
-        self.productTaxCode = try container.decode(Nullable<[String: JSONValue]>.self, forKey: .productTaxCode)
         self.publishedReviewsCount = try container.decode(Int.self, forKey: .publishedReviewsCount)
         self.recommendedActions = try container.decode(Nullable<[AccountRecommendedAction]>.self, forKey: .recommendedActions)
         self.reports = try container.decodeIfPresent(TeamReports.self, forKey: .reports)
@@ -416,10 +396,7 @@ public struct Account: Codable, Hashable, Sendable {
         self.statusReason = try container.decode(Nullable<String>.self, forKey: .statusReason)
         self.storePageConfig = try container.decode(AccountStorePageConfig.self, forKey: .storePageConfig)
         self.targetAudience = try container.decode(Nullable<String>.self, forKey: .targetAudience)
-        self.taxCollectionEnabledStates = try container.decode([String].self, forKey: .taxCollectionEnabledStates)
-        self.taxIdentifiers = try container.decode([AccountTaxIdentifier].self, forKey: .taxIdentifiers)
-        self.taxRemittedBy = try container.decode(Nullable<AccountTaxRemittedBy>.self, forKey: .taxRemittedBy)
-        self.taxType = try container.decode(Nullable<AccountTaxType>.self, forKey: .taxType)
+        self.tax = try container.decode(AccountTax.self, forKey: .tax)
         self.termsOfService = try container.decode(Nullable<File>.self, forKey: .termsOfService)
         self.threeDsLevel = try container.decode(Nullable<AccountThreeDsLevel>.self, forKey: .threeDsLevel)
         self.title = try container.decode(String.self, forKey: .title)
@@ -451,7 +428,6 @@ public struct Account: Codable, Hashable, Sendable {
         try container.encode(self.capabilities, forKey: .capabilities)
         try container.encode(self.cardPresentReadiness, forKey: .cardPresentReadiness)
         try container.encode(self.cards, forKey: .cards)
-        try container.encode(self.collectVatId, forKey: .collectVatId)
         try container.encode(self.companyFormation, forKey: .companyFormation)
         try container.encode(self.country, forKey: .country)
         try container.encode(self.createdAt, forKey: .createdAt)
@@ -488,7 +464,6 @@ public struct Account: Codable, Hashable, Sendable {
         try container.encode(self.paymentMethodConfiguration, forKey: .paymentMethodConfiguration)
         try container.encode(self.platformCredits, forKey: .platformCredits)
         try container.encode(self.privacyPolicy, forKey: .privacyPolicy)
-        try container.encode(self.productTaxCode, forKey: .productTaxCode)
         try container.encode(self.publishedReviewsCount, forKey: .publishedReviewsCount)
         try container.encode(self.recommendedActions, forKey: .recommendedActions)
         try container.encodeIfPresent(self.reports, forKey: .reports)
@@ -508,10 +483,7 @@ public struct Account: Codable, Hashable, Sendable {
         try container.encode(self.statusReason, forKey: .statusReason)
         try container.encode(self.storePageConfig, forKey: .storePageConfig)
         try container.encode(self.targetAudience, forKey: .targetAudience)
-        try container.encode(self.taxCollectionEnabledStates, forKey: .taxCollectionEnabledStates)
-        try container.encode(self.taxIdentifiers, forKey: .taxIdentifiers)
-        try container.encode(self.taxRemittedBy, forKey: .taxRemittedBy)
-        try container.encode(self.taxType, forKey: .taxType)
+        try container.encode(self.tax, forKey: .tax)
         try container.encode(self.termsOfService, forKey: .termsOfService)
         try container.encode(self.threeDsLevel, forKey: .threeDsLevel)
         try container.encode(self.title, forKey: .title)
@@ -541,7 +513,6 @@ public struct Account: Codable, Hashable, Sendable {
         case capabilities
         case cardPresentReadiness = "card_present_readiness"
         case cards
-        case collectVatId = "collect_vat_id"
         case companyFormation = "company_formation"
         case country
         case createdAt = "created_at"
@@ -578,7 +549,6 @@ public struct Account: Codable, Hashable, Sendable {
         case paymentMethodConfiguration = "payment_method_configuration"
         case platformCredits = "platform_credits"
         case privacyPolicy = "privacy_policy"
-        case productTaxCode = "product_tax_code"
         case publishedReviewsCount = "published_reviews_count"
         case recommendedActions = "recommended_actions"
         case reports
@@ -598,10 +568,7 @@ public struct Account: Codable, Hashable, Sendable {
         case statusReason = "status_reason"
         case storePageConfig = "store_page_config"
         case targetAudience = "target_audience"
-        case taxCollectionEnabledStates = "tax_collection_enabled_states"
-        case taxIdentifiers = "tax_identifiers"
-        case taxRemittedBy = "tax_remitted_by"
-        case taxType = "tax_type"
+        case tax
         case termsOfService = "terms_of_service"
         case threeDsLevel = "three_ds_level"
         case title

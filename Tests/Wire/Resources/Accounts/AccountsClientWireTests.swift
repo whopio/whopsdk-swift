@@ -108,7 +108,6 @@ import WhopSDK
                         "kind": null,
                         "status": "approved"
                       },
-                      "collect_vat_id": false,
                       "company_formation": {
                         "documents": [
                           {
@@ -356,11 +355,6 @@ import WhopSDK
                         "waveform_url": null,
                         "width": 100
                       },
-                      "product_tax_code": {
-                        "id": "ptc_xxxxxxxxxxxxxx",
-                        "name": "Services",
-                        "product_type": "services"
-                      },
                       "published_reviews_count": 0,
                       "recommended_actions": [
                         {
@@ -505,22 +499,33 @@ import WhopSDK
                         "whop_affiliate_link": true
                       },
                       "target_audience": "Owners of new and enthusiast vehicles in Austin, TX",
-                      "tax_collection_enabled_states": [
-                        "AL"
-                      ],
-                      "tax_identifiers": [
-                        {
-                          "id": "txid_xxxxxxxxxxxxxx",
-                          "tax_id_type": "ad_nrt",
-                          "tax_id_value": "DE123456789",
-                          "validation": {
-                            "reason": null,
-                            "status": "unverified"
+                      "tax": {
+                        "collect_buyer_tax_id": true,
+                        "collection_enabled_states": [
+                          "TX"
+                        ],
+                        "default_product_tax_code": {
+                          "id": "ptc_xxxxxxxxxxxxxx",
+                          "name": "Services",
+                          "product_type": "physical"
+                        },
+                        "identifiers": [
+                          {
+                            "country": "DE",
+                            "id": "txid_xxxxxxxxxxxxxx",
+                            "last4": "6789",
+                            "type": "ad_nrt",
+                            "validation": {
+                              "reason": null,
+                              "status": "unverified"
+                            },
+                            "value": "DE123456789"
                           }
-                        }
-                      ],
-                      "tax_remitted_by": "whop",
-                      "tax_type": "inclusive",
+                        ],
+                        "price_behavior": null,
+                        "remitted_by": null,
+                        "vat_registration_status": null
+                      },
                       "terms_of_service": {
                         "blurhash": "LA6bDXT$E3b:R6i+RibEIWbp%ej1",
                         "content_type": "image/png",
@@ -828,7 +833,6 @@ import WhopSDK
                         kind: .null,
                         status: AccountCardsStatus.approved
                     )),
-                    collectVatId: false,
                     companyFormation: AccountCompanyFormation(
                         documents: Optional([
                             AccountCompanyFormationDocument(
@@ -1076,11 +1080,6 @@ import WhopSDK
                         waveformUrl: .null,
                         width: Nullable<Int>.value(100)
                     )),
-                    productTaxCode: Nullable<[String: JSONValue]>.value([
-                        "id": JSONValue.string("ptc_xxxxxxxxxxxxxx"), 
-                        "name": JSONValue.string("Services"), 
-                        "product_type": JSONValue.string("services")
-                    ]),
                     publishedReviewsCount: 0,
                     recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                         AccountRecommendedAction(
@@ -1225,22 +1224,33 @@ import WhopSDK
                         whopAffiliateLink: true
                     ),
                     targetAudience: Nullable<String>.value("Owners of new and enthusiast vehicles in Austin, TX"),
-                    taxCollectionEnabledStates: [
-                        "AL"
-                    ],
-                    taxIdentifiers: [
-                        AccountTaxIdentifier(
-                            id: "txid_xxxxxxxxxxxxxx",
-                            taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                            taxIdValue: "DE123456789",
-                            validation: AccountTaxValidation(
-                                reason: .null,
-                                status: AccountTaxValidationStatus.unverified
+                    tax: AccountTax(
+                        collectBuyerTaxId: true,
+                        collectionEnabledStates: [
+                            "TX"
+                        ],
+                        defaultProductTaxCode: Nullable<AccountDefaultProductTaxCode>.value(AccountDefaultProductTaxCode(
+                            id: "ptc_xxxxxxxxxxxxxx",
+                            name: "Services",
+                            productType: AccountDefaultProductTaxCodeProductType.physical
+                        )),
+                        identifiers: [
+                            AccountTaxRegistration(
+                                country: Nullable<String>.value("DE"),
+                                id: "txid_xxxxxxxxxxxxxx",
+                                last4: "6789",
+                                type: AccountTaxRegistrationType.adNrt,
+                                validation: AccountTaxValidation(
+                                    reason: .null,
+                                    status: AccountTaxValidationStatus.unverified
+                                ),
+                                value: Nullable<String>.value("DE123456789")
                             )
-                        )
-                    ],
-                    taxRemittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
-                    taxType: Nullable<AccountTaxType>.value(AccountTaxType.inclusive),
+                        ],
+                        priceBehavior: .null,
+                        remittedBy: .null,
+                        vatRegistrationStatus: .null
+                    ),
                     termsOfService: Nullable<File>.value(File(
                         blurhash: Nullable<String>.value("LA6bDXT$E3b:R6i+RibEIWbp%ej1"),
                         contentType: Nullable<String>.value("image/png"),
@@ -1591,7 +1601,6 @@ import WhopSDK
                         "kind": "individual",
                         "status": "approved"
                       },
-                      "collect_vat_id": true,
                       "company_formation": {
                         "documents": [
                           {
@@ -1882,11 +1891,6 @@ import WhopSDK
                         "waveform_url": "waveform_url",
                         "width": 1
                       },
-                      "product_tax_code": {
-                        "product_tax_code": {
-                          "key": "value"
-                        }
-                      },
                       "published_reviews_count": 1,
                       "recommended_actions": [
                         {
@@ -2102,32 +2106,45 @@ import WhopSDK
                         "whop_affiliate_link": true
                       },
                       "target_audience": "target_audience",
-                      "tax_collection_enabled_states": [
-                        "tax_collection_enabled_states",
-                        "tax_collection_enabled_states"
-                      ],
-                      "tax_identifiers": [
-                        {
+                      "tax": {
+                        "collect_buyer_tax_id": true,
+                        "collection_enabled_states": [
+                          "collection_enabled_states",
+                          "collection_enabled_states"
+                        ],
+                        "default_product_tax_code": {
                           "id": "id",
-                          "tax_id_type": "ad_nrt",
-                          "tax_id_value": "tax_id_value",
-                          "validation": {
-                            "reason": "invalid_format",
-                            "status": "unverified"
-                          }
+                          "name": "name",
+                          "product_type": "physical"
                         },
-                        {
-                          "id": "id",
-                          "tax_id_type": "ad_nrt",
-                          "tax_id_value": "tax_id_value",
-                          "validation": {
-                            "reason": "invalid_format",
-                            "status": "unverified"
+                        "identifiers": [
+                          {
+                            "country": "country",
+                            "id": "id",
+                            "last4": "last4",
+                            "type": "ad_nrt",
+                            "validation": {
+                              "reason": "invalid_format",
+                              "status": "unverified"
+                            },
+                            "value": "value"
+                          },
+                          {
+                            "country": "country",
+                            "id": "id",
+                            "last4": "last4",
+                            "type": "ad_nrt",
+                            "validation": {
+                              "reason": "invalid_format",
+                              "status": "unverified"
+                            },
+                            "value": "value"
                           }
-                        }
-                      ],
-                      "tax_remitted_by": "whop",
-                      "tax_type": "inclusive",
+                        ],
+                        "price_behavior": "inclusive",
+                        "remitted_by": "whop",
+                        "vat_registration_status": "registered"
+                      },
                       "terms_of_service": {
                         "blurhash": "blurhash",
                         "content_type": "content_type",
@@ -2423,7 +2440,6 @@ import WhopSDK
                         "kind": "individual",
                         "status": "approved"
                       },
-                      "collect_vat_id": true,
                       "company_formation": {
                         "documents": [
                           {
@@ -2714,11 +2730,6 @@ import WhopSDK
                         "waveform_url": "waveform_url",
                         "width": 1
                       },
-                      "product_tax_code": {
-                        "product_tax_code": {
-                          "key": "value"
-                        }
-                      },
                       "published_reviews_count": 1,
                       "recommended_actions": [
                         {
@@ -2934,32 +2945,45 @@ import WhopSDK
                         "whop_affiliate_link": true
                       },
                       "target_audience": "target_audience",
-                      "tax_collection_enabled_states": [
-                        "tax_collection_enabled_states",
-                        "tax_collection_enabled_states"
-                      ],
-                      "tax_identifiers": [
-                        {
+                      "tax": {
+                        "collect_buyer_tax_id": true,
+                        "collection_enabled_states": [
+                          "collection_enabled_states",
+                          "collection_enabled_states"
+                        ],
+                        "default_product_tax_code": {
                           "id": "id",
-                          "tax_id_type": "ad_nrt",
-                          "tax_id_value": "tax_id_value",
-                          "validation": {
-                            "reason": "invalid_format",
-                            "status": "unverified"
-                          }
+                          "name": "name",
+                          "product_type": "physical"
                         },
-                        {
-                          "id": "id",
-                          "tax_id_type": "ad_nrt",
-                          "tax_id_value": "tax_id_value",
-                          "validation": {
-                            "reason": "invalid_format",
-                            "status": "unverified"
+                        "identifiers": [
+                          {
+                            "country": "country",
+                            "id": "id",
+                            "last4": "last4",
+                            "type": "ad_nrt",
+                            "validation": {
+                              "reason": "invalid_format",
+                              "status": "unverified"
+                            },
+                            "value": "value"
+                          },
+                          {
+                            "country": "country",
+                            "id": "id",
+                            "last4": "last4",
+                            "type": "ad_nrt",
+                            "validation": {
+                              "reason": "invalid_format",
+                              "status": "unverified"
+                            },
+                            "value": "value"
                           }
-                        }
-                      ],
-                      "tax_remitted_by": "whop",
-                      "tax_type": "inclusive",
+                        ],
+                        "price_behavior": "inclusive",
+                        "remitted_by": "whop",
+                        "vat_registration_status": "registered"
+                      },
                       "terms_of_service": {
                         "blurhash": "blurhash",
                         "content_type": "content_type",
@@ -3277,7 +3301,6 @@ import WhopSDK
                         kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                         status: AccountCardsStatus.approved
                     )),
-                    collectVatId: true,
                     companyFormation: AccountCompanyFormation(
                         documents: Optional([
                             AccountCompanyFormationDocument(
@@ -3578,13 +3601,6 @@ import WhopSDK
                         waveformUrl: Nullable<String>.value("waveform_url"),
                         width: Nullable<Int>.value(1)
                     )),
-                    productTaxCode: Nullable<[String: JSONValue]>.value([
-                        "product_tax_code": JSONValue.object(
-                            [
-                                "key": JSONValue.string("value")
-                            ]
-                        )
-                    ]),
                     publishedReviewsCount: 1,
                     recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                         AccountRecommendedAction(
@@ -3804,32 +3820,45 @@ import WhopSDK
                         whopAffiliateLink: true
                     ),
                     targetAudience: Nullable<String>.value("target_audience"),
-                    taxCollectionEnabledStates: [
-                        "tax_collection_enabled_states",
-                        "tax_collection_enabled_states"
-                    ],
-                    taxIdentifiers: [
-                        AccountTaxIdentifier(
+                    tax: AccountTax(
+                        collectBuyerTaxId: true,
+                        collectionEnabledStates: [
+                            "collection_enabled_states",
+                            "collection_enabled_states"
+                        ],
+                        defaultProductTaxCode: Nullable<AccountDefaultProductTaxCode>.value(AccountDefaultProductTaxCode(
                             id: "id",
-                            taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                            taxIdValue: "tax_id_value",
-                            validation: AccountTaxValidation(
-                                reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
-                                status: AccountTaxValidationStatus.unverified
+                            name: "name",
+                            productType: AccountDefaultProductTaxCodeProductType.physical
+                        )),
+                        identifiers: [
+                            AccountTaxRegistration(
+                                country: Nullable<String>.value("country"),
+                                id: "id",
+                                last4: "last4",
+                                type: AccountTaxRegistrationType.adNrt,
+                                validation: AccountTaxValidation(
+                                    reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
+                                    status: AccountTaxValidationStatus.unverified
+                                ),
+                                value: Nullable<String>.value("value")
+                            ),
+                            AccountTaxRegistration(
+                                country: Nullable<String>.value("country"),
+                                id: "id",
+                                last4: "last4",
+                                type: AccountTaxRegistrationType.adNrt,
+                                validation: AccountTaxValidation(
+                                    reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
+                                    status: AccountTaxValidationStatus.unverified
+                                ),
+                                value: Nullable<String>.value("value")
                             )
-                        ),
-                        AccountTaxIdentifier(
-                            id: "id",
-                            taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                            taxIdValue: "tax_id_value",
-                            validation: AccountTaxValidation(
-                                reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
-                                status: AccountTaxValidationStatus.unverified
-                            )
-                        )
-                    ],
-                    taxRemittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
-                    taxType: Nullable<AccountTaxType>.value(AccountTaxType.inclusive),
+                        ],
+                        priceBehavior: Nullable<AccountTaxPriceBehavior>.value(AccountTaxPriceBehavior.inclusive),
+                        remittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
+                        vatRegistrationStatus: Nullable<AccountTaxVatRegistrationStatus>.value(AccountTaxVatRegistrationStatus.registered)
+                    ),
                     termsOfService: Nullable<File>.value(File(
                         blurhash: Nullable<String>.value("blurhash"),
                         contentType: Nullable<String>.value("content_type"),
@@ -4133,7 +4162,6 @@ import WhopSDK
                         kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                         status: AccountCardsStatus.approved
                     )),
-                    collectVatId: true,
                     companyFormation: AccountCompanyFormation(
                         documents: Optional([
                             AccountCompanyFormationDocument(
@@ -4434,13 +4462,6 @@ import WhopSDK
                         waveformUrl: Nullable<String>.value("waveform_url"),
                         width: Nullable<Int>.value(1)
                     )),
-                    productTaxCode: Nullable<[String: JSONValue]>.value([
-                        "product_tax_code": JSONValue.object(
-                            [
-                                "key": JSONValue.string("value")
-                            ]
-                        )
-                    ]),
                     publishedReviewsCount: 1,
                     recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                         AccountRecommendedAction(
@@ -4660,32 +4681,45 @@ import WhopSDK
                         whopAffiliateLink: true
                     ),
                     targetAudience: Nullable<String>.value("target_audience"),
-                    taxCollectionEnabledStates: [
-                        "tax_collection_enabled_states",
-                        "tax_collection_enabled_states"
-                    ],
-                    taxIdentifiers: [
-                        AccountTaxIdentifier(
+                    tax: AccountTax(
+                        collectBuyerTaxId: true,
+                        collectionEnabledStates: [
+                            "collection_enabled_states",
+                            "collection_enabled_states"
+                        ],
+                        defaultProductTaxCode: Nullable<AccountDefaultProductTaxCode>.value(AccountDefaultProductTaxCode(
                             id: "id",
-                            taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                            taxIdValue: "tax_id_value",
-                            validation: AccountTaxValidation(
-                                reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
-                                status: AccountTaxValidationStatus.unverified
+                            name: "name",
+                            productType: AccountDefaultProductTaxCodeProductType.physical
+                        )),
+                        identifiers: [
+                            AccountTaxRegistration(
+                                country: Nullable<String>.value("country"),
+                                id: "id",
+                                last4: "last4",
+                                type: AccountTaxRegistrationType.adNrt,
+                                validation: AccountTaxValidation(
+                                    reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
+                                    status: AccountTaxValidationStatus.unverified
+                                ),
+                                value: Nullable<String>.value("value")
+                            ),
+                            AccountTaxRegistration(
+                                country: Nullable<String>.value("country"),
+                                id: "id",
+                                last4: "last4",
+                                type: AccountTaxRegistrationType.adNrt,
+                                validation: AccountTaxValidation(
+                                    reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
+                                    status: AccountTaxValidationStatus.unverified
+                                ),
+                                value: Nullable<String>.value("value")
                             )
-                        ),
-                        AccountTaxIdentifier(
-                            id: "id",
-                            taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                            taxIdValue: "tax_id_value",
-                            validation: AccountTaxValidation(
-                                reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
-                                status: AccountTaxValidationStatus.unverified
-                            )
-                        )
-                    ],
-                    taxRemittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
-                    taxType: Nullable<AccountTaxType>.value(AccountTaxType.inclusive),
+                        ],
+                        priceBehavior: Nullable<AccountTaxPriceBehavior>.value(AccountTaxPriceBehavior.inclusive),
+                        remittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
+                        vatRegistrationStatus: Nullable<AccountTaxVatRegistrationStatus>.value(AccountTaxVatRegistrationStatus.registered)
+                    ),
                     termsOfService: Nullable<File>.value(File(
                         blurhash: Nullable<String>.value("blurhash"),
                         contentType: Nullable<String>.value("content_type"),
@@ -4960,7 +4994,6 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
-                  "collect_vat_id": false,
                   "company_formation": {
                     "documents": [
                       {
@@ -5212,11 +5245,6 @@ import WhopSDK
                     "waveform_url": "waveform_url",
                     "width": 100
                   },
-                  "product_tax_code": {
-                    "id": "ptc_xxxxxxxxxxxxxx",
-                    "name": "Services",
-                    "product_type": "services"
-                  },
                   "published_reviews_count": 0,
                   "recommended_actions": [
                     {
@@ -5361,22 +5389,33 @@ import WhopSDK
                     "whop_affiliate_link": true
                   },
                   "target_audience": "Owners of new and enthusiast vehicles in Austin, TX",
-                  "tax_collection_enabled_states": [
-                    "AL"
-                  ],
-                  "tax_identifiers": [
-                    {
-                      "id": "txid_xxxxxxxxxxxxxx",
-                      "tax_id_type": "ad_nrt",
-                      "tax_id_value": "DE123456789",
-                      "validation": {
-                        "reason": null,
-                        "status": "unverified"
+                  "tax": {
+                    "collect_buyer_tax_id": true,
+                    "collection_enabled_states": [
+                      "TX"
+                    ],
+                    "default_product_tax_code": {
+                      "id": "ptc_xxxxxxxxxxxxxx",
+                      "name": "Services",
+                      "product_type": "physical"
+                    },
+                    "identifiers": [
+                      {
+                        "country": "DE",
+                        "id": "txid_xxxxxxxxxxxxxx",
+                        "last4": "6789",
+                        "type": "ad_nrt",
+                        "validation": {
+                          "reason": null,
+                          "status": "unverified"
+                        },
+                        "value": "DE123456789"
                       }
-                    }
-                  ],
-                  "tax_remitted_by": "whop",
-                  "tax_type": "inclusive",
+                    ],
+                    "price_behavior": "inclusive",
+                    "remitted_by": "whop",
+                    "vat_registration_status": "registered"
+                  },
                   "terms_of_service": {
                     "blurhash": "LA6bDXT$E3b:R6i+RibEIWbp%ej1",
                     "content_type": "image/png",
@@ -5674,7 +5713,6 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
-            collectVatId: false,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
                     AccountCompanyFormationDocument(
@@ -5926,11 +5964,6 @@ import WhopSDK
                 waveformUrl: Nullable<String>.value("waveform_url"),
                 width: Nullable<Int>.value(100)
             )),
-            productTaxCode: Nullable<[String: JSONValue]>.value([
-                "id": JSONValue.string("ptc_xxxxxxxxxxxxxx"), 
-                "name": JSONValue.string("Services"), 
-                "product_type": JSONValue.string("services")
-            ]),
             publishedReviewsCount: 0,
             recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                 AccountRecommendedAction(
@@ -6075,22 +6108,33 @@ import WhopSDK
                 whopAffiliateLink: true
             ),
             targetAudience: Nullable<String>.value("Owners of new and enthusiast vehicles in Austin, TX"),
-            taxCollectionEnabledStates: [
-                "AL"
-            ],
-            taxIdentifiers: [
-                AccountTaxIdentifier(
-                    id: "txid_xxxxxxxxxxxxxx",
-                    taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "DE123456789",
-                    validation: AccountTaxValidation(
-                        reason: .null,
-                        status: AccountTaxValidationStatus.unverified
+            tax: AccountTax(
+                collectBuyerTaxId: true,
+                collectionEnabledStates: [
+                    "TX"
+                ],
+                defaultProductTaxCode: Nullable<AccountDefaultProductTaxCode>.value(AccountDefaultProductTaxCode(
+                    id: "ptc_xxxxxxxxxxxxxx",
+                    name: "Services",
+                    productType: AccountDefaultProductTaxCodeProductType.physical
+                )),
+                identifiers: [
+                    AccountTaxRegistration(
+                        country: Nullable<String>.value("DE"),
+                        id: "txid_xxxxxxxxxxxxxx",
+                        last4: "6789",
+                        type: AccountTaxRegistrationType.adNrt,
+                        validation: AccountTaxValidation(
+                            reason: .null,
+                            status: AccountTaxValidationStatus.unverified
+                        ),
+                        value: Nullable<String>.value("DE123456789")
                     )
-                )
-            ],
-            taxRemittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
-            taxType: Nullable<AccountTaxType>.value(AccountTaxType.inclusive),
+                ],
+                priceBehavior: Nullable<AccountTaxPriceBehavior>.value(AccountTaxPriceBehavior.inclusive),
+                remittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
+                vatRegistrationStatus: Nullable<AccountTaxVatRegistrationStatus>.value(AccountTaxVatRegistrationStatus.registered)
+            ),
             termsOfService: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("LA6bDXT$E3b:R6i+RibEIWbp%ej1"),
                 contentType: Nullable<String>.value("image/png"),
@@ -6434,7 +6478,6 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
-                  "collect_vat_id": true,
                   "company_formation": {
                     "documents": [
                       {
@@ -6725,11 +6768,6 @@ import WhopSDK
                     "waveform_url": "waveform_url",
                     "width": 1
                   },
-                  "product_tax_code": {
-                    "product_tax_code": {
-                      "key": "value"
-                    }
-                  },
                   "published_reviews_count": 1,
                   "recommended_actions": [
                     {
@@ -6945,32 +6983,45 @@ import WhopSDK
                     "whop_affiliate_link": true
                   },
                   "target_audience": "target_audience",
-                  "tax_collection_enabled_states": [
-                    "tax_collection_enabled_states",
-                    "tax_collection_enabled_states"
-                  ],
-                  "tax_identifiers": [
-                    {
+                  "tax": {
+                    "collect_buyer_tax_id": true,
+                    "collection_enabled_states": [
+                      "collection_enabled_states",
+                      "collection_enabled_states"
+                    ],
+                    "default_product_tax_code": {
                       "id": "id",
-                      "tax_id_type": "ad_nrt",
-                      "tax_id_value": "tax_id_value",
-                      "validation": {
-                        "reason": "invalid_format",
-                        "status": "unverified"
-                      }
+                      "name": "name",
+                      "product_type": "physical"
                     },
-                    {
-                      "id": "id",
-                      "tax_id_type": "ad_nrt",
-                      "tax_id_value": "tax_id_value",
-                      "validation": {
-                        "reason": "invalid_format",
-                        "status": "unverified"
+                    "identifiers": [
+                      {
+                        "country": "country",
+                        "id": "id",
+                        "last4": "last4",
+                        "type": "ad_nrt",
+                        "validation": {
+                          "reason": "invalid_format",
+                          "status": "unverified"
+                        },
+                        "value": "value"
+                      },
+                      {
+                        "country": "country",
+                        "id": "id",
+                        "last4": "last4",
+                        "type": "ad_nrt",
+                        "validation": {
+                          "reason": "invalid_format",
+                          "status": "unverified"
+                        },
+                        "value": "value"
                       }
-                    }
-                  ],
-                  "tax_remitted_by": "whop",
-                  "tax_type": "inclusive",
+                    ],
+                    "price_behavior": "inclusive",
+                    "remitted_by": "whop",
+                    "vat_registration_status": "registered"
+                  },
                   "terms_of_service": {
                     "blurhash": "blurhash",
                     "content_type": "content_type",
@@ -7341,7 +7392,6 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
-            collectVatId: true,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
                     AccountCompanyFormationDocument(
@@ -7642,13 +7692,6 @@ import WhopSDK
                 waveformUrl: Nullable<String>.value("waveform_url"),
                 width: Nullable<Int>.value(1)
             )),
-            productTaxCode: Nullable<[String: JSONValue]>.value([
-                "product_tax_code": JSONValue.object(
-                    [
-                        "key": JSONValue.string("value")
-                    ]
-                )
-            ]),
             publishedReviewsCount: 1,
             recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                 AccountRecommendedAction(
@@ -7868,32 +7911,45 @@ import WhopSDK
                 whopAffiliateLink: true
             ),
             targetAudience: Nullable<String>.value("target_audience"),
-            taxCollectionEnabledStates: [
-                "tax_collection_enabled_states",
-                "tax_collection_enabled_states"
-            ],
-            taxIdentifiers: [
-                AccountTaxIdentifier(
+            tax: AccountTax(
+                collectBuyerTaxId: true,
+                collectionEnabledStates: [
+                    "collection_enabled_states",
+                    "collection_enabled_states"
+                ],
+                defaultProductTaxCode: Nullable<AccountDefaultProductTaxCode>.value(AccountDefaultProductTaxCode(
                     id: "id",
-                    taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "tax_id_value",
-                    validation: AccountTaxValidation(
-                        reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
-                        status: AccountTaxValidationStatus.unverified
+                    name: "name",
+                    productType: AccountDefaultProductTaxCodeProductType.physical
+                )),
+                identifiers: [
+                    AccountTaxRegistration(
+                        country: Nullable<String>.value("country"),
+                        id: "id",
+                        last4: "last4",
+                        type: AccountTaxRegistrationType.adNrt,
+                        validation: AccountTaxValidation(
+                            reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
+                            status: AccountTaxValidationStatus.unverified
+                        ),
+                        value: Nullable<String>.value("value")
+                    ),
+                    AccountTaxRegistration(
+                        country: Nullable<String>.value("country"),
+                        id: "id",
+                        last4: "last4",
+                        type: AccountTaxRegistrationType.adNrt,
+                        validation: AccountTaxValidation(
+                            reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
+                            status: AccountTaxValidationStatus.unverified
+                        ),
+                        value: Nullable<String>.value("value")
                     )
-                ),
-                AccountTaxIdentifier(
-                    id: "id",
-                    taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "tax_id_value",
-                    validation: AccountTaxValidation(
-                        reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
-                        status: AccountTaxValidationStatus.unverified
-                    )
-                )
-            ],
-            taxRemittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
-            taxType: Nullable<AccountTaxType>.value(AccountTaxType.inclusive),
+                ],
+                priceBehavior: Nullable<AccountTaxPriceBehavior>.value(AccountTaxPriceBehavior.inclusive),
+                remittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
+                vatRegistrationStatus: Nullable<AccountTaxVatRegistrationStatus>.value(AccountTaxVatRegistrationStatus.registered)
+            ),
             termsOfService: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("blurhash"),
                 contentType: Nullable<String>.value("content_type"),
@@ -8226,7 +8282,6 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
-                  "collect_vat_id": false,
                   "company_formation": {
                     "documents": [
                       {
@@ -8478,11 +8533,6 @@ import WhopSDK
                     "waveform_url": "waveform_url",
                     "width": 100
                   },
-                  "product_tax_code": {
-                    "id": "ptc_xxxxxxxxxxxxxx",
-                    "name": "Services",
-                    "product_type": "services"
-                  },
                   "published_reviews_count": 0,
                   "recommended_actions": [
                     {
@@ -8627,22 +8677,33 @@ import WhopSDK
                     "whop_affiliate_link": true
                   },
                   "target_audience": "Owners of new and enthusiast vehicles in Austin, TX",
-                  "tax_collection_enabled_states": [
-                    "AL"
-                  ],
-                  "tax_identifiers": [
-                    {
-                      "id": "txid_xxxxxxxxxxxxxx",
-                      "tax_id_type": "ad_nrt",
-                      "tax_id_value": "DE123456789",
-                      "validation": {
-                        "reason": null,
-                        "status": "unverified"
+                  "tax": {
+                    "collect_buyer_tax_id": true,
+                    "collection_enabled_states": [
+                      "TX"
+                    ],
+                    "default_product_tax_code": {
+                      "id": "ptc_xxxxxxxxxxxxxx",
+                      "name": "Services",
+                      "product_type": "physical"
+                    },
+                    "identifiers": [
+                      {
+                        "country": "DE",
+                        "id": "txid_xxxxxxxxxxxxxx",
+                        "last4": "6789",
+                        "type": "ad_nrt",
+                        "validation": {
+                          "reason": null,
+                          "status": "unverified"
+                        },
+                        "value": "DE123456789"
                       }
-                    }
-                  ],
-                  "tax_remitted_by": "whop",
-                  "tax_type": "inclusive",
+                    ],
+                    "price_behavior": "inclusive",
+                    "remitted_by": "whop",
+                    "vat_registration_status": "registered"
+                  },
                   "terms_of_service": {
                     "blurhash": "LA6bDXT$E3b:R6i+RibEIWbp%ej1",
                     "content_type": "image/png",
@@ -8940,7 +9001,6 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
-            collectVatId: false,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
                     AccountCompanyFormationDocument(
@@ -9192,11 +9252,6 @@ import WhopSDK
                 waveformUrl: Nullable<String>.value("waveform_url"),
                 width: Nullable<Int>.value(100)
             )),
-            productTaxCode: Nullable<[String: JSONValue]>.value([
-                "id": JSONValue.string("ptc_xxxxxxxxxxxxxx"), 
-                "name": JSONValue.string("Services"), 
-                "product_type": JSONValue.string("services")
-            ]),
             publishedReviewsCount: 0,
             recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                 AccountRecommendedAction(
@@ -9341,22 +9396,33 @@ import WhopSDK
                 whopAffiliateLink: true
             ),
             targetAudience: Nullable<String>.value("Owners of new and enthusiast vehicles in Austin, TX"),
-            taxCollectionEnabledStates: [
-                "AL"
-            ],
-            taxIdentifiers: [
-                AccountTaxIdentifier(
-                    id: "txid_xxxxxxxxxxxxxx",
-                    taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "DE123456789",
-                    validation: AccountTaxValidation(
-                        reason: .null,
-                        status: AccountTaxValidationStatus.unverified
+            tax: AccountTax(
+                collectBuyerTaxId: true,
+                collectionEnabledStates: [
+                    "TX"
+                ],
+                defaultProductTaxCode: Nullable<AccountDefaultProductTaxCode>.value(AccountDefaultProductTaxCode(
+                    id: "ptc_xxxxxxxxxxxxxx",
+                    name: "Services",
+                    productType: AccountDefaultProductTaxCodeProductType.physical
+                )),
+                identifiers: [
+                    AccountTaxRegistration(
+                        country: Nullable<String>.value("DE"),
+                        id: "txid_xxxxxxxxxxxxxx",
+                        last4: "6789",
+                        type: AccountTaxRegistrationType.adNrt,
+                        validation: AccountTaxValidation(
+                            reason: .null,
+                            status: AccountTaxValidationStatus.unverified
+                        ),
+                        value: Nullable<String>.value("DE123456789")
                     )
-                )
-            ],
-            taxRemittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
-            taxType: Nullable<AccountTaxType>.value(AccountTaxType.inclusive),
+                ],
+                priceBehavior: Nullable<AccountTaxPriceBehavior>.value(AccountTaxPriceBehavior.inclusive),
+                remittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
+                vatRegistrationStatus: Nullable<AccountTaxVatRegistrationStatus>.value(AccountTaxVatRegistrationStatus.registered)
+            ),
             termsOfService: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("LA6bDXT$E3b:R6i+RibEIWbp%ej1"),
                 contentType: Nullable<String>.value("image/png"),
@@ -9697,7 +9763,6 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
-                  "collect_vat_id": true,
                   "company_formation": {
                     "documents": [
                       {
@@ -9988,11 +10053,6 @@ import WhopSDK
                     "waveform_url": "waveform_url",
                     "width": 1
                   },
-                  "product_tax_code": {
-                    "product_tax_code": {
-                      "key": "value"
-                    }
-                  },
                   "published_reviews_count": 1,
                   "recommended_actions": [
                     {
@@ -10208,32 +10268,45 @@ import WhopSDK
                     "whop_affiliate_link": true
                   },
                   "target_audience": "target_audience",
-                  "tax_collection_enabled_states": [
-                    "tax_collection_enabled_states",
-                    "tax_collection_enabled_states"
-                  ],
-                  "tax_identifiers": [
-                    {
+                  "tax": {
+                    "collect_buyer_tax_id": true,
+                    "collection_enabled_states": [
+                      "collection_enabled_states",
+                      "collection_enabled_states"
+                    ],
+                    "default_product_tax_code": {
                       "id": "id",
-                      "tax_id_type": "ad_nrt",
-                      "tax_id_value": "tax_id_value",
-                      "validation": {
-                        "reason": "invalid_format",
-                        "status": "unverified"
-                      }
+                      "name": "name",
+                      "product_type": "physical"
                     },
-                    {
-                      "id": "id",
-                      "tax_id_type": "ad_nrt",
-                      "tax_id_value": "tax_id_value",
-                      "validation": {
-                        "reason": "invalid_format",
-                        "status": "unverified"
+                    "identifiers": [
+                      {
+                        "country": "country",
+                        "id": "id",
+                        "last4": "last4",
+                        "type": "ad_nrt",
+                        "validation": {
+                          "reason": "invalid_format",
+                          "status": "unverified"
+                        },
+                        "value": "value"
+                      },
+                      {
+                        "country": "country",
+                        "id": "id",
+                        "last4": "last4",
+                        "type": "ad_nrt",
+                        "validation": {
+                          "reason": "invalid_format",
+                          "status": "unverified"
+                        },
+                        "value": "value"
                       }
-                    }
-                  ],
-                  "tax_remitted_by": "whop",
-                  "tax_type": "inclusive",
+                    ],
+                    "price_behavior": "inclusive",
+                    "remitted_by": "whop",
+                    "vat_registration_status": "registered"
+                  },
                   "terms_of_service": {
                     "blurhash": "blurhash",
                     "content_type": "content_type",
@@ -10604,7 +10677,6 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
-            collectVatId: true,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
                     AccountCompanyFormationDocument(
@@ -10905,13 +10977,6 @@ import WhopSDK
                 waveformUrl: Nullable<String>.value("waveform_url"),
                 width: Nullable<Int>.value(1)
             )),
-            productTaxCode: Nullable<[String: JSONValue]>.value([
-                "product_tax_code": JSONValue.object(
-                    [
-                        "key": JSONValue.string("value")
-                    ]
-                )
-            ]),
             publishedReviewsCount: 1,
             recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                 AccountRecommendedAction(
@@ -11131,32 +11196,45 @@ import WhopSDK
                 whopAffiliateLink: true
             ),
             targetAudience: Nullable<String>.value("target_audience"),
-            taxCollectionEnabledStates: [
-                "tax_collection_enabled_states",
-                "tax_collection_enabled_states"
-            ],
-            taxIdentifiers: [
-                AccountTaxIdentifier(
+            tax: AccountTax(
+                collectBuyerTaxId: true,
+                collectionEnabledStates: [
+                    "collection_enabled_states",
+                    "collection_enabled_states"
+                ],
+                defaultProductTaxCode: Nullable<AccountDefaultProductTaxCode>.value(AccountDefaultProductTaxCode(
                     id: "id",
-                    taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "tax_id_value",
-                    validation: AccountTaxValidation(
-                        reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
-                        status: AccountTaxValidationStatus.unverified
+                    name: "name",
+                    productType: AccountDefaultProductTaxCodeProductType.physical
+                )),
+                identifiers: [
+                    AccountTaxRegistration(
+                        country: Nullable<String>.value("country"),
+                        id: "id",
+                        last4: "last4",
+                        type: AccountTaxRegistrationType.adNrt,
+                        validation: AccountTaxValidation(
+                            reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
+                            status: AccountTaxValidationStatus.unverified
+                        ),
+                        value: Nullable<String>.value("value")
+                    ),
+                    AccountTaxRegistration(
+                        country: Nullable<String>.value("country"),
+                        id: "id",
+                        last4: "last4",
+                        type: AccountTaxRegistrationType.adNrt,
+                        validation: AccountTaxValidation(
+                            reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
+                            status: AccountTaxValidationStatus.unverified
+                        ),
+                        value: Nullable<String>.value("value")
                     )
-                ),
-                AccountTaxIdentifier(
-                    id: "id",
-                    taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "tax_id_value",
-                    validation: AccountTaxValidation(
-                        reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
-                        status: AccountTaxValidationStatus.unverified
-                    )
-                )
-            ],
-            taxRemittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
-            taxType: Nullable<AccountTaxType>.value(AccountTaxType.inclusive),
+                ],
+                priceBehavior: Nullable<AccountTaxPriceBehavior>.value(AccountTaxPriceBehavior.inclusive),
+                remittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
+                vatRegistrationStatus: Nullable<AccountTaxVatRegistrationStatus>.value(AccountTaxVatRegistrationStatus.registered)
+            ),
             termsOfService: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("blurhash"),
                 contentType: Nullable<String>.value("content_type"),
@@ -11602,7 +11680,6 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
-                  "collect_vat_id": false,
                   "company_formation": {
                     "documents": [
                       {
@@ -11854,11 +11931,6 @@ import WhopSDK
                     "waveform_url": "waveform_url",
                     "width": 100
                   },
-                  "product_tax_code": {
-                    "id": "ptc_xxxxxxxxxxxxxx",
-                    "name": "Services",
-                    "product_type": "services"
-                  },
                   "published_reviews_count": 0,
                   "recommended_actions": [
                     {
@@ -12003,22 +12075,33 @@ import WhopSDK
                     "whop_affiliate_link": true
                   },
                   "target_audience": "Owners of new and enthusiast vehicles in Austin, TX",
-                  "tax_collection_enabled_states": [
-                    "AL"
-                  ],
-                  "tax_identifiers": [
-                    {
-                      "id": "txid_xxxxxxxxxxxxxx",
-                      "tax_id_type": "ad_nrt",
-                      "tax_id_value": "DE123456789",
-                      "validation": {
-                        "reason": null,
-                        "status": "unverified"
+                  "tax": {
+                    "collect_buyer_tax_id": true,
+                    "collection_enabled_states": [
+                      "TX"
+                    ],
+                    "default_product_tax_code": {
+                      "id": "ptc_xxxxxxxxxxxxxx",
+                      "name": "Services",
+                      "product_type": "physical"
+                    },
+                    "identifiers": [
+                      {
+                        "country": "DE",
+                        "id": "txid_xxxxxxxxxxxxxx",
+                        "last4": "6789",
+                        "type": "ad_nrt",
+                        "validation": {
+                          "reason": null,
+                          "status": "unverified"
+                        },
+                        "value": "DE123456789"
                       }
-                    }
-                  ],
-                  "tax_remitted_by": "whop",
-                  "tax_type": "inclusive",
+                    ],
+                    "price_behavior": "inclusive",
+                    "remitted_by": "whop",
+                    "vat_registration_status": "registered"
+                  },
                   "terms_of_service": {
                     "blurhash": "LA6bDXT$E3b:R6i+RibEIWbp%ej1",
                     "content_type": "image/png",
@@ -12316,7 +12399,6 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
-            collectVatId: false,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
                     AccountCompanyFormationDocument(
@@ -12568,11 +12650,6 @@ import WhopSDK
                 waveformUrl: Nullable<String>.value("waveform_url"),
                 width: Nullable<Int>.value(100)
             )),
-            productTaxCode: Nullable<[String: JSONValue]>.value([
-                "id": JSONValue.string("ptc_xxxxxxxxxxxxxx"), 
-                "name": JSONValue.string("Services"), 
-                "product_type": JSONValue.string("services")
-            ]),
             publishedReviewsCount: 0,
             recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                 AccountRecommendedAction(
@@ -12717,22 +12794,33 @@ import WhopSDK
                 whopAffiliateLink: true
             ),
             targetAudience: Nullable<String>.value("Owners of new and enthusiast vehicles in Austin, TX"),
-            taxCollectionEnabledStates: [
-                "AL"
-            ],
-            taxIdentifiers: [
-                AccountTaxIdentifier(
-                    id: "txid_xxxxxxxxxxxxxx",
-                    taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "DE123456789",
-                    validation: AccountTaxValidation(
-                        reason: .null,
-                        status: AccountTaxValidationStatus.unverified
+            tax: AccountTax(
+                collectBuyerTaxId: true,
+                collectionEnabledStates: [
+                    "TX"
+                ],
+                defaultProductTaxCode: Nullable<AccountDefaultProductTaxCode>.value(AccountDefaultProductTaxCode(
+                    id: "ptc_xxxxxxxxxxxxxx",
+                    name: "Services",
+                    productType: AccountDefaultProductTaxCodeProductType.physical
+                )),
+                identifiers: [
+                    AccountTaxRegistration(
+                        country: Nullable<String>.value("DE"),
+                        id: "txid_xxxxxxxxxxxxxx",
+                        last4: "6789",
+                        type: AccountTaxRegistrationType.adNrt,
+                        validation: AccountTaxValidation(
+                            reason: .null,
+                            status: AccountTaxValidationStatus.unverified
+                        ),
+                        value: Nullable<String>.value("DE123456789")
                     )
-                )
-            ],
-            taxRemittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
-            taxType: Nullable<AccountTaxType>.value(AccountTaxType.inclusive),
+                ],
+                priceBehavior: Nullable<AccountTaxPriceBehavior>.value(AccountTaxPriceBehavior.inclusive),
+                remittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
+                vatRegistrationStatus: Nullable<AccountTaxVatRegistrationStatus>.value(AccountTaxVatRegistrationStatus.registered)
+            ),
             termsOfService: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("LA6bDXT$E3b:R6i+RibEIWbp%ej1"),
                 contentType: Nullable<String>.value("image/png"),
@@ -13076,7 +13164,6 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
-                  "collect_vat_id": true,
                   "company_formation": {
                     "documents": [
                       {
@@ -13367,11 +13454,6 @@ import WhopSDK
                     "waveform_url": "waveform_url",
                     "width": 1
                   },
-                  "product_tax_code": {
-                    "product_tax_code": {
-                      "key": "value"
-                    }
-                  },
                   "published_reviews_count": 1,
                   "recommended_actions": [
                     {
@@ -13587,32 +13669,45 @@ import WhopSDK
                     "whop_affiliate_link": true
                   },
                   "target_audience": "target_audience",
-                  "tax_collection_enabled_states": [
-                    "tax_collection_enabled_states",
-                    "tax_collection_enabled_states"
-                  ],
-                  "tax_identifiers": [
-                    {
+                  "tax": {
+                    "collect_buyer_tax_id": true,
+                    "collection_enabled_states": [
+                      "collection_enabled_states",
+                      "collection_enabled_states"
+                    ],
+                    "default_product_tax_code": {
                       "id": "id",
-                      "tax_id_type": "ad_nrt",
-                      "tax_id_value": "tax_id_value",
-                      "validation": {
-                        "reason": "invalid_format",
-                        "status": "unverified"
-                      }
+                      "name": "name",
+                      "product_type": "physical"
                     },
-                    {
-                      "id": "id",
-                      "tax_id_type": "ad_nrt",
-                      "tax_id_value": "tax_id_value",
-                      "validation": {
-                        "reason": "invalid_format",
-                        "status": "unverified"
+                    "identifiers": [
+                      {
+                        "country": "country",
+                        "id": "id",
+                        "last4": "last4",
+                        "type": "ad_nrt",
+                        "validation": {
+                          "reason": "invalid_format",
+                          "status": "unverified"
+                        },
+                        "value": "value"
+                      },
+                      {
+                        "country": "country",
+                        "id": "id",
+                        "last4": "last4",
+                        "type": "ad_nrt",
+                        "validation": {
+                          "reason": "invalid_format",
+                          "status": "unverified"
+                        },
+                        "value": "value"
                       }
-                    }
-                  ],
-                  "tax_remitted_by": "whop",
-                  "tax_type": "inclusive",
+                    ],
+                    "price_behavior": "inclusive",
+                    "remitted_by": "whop",
+                    "vat_registration_status": "registered"
+                  },
                   "terms_of_service": {
                     "blurhash": "blurhash",
                     "content_type": "content_type",
@@ -13983,7 +14078,6 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
-            collectVatId: true,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
                     AccountCompanyFormationDocument(
@@ -14284,13 +14378,6 @@ import WhopSDK
                 waveformUrl: Nullable<String>.value("waveform_url"),
                 width: Nullable<Int>.value(1)
             )),
-            productTaxCode: Nullable<[String: JSONValue]>.value([
-                "product_tax_code": JSONValue.object(
-                    [
-                        "key": JSONValue.string("value")
-                    ]
-                )
-            ]),
             publishedReviewsCount: 1,
             recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                 AccountRecommendedAction(
@@ -14510,32 +14597,45 @@ import WhopSDK
                 whopAffiliateLink: true
             ),
             targetAudience: Nullable<String>.value("target_audience"),
-            taxCollectionEnabledStates: [
-                "tax_collection_enabled_states",
-                "tax_collection_enabled_states"
-            ],
-            taxIdentifiers: [
-                AccountTaxIdentifier(
+            tax: AccountTax(
+                collectBuyerTaxId: true,
+                collectionEnabledStates: [
+                    "collection_enabled_states",
+                    "collection_enabled_states"
+                ],
+                defaultProductTaxCode: Nullable<AccountDefaultProductTaxCode>.value(AccountDefaultProductTaxCode(
                     id: "id",
-                    taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "tax_id_value",
-                    validation: AccountTaxValidation(
-                        reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
-                        status: AccountTaxValidationStatus.unverified
+                    name: "name",
+                    productType: AccountDefaultProductTaxCodeProductType.physical
+                )),
+                identifiers: [
+                    AccountTaxRegistration(
+                        country: Nullable<String>.value("country"),
+                        id: "id",
+                        last4: "last4",
+                        type: AccountTaxRegistrationType.adNrt,
+                        validation: AccountTaxValidation(
+                            reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
+                            status: AccountTaxValidationStatus.unverified
+                        ),
+                        value: Nullable<String>.value("value")
+                    ),
+                    AccountTaxRegistration(
+                        country: Nullable<String>.value("country"),
+                        id: "id",
+                        last4: "last4",
+                        type: AccountTaxRegistrationType.adNrt,
+                        validation: AccountTaxValidation(
+                            reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
+                            status: AccountTaxValidationStatus.unverified
+                        ),
+                        value: Nullable<String>.value("value")
                     )
-                ),
-                AccountTaxIdentifier(
-                    id: "id",
-                    taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "tax_id_value",
-                    validation: AccountTaxValidation(
-                        reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
-                        status: AccountTaxValidationStatus.unverified
-                    )
-                )
-            ],
-            taxRemittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
-            taxType: Nullable<AccountTaxType>.value(AccountTaxType.inclusive),
+                ],
+                priceBehavior: Nullable<AccountTaxPriceBehavior>.value(AccountTaxPriceBehavior.inclusive),
+                remittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
+                vatRegistrationStatus: Nullable<AccountTaxVatRegistrationStatus>.value(AccountTaxVatRegistrationStatus.registered)
+            ),
             termsOfService: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("blurhash"),
                 contentType: Nullable<String>.value("content_type"),
@@ -14924,7 +15024,6 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
-                  "collect_vat_id": false,
                   "company_formation": {
                     "documents": [
                       {
@@ -15176,11 +15275,6 @@ import WhopSDK
                     "waveform_url": "waveform_url",
                     "width": 100
                   },
-                  "product_tax_code": {
-                    "id": "ptc_xxxxxxxxxxxxxx",
-                    "name": "Services",
-                    "product_type": "services"
-                  },
                   "published_reviews_count": 0,
                   "recommended_actions": [
                     {
@@ -15325,22 +15419,33 @@ import WhopSDK
                     "whop_affiliate_link": true
                   },
                   "target_audience": "Owners of new and enthusiast vehicles in Austin, TX",
-                  "tax_collection_enabled_states": [
-                    "AL"
-                  ],
-                  "tax_identifiers": [
-                    {
-                      "id": "txid_xxxxxxxxxxxxxx",
-                      "tax_id_type": "ad_nrt",
-                      "tax_id_value": "DE123456789",
-                      "validation": {
-                        "reason": null,
-                        "status": "unverified"
+                  "tax": {
+                    "collect_buyer_tax_id": true,
+                    "collection_enabled_states": [
+                      "TX"
+                    ],
+                    "default_product_tax_code": {
+                      "id": "ptc_xxxxxxxxxxxxxx",
+                      "name": "Services",
+                      "product_type": "physical"
+                    },
+                    "identifiers": [
+                      {
+                        "country": "DE",
+                        "id": "txid_xxxxxxxxxxxxxx",
+                        "last4": "6789",
+                        "type": "ad_nrt",
+                        "validation": {
+                          "reason": null,
+                          "status": "unverified"
+                        },
+                        "value": "DE123456789"
                       }
-                    }
-                  ],
-                  "tax_remitted_by": "whop",
-                  "tax_type": "inclusive",
+                    ],
+                    "price_behavior": "inclusive",
+                    "remitted_by": "whop",
+                    "vat_registration_status": "registered"
+                  },
                   "terms_of_service": {
                     "blurhash": "LA6bDXT$E3b:R6i+RibEIWbp%ej1",
                     "content_type": "image/png",
@@ -15638,7 +15743,6 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
-            collectVatId: false,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
                     AccountCompanyFormationDocument(
@@ -15890,11 +15994,6 @@ import WhopSDK
                 waveformUrl: Nullable<String>.value("waveform_url"),
                 width: Nullable<Int>.value(100)
             )),
-            productTaxCode: Nullable<[String: JSONValue]>.value([
-                "id": JSONValue.string("ptc_xxxxxxxxxxxxxx"), 
-                "name": JSONValue.string("Services"), 
-                "product_type": JSONValue.string("services")
-            ]),
             publishedReviewsCount: 0,
             recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                 AccountRecommendedAction(
@@ -16039,22 +16138,33 @@ import WhopSDK
                 whopAffiliateLink: true
             ),
             targetAudience: Nullable<String>.value("Owners of new and enthusiast vehicles in Austin, TX"),
-            taxCollectionEnabledStates: [
-                "AL"
-            ],
-            taxIdentifiers: [
-                AccountTaxIdentifier(
-                    id: "txid_xxxxxxxxxxxxxx",
-                    taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "DE123456789",
-                    validation: AccountTaxValidation(
-                        reason: .null,
-                        status: AccountTaxValidationStatus.unverified
+            tax: AccountTax(
+                collectBuyerTaxId: true,
+                collectionEnabledStates: [
+                    "TX"
+                ],
+                defaultProductTaxCode: Nullable<AccountDefaultProductTaxCode>.value(AccountDefaultProductTaxCode(
+                    id: "ptc_xxxxxxxxxxxxxx",
+                    name: "Services",
+                    productType: AccountDefaultProductTaxCodeProductType.physical
+                )),
+                identifiers: [
+                    AccountTaxRegistration(
+                        country: Nullable<String>.value("DE"),
+                        id: "txid_xxxxxxxxxxxxxx",
+                        last4: "6789",
+                        type: AccountTaxRegistrationType.adNrt,
+                        validation: AccountTaxValidation(
+                            reason: .null,
+                            status: AccountTaxValidationStatus.unverified
+                        ),
+                        value: Nullable<String>.value("DE123456789")
                     )
-                )
-            ],
-            taxRemittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
-            taxType: Nullable<AccountTaxType>.value(AccountTaxType.inclusive),
+                ],
+                priceBehavior: Nullable<AccountTaxPriceBehavior>.value(AccountTaxPriceBehavior.inclusive),
+                remittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
+                vatRegistrationStatus: Nullable<AccountTaxVatRegistrationStatus>.value(AccountTaxVatRegistrationStatus.registered)
+            ),
             termsOfService: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("LA6bDXT$E3b:R6i+RibEIWbp%ej1"),
                 contentType: Nullable<String>.value("image/png"),
@@ -16399,7 +16509,6 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
-                  "collect_vat_id": true,
                   "company_formation": {
                     "documents": [
                       {
@@ -16690,11 +16799,6 @@ import WhopSDK
                     "waveform_url": "waveform_url",
                     "width": 1
                   },
-                  "product_tax_code": {
-                    "product_tax_code": {
-                      "key": "value"
-                    }
-                  },
                   "published_reviews_count": 1,
                   "recommended_actions": [
                     {
@@ -16910,32 +17014,45 @@ import WhopSDK
                     "whop_affiliate_link": true
                   },
                   "target_audience": "target_audience",
-                  "tax_collection_enabled_states": [
-                    "tax_collection_enabled_states",
-                    "tax_collection_enabled_states"
-                  ],
-                  "tax_identifiers": [
-                    {
+                  "tax": {
+                    "collect_buyer_tax_id": true,
+                    "collection_enabled_states": [
+                      "collection_enabled_states",
+                      "collection_enabled_states"
+                    ],
+                    "default_product_tax_code": {
                       "id": "id",
-                      "tax_id_type": "ad_nrt",
-                      "tax_id_value": "tax_id_value",
-                      "validation": {
-                        "reason": "invalid_format",
-                        "status": "unverified"
-                      }
+                      "name": "name",
+                      "product_type": "physical"
                     },
-                    {
-                      "id": "id",
-                      "tax_id_type": "ad_nrt",
-                      "tax_id_value": "tax_id_value",
-                      "validation": {
-                        "reason": "invalid_format",
-                        "status": "unverified"
+                    "identifiers": [
+                      {
+                        "country": "country",
+                        "id": "id",
+                        "last4": "last4",
+                        "type": "ad_nrt",
+                        "validation": {
+                          "reason": "invalid_format",
+                          "status": "unverified"
+                        },
+                        "value": "value"
+                      },
+                      {
+                        "country": "country",
+                        "id": "id",
+                        "last4": "last4",
+                        "type": "ad_nrt",
+                        "validation": {
+                          "reason": "invalid_format",
+                          "status": "unverified"
+                        },
+                        "value": "value"
                       }
-                    }
-                  ],
-                  "tax_remitted_by": "whop",
-                  "tax_type": "inclusive",
+                    ],
+                    "price_behavior": "inclusive",
+                    "remitted_by": "whop",
+                    "vat_registration_status": "registered"
+                  },
                   "terms_of_service": {
                     "blurhash": "blurhash",
                     "content_type": "content_type",
@@ -17306,7 +17423,6 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
-            collectVatId: true,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
                     AccountCompanyFormationDocument(
@@ -17607,13 +17723,6 @@ import WhopSDK
                 waveformUrl: Nullable<String>.value("waveform_url"),
                 width: Nullable<Int>.value(1)
             )),
-            productTaxCode: Nullable<[String: JSONValue]>.value([
-                "product_tax_code": JSONValue.object(
-                    [
-                        "key": JSONValue.string("value")
-                    ]
-                )
-            ]),
             publishedReviewsCount: 1,
             recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                 AccountRecommendedAction(
@@ -17833,32 +17942,45 @@ import WhopSDK
                 whopAffiliateLink: true
             ),
             targetAudience: Nullable<String>.value("target_audience"),
-            taxCollectionEnabledStates: [
-                "tax_collection_enabled_states",
-                "tax_collection_enabled_states"
-            ],
-            taxIdentifiers: [
-                AccountTaxIdentifier(
+            tax: AccountTax(
+                collectBuyerTaxId: true,
+                collectionEnabledStates: [
+                    "collection_enabled_states",
+                    "collection_enabled_states"
+                ],
+                defaultProductTaxCode: Nullable<AccountDefaultProductTaxCode>.value(AccountDefaultProductTaxCode(
                     id: "id",
-                    taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "tax_id_value",
-                    validation: AccountTaxValidation(
-                        reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
-                        status: AccountTaxValidationStatus.unverified
+                    name: "name",
+                    productType: AccountDefaultProductTaxCodeProductType.physical
+                )),
+                identifiers: [
+                    AccountTaxRegistration(
+                        country: Nullable<String>.value("country"),
+                        id: "id",
+                        last4: "last4",
+                        type: AccountTaxRegistrationType.adNrt,
+                        validation: AccountTaxValidation(
+                            reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
+                            status: AccountTaxValidationStatus.unverified
+                        ),
+                        value: Nullable<String>.value("value")
+                    ),
+                    AccountTaxRegistration(
+                        country: Nullable<String>.value("country"),
+                        id: "id",
+                        last4: "last4",
+                        type: AccountTaxRegistrationType.adNrt,
+                        validation: AccountTaxValidation(
+                            reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
+                            status: AccountTaxValidationStatus.unverified
+                        ),
+                        value: Nullable<String>.value("value")
                     )
-                ),
-                AccountTaxIdentifier(
-                    id: "id",
-                    taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "tax_id_value",
-                    validation: AccountTaxValidation(
-                        reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
-                        status: AccountTaxValidationStatus.unverified
-                    )
-                )
-            ],
-            taxRemittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
-            taxType: Nullable<AccountTaxType>.value(AccountTaxType.inclusive),
+                ],
+                priceBehavior: Nullable<AccountTaxPriceBehavior>.value(AccountTaxPriceBehavior.inclusive),
+                remittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
+                vatRegistrationStatus: Nullable<AccountTaxVatRegistrationStatus>.value(AccountTaxVatRegistrationStatus.registered)
+            ),
             termsOfService: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("blurhash"),
                 contentType: Nullable<String>.value("content_type"),
@@ -18391,7 +18513,6 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
-                  "collect_vat_id": false,
                   "company_formation": {
                     "documents": [
                       {
@@ -18643,11 +18764,6 @@ import WhopSDK
                     "waveform_url": "waveform_url",
                     "width": 100
                   },
-                  "product_tax_code": {
-                    "id": "ptc_xxxxxxxxxxxxxx",
-                    "name": "Services",
-                    "product_type": "services"
-                  },
                   "published_reviews_count": 0,
                   "recommended_actions": [
                     {
@@ -18792,22 +18908,33 @@ import WhopSDK
                     "whop_affiliate_link": true
                   },
                   "target_audience": "Owners of new and enthusiast vehicles in Austin, TX",
-                  "tax_collection_enabled_states": [
-                    "AL"
-                  ],
-                  "tax_identifiers": [
-                    {
-                      "id": "txid_xxxxxxxxxxxxxx",
-                      "tax_id_type": "ad_nrt",
-                      "tax_id_value": "DE123456789",
-                      "validation": {
-                        "reason": null,
-                        "status": "unverified"
+                  "tax": {
+                    "collect_buyer_tax_id": true,
+                    "collection_enabled_states": [
+                      "TX"
+                    ],
+                    "default_product_tax_code": {
+                      "id": "ptc_xxxxxxxxxxxxxx",
+                      "name": "Services",
+                      "product_type": "physical"
+                    },
+                    "identifiers": [
+                      {
+                        "country": "DE",
+                        "id": "txid_xxxxxxxxxxxxxx",
+                        "last4": "6789",
+                        "type": "ad_nrt",
+                        "validation": {
+                          "reason": null,
+                          "status": "unverified"
+                        },
+                        "value": "DE123456789"
                       }
-                    }
-                  ],
-                  "tax_remitted_by": "whop",
-                  "tax_type": "inclusive",
+                    ],
+                    "price_behavior": "inclusive",
+                    "remitted_by": "whop",
+                    "vat_registration_status": "registered"
+                  },
                   "terms_of_service": {
                     "blurhash": "LA6bDXT$E3b:R6i+RibEIWbp%ej1",
                     "content_type": "image/png",
@@ -19105,7 +19232,6 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
-            collectVatId: false,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
                     AccountCompanyFormationDocument(
@@ -19357,11 +19483,6 @@ import WhopSDK
                 waveformUrl: Nullable<String>.value("waveform_url"),
                 width: Nullable<Int>.value(100)
             )),
-            productTaxCode: Nullable<[String: JSONValue]>.value([
-                "id": JSONValue.string("ptc_xxxxxxxxxxxxxx"), 
-                "name": JSONValue.string("Services"), 
-                "product_type": JSONValue.string("services")
-            ]),
             publishedReviewsCount: 0,
             recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                 AccountRecommendedAction(
@@ -19506,22 +19627,33 @@ import WhopSDK
                 whopAffiliateLink: true
             ),
             targetAudience: Nullable<String>.value("Owners of new and enthusiast vehicles in Austin, TX"),
-            taxCollectionEnabledStates: [
-                "AL"
-            ],
-            taxIdentifiers: [
-                AccountTaxIdentifier(
-                    id: "txid_xxxxxxxxxxxxxx",
-                    taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "DE123456789",
-                    validation: AccountTaxValidation(
-                        reason: .null,
-                        status: AccountTaxValidationStatus.unverified
+            tax: AccountTax(
+                collectBuyerTaxId: true,
+                collectionEnabledStates: [
+                    "TX"
+                ],
+                defaultProductTaxCode: Nullable<AccountDefaultProductTaxCode>.value(AccountDefaultProductTaxCode(
+                    id: "ptc_xxxxxxxxxxxxxx",
+                    name: "Services",
+                    productType: AccountDefaultProductTaxCodeProductType.physical
+                )),
+                identifiers: [
+                    AccountTaxRegistration(
+                        country: Nullable<String>.value("DE"),
+                        id: "txid_xxxxxxxxxxxxxx",
+                        last4: "6789",
+                        type: AccountTaxRegistrationType.adNrt,
+                        validation: AccountTaxValidation(
+                            reason: .null,
+                            status: AccountTaxValidationStatus.unverified
+                        ),
+                        value: Nullable<String>.value("DE123456789")
                     )
-                )
-            ],
-            taxRemittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
-            taxType: Nullable<AccountTaxType>.value(AccountTaxType.inclusive),
+                ],
+                priceBehavior: Nullable<AccountTaxPriceBehavior>.value(AccountTaxPriceBehavior.inclusive),
+                remittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
+                vatRegistrationStatus: Nullable<AccountTaxVatRegistrationStatus>.value(AccountTaxVatRegistrationStatus.registered)
+            ),
             termsOfService: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("LA6bDXT$E3b:R6i+RibEIWbp%ej1"),
                 contentType: Nullable<String>.value("image/png"),
@@ -19865,7 +19997,6 @@ import WhopSDK
                     "kind": "individual",
                     "status": "approved"
                   },
-                  "collect_vat_id": true,
                   "company_formation": {
                     "documents": [
                       {
@@ -20156,11 +20287,6 @@ import WhopSDK
                     "waveform_url": "waveform_url",
                     "width": 1
                   },
-                  "product_tax_code": {
-                    "product_tax_code": {
-                      "key": "value"
-                    }
-                  },
                   "published_reviews_count": 1,
                   "recommended_actions": [
                     {
@@ -20376,32 +20502,45 @@ import WhopSDK
                     "whop_affiliate_link": true
                   },
                   "target_audience": "target_audience",
-                  "tax_collection_enabled_states": [
-                    "tax_collection_enabled_states",
-                    "tax_collection_enabled_states"
-                  ],
-                  "tax_identifiers": [
-                    {
+                  "tax": {
+                    "collect_buyer_tax_id": true,
+                    "collection_enabled_states": [
+                      "collection_enabled_states",
+                      "collection_enabled_states"
+                    ],
+                    "default_product_tax_code": {
                       "id": "id",
-                      "tax_id_type": "ad_nrt",
-                      "tax_id_value": "tax_id_value",
-                      "validation": {
-                        "reason": "invalid_format",
-                        "status": "unverified"
-                      }
+                      "name": "name",
+                      "product_type": "physical"
                     },
-                    {
-                      "id": "id",
-                      "tax_id_type": "ad_nrt",
-                      "tax_id_value": "tax_id_value",
-                      "validation": {
-                        "reason": "invalid_format",
-                        "status": "unverified"
+                    "identifiers": [
+                      {
+                        "country": "country",
+                        "id": "id",
+                        "last4": "last4",
+                        "type": "ad_nrt",
+                        "validation": {
+                          "reason": "invalid_format",
+                          "status": "unverified"
+                        },
+                        "value": "value"
+                      },
+                      {
+                        "country": "country",
+                        "id": "id",
+                        "last4": "last4",
+                        "type": "ad_nrt",
+                        "validation": {
+                          "reason": "invalid_format",
+                          "status": "unverified"
+                        },
+                        "value": "value"
                       }
-                    }
-                  ],
-                  "tax_remitted_by": "whop",
-                  "tax_type": "inclusive",
+                    ],
+                    "price_behavior": "inclusive",
+                    "remitted_by": "whop",
+                    "vat_registration_status": "registered"
+                  },
                   "terms_of_service": {
                     "blurhash": "blurhash",
                     "content_type": "content_type",
@@ -20772,7 +20911,6 @@ import WhopSDK
                 kind: Nullable<AccountCardsKind>.value(AccountCardsKind.individual),
                 status: AccountCardsStatus.approved
             )),
-            collectVatId: true,
             companyFormation: AccountCompanyFormation(
                 documents: Optional([
                     AccountCompanyFormationDocument(
@@ -21073,13 +21211,6 @@ import WhopSDK
                 waveformUrl: Nullable<String>.value("waveform_url"),
                 width: Nullable<Int>.value(1)
             )),
-            productTaxCode: Nullable<[String: JSONValue]>.value([
-                "product_tax_code": JSONValue.object(
-                    [
-                        "key": JSONValue.string("value")
-                    ]
-                )
-            ]),
             publishedReviewsCount: 1,
             recommendedActions: Nullable<[AccountRecommendedAction]>.value([
                 AccountRecommendedAction(
@@ -21299,32 +21430,45 @@ import WhopSDK
                 whopAffiliateLink: true
             ),
             targetAudience: Nullable<String>.value("target_audience"),
-            taxCollectionEnabledStates: [
-                "tax_collection_enabled_states",
-                "tax_collection_enabled_states"
-            ],
-            taxIdentifiers: [
-                AccountTaxIdentifier(
+            tax: AccountTax(
+                collectBuyerTaxId: true,
+                collectionEnabledStates: [
+                    "collection_enabled_states",
+                    "collection_enabled_states"
+                ],
+                defaultProductTaxCode: Nullable<AccountDefaultProductTaxCode>.value(AccountDefaultProductTaxCode(
                     id: "id",
-                    taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "tax_id_value",
-                    validation: AccountTaxValidation(
-                        reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
-                        status: AccountTaxValidationStatus.unverified
+                    name: "name",
+                    productType: AccountDefaultProductTaxCodeProductType.physical
+                )),
+                identifiers: [
+                    AccountTaxRegistration(
+                        country: Nullable<String>.value("country"),
+                        id: "id",
+                        last4: "last4",
+                        type: AccountTaxRegistrationType.adNrt,
+                        validation: AccountTaxValidation(
+                            reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
+                            status: AccountTaxValidationStatus.unverified
+                        ),
+                        value: Nullable<String>.value("value")
+                    ),
+                    AccountTaxRegistration(
+                        country: Nullable<String>.value("country"),
+                        id: "id",
+                        last4: "last4",
+                        type: AccountTaxRegistrationType.adNrt,
+                        validation: AccountTaxValidation(
+                            reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
+                            status: AccountTaxValidationStatus.unverified
+                        ),
+                        value: Nullable<String>.value("value")
                     )
-                ),
-                AccountTaxIdentifier(
-                    id: "id",
-                    taxIdType: AccountTaxIdentifierTaxIdType.adNrt,
-                    taxIdValue: "tax_id_value",
-                    validation: AccountTaxValidation(
-                        reason: Nullable<AccountTaxValidationReason>.value(AccountTaxValidationReason.invalidFormat),
-                        status: AccountTaxValidationStatus.unverified
-                    )
-                )
-            ],
-            taxRemittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
-            taxType: Nullable<AccountTaxType>.value(AccountTaxType.inclusive),
+                ],
+                priceBehavior: Nullable<AccountTaxPriceBehavior>.value(AccountTaxPriceBehavior.inclusive),
+                remittedBy: Nullable<AccountTaxRemittedBy>.value(AccountTaxRemittedBy.whop),
+                vatRegistrationStatus: Nullable<AccountTaxVatRegistrationStatus>.value(AccountTaxVatRegistrationStatus.registered)
+            ),
             termsOfService: Nullable<File>.value(File(
                 blurhash: Nullable<String>.value("blurhash"),
                 contentType: Nullable<String>.value("content_type"),

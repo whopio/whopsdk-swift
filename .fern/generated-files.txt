@@ -425,6 +425,8 @@ Sources/Schemas/AccountCompanyFormationStatus.swift
 Sources/Schemas/AccountCoveredPayoutFees.swift
 Sources/Schemas/AccountCustomerTracking.swift
 Sources/Schemas/AccountCustomerTrackingButtonTextColor.swift
+Sources/Schemas/AccountDefaultProductTaxCode.swift
+Sources/Schemas/AccountDefaultProductTaxCodeProductType.swift
 Sources/Schemas/AccountDisputeAlertAutoRefundControl.swift
 Sources/Schemas/AccountDisputeInsurance.swift
 Sources/Schemas/AccountDisputeInsuranceStatus.swift
@@ -496,13 +498,15 @@ Sources/Schemas/AccountSubaccountFeeModeAvailableModesItem.swift
 Sources/Schemas/AccountSubaccountFeeModeMode.swift
 Sources/Schemas/AccountSubaccountFeeModeUnadjustableReason.swift
 Sources/Schemas/AccountSummary.swift
-Sources/Schemas/AccountTaxIdentifier.swift
-Sources/Schemas/AccountTaxIdentifierTaxIdType.swift
+Sources/Schemas/AccountTax.swift
+Sources/Schemas/AccountTaxPriceBehavior.swift
+Sources/Schemas/AccountTaxRegistration.swift
+Sources/Schemas/AccountTaxRegistrationType.swift
 Sources/Schemas/AccountTaxRemittedBy.swift
-Sources/Schemas/AccountTaxType.swift
 Sources/Schemas/AccountTaxValidation.swift
 Sources/Schemas/AccountTaxValidationReason.swift
 Sources/Schemas/AccountTaxValidationStatus.swift
+Sources/Schemas/AccountTaxVatRegistrationStatus.swift
 Sources/Schemas/AccountThreeDsLevel.swift
 Sources/Schemas/AccountWallet.swift
 Sources/Schemas/AccountWalletNetwork.swift

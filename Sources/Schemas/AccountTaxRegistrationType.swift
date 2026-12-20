@@ -1,7 +1,7 @@
 import Foundation
 
 /// Tax ID type.
-public enum AccountTaxIdentifierTaxIdType: String, Codable, Hashable, CaseIterable, Sendable {
+public enum AccountTaxRegistrationType: String, Codable, Hashable, CaseIterable, Sendable {
     case adNrt = "ad_nrt"
     case aoTin = "ao_tin"
     case arCuit = "ar_cuit"
