@@ -27266,7 +27266,7 @@ try await main()
 </details>
 
 ## Members
-<details><summary><code>client.members.<a href="/Sources/Resources/Members/MembersClient.swift">list</a>(accountId: String?, accessLevel: ListMembersRequestAccessLevel?, status: ListMembersRequestStatus?, userIds: [String]?, mostRecentActions: [ListMembersRequestMostRecentActionsItem]?, membershipStatus: ListMembersRequestMembershipStatus?, productIds: [String]?, variantIds: [String]?, promoCodeIds: [String]?, affiliateId: String?, buyerAccountIds: [String]?, metadata: String?, supportStatus: ListMembersRequestSupportStatus?, banned: Bool?, query: String?, createdAfter: String?, createdBefore: String?, order: ListMembersRequestOrder?, direction: ListMembersRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, includeTotalCount: Bool?, requestOptions: RequestOptions?) -> ListMembersResponse</code></summary>
+<details><summary><code>client.members.<a href="/Sources/Resources/Members/MembersClient.swift">list</a>(accountId: String?, accessLevel: ListMembersRequestAccessLevel?, status: ListMembersRequestStatus?, userIds: [String]?, countries: [String]?, states: [String]?, cities: [String]?, timeZone: String?, locale: String?, usdTotalSpent: Double?, usdTotalSpentMin: Double?, usdTotalSpentMax: Double?, mostRecentActions: [ListMembersRequestMostRecentActionsItem]?, membershipStatus: ListMembersRequestMembershipStatus?, productIds: [String]?, variantIds: [String]?, promoCodeIds: [String]?, affiliateId: String?, buyerAccountIds: [String]?, metadata: String?, supportStatus: ListMembersRequestSupportStatus?, banned: Bool?, query: String?, createdAfter: String?, createdBefore: String?, order: ListMembersRequestOrder?, direction: ListMembersRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, includeTotalCount: Bool?, requestOptions: RequestOptions?) -> ListMembersResponse</code></summary>
 <dl>
 <dd>
 
@@ -27278,7 +27278,7 @@ try await main()
 <dl>
 <dd>
 
-Lists the members of an account. A member is one buyer's relationship with the account, regardless of how many memberships they hold.
+Lists the members of an account, including those who have never made a purchase. Members must match every supplied filter. Within each location filter, any listed value matches. Users with missing profile values do not match filters on those values. Location and time zone filters exclude users who hide their location. Profile and spending filters search only the account's newest 90,000 member records, including drafts, before filtering and sorting. With metadata, the smaller metadata limit applies. These searches return a 400 error if they take over 5 seconds.
 </dd>
 </dl>
 </dd>
@@ -27306,6 +27306,20 @@ private func main() async throws {
         userIds: [
             "user_xxxxxxxxxxxxxx"
         ],
+        countries: [
+            "CR"
+        ],
+        states: [
+            "TX"
+        ],
+        cities: [
+            "San José"
+        ],
+        timeZone: "America/Costa_Rica",
+        locale: "es",
+        usdTotalSpent: 0,
+        usdTotalSpentMin: 10.5,
+        usdTotalSpentMax: 100,
         productIds: [
             "prod_xxxxxxxxxxxxx"
         ],
@@ -27362,6 +27376,70 @@ try await main()
 <dd>
 
 **userIds:** `[String]?` — Only return members whose users match these `user_` identifiers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**countries:** `[String]?` — Match any of these ISO 3166-1 alpha-2 country codes. For example, `countries=CR&countries=MX` matches Costa Rica or Mexico.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**states:** `[String]?` — Match any of these state or region codes. Use `countries` to narrow the match.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cities:** `[String]?` — Match any of these full city names. Repeat `cities` for multiple names. Commas are part of the name. Use `countries` and `states` to distinguish cities with the same name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**timeZone:** `String?` — Match the user's stored IANA time zone, such as `America/Costa_Rica`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**locale:** `String?` — Match the user's saved Whop language code, such as `es` for Spanish.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**usdTotalSpent:** `Double?` — Exact USD total spent on this account, with up to two decimal places. Use `0` for zero spend. Omit both spending bounds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**usdTotalSpentMin:** `Double?` — Minimum USD total spent on this account, inclusive, with up to two decimal places. Omit `usd_total_spent`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**usdTotalSpentMax:** `Double?` — Maximum USD total spent on this account, inclusive, with up to two decimal places. Omit `usd_total_spent`.
     
 </dd>
 </dl>

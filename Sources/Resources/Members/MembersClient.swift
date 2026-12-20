@@ -11,7 +11,7 @@ public final class MembersClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Lists the members of an account. A member is one buyer's relationship with the account, regardless of how many memberships they hold.
+    /// Lists the members of an account, including those who have never made a purchase. Members must match every supplied filter. Within each location filter, any listed value matches. Users with missing profile values do not match filters on those values. Location and time zone filters exclude users who hide their location. Profile and spending filters search only the account's newest 90,000 member records, including drafts, before filtering and sorting. With metadata, the smaller metadata limit applies. These searches return a 400 error if they take over 5 seconds.
     ///
     /// ```swift
     /// import Foundation
@@ -27,6 +27,20 @@ public final class MembersClient: Sendable {
     ///         userIds: [
     ///             "user_xxxxxxxxxxxxxx"
     ///         ],
+    ///         countries: [
+    ///             "CR"
+    ///         ],
+    ///         states: [
+    ///             "TX"
+    ///         ],
+    ///         cities: [
+    ///             "San José"
+    ///         ],
+    ///         timeZone: "America/Costa_Rica",
+    ///         locale: "es",
+    ///         usdTotalSpent: 0,
+    ///         usdTotalSpentMin: 10.5,
+    ///         usdTotalSpentMax: 100,
     ///         productIds: [
     ///             "prod_xxxxxxxxxxxxx"
     ///         ],
@@ -50,6 +64,14 @@ public final class MembersClient: Sendable {
     /// - Parameter accessLevel: Filter by what the member can reach on the account.
     /// - Parameter status: Filter by whether the member is still part of the account.
     /// - Parameter userIds: Only return members whose users match these `user_` identifiers.
+    /// - Parameter countries: Match any of these ISO 3166-1 alpha-2 country codes. For example, `countries=CR&countries=MX` matches Costa Rica or Mexico.
+    /// - Parameter states: Match any of these state or region codes. Use `countries` to narrow the match.
+    /// - Parameter cities: Match any of these full city names. Repeat `cities` for multiple names. Commas are part of the name. Use `countries` and `states` to distinguish cities with the same name.
+    /// - Parameter timeZone: Match the user's stored IANA time zone, such as `America/Costa_Rica`.
+    /// - Parameter locale: Match the user's saved Whop language code, such as `es` for Spanish.
+    /// - Parameter usdTotalSpent: Exact USD total spent on this account, with up to two decimal places. Use `0` for zero spend. Omit both spending bounds.
+    /// - Parameter usdTotalSpentMin: Minimum USD total spent on this account, inclusive, with up to two decimal places. Omit `usd_total_spent`.
+    /// - Parameter usdTotalSpentMax: Maximum USD total spent on this account, inclusive, with up to two decimal places. Omit `usd_total_spent`.
     /// - Parameter mostRecentActions: Only return members whose `most_recent_action` is one of these values.
     /// - Parameter membershipStatus: `active` returns members holding at least one membership that currently grants access; `inactive` returns members holding at least one membership that does not. Combined with `product_ids`, `variant_ids`, or `promo_code_ids`, one membership must match all of them.
     /// - Parameter productIds: Only return members holding a membership to one of these products, prefixed `prod_`. Unknown IDs match nothing.
@@ -71,7 +93,7 @@ public final class MembersClient: Sendable {
     /// - Parameter before: Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
     /// - Parameter includeTotalCount: Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func list(accountId: String? = nil, accessLevel: ListMembersRequestAccessLevel? = nil, status: ListMembersRequestStatus? = nil, userIds: [String]? = nil, mostRecentActions: [ListMembersRequestMostRecentActionsItem]? = nil, membershipStatus: ListMembersRequestMembershipStatus? = nil, productIds: [String]? = nil, variantIds: [String]? = nil, promoCodeIds: [String]? = nil, affiliateId: String? = nil, buyerAccountIds: [String]? = nil, metadata: String? = nil, supportStatus: ListMembersRequestSupportStatus? = nil, banned: Bool? = nil, query: String? = nil, createdAfter: String? = nil, createdBefore: String? = nil, order: ListMembersRequestOrder? = nil, direction: ListMembersRequestDirection? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, includeTotalCount: Bool? = nil, requestOptions: RequestOptions? = nil) async throws -> ListMembersResponse {
+    public func list(accountId: String? = nil, accessLevel: ListMembersRequestAccessLevel? = nil, status: ListMembersRequestStatus? = nil, userIds: [String]? = nil, countries: [String]? = nil, states: [String]? = nil, cities: [String]? = nil, timeZone: String? = nil, locale: String? = nil, usdTotalSpent: Double? = nil, usdTotalSpentMin: Double? = nil, usdTotalSpentMax: Double? = nil, mostRecentActions: [ListMembersRequestMostRecentActionsItem]? = nil, membershipStatus: ListMembersRequestMembershipStatus? = nil, productIds: [String]? = nil, variantIds: [String]? = nil, promoCodeIds: [String]? = nil, affiliateId: String? = nil, buyerAccountIds: [String]? = nil, metadata: String? = nil, supportStatus: ListMembersRequestSupportStatus? = nil, banned: Bool? = nil, query: String? = nil, createdAfter: String? = nil, createdBefore: String? = nil, order: ListMembersRequestOrder? = nil, direction: ListMembersRequestDirection? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, includeTotalCount: Bool? = nil, requestOptions: RequestOptions? = nil) async throws -> ListMembersResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/members",
@@ -80,6 +102,14 @@ public final class MembersClient: Sendable {
                 "access_level": accessLevel.map { .string($0.rawValue) }, 
                 "status": status.map { .string($0.rawValue) }, 
                 "user_ids": userIds.map { .stringArray($0) }, 
+                "countries": countries.map { .stringArray($0) }, 
+                "states": states.map { .stringArray($0) }, 
+                "cities": cities.map { .stringArray($0) }, 
+                "time_zone": timeZone.map { .string($0) }, 
+                "locale": locale.map { .string($0) }, 
+                "usd_total_spent": usdTotalSpent.map { .double($0) }, 
+                "usd_total_spent_min": usdTotalSpentMin.map { .double($0) }, 
+                "usd_total_spent_max": usdTotalSpentMax.map { .double($0) }, 
                 "most_recent_actions": mostRecentActions.map { .unknown($0) }, 
                 "membership_status": membershipStatus.map { .string($0.rawValue) }, 
                 "product_ids": productIds.map { .stringArray($0) }, 

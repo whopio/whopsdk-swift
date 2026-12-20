@@ -71,11 +71,13 @@ import WhopSDK
                         "city": "Austin",
                         "country": "US",
                         "id": "user_xxxxxxxxxxxxxx",
+                        "locale": "en",
                         "name": "Dana Whitfield",
                         "profile_picture": {
                           "url": "https://ui-avatars.com/api/"
                         },
                         "state": "TX",
+                        "time_zone": "America/Chicago",
                         "username": "danawhitfield"
                       }
                     }
@@ -164,11 +166,13 @@ import WhopSDK
                         city: Nullable<String>.value("Austin"),
                         country: Nullable<String>.value("US"),
                         id: "user_xxxxxxxxxxxxxx",
+                        locale: Optional(Nullable<String>.value("en")),
                         name: Nullable<String>.value("Dana Whitfield"),
                         profilePicture: UserProfilePicture(
                             url: "https://ui-avatars.com/api/"
                         ),
                         state: Nullable<String>.value("TX"),
+                        timeZone: Optional(Nullable<String>.value("America/Chicago")),
                         username: "danawhitfield"
                     ))
                 )
@@ -186,6 +190,20 @@ import WhopSDK
             userIds: [
                 "user_xxxxxxxxxxxxxx"
             ],
+            countries: [
+                "CR"
+            ],
+            states: [
+                "TX"
+            ],
+            cities: [
+                "San José"
+            ],
+            timeZone: "America/Costa_Rica",
+            locale: "es",
+            usdTotalSpent: 0,
+            usdTotalSpentMin: 10.5,
+            usdTotalSpentMax: 100,
             productIds: [
                 "prod_xxxxxxxxxxxxx"
             ],
@@ -285,11 +303,13 @@ import WhopSDK
                         "city": "city",
                         "country": "country",
                         "id": "id",
+                        "locale": "locale",
                         "name": "name",
                         "profile_picture": {
                           "url": "url"
                         },
                         "state": "state",
+                        "time_zone": "time_zone",
                         "username": "username"
                       }
                     },
@@ -367,11 +387,13 @@ import WhopSDK
                         "city": "city",
                         "country": "country",
                         "id": "id",
+                        "locale": "locale",
                         "name": "name",
                         "profile_picture": {
                           "url": "url"
                         },
                         "state": "state",
+                        "time_zone": "time_zone",
                         "username": "username"
                       }
                     }
@@ -475,11 +497,13 @@ import WhopSDK
                         city: Nullable<String>.value("city"),
                         country: Nullable<String>.value("country"),
                         id: "id",
+                        locale: Optional(Nullable<String>.value("locale")),
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
                             url: "url"
                         ),
                         state: Nullable<String>.value("state"),
+                        timeZone: Optional(Nullable<String>.value("time_zone")),
                         username: "username"
                     ))
                 ),
@@ -563,11 +587,13 @@ import WhopSDK
                         city: Nullable<String>.value("city"),
                         country: Nullable<String>.value("country"),
                         id: "id",
+                        locale: Optional(Nullable<String>.value("locale")),
                         name: Nullable<String>.value("name"),
                         profilePicture: UserProfilePicture(
                             url: "url"
                         ),
                         state: Nullable<String>.value("state"),
+                        timeZone: Optional(Nullable<String>.value("time_zone")),
                         username: "username"
                     ))
                 )
@@ -651,11 +677,13 @@ import WhopSDK
                     "city": "Austin",
                     "country": "US",
                     "id": "user_xxxxxxxxxxxxxx",
+                    "locale": "en",
                     "name": "Dana Whitfield",
                     "profile_picture": {
                       "url": "https://ui-avatars.com/api/"
                     },
                     "state": "TX",
+                    "time_zone": "America/Chicago",
                     "username": "danawhitfield"
                   }
                 }
@@ -732,11 +760,13 @@ import WhopSDK
                 city: Nullable<String>.value("Austin"),
                 country: Nullable<String>.value("US"),
                 id: "user_xxxxxxxxxxxxxx",
+                locale: Optional(Nullable<String>.value("en")),
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
                     url: "https://ui-avatars.com/api/"
                 ),
                 state: Nullable<String>.value("TX"),
+                timeZone: Optional(Nullable<String>.value("America/Chicago")),
                 username: "danawhitfield"
             ))
         )
@@ -826,11 +856,13 @@ import WhopSDK
                     "city": "city",
                     "country": "country",
                     "id": "id",
+                    "locale": "locale",
                     "name": "name",
                     "profile_picture": {
                       "url": "url"
                     },
                     "state": "state",
+                    "time_zone": "time_zone",
                     "username": "username"
                   }
                 }
@@ -922,11 +954,13 @@ import WhopSDK
                 city: Nullable<String>.value("city"),
                 country: Nullable<String>.value("country"),
                 id: "id",
+                locale: Optional(Nullable<String>.value("locale")),
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
                     url: "url"
                 ),
                 state: Nullable<String>.value("state"),
+                timeZone: Optional(Nullable<String>.value("time_zone")),
                 username: "username"
             ))
         )
@@ -1003,11 +1037,13 @@ import WhopSDK
                     "city": "Austin",
                     "country": "US",
                     "id": "user_xxxxxxxxxxxxxx",
+                    "locale": "en",
                     "name": "Dana Whitfield",
                     "profile_picture": {
                       "url": "https://ui-avatars.com/api/"
                     },
                     "state": "TX",
+                    "time_zone": "America/Chicago",
                     "username": "danawhitfield"
                   }
                 }
@@ -1084,11 +1120,13 @@ import WhopSDK
                 city: Nullable<String>.value("Austin"),
                 country: Nullable<String>.value("US"),
                 id: "user_xxxxxxxxxxxxxx",
+                locale: Optional(Nullable<String>.value("en")),
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
                     url: "https://ui-avatars.com/api/"
                 ),
                 state: Nullable<String>.value("TX"),
+                timeZone: Optional(Nullable<String>.value("America/Chicago")),
                 username: "danawhitfield"
             ))
         )
@@ -1178,11 +1216,13 @@ import WhopSDK
                     "city": "city",
                     "country": "country",
                     "id": "id",
+                    "locale": "locale",
                     "name": "name",
                     "profile_picture": {
                       "url": "url"
                     },
                     "state": "state",
+                    "time_zone": "time_zone",
                     "username": "username"
                   }
                 }
@@ -1274,11 +1314,13 @@ import WhopSDK
                 city: Nullable<String>.value("city"),
                 country: Nullable<String>.value("country"),
                 id: "id",
+                locale: Optional(Nullable<String>.value("locale")),
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
                     url: "url"
                 ),
                 state: Nullable<String>.value("state"),
+                timeZone: Optional(Nullable<String>.value("time_zone")),
                 username: "username"
             ))
         )
@@ -1355,11 +1397,13 @@ import WhopSDK
                     "city": "Austin",
                     "country": "US",
                     "id": "user_xxxxxxxxxxxxxx",
+                    "locale": "en",
                     "name": "Dana Whitfield",
                     "profile_picture": {
                       "url": "https://ui-avatars.com/api/"
                     },
                     "state": "TX",
+                    "time_zone": "America/Chicago",
                     "username": "danawhitfield"
                   }
                 }
@@ -1436,11 +1480,13 @@ import WhopSDK
                 city: Nullable<String>.value("Austin"),
                 country: Nullable<String>.value("US"),
                 id: "user_xxxxxxxxxxxxxx",
+                locale: Optional(Nullable<String>.value("en")),
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
                     url: "https://ui-avatars.com/api/"
                 ),
                 state: Nullable<String>.value("TX"),
+                timeZone: Optional(Nullable<String>.value("America/Chicago")),
                 username: "danawhitfield"
             ))
         )
@@ -1531,11 +1577,13 @@ import WhopSDK
                     "city": "city",
                     "country": "country",
                     "id": "id",
+                    "locale": "locale",
                     "name": "name",
                     "profile_picture": {
                       "url": "url"
                     },
                     "state": "state",
+                    "time_zone": "time_zone",
                     "username": "username"
                   }
                 }
@@ -1627,11 +1675,13 @@ import WhopSDK
                 city: Nullable<String>.value("city"),
                 country: Nullable<String>.value("country"),
                 id: "id",
+                locale: Optional(Nullable<String>.value("locale")),
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
                     url: "url"
                 ),
                 state: Nullable<String>.value("state"),
+                timeZone: Optional(Nullable<String>.value("time_zone")),
                 username: "username"
             ))
         )
@@ -1709,11 +1759,13 @@ import WhopSDK
                     "city": "Austin",
                     "country": "US",
                     "id": "user_xxxxxxxxxxxxxx",
+                    "locale": "en",
                     "name": "Dana Whitfield",
                     "profile_picture": {
                       "url": "https://ui-avatars.com/api/"
                     },
                     "state": "TX",
+                    "time_zone": "America/Chicago",
                     "username": "danawhitfield"
                   }
                 }
@@ -1790,11 +1842,13 @@ import WhopSDK
                 city: Nullable<String>.value("Austin"),
                 country: Nullable<String>.value("US"),
                 id: "user_xxxxxxxxxxxxxx",
+                locale: Optional(Nullable<String>.value("en")),
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
                     url: "https://ui-avatars.com/api/"
                 ),
                 state: Nullable<String>.value("TX"),
+                timeZone: Optional(Nullable<String>.value("America/Chicago")),
                 username: "danawhitfield"
             ))
         )
@@ -1875,11 +1929,13 @@ import WhopSDK
                     "city": "Austin",
                     "country": "US",
                     "id": "user_xxxxxxxxxxxxxx",
+                    "locale": "en",
                     "name": "Dana Whitfield",
                     "profile_picture": {
                       "url": "https://ui-avatars.com/api/"
                     },
                     "state": "TX",
+                    "time_zone": "America/Chicago",
                     "username": "danawhitfield"
                   }
                 }
@@ -1956,11 +2012,13 @@ import WhopSDK
                 city: Nullable<String>.value("Austin"),
                 country: Nullable<String>.value("US"),
                 id: "user_xxxxxxxxxxxxxx",
+                locale: Optional(Nullable<String>.value("en")),
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
                     url: "https://ui-avatars.com/api/"
                 ),
                 state: Nullable<String>.value("TX"),
+                timeZone: Optional(Nullable<String>.value("America/Chicago")),
                 username: "danawhitfield"
             ))
         )
@@ -2051,11 +2109,13 @@ import WhopSDK
                     "city": "city",
                     "country": "country",
                     "id": "id",
+                    "locale": "locale",
                     "name": "name",
                     "profile_picture": {
                       "url": "url"
                     },
                     "state": "state",
+                    "time_zone": "time_zone",
                     "username": "username"
                   }
                 }
@@ -2147,11 +2207,13 @@ import WhopSDK
                 city: Nullable<String>.value("city"),
                 country: Nullable<String>.value("country"),
                 id: "id",
+                locale: Optional(Nullable<String>.value("locale")),
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
                     url: "url"
                 ),
                 state: Nullable<String>.value("state"),
+                timeZone: Optional(Nullable<String>.value("time_zone")),
                 username: "username"
             ))
         )
@@ -2229,11 +2291,13 @@ import WhopSDK
                     "city": "Austin",
                     "country": "US",
                     "id": "user_xxxxxxxxxxxxxx",
+                    "locale": "en",
                     "name": "Dana Whitfield",
                     "profile_picture": {
                       "url": "https://ui-avatars.com/api/"
                     },
                     "state": "TX",
+                    "time_zone": "America/Chicago",
                     "username": "danawhitfield"
                   }
                 }
@@ -2310,11 +2374,13 @@ import WhopSDK
                 city: Nullable<String>.value("Austin"),
                 country: Nullable<String>.value("US"),
                 id: "user_xxxxxxxxxxxxxx",
+                locale: Optional(Nullable<String>.value("en")),
                 name: Nullable<String>.value("Dana Whitfield"),
                 profilePicture: UserProfilePicture(
                     url: "https://ui-avatars.com/api/"
                 ),
                 state: Nullable<String>.value("TX"),
+                timeZone: Optional(Nullable<String>.value("America/Chicago")),
                 username: "danawhitfield"
             ))
         )
@@ -2405,11 +2471,13 @@ import WhopSDK
                     "city": "city",
                     "country": "country",
                     "id": "id",
+                    "locale": "locale",
                     "name": "name",
                     "profile_picture": {
                       "url": "url"
                     },
                     "state": "state",
+                    "time_zone": "time_zone",
                     "username": "username"
                   }
                 }
@@ -2501,11 +2569,13 @@ import WhopSDK
                 city: Nullable<String>.value("city"),
                 country: Nullable<String>.value("country"),
                 id: "id",
+                locale: Optional(Nullable<String>.value("locale")),
                 name: Nullable<String>.value("name"),
                 profilePicture: UserProfilePicture(
                     url: "url"
                 ),
                 state: Nullable<String>.value("state"),
+                timeZone: Optional(Nullable<String>.value("time_zone")),
                 username: "username"
             ))
         )
