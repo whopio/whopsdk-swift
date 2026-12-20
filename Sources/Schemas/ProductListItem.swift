@@ -36,6 +36,8 @@ public struct ProductListItem: Codable, Hashable, Sendable {
     public let route: String
     /// Product display name shown to customers.
     public let title: String
+    /// Whether customers can transfer their memberships to another user. When `false`, buyers cannot create transfer links. Sellers can still transfer on their behalf.
+    public let transferable: Bool
     /// When the product was last updated, as an ISO 8601 timestamp.
     public let updatedAt: String
     /// The option set the product's variants span, as a map of attribute name to the values in use, e.g. `{"color": ["Blue", "Red"], "size": ["S", "M", "L"]}`. Derived from the visible, non-invoice variants that carry `attributes`: keys alphabetical, values in the order the variants were created. Read-only. `null` when the product has no variants.
@@ -69,6 +71,7 @@ public struct ProductListItem: Codable, Hashable, Sendable {
         publishedReviewsCount: Double,
         route: String,
         title: String,
+        transferable: Bool,
         updatedAt: String,
         variantAttributes: Nullable<[String: JSONValue]>,
         verified: Bool,
@@ -95,6 +98,7 @@ public struct ProductListItem: Codable, Hashable, Sendable {
         self.publishedReviewsCount = publishedReviewsCount
         self.route = route
         self.title = title
+        self.transferable = transferable
         self.updatedAt = updatedAt
         self.variantAttributes = variantAttributes
         self.verified = verified
@@ -124,6 +128,7 @@ public struct ProductListItem: Codable, Hashable, Sendable {
         self.publishedReviewsCount = try container.decode(Double.self, forKey: .publishedReviewsCount)
         self.route = try container.decode(String.self, forKey: .route)
         self.title = try container.decode(String.self, forKey: .title)
+        self.transferable = try container.decode(Bool.self, forKey: .transferable)
         self.updatedAt = try container.decode(String.self, forKey: .updatedAt)
         self.variantAttributes = try container.decode(Nullable<[String: JSONValue]>.self, forKey: .variantAttributes)
         self.verified = try container.decode(Bool.self, forKey: .verified)
@@ -154,6 +159,7 @@ public struct ProductListItem: Codable, Hashable, Sendable {
         try container.encode(self.publishedReviewsCount, forKey: .publishedReviewsCount)
         try container.encode(self.route, forKey: .route)
         try container.encode(self.title, forKey: .title)
+        try container.encode(self.transferable, forKey: .transferable)
         try container.encode(self.updatedAt, forKey: .updatedAt)
         try container.encode(self.variantAttributes, forKey: .variantAttributes)
         try container.encode(self.verified, forKey: .verified)
@@ -182,6 +188,7 @@ public struct ProductListItem: Codable, Hashable, Sendable {
         case publishedReviewsCount = "published_reviews_count"
         case route
         case title
+        case transferable
         case updatedAt = "updated_at"
         case variantAttributes = "variant_attributes"
         case verified

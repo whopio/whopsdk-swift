@@ -83,6 +83,7 @@ import WhopSDK
                       "published_reviews_count": 0,
                       "route": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                       "title": "Wash Club Tee",
+                      "transferable": true,
                       "updated_at": "2026-01-01T12:00:00.000Z",
                       "variant_attributes": {
                         "color": [
@@ -194,6 +195,7 @@ import WhopSDK
                     publishedReviewsCount: 0,
                     route: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     title: "Wash Club Tee",
+                    transferable: true,
                     updatedAt: "2026-01-01T12:00:00.000Z",
                     variantAttributes: Nullable<[String: JSONValue]>.value([
                         "color": JSONValue.array([
@@ -334,6 +336,7 @@ import WhopSDK
                       "published_reviews_count": 1.1,
                       "route": "route",
                       "title": "title",
+                      "transferable": true,
                       "updated_at": "updated_at",
                       "variant_attributes": {
                         "variant_attributes": {
@@ -440,6 +443,7 @@ import WhopSDK
                       "published_reviews_count": 1.1,
                       "route": "route",
                       "title": "title",
+                      "transferable": true,
                       "updated_at": "updated_at",
                       "variant_attributes": {
                         "variant_attributes": {
@@ -570,6 +574,7 @@ import WhopSDK
                     publishedReviewsCount: 1.1,
                     route: "route",
                     title: "title",
+                    transferable: true,
                     updatedAt: "updated_at",
                     variantAttributes: Nullable<[String: JSONValue]>.value([
                         "variant_attributes": JSONValue.object(
@@ -682,6 +687,7 @@ import WhopSDK
                     publishedReviewsCount: 1.1,
                     route: "route",
                     title: "title",
+                    transferable: true,
                     updatedAt: "updated_at",
                     variantAttributes: Nullable<[String: JSONValue]>.value([
                         "variant_attributes": JSONValue.object(
@@ -825,6 +831,7 @@ import WhopSDK
                   "tax_category": "community",
                   "tax_category_set_by": "self",
                   "title": "Interior Deep Clean",
+                  "transferable": true,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "variant_attributes": {
                     "color": [
@@ -1049,6 +1056,7 @@ import WhopSDK
             taxCategory: Nullable<ProductTaxCategory>.value(ProductTaxCategory.community),
             taxCategorySetBy: Nullable<ProductTaxCategorySetBy>.value(ProductTaxCategorySetBy.self),
             title: "Interior Deep Clean",
+            transferable: true,
             updatedAt: "2026-01-01T12:00:00.000Z",
             variantAttributes: Nullable<[String: JSONValue]>.value([
                 "color": JSONValue.array([
@@ -1313,6 +1321,7 @@ import WhopSDK
                   "tax_category": "community",
                   "tax_category_set_by": "self",
                   "title": "title",
+                  "transferable": true,
                   "updated_at": "updated_at",
                   "variant_attributes": {
                     "variant_attributes": {
@@ -1665,6 +1674,7 @@ import WhopSDK
             taxCategory: Nullable<ProductTaxCategory>.value(ProductTaxCategory.community),
             taxCategorySetBy: Nullable<ProductTaxCategorySetBy>.value(ProductTaxCategorySetBy.self),
             title: "title",
+            transferable: true,
             updatedAt: "updated_at",
             variantAttributes: Nullable<[String: JSONValue]>.value([
                 "variant_attributes": JSONValue.object(
@@ -2015,6 +2025,7 @@ import WhopSDK
                   "tax_category": "community",
                   "tax_category_set_by": "self",
                   "title": "Interior Deep Clean",
+                  "transferable": true,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "variant_attributes": {
                     "color": [
@@ -2239,6 +2250,7 @@ import WhopSDK
             taxCategory: Nullable<ProductTaxCategory>.value(ProductTaxCategory.community),
             taxCategorySetBy: Nullable<ProductTaxCategorySetBy>.value(ProductTaxCategorySetBy.self),
             title: "Interior Deep Clean",
+            transferable: true,
             updatedAt: "2026-01-01T12:00:00.000Z",
             variantAttributes: Nullable<[String: JSONValue]>.value([
                 "color": JSONValue.array([
@@ -2491,6 +2503,7 @@ import WhopSDK
                   "tax_category": "community",
                   "tax_category_set_by": "self",
                   "title": "title",
+                  "transferable": true,
                   "updated_at": "updated_at",
                   "variant_attributes": {
                     "variant_attributes": {
@@ -2843,6 +2856,7 @@ import WhopSDK
             taxCategory: Nullable<ProductTaxCategory>.value(ProductTaxCategory.community),
             taxCategorySetBy: Nullable<ProductTaxCategorySetBy>.value(ProductTaxCategorySetBy.self),
             title: "title",
+            transferable: true,
             updatedAt: "updated_at",
             variantAttributes: Nullable<[String: JSONValue]>.value([
                 "variant_attributes": JSONValue.object(
@@ -3249,6 +3263,7 @@ import WhopSDK
                   "tax_category": "community",
                   "tax_category_set_by": "self",
                   "title": "Interior Deep Clean",
+                  "transferable": true,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "variant_attributes": {
                     "color": [
@@ -3473,6 +3488,7 @@ import WhopSDK
             taxCategory: Nullable<ProductTaxCategory>.value(ProductTaxCategory.community),
             taxCategorySetBy: Nullable<ProductTaxCategorySetBy>.value(ProductTaxCategorySetBy.self),
             title: "Interior Deep Clean",
+            transferable: true,
             updatedAt: "2026-01-01T12:00:00.000Z",
             variantAttributes: Nullable<[String: JSONValue]>.value([
                 "color": JSONValue.array([
@@ -3729,6 +3745,7 @@ import WhopSDK
                   "tax_category": "community",
                   "tax_category_set_by": "self",
                   "title": "title",
+                  "transferable": true,
                   "updated_at": "updated_at",
                   "variant_attributes": {
                     "variant_attributes": {
@@ -4081,6 +4098,7 @@ import WhopSDK
             taxCategory: Nullable<ProductTaxCategory>.value(ProductTaxCategory.community),
             taxCategorySetBy: Nullable<ProductTaxCategorySetBy>.value(ProductTaxCategorySetBy.self),
             title: "title",
+            transferable: true,
             updatedAt: "updated_at",
             variantAttributes: Nullable<[String: JSONValue]>.value([
                 "variant_attributes": JSONValue.object(
@@ -4432,6 +4450,7 @@ import WhopSDK
                   "tax_category": "community",
                   "tax_category_set_by": "self",
                   "title": "Interior Deep Clean",
+                  "transferable": true,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "variant_attributes": {
                     "color": [
@@ -4656,6 +4675,7 @@ import WhopSDK
             taxCategory: Nullable<ProductTaxCategory>.value(ProductTaxCategory.community),
             taxCategorySetBy: Nullable<ProductTaxCategorySetBy>.value(ProductTaxCategorySetBy.self),
             title: "Interior Deep Clean",
+            transferable: true,
             updatedAt: "2026-01-01T12:00:00.000Z",
             variantAttributes: Nullable<[String: JSONValue]>.value([
                 "color": JSONValue.array([
@@ -4908,6 +4928,7 @@ import WhopSDK
                   "tax_category": "community",
                   "tax_category_set_by": "self",
                   "title": "title",
+                  "transferable": true,
                   "updated_at": "updated_at",
                   "variant_attributes": {
                     "variant_attributes": {
@@ -5260,6 +5281,7 @@ import WhopSDK
             taxCategory: Nullable<ProductTaxCategory>.value(ProductTaxCategory.community),
             taxCategorySetBy: Nullable<ProductTaxCategorySetBy>.value(ProductTaxCategorySetBy.self),
             title: "title",
+            transferable: true,
             updatedAt: "updated_at",
             variantAttributes: Nullable<[String: JSONValue]>.value([
                 "variant_attributes": JSONValue.object(
@@ -5610,6 +5632,7 @@ import WhopSDK
                   "tax_category": "community",
                   "tax_category_set_by": "self",
                   "title": "Interior Deep Clean",
+                  "transferable": true,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "variant_attributes": {
                     "color": [
@@ -5834,6 +5857,7 @@ import WhopSDK
             taxCategory: Nullable<ProductTaxCategory>.value(ProductTaxCategory.community),
             taxCategorySetBy: Nullable<ProductTaxCategorySetBy>.value(ProductTaxCategorySetBy.self),
             title: "Interior Deep Clean",
+            transferable: true,
             updatedAt: "2026-01-01T12:00:00.000Z",
             variantAttributes: Nullable<[String: JSONValue]>.value([
                 "color": JSONValue.array([
@@ -6086,6 +6110,7 @@ import WhopSDK
                   "tax_category": "community",
                   "tax_category_set_by": "self",
                   "title": "title",
+                  "transferable": true,
                   "updated_at": "updated_at",
                   "variant_attributes": {
                     "variant_attributes": {
@@ -6438,6 +6463,7 @@ import WhopSDK
             taxCategory: Nullable<ProductTaxCategory>.value(ProductTaxCategory.community),
             taxCategorySetBy: Nullable<ProductTaxCategorySetBy>.value(ProductTaxCategorySetBy.self),
             title: "title",
+            transferable: true,
             updatedAt: "updated_at",
             variantAttributes: Nullable<[String: JSONValue]>.value([
                 "variant_attributes": JSONValue.object(

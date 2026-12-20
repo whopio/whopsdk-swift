@@ -67,6 +67,8 @@ public struct Product: Codable, Hashable, Sendable {
     public let taxCategorySetBy: Nullable<ProductTaxCategorySetBy>
     /// Product display name shown to customers.
     public let title: String
+    /// Whether customers can transfer their memberships to another user. When `false`, buyers cannot create transfer links. Sellers can still transfer on their behalf.
+    public let transferable: Bool
     /// When the product was last updated, as an ISO 8601 timestamp.
     public let updatedAt: String
     /// The option set the product's variants span, as a map of attribute name to the values in use, e.g. `{"color": ["Blue", "Red"], "size": ["S", "M", "L"]}`. Derived from the visible, non-invoice variants that carry `attributes`: keys alphabetical, values in the order the variants were created. Read-only. `null` when the product has no variants.
@@ -117,6 +119,7 @@ public struct Product: Codable, Hashable, Sendable {
         taxCategory: Nullable<ProductTaxCategory>,
         taxCategorySetBy: Nullable<ProductTaxCategorySetBy>,
         title: String,
+        transferable: Bool,
         updatedAt: String,
         variantAttributes: Nullable<[String: JSONValue]>,
         variants: Nullable<[VariantListItem]>,
@@ -160,6 +163,7 @@ public struct Product: Codable, Hashable, Sendable {
         self.taxCategory = taxCategory
         self.taxCategorySetBy = taxCategorySetBy
         self.title = title
+        self.transferable = transferable
         self.updatedAt = updatedAt
         self.variantAttributes = variantAttributes
         self.variants = variants
@@ -206,6 +210,7 @@ public struct Product: Codable, Hashable, Sendable {
         self.taxCategory = try container.decode(Nullable<ProductTaxCategory>.self, forKey: .taxCategory)
         self.taxCategorySetBy = try container.decode(Nullable<ProductTaxCategorySetBy>.self, forKey: .taxCategorySetBy)
         self.title = try container.decode(String.self, forKey: .title)
+        self.transferable = try container.decode(Bool.self, forKey: .transferable)
         self.updatedAt = try container.decode(String.self, forKey: .updatedAt)
         self.variantAttributes = try container.decode(Nullable<[String: JSONValue]>.self, forKey: .variantAttributes)
         self.variants = try container.decode(Nullable<[VariantListItem]>.self, forKey: .variants)
@@ -253,6 +258,7 @@ public struct Product: Codable, Hashable, Sendable {
         try container.encode(self.taxCategory, forKey: .taxCategory)
         try container.encode(self.taxCategorySetBy, forKey: .taxCategorySetBy)
         try container.encode(self.title, forKey: .title)
+        try container.encode(self.transferable, forKey: .transferable)
         try container.encode(self.updatedAt, forKey: .updatedAt)
         try container.encode(self.variantAttributes, forKey: .variantAttributes)
         try container.encode(self.variants, forKey: .variants)
@@ -298,6 +304,7 @@ public struct Product: Codable, Hashable, Sendable {
         case taxCategory = "tax_category"
         case taxCategorySetBy = "tax_category_set_by"
         case title
+        case transferable
         case updatedAt = "updated_at"
         case variantAttributes = "variant_attributes"
         case variants

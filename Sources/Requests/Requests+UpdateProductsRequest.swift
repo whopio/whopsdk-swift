@@ -24,6 +24,8 @@ extension Requests {
         public let taxCategory: UpdateProductsRequestTaxCategory?
         /// The display name of the product. Maximum 80 characters.
         public let title: String?
+        /// Whether customers can transfer their memberships to another user from their billing portal. Defaults to `true`. When `false`, buyers cannot create transfer links. You can still transfer memberships on their behalf.
+        public let transferable: Bool?
         /// Whether the product is visible to customers.
         public let visibility: String?
         /// Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
@@ -43,6 +45,7 @@ extension Requests {
             sendWelcomeMessage: Nullable<Bool>? = nil,
             taxCategory: UpdateProductsRequestTaxCategory? = nil,
             title: String? = nil,
+            transferable: Bool? = nil,
             visibility: String? = nil,
             weight: Nullable<UpdateProductsRequestWeight>? = nil,
             additionalProperties: [String: JSONValue] = .init()
@@ -58,6 +61,7 @@ extension Requests {
             self.sendWelcomeMessage = sendWelcomeMessage
             self.taxCategory = taxCategory
             self.title = title
+            self.transferable = transferable
             self.visibility = visibility
             self.weight = weight
             self.additionalProperties = additionalProperties
@@ -76,6 +80,7 @@ extension Requests {
             self.sendWelcomeMessage = try container.decodeNullableIfPresent(Bool.self, forKey: .sendWelcomeMessage)
             self.taxCategory = try container.decodeIfPresent(UpdateProductsRequestTaxCategory.self, forKey: .taxCategory)
             self.title = try container.decodeIfPresent(String.self, forKey: .title)
+            self.transferable = try container.decodeIfPresent(Bool.self, forKey: .transferable)
             self.visibility = try container.decodeIfPresent(String.self, forKey: .visibility)
             self.weight = try container.decodeNullableIfPresent(UpdateProductsRequestWeight.self, forKey: .weight)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -95,6 +100,7 @@ extension Requests {
             try container.encodeNullableIfPresent(self.sendWelcomeMessage, forKey: .sendWelcomeMessage)
             try container.encodeIfPresent(self.taxCategory, forKey: .taxCategory)
             try container.encodeIfPresent(self.title, forKey: .title)
+            try container.encodeIfPresent(self.transferable, forKey: .transferable)
             try container.encodeIfPresent(self.visibility, forKey: .visibility)
             try container.encodeNullableIfPresent(self.weight, forKey: .weight)
         }
@@ -112,6 +118,7 @@ extension Requests {
             case sendWelcomeMessage = "send_welcome_message"
             case taxCategory = "tax_category"
             case title
+            case transferable
             case visibility
             case weight
         }
