@@ -1,6 +1,6 @@
 import Foundation
 
-/// The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. An email has `html`. A member blast has `audience`. A video ad has `video_url`. A new version of an automation has `automation_id`. New shapes can be added, so skip a preview you do not recognize.
+/// The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. An email has `html`. A member blast has `audience`. A video ad has `video_url`. A new version of an automation has `automation_id`. An ad group switching the event it optimizes for has `previous_conversion_event`. New shapes can be added, so skip a preview you do not recognize.
 public enum RecommendedActionPreview: Codable, Hashable, Sendable {
     case recommendedActionWebsitePreview(RecommendedActionWebsitePreview)
     case recommendedActionCheckoutChangePreview(RecommendedActionCheckoutChangePreview)
@@ -8,6 +8,7 @@ public enum RecommendedActionPreview: Codable, Hashable, Sendable {
     case recommendedActionBlastPreview(RecommendedActionBlastPreview)
     case recommendedActionAdVideoPreview(RecommendedActionAdVideoPreview)
     case recommendedActionAutomationPreview(RecommendedActionAutomationPreview)
+    case recommendedActionAdConversionEventPreview(RecommendedActionAdConversionEventPreview)
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -23,6 +24,8 @@ public enum RecommendedActionPreview: Codable, Hashable, Sendable {
             self = .recommendedActionAdVideoPreview(value)
         } else if let value = try? container.decode(RecommendedActionAutomationPreview.self) {
             self = .recommendedActionAutomationPreview(value)
+        } else if let value = try? container.decode(RecommendedActionAdConversionEventPreview.self) {
+            self = .recommendedActionAdConversionEventPreview(value)
         } else {
             throw DecodingError.dataCorruptedError(
                 in: container,
@@ -45,6 +48,8 @@ public enum RecommendedActionPreview: Codable, Hashable, Sendable {
         case .recommendedActionAdVideoPreview(let value):
             try container.encode(value)
         case .recommendedActionAutomationPreview(let value):
+            try container.encode(value)
+        case .recommendedActionAdConversionEventPreview(let value):
             try container.encode(value)
         }
     }

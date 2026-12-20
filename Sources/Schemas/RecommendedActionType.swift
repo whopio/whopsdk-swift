@@ -44,4 +44,5 @@ public enum RecommendedActionType: String, Codable, Hashable, CaseIterable, Send
     case makeCheckoutOnbrand = "make_checkout_onbrand"
     case createAndLaunchAdCampaign = "create_and_launch_ad_campaign"
     case refreshAdCreative = "refresh_ad_creative"
+    case changeAdConversionEvent = "change_ad_conversion_event"
 }

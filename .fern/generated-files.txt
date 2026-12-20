@@ -3316,6 +3316,8 @@ Sources/Schemas/ReceiptTaxBehaviors.swift
 Sources/Schemas/ReceiptV2Order.swift
 Sources/Schemas/RecommendActionsUsersResponse.swift
 Sources/Schemas/RecommendedAction.swift
+Sources/Schemas/RecommendedActionAdConversionEventFunnelStep.swift
+Sources/Schemas/RecommendedActionAdConversionEventPreview.swift
 Sources/Schemas/RecommendedActionAdVideoPreview.swift
 Sources/Schemas/RecommendedActionAdVideoPreviewCallToAction.swift
 Sources/Schemas/RecommendedActionAutomationPreview.swift
