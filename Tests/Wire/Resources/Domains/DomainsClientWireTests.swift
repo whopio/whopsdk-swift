@@ -461,10 +461,12 @@ import WhopSDK
                           "fix_prompt": "fix_prompt",
                           "fixes": [
                             {
+                              "action": null,
                               "campaign_ids": [
                                 "campaign_ids",
                                 "campaign_ids"
                               ],
+                              "done": true,
                               "last_spend_date": "last_spend_date",
                               "recording_id": "recording_id",
                               "recording_seconds": 1.1,
@@ -474,10 +476,12 @@ import WhopSDK
                               "title": "title"
                             },
                             {
+                              "action": null,
                               "campaign_ids": [
                                 "campaign_ids",
                                 "campaign_ids"
                               ],
+                              "done": true,
                               "last_spend_date": "last_spend_date",
                               "recording_id": "recording_id",
                               "recording_seconds": 1.1,
@@ -649,10 +653,12 @@ import WhopSDK
                           "fix_prompt": "fix_prompt",
                           "fixes": [
                             {
+                              "action": null,
                               "campaign_ids": [
                                 "campaign_ids",
                                 "campaign_ids"
                               ],
+                              "done": true,
                               "last_spend_date": "last_spend_date",
                               "recording_id": "recording_id",
                               "recording_seconds": 1.1,
@@ -662,10 +668,12 @@ import WhopSDK
                               "title": "title"
                             },
                             {
+                              "action": null,
                               "campaign_ids": [
                                 "campaign_ids",
                                 "campaign_ids"
                               ],
+                              "done": true,
                               "last_spend_date": "last_spend_date",
                               "recording_id": "recording_id",
                               "recording_seconds": 1.1,
@@ -857,10 +865,12 @@ import WhopSDK
                             fixPrompt: Nullable<String>.value("fix_prompt"),
                             fixes: [
                                 DomainPixelAuditFix(
+                                    action: .null,
                                     campaignIds: [
                                         "campaign_ids",
                                         "campaign_ids"
                                     ],
+                                    done: true,
                                     lastSpendDate: Nullable<String>.value("last_spend_date"),
                                     recordingId: Nullable<String>.value("recording_id"),
                                     recordingSeconds: Nullable<Double>.value(1.1),
@@ -870,10 +880,12 @@ import WhopSDK
                                     title: "title"
                                 ),
                                 DomainPixelAuditFix(
+                                    action: .null,
                                     campaignIds: [
                                         "campaign_ids",
                                         "campaign_ids"
                                     ],
+                                    done: true,
                                     lastSpendDate: Nullable<String>.value("last_spend_date"),
                                     recordingId: Nullable<String>.value("recording_id"),
                                     recordingSeconds: Nullable<Double>.value(1.1),
@@ -1047,10 +1059,12 @@ import WhopSDK
                             fixPrompt: Nullable<String>.value("fix_prompt"),
                             fixes: [
                                 DomainPixelAuditFix(
+                                    action: .null,
                                     campaignIds: [
                                         "campaign_ids",
                                         "campaign_ids"
                                     ],
+                                    done: true,
                                     lastSpendDate: Nullable<String>.value("last_spend_date"),
                                     recordingId: Nullable<String>.value("recording_id"),
                                     recordingSeconds: Nullable<Double>.value(1.1),
@@ -1060,10 +1074,12 @@ import WhopSDK
                                     title: "title"
                                 ),
                                 DomainPixelAuditFix(
+                                    action: .null,
                                     campaignIds: [
                                         "campaign_ids",
                                         "campaign_ids"
                                     ],
+                                    done: true,
                                     lastSpendDate: Nullable<String>.value("last_spend_date"),
                                     recordingId: Nullable<String>.value("recording_id"),
                                     recordingSeconds: Nullable<Double>.value(1.1),
@@ -1227,9 +1243,24 @@ import WhopSDK
                       "fix_prompt": "fix_prompt",
                       "fixes": [
                         {
+                          "action": {
+                            "budget": {
+                              "amount": "-1234.56",
+                              "currency": "usd",
+                              "decimals": 2,
+                              "display_decimals": 2
+                            },
+                            "ids": [
+                              "ids"
+                            ],
+                            "new_conversion_event": null,
+                            "old_conversion_event": null,
+                            "type": "pause_ad_group"
+                          },
                           "campaign_ids": [
                             "campaign_ids"
                           ],
+                          "done": true,
                           "last_spend_date": null,
                           "recording_id": null,
                           "recording_seconds": null,
@@ -1409,9 +1440,24 @@ import WhopSDK
                     fixPrompt: Nullable<String>.value("fix_prompt"),
                     fixes: [
                         DomainPixelAuditFix(
+                            action: Nullable<DomainPixelAuditFixAction>.value(DomainPixelAuditFixAction(
+                                budget: Nullable<Money>.value(Money(
+                                    amount: "-1234.56",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    displayDecimals: 2
+                                )),
+                                ids: [
+                                    "ids"
+                                ],
+                                newConversionEvent: .null,
+                                oldConversionEvent: .null,
+                                type: DomainPixelAuditFixActionType.pauseAdGroup
+                            )),
                             campaignIds: [
                                 "campaign_ids"
                             ],
+                            done: true,
                             lastSpendDate: .null,
                             recordingId: .null,
                             recordingSeconds: .null,
@@ -1618,10 +1664,21 @@ import WhopSDK
                       "fix_prompt": "fix_prompt",
                       "fixes": [
                         {
+                          "action": {
+                            "budget": null,
+                            "ids": [
+                              "ids",
+                              "ids"
+                            ],
+                            "new_conversion_event": "new_conversion_event",
+                            "old_conversion_event": "old_conversion_event",
+                            "type": "pause_ad_group"
+                          },
                           "campaign_ids": [
                             "campaign_ids",
                             "campaign_ids"
                           ],
+                          "done": true,
                           "last_spend_date": "last_spend_date",
                           "recording_id": "recording_id",
                           "recording_seconds": 1.1,
@@ -1636,10 +1693,21 @@ import WhopSDK
                           "title": "title"
                         },
                         {
+                          "action": {
+                            "budget": null,
+                            "ids": [
+                              "ids",
+                              "ids"
+                            ],
+                            "new_conversion_event": "new_conversion_event",
+                            "old_conversion_event": "old_conversion_event",
+                            "type": "pause_ad_group"
+                          },
                           "campaign_ids": [
                             "campaign_ids",
                             "campaign_ids"
                           ],
+                          "done": true,
                           "last_spend_date": "last_spend_date",
                           "recording_id": "recording_id",
                           "recording_seconds": 1.1,
@@ -1850,10 +1918,21 @@ import WhopSDK
                     fixPrompt: Nullable<String>.value("fix_prompt"),
                     fixes: [
                         DomainPixelAuditFix(
+                            action: Nullable<DomainPixelAuditFixAction>.value(DomainPixelAuditFixAction(
+                                budget: .null,
+                                ids: [
+                                    "ids",
+                                    "ids"
+                                ],
+                                newConversionEvent: Nullable<String>.value("new_conversion_event"),
+                                oldConversionEvent: Nullable<String>.value("old_conversion_event"),
+                                type: DomainPixelAuditFixActionType.pauseAdGroup
+                            )),
                             campaignIds: [
                                 "campaign_ids",
                                 "campaign_ids"
                             ],
+                            done: true,
                             lastSpendDate: Nullable<String>.value("last_spend_date"),
                             recordingId: Nullable<String>.value("recording_id"),
                             recordingSeconds: Nullable<Double>.value(1.1),
@@ -1868,10 +1947,21 @@ import WhopSDK
                             title: "title"
                         ),
                         DomainPixelAuditFix(
+                            action: Nullable<DomainPixelAuditFixAction>.value(DomainPixelAuditFixAction(
+                                budget: .null,
+                                ids: [
+                                    "ids",
+                                    "ids"
+                                ],
+                                newConversionEvent: Nullable<String>.value("new_conversion_event"),
+                                oldConversionEvent: Nullable<String>.value("old_conversion_event"),
+                                type: DomainPixelAuditFixActionType.pauseAdGroup
+                            )),
                             campaignIds: [
                                 "campaign_ids",
                                 "campaign_ids"
                             ],
+                            done: true,
                             lastSpendDate: Nullable<String>.value("last_spend_date"),
                             recordingId: Nullable<String>.value("recording_id"),
                             recordingSeconds: Nullable<Double>.value(1.1),
@@ -2260,10 +2350,21 @@ import WhopSDK
                       "fix_prompt": "fix_prompt",
                       "fixes": [
                         {
+                          "action": {
+                            "budget": null,
+                            "ids": [
+                              "ids",
+                              "ids"
+                            ],
+                            "new_conversion_event": "new_conversion_event",
+                            "old_conversion_event": "old_conversion_event",
+                            "type": "pause_ad_group"
+                          },
                           "campaign_ids": [
                             "campaign_ids",
                             "campaign_ids"
                           ],
+                          "done": true,
                           "last_spend_date": "last_spend_date",
                           "recording_id": "recording_id",
                           "recording_seconds": 1.1,
@@ -2278,10 +2379,21 @@ import WhopSDK
                           "title": "title"
                         },
                         {
+                          "action": {
+                            "budget": null,
+                            "ids": [
+                              "ids",
+                              "ids"
+                            ],
+                            "new_conversion_event": "new_conversion_event",
+                            "old_conversion_event": "old_conversion_event",
+                            "type": "pause_ad_group"
+                          },
                           "campaign_ids": [
                             "campaign_ids",
                             "campaign_ids"
                           ],
+                          "done": true,
                           "last_spend_date": "last_spend_date",
                           "recording_id": "recording_id",
                           "recording_seconds": 1.1,
@@ -2492,10 +2604,21 @@ import WhopSDK
                     fixPrompt: Nullable<String>.value("fix_prompt"),
                     fixes: [
                         DomainPixelAuditFix(
+                            action: Nullable<DomainPixelAuditFixAction>.value(DomainPixelAuditFixAction(
+                                budget: .null,
+                                ids: [
+                                    "ids",
+                                    "ids"
+                                ],
+                                newConversionEvent: Nullable<String>.value("new_conversion_event"),
+                                oldConversionEvent: Nullable<String>.value("old_conversion_event"),
+                                type: DomainPixelAuditFixActionType.pauseAdGroup
+                            )),
                             campaignIds: [
                                 "campaign_ids",
                                 "campaign_ids"
                             ],
+                            done: true,
                             lastSpendDate: Nullable<String>.value("last_spend_date"),
                             recordingId: Nullable<String>.value("recording_id"),
                             recordingSeconds: Nullable<Double>.value(1.1),
@@ -2510,10 +2633,21 @@ import WhopSDK
                             title: "title"
                         ),
                         DomainPixelAuditFix(
+                            action: Nullable<DomainPixelAuditFixAction>.value(DomainPixelAuditFixAction(
+                                budget: .null,
+                                ids: [
+                                    "ids",
+                                    "ids"
+                                ],
+                                newConversionEvent: Nullable<String>.value("new_conversion_event"),
+                                oldConversionEvent: Nullable<String>.value("old_conversion_event"),
+                                type: DomainPixelAuditFixActionType.pauseAdGroup
+                            )),
                             campaignIds: [
                                 "campaign_ids",
                                 "campaign_ids"
                             ],
+                            done: true,
                             lastSpendDate: Nullable<String>.value("last_spend_date"),
                             recordingId: Nullable<String>.value("recording_id"),
                             recordingSeconds: Nullable<Double>.value(1.1),
@@ -2705,9 +2839,24 @@ import WhopSDK
                       "fix_prompt": "fix_prompt",
                       "fixes": [
                         {
+                          "action": {
+                            "budget": {
+                              "amount": "-1234.56",
+                              "currency": "usd",
+                              "decimals": 2,
+                              "display_decimals": 2
+                            },
+                            "ids": [
+                              "ids"
+                            ],
+                            "new_conversion_event": null,
+                            "old_conversion_event": null,
+                            "type": "pause_ad_group"
+                          },
                           "campaign_ids": [
                             "campaign_ids"
                           ],
+                          "done": true,
                           "last_spend_date": null,
                           "recording_id": null,
                           "recording_seconds": null,
@@ -2887,9 +3036,24 @@ import WhopSDK
                     fixPrompt: Nullable<String>.value("fix_prompt"),
                     fixes: [
                         DomainPixelAuditFix(
+                            action: Nullable<DomainPixelAuditFixAction>.value(DomainPixelAuditFixAction(
+                                budget: Nullable<Money>.value(Money(
+                                    amount: "-1234.56",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    displayDecimals: 2
+                                )),
+                                ids: [
+                                    "ids"
+                                ],
+                                newConversionEvent: .null,
+                                oldConversionEvent: .null,
+                                type: DomainPixelAuditFixActionType.pauseAdGroup
+                            )),
                             campaignIds: [
                                 "campaign_ids"
                             ],
+                            done: true,
                             lastSpendDate: .null,
                             recordingId: .null,
                             recordingSeconds: .null,
@@ -3096,10 +3260,21 @@ import WhopSDK
                       "fix_prompt": "fix_prompt",
                       "fixes": [
                         {
+                          "action": {
+                            "budget": null,
+                            "ids": [
+                              "ids",
+                              "ids"
+                            ],
+                            "new_conversion_event": "new_conversion_event",
+                            "old_conversion_event": "old_conversion_event",
+                            "type": "pause_ad_group"
+                          },
                           "campaign_ids": [
                             "campaign_ids",
                             "campaign_ids"
                           ],
+                          "done": true,
                           "last_spend_date": "last_spend_date",
                           "recording_id": "recording_id",
                           "recording_seconds": 1.1,
@@ -3114,10 +3289,21 @@ import WhopSDK
                           "title": "title"
                         },
                         {
+                          "action": {
+                            "budget": null,
+                            "ids": [
+                              "ids",
+                              "ids"
+                            ],
+                            "new_conversion_event": "new_conversion_event",
+                            "old_conversion_event": "old_conversion_event",
+                            "type": "pause_ad_group"
+                          },
                           "campaign_ids": [
                             "campaign_ids",
                             "campaign_ids"
                           ],
+                          "done": true,
                           "last_spend_date": "last_spend_date",
                           "recording_id": "recording_id",
                           "recording_seconds": 1.1,
@@ -3328,10 +3514,21 @@ import WhopSDK
                     fixPrompt: Nullable<String>.value("fix_prompt"),
                     fixes: [
                         DomainPixelAuditFix(
+                            action: Nullable<DomainPixelAuditFixAction>.value(DomainPixelAuditFixAction(
+                                budget: .null,
+                                ids: [
+                                    "ids",
+                                    "ids"
+                                ],
+                                newConversionEvent: Nullable<String>.value("new_conversion_event"),
+                                oldConversionEvent: Nullable<String>.value("old_conversion_event"),
+                                type: DomainPixelAuditFixActionType.pauseAdGroup
+                            )),
                             campaignIds: [
                                 "campaign_ids",
                                 "campaign_ids"
                             ],
+                            done: true,
                             lastSpendDate: Nullable<String>.value("last_spend_date"),
                             recordingId: Nullable<String>.value("recording_id"),
                             recordingSeconds: Nullable<Double>.value(1.1),
@@ -3346,10 +3543,21 @@ import WhopSDK
                             title: "title"
                         ),
                         DomainPixelAuditFix(
+                            action: Nullable<DomainPixelAuditFixAction>.value(DomainPixelAuditFixAction(
+                                budget: .null,
+                                ids: [
+                                    "ids",
+                                    "ids"
+                                ],
+                                newConversionEvent: Nullable<String>.value("new_conversion_event"),
+                                oldConversionEvent: Nullable<String>.value("old_conversion_event"),
+                                type: DomainPixelAuditFixActionType.pauseAdGroup
+                            )),
                             campaignIds: [
                                 "campaign_ids",
                                 "campaign_ids"
                             ],
+                            done: true,
                             lastSpendDate: Nullable<String>.value("last_spend_date"),
                             recordingId: Nullable<String>.value("recording_id"),
                             recordingSeconds: Nullable<Double>.value(1.1),
@@ -3541,9 +3749,24 @@ import WhopSDK
                       "fix_prompt": "fix_prompt",
                       "fixes": [
                         {
+                          "action": {
+                            "budget": {
+                              "amount": "-1234.56",
+                              "currency": "usd",
+                              "decimals": 2,
+                              "display_decimals": 2
+                            },
+                            "ids": [
+                              "ids"
+                            ],
+                            "new_conversion_event": null,
+                            "old_conversion_event": null,
+                            "type": "pause_ad_group"
+                          },
                           "campaign_ids": [
                             "campaign_ids"
                           ],
+                          "done": true,
                           "last_spend_date": null,
                           "recording_id": null,
                           "recording_seconds": null,
@@ -3723,9 +3946,24 @@ import WhopSDK
                     fixPrompt: Nullable<String>.value("fix_prompt"),
                     fixes: [
                         DomainPixelAuditFix(
+                            action: Nullable<DomainPixelAuditFixAction>.value(DomainPixelAuditFixAction(
+                                budget: Nullable<Money>.value(Money(
+                                    amount: "-1234.56",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    displayDecimals: 2
+                                )),
+                                ids: [
+                                    "ids"
+                                ],
+                                newConversionEvent: .null,
+                                oldConversionEvent: .null,
+                                type: DomainPixelAuditFixActionType.pauseAdGroup
+                            )),
                             campaignIds: [
                                 "campaign_ids"
                             ],
+                            done: true,
                             lastSpendDate: .null,
                             recordingId: .null,
                             recordingSeconds: .null,
@@ -3933,10 +4171,21 @@ import WhopSDK
                       "fix_prompt": "fix_prompt",
                       "fixes": [
                         {
+                          "action": {
+                            "budget": null,
+                            "ids": [
+                              "ids",
+                              "ids"
+                            ],
+                            "new_conversion_event": "new_conversion_event",
+                            "old_conversion_event": "old_conversion_event",
+                            "type": "pause_ad_group"
+                          },
                           "campaign_ids": [
                             "campaign_ids",
                             "campaign_ids"
                           ],
+                          "done": true,
                           "last_spend_date": "last_spend_date",
                           "recording_id": "recording_id",
                           "recording_seconds": 1.1,
@@ -3951,10 +4200,21 @@ import WhopSDK
                           "title": "title"
                         },
                         {
+                          "action": {
+                            "budget": null,
+                            "ids": [
+                              "ids",
+                              "ids"
+                            ],
+                            "new_conversion_event": "new_conversion_event",
+                            "old_conversion_event": "old_conversion_event",
+                            "type": "pause_ad_group"
+                          },
                           "campaign_ids": [
                             "campaign_ids",
                             "campaign_ids"
                           ],
+                          "done": true,
                           "last_spend_date": "last_spend_date",
                           "recording_id": "recording_id",
                           "recording_seconds": 1.1,
@@ -4165,10 +4425,21 @@ import WhopSDK
                     fixPrompt: Nullable<String>.value("fix_prompt"),
                     fixes: [
                         DomainPixelAuditFix(
+                            action: Nullable<DomainPixelAuditFixAction>.value(DomainPixelAuditFixAction(
+                                budget: .null,
+                                ids: [
+                                    "ids",
+                                    "ids"
+                                ],
+                                newConversionEvent: Nullable<String>.value("new_conversion_event"),
+                                oldConversionEvent: Nullable<String>.value("old_conversion_event"),
+                                type: DomainPixelAuditFixActionType.pauseAdGroup
+                            )),
                             campaignIds: [
                                 "campaign_ids",
                                 "campaign_ids"
                             ],
+                            done: true,
                             lastSpendDate: Nullable<String>.value("last_spend_date"),
                             recordingId: Nullable<String>.value("recording_id"),
                             recordingSeconds: Nullable<Double>.value(1.1),
@@ -4183,10 +4454,21 @@ import WhopSDK
                             title: "title"
                         ),
                         DomainPixelAuditFix(
+                            action: Nullable<DomainPixelAuditFixAction>.value(DomainPixelAuditFixAction(
+                                budget: .null,
+                                ids: [
+                                    "ids",
+                                    "ids"
+                                ],
+                                newConversionEvent: Nullable<String>.value("new_conversion_event"),
+                                oldConversionEvent: Nullable<String>.value("old_conversion_event"),
+                                type: DomainPixelAuditFixActionType.pauseAdGroup
+                            )),
                             campaignIds: [
                                 "campaign_ids",
                                 "campaign_ids"
                             ],
+                            done: true,
                             lastSpendDate: Nullable<String>.value("last_spend_date"),
                             recordingId: Nullable<String>.value("recording_id"),
                             recordingSeconds: Nullable<Double>.value(1.1),
@@ -4379,9 +4661,24 @@ import WhopSDK
                       "fix_prompt": "fix_prompt",
                       "fixes": [
                         {
+                          "action": {
+                            "budget": {
+                              "amount": "-1234.56",
+                              "currency": "usd",
+                              "decimals": 2,
+                              "display_decimals": 2
+                            },
+                            "ids": [
+                              "ids"
+                            ],
+                            "new_conversion_event": null,
+                            "old_conversion_event": null,
+                            "type": "pause_ad_group"
+                          },
                           "campaign_ids": [
                             "campaign_ids"
                           ],
+                          "done": true,
                           "last_spend_date": null,
                           "recording_id": null,
                           "recording_seconds": null,
@@ -4561,9 +4858,24 @@ import WhopSDK
                     fixPrompt: Nullable<String>.value("fix_prompt"),
                     fixes: [
                         DomainPixelAuditFix(
+                            action: Nullable<DomainPixelAuditFixAction>.value(DomainPixelAuditFixAction(
+                                budget: Nullable<Money>.value(Money(
+                                    amount: "-1234.56",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    displayDecimals: 2
+                                )),
+                                ids: [
+                                    "ids"
+                                ],
+                                newConversionEvent: .null,
+                                oldConversionEvent: .null,
+                                type: DomainPixelAuditFixActionType.pauseAdGroup
+                            )),
                             campaignIds: [
                                 "campaign_ids"
                             ],
+                            done: true,
                             lastSpendDate: .null,
                             recordingId: .null,
                             recordingSeconds: .null,
@@ -4771,10 +5083,21 @@ import WhopSDK
                       "fix_prompt": "fix_prompt",
                       "fixes": [
                         {
+                          "action": {
+                            "budget": null,
+                            "ids": [
+                              "ids",
+                              "ids"
+                            ],
+                            "new_conversion_event": "new_conversion_event",
+                            "old_conversion_event": "old_conversion_event",
+                            "type": "pause_ad_group"
+                          },
                           "campaign_ids": [
                             "campaign_ids",
                             "campaign_ids"
                           ],
+                          "done": true,
                           "last_spend_date": "last_spend_date",
                           "recording_id": "recording_id",
                           "recording_seconds": 1.1,
@@ -4789,10 +5112,21 @@ import WhopSDK
                           "title": "title"
                         },
                         {
+                          "action": {
+                            "budget": null,
+                            "ids": [
+                              "ids",
+                              "ids"
+                            ],
+                            "new_conversion_event": "new_conversion_event",
+                            "old_conversion_event": "old_conversion_event",
+                            "type": "pause_ad_group"
+                          },
                           "campaign_ids": [
                             "campaign_ids",
                             "campaign_ids"
                           ],
+                          "done": true,
                           "last_spend_date": "last_spend_date",
                           "recording_id": "recording_id",
                           "recording_seconds": 1.1,
@@ -5003,10 +5337,21 @@ import WhopSDK
                     fixPrompt: Nullable<String>.value("fix_prompt"),
                     fixes: [
                         DomainPixelAuditFix(
+                            action: Nullable<DomainPixelAuditFixAction>.value(DomainPixelAuditFixAction(
+                                budget: .null,
+                                ids: [
+                                    "ids",
+                                    "ids"
+                                ],
+                                newConversionEvent: Nullable<String>.value("new_conversion_event"),
+                                oldConversionEvent: Nullable<String>.value("old_conversion_event"),
+                                type: DomainPixelAuditFixActionType.pauseAdGroup
+                            )),
                             campaignIds: [
                                 "campaign_ids",
                                 "campaign_ids"
                             ],
+                            done: true,
                             lastSpendDate: Nullable<String>.value("last_spend_date"),
                             recordingId: Nullable<String>.value("recording_id"),
                             recordingSeconds: Nullable<Double>.value(1.1),
@@ -5021,10 +5366,21 @@ import WhopSDK
                             title: "title"
                         ),
                         DomainPixelAuditFix(
+                            action: Nullable<DomainPixelAuditFixAction>.value(DomainPixelAuditFixAction(
+                                budget: .null,
+                                ids: [
+                                    "ids",
+                                    "ids"
+                                ],
+                                newConversionEvent: Nullable<String>.value("new_conversion_event"),
+                                oldConversionEvent: Nullable<String>.value("old_conversion_event"),
+                                type: DomainPixelAuditFixActionType.pauseAdGroup
+                            )),
                             campaignIds: [
                                 "campaign_ids",
                                 "campaign_ids"
                             ],
+                            done: true,
                             lastSpendDate: Nullable<String>.value("last_spend_date"),
                             recordingId: Nullable<String>.value("recording_id"),
                             recordingSeconds: Nullable<Double>.value(1.1),
