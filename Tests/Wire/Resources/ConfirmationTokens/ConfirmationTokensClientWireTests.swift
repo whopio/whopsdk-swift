@@ -30,28 +30,28 @@ import WhopSDK
                   "object": "confirmation_token",
                   "payment_method_preview": {
                     "bank_debit": {
-                      "brand": "visa",
-                      "fingerprint": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-                      "last4": "4242"
+                      "brand": "discover",
+                      "fingerprint": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                      "last4": "1117"
                     },
                     "card": {
-                      "brand": "visa",
-                      "fingerprint": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-                      "last4": "4242"
+                      "brand": "discover",
+                      "fingerprint": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                      "last4": "1117"
                     },
                     "category": "card",
                     "display_name": "Visa •••• 4242",
                     "id": "payt_xxxxxxxxxxxxxx",
                     "saved": {
-                      "brand": "visa",
-                      "fingerprint": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-                      "last4": "4242"
+                      "brand": "discover",
+                      "fingerprint": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                      "last4": "1117"
                     },
                     "type": "card",
                     "wallet": {
-                      "brand": "visa",
-                      "fingerprint": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-                      "last4": "4242"
+                      "brand": "discover",
+                      "fingerprint": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                      "last4": "1117"
                     }
                   },
                   "setup_future_usage": "off_session",
@@ -87,28 +87,28 @@ import WhopSDK
             object: "confirmation_token",
             paymentMethodPreview: PaymentMethodDisplay(
                 bankDebit: Optional(PaymentMethodDisplayPreview(
-                    brand: Optional("visa"),
-                    fingerprint: Optional("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
-                    last4: Optional("4242")
+                    brand: Optional("discover"),
+                    fingerprint: Optional("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+                    last4: Optional("1117")
                 )),
                 card: Optional(PaymentMethodDisplayPreview(
-                    brand: Optional("visa"),
-                    fingerprint: Optional("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
-                    last4: Optional("4242")
+                    brand: Optional("discover"),
+                    fingerprint: Optional("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+                    last4: Optional("1117")
                 )),
                 category: PaymentMethodDisplayCategory.card,
                 displayName: "Visa •••• 4242",
                 id: Nullable<String>.value("payt_xxxxxxxxxxxxxx"),
                 saved: Optional(PaymentMethodDisplayPreview(
-                    brand: Optional("visa"),
-                    fingerprint: Optional("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
-                    last4: Optional("4242")
+                    brand: Optional("discover"),
+                    fingerprint: Optional("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+                    last4: Optional("1117")
                 )),
                 type: "card",
                 wallet: Optional(PaymentMethodDisplayPreview(
-                    brand: Optional("visa"),
-                    fingerprint: Optional("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
-                    last4: Optional("4242")
+                    brand: Optional("discover"),
+                    fingerprint: Optional("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+                    last4: Optional("1117")
                 ))
             ),
             setupFutureUsage: Nullable<String>.value("off_session"),
