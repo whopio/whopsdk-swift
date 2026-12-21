@@ -11,11 +11,11 @@ public struct CreateSuspensionAppealsRequestSuspensionAppealSubmission: Codable,
     public let businessFulfillment: String?
     /// Optional explanation of why the suspension should be reconsidered and what changed. Must contain at least 30 words if provided.
     public let businessRemediation: String?
-    /// Private file IDs uploaded by the caller, at most 10 MB each.
+    /// Private file IDs uploaded by the caller, at most 10 MB each. A signed-in caller must include at least one when the context returns receipts.
     public let evidenceFileIds: [String]?
     /// Supporting website links, with or without http or https. Bare domains use https. Stored for reviewers. Never fetched automatically.
     public let evidenceLinks: [String]?
-    /// Optional fulfillment proofs for receipts returned by the context. May be empty.
+    /// Fulfillment proofs for receipts returned by the context. A signed-in caller must include one for every receipt. An API key caller may omit them.
     public let proofs: [CreateSuspensionAppealsRequestSuspensionAppealSubmissionProofsItem]?
     /// Optional private video file ID, prefixed file_. Upload a recording of at most 50 MB to replace the written answers.
     public let videoFileId: String?
