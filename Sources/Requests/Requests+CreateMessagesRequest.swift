@@ -6,7 +6,7 @@ extension Requests {
         public let attachments: [CreateMessagesRequestAttachmentsItem]?
         /// Generate previews for URLs in content. Mutually exclusive with link_previews.
         public let autoDetectLinks: Bool?
-        /// Public channel ID, or an experience ID for experience chat.
+        /// Public channel ID, or an experience ID for experience chat. A livestream ID, prefixed `lfeed_`, sends the message to the chat of that livestream.
         public let channelId: String
         /// Markdown content. May be empty when the message contains media or a poll.
         public let content: String

@@ -13196,7 +13196,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieve a channel.
+Retrieve a channel. Pass a livestream ID, prefixed `lfeed_`, to retrieve the chat of that livestream. You can send, edit, delete, pin, and react to messages in a livestream channel. You cannot update or delete the channel itself.
 </dd>
 </dl>
 </dd>
@@ -29534,7 +29534,7 @@ try await main()
 <dl>
 <dd>
 
-**channelId:** `String` — Filter by public channel ID. An experience ID is also accepted for experience chat.
+**channelId:** `String` — Filter by public channel ID. An experience ID is also accepted for experience chat. A livestream ID, prefixed `lfeed_`, returns the chat messages of that livestream.
     
 </dd>
 </dl>

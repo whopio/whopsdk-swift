@@ -3,7 +3,7 @@ import Foundation
 public struct ChatMessage: Codable, Hashable, Sendable {
     public let attachments: [File]
     public let author: Nullable<UserSummary>
-    /// `true` if the author is a team member of the account that owns this community channel. `false` for partners, private and support channels, and deleted messages.
+    /// `true` if the author is a team member of the account that owns this community channel. `false` for partners and deleted messages, and in private, support, and livestream channels.
     public let authorIsTeamMember: Bool
     public let authorUserId: Nullable<String>
     /// The automation that sent this message. `null` for a message no automation sent, a deleted message, or a caller without `automation:read` on the automation's account.
@@ -40,7 +40,7 @@ public struct ChatMessage: Codable, Hashable, Sendable {
     public let replyingToUserId: Nullable<String>
     /// Last message change as an ISO 8601 timestamp.
     public let updatedAt: String
-    /// Experience view count. `null` for DM-backed channels.
+    /// Experience view count. `null` for private, support, and livestream channels.
     public let viewCount: Nullable<Int>
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]

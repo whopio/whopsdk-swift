@@ -25,7 +25,7 @@ public final class MessagesClient: Sendable {
     /// try await main()
     /// ```
     ///
-    /// - Parameter channelId: Filter by public channel ID. An experience ID is also accepted for experience chat.
+    /// - Parameter channelId: Filter by public channel ID. An experience ID is also accepted for experience chat. A livestream ID, prefixed `lfeed_`, returns the chat messages of that livestream.
     /// - Parameter replyingToMessageId: Return replies to this message.
     /// - Parameter pinned: Filter by message pin state.
     /// - Parameter includeDeleted: Include redacted deletion entries for cache synchronization.
