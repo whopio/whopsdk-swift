@@ -17,6 +17,7 @@ public struct PartnerReferralRequestLead: Codable, Hashable, Sendable {
     public let ownerPhone: Nullable<String>
     /// The revenue range the owner picked at signup, such as `0-50k` or `50-250k`. `null` when they skipped it.
     public let revenueBand: Nullable<String>
+    public let setupSteps: [PartnerReferralRequestLeadSetupStep]
     /// When the business was created, as an ISO 8601 timestamp.
     public let signedUpAt: String
     /// The business's website. When the owner typed none but signed up with a company email address, that address's domain, such as `acme.com`. `null` when it has neither.
@@ -33,6 +34,7 @@ public struct PartnerReferralRequestLead: Codable, Hashable, Sendable {
         ownerEmail: Nullable<String>,
         ownerPhone: Nullable<String>,
         revenueBand: Nullable<String>,
+        setupSteps: [PartnerReferralRequestLeadSetupStep],
         signedUpAt: String,
         website: Nullable<String>,
         additionalProperties: [String: JSONValue] = .init()
@@ -45,6 +47,7 @@ public struct PartnerReferralRequestLead: Codable, Hashable, Sendable {
         self.ownerEmail = ownerEmail
         self.ownerPhone = ownerPhone
         self.revenueBand = revenueBand
+        self.setupSteps = setupSteps
         self.signedUpAt = signedUpAt
         self.website = website
         self.additionalProperties = additionalProperties
@@ -60,6 +63,7 @@ public struct PartnerReferralRequestLead: Codable, Hashable, Sendable {
         self.ownerEmail = try container.decode(Nullable<String>.self, forKey: .ownerEmail)
         self.ownerPhone = try container.decode(Nullable<String>.self, forKey: .ownerPhone)
         self.revenueBand = try container.decode(Nullable<String>.self, forKey: .revenueBand)
+        self.setupSteps = try container.decode([PartnerReferralRequestLeadSetupStep].self, forKey: .setupSteps)
         self.signedUpAt = try container.decode(String.self, forKey: .signedUpAt)
         self.website = try container.decode(Nullable<String>.self, forKey: .website)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -76,6 +80,7 @@ public struct PartnerReferralRequestLead: Codable, Hashable, Sendable {
         try container.encode(self.ownerEmail, forKey: .ownerEmail)
         try container.encode(self.ownerPhone, forKey: .ownerPhone)
         try container.encode(self.revenueBand, forKey: .revenueBand)
+        try container.encode(self.setupSteps, forKey: .setupSteps)
         try container.encode(self.signedUpAt, forKey: .signedUpAt)
         try container.encode(self.website, forKey: .website)
     }
@@ -90,6 +95,7 @@ public struct PartnerReferralRequestLead: Codable, Hashable, Sendable {
         case ownerEmail = "owner_email"
         case ownerPhone = "owner_phone"
         case revenueBand = "revenue_band"
+        case setupSteps = "setup_steps"
         case signedUpAt = "signed_up_at"
         case website
     }

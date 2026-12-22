@@ -2555,6 +2555,9 @@ Sources/Schemas/PartnerPayoutTier.swift
 Sources/Schemas/PartnerPayoutTierTier.swift
 Sources/Schemas/PartnerReferralRequest.swift
 Sources/Schemas/PartnerReferralRequestLead.swift
+Sources/Schemas/PartnerReferralRequestLeadSetupStep.swift
+Sources/Schemas/PartnerReferralRequestLeadSetupStepAction.swift
+Sources/Schemas/PartnerReferralRequestLeadSetupStepStatus.swift
 Sources/Schemas/PartnerReferralRequestRequestType.swift
 Sources/Schemas/PartnerReferralRequestStatus.swift
 Sources/Schemas/PartnerReferralRequestStatusReason.swift

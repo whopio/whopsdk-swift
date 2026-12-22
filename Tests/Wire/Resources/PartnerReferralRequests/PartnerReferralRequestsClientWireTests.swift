@@ -51,6 +51,12 @@ import WhopSDK
                         "owner_email": null,
                         "owner_phone": null,
                         "revenue_band": null,
+                        "setup_steps": [
+                          {
+                            "action": "kyc",
+                            "status": "incomplete"
+                          }
+                        ],
                         "signed_up_at": "signed_up_at",
                         "website": null
                       },
@@ -96,7 +102,7 @@ import WhopSDK
                           }
                         }
                       ],
-                      "status": "pending",
+                      "status": "not_started",
                       "status_reason": "expired",
                       "updated_at": "2026-01-01T12:00:00.000Z",
                       "user": {
@@ -172,6 +178,12 @@ import WhopSDK
                         ownerEmail: .null,
                         ownerPhone: .null,
                         revenueBand: .null,
+                        setupSteps: [
+                            PartnerReferralRequestLeadSetupStep(
+                                action: PartnerReferralRequestLeadSetupStepAction.kyc,
+                                status: PartnerReferralRequestLeadSetupStepStatus.incomplete
+                            )
+                        ],
                         signedUpAt: "signed_up_at",
                         website: .null
                     )),
@@ -217,7 +229,7 @@ import WhopSDK
                             )
                         )
                     ],
-                    status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.pending),
+                    status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.notStarted),
                     statusReason: Nullable<PartnerReferralRequestStatusReason>.value(PartnerReferralRequestStatusReason.expired),
                     updatedAt: "2026-01-01T12:00:00.000Z",
                     user: Nullable<UserSummary>.value(UserSummary(
@@ -297,6 +309,16 @@ import WhopSDK
                         "owner_email": "owner_email",
                         "owner_phone": "owner_phone",
                         "revenue_band": "revenue_band",
+                        "setup_steps": [
+                          {
+                            "action": "kyc",
+                            "status": "incomplete"
+                          },
+                          {
+                            "action": "kyc",
+                            "status": "incomplete"
+                          }
+                        ],
                         "signed_up_at": "signed_up_at",
                         "website": "website"
                       },
@@ -363,7 +385,7 @@ import WhopSDK
                           }
                         }
                       ],
-                      "status": "pending",
+                      "status": "not_started",
                       "status_reason": "expired",
                       "updated_at": "updated_at",
                       "user": {
@@ -427,6 +449,16 @@ import WhopSDK
                         "owner_email": "owner_email",
                         "owner_phone": "owner_phone",
                         "revenue_band": "revenue_band",
+                        "setup_steps": [
+                          {
+                            "action": "kyc",
+                            "status": "incomplete"
+                          },
+                          {
+                            "action": "kyc",
+                            "status": "incomplete"
+                          }
+                        ],
                         "signed_up_at": "signed_up_at",
                         "website": "website"
                       },
@@ -493,7 +525,7 @@ import WhopSDK
                           }
                         }
                       ],
-                      "status": "pending",
+                      "status": "not_started",
                       "status_reason": "expired",
                       "updated_at": "updated_at",
                       "user": {
@@ -575,6 +607,16 @@ import WhopSDK
                         ownerEmail: Nullable<String>.value("owner_email"),
                         ownerPhone: Nullable<String>.value("owner_phone"),
                         revenueBand: Nullable<String>.value("revenue_band"),
+                        setupSteps: [
+                            PartnerReferralRequestLeadSetupStep(
+                                action: PartnerReferralRequestLeadSetupStepAction.kyc,
+                                status: PartnerReferralRequestLeadSetupStepStatus.incomplete
+                            ),
+                            PartnerReferralRequestLeadSetupStep(
+                                action: PartnerReferralRequestLeadSetupStepAction.kyc,
+                                status: PartnerReferralRequestLeadSetupStepStatus.incomplete
+                            )
+                        ],
                         signedUpAt: "signed_up_at",
                         website: Nullable<String>.value("website")
                     )),
@@ -641,7 +683,7 @@ import WhopSDK
                             )
                         )
                     ],
-                    status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.pending),
+                    status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.notStarted),
                     statusReason: Nullable<PartnerReferralRequestStatusReason>.value(PartnerReferralRequestStatusReason.expired),
                     updatedAt: "updated_at",
                     user: Nullable<UserSummary>.value(UserSummary(
@@ -705,6 +747,16 @@ import WhopSDK
                         ownerEmail: Nullable<String>.value("owner_email"),
                         ownerPhone: Nullable<String>.value("owner_phone"),
                         revenueBand: Nullable<String>.value("revenue_band"),
+                        setupSteps: [
+                            PartnerReferralRequestLeadSetupStep(
+                                action: PartnerReferralRequestLeadSetupStepAction.kyc,
+                                status: PartnerReferralRequestLeadSetupStepStatus.incomplete
+                            ),
+                            PartnerReferralRequestLeadSetupStep(
+                                action: PartnerReferralRequestLeadSetupStepAction.kyc,
+                                status: PartnerReferralRequestLeadSetupStepStatus.incomplete
+                            )
+                        ],
                         signedUpAt: "signed_up_at",
                         website: Nullable<String>.value("website")
                     )),
@@ -771,7 +823,7 @@ import WhopSDK
                             )
                         )
                     ],
-                    status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.pending),
+                    status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.notStarted),
                     statusReason: Nullable<PartnerReferralRequestStatusReason>.value(PartnerReferralRequestStatusReason.expired),
                     updatedAt: "updated_at",
                     user: Nullable<UserSummary>.value(UserSummary(
@@ -849,6 +901,12 @@ import WhopSDK
                     "owner_email": "owner_email",
                     "owner_phone": "owner_phone",
                     "revenue_band": "revenue_band",
+                    "setup_steps": [
+                      {
+                        "action": "kyc",
+                        "status": "incomplete"
+                      }
+                    ],
                     "signed_up_at": "signed_up_at",
                     "website": "website"
                   },
@@ -894,7 +952,7 @@ import WhopSDK
                       }
                     }
                   ],
-                  "status": "pending",
+                  "status": "not_started",
                   "status_reason": "expired",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user": {
@@ -960,6 +1018,12 @@ import WhopSDK
                 ownerEmail: Nullable<String>.value("owner_email"),
                 ownerPhone: Nullable<String>.value("owner_phone"),
                 revenueBand: Nullable<String>.value("revenue_band"),
+                setupSteps: [
+                    PartnerReferralRequestLeadSetupStep(
+                        action: PartnerReferralRequestLeadSetupStepAction.kyc,
+                        status: PartnerReferralRequestLeadSetupStepStatus.incomplete
+                    )
+                ],
                 signedUpAt: "signed_up_at",
                 website: Nullable<String>.value("website")
             )),
@@ -1005,7 +1069,7 @@ import WhopSDK
                     )
                 )
             ],
-            status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.pending),
+            status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.notStarted),
             statusReason: Nullable<PartnerReferralRequestStatusReason>.value(PartnerReferralRequestStatusReason.expired),
             updatedAt: "2026-01-01T12:00:00.000Z",
             user: Nullable<UserSummary>.value(UserSummary(
@@ -1082,6 +1146,16 @@ import WhopSDK
                     "owner_email": "owner_email",
                     "owner_phone": "owner_phone",
                     "revenue_band": "revenue_band",
+                    "setup_steps": [
+                      {
+                        "action": "kyc",
+                        "status": "incomplete"
+                      },
+                      {
+                        "action": "kyc",
+                        "status": "incomplete"
+                      }
+                    ],
                     "signed_up_at": "signed_up_at",
                     "website": "website"
                   },
@@ -1148,7 +1222,7 @@ import WhopSDK
                       }
                     }
                   ],
-                  "status": "pending",
+                  "status": "not_started",
                   "status_reason": "expired",
                   "updated_at": "updated_at",
                   "user": {
@@ -1220,6 +1294,16 @@ import WhopSDK
                 ownerEmail: Nullable<String>.value("owner_email"),
                 ownerPhone: Nullable<String>.value("owner_phone"),
                 revenueBand: Nullable<String>.value("revenue_band"),
+                setupSteps: [
+                    PartnerReferralRequestLeadSetupStep(
+                        action: PartnerReferralRequestLeadSetupStepAction.kyc,
+                        status: PartnerReferralRequestLeadSetupStepStatus.incomplete
+                    ),
+                    PartnerReferralRequestLeadSetupStep(
+                        action: PartnerReferralRequestLeadSetupStepAction.kyc,
+                        status: PartnerReferralRequestLeadSetupStepStatus.incomplete
+                    )
+                ],
                 signedUpAt: "signed_up_at",
                 website: Nullable<String>.value("website")
             )),
@@ -1286,7 +1370,7 @@ import WhopSDK
                     )
                 )
             ],
-            status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.pending),
+            status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.notStarted),
             statusReason: Nullable<PartnerReferralRequestStatusReason>.value(PartnerReferralRequestStatusReason.expired),
             updatedAt: "updated_at",
             user: Nullable<UserSummary>.value(UserSummary(
@@ -1363,6 +1447,12 @@ import WhopSDK
                     "owner_email": "owner_email",
                     "owner_phone": "owner_phone",
                     "revenue_band": "revenue_band",
+                    "setup_steps": [
+                      {
+                        "action": "kyc",
+                        "status": "incomplete"
+                      }
+                    ],
                     "signed_up_at": "signed_up_at",
                     "website": "website"
                   },
@@ -1408,7 +1498,7 @@ import WhopSDK
                       }
                     }
                   ],
-                  "status": "pending",
+                  "status": "not_started",
                   "status_reason": "expired",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user": {
@@ -1474,6 +1564,12 @@ import WhopSDK
                 ownerEmail: Nullable<String>.value("owner_email"),
                 ownerPhone: Nullable<String>.value("owner_phone"),
                 revenueBand: Nullable<String>.value("revenue_band"),
+                setupSteps: [
+                    PartnerReferralRequestLeadSetupStep(
+                        action: PartnerReferralRequestLeadSetupStepAction.kyc,
+                        status: PartnerReferralRequestLeadSetupStepStatus.incomplete
+                    )
+                ],
                 signedUpAt: "signed_up_at",
                 website: Nullable<String>.value("website")
             )),
@@ -1519,7 +1615,7 @@ import WhopSDK
                     )
                 )
             ],
-            status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.pending),
+            status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.notStarted),
             statusReason: Nullable<PartnerReferralRequestStatusReason>.value(PartnerReferralRequestStatusReason.expired),
             updatedAt: "2026-01-01T12:00:00.000Z",
             user: Nullable<UserSummary>.value(UserSummary(
@@ -1592,6 +1688,16 @@ import WhopSDK
                     "owner_email": "owner_email",
                     "owner_phone": "owner_phone",
                     "revenue_band": "revenue_band",
+                    "setup_steps": [
+                      {
+                        "action": "kyc",
+                        "status": "incomplete"
+                      },
+                      {
+                        "action": "kyc",
+                        "status": "incomplete"
+                      }
+                    ],
                     "signed_up_at": "signed_up_at",
                     "website": "website"
                   },
@@ -1658,7 +1764,7 @@ import WhopSDK
                       }
                     }
                   ],
-                  "status": "pending",
+                  "status": "not_started",
                   "status_reason": "expired",
                   "updated_at": "updated_at",
                   "user": {
@@ -1730,6 +1836,16 @@ import WhopSDK
                 ownerEmail: Nullable<String>.value("owner_email"),
                 ownerPhone: Nullable<String>.value("owner_phone"),
                 revenueBand: Nullable<String>.value("revenue_band"),
+                setupSteps: [
+                    PartnerReferralRequestLeadSetupStep(
+                        action: PartnerReferralRequestLeadSetupStepAction.kyc,
+                        status: PartnerReferralRequestLeadSetupStepStatus.incomplete
+                    ),
+                    PartnerReferralRequestLeadSetupStep(
+                        action: PartnerReferralRequestLeadSetupStepAction.kyc,
+                        status: PartnerReferralRequestLeadSetupStepStatus.incomplete
+                    )
+                ],
                 signedUpAt: "signed_up_at",
                 website: Nullable<String>.value("website")
             )),
@@ -1796,7 +1912,7 @@ import WhopSDK
                     )
                 )
             ],
-            status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.pending),
+            status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.notStarted),
             statusReason: Nullable<PartnerReferralRequestStatusReason>.value(PartnerReferralRequestStatusReason.expired),
             updatedAt: "updated_at",
             user: Nullable<UserSummary>.value(UserSummary(
@@ -1869,6 +1985,12 @@ import WhopSDK
                     "owner_email": "owner_email",
                     "owner_phone": "owner_phone",
                     "revenue_band": "revenue_band",
+                    "setup_steps": [
+                      {
+                        "action": "kyc",
+                        "status": "incomplete"
+                      }
+                    ],
                     "signed_up_at": "signed_up_at",
                     "website": "website"
                   },
@@ -1914,7 +2036,7 @@ import WhopSDK
                       }
                     }
                   ],
-                  "status": "pending",
+                  "status": "not_started",
                   "status_reason": "expired",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user": {
@@ -1980,6 +2102,12 @@ import WhopSDK
                 ownerEmail: Nullable<String>.value("owner_email"),
                 ownerPhone: Nullable<String>.value("owner_phone"),
                 revenueBand: Nullable<String>.value("revenue_band"),
+                setupSteps: [
+                    PartnerReferralRequestLeadSetupStep(
+                        action: PartnerReferralRequestLeadSetupStepAction.kyc,
+                        status: PartnerReferralRequestLeadSetupStepStatus.incomplete
+                    )
+                ],
                 signedUpAt: "signed_up_at",
                 website: Nullable<String>.value("website")
             )),
@@ -2025,7 +2153,7 @@ import WhopSDK
                     )
                 )
             ],
-            status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.pending),
+            status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.notStarted),
             statusReason: Nullable<PartnerReferralRequestStatusReason>.value(PartnerReferralRequestStatusReason.expired),
             updatedAt: "2026-01-01T12:00:00.000Z",
             user: Nullable<UserSummary>.value(UserSummary(
@@ -2099,6 +2227,16 @@ import WhopSDK
                     "owner_email": "owner_email",
                     "owner_phone": "owner_phone",
                     "revenue_band": "revenue_band",
+                    "setup_steps": [
+                      {
+                        "action": "kyc",
+                        "status": "incomplete"
+                      },
+                      {
+                        "action": "kyc",
+                        "status": "incomplete"
+                      }
+                    ],
                     "signed_up_at": "signed_up_at",
                     "website": "website"
                   },
@@ -2165,7 +2303,7 @@ import WhopSDK
                       }
                     }
                   ],
-                  "status": "pending",
+                  "status": "not_started",
                   "status_reason": "expired",
                   "updated_at": "updated_at",
                   "user": {
@@ -2237,6 +2375,16 @@ import WhopSDK
                 ownerEmail: Nullable<String>.value("owner_email"),
                 ownerPhone: Nullable<String>.value("owner_phone"),
                 revenueBand: Nullable<String>.value("revenue_band"),
+                setupSteps: [
+                    PartnerReferralRequestLeadSetupStep(
+                        action: PartnerReferralRequestLeadSetupStepAction.kyc,
+                        status: PartnerReferralRequestLeadSetupStepStatus.incomplete
+                    ),
+                    PartnerReferralRequestLeadSetupStep(
+                        action: PartnerReferralRequestLeadSetupStepAction.kyc,
+                        status: PartnerReferralRequestLeadSetupStepStatus.incomplete
+                    )
+                ],
                 signedUpAt: "signed_up_at",
                 website: Nullable<String>.value("website")
             )),
@@ -2303,7 +2451,7 @@ import WhopSDK
                     )
                 )
             ],
-            status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.pending),
+            status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.notStarted),
             statusReason: Nullable<PartnerReferralRequestStatusReason>.value(PartnerReferralRequestStatusReason.expired),
             updatedAt: "updated_at",
             user: Nullable<UserSummary>.value(UserSummary(
@@ -2377,6 +2525,12 @@ import WhopSDK
                     "owner_email": "owner_email",
                     "owner_phone": "owner_phone",
                     "revenue_band": "revenue_band",
+                    "setup_steps": [
+                      {
+                        "action": "kyc",
+                        "status": "incomplete"
+                      }
+                    ],
                     "signed_up_at": "signed_up_at",
                     "website": "website"
                   },
@@ -2422,7 +2576,7 @@ import WhopSDK
                       }
                     }
                   ],
-                  "status": "pending",
+                  "status": "not_started",
                   "status_reason": "expired",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user": {
@@ -2488,6 +2642,12 @@ import WhopSDK
                 ownerEmail: Nullable<String>.value("owner_email"),
                 ownerPhone: Nullable<String>.value("owner_phone"),
                 revenueBand: Nullable<String>.value("revenue_band"),
+                setupSteps: [
+                    PartnerReferralRequestLeadSetupStep(
+                        action: PartnerReferralRequestLeadSetupStepAction.kyc,
+                        status: PartnerReferralRequestLeadSetupStepStatus.incomplete
+                    )
+                ],
                 signedUpAt: "signed_up_at",
                 website: Nullable<String>.value("website")
             )),
@@ -2533,7 +2693,7 @@ import WhopSDK
                     )
                 )
             ],
-            status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.pending),
+            status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.notStarted),
             statusReason: Nullable<PartnerReferralRequestStatusReason>.value(PartnerReferralRequestStatusReason.expired),
             updatedAt: "2026-01-01T12:00:00.000Z",
             user: Nullable<UserSummary>.value(UserSummary(
@@ -2606,6 +2766,16 @@ import WhopSDK
                     "owner_email": "owner_email",
                     "owner_phone": "owner_phone",
                     "revenue_band": "revenue_band",
+                    "setup_steps": [
+                      {
+                        "action": "kyc",
+                        "status": "incomplete"
+                      },
+                      {
+                        "action": "kyc",
+                        "status": "incomplete"
+                      }
+                    ],
                     "signed_up_at": "signed_up_at",
                     "website": "website"
                   },
@@ -2672,7 +2842,7 @@ import WhopSDK
                       }
                     }
                   ],
-                  "status": "pending",
+                  "status": "not_started",
                   "status_reason": "expired",
                   "updated_at": "updated_at",
                   "user": {
@@ -2744,6 +2914,16 @@ import WhopSDK
                 ownerEmail: Nullable<String>.value("owner_email"),
                 ownerPhone: Nullable<String>.value("owner_phone"),
                 revenueBand: Nullable<String>.value("revenue_band"),
+                setupSteps: [
+                    PartnerReferralRequestLeadSetupStep(
+                        action: PartnerReferralRequestLeadSetupStepAction.kyc,
+                        status: PartnerReferralRequestLeadSetupStepStatus.incomplete
+                    ),
+                    PartnerReferralRequestLeadSetupStep(
+                        action: PartnerReferralRequestLeadSetupStepAction.kyc,
+                        status: PartnerReferralRequestLeadSetupStepStatus.incomplete
+                    )
+                ],
                 signedUpAt: "signed_up_at",
                 website: Nullable<String>.value("website")
             )),
@@ -2810,7 +2990,7 @@ import WhopSDK
                     )
                 )
             ],
-            status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.pending),
+            status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.notStarted),
             statusReason: Nullable<PartnerReferralRequestStatusReason>.value(PartnerReferralRequestStatusReason.expired),
             updatedAt: "updated_at",
             user: Nullable<UserSummary>.value(UserSummary(
@@ -2883,6 +3063,12 @@ import WhopSDK
                     "owner_email": "owner_email",
                     "owner_phone": "owner_phone",
                     "revenue_band": "revenue_band",
+                    "setup_steps": [
+                      {
+                        "action": "kyc",
+                        "status": "incomplete"
+                      }
+                    ],
                     "signed_up_at": "signed_up_at",
                     "website": "website"
                   },
@@ -2928,7 +3114,7 @@ import WhopSDK
                       }
                     }
                   ],
-                  "status": "pending",
+                  "status": "not_started",
                   "status_reason": "expired",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user": {
@@ -2994,6 +3180,12 @@ import WhopSDK
                 ownerEmail: Nullable<String>.value("owner_email"),
                 ownerPhone: Nullable<String>.value("owner_phone"),
                 revenueBand: Nullable<String>.value("revenue_band"),
+                setupSteps: [
+                    PartnerReferralRequestLeadSetupStep(
+                        action: PartnerReferralRequestLeadSetupStepAction.kyc,
+                        status: PartnerReferralRequestLeadSetupStepStatus.incomplete
+                    )
+                ],
                 signedUpAt: "signed_up_at",
                 website: Nullable<String>.value("website")
             )),
@@ -3039,7 +3231,7 @@ import WhopSDK
                     )
                 )
             ],
-            status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.pending),
+            status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.notStarted),
             statusReason: Nullable<PartnerReferralRequestStatusReason>.value(PartnerReferralRequestStatusReason.expired),
             updatedAt: "2026-01-01T12:00:00.000Z",
             user: Nullable<UserSummary>.value(UserSummary(
@@ -3112,6 +3304,16 @@ import WhopSDK
                     "owner_email": "owner_email",
                     "owner_phone": "owner_phone",
                     "revenue_band": "revenue_band",
+                    "setup_steps": [
+                      {
+                        "action": "kyc",
+                        "status": "incomplete"
+                      },
+                      {
+                        "action": "kyc",
+                        "status": "incomplete"
+                      }
+                    ],
                     "signed_up_at": "signed_up_at",
                     "website": "website"
                   },
@@ -3178,7 +3380,7 @@ import WhopSDK
                       }
                     }
                   ],
-                  "status": "pending",
+                  "status": "not_started",
                   "status_reason": "expired",
                   "updated_at": "updated_at",
                   "user": {
@@ -3250,6 +3452,16 @@ import WhopSDK
                 ownerEmail: Nullable<String>.value("owner_email"),
                 ownerPhone: Nullable<String>.value("owner_phone"),
                 revenueBand: Nullable<String>.value("revenue_band"),
+                setupSteps: [
+                    PartnerReferralRequestLeadSetupStep(
+                        action: PartnerReferralRequestLeadSetupStepAction.kyc,
+                        status: PartnerReferralRequestLeadSetupStepStatus.incomplete
+                    ),
+                    PartnerReferralRequestLeadSetupStep(
+                        action: PartnerReferralRequestLeadSetupStepAction.kyc,
+                        status: PartnerReferralRequestLeadSetupStepStatus.incomplete
+                    )
+                ],
                 signedUpAt: "signed_up_at",
                 website: Nullable<String>.value("website")
             )),
@@ -3316,7 +3528,7 @@ import WhopSDK
                     )
                 )
             ],
-            status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.pending),
+            status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.notStarted),
             statusReason: Nullable<PartnerReferralRequestStatusReason>.value(PartnerReferralRequestStatusReason.expired),
             updatedAt: "updated_at",
             user: Nullable<UserSummary>.value(UserSummary(
@@ -3389,6 +3601,12 @@ import WhopSDK
                     "owner_email": "owner_email",
                     "owner_phone": "owner_phone",
                     "revenue_band": "revenue_band",
+                    "setup_steps": [
+                      {
+                        "action": "kyc",
+                        "status": "incomplete"
+                      }
+                    ],
                     "signed_up_at": "signed_up_at",
                     "website": "website"
                   },
@@ -3434,7 +3652,7 @@ import WhopSDK
                       }
                     }
                   ],
-                  "status": "pending",
+                  "status": "not_started",
                   "status_reason": "expired",
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "user": {
@@ -3500,6 +3718,12 @@ import WhopSDK
                 ownerEmail: Nullable<String>.value("owner_email"),
                 ownerPhone: Nullable<String>.value("owner_phone"),
                 revenueBand: Nullable<String>.value("revenue_band"),
+                setupSteps: [
+                    PartnerReferralRequestLeadSetupStep(
+                        action: PartnerReferralRequestLeadSetupStepAction.kyc,
+                        status: PartnerReferralRequestLeadSetupStepStatus.incomplete
+                    )
+                ],
                 signedUpAt: "signed_up_at",
                 website: Nullable<String>.value("website")
             )),
@@ -3545,7 +3769,7 @@ import WhopSDK
                     )
                 )
             ],
-            status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.pending),
+            status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.notStarted),
             statusReason: Nullable<PartnerReferralRequestStatusReason>.value(PartnerReferralRequestStatusReason.expired),
             updatedAt: "2026-01-01T12:00:00.000Z",
             user: Nullable<UserSummary>.value(UserSummary(
@@ -3618,6 +3842,16 @@ import WhopSDK
                     "owner_email": "owner_email",
                     "owner_phone": "owner_phone",
                     "revenue_band": "revenue_band",
+                    "setup_steps": [
+                      {
+                        "action": "kyc",
+                        "status": "incomplete"
+                      },
+                      {
+                        "action": "kyc",
+                        "status": "incomplete"
+                      }
+                    ],
                     "signed_up_at": "signed_up_at",
                     "website": "website"
                   },
@@ -3684,7 +3918,7 @@ import WhopSDK
                       }
                     }
                   ],
-                  "status": "pending",
+                  "status": "not_started",
                   "status_reason": "expired",
                   "updated_at": "updated_at",
                   "user": {
@@ -3756,6 +3990,16 @@ import WhopSDK
                 ownerEmail: Nullable<String>.value("owner_email"),
                 ownerPhone: Nullable<String>.value("owner_phone"),
                 revenueBand: Nullable<String>.value("revenue_band"),
+                setupSteps: [
+                    PartnerReferralRequestLeadSetupStep(
+                        action: PartnerReferralRequestLeadSetupStepAction.kyc,
+                        status: PartnerReferralRequestLeadSetupStepStatus.incomplete
+                    ),
+                    PartnerReferralRequestLeadSetupStep(
+                        action: PartnerReferralRequestLeadSetupStepAction.kyc,
+                        status: PartnerReferralRequestLeadSetupStepStatus.incomplete
+                    )
+                ],
                 signedUpAt: "signed_up_at",
                 website: Nullable<String>.value("website")
             )),
@@ -3822,7 +4066,7 @@ import WhopSDK
                     )
                 )
             ],
-            status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.pending),
+            status: Nullable<PartnerReferralRequestStatus>.value(PartnerReferralRequestStatus.notStarted),
             statusReason: Nullable<PartnerReferralRequestStatusReason>.value(PartnerReferralRequestStatusReason.expired),
             updatedAt: "updated_at",
             user: Nullable<UserSummary>.value(UserSummary(

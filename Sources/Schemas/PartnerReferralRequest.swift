@@ -13,7 +13,7 @@ public struct PartnerReferralRequest: Codable, Hashable, Sendable {
     public let expiresAt: Nullable<String>
     /// Partner referral request ID, prefixed `prfr_`.
     public let id: String
-    /// The business's signup answers on a lead offer. Only the partner it was offered to sees them. `null` for anyone else and for other request types.
+    /// The business's signup answers and setup steps on a lead offer. Only the partner it was offered to sees them. `null` for anyone else and for other request types.
     public let lead: Nullable<PartnerReferralRequestLead>
     /// Maximum permitted redemptions, when limited.
     public let maxRedemptions: Nullable<Int>
@@ -30,7 +30,7 @@ public struct PartnerReferralRequest: Codable, Hashable, Sendable {
     /// How the referral request was initiated.
     public let requestType: PartnerReferralRequestRequestType
     public let rewards: [PartnerReferralReward]
-    /// The approval state, or `null` for requests without an approval process. A lead offer that gets no answer before `expires_at` becomes `cancelled`.
+    /// The approval state, or `null` for requests without an approval process. A lead offer that gets no answer before `expires_at` becomes `cancelled`. A lead a partner holds is `not_started` until its business submits a setup step, then `pending`. It becomes `accepted` once a setup step is approved and the business has made sales.
     public let status: Nullable<PartnerReferralRequestStatus>
     /// Why the request reached its status. `expired` means a lead offer got no answer before `expires_at`. `passed` means the partner turned down a lead offer. `withdrawn` means the partner cancelled their own request. `null` for any other status.
     public let statusReason: Nullable<PartnerReferralRequestStatusReason>
