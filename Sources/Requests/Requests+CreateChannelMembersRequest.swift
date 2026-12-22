@@ -4,7 +4,7 @@ extension Requests {
     public struct CreateChannelMembersRequest: Codable, Hashable, Sendable {
         /// The channel to add the user to.
         public let channelId: String
-        /// The user to add.
+        /// The user to add. A community channel accepts only members of the account that owns the channel.
         public let userId: String
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]

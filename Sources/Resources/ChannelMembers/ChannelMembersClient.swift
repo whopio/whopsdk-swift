@@ -51,7 +51,7 @@ public final class ChannelMembersClient: Sendable {
         )
     }
 
-    /// Add a member to a direct or support channel.
+    /// Add a member to a private, support, or standalone community channel.
     ///
     /// ```swift
     /// import Foundation
@@ -112,7 +112,7 @@ public final class ChannelMembersClient: Sendable {
         )
     }
 
-    /// Remove a channel member, or leave the channel yourself. Requires dms:channel:manage and access to the channel. Removing someone else also requires permission to manage its members.
+    /// Remove a channel member. Members can leave standalone community channels with chat:read. Removing another member requires chat:moderate on the owning account. Private and support channels require dms:channel:manage and channel access.
     ///
     /// ```swift
     /// import Foundation
@@ -140,7 +140,7 @@ public final class ChannelMembersClient: Sendable {
         )
     }
 
-    /// Update your notification preference using your stored membership ID in a private or support channel.
+    /// Update your notification preference using your stored membership ID.
     ///
     /// ```swift
     /// import Foundation

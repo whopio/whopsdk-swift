@@ -4,21 +4,23 @@ extension Requests {
     public struct CreateChannelsRequest: Codable, Hashable, Sendable {
         /// Owning account ID, prefixed `biz_`. Accepted for all channel kinds. Required for community and support channels unless supplied by the credential's account context.
         public let accountId: String?
+        /// Create a Chat experience for the community channel. Defaults to false, or true when product_id is supplied.
+        public let createExperience: Bool?
         /// Customer ID, prefixed `user_`. Support channels only; requires support management permission. Omit to open your own support conversation.
         public let customerUserId: String?
         /// Your own identifier for the channel, for any channel kind. It must be unique among the account's live channels, and it requires an owning account. If a live channel on the account already has it, that channel is returned with status `200`. Another kind of channel with it returns `409`.
         public let externalId: String?
-        /// Channel icon as a file reference, for community channels and private channels with two or more participant IDs. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo. Used only when a channel is created.
+        /// Image file for a new community channel or a private channel with at least two participant IDs. Group icons: up to 5 MB. Also sets its experience logo, if any.
         public let icon: CreateChannelsRequestIcon?
-        /// Channel kind. `private` is a one-to-one or group conversation, `community` creates a Chat experience on the account, and `support` opens a conversation between the account and a customer.
+        /// Channel kind. `private`: one-to-one or group chat. `community`: account-owned chat. `support`: account/customer conversation.
         public let kind: CreateChannelsRequestKind
-        /// Channel display name, accepted for all channel kinds. Used only when a channel is created. For community channels, names the new Chat experience; defaults to the Chat app's name.
+        /// Display name for a new channel and its Chat experience, if any.
         public let name: String?
         /// Whether app notifications are on for any channel kind. Webhooks fire either way. Defaults to `true`. Used only when a channel is created; change an existing channel with `PATCH /channels/:id`.
         public let notificationsEnabled: Bool?
         /// Other participant IDs, prefixed `user_`, excluding the sender. Required for private channels and accepted only for them. One ID creates a one-to-one conversation; more create a group.
         public let participantUserIds: [String]?
-        /// Product ID, prefixed `prod_`, to attach the new community channel to. Accepted only for community channels. Must belong to the owning account and requires the `experience:attach` permission on it. Omit to leave the channel unattached.
+        /// Product ID, prefixed `prod_`, for a community channel. Must belong to the owning account. Requires `experience:attach`. Omit for no product attachment.
         public let productId: String?
         /// Sender ID, prefixed `user_`. Private channels only. Required for account API keys; omit when authenticating as a user. Requires channel management permission on the account.
         public let senderUserId: String?
@@ -27,6 +29,7 @@ extension Requests {
 
         public init(
             accountId: String? = nil,
+            createExperience: Bool? = nil,
             customerUserId: String? = nil,
             externalId: String? = nil,
             icon: CreateChannelsRequestIcon? = nil,
@@ -39,6 +42,7 @@ extension Requests {
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.accountId = accountId
+            self.createExperience = createExperience
             self.customerUserId = customerUserId
             self.externalId = externalId
             self.icon = icon
@@ -54,6 +58,7 @@ extension Requests {
         public init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.accountId = try container.decodeIfPresent(String.self, forKey: .accountId)
+            self.createExperience = try container.decodeIfPresent(Bool.self, forKey: .createExperience)
             self.customerUserId = try container.decodeIfPresent(String.self, forKey: .customerUserId)
             self.externalId = try container.decodeIfPresent(String.self, forKey: .externalId)
             self.icon = try container.decodeIfPresent(CreateChannelsRequestIcon.self, forKey: .icon)
@@ -70,6 +75,7 @@ extension Requests {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try encoder.encodeAdditionalProperties(self.additionalProperties)
             try container.encodeIfPresent(self.accountId, forKey: .accountId)
+            try container.encodeIfPresent(self.createExperience, forKey: .createExperience)
             try container.encodeIfPresent(self.customerUserId, forKey: .customerUserId)
             try container.encodeIfPresent(self.externalId, forKey: .externalId)
             try container.encodeIfPresent(self.icon, forKey: .icon)
@@ -84,6 +90,7 @@ extension Requests {
         /// Keys for encoding/decoding struct properties.
         enum CodingKeys: String, CodingKey, CaseIterable {
             case accountId = "account_id"
+            case createExperience = "create_experience"
             case customerUserId = "customer_user_id"
             case externalId = "external_id"
             case icon
