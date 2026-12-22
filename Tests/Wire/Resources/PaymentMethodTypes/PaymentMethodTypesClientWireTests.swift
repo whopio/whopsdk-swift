@@ -9,11 +9,13 @@ import WhopSDK
             body: Foundation.Data(
                 #"""
                 {
+                  "business_country": "US",
                   "object": "card_present_onboarding",
                   "status": "unsupported",
                   "supported_countries": [
                     "GB"
                   ],
+                  "unsupported_reason": "country_unsupported",
                   "platform": "android"
                 }
                 """#.utf8
@@ -26,11 +28,13 @@ import WhopSDK
         )
         let expectedResponse = CardPresentOnboarding.android(
             .init(
+                businessCountry: Nullable<String>.value("US"),
                 object: CardPresentOnboardingAndroidObject.cardPresentOnboarding,
                 status: CardPresentOnboardingAndroidStatus.unsupported,
                 supportedCountries: [
                     "GB"
                 ],
+                unsupportedReason: Nullable<CardPresentOnboardingAndroidUnsupportedReason>.value(CardPresentOnboardingAndroidUnsupportedReason.countryUnsupported),
                 additionalProperties: [
                     "platform": JSONValue.string("android")
                 ]
@@ -50,12 +54,14 @@ import WhopSDK
                 #"""
                 {
                   "platform": "android",
+                  "business_country": "business_country",
                   "object": "card_present_onboarding",
                   "status": "unsupported",
                   "supported_countries": [
                     "supported_countries",
                     "supported_countries"
-                  ]
+                  ],
+                  "unsupported_reason": "country_unsupported"
                 }
                 """#.utf8
             )
@@ -67,12 +73,14 @@ import WhopSDK
         )
         let expectedResponse = CardPresentOnboarding.android(
             .init(
+                businessCountry: Nullable<String>.value("business_country"),
                 object: CardPresentOnboardingAndroidObject.cardPresentOnboarding,
                 status: CardPresentOnboardingAndroidStatus.unsupported,
                 supportedCountries: [
                     "supported_countries",
                     "supported_countries"
                 ],
+                unsupportedReason: Nullable<CardPresentOnboardingAndroidUnsupportedReason>.value(CardPresentOnboardingAndroidUnsupportedReason.countryUnsupported),
                 additionalProperties: [
                     "platform": JSONValue.string("android")
                 ]

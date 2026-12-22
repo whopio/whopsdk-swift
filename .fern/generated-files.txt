@@ -778,9 +778,11 @@ Sources/Schemas/CardPresentOnboarding.swift
 Sources/Schemas/CardPresentOnboardingAndroid.swift
 Sources/Schemas/CardPresentOnboardingAndroidObject.swift
 Sources/Schemas/CardPresentOnboardingAndroidStatus.swift
+Sources/Schemas/CardPresentOnboardingAndroidUnsupportedReason.swift
 Sources/Schemas/CardPresentOnboardingIos.swift
 Sources/Schemas/CardPresentOnboardingIosObject.swift
 Sources/Schemas/CardPresentOnboardingIosStatus.swift
+Sources/Schemas/CardPresentOnboardingIosUnsupportedReason.swift
 Sources/Schemas/CardSurchargePreferences.swift
 Sources/Schemas/CardTransaction.swift
 Sources/Schemas/CardTransactionLegacy.swift
