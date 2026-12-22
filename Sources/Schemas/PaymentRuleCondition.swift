@@ -1,7 +1,7 @@
 import Foundation
 
 public struct PaymentRuleCondition: Codable, Hashable, Sendable {
-    /// The payment attribute this condition reads.
+    /// The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field.
     public let field: PaymentRuleConditionField
     /// How the payment attribute is compared to the value.
     public let `operator`: PaymentRuleConditionOperator

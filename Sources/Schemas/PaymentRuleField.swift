@@ -2,7 +2,7 @@ import Foundation
 
 public struct PaymentRuleField: Codable, Hashable, Sendable {
     public let actions: [PaymentRuleFieldActionsItem]
-    /// The payment attribute this condition reads.
+    /// The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field.
     public let field: PaymentRuleFieldField
     /// The largest value this field accepts, or `null` when the field is not numeric.
     public let maximum: Nullable<Int>
