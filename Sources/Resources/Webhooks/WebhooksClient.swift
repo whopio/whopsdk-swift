@@ -25,7 +25,7 @@ public final class WebhooksClient: Sendable {
     /// try await main()
     /// ```
     ///
-    /// - Parameter accountId: The unique identifier of the account to list webhooks for.
+    /// - Parameter accountId: The unique identifier of the account to list webhooks for. Omit it with a user API key to list the webhooks of the user who owns the key.
     /// - Parameter appId: Only return webhooks attached to this app. Omit to list the account's own webhooks.
     /// - Parameter includeAppWebhooks: Also return webhooks attached to the account's apps, not just the account's own. Cannot be combined with `app_id`.
     /// - Parameter hasFailures: Only return webhooks whose endpoint is currently failing — every delivery since the current failure streak began has been rejected. Clears as soon as a delivery succeeds.

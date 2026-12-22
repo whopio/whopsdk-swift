@@ -275,6 +275,7 @@ public enum PermissionAction: String, Codable, Hashable, CaseIterable, Sendable 
     case userPaymentCharge = "user:payment:charge"
     case userProfileUpdate = "user:profile:update"
     case userStaffRead = "user:staff:read"
+    case userWebhookCreate = "user:webhook:create"
     case waitlistEntryCancel = "waitlist_entry:cancel"
     case waitlistEntryCreate = "waitlist_entry:create"
     case waitlistEntryRead = "waitlist_entry:read"

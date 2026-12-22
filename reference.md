@@ -48646,7 +48646,7 @@ try await main()
 <dl>
 <dd>
 
-**accountId:** `String?` — The unique identifier of the account to list webhooks for.
+**accountId:** `String?` — The unique identifier of the account to list webhooks for. Omit it with a user API key to list the webhooks of the user who owns the key.
     
 </dd>
 </dl>

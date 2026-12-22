@@ -24,8 +24,10 @@ public struct Webhook: Codable, Hashable, Sendable {
     public let id: String
     /// When a delivery to this endpoint most recently failed after exhausting retries, as an ISO 8601 timestamp. `null` if no delivery has ever failed.
     public let lastFailureAt: Nullable<String>
-    /// ID of the resource (account or app) this webhook is attached to.
+    /// ID of the resource (account, app or user) this webhook is attached to.
     public let resourceId: String
+    /// When the endpoint last answered a test event with a 2xx response, as an ISO 8601 timestamp. A new `url` resets it. `null` when no passed test is recorded for the current `url`.
+    public let testPassedAt: Nullable<String>
     public let testableEvents: [WebhookTestableEventsItem]
     /// A label for this webhook endpoint, such as `Production`, shown in the dashboard. `null` if no title was set.
     public let title: Nullable<String>
@@ -50,6 +52,7 @@ public struct Webhook: Codable, Hashable, Sendable {
         id: String,
         lastFailureAt: Nullable<String>,
         resourceId: String,
+        testPassedAt: Nullable<String>,
         testableEvents: [WebhookTestableEventsItem],
         title: Nullable<String>,
         url: String,
@@ -69,6 +72,7 @@ public struct Webhook: Codable, Hashable, Sendable {
         self.id = id
         self.lastFailureAt = lastFailureAt
         self.resourceId = resourceId
+        self.testPassedAt = testPassedAt
         self.testableEvents = testableEvents
         self.title = title
         self.url = url
@@ -91,6 +95,7 @@ public struct Webhook: Codable, Hashable, Sendable {
         self.id = try container.decode(String.self, forKey: .id)
         self.lastFailureAt = try container.decode(Nullable<String>.self, forKey: .lastFailureAt)
         self.resourceId = try container.decode(String.self, forKey: .resourceId)
+        self.testPassedAt = try container.decode(Nullable<String>.self, forKey: .testPassedAt)
         self.testableEvents = try container.decode([WebhookTestableEventsItem].self, forKey: .testableEvents)
         self.title = try container.decode(Nullable<String>.self, forKey: .title)
         self.url = try container.decode(String.self, forKey: .url)
@@ -114,6 +119,7 @@ public struct Webhook: Codable, Hashable, Sendable {
         try container.encode(self.id, forKey: .id)
         try container.encode(self.lastFailureAt, forKey: .lastFailureAt)
         try container.encode(self.resourceId, forKey: .resourceId)
+        try container.encode(self.testPassedAt, forKey: .testPassedAt)
         try container.encode(self.testableEvents, forKey: .testableEvents)
         try container.encode(self.title, forKey: .title)
         try container.encode(self.url, forKey: .url)
@@ -135,6 +141,7 @@ public struct Webhook: Codable, Hashable, Sendable {
         case id
         case lastFailureAt = "last_failure_at"
         case resourceId = "resource_id"
+        case testPassedAt = "test_passed_at"
         case testableEvents = "testable_events"
         case title
         case url

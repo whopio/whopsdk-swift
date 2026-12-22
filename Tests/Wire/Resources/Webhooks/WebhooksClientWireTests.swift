@@ -26,6 +26,7 @@ import WhopSDK
                       "id": "hook_xxxxxxxxxxxxxx",
                       "last_failure_at": "2026-01-01T12:00:00.000Z",
                       "resource_id": "biz_xxxxxxxxxxxxxx",
+                      "test_passed_at": "test_passed_at",
                       "title": "title",
                       "url": "https://shinetime.example/whop",
                       "webhook_secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
@@ -64,6 +65,7 @@ import WhopSDK
                     id: "hook_xxxxxxxxxxxxxx",
                     lastFailureAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                     resourceId: "biz_xxxxxxxxxxxxxx",
+                    testPassedAt: Nullable<String>.value("test_passed_at"),
                     title: Nullable<String>.value("title"),
                     url: "https://shinetime.example/whop",
                     webhookSecret: Nullable<String>.value("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx")
@@ -104,6 +106,7 @@ import WhopSDK
                       "id": "id",
                       "last_failure_at": "last_failure_at",
                       "resource_id": "resource_id",
+                      "test_passed_at": "test_passed_at",
                       "title": "title",
                       "url": "url",
                       "webhook_secret": "webhook_secret"
@@ -125,6 +128,7 @@ import WhopSDK
                       "id": "id",
                       "last_failure_at": "last_failure_at",
                       "resource_id": "resource_id",
+                      "test_passed_at": "test_passed_at",
                       "title": "title",
                       "url": "url",
                       "webhook_secret": "webhook_secret"
@@ -164,6 +168,7 @@ import WhopSDK
                     id: "id",
                     lastFailureAt: Nullable<String>.value("last_failure_at"),
                     resourceId: "resource_id",
+                    testPassedAt: Nullable<String>.value("test_passed_at"),
                     title: Nullable<String>.value("title"),
                     url: "url",
                     webhookSecret: Nullable<String>.value("webhook_secret")
@@ -185,6 +190,7 @@ import WhopSDK
                     id: "id",
                     lastFailureAt: Nullable<String>.value("last_failure_at"),
                     resourceId: "resource_id",
+                    testPassedAt: Nullable<String>.value("test_passed_at"),
                     title: Nullable<String>.value("title"),
                     url: "url",
                     webhookSecret: Nullable<String>.value("webhook_secret")
@@ -222,6 +228,7 @@ import WhopSDK
                   "id": "hook_xxxxxxxxxxxxxx",
                   "last_failure_at": "2026-01-01T12:00:00.000Z",
                   "resource_id": "biz_xxxxxxxxxxxxxx",
+                  "test_passed_at": "test_passed_at",
                   "testable_events": [
                     "account.updated"
                   ],
@@ -253,6 +260,7 @@ import WhopSDK
             id: "hook_xxxxxxxxxxxxxx",
             lastFailureAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             resourceId: "biz_xxxxxxxxxxxxxx",
+            testPassedAt: Nullable<String>.value("test_passed_at"),
             testableEvents: [
                 WebhookTestableEventsItem.accountUpdated
             ],
@@ -289,6 +297,7 @@ import WhopSDK
                   "id": "id",
                   "last_failure_at": "last_failure_at",
                   "resource_id": "resource_id",
+                  "test_passed_at": "test_passed_at",
                   "testable_events": [
                     "account.updated",
                     "account.updated"
@@ -322,6 +331,7 @@ import WhopSDK
             id: "id",
             lastFailureAt: Nullable<String>.value("last_failure_at"),
             resourceId: "resource_id",
+            testPassedAt: Nullable<String>.value("test_passed_at"),
             testableEvents: [
                 WebhookTestableEventsItem.accountUpdated,
                 WebhookTestableEventsItem.accountUpdated
@@ -358,6 +368,7 @@ import WhopSDK
                   "id": "hook_xxxxxxxxxxxxxx",
                   "last_failure_at": "2026-01-01T12:00:00.000Z",
                   "resource_id": "biz_xxxxxxxxxxxxxx",
+                  "test_passed_at": "test_passed_at",
                   "testable_events": [
                     "account.updated"
                   ],
@@ -389,6 +400,7 @@ import WhopSDK
             id: "hook_xxxxxxxxxxxxxx",
             lastFailureAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             resourceId: "biz_xxxxxxxxxxxxxx",
+            testPassedAt: Nullable<String>.value("test_passed_at"),
             testableEvents: [
                 WebhookTestableEventsItem.accountUpdated
             ],
@@ -425,6 +437,7 @@ import WhopSDK
                   "id": "id",
                   "last_failure_at": "last_failure_at",
                   "resource_id": "resource_id",
+                  "test_passed_at": "test_passed_at",
                   "testable_events": [
                     "account.updated",
                     "account.updated"
@@ -458,6 +471,7 @@ import WhopSDK
             id: "id",
             lastFailureAt: Nullable<String>.value("last_failure_at"),
             resourceId: "resource_id",
+            testPassedAt: Nullable<String>.value("test_passed_at"),
             testableEvents: [
                 WebhookTestableEventsItem.accountUpdated,
                 WebhookTestableEventsItem.accountUpdated
@@ -550,6 +564,7 @@ import WhopSDK
                   "id": "hook_xxxxxxxxxxxxxx",
                   "last_failure_at": "2026-01-01T12:00:00.000Z",
                   "resource_id": "biz_xxxxxxxxxxxxxx",
+                  "test_passed_at": "test_passed_at",
                   "testable_events": [
                     "account.updated"
                   ],
@@ -581,6 +596,7 @@ import WhopSDK
             id: "hook_xxxxxxxxxxxxxx",
             lastFailureAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             resourceId: "biz_xxxxxxxxxxxxxx",
+            testPassedAt: Nullable<String>.value("test_passed_at"),
             testableEvents: [
                 WebhookTestableEventsItem.accountUpdated
             ],
@@ -618,6 +634,7 @@ import WhopSDK
                   "id": "id",
                   "last_failure_at": "last_failure_at",
                   "resource_id": "resource_id",
+                  "test_passed_at": "test_passed_at",
                   "testable_events": [
                     "account.updated",
                     "account.updated"
@@ -651,6 +668,7 @@ import WhopSDK
             id: "id",
             lastFailureAt: Nullable<String>.value("last_failure_at"),
             resourceId: "resource_id",
+            testPassedAt: Nullable<String>.value("test_passed_at"),
             testableEvents: [
                 WebhookTestableEventsItem.accountUpdated,
                 WebhookTestableEventsItem.accountUpdated
