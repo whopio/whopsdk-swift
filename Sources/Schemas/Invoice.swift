@@ -5,6 +5,8 @@ public struct Invoice: Codable, Hashable, Sendable {
     public let account: AccountSummary
     public let accountId: String
     public let amountDue: Money
+    /// Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. `null` when no override is set, and without the `member:basic:read` permission.
+    public let billToName: Nullable<String>
     public let billingAddress: Nullable<PaymentAddress>
     public let buyerFeeAmount: Money
     public let buyerFeePercentage: Double
@@ -75,6 +77,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         account: AccountSummary,
         accountId: String,
         amountDue: Money,
+        billToName: Nullable<String>,
         billingAddress: Nullable<PaymentAddress>,
         buyerFeeAmount: Money,
         buyerFeePercentage: Double,
@@ -123,6 +126,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         self.account = account
         self.accountId = accountId
         self.amountDue = amountDue
+        self.billToName = billToName
         self.billingAddress = billingAddress
         self.buyerFeeAmount = buyerFeeAmount
         self.buyerFeePercentage = buyerFeePercentage
@@ -174,6 +178,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         self.account = try container.decode(AccountSummary.self, forKey: .account)
         self.accountId = try container.decode(String.self, forKey: .accountId)
         self.amountDue = try container.decode(Money.self, forKey: .amountDue)
+        self.billToName = try container.decode(Nullable<String>.self, forKey: .billToName)
         self.billingAddress = try container.decode(Nullable<PaymentAddress>.self, forKey: .billingAddress)
         self.buyerFeeAmount = try container.decode(Money.self, forKey: .buyerFeeAmount)
         self.buyerFeePercentage = try container.decode(Double.self, forKey: .buyerFeePercentage)
@@ -226,6 +231,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         try container.encode(self.account, forKey: .account)
         try container.encode(self.accountId, forKey: .accountId)
         try container.encode(self.amountDue, forKey: .amountDue)
+        try container.encode(self.billToName, forKey: .billToName)
         try container.encode(self.billingAddress, forKey: .billingAddress)
         try container.encode(self.buyerFeeAmount, forKey: .buyerFeeAmount)
         try container.encode(self.buyerFeePercentage, forKey: .buyerFeePercentage)
@@ -276,6 +282,7 @@ public struct Invoice: Codable, Hashable, Sendable {
         case account
         case accountId = "account_id"
         case amountDue = "amount_due"
+        case billToName = "bill_to_name"
         case billingAddress = "billing_address"
         case buyerFeeAmount = "buyer_fee_amount"
         case buyerFeePercentage = "buyer_fee_percentage"

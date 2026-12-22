@@ -2,6 +2,8 @@ import Foundation
 
 extension Requests {
     public struct UpdateInvoicesRequest: Codable, Hashable, Sendable {
+        /// Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. Whop removes spaces at the start and end. `null` or a blank string removes the override. You can change it on `draft`, `open`, and `uncollectible` invoices.
+        public let billToName: Nullable<String>?
         /// Create a billing address linked to this member.
         public let billingAddress: Nullable<UpdateInvoicesRequestBillingAddress>?
         /// The buyer's adjustable fee in percentage points, with at most two decimal places: `0` for none, or between 5 and 100. The account keeps it, and Whop waives its take rate on the invoice.
@@ -38,6 +40,7 @@ extension Requests {
         public let additionalProperties: [String: JSONValue]
 
         public init(
+            billToName: Nullable<String>? = nil,
             billingAddress: Nullable<UpdateInvoicesRequestBillingAddress>? = nil,
             buyerFeePercentage: Double? = nil,
             chargeAtSubscriptionStart: Bool? = nil,
@@ -56,6 +59,7 @@ extension Requests {
             timeZone: Nullable<String>? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
+            self.billToName = billToName
             self.billingAddress = billingAddress
             self.buyerFeePercentage = buyerFeePercentage
             self.chargeAtSubscriptionStart = chargeAtSubscriptionStart
@@ -77,6 +81,7 @@ extension Requests {
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.billToName = try container.decodeNullableIfPresent(String.self, forKey: .billToName)
             self.billingAddress = try container.decodeNullableIfPresent(UpdateInvoicesRequestBillingAddress.self, forKey: .billingAddress)
             self.buyerFeePercentage = try container.decodeIfPresent(Double.self, forKey: .buyerFeePercentage)
             self.chargeAtSubscriptionStart = try container.decodeIfPresent(Bool.self, forKey: .chargeAtSubscriptionStart)
@@ -99,6 +104,7 @@ extension Requests {
         public func encode(to encoder: Encoder) throws -> Void {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try encoder.encodeAdditionalProperties(self.additionalProperties)
+            try container.encodeNullableIfPresent(self.billToName, forKey: .billToName)
             try container.encodeNullableIfPresent(self.billingAddress, forKey: .billingAddress)
             try container.encodeIfPresent(self.buyerFeePercentage, forKey: .buyerFeePercentage)
             try container.encodeIfPresent(self.chargeAtSubscriptionStart, forKey: .chargeAtSubscriptionStart)
@@ -119,6 +125,7 @@ extension Requests {
 
         /// Keys for encoding/decoding struct properties.
         enum CodingKeys: String, CodingKey, CaseIterable {
+            case billToName = "bill_to_name"
             case billingAddress = "billing_address"
             case buyerFeePercentage = "buyer_fee_percentage"
             case chargeAtSubscriptionStart = "charge_at_subscription_start"

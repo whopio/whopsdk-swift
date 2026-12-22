@@ -22,6 +22,7 @@ import WhopSDK
                         "decimals": 2,
                         "display_decimals": 2
                       },
+                      "bill_to_name": "bill_to_name",
                       "billing_address": {
                         "city": "Austin",
                         "country": "US",
@@ -221,6 +222,7 @@ import WhopSDK
                         decimals: 2,
                         displayDecimals: 2
                     ),
+                    billToName: Nullable<String>.value("bill_to_name"),
                     billingAddress: Nullable<PaymentAddress>.value(PaymentAddress(
                         city: Nullable<String>.value("Austin"),
                         country: Nullable<String>.value("US"),
@@ -421,6 +423,7 @@ import WhopSDK
                         "decimals": 1,
                         "display_decimals": 1
                       },
+                      "bill_to_name": "bill_to_name",
                       "billing_address": {
                         "city": "city",
                         "country": "country",
@@ -649,6 +652,7 @@ import WhopSDK
                         "decimals": 1,
                         "display_decimals": 1
                       },
+                      "bill_to_name": "bill_to_name",
                       "billing_address": {
                         "city": "city",
                         "country": "country",
@@ -897,6 +901,7 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     ),
+                    billToName: Nullable<String>.value("bill_to_name"),
                     billingAddress: Nullable<PaymentAddress>.value(PaymentAddress(
                         city: Nullable<String>.value("city"),
                         country: Nullable<String>.value("country"),
@@ -1125,6 +1130,7 @@ import WhopSDK
                         decimals: 1,
                         displayDecimals: 1
                     ),
+                    billToName: Nullable<String>.value("bill_to_name"),
                     billingAddress: Nullable<PaymentAddress>.value(PaymentAddress(
                         city: Nullable<String>.value("city"),
                         country: Nullable<String>.value("country"),
@@ -1372,6 +1378,7 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
+                  "bill_to_name": "bill_to_name",
                   "billing_address": {
                     "city": "Austin",
                     "country": "US",
@@ -1559,6 +1566,7 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             ),
+            billToName: Nullable<String>.value("bill_to_name"),
             billingAddress: Nullable<PaymentAddress>.value(PaymentAddress(
                 city: Nullable<String>.value("Austin"),
                 country: Nullable<String>.value("US"),
@@ -1757,6 +1765,7 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
+                  "bill_to_name": "bill_to_name",
                   "billing_address": {
                     "city": "city",
                     "country": "country",
@@ -1993,6 +2002,7 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             ),
+            billToName: Nullable<String>.value("bill_to_name"),
             billingAddress: Nullable<PaymentAddress>.value(PaymentAddress(
                 city: Nullable<String>.value("city"),
                 country: Nullable<String>.value("country"),
@@ -2243,6 +2253,7 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
+                  "bill_to_name": "bill_to_name",
                   "billing_address": {
                     "city": "Austin",
                     "country": "US",
@@ -2430,6 +2441,7 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             ),
+            billToName: Nullable<String>.value("bill_to_name"),
             billingAddress: Nullable<PaymentAddress>.value(PaymentAddress(
                 city: Nullable<String>.value("Austin"),
                 country: Nullable<String>.value("US"),
@@ -2621,6 +2633,7 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
+                  "bill_to_name": "bill_to_name",
                   "billing_address": {
                     "city": "city",
                     "country": "country",
@@ -2857,6 +2870,7 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             ),
+            billToName: Nullable<String>.value("bill_to_name"),
             billingAddress: Nullable<PaymentAddress>.value(PaymentAddress(
                 city: Nullable<String>.value("city"),
                 country: Nullable<String>.value("country"),
@@ -3153,6 +3167,7 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
+                  "bill_to_name": "bill_to_name",
                   "billing_address": {
                     "city": "Austin",
                     "country": "US",
@@ -3340,6 +3355,7 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             ),
+            billToName: Nullable<String>.value("bill_to_name"),
             billingAddress: Nullable<PaymentAddress>.value(PaymentAddress(
                 city: Nullable<String>.value("Austin"),
                 country: Nullable<String>.value("US"),
@@ -3532,6 +3548,7 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
+                  "bill_to_name": "bill_to_name",
                   "billing_address": {
                     "city": "city",
                     "country": "country",
@@ -3768,6 +3785,7 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             ),
+            billToName: Nullable<String>.value("bill_to_name"),
             billingAddress: Nullable<PaymentAddress>.value(PaymentAddress(
                 city: Nullable<String>.value("city"),
                 country: Nullable<String>.value("country"),
@@ -4009,6 +4027,7 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
+                  "bill_to_name": "bill_to_name",
                   "billing_address": {
                     "city": "Austin",
                     "country": "US",
@@ -4196,6 +4215,7 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             ),
+            billToName: Nullable<String>.value("bill_to_name"),
             billingAddress: Nullable<PaymentAddress>.value(PaymentAddress(
                 city: Nullable<String>.value("Austin"),
                 country: Nullable<String>.value("US"),
@@ -4388,6 +4408,7 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
+                  "bill_to_name": "bill_to_name",
                   "billing_address": {
                     "city": "city",
                     "country": "country",
@@ -4624,6 +4645,7 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             ),
+            billToName: Nullable<String>.value("bill_to_name"),
             billingAddress: Nullable<PaymentAddress>.value(PaymentAddress(
                 city: Nullable<String>.value("city"),
                 country: Nullable<String>.value("country"),
@@ -4923,6 +4945,7 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
+                  "bill_to_name": "bill_to_name",
                   "billing_address": {
                     "city": "Austin",
                     "country": "US",
@@ -5110,6 +5133,7 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             ),
+            billToName: Nullable<String>.value("bill_to_name"),
             billingAddress: Nullable<PaymentAddress>.value(PaymentAddress(
                 city: Nullable<String>.value("Austin"),
                 country: Nullable<String>.value("US"),
@@ -5302,6 +5326,7 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
+                  "bill_to_name": "bill_to_name",
                   "billing_address": {
                     "city": "city",
                     "country": "country",
@@ -5538,6 +5563,7 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             ),
+            billToName: Nullable<String>.value("bill_to_name"),
             billingAddress: Nullable<PaymentAddress>.value(PaymentAddress(
                 city: Nullable<String>.value("city"),
                 country: Nullable<String>.value("country"),
@@ -5779,6 +5805,7 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
+                  "bill_to_name": "bill_to_name",
                   "billing_address": {
                     "city": "Austin",
                     "country": "US",
@@ -5966,6 +5993,7 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             ),
+            billToName: Nullable<String>.value("bill_to_name"),
             billingAddress: Nullable<PaymentAddress>.value(PaymentAddress(
                 city: Nullable<String>.value("Austin"),
                 country: Nullable<String>.value("US"),
@@ -6157,6 +6185,7 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
+                  "bill_to_name": "bill_to_name",
                   "billing_address": {
                     "city": "city",
                     "country": "country",
@@ -6393,6 +6422,7 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             ),
+            billToName: Nullable<String>.value("bill_to_name"),
             billingAddress: Nullable<PaymentAddress>.value(PaymentAddress(
                 city: Nullable<String>.value("city"),
                 country: Nullable<String>.value("country"),
@@ -6633,6 +6663,7 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
+                  "bill_to_name": "bill_to_name",
                   "billing_address": {
                     "city": "Austin",
                     "country": "US",
@@ -6820,6 +6851,7 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             ),
+            billToName: Nullable<String>.value("bill_to_name"),
             billingAddress: Nullable<PaymentAddress>.value(PaymentAddress(
                 city: Nullable<String>.value("Austin"),
                 country: Nullable<String>.value("US"),
@@ -7012,6 +7044,7 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
+                  "bill_to_name": "bill_to_name",
                   "billing_address": {
                     "city": "city",
                     "country": "country",
@@ -7248,6 +7281,7 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             ),
+            billToName: Nullable<String>.value("bill_to_name"),
             billingAddress: Nullable<PaymentAddress>.value(PaymentAddress(
                 city: Nullable<String>.value("city"),
                 country: Nullable<String>.value("country"),
@@ -7489,6 +7523,7 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
+                  "bill_to_name": "bill_to_name",
                   "billing_address": {
                     "city": "Austin",
                     "country": "US",
@@ -7676,6 +7711,7 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             ),
+            billToName: Nullable<String>.value("bill_to_name"),
             billingAddress: Nullable<PaymentAddress>.value(PaymentAddress(
                 city: Nullable<String>.value("Austin"),
                 country: Nullable<String>.value("US"),
@@ -7867,6 +7903,7 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
+                  "bill_to_name": "bill_to_name",
                   "billing_address": {
                     "city": "city",
                     "country": "country",
@@ -8103,6 +8140,7 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             ),
+            billToName: Nullable<String>.value("bill_to_name"),
             billingAddress: Nullable<PaymentAddress>.value(PaymentAddress(
                 city: Nullable<String>.value("city"),
                 country: Nullable<String>.value("country"),
@@ -8343,6 +8381,7 @@ import WhopSDK
                     "decimals": 2,
                     "display_decimals": 2
                   },
+                  "bill_to_name": "bill_to_name",
                   "billing_address": {
                     "city": "Austin",
                     "country": "US",
@@ -8530,6 +8569,7 @@ import WhopSDK
                 decimals: 2,
                 displayDecimals: 2
             ),
+            billToName: Nullable<String>.value("bill_to_name"),
             billingAddress: Nullable<PaymentAddress>.value(PaymentAddress(
                 city: Nullable<String>.value("Austin"),
                 country: Nullable<String>.value("US"),
@@ -8721,6 +8761,7 @@ import WhopSDK
                     "decimals": 1,
                     "display_decimals": 1
                   },
+                  "bill_to_name": "bill_to_name",
                   "billing_address": {
                     "city": "city",
                     "country": "country",
@@ -8957,6 +8998,7 @@ import WhopSDK
                 decimals: 1,
                 displayDecimals: 1
             ),
+            billToName: Nullable<String>.value("bill_to_name"),
             billingAddress: Nullable<PaymentAddress>.value(PaymentAddress(
                 city: Nullable<String>.value("city"),
                 country: Nullable<String>.value("country"),
