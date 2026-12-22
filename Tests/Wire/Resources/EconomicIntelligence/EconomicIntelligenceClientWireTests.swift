@@ -12,7 +12,7 @@ import WhopSDK
                   "data": [
                     {
                       "account_id": "biz_xxxxxxxxxxxxxx",
-                      "action_type": "improve_landing_page",
+                      "action_type": "revise_landing_page",
                       "created_at": "2026-01-01T12:00:00.000Z",
                       "executed_at": "executed_at",
                       "id": "reca_xxxxxxxxxxxxxx",
@@ -45,7 +45,7 @@ import WhopSDK
             data: [
                 EconomicIntelligence(
                     accountId: "biz_xxxxxxxxxxxxxx",
-                    actionType: Nullable<String>.value("improve_landing_page"),
+                    actionType: Nullable<String>.value("revise_landing_page"),
                     createdAt: "2026-01-01T12:00:00.000Z",
                     executedAt: Nullable<String>.value("executed_at"),
                     id: "reca_xxxxxxxxxxxxxx",
@@ -174,7 +174,7 @@ import WhopSDK
                 #"""
                 {
                   "account_id": "biz_xxxxxxxxxxxxxx",
-                  "action_type": "improve_landing_page",
+                  "action_type": "revise_landing_page",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "executed_at": "executed_at",
                   "id": "reca_xxxxxxxxxxxxxx",
@@ -197,7 +197,7 @@ import WhopSDK
         )
         let expectedResponse = EconomicIntelligence(
             accountId: "biz_xxxxxxxxxxxxxx",
-            actionType: Nullable<String>.value("improve_landing_page"),
+            actionType: Nullable<String>.value("revise_landing_page"),
             createdAt: "2026-01-01T12:00:00.000Z",
             executedAt: Nullable<String>.value("executed_at"),
             id: "reca_xxxxxxxxxxxxxx",

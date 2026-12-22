@@ -151,4 +151,5 @@ public enum UpdateApiKeysRequestApiVersionDate: String, Codable, Hashable, CaseI
     case twoThousandTwentySix12161 = "2026-12-16-1"
     case twoThousandTwentySix12162 = "2026-12-16-2"
     case twoThousandTwentySix1218 = "2026-12-18"
+    case twoThousandTwentySix1219 = "2026-12-19"
 }
