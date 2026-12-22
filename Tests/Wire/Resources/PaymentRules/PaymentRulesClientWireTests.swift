@@ -436,6 +436,88 @@ import WhopSDK
         try #require(response == expectedResponse)
     }
 
+    @Test func retrieveCheckShares1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "avs": {
+                    "count": 50,
+                    "unavailable_count": 0,
+                    "unavailable_share": 0
+                  },
+                  "cvv": {
+                    "count": 50,
+                    "unavailable_count": 0,
+                    "unavailable_share": 0
+                  }
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = PaymentRuleCheckShares(
+            avs: PaymentRuleCheckShare(
+                count: 50,
+                unavailableCount: 0,
+                unavailableShare: Nullable<Double>.value(0)
+            ),
+            cvv: PaymentRuleCheckShare(
+                count: 50,
+                unavailableCount: 0,
+                unavailableShare: Nullable<Double>.value(0)
+            )
+        )
+        let response = try await client.paymentRules.retrieveCheckShares(requestOptions: RequestOptions(additionalHeaders: stub.headers))
+        try #require(response == expectedResponse)
+    }
+
+    @Test func retrieveCheckShares2() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "avs": {
+                    "count": 1,
+                    "unavailable_count": 1,
+                    "unavailable_share": 1.1
+                  },
+                  "cvv": {
+                    "count": 1,
+                    "unavailable_count": 1,
+                    "unavailable_share": 1.1
+                  }
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = PaymentRuleCheckShares(
+            avs: PaymentRuleCheckShare(
+                count: 1,
+                unavailableCount: 1,
+                unavailableShare: Nullable<Double>.value(1.1)
+            ),
+            cvv: PaymentRuleCheckShare(
+                count: 1,
+                unavailableCount: 1,
+                unavailableShare: Nullable<Double>.value(1.1)
+            )
+        )
+        let response = try await client.paymentRules.retrieveCheckShares(requestOptions: RequestOptions(additionalHeaders: stub.headers))
+        try #require(response == expectedResponse)
+    }
+
     @Test func listFields1() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(

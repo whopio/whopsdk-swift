@@ -2738,6 +2738,8 @@ Sources/Schemas/PaymentResolutionCenterIneligibleReason.swift
 Sources/Schemas/PaymentRiskAnalysis.swift
 Sources/Schemas/PaymentRule.swift
 Sources/Schemas/PaymentRuleAction.swift
+Sources/Schemas/PaymentRuleCheckShare.swift
+Sources/Schemas/PaymentRuleCheckShares.swift
 Sources/Schemas/PaymentRuleCondition.swift
 Sources/Schemas/PaymentRuleConditionField.swift
 Sources/Schemas/PaymentRuleConditionOperator.swift

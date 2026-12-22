@@ -98,6 +98,38 @@ public final class PaymentRulesClient: Sendable {
         )
     }
 
+    /// Returns how often the bank did not verify the card security code and the billing address on this account's recent approved card payments.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import WhopSDK
+    ///
+    /// private func main() async throws {
+    ///     let client = Whop(
+    ///         baseURL: "https://api.whop.com/api/v1",
+    ///         token: "<token>"
+    ///     )
+    ///
+    ///     _ = try await client.paymentRules.retrieveCheckShares()
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter accountId: The account to read. Defaults to the account the request is acting for.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func retrieveCheckShares(accountId: String? = nil, requestOptions: RequestOptions? = nil) async throws -> PaymentRuleCheckShares {
+        return try await httpClient.performRequest(
+            method: .get,
+            path: "/payment_rules/check_shares",
+            queryParams: [
+                "account_id": accountId.map { .string($0) }
+            ],
+            requestOptions: requestOptions,
+            responseType: PaymentRuleCheckShares.self
+        )
+    }
+
     /// Lists the payment attributes a rule condition can read, with the operators and values each one accepts. Small and returned in full on one page.
     ///
     /// ```swift

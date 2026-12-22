@@ -33557,6 +33557,80 @@ try await main()
 </dl>
 </details>
 
+<details><summary><code>client.paymentRules.<a href="/Sources/Resources/PaymentRules/PaymentRulesClient.swift">retrieveCheckShares</a>(accountId: String?, requestOptions: RequestOptions?) -> PaymentRuleCheckShares</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns how often the bank did not verify the card security code and the billing address on this account's recent approved card payments.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.paymentRules.retrieveCheckShares()
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**accountId:** `String?` — The account to read. Defaults to the account the request is acting for.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.paymentRules.<a href="/Sources/Resources/PaymentRules/PaymentRulesClient.swift">listFields</a>(accountId: String?, requestOptions: RequestOptions?) -> ListFieldsPaymentRulesResponse</code></summary>
 <dl>
 <dd>
