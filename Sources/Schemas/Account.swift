@@ -90,6 +90,8 @@ public struct Account: Codable, Hashable, Sendable {
     public let paymentControls: Nullable<AccountPaymentControls>
     /// The account's default payment methods at checkout. A variant's or checkout configuration's own `payment_method_configuration` takes precedence. `null` when the account uses Whop's platform defaults.
     public let paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>
+    /// Whether money can leave the account now. It is `true` when a payout account is set up and no hold, block, or open request stops withdrawals. It does not depend on which verification owns the default payout account. Computed on `retrieve` and `me` for callers with `payout:account:read`. `null` otherwise.
+    public let payoutsEnabled: Nullable<Bool>
     public let platformCredits: [Money]
     /// The account's privacy policy document, or `null` if they have not published one.
     public let privacyPolicy: Nullable<File>
@@ -206,6 +208,7 @@ public struct Account: Codable, Hashable, Sendable {
         partner: Nullable<AccountPartner>? = nil,
         paymentControls: Nullable<AccountPaymentControls>,
         paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>,
+        payoutsEnabled: Nullable<Bool>,
         platformCredits: [Money],
         privacyPolicy: Nullable<File>,
         publishedReviewsCount: Int,
@@ -289,6 +292,7 @@ public struct Account: Codable, Hashable, Sendable {
         self.partner = partner
         self.paymentControls = paymentControls
         self.paymentMethodConfiguration = paymentMethodConfiguration
+        self.payoutsEnabled = payoutsEnabled
         self.platformCredits = platformCredits
         self.privacyPolicy = privacyPolicy
         self.publishedReviewsCount = publishedReviewsCount
@@ -375,6 +379,7 @@ public struct Account: Codable, Hashable, Sendable {
         self.partner = try container.decodeNullableIfPresent(AccountPartner.self, forKey: .partner)
         self.paymentControls = try container.decode(Nullable<AccountPaymentControls>.self, forKey: .paymentControls)
         self.paymentMethodConfiguration = try container.decode(Nullable<CheckoutSessionPaymentMethodConfiguration>.self, forKey: .paymentMethodConfiguration)
+        self.payoutsEnabled = try container.decode(Nullable<Bool>.self, forKey: .payoutsEnabled)
         self.platformCredits = try container.decode([Money].self, forKey: .platformCredits)
         self.privacyPolicy = try container.decode(Nullable<File>.self, forKey: .privacyPolicy)
         self.publishedReviewsCount = try container.decode(Int.self, forKey: .publishedReviewsCount)
@@ -462,6 +467,7 @@ public struct Account: Codable, Hashable, Sendable {
         try container.encodeNullableIfPresent(self.partner, forKey: .partner)
         try container.encode(self.paymentControls, forKey: .paymentControls)
         try container.encode(self.paymentMethodConfiguration, forKey: .paymentMethodConfiguration)
+        try container.encode(self.payoutsEnabled, forKey: .payoutsEnabled)
         try container.encode(self.platformCredits, forKey: .platformCredits)
         try container.encode(self.privacyPolicy, forKey: .privacyPolicy)
         try container.encode(self.publishedReviewsCount, forKey: .publishedReviewsCount)
@@ -547,6 +553,7 @@ public struct Account: Codable, Hashable, Sendable {
         case partner
         case paymentControls = "payment_controls"
         case paymentMethodConfiguration = "payment_method_configuration"
+        case payoutsEnabled = "payouts_enabled"
         case platformCredits = "platform_credits"
         case privacyPolicy = "privacy_policy"
         case publishedReviewsCount = "published_reviews_count"

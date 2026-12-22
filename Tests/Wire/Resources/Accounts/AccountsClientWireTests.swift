@@ -317,6 +317,7 @@ import WhopSDK
                         ],
                         "include_platform_defaults": true
                       },
+                      "payouts_enabled": false,
                       "platform_credits": [
                         {
                           "amount": "-1234.56",
@@ -1042,6 +1043,7 @@ import WhopSDK
                         ],
                         includePlatformDefaults: true
                     )),
+                    payoutsEnabled: Nullable<Bool>.value(false),
                     platformCredits: [
                         Money(
                             amount: "-1234.56",
@@ -1841,6 +1843,7 @@ import WhopSDK
                         ],
                         "include_platform_defaults": true
                       },
+                      "payouts_enabled": true,
                       "platform_credits": [
                         {
                           "amount": "amount",
@@ -2680,6 +2683,7 @@ import WhopSDK
                         ],
                         "include_platform_defaults": true
                       },
+                      "payouts_enabled": true,
                       "platform_credits": [
                         {
                           "amount": "amount",
@@ -3549,6 +3553,7 @@ import WhopSDK
                         ],
                         includePlatformDefaults: true
                     )),
+                    payoutsEnabled: Nullable<Bool>.value(true),
                     platformCredits: [
                         Money(
                             amount: "amount",
@@ -4410,6 +4415,7 @@ import WhopSDK
                         ],
                         includePlatformDefaults: true
                     )),
+                    payoutsEnabled: Nullable<Bool>.value(true),
                     platformCredits: [
                         Money(
                             amount: "amount",
@@ -5207,6 +5213,7 @@ import WhopSDK
                     ],
                     "include_platform_defaults": true
                   },
+                  "payouts_enabled": false,
                   "platform_credits": [
                     {
                       "amount": "-1234.56",
@@ -5926,6 +5933,7 @@ import WhopSDK
                 ],
                 includePlatformDefaults: true
             )),
+            payoutsEnabled: Nullable<Bool>.value(false),
             platformCredits: [
                 Money(
                     amount: "-1234.56",
@@ -6718,6 +6726,7 @@ import WhopSDK
                     ],
                     "include_platform_defaults": true
                   },
+                  "payouts_enabled": true,
                   "platform_credits": [
                     {
                       "amount": "amount",
@@ -7640,6 +7649,7 @@ import WhopSDK
                 ],
                 includePlatformDefaults: true
             )),
+            payoutsEnabled: Nullable<Bool>.value(true),
             platformCredits: [
                 Money(
                     amount: "amount",
@@ -8495,6 +8505,7 @@ import WhopSDK
                     ],
                     "include_platform_defaults": true
                   },
+                  "payouts_enabled": false,
                   "platform_credits": [
                     {
                       "amount": "-1234.56",
@@ -9214,6 +9225,7 @@ import WhopSDK
                 ],
                 includePlatformDefaults: true
             )),
+            payoutsEnabled: Nullable<Bool>.value(false),
             platformCredits: [
                 Money(
                     amount: "-1234.56",
@@ -10003,6 +10015,7 @@ import WhopSDK
                     ],
                     "include_platform_defaults": true
                   },
+                  "payouts_enabled": true,
                   "platform_credits": [
                     {
                       "amount": "amount",
@@ -10925,6 +10938,7 @@ import WhopSDK
                 ],
                 includePlatformDefaults: true
             )),
+            payoutsEnabled: Nullable<Bool>.value(true),
             platformCredits: [
                 Money(
                     amount: "amount",
@@ -11893,6 +11907,7 @@ import WhopSDK
                     ],
                     "include_platform_defaults": true
                   },
+                  "payouts_enabled": false,
                   "platform_credits": [
                     {
                       "amount": "-1234.56",
@@ -12612,6 +12627,7 @@ import WhopSDK
                 ],
                 includePlatformDefaults: true
             )),
+            payoutsEnabled: Nullable<Bool>.value(false),
             platformCredits: [
                 Money(
                     amount: "-1234.56",
@@ -13404,6 +13420,7 @@ import WhopSDK
                     ],
                     "include_platform_defaults": true
                   },
+                  "payouts_enabled": true,
                   "platform_credits": [
                     {
                       "amount": "amount",
@@ -14326,6 +14343,7 @@ import WhopSDK
                 ],
                 includePlatformDefaults: true
             )),
+            payoutsEnabled: Nullable<Bool>.value(true),
             platformCredits: [
                 Money(
                     amount: "amount",
@@ -15237,6 +15255,7 @@ import WhopSDK
                     ],
                     "include_platform_defaults": true
                   },
+                  "payouts_enabled": false,
                   "platform_credits": [
                     {
                       "amount": "-1234.56",
@@ -15956,6 +15975,7 @@ import WhopSDK
                 ],
                 includePlatformDefaults: true
             )),
+            payoutsEnabled: Nullable<Bool>.value(false),
             platformCredits: [
                 Money(
                     amount: "-1234.56",
@@ -16749,6 +16769,7 @@ import WhopSDK
                     ],
                     "include_platform_defaults": true
                   },
+                  "payouts_enabled": true,
                   "platform_credits": [
                     {
                       "amount": "amount",
@@ -17671,6 +17692,7 @@ import WhopSDK
                 ],
                 includePlatformDefaults: true
             )),
+            payoutsEnabled: Nullable<Bool>.value(true),
             platformCredits: [
                 Money(
                     amount: "amount",
@@ -18726,6 +18748,7 @@ import WhopSDK
                     ],
                     "include_platform_defaults": true
                   },
+                  "payouts_enabled": false,
                   "platform_credits": [
                     {
                       "amount": "-1234.56",
@@ -19445,6 +19468,7 @@ import WhopSDK
                 ],
                 includePlatformDefaults: true
             )),
+            payoutsEnabled: Nullable<Bool>.value(false),
             platformCredits: [
                 Money(
                     amount: "-1234.56",
@@ -20237,6 +20261,7 @@ import WhopSDK
                     ],
                     "include_platform_defaults": true
                   },
+                  "payouts_enabled": true,
                   "platform_credits": [
                     {
                       "amount": "amount",
@@ -21159,6 +21184,7 @@ import WhopSDK
                 ],
                 includePlatformDefaults: true
             )),
+            payoutsEnabled: Nullable<Bool>.value(true),
             platformCredits: [
                 Money(
                     amount: "amount",
