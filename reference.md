@@ -8202,7 +8202,7 @@ try await main()
 </details>
 
 ## Audiences
-<details><summary><code>client.audiences.<a href="/Sources/Resources/Audiences/AudiencesClient.swift">list</a>(accountId: String, audienceId: String?, audienceType: ListAudiencesRequestAudienceType?, sourceType: ListAudiencesRequestSourceType?, first: Int?, after: String?, requestOptions: RequestOptions?) -> ListAudiencesResponse</code></summary>
+<details><summary><code>client.audiences.<a href="/Sources/Resources/Audiences/AudiencesClient.swift">list</a>(accountId: String?, audienceId: String?, audienceType: ListAudiencesRequestAudienceType?, sourceType: ListAudiencesRequestSourceType?, adCampaignIds: [String]?, first: Int?, after: String?, requestOptions: RequestOptions?) -> ListAudiencesResponse</code></summary>
 <dl>
 <dd>
 
@@ -8238,7 +8238,7 @@ private func main() async throws {
         token: "<token>"
     )
 
-    _ = try await client.audiences.list(accountId: "account_id")
+    _ = try await client.audiences.list()
 }
 
 try await main()
@@ -8256,7 +8256,7 @@ try await main()
 <dl>
 <dd>
 
-**accountId:** `String` — Account ID, prefixed `biz_`.
+**accountId:** `String?` — Account ID, prefixed `biz_`. Required unless you pass `ad_campaign_ids`.
     
 </dd>
 </dl>
@@ -8281,6 +8281,14 @@ try await main()
 <dd>
 
 **sourceType:** `ListAudiencesRequestSourceType?` — Filter by uploaded customer lists, Whop People filters, or social engagement.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**adCampaignIds:** `[String]?` — Campaign IDs, prefixed `adcamp_`, used in place of `account_id` through the open advertising supply protocol. Lists non-PII People filters on unclaimed campaigns and hashed customer lists on campaigns you currently hold.
     
 </dd>
 </dl>
@@ -8615,6 +8623,91 @@ try await main()
 <dd>
 
 **request:** `Requests.AddPeopleAudiencesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.audiences.<a href="/Sources/Resources/Audiences/AudiencesClient.swift">download</a>(id: String, request: Requests.DownloadAudiencesRequest, requestOptions: RequestOptions?) -> AudienceHashedFileDownload</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Mints a 15-minute presigned download URL for an audience's SHA-256 hashed customer list CSV (`sha256_customer_list` layout). Takes a Whop session or a user API key with `ad_campaign:basic:read`. You must hold a live claim on `ad_campaign_id`, have signed the Runner Agreement, and have access to the audience. Every minted download is logged.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.audiences.download(
+        id: "id",
+        request: .init(adCampaignId: "adcamp_xxxxxxxxxxxxxx")
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Audience ID, prefixed `adaud_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.DownloadAudiencesRequest` 
     
 </dd>
 </dl>

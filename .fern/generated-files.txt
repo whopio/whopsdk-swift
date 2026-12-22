@@ -130,6 +130,7 @@ Sources/Requests/Requests+DeletePasskeysRequest.swift
 Sources/Requests/Requests+DenyResolutionCenterCasesRequest.swift
 Sources/Requests/Requests+DeployAppsRequest.swift
 Sources/Requests/Requests+DetachExperiencesRequest.swift
+Sources/Requests/Requests+DownloadAudiencesRequest.swift
 Sources/Requests/Requests+DuplicateAdCampaignsRequest.swift
 Sources/Requests/Requests+DuplicateAdGroupsRequest.swift
 Sources/Requests/Requests+DuplicateAdsRequest.swift
@@ -665,6 +666,12 @@ Sources/Schemas/Article.swift
 Sources/Schemas/AssignAffiliateMembershipsRequestCommissionType.swift
 Sources/Schemas/Audience.swift
 Sources/Schemas/AudienceAudienceType.swift
+Sources/Schemas/AudienceHashedFile.swift
+Sources/Schemas/AudienceHashedFileDownload.swift
+Sources/Schemas/AudienceHashedFileDownloadFormat.swift
+Sources/Schemas/AudienceHashedFileDownloadPurpose.swift
+Sources/Schemas/AudienceHashedFileFormat.swift
+Sources/Schemas/AudienceHashedFilePurpose.swift
 Sources/Schemas/AudienceSourceType.swift
 Sources/Schemas/AudienceStatus.swift
 Sources/Schemas/AuthorizedUser.swift

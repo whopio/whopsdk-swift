@@ -19,6 +19,16 @@ import WhopSDK
                         "country": "US",
                         "last_seen_within_days": 30
                       },
+                      "hashed_file": {
+                        "built_at": null,
+                        "counts_by_country": {
+                          "key": "value"
+                        },
+                        "format": "sha256_customer_list",
+                        "purpose": "targeting",
+                        "ready": true,
+                        "row_count": 1.1
+                      },
                       "id": "adaud_xxxxxxxxxxxxxx",
                       "last_refreshed_at": "2026-01-01T12:00:00.000Z",
                       "lookalike_ratio": 0.04,
@@ -60,6 +70,16 @@ import WhopSDK
                         "country": JSONValue.string("US"), 
                         "last_seen_within_days": JSONValue.number(30)
                     ]),
+                    hashedFile: Optional(AudienceHashedFile(
+                        builtAt: .null,
+                        countsByCountry: [
+                            "key": JSONValue.string("value")
+                        ],
+                        format: AudienceHashedFileFormat.sha256CustomerList,
+                        purpose: AudienceHashedFilePurpose.targeting,
+                        ready: true,
+                        rowCount: 1.1
+                    )),
                     id: "adaud_xxxxxxxxxxxxxx",
                     lastRefreshedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                     lookalikeRatio: Nullable<Double>.value(0.04),
@@ -82,10 +102,7 @@ import WhopSDK
                 startCursor: Nullable<String>.value("WyJjdXJzb3IiLDFd")
             )
         )
-        let response = try await client.audiences.list(
-            accountId: "account_id",
-            requestOptions: RequestOptions(additionalHeaders: stub.headers)
-        )
+        let response = try await client.audiences.list(requestOptions: RequestOptions(additionalHeaders: stub.headers))
         try #require(response == expectedResponse)
     }
 
@@ -105,6 +122,18 @@ import WhopSDK
                         "filters": {
                           "key": "value"
                         }
+                      },
+                      "hashed_file": {
+                        "built_at": "built_at",
+                        "counts_by_country": {
+                          "counts_by_country": {
+                            "key": "value"
+                          }
+                        },
+                        "format": "sha256_customer_list",
+                        "purpose": "targeting",
+                        "ready": true,
+                        "row_count": 1.1
                       },
                       "id": "id",
                       "last_refreshed_at": "last_refreshed_at",
@@ -129,6 +158,18 @@ import WhopSDK
                         "filters": {
                           "key": "value"
                         }
+                      },
+                      "hashed_file": {
+                        "built_at": "built_at",
+                        "counts_by_country": {
+                          "counts_by_country": {
+                            "key": "value"
+                          }
+                        },
+                        "format": "sha256_customer_list",
+                        "purpose": "targeting",
+                        "ready": true,
+                        "row_count": 1.1
                       },
                       "id": "id",
                       "last_refreshed_at": "last_refreshed_at",
@@ -174,6 +215,20 @@ import WhopSDK
                             ]
                         )
                     ]),
+                    hashedFile: Optional(AudienceHashedFile(
+                        builtAt: Nullable<String>.value("built_at"),
+                        countsByCountry: [
+                            "counts_by_country": JSONValue.object(
+                                [
+                                    "key": JSONValue.string("value")
+                                ]
+                            )
+                        ],
+                        format: AudienceHashedFileFormat.sha256CustomerList,
+                        purpose: AudienceHashedFilePurpose.targeting,
+                        ready: true,
+                        rowCount: 1.1
+                    )),
                     id: "id",
                     lastRefreshedAt: Nullable<String>.value("last_refreshed_at"),
                     lookalikeRatio: Nullable<Double>.value(1.1),
@@ -200,6 +255,20 @@ import WhopSDK
                             ]
                         )
                     ]),
+                    hashedFile: Optional(AudienceHashedFile(
+                        builtAt: Nullable<String>.value("built_at"),
+                        countsByCountry: [
+                            "counts_by_country": JSONValue.object(
+                                [
+                                    "key": JSONValue.string("value")
+                                ]
+                            )
+                        ],
+                        format: AudienceHashedFileFormat.sha256CustomerList,
+                        purpose: AudienceHashedFilePurpose.targeting,
+                        ready: true,
+                        rowCount: 1.1
+                    )),
                     id: "id",
                     lastRefreshedAt: Nullable<String>.value("last_refreshed_at"),
                     lookalikeRatio: Nullable<Double>.value(1.1),
@@ -222,10 +291,7 @@ import WhopSDK
                 startCursor: Nullable<String>.value("start_cursor")
             )
         )
-        let response = try await client.audiences.list(
-            accountId: "account_id",
-            requestOptions: RequestOptions(additionalHeaders: stub.headers)
-        )
+        let response = try await client.audiences.list(requestOptions: RequestOptions(additionalHeaders: stub.headers))
         try #require(response == expectedResponse)
     }
 
@@ -242,6 +308,16 @@ import WhopSDK
                   "filters": {
                     "country": "US",
                     "last_seen_within_days": 30
+                  },
+                  "hashed_file": {
+                    "built_at": "built_at",
+                    "counts_by_country": {
+                      "key": "value"
+                    },
+                    "format": "sha256_customer_list",
+                    "purpose": "targeting",
+                    "ready": true,
+                    "row_count": 1.1
                   },
                   "id": "adaud_xxxxxxxxxxxxxx",
                   "last_refreshed_at": "2026-01-01T12:00:00.000Z",
@@ -275,6 +351,16 @@ import WhopSDK
                     "country": JSONValue.string("US"), 
                     "last_seen_within_days": JSONValue.number(30)
                 ]),
+                hashedFile: Optional(AudienceHashedFile(
+                    builtAt: Nullable<String>.value("built_at"),
+                    countsByCountry: [
+                        "key": JSONValue.string("value")
+                    ],
+                    format: AudienceHashedFileFormat.sha256CustomerList,
+                    purpose: AudienceHashedFilePurpose.targeting,
+                    ready: true,
+                    rowCount: 1.1
+                )),
                 id: "adaud_xxxxxxxxxxxxxx",
                 lastRefreshedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
                 lookalikeRatio: Nullable<Double>.value(0.04),
@@ -312,6 +398,18 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "hashed_file": {
+                    "built_at": "built_at",
+                    "counts_by_country": {
+                      "counts_by_country": {
+                        "key": "value"
+                      }
+                    },
+                    "format": "sha256_customer_list",
+                    "purpose": "targeting",
+                    "ready": true,
+                    "row_count": 1.1
+                  },
                   "id": "id",
                   "last_refreshed_at": "last_refreshed_at",
                   "lookalike_ratio": 1.1,
@@ -347,6 +445,20 @@ import WhopSDK
                         ]
                     )
                 ]),
+                hashedFile: Optional(AudienceHashedFile(
+                    builtAt: Nullable<String>.value("built_at"),
+                    countsByCountry: [
+                        "counts_by_country": JSONValue.object(
+                            [
+                                "key": JSONValue.string("value")
+                            ]
+                        )
+                    ],
+                    format: AudienceHashedFileFormat.sha256CustomerList,
+                    purpose: AudienceHashedFilePurpose.targeting,
+                    ready: true,
+                    rowCount: 1.1
+                )),
                 id: "id",
                 lastRefreshedAt: Nullable<String>.value("last_refreshed_at"),
                 lookalikeRatio: Nullable<Double>.value(1.1),
@@ -435,6 +547,16 @@ import WhopSDK
                     "country": "US",
                     "last_seen_within_days": 30
                   },
+                  "hashed_file": {
+                    "built_at": "built_at",
+                    "counts_by_country": {
+                      "key": "value"
+                    },
+                    "format": "sha256_customer_list",
+                    "purpose": "targeting",
+                    "ready": true,
+                    "row_count": 1.1
+                  },
                   "id": "adaud_xxxxxxxxxxxxxx",
                   "last_refreshed_at": "2026-01-01T12:00:00.000Z",
                   "lookalike_ratio": 0.04,
@@ -466,6 +588,16 @@ import WhopSDK
                 "country": JSONValue.string("US"), 
                 "last_seen_within_days": JSONValue.number(30)
             ]),
+            hashedFile: Optional(AudienceHashedFile(
+                builtAt: Nullable<String>.value("built_at"),
+                countsByCountry: [
+                    "key": JSONValue.string("value")
+                ],
+                format: AudienceHashedFileFormat.sha256CustomerList,
+                purpose: AudienceHashedFilePurpose.targeting,
+                ready: true,
+                rowCount: 1.1
+            )),
             id: "adaud_xxxxxxxxxxxxxx",
             lastRefreshedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             lookalikeRatio: Nullable<Double>.value(0.04),
@@ -503,6 +635,18 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "hashed_file": {
+                    "built_at": "built_at",
+                    "counts_by_country": {
+                      "counts_by_country": {
+                        "key": "value"
+                      }
+                    },
+                    "format": "sha256_customer_list",
+                    "purpose": "targeting",
+                    "ready": true,
+                    "row_count": 1.1
+                  },
                   "id": "id",
                   "last_refreshed_at": "last_refreshed_at",
                   "lookalike_ratio": 1.1,
@@ -537,6 +681,20 @@ import WhopSDK
                     ]
                 )
             ]),
+            hashedFile: Optional(AudienceHashedFile(
+                builtAt: Nullable<String>.value("built_at"),
+                countsByCountry: [
+                    "counts_by_country": JSONValue.object(
+                        [
+                            "key": JSONValue.string("value")
+                        ]
+                    )
+                ],
+                format: AudienceHashedFileFormat.sha256CustomerList,
+                purpose: AudienceHashedFilePurpose.targeting,
+                ready: true,
+                rowCount: 1.1
+            )),
             id: "id",
             lastRefreshedAt: Nullable<String>.value("last_refreshed_at"),
             lookalikeRatio: Nullable<Double>.value(1.1),
@@ -573,6 +731,16 @@ import WhopSDK
                     "country": "US",
                     "last_seen_within_days": 30
                   },
+                  "hashed_file": {
+                    "built_at": "built_at",
+                    "counts_by_country": {
+                      "key": "value"
+                    },
+                    "format": "sha256_customer_list",
+                    "purpose": "targeting",
+                    "ready": true,
+                    "row_count": 1.1
+                  },
                   "id": "adaud_xxxxxxxxxxxxxx",
                   "last_refreshed_at": "2026-01-01T12:00:00.000Z",
                   "lookalike_ratio": 0.04,
@@ -604,6 +772,16 @@ import WhopSDK
                 "country": JSONValue.string("US"), 
                 "last_seen_within_days": JSONValue.number(30)
             ]),
+            hashedFile: Optional(AudienceHashedFile(
+                builtAt: Nullable<String>.value("built_at"),
+                countsByCountry: [
+                    "key": JSONValue.string("value")
+                ],
+                format: AudienceHashedFileFormat.sha256CustomerList,
+                purpose: AudienceHashedFilePurpose.targeting,
+                ready: true,
+                rowCount: 1.1
+            )),
             id: "adaud_xxxxxxxxxxxxxx",
             lastRefreshedAt: Nullable<String>.value("2026-01-01T12:00:00.000Z"),
             lookalikeRatio: Nullable<Double>.value(0.04),
@@ -641,6 +819,18 @@ import WhopSDK
                       "key": "value"
                     }
                   },
+                  "hashed_file": {
+                    "built_at": "built_at",
+                    "counts_by_country": {
+                      "counts_by_country": {
+                        "key": "value"
+                      }
+                    },
+                    "format": "sha256_customer_list",
+                    "purpose": "targeting",
+                    "ready": true,
+                    "row_count": 1.1
+                  },
                   "id": "id",
                   "last_refreshed_at": "last_refreshed_at",
                   "lookalike_ratio": 1.1,
@@ -675,6 +865,20 @@ import WhopSDK
                     ]
                 )
             ]),
+            hashedFile: Optional(AudienceHashedFile(
+                builtAt: Nullable<String>.value("built_at"),
+                countsByCountry: [
+                    "counts_by_country": JSONValue.object(
+                        [
+                            "key": JSONValue.string("value")
+                        ]
+                    )
+                ],
+                format: AudienceHashedFileFormat.sha256CustomerList,
+                purpose: AudienceHashedFilePurpose.targeting,
+                ready: true,
+                rowCount: 1.1
+            )),
             id: "id",
             lastRefreshedAt: Nullable<String>.value("last_refreshed_at"),
             lookalikeRatio: Nullable<Double>.value(1.1),
@@ -692,6 +896,100 @@ import WhopSDK
         let response = try await client.audiences.addPeople(
             id: "id",
             request: .init(fileId: "file_id"),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func download1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "counts_by_country": {
+                    "GB": 70,
+                    "US": 350
+                  },
+                  "expires_at": "2026-01-01T12:00:00.000Z",
+                  "filename": "adaud_xxxxxxxxxxxxxx.csv",
+                  "format": "sha256_customer_list",
+                  "purpose": "targeting",
+                  "row_count": 420,
+                  "url": "https://files.whop.com/signed/adaud_xxxxxxxxxxxxxx.csv"
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = AudienceHashedFileDownload(
+            countsByCountry: [
+                "GB": JSONValue.number(70), 
+                "US": JSONValue.number(350)
+            ],
+            expiresAt: "2026-01-01T12:00:00.000Z",
+            filename: "adaud_xxxxxxxxxxxxxx.csv",
+            format: AudienceHashedFileDownloadFormat.sha256CustomerList,
+            purpose: AudienceHashedFileDownloadPurpose.targeting,
+            rowCount: 420,
+            url: "https://files.whop.com/signed/adaud_xxxxxxxxxxxxxx.csv"
+        )
+        let response = try await client.audiences.download(
+            id: "id",
+            request: .init(adCampaignId: "adcamp_xxxxxxxxxxxxxx"),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func download2() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "counts_by_country": {
+                    "counts_by_country": {
+                      "key": "value"
+                    }
+                  },
+                  "expires_at": "expires_at",
+                  "filename": "filename",
+                  "format": "sha256_customer_list",
+                  "purpose": "targeting",
+                  "row_count": 1.1,
+                  "url": "url"
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = AudienceHashedFileDownload(
+            countsByCountry: [
+                "counts_by_country": JSONValue.object(
+                    [
+                        "key": JSONValue.string("value")
+                    ]
+                )
+            ],
+            expiresAt: "expires_at",
+            filename: "filename",
+            format: AudienceHashedFileDownloadFormat.sha256CustomerList,
+            purpose: AudienceHashedFileDownloadPurpose.targeting,
+            rowCount: 1.1,
+            url: "url"
+        )
+        let response = try await client.audiences.download(
+            id: "id",
+            request: .init(adCampaignId: "ad_campaign_id"),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)

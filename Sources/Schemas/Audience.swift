@@ -11,6 +11,8 @@ public struct Audience: Codable, Hashable, Sendable {
     public let errorMessage: Nullable<String>
     /// Saved Whop People filters that define membership, using the same keys as `GET /people`. `null` for uploaded lists, engagement audiences, and lookalikes.
     public let filters: Nullable<[String: JSONValue]>
+    /// Metadata for the SHA-256 hashed customer list CSV (`email,phone,fn,ln,ct,st,zip,country`). Returned only when you hold a live claim on the campaign and have signed the Runner Agreement. Call `POST /audiences/{id}/download` to mint a short-lived download URL.
+    public let hashedFile: AudienceHashedFile?
     /// Audience ID, prefixed `adaud_`.
     public let id: String
     /// When the audience membership was last rebuilt, as an ISO 8601 timestamp. `null` until the first build completes.
@@ -46,6 +48,7 @@ public struct Audience: Codable, Hashable, Sendable {
         createdAt: String,
         errorMessage: Nullable<String>,
         filters: Nullable<[String: JSONValue]>,
+        hashedFile: AudienceHashedFile? = nil,
         id: String,
         lastRefreshedAt: Nullable<String>,
         lookalikeRatio: Nullable<Double>,
@@ -66,6 +69,7 @@ public struct Audience: Codable, Hashable, Sendable {
         self.createdAt = createdAt
         self.errorMessage = errorMessage
         self.filters = filters
+        self.hashedFile = hashedFile
         self.id = id
         self.lastRefreshedAt = lastRefreshedAt
         self.lookalikeRatio = lookalikeRatio
@@ -89,6 +93,7 @@ public struct Audience: Codable, Hashable, Sendable {
         self.createdAt = try container.decode(String.self, forKey: .createdAt)
         self.errorMessage = try container.decode(Nullable<String>.self, forKey: .errorMessage)
         self.filters = try container.decode(Nullable<[String: JSONValue]>.self, forKey: .filters)
+        self.hashedFile = try container.decodeIfPresent(AudienceHashedFile.self, forKey: .hashedFile)
         self.id = try container.decode(String.self, forKey: .id)
         self.lastRefreshedAt = try container.decode(Nullable<String>.self, forKey: .lastRefreshedAt)
         self.lookalikeRatio = try container.decode(Nullable<Double>.self, forKey: .lookalikeRatio)
@@ -113,6 +118,7 @@ public struct Audience: Codable, Hashable, Sendable {
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.errorMessage, forKey: .errorMessage)
         try container.encode(self.filters, forKey: .filters)
+        try container.encodeIfPresent(self.hashedFile, forKey: .hashedFile)
         try container.encode(self.id, forKey: .id)
         try container.encode(self.lastRefreshedAt, forKey: .lastRefreshedAt)
         try container.encode(self.lookalikeRatio, forKey: .lookalikeRatio)
@@ -135,6 +141,7 @@ public struct Audience: Codable, Hashable, Sendable {
         case createdAt = "created_at"
         case errorMessage = "error_message"
         case filters
+        case hashedFile = "hashed_file"
         case id
         case lastRefreshedAt = "last_refreshed_at"
         case lookalikeRatio = "lookalike_ratio"

@@ -19,28 +19,30 @@ public final class AudiencesClient: Sendable {
     ///         token: "<token>"
     ///     )
     ///
-    ///     _ = try await client.audiences.list(accountId: "account_id")
+    ///     _ = try await client.audiences.list()
     /// }
     ///
     /// try await main()
     /// ```
     ///
-    /// - Parameter accountId: Account ID, prefixed `biz_`.
+    /// - Parameter accountId: Account ID, prefixed `biz_`. Required unless you pass `ad_campaign_ids`.
     /// - Parameter audienceId: Audience ID, prefixed `adaud_`, used to filter the response to one audience.
     /// - Parameter audienceType: Filter by custom or lookalike audiences.
     /// - Parameter sourceType: Filter by uploaded customer lists, Whop People filters, or social engagement.
+    /// - Parameter adCampaignIds: Campaign IDs, prefixed `adcamp_`, used in place of `account_id` through the open advertising supply protocol. Lists non-PII People filters on unclaimed campaigns and hashed customer lists on campaigns you currently hold.
     /// - Parameter first: Number of results to return from the start of the range.
     /// - Parameter after: Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func list(accountId: String, audienceId: String? = nil, audienceType: ListAudiencesRequestAudienceType? = nil, sourceType: ListAudiencesRequestSourceType? = nil, first: Int? = nil, after: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListAudiencesResponse {
+    public func list(accountId: String? = nil, audienceId: String? = nil, audienceType: ListAudiencesRequestAudienceType? = nil, sourceType: ListAudiencesRequestSourceType? = nil, adCampaignIds: [String]? = nil, first: Int? = nil, after: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListAudiencesResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/audiences",
             queryParams: [
-                "account_id": .string(accountId), 
+                "account_id": accountId.map { .string($0) }, 
                 "audience_id": audienceId.map { .string($0) }, 
                 "audience_type": audienceType.map { .string($0.rawValue) }, 
                 "source_type": sourceType.map { .string($0.rawValue) }, 
+                "ad_campaign_ids": adCampaignIds.map { .stringArray($0) }, 
                 "first": first.map { .int($0) }, 
                 "after": after.map { .string($0) }
             ],
@@ -170,6 +172,39 @@ public final class AudiencesClient: Sendable {
             body: request,
             requestOptions: requestOptions,
             responseType: Audience.self
+        )
+    }
+
+    /// Mints a 15-minute presigned download URL for an audience's SHA-256 hashed customer list CSV (`sha256_customer_list` layout). Takes a Whop session or a user API key with `ad_campaign:basic:read`. You must hold a live claim on `ad_campaign_id`, have signed the Runner Agreement, and have access to the audience. Every minted download is logged.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import WhopSDK
+    ///
+    /// private func main() async throws {
+    ///     let client = Whop(
+    ///         baseURL: "https://api.whop.com/api/v1",
+    ///         token: "<token>"
+    ///     )
+    ///
+    ///     _ = try await client.audiences.download(
+    ///         id: "id",
+    ///         request: .init(adCampaignId: "adcamp_xxxxxxxxxxxxxx")
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter id: Audience ID, prefixed `adaud_`.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func download(id: String, request: Requests.DownloadAudiencesRequest, requestOptions: RequestOptions? = nil) async throws -> AudienceHashedFileDownload {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/audiences/\(id)/download",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: AudienceHashedFileDownload.self
         )
     }
 }
