@@ -7,6 +7,8 @@ public struct PartnerReferralRequestLead: Codable, Hashable, Sendable {
     public let country: Nullable<String>
     /// The industry type Whop classified the business into, the same one the account's `industry_type` names. `null` until the business is classified, or when no industry type fits.
     public let industryType: Nullable<IndustryTypeReference>
+    /// Newest message between the partner and the business owner since the partner received the lead. Present when `include_last_message` is `true`. `null` when neither has written since then, or when the caller cannot read the chat.
+    public let lastMessage: Nullable<ChatMessage>?
     /// The platform the owner said they are moving from, such as `stripe`, or `none`. `null` when the form did not ask.
     public let migratingFrom: Nullable<String>
     /// The business owner. A partner messages them with this user's ID.
@@ -29,6 +31,7 @@ public struct PartnerReferralRequestLead: Codable, Hashable, Sendable {
         businessType: Nullable<String>,
         country: Nullable<String>,
         industryType: Nullable<IndustryTypeReference>,
+        lastMessage: Nullable<ChatMessage>? = nil,
         migratingFrom: Nullable<String>,
         owner: UserSummary,
         ownerEmail: Nullable<String>,
@@ -42,6 +45,7 @@ public struct PartnerReferralRequestLead: Codable, Hashable, Sendable {
         self.businessType = businessType
         self.country = country
         self.industryType = industryType
+        self.lastMessage = lastMessage
         self.migratingFrom = migratingFrom
         self.owner = owner
         self.ownerEmail = ownerEmail
@@ -58,6 +62,7 @@ public struct PartnerReferralRequestLead: Codable, Hashable, Sendable {
         self.businessType = try container.decode(Nullable<String>.self, forKey: .businessType)
         self.country = try container.decode(Nullable<String>.self, forKey: .country)
         self.industryType = try container.decode(Nullable<IndustryTypeReference>.self, forKey: .industryType)
+        self.lastMessage = try container.decodeNullableIfPresent(ChatMessage.self, forKey: .lastMessage)
         self.migratingFrom = try container.decode(Nullable<String>.self, forKey: .migratingFrom)
         self.owner = try container.decode(UserSummary.self, forKey: .owner)
         self.ownerEmail = try container.decode(Nullable<String>.self, forKey: .ownerEmail)
@@ -75,6 +80,7 @@ public struct PartnerReferralRequestLead: Codable, Hashable, Sendable {
         try container.encode(self.businessType, forKey: .businessType)
         try container.encode(self.country, forKey: .country)
         try container.encode(self.industryType, forKey: .industryType)
+        try container.encodeNullableIfPresent(self.lastMessage, forKey: .lastMessage)
         try container.encode(self.migratingFrom, forKey: .migratingFrom)
         try container.encode(self.owner, forKey: .owner)
         try container.encode(self.ownerEmail, forKey: .ownerEmail)
@@ -90,6 +96,7 @@ public struct PartnerReferralRequestLead: Codable, Hashable, Sendable {
         case businessType = "business_type"
         case country
         case industryType = "industry_type"
+        case lastMessage = "last_message"
         case migratingFrom = "migrating_from"
         case owner
         case ownerEmail = "owner_email"

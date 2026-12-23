@@ -31267,7 +31267,7 @@ try await main()
 </details>
 
 ## Partner Referral Requests
-<details><summary><code>client.partnerReferralRequests.<a href="/Sources/Resources/PartnerReferralRequests/PartnerReferralRequestsClient.swift">list</a>(accountId: String?, targetUserId: String?, partnerId: String?, referringAccountId: String?, status: ListPartnerReferralRequestsRequestStatus?, requestType: ListPartnerReferralRequestsRequestRequestType?, authorizedUserId: String?, memberId: String?, personal: Bool?, order: ListPartnerReferralRequestsRequestOrder?, direction: ListPartnerReferralRequestsRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, requestOptions: RequestOptions?) -> ListPartnerReferralRequestsResponse</code></summary>
+<details><summary><code>client.partnerReferralRequests.<a href="/Sources/Resources/PartnerReferralRequests/PartnerReferralRequestsClient.swift">list</a>(accountId: String?, targetUserId: String?, partnerId: String?, referringAccountId: String?, status: ListPartnerReferralRequestsRequestStatus?, requestType: ListPartnerReferralRequestsRequestRequestType?, authorizedUserId: String?, memberId: String?, personal: Bool?, includeLastMessage: Bool?, order: ListPartnerReferralRequestsRequestOrder?, direction: ListPartnerReferralRequestsRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, requestOptions: RequestOptions?) -> ListPartnerReferralRequestsResponse</code></summary>
 <dl>
 <dd>
 
@@ -31386,6 +31386,14 @@ try await main()
 <dd>
 
 **personal:** `Bool?` — When true, only personal requests, created for neither a team membership nor a member record. When false, only requests created for one.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**includeLastMessage:** `Bool?` — Whether to include `last_message` in the `lead` of each lead offer.
     
 </dd>
 </dl>

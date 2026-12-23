@@ -34,6 +34,7 @@ public final class PartnerReferralRequestsClient: Sendable {
     /// - Parameter authorizedUserId: Only requests created for this team membership, prefixed `ausr_`.
     /// - Parameter memberId: Only requests that credit this member record, prefixed `mber_`. A request created for a team membership also credits its holder's member record.
     /// - Parameter personal: When true, only personal requests, created for neither a team membership nor a member record. When false, only requests created for one.
+    /// - Parameter includeLastMessage: Whether to include `last_message` in the `lead` of each lead offer.
     /// - Parameter order: Field used to sort requests.
     /// - Parameter direction: Sort direction.
     /// - Parameter first: Number of results to return from the start of the range.
@@ -41,7 +42,7 @@ public final class PartnerReferralRequestsClient: Sendable {
     /// - Parameter last: Number of results to return from the end of the range.
     /// - Parameter before: Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func list(accountId: String? = nil, targetUserId: String? = nil, partnerId: String? = nil, referringAccountId: String? = nil, status: ListPartnerReferralRequestsRequestStatus? = nil, requestType: ListPartnerReferralRequestsRequestRequestType? = nil, authorizedUserId: String? = nil, memberId: String? = nil, personal: Bool? = nil, order: ListPartnerReferralRequestsRequestOrder? = nil, direction: ListPartnerReferralRequestsRequestDirection? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListPartnerReferralRequestsResponse {
+    public func list(accountId: String? = nil, targetUserId: String? = nil, partnerId: String? = nil, referringAccountId: String? = nil, status: ListPartnerReferralRequestsRequestStatus? = nil, requestType: ListPartnerReferralRequestsRequestRequestType? = nil, authorizedUserId: String? = nil, memberId: String? = nil, personal: Bool? = nil, includeLastMessage: Bool? = nil, order: ListPartnerReferralRequestsRequestOrder? = nil, direction: ListPartnerReferralRequestsRequestDirection? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListPartnerReferralRequestsResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/partner_referral_requests",
@@ -55,6 +56,7 @@ public final class PartnerReferralRequestsClient: Sendable {
                 "authorized_user_id": authorizedUserId.map { .string($0) }, 
                 "member_id": memberId.map { .string($0) }, 
                 "personal": personal.map { .bool($0) }, 
+                "include_last_message": includeLastMessage.map { .bool($0) }, 
                 "order": order.map { .string($0.rawValue) }, 
                 "direction": direction.map { .string($0.rawValue) }, 
                 "first": first.map { .int($0) }, 
