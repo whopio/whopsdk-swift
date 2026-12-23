@@ -732,6 +732,7 @@ import WhopSDK
                 #"""
                 {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
+                  "name_on_card": "Tanya Cole",
                   "object": "card_session",
                   "session": {
                     "expires_at": "2026-01-01T12:00:00Z",
@@ -750,6 +751,7 @@ import WhopSDK
         )
         let expectedResponse = CreateSessionCardsResponse(
             cardId: "icrd_xxxxxxxxxxxxxx",
+            nameOnCard: Nullable<String>.value("Tanya Cole"),
             object: CreateSessionCardsResponseObject.cardSession,
             session: CreateSessionCardsResponseSession(
                 expiresAt: try! Date("2026-01-01T12:00:00Z", strategy: .iso8601),
@@ -773,6 +775,7 @@ import WhopSDK
                 #"""
                 {
                   "card_id": "card_id",
+                  "name_on_card": "name_on_card",
                   "object": "card_session",
                   "session": {
                     "expires_at": "2024-01-15T09:30:00Z",
@@ -791,6 +794,7 @@ import WhopSDK
         )
         let expectedResponse = CreateSessionCardsResponse(
             cardId: "card_id",
+            nameOnCard: Nullable<String>.value("name_on_card"),
             object: CreateSessionCardsResponseObject.cardSession,
             session: CreateSessionCardsResponseSession(
                 expiresAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
