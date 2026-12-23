@@ -41,6 +41,7 @@ Sources/Requests/Requests+AttachExperiencesRequest.swift
 Sources/Requests/Requests+BanMembersRequest.swift
 Sources/Requests/Requests+CalculateTaxPlansRequest.swift
 Sources/Requests/Requests+CalculateTaxVariantsRequest.swift
+Sources/Requests/Requests+CancelInvoicesRequest.swift
 Sources/Requests/Requests+CancelMembershipsRequest.swift
 Sources/Requests/Requests+CapturePaymentsRequest.swift
 Sources/Requests/Requests+ChallengePasskeysRequest.swift
@@ -757,6 +758,7 @@ Sources/Schemas/CalculateTaxVariantsRequestTaxIdsItemType.swift
 Sources/Schemas/CalculateTaxVariantsResponse.swift
 Sources/Schemas/CalculateTaxVariantsResponseStatus.swift
 Sources/Schemas/CalculateTaxVariantsResponseTaxBehavior.swift
+Sources/Schemas/CancelInvoicesRequestCancellationMode.swift
 Sources/Schemas/CancelOptions.swift
 Sources/Schemas/CancelPayoutsResponse.swift
 Sources/Schemas/CancelPayoutsResponseConversion.swift

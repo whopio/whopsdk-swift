@@ -25968,6 +25968,91 @@ try await main()
 </dl>
 </details>
 
+<details><summary><code>client.invoices.<a href="/Sources/Resources/Invoices/InvoicesClient.swift">cancel</a>(id: String, request: Requests.CancelInvoicesRequest, requestOptions: RequestOptions?) -> Invoice</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Cancels an invoice in the way `cancellation_mode` names. `void` voids a draft, open, or uncollectible invoice, and its `status` becomes `void`. `uncollectible` marks an open invoice as one you don't expect to collect. Its `status` becomes `uncollectible`, and its payment link stops working. `close` stops the past due reminders and automatic charges of an open invoice whose items are all one-time. Its `status` stays `open`, and the customer can still pay it with its payment link. A closed invoice can't be opened again. An invoice already canceled in the requested way is returned unchanged.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.invoices.cancel(
+        id: "id",
+        request: .init(cancellationMode: .void)
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The invoice's pay_ ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.CancelInvoicesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.invoices.<a href="/Sources/Resources/Invoices/InvoicesClient.swift">charge</a>(id: String, request: Requests.ChargeInvoicesRequest, requestOptions: RequestOptions?) -> Invoice</code></summary>
 <dl>
 <dd>
@@ -25980,7 +26065,7 @@ try await main()
 <dl>
 <dd>
 
-Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes `paid`, or, if declined, stays `open` and its recipients are emailed the `checkout_link`. Refused for drafts and while another payment is in progress.
+Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes `paid`, or, if declined, stays `open` and its recipients are emailed the `checkout_link`. Refused for drafts, for closed invoices, and while another payment is in progress.
 </dd>
 </dl>
 </dd>
@@ -26223,80 +26308,6 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.invoices.<a href="/Sources/Resources/Invoices/InvoicesClient.swift">markUncollectible</a>(id: String, requestOptions: RequestOptions?) -> Invoice</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Marks an open invoice as uncollectible. Its checkout link stops working.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import WhopSDK
-
-private func main() async throws {
-    let client = Whop(
-        baseURL: "https://api.whop.com/api/v1",
-        token: "<token>"
-    )
-
-    _ = try await client.invoices.markUncollectible(id: "id")
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `String` — The invoice's pay_ ID.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 <details><summary><code>client.invoices.<a href="/Sources/Resources/Invoices/InvoicesClient.swift">send</a>(id: String, request: Requests.SendInvoicesRequest, requestOptions: RequestOptions?) -> Invoice</code></summary>
 <dl>
 <dd>
@@ -26419,80 +26430,6 @@ private func main() async throws {
     )
 
     _ = try await client.invoices.unschedule(id: "id")
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `String` — The invoice's pay_ ID.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.invoices.<a href="/Sources/Resources/Invoices/InvoicesClient.swift">void</a>(id: String, requestOptions: RequestOptions?) -> Invoice</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Voids a draft or unpaid invoice.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import WhopSDK
-
-private func main() async throws {
-    let client = Whop(
-        baseURL: "https://api.whop.com/api/v1",
-        token: "<token>"
-    )
-
-    _ = try await client.invoices.void(id: "id")
 }
 
 try await main()

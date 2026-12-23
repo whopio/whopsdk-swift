@@ -14,6 +14,10 @@ public struct Invoice: Codable, Hashable, Sendable {
     public let chargeAtSubscriptionStart: Bool
     /// A signed link that opens this invoice in a checkout session so the buyer can pay it. Pass it as `link` to `POST /checkout_sessions`. Present while the invoice is open. `null` in any other status, for an invoice billed to a business buyer, and for an invoice whose membership was canceled. Also `null` unless you have `payment:charge`, or `invoice:create` or `invoice:update` on an invoice with no `payment_method_id`.
     public let checkoutLink: Nullable<String>
+    /// True when `POST /invoices/{id}/cancel` with `cancellation_mode` set to `close` can close this invoice. An open invoice qualifies when all its items are one-time, no payment on it is in progress, and it is not closed yet.
+    public let closable: Bool
+    /// When the invoice was closed, as an ISO 8601 timestamp. A closed invoice gets no past due reminders and no automatic charges. Closing does not change its `status`. The customer can still pay it with its payment link. `null` for an invoice that was never closed.
+    public let closedAt: Nullable<String>
     public let createdAt: String
     public let customerName: Nullable<String>
     /// True when `DELETE /invoices/{id}` can delete this invoice. A draft qualifies unless it is scheduled or bills a subscription. A void invoice qualifies unless it collected money or still awaits a bank wire.
@@ -47,7 +51,7 @@ public struct Invoice: Codable, Hashable, Sendable {
     /// The quote this draft was emailed as: when it was sent and signed, its deposit, and the invoices that bill it. `null` until the draft is first sent with `send_as` set to `quote`. That send also sets the deposit, so an invoice without a quote has no deposit.
     public let quote: Nullable<InvoiceQuote>
     public let recipientEmails: [String]
-    /// Whether past due reminders are on for this invoice. Whop sends them to the customer from the day after the due date up to 60 days after it. `true` by default. `false` stops them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. The invoice itself is still sent.
+    /// Whether past due reminders are on for this invoice. Whop sends them to the customer from the day after the due date up to 60 days after it. `true` by default. `false` stops them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. A closed invoice gets no reminders. The invoice itself is still sent.
     public let remindersEnabled: Bool
     /// When the invoice's saved payment method will be charged, as an ISO 8601 timestamp. It is the `charge_at` the invoice was sent or issued with. Without one, it is `due_at` when an invoice with a `payment_method_id` is sent or issued before it is due. On a draft, it is the `charge_at` of its scheduled send. `null` otherwise, once the charge starts, and once the invoice is paid, void, or uncollectible.
     public let scheduledChargeAt: Nullable<String>
@@ -83,6 +87,8 @@ public struct Invoice: Codable, Hashable, Sendable {
         buyerFeePercentage: Double,
         chargeAtSubscriptionStart: Bool,
         checkoutLink: Nullable<String>,
+        closable: Bool,
+        closedAt: Nullable<String>,
         createdAt: String,
         customerName: Nullable<String>,
         deletable: Bool,
@@ -132,6 +138,8 @@ public struct Invoice: Codable, Hashable, Sendable {
         self.buyerFeePercentage = buyerFeePercentage
         self.chargeAtSubscriptionStart = chargeAtSubscriptionStart
         self.checkoutLink = checkoutLink
+        self.closable = closable
+        self.closedAt = closedAt
         self.createdAt = createdAt
         self.customerName = customerName
         self.deletable = deletable
@@ -184,6 +192,8 @@ public struct Invoice: Codable, Hashable, Sendable {
         self.buyerFeePercentage = try container.decode(Double.self, forKey: .buyerFeePercentage)
         self.chargeAtSubscriptionStart = try container.decode(Bool.self, forKey: .chargeAtSubscriptionStart)
         self.checkoutLink = try container.decode(Nullable<String>.self, forKey: .checkoutLink)
+        self.closable = try container.decode(Bool.self, forKey: .closable)
+        self.closedAt = try container.decode(Nullable<String>.self, forKey: .closedAt)
         self.createdAt = try container.decode(String.self, forKey: .createdAt)
         self.customerName = try container.decode(Nullable<String>.self, forKey: .customerName)
         self.deletable = try container.decode(Bool.self, forKey: .deletable)
@@ -237,6 +247,8 @@ public struct Invoice: Codable, Hashable, Sendable {
         try container.encode(self.buyerFeePercentage, forKey: .buyerFeePercentage)
         try container.encode(self.chargeAtSubscriptionStart, forKey: .chargeAtSubscriptionStart)
         try container.encode(self.checkoutLink, forKey: .checkoutLink)
+        try container.encode(self.closable, forKey: .closable)
+        try container.encode(self.closedAt, forKey: .closedAt)
         try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.customerName, forKey: .customerName)
         try container.encode(self.deletable, forKey: .deletable)
@@ -288,6 +300,8 @@ public struct Invoice: Codable, Hashable, Sendable {
         case buyerFeePercentage = "buyer_fee_percentage"
         case chargeAtSubscriptionStart = "charge_at_subscription_start"
         case checkoutLink = "checkout_link"
+        case closable
+        case closedAt = "closed_at"
         case createdAt = "created_at"
         case customerName = "customer_name"
         case deletable
