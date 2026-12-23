@@ -24,8 +24,6 @@ public struct PostCardCreatedPayloadData: Codable, Hashable, Sendable {
     /// Card display name.
     public let name: Nullable<String>
     public let object: PostCardCreatedPayloadDataObject
-    /// Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.
-    public let secrets: Nullable<PostCardCreatedPayloadDataSecrets>?
     /// Total spend in the last 30 days, in cents.
     public let spentLastMonth: Nullable<Int>
     /// The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
@@ -50,7 +48,6 @@ public struct PostCardCreatedPayloadData: Codable, Hashable, Sendable {
         limit: Nullable<PostCardCreatedPayloadDataLimit>,
         name: Nullable<String>,
         object: PostCardCreatedPayloadDataObject,
-        secrets: Nullable<PostCardCreatedPayloadDataSecrets>? = nil,
         spentLastMonth: Nullable<Int>,
         status: Nullable<PostCardCreatedPayloadDataStatus>,
         type: Nullable<PostCardCreatedPayloadDataType>,
@@ -69,7 +66,6 @@ public struct PostCardCreatedPayloadData: Codable, Hashable, Sendable {
         self.limit = limit
         self.name = name
         self.object = object
-        self.secrets = secrets
         self.spentLastMonth = spentLastMonth
         self.status = status
         self.type = type
@@ -91,7 +87,6 @@ public struct PostCardCreatedPayloadData: Codable, Hashable, Sendable {
         self.limit = try container.decode(Nullable<PostCardCreatedPayloadDataLimit>.self, forKey: .limit)
         self.name = try container.decode(Nullable<String>.self, forKey: .name)
         self.object = try container.decode(PostCardCreatedPayloadDataObject.self, forKey: .object)
-        self.secrets = try container.decodeNullableIfPresent(PostCardCreatedPayloadDataSecrets.self, forKey: .secrets)
         self.spentLastMonth = try container.decode(Nullable<Int>.self, forKey: .spentLastMonth)
         self.status = try container.decode(Nullable<PostCardCreatedPayloadDataStatus>.self, forKey: .status)
         self.type = try container.decode(Nullable<PostCardCreatedPayloadDataType>.self, forKey: .type)
@@ -114,7 +109,6 @@ public struct PostCardCreatedPayloadData: Codable, Hashable, Sendable {
         try container.encode(self.limit, forKey: .limit)
         try container.encode(self.name, forKey: .name)
         try container.encode(self.object, forKey: .object)
-        try container.encodeNullableIfPresent(self.secrets, forKey: .secrets)
         try container.encode(self.spentLastMonth, forKey: .spentLastMonth)
         try container.encode(self.status, forKey: .status)
         try container.encode(self.type, forKey: .type)
@@ -135,7 +129,6 @@ public struct PostCardCreatedPayloadData: Codable, Hashable, Sendable {
         case limit
         case name
         case object
-        case secrets
         case spentLastMonth = "spent_last_month"
         case status
         case type

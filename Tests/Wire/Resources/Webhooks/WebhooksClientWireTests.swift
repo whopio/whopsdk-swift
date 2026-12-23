@@ -12,7 +12,7 @@ import WhopSDK
                   "data": [
                     {
                       "api_version": "v1",
-                      "api_version_date": "2026-12-22-1",
+                      "api_version_date": "2026-01-01",
                       "child_resource_events": false,
                       "consecutive_failures": 0,
                       "created_at": "2026-01-01T12:00:00.000Z",
@@ -51,7 +51,7 @@ import WhopSDK
             data: [
                 WebhookListItem(
                     apiVersion: WebhookListItemApiVersion.v1,
-                    apiVersionDate: Nullable<String>.value("2026-12-22-1"),
+                    apiVersionDate: Nullable<String>.value("2026-01-01"),
                     childResourceEvents: false,
                     consecutiveFailures: 0,
                     createdAt: "2026-01-01T12:00:00.000Z",
@@ -214,7 +214,7 @@ import WhopSDK
                 #"""
                 {
                   "api_version": "v1",
-                  "api_version_date": "2026-12-22-1",
+                  "api_version_date": "2026-01-01",
                   "child_resource_events": false,
                   "consecutive_failures": 9,
                   "created_at": "2026-01-01T12:00:00.000Z",
@@ -246,7 +246,7 @@ import WhopSDK
         )
         let expectedResponse = Webhook(
             apiVersion: WebhookApiVersion.v1,
-            apiVersionDate: Nullable<String>.value("2026-12-22-1"),
+            apiVersionDate: Nullable<String>.value("2026-01-01"),
             childResourceEvents: false,
             consecutiveFailures: 9,
             createdAt: "2026-01-01T12:00:00.000Z",
@@ -354,7 +354,7 @@ import WhopSDK
                 #"""
                 {
                   "api_version": "v1",
-                  "api_version_date": "2026-12-22-1",
+                  "api_version_date": "2026-01-01",
                   "child_resource_events": false,
                   "consecutive_failures": 9,
                   "created_at": "2026-01-01T12:00:00.000Z",
@@ -386,7 +386,7 @@ import WhopSDK
         )
         let expectedResponse = Webhook(
             apiVersion: WebhookApiVersion.v1,
-            apiVersionDate: Nullable<String>.value("2026-12-22-1"),
+            apiVersionDate: Nullable<String>.value("2026-01-01"),
             childResourceEvents: false,
             consecutiveFailures: 9,
             createdAt: "2026-01-01T12:00:00.000Z",
@@ -550,7 +550,7 @@ import WhopSDK
                 #"""
                 {
                   "api_version": "v1",
-                  "api_version_date": "2026-12-22-1",
+                  "api_version_date": "2026-01-01",
                   "child_resource_events": false,
                   "consecutive_failures": 9,
                   "created_at": "2026-01-01T12:00:00.000Z",
@@ -582,7 +582,7 @@ import WhopSDK
         )
         let expectedResponse = Webhook(
             apiVersion: WebhookApiVersion.v1,
-            apiVersionDate: Nullable<String>.value("2026-12-22-1"),
+            apiVersionDate: Nullable<String>.value("2026-01-01"),
             childResourceEvents: false,
             consecutiveFailures: 9,
             createdAt: "2026-01-01T12:00:00.000Z",

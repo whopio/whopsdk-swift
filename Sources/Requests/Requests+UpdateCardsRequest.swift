@@ -14,9 +14,7 @@ extension Requests {
         public let frozen: Bool?
         /// A display name for the card.
         public let name: String?
-        /// New 4-digit PIN. Can only be set on a card assigned to the acting user, who may set it without the payout:account:update scope.
-        public let pin: String?
-        /// The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as `pin` and the second entry of the PIN as `confirmation`. Create the token in a container under `/card-pin/`, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. The same cardholder rule as `pin` applies. Cannot be combined with `pin`.
+        /// The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as `pin` and the second entry of the PIN as `confirmation`. Create the token in a container under `/card-pin/`, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. Can only be set on a card assigned to the acting user, who may set it without the payout:account:update scope.
         public let pinToken: String?
         /// Pass `true` to remove the spending limit (make the card unlimited).
         public let removeLimit: Bool?
@@ -38,7 +36,6 @@ extension Requests {
             cardholder: UpdateCardsRequestCardholder? = nil,
             frozen: Bool? = nil,
             name: String? = nil,
-            pin: String? = nil,
             pinToken: String? = nil,
             removeLimit: Bool? = nil,
             spendLimit: Double? = nil,
@@ -53,7 +50,6 @@ extension Requests {
             self.cardholder = cardholder
             self.frozen = frozen
             self.name = name
-            self.pin = pin
             self.pinToken = pinToken
             self.removeLimit = removeLimit
             self.spendLimit = spendLimit
@@ -71,7 +67,6 @@ extension Requests {
             self.cardholder = try container.decodeIfPresent(UpdateCardsRequestCardholder.self, forKey: .cardholder)
             self.frozen = try container.decodeIfPresent(Bool.self, forKey: .frozen)
             self.name = try container.decodeIfPresent(String.self, forKey: .name)
-            self.pin = try container.decodeIfPresent(String.self, forKey: .pin)
             self.pinToken = try container.decodeIfPresent(String.self, forKey: .pinToken)
             self.removeLimit = try container.decodeIfPresent(Bool.self, forKey: .removeLimit)
             self.spendLimit = try container.decodeIfPresent(Double.self, forKey: .spendLimit)
@@ -90,7 +85,6 @@ extension Requests {
             try container.encodeIfPresent(self.cardholder, forKey: .cardholder)
             try container.encodeIfPresent(self.frozen, forKey: .frozen)
             try container.encodeIfPresent(self.name, forKey: .name)
-            try container.encodeIfPresent(self.pin, forKey: .pin)
             try container.encodeIfPresent(self.pinToken, forKey: .pinToken)
             try container.encodeIfPresent(self.removeLimit, forKey: .removeLimit)
             try container.encodeIfPresent(self.spendLimit, forKey: .spendLimit)
@@ -107,7 +101,6 @@ extension Requests {
             case cardholder
             case frozen
             case name
-            case pin
             case pinToken = "pin_token"
             case removeLimit = "remove_limit"
             case spendLimit = "spend_limit"

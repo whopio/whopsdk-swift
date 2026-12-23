@@ -35,12 +35,6 @@ import WhopSDK
                       },
                       "name": "Detailing supplies",
                       "object": "card",
-                      "secrets": {
-                        "card_number": "card_number",
-                        "cvc": "cvc",
-                        "name_on_card": null,
-                        "pin": null
-                      },
                       "spent_last_month": 0,
                       "status": "active",
                       "type": "virtual",
@@ -83,12 +77,6 @@ import WhopSDK
                     )),
                     name: Nullable<String>.value("Detailing supplies"),
                     object: ListCardsResponseDataItemObject.card,
-                    secrets: Optional(Nullable<ListCardsResponseDataItemSecrets>.value(ListCardsResponseDataItemSecrets(
-                        cardNumber: "card_number",
-                        cvc: "cvc",
-                        nameOnCard: .null,
-                        pin: .null
-                    ))),
                     spentLastMonth: Nullable<Int>.value(0),
                     status: Nullable<ListCardsResponseDataItemStatus>.value(ListCardsResponseDataItemStatus.active),
                     type: Nullable<ListCardsResponseDataItemType>.value(ListCardsResponseDataItemType.virtual),
@@ -133,12 +121,6 @@ import WhopSDK
                       },
                       "name": "name",
                       "object": "card",
-                      "secrets": {
-                        "card_number": "card_number",
-                        "cvc": "cvc",
-                        "name_on_card": "name_on_card",
-                        "pin": "pin"
-                      },
                       "spent_last_month": 1,
                       "status": "active",
                       "type": "virtual",
@@ -170,12 +152,6 @@ import WhopSDK
                       },
                       "name": "name",
                       "object": "card",
-                      "secrets": {
-                        "card_number": "card_number",
-                        "cvc": "cvc",
-                        "name_on_card": "name_on_card",
-                        "pin": "pin"
-                      },
                       "spent_last_month": 1,
                       "status": "active",
                       "type": "virtual",
@@ -219,12 +195,6 @@ import WhopSDK
                     )),
                     name: Nullable<String>.value("name"),
                     object: ListCardsResponseDataItemObject.card,
-                    secrets: Optional(Nullable<ListCardsResponseDataItemSecrets>.value(ListCardsResponseDataItemSecrets(
-                        cardNumber: "card_number",
-                        cvc: "cvc",
-                        nameOnCard: Nullable<String>.value("name_on_card"),
-                        pin: Nullable<String>.value("pin")
-                    ))),
                     spentLastMonth: Nullable<Int>.value(1),
                     status: Nullable<ListCardsResponseDataItemStatus>.value(ListCardsResponseDataItemStatus.active),
                     type: Nullable<ListCardsResponseDataItemType>.value(ListCardsResponseDataItemType.virtual),
@@ -256,12 +226,6 @@ import WhopSDK
                     )),
                     name: Nullable<String>.value("name"),
                     object: ListCardsResponseDataItemObject.card,
-                    secrets: Optional(Nullable<ListCardsResponseDataItemSecrets>.value(ListCardsResponseDataItemSecrets(
-                        cardNumber: "card_number",
-                        cvc: "cvc",
-                        nameOnCard: Nullable<String>.value("name_on_card"),
-                        pin: Nullable<String>.value("pin")
-                    ))),
                     spentLastMonth: Nullable<Int>.value(1),
                     status: Nullable<ListCardsResponseDataItemStatus>.value(ListCardsResponseDataItemStatus.active),
                     type: Nullable<ListCardsResponseDataItemType>.value(ListCardsResponseDataItemType.virtual),
@@ -303,12 +267,6 @@ import WhopSDK
                   },
                   "name": "Detailing supplies",
                   "object": "card",
-                  "secrets": {
-                    "card_number": "card_number",
-                    "cvc": "cvc",
-                    "name_on_card": "name_on_card",
-                    "pin": "pin"
-                  },
                   "spent_last_month": 0,
                   "status": "active",
                   "type": "virtual",
@@ -347,12 +305,6 @@ import WhopSDK
             )),
             name: Nullable<String>.value("Detailing supplies"),
             object: CreateCardsResponseObject.card,
-            secrets: Optional(Nullable<CreateCardsResponseSecrets>.value(CreateCardsResponseSecrets(
-                cardNumber: "card_number",
-                cvc: "cvc",
-                nameOnCard: Nullable<String>.value("name_on_card"),
-                pin: Nullable<String>.value("pin")
-            ))),
             spentLastMonth: Nullable<Int>.value(0),
             status: Nullable<CreateCardsResponseStatus>.value(CreateCardsResponseStatus.active),
             type: Nullable<CreateCardsResponseType>.value(CreateCardsResponseType.virtual),
@@ -396,12 +348,6 @@ import WhopSDK
                   },
                   "name": "name",
                   "object": "card",
-                  "secrets": {
-                    "card_number": "card_number",
-                    "cvc": "cvc",
-                    "name_on_card": "name_on_card",
-                    "pin": "pin"
-                  },
                   "spent_last_month": 1,
                   "status": "active",
                   "type": "virtual",
@@ -441,12 +387,6 @@ import WhopSDK
             )),
             name: Nullable<String>.value("name"),
             object: CreateCardsResponseObject.card,
-            secrets: Optional(Nullable<CreateCardsResponseSecrets>.value(CreateCardsResponseSecrets(
-                cardNumber: "card_number",
-                cvc: "cvc",
-                nameOnCard: Nullable<String>.value("name_on_card"),
-                pin: Nullable<String>.value("pin")
-            ))),
             spentLastMonth: Nullable<Int>.value(1),
             status: Nullable<CreateCardsResponseStatus>.value(CreateCardsResponseStatus.active),
             type: Nullable<CreateCardsResponseType>.value(CreateCardsResponseType.virtual),
@@ -489,12 +429,6 @@ import WhopSDK
                   },
                   "name": "Bay rent card",
                   "object": "card",
-                  "secrets": {
-                    "card_number": "4242424242424242",
-                    "cvc": "123",
-                    "name_on_card": "Tanya Cole",
-                    "pin": "1234"
-                  },
                   "spent_last_month": 1234,
                   "status": "active",
                   "type": "virtual",
@@ -533,12 +467,6 @@ import WhopSDK
             )),
             name: Nullable<String>.value("Bay rent card"),
             object: RetrieveCardsResponseObject.card,
-            secrets: Optional(Nullable<RetrieveCardsResponseSecrets>.value(RetrieveCardsResponseSecrets(
-                cardNumber: "4242424242424242",
-                cvc: "123",
-                nameOnCard: Nullable<String>.value("Tanya Cole"),
-                pin: Nullable<String>.value("1234")
-            ))),
             spentLastMonth: Nullable<Int>.value(1234),
             status: Nullable<RetrieveCardsResponseStatus>.value(RetrieveCardsResponseStatus.active),
             type: Nullable<RetrieveCardsResponseType>.value(RetrieveCardsResponseType.virtual),
@@ -582,12 +510,6 @@ import WhopSDK
                   },
                   "name": "name",
                   "object": "card",
-                  "secrets": {
-                    "card_number": "card_number",
-                    "cvc": "cvc",
-                    "name_on_card": "name_on_card",
-                    "pin": "pin"
-                  },
                   "spent_last_month": 1,
                   "status": "active",
                   "type": "virtual",
@@ -627,12 +549,6 @@ import WhopSDK
             )),
             name: Nullable<String>.value("name"),
             object: RetrieveCardsResponseObject.card,
-            secrets: Optional(Nullable<RetrieveCardsResponseSecrets>.value(RetrieveCardsResponseSecrets(
-                cardNumber: "card_number",
-                cvc: "cvc",
-                nameOnCard: Nullable<String>.value("name_on_card"),
-                pin: Nullable<String>.value("pin")
-            ))),
             spentLastMonth: Nullable<Int>.value(1),
             status: Nullable<RetrieveCardsResponseStatus>.value(RetrieveCardsResponseStatus.active),
             type: Nullable<RetrieveCardsResponseType>.value(RetrieveCardsResponseType.virtual),
@@ -675,12 +591,6 @@ import WhopSDK
                   },
                   "name": "Detailing supplies",
                   "object": "card",
-                  "secrets": {
-                    "card_number": "card_number",
-                    "cvc": "cvc",
-                    "name_on_card": "name_on_card",
-                    "pin": "pin"
-                  },
                   "spent_last_month": 1234,
                   "status": "active",
                   "type": "virtual",
@@ -719,12 +629,6 @@ import WhopSDK
             )),
             name: Nullable<String>.value("Detailing supplies"),
             object: UpdateCardsResponseObject.card,
-            secrets: Optional(Nullable<UpdateCardsResponseSecrets>.value(UpdateCardsResponseSecrets(
-                cardNumber: "card_number",
-                cvc: "cvc",
-                nameOnCard: Nullable<String>.value("name_on_card"),
-                pin: Nullable<String>.value("pin")
-            ))),
             spentLastMonth: Nullable<Int>.value(1234),
             status: Nullable<UpdateCardsResponseStatus>.value(UpdateCardsResponseStatus.active),
             type: Nullable<UpdateCardsResponseType>.value(UpdateCardsResponseType.virtual),
@@ -769,12 +673,6 @@ import WhopSDK
                   },
                   "name": "name",
                   "object": "card",
-                  "secrets": {
-                    "card_number": "card_number",
-                    "cvc": "cvc",
-                    "name_on_card": "name_on_card",
-                    "pin": "pin"
-                  },
                   "spent_last_month": 1,
                   "status": "active",
                   "type": "virtual",
@@ -814,12 +712,6 @@ import WhopSDK
             )),
             name: Nullable<String>.value("name"),
             object: UpdateCardsResponseObject.card,
-            secrets: Optional(Nullable<UpdateCardsResponseSecrets>.value(UpdateCardsResponseSecrets(
-                cardNumber: "card_number",
-                cvc: "cvc",
-                nameOnCard: Nullable<String>.value("name_on_card"),
-                pin: Nullable<String>.value("pin")
-            ))),
             spentLastMonth: Nullable<Int>.value(1),
             status: Nullable<UpdateCardsResponseStatus>.value(UpdateCardsResponseStatus.active),
             type: Nullable<UpdateCardsResponseType>.value(UpdateCardsResponseType.virtual),
@@ -828,6 +720,88 @@ import WhopSDK
         let response = try await client.cards.update(
             id: "id",
             request: .init(),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func createSession1() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "card_id": "icrd_xxxxxxxxxxxxxx",
+                  "object": "card_session",
+                  "session": {
+                    "expires_at": "2026-01-01T12:00:00Z",
+                    "has_pin": true,
+                    "pin_included": false,
+                    "token_id": "5f2c9b1e-6a34-4d87-b0c5-7e1d3f9a2b68"
+                  }
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = CreateSessionCardsResponse(
+            cardId: "icrd_xxxxxxxxxxxxxx",
+            object: CreateSessionCardsResponseObject.cardSession,
+            session: CreateSessionCardsResponseSession(
+                expiresAt: try! Date("2026-01-01T12:00:00Z", strategy: .iso8601),
+                hasPin: Nullable<Bool>.value(true),
+                pinIncluded: false,
+                tokenId: "5f2c9b1e-6a34-4d87-b0c5-7e1d3f9a2b68"
+            )
+        )
+        let response = try await client.cards.createSession(
+            id: "id",
+            request: .init(nonce: "bt-session-nonce"),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func createSession2() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "card_id": "card_id",
+                  "object": "card_session",
+                  "session": {
+                    "expires_at": "2024-01-15T09:30:00Z",
+                    "has_pin": true,
+                    "pin_included": true,
+                    "token_id": "token_id"
+                  }
+                }
+                """#.utf8
+            )
+        )
+        let client = Whop(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = CreateSessionCardsResponse(
+            cardId: "card_id",
+            object: CreateSessionCardsResponseObject.cardSession,
+            session: CreateSessionCardsResponseSession(
+                expiresAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                hasPin: Nullable<Bool>.value(true),
+                pinIncluded: true,
+                tokenId: "token_id"
+            )
+        )
+        let response = try await client.cards.createSession(
+            id: "id",
+            request: .init(nonce: "nonce"),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)

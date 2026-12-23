@@ -11987,7 +11987,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves a single card, including its `secrets` (card number, CVC, and PIN), which List Cards does not return.
+Retrieves a single card. The response has the last four digits of the card number, not the full number, the CVC, or the PIN.
 </dd>
 </dl>
 </dd>
@@ -12131,6 +12131,91 @@ try await main()
 <dd>
 
 **request:** `Requests.UpdateCardsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.cards.<a href="/Sources/Resources/Cards/CardsClient.swift">createSession</a>(id: String, request: Requests.CreateSessionCardsRequest, requestOptions: RequestOptions?) -> CreateSessionCardsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a short session that shows the details of an active card in Basis Theory Elements. A Basis Theory token holds the card number and CVC, and the PIN when the caller is the cardholder. The values go from the card issuer to Basis Theory, so they never pass through your servers. The session and the token expire after 3 minutes.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.cards.createSession(
+        id: "id",
+        request: .init(nonce: "bt-session-nonce")
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The ID of the card, prefixed `icrd_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.CreateSessionCardsRequest` 
     
 </dd>
 </dl>

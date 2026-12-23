@@ -117,6 +117,7 @@ Sources/Requests/Requests+CreateQuoteShipmentsRequest.swift
 Sources/Requests/Requests+CreateQuoteSwapsRequest.swift
 Sources/Requests/Requests+CreateReactionsRequest.swift
 Sources/Requests/Requests+CreateResolutionCenterCasesRequest.swift
+Sources/Requests/Requests+CreateSessionCardsRequest.swift
 Sources/Requests/Requests+CreateSetupIntentsRequest.swift
 Sources/Requests/Requests+CreateShipmentsRequest.swift
 Sources/Requests/Requests+CreateSuspensionAppealsRequest.swift
@@ -1001,7 +1002,6 @@ Sources/Schemas/CreateCardsResponseDigitalWalletsItem.swift
 Sources/Schemas/CreateCardsResponseLimit.swift
 Sources/Schemas/CreateCardsResponseLimitFrequency.swift
 Sources/Schemas/CreateCardsResponseObject.swift
-Sources/Schemas/CreateCardsResponseSecrets.swift
 Sources/Schemas/CreateCardsResponseStatus.swift
 Sources/Schemas/CreateCardsResponseType.swift
 Sources/Schemas/CreateChannelsRequestIcon.swift
@@ -1237,6 +1237,9 @@ Sources/Schemas/CreateResolutionCenterCasesRequestAnswersItemAttachmentsItem.swi
 Sources/Schemas/CreateResolutionCenterCasesRequestAnswersItemQuestion.swift
 Sources/Schemas/CreateResolutionCenterCasesRequestAttachmentsItem.swift
 Sources/Schemas/CreateResolutionCenterCasesRequestReason.swift
+Sources/Schemas/CreateSessionCardsResponse.swift
+Sources/Schemas/CreateSessionCardsResponseObject.swift
+Sources/Schemas/CreateSessionCardsResponseSession.swift
 Sources/Schemas/CreateSetupIntentsRequestPurpose.swift
 Sources/Schemas/CreateSetupIntentsRequestThreeDsLevel.swift
 Sources/Schemas/CreateShipmentsRequestLabel.swift
@@ -1903,7 +1906,6 @@ Sources/Schemas/ListCardsResponseDataItemDigitalWalletsItem.swift
 Sources/Schemas/ListCardsResponseDataItemLimit.swift
 Sources/Schemas/ListCardsResponseDataItemLimitFrequency.swift
 Sources/Schemas/ListCardsResponseDataItemObject.swift
-Sources/Schemas/ListCardsResponseDataItemSecrets.swift
 Sources/Schemas/ListCardsResponseDataItemStatus.swift
 Sources/Schemas/ListCardsResponseDataItemType.swift
 Sources/Schemas/ListCashbackRulesRequestDirection.swift
@@ -2932,7 +2934,6 @@ Sources/Schemas/PostCardCanceledPayloadDataDigitalWalletsItem.swift
 Sources/Schemas/PostCardCanceledPayloadDataLimit.swift
 Sources/Schemas/PostCardCanceledPayloadDataLimitFrequency.swift
 Sources/Schemas/PostCardCanceledPayloadDataObject.swift
-Sources/Schemas/PostCardCanceledPayloadDataSecrets.swift
 Sources/Schemas/PostCardCanceledPayloadDataStatus.swift
 Sources/Schemas/PostCardCanceledPayloadDataType.swift
 Sources/Schemas/PostCardCanceledPayloadType.swift
@@ -2944,7 +2945,6 @@ Sources/Schemas/PostCardCreatedPayloadDataDigitalWalletsItem.swift
 Sources/Schemas/PostCardCreatedPayloadDataLimit.swift
 Sources/Schemas/PostCardCreatedPayloadDataLimitFrequency.swift
 Sources/Schemas/PostCardCreatedPayloadDataObject.swift
-Sources/Schemas/PostCardCreatedPayloadDataSecrets.swift
 Sources/Schemas/PostCardCreatedPayloadDataStatus.swift
 Sources/Schemas/PostCardCreatedPayloadDataType.swift
 Sources/Schemas/PostCardCreatedPayloadType.swift
@@ -2956,7 +2956,6 @@ Sources/Schemas/PostCardFrozenPayloadDataDigitalWalletsItem.swift
 Sources/Schemas/PostCardFrozenPayloadDataLimit.swift
 Sources/Schemas/PostCardFrozenPayloadDataLimitFrequency.swift
 Sources/Schemas/PostCardFrozenPayloadDataObject.swift
-Sources/Schemas/PostCardFrozenPayloadDataSecrets.swift
 Sources/Schemas/PostCardFrozenPayloadDataStatus.swift
 Sources/Schemas/PostCardFrozenPayloadDataType.swift
 Sources/Schemas/PostCardFrozenPayloadType.swift
@@ -2983,7 +2982,6 @@ Sources/Schemas/PostCardUpdatedPayloadDataDigitalWalletsItem.swift
 Sources/Schemas/PostCardUpdatedPayloadDataLimit.swift
 Sources/Schemas/PostCardUpdatedPayloadDataLimitFrequency.swift
 Sources/Schemas/PostCardUpdatedPayloadDataObject.swift
-Sources/Schemas/PostCardUpdatedPayloadDataSecrets.swift
 Sources/Schemas/PostCardUpdatedPayloadDataStatus.swift
 Sources/Schemas/PostCardUpdatedPayloadDataType.swift
 Sources/Schemas/PostCardUpdatedPayloadType.swift
@@ -3495,7 +3493,6 @@ Sources/Schemas/RetrieveCardsResponseDigitalWalletsItem.swift
 Sources/Schemas/RetrieveCardsResponseLimit.swift
 Sources/Schemas/RetrieveCardsResponseLimitFrequency.swift
 Sources/Schemas/RetrieveCardsResponseObject.swift
-Sources/Schemas/RetrieveCardsResponseSecrets.swift
 Sources/Schemas/RetrieveCardsResponseStatus.swift
 Sources/Schemas/RetrieveCardsResponseType.swift
 Sources/Schemas/RetrieveCheckoutConfigurationsResponse.swift
@@ -3973,7 +3970,6 @@ Sources/Schemas/UpdateCardsResponseDigitalWalletsItem.swift
 Sources/Schemas/UpdateCardsResponseLimit.swift
 Sources/Schemas/UpdateCardsResponseLimitFrequency.swift
 Sources/Schemas/UpdateCardsResponseObject.swift
-Sources/Schemas/UpdateCardsResponseSecrets.swift
 Sources/Schemas/UpdateCardsResponseStatus.swift
 Sources/Schemas/UpdateCardsResponseType.swift
 Sources/Schemas/UpdateChannelMembersRequestNotificationPreference.swift
