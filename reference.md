@@ -8727,6 +8727,426 @@ try await main()
 </dl>
 </details>
 
+## AuthorizedRoles
+<details><summary><code>client.authorizedRoles.<a href="/Sources/Resources/AuthorizedRoles/AuthorizedRolesClient.swift">list</a>(accountId: String?, first: Int?, after: String?, last: Int?, before: String?, requestOptions: RequestOptions?) -> ListAuthorizedRolesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists custom roles, oldest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.authorizedRoles.list()
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**accountId:** `String?` — Only roles on this account, prefixed `biz_`. Without it, lists the roles of every account whose team the caller can see.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first:** `Int?` — Number of results to return from the start of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**after:** `String?` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**last:** `Int?` — Number of results to return from the end of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**before:** `String?` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.authorizedRoles.<a href="/Sources/Resources/AuthorizedRoles/AuthorizedRolesClient.swift">create</a>(request: Requests.CreateAuthorizedRolesRequest, requestOptions: RequestOptions?) -> AuthorizedRole</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a custom role. The caller must hold every permission the role grants. An OAuth token needs the `authorized_role:manage` scope. Account API keys cannot create roles.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.authorizedRoles.create(request: .init(
+        accountId: "biz_xxxxxxxxxxxxxx",
+        name: "Support-Lead",
+        permissions: CreateAuthorizedRolesRequestPermissions(
+
+        )
+    ))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Requests.CreateAuthorizedRolesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.authorizedRoles.<a href="/Sources/Resources/AuthorizedRoles/AuthorizedRolesClient.swift">retrieve</a>(id: String, requestOptions: RequestOptions?) -> AuthorizedRole</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieves a custom role.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.authorizedRoles.retrieve(id: "id")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The custom role ID, prefixed `aurl_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.authorizedRoles.<a href="/Sources/Resources/AuthorizedRoles/AuthorizedRolesClient.swift">delete</a>(id: String, requestOptions: RequestOptions?) -> DeleteAuthorizedRolesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the `authorized_role:manage` scope.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.authorizedRoles.delete(id: "id")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The custom role ID, prefixed `aurl_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.authorizedRoles.<a href="/Sources/Resources/AuthorizedRoles/AuthorizedRolesClient.swift">update</a>(id: String, request: Requests.UpdateAuthorizedRolesRequest, requestOptions: RequestOptions?) -> AuthorizedRole</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs `developer:manage_oidc_trust`, and changing its permissions requires a user session. An OAuth token needs the `authorized_role:manage` scope.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.authorizedRoles.update(
+        id: "id",
+        request: .init()
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The custom role ID, prefixed `aurl_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.UpdateAuthorizedRolesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## AuthorizedUsers
 <details><summary><code>client.authorizedUsers.<a href="/Sources/Resources/AuthorizedUsers/AuthorizedUsersClient.swift">list</a>(after: String?, before: String?, first: Int?, last: Int?, userId: String?, role: AuthorizedUserRoles?, createdBefore: Date?, createdAfter: Date?, accountId: String?, requestOptions: RequestOptions?) -> ListAuthorizedUsersResponse</code></summary>
 <dl>
@@ -45470,7 +45890,7 @@ try await main()
 <dl>
 <dd>
 
-Changes a team member's system role. Requires a user session — account API keys cannot change member roles. The account owner's role cannot be changed, and you cannot change your own role.
+Changes a team member's role, who they report to, their payout share, or the name of the team they lead. Account API keys cannot change member roles. The account owner's role cannot be changed, and you cannot change your own role. An OAuth token needs the scope for each field it sends: `member:role:update`, `member:reports_to:update`, `member:payout_share:update` or `member:team_name:update`.
 </dd>
 </dl>
 </dd>

@@ -37,6 +37,7 @@ import WhopSDK
                       "is_agent": false,
                       "is_partner": false,
                       "legal_name": "legal_name",
+                      "partner_org_payout_percentage": 10,
                       "reports": {
                         "direct_count": 0,
                         "total_count": 0
@@ -125,6 +126,7 @@ import WhopSDK
                     isAgent: false,
                     isPartner: false,
                     legalName: Nullable<String>.value("legal_name"),
+                    partnerOrgPayoutPercentage: Nullable<Double>.value(10),
                     reports: Nullable<TeamReports>.value(TeamReports(
                         directCount: 0,
                         totalCount: 0
@@ -210,6 +212,7 @@ import WhopSDK
                       "is_agent": true,
                       "is_partner": true,
                       "legal_name": "legal_name",
+                      "partner_org_payout_percentage": 1.1,
                       "reports": {
                         "direct_count": 1,
                         "total_count": 1
@@ -303,6 +306,7 @@ import WhopSDK
                       "is_agent": true,
                       "is_partner": true,
                       "legal_name": "legal_name",
+                      "partner_org_payout_percentage": 1.1,
                       "reports": {
                         "direct_count": 1,
                         "total_count": 1
@@ -414,6 +418,7 @@ import WhopSDK
                     isAgent: true,
                     isPartner: true,
                     legalName: Nullable<String>.value("legal_name"),
+                    partnerOrgPayoutPercentage: Nullable<Double>.value(1.1),
                     reports: Nullable<TeamReports>.value(TeamReports(
                         directCount: 1,
                         totalCount: 1
@@ -507,6 +512,7 @@ import WhopSDK
                     isAgent: true,
                     isPartner: true,
                     legalName: Nullable<String>.value("legal_name"),
+                    partnerOrgPayoutPercentage: Nullable<Double>.value(1.1),
                     reports: Nullable<TeamReports>.value(TeamReports(
                         directCount: 1,
                         totalCount: 1
@@ -621,6 +627,7 @@ import WhopSDK
                   "is_agent": false,
                   "is_partner": false,
                   "legal_name": "legal_name",
+                  "partner_org_payout_percentage": 10,
                   "reports": {
                     "direct_count": 0,
                     "total_count": 0
@@ -699,6 +706,7 @@ import WhopSDK
             isAgent: false,
             isPartner: false,
             legalName: Nullable<String>.value("legal_name"),
+            partnerOrgPayoutPercentage: Nullable<Double>.value(10),
             reports: Nullable<TeamReports>.value(TeamReports(
                 directCount: 0,
                 totalCount: 0
@@ -781,6 +789,7 @@ import WhopSDK
                   "is_agent": true,
                   "is_partner": true,
                   "legal_name": "legal_name",
+                  "partner_org_payout_percentage": 1.1,
                   "reports": {
                     "direct_count": 1,
                     "total_count": 1
@@ -882,6 +891,7 @@ import WhopSDK
             isAgent: true,
             isPartner: true,
             legalName: Nullable<String>.value("legal_name"),
+            partnerOrgPayoutPercentage: Nullable<Double>.value(1.1),
             reports: Nullable<TeamReports>.value(TeamReports(
                 directCount: 1,
                 totalCount: 1
@@ -994,6 +1004,7 @@ import WhopSDK
                   "is_agent": false,
                   "is_partner": false,
                   "legal_name": "legal_name",
+                  "partner_org_payout_percentage": 10,
                   "reports": {
                     "direct_count": 0,
                     "total_count": 0
@@ -1072,6 +1083,7 @@ import WhopSDK
             isAgent: false,
             isPartner: false,
             legalName: Nullable<String>.value("legal_name"),
+            partnerOrgPayoutPercentage: Nullable<Double>.value(10),
             reports: Nullable<TeamReports>.value(TeamReports(
                 directCount: 0,
                 totalCount: 0
@@ -1150,6 +1162,7 @@ import WhopSDK
                   "is_agent": true,
                   "is_partner": true,
                   "legal_name": "legal_name",
+                  "partner_org_payout_percentage": 1.1,
                   "reports": {
                     "direct_count": 1,
                     "total_count": 1
@@ -1251,6 +1264,7 @@ import WhopSDK
             isAgent: true,
             isPartner: true,
             legalName: Nullable<String>.value("legal_name"),
+            partnerOrgPayoutPercentage: Nullable<Double>.value(1.1),
             reports: Nullable<TeamReports>.value(TeamReports(
                 directCount: 1,
                 totalCount: 1
@@ -1412,6 +1426,7 @@ import WhopSDK
                   "is_agent": false,
                   "is_partner": false,
                   "legal_name": "legal_name",
+                  "partner_org_payout_percentage": 10,
                   "reports": {
                     "direct_count": 0,
                     "total_count": 0
@@ -1490,6 +1505,7 @@ import WhopSDK
             isAgent: false,
             isPartner: false,
             legalName: Nullable<String>.value("legal_name"),
+            partnerOrgPayoutPercentage: Nullable<Double>.value(10),
             reports: Nullable<TeamReports>.value(TeamReports(
                 directCount: 0,
                 totalCount: 0
@@ -1569,6 +1585,7 @@ import WhopSDK
                   "is_agent": true,
                   "is_partner": true,
                   "legal_name": "legal_name",
+                  "partner_org_payout_percentage": 1.1,
                   "reports": {
                     "direct_count": 1,
                     "total_count": 1
@@ -1670,6 +1687,7 @@ import WhopSDK
             isAgent: true,
             isPartner: true,
             legalName: Nullable<String>.value("legal_name"),
+            partnerOrgPayoutPercentage: Nullable<Double>.value(1.1),
             reports: Nullable<TeamReports>.value(TeamReports(
                 directCount: 1,
                 totalCount: 1

@@ -17,6 +17,8 @@ public struct TeamMember: Codable, Hashable, Sendable {
     public let isPartner: Bool
     /// The first and last name on the member's approved identity verification, set only when the member has no profile name. Returned to the account's own API key when listing or retrieving a partner account's team members. `null` when the member has a profile name or no approved verification, for invites, on write responses, and for other callers.
     public let legalName: Nullable<String>
+    /// The member's share of the business's partner payouts, as a percent from 0 to 100. `null` until it is set, for invites, and for callers who cannot read shares. An OAuth token needs the `member:payout_share:update` scope.
+    public let partnerOrgPayoutPercentage: Nullable<Double>
     /// How many team members report to this member, directly and at every level. `null` for invites.
     public let reports: Nullable<TeamReports>
     public let reportsToChain: Nullable<[TeamMemberManager]>
@@ -44,6 +46,7 @@ public struct TeamMember: Codable, Hashable, Sendable {
         isAgent: Bool,
         isPartner: Bool,
         legalName: Nullable<String>,
+        partnerOrgPayoutPercentage: Nullable<Double>,
         reports: Nullable<TeamReports>,
         reportsToChain: Nullable<[TeamMemberManager]>,
         reportsToId: Nullable<String>,
@@ -62,6 +65,7 @@ public struct TeamMember: Codable, Hashable, Sendable {
         self.isAgent = isAgent
         self.isPartner = isPartner
         self.legalName = legalName
+        self.partnerOrgPayoutPercentage = partnerOrgPayoutPercentage
         self.reports = reports
         self.reportsToChain = reportsToChain
         self.reportsToId = reportsToId
@@ -83,6 +87,7 @@ public struct TeamMember: Codable, Hashable, Sendable {
         self.isAgent = try container.decode(Bool.self, forKey: .isAgent)
         self.isPartner = try container.decode(Bool.self, forKey: .isPartner)
         self.legalName = try container.decode(Nullable<String>.self, forKey: .legalName)
+        self.partnerOrgPayoutPercentage = try container.decode(Nullable<Double>.self, forKey: .partnerOrgPayoutPercentage)
         self.reports = try container.decode(Nullable<TeamReports>.self, forKey: .reports)
         self.reportsToChain = try container.decode(Nullable<[TeamMemberManager]>.self, forKey: .reportsToChain)
         self.reportsToId = try container.decode(Nullable<String>.self, forKey: .reportsToId)
@@ -105,6 +110,7 @@ public struct TeamMember: Codable, Hashable, Sendable {
         try container.encode(self.isAgent, forKey: .isAgent)
         try container.encode(self.isPartner, forKey: .isPartner)
         try container.encode(self.legalName, forKey: .legalName)
+        try container.encode(self.partnerOrgPayoutPercentage, forKey: .partnerOrgPayoutPercentage)
         try container.encode(self.reports, forKey: .reports)
         try container.encode(self.reportsToChain, forKey: .reportsToChain)
         try container.encode(self.reportsToId, forKey: .reportsToId)
@@ -125,6 +131,7 @@ public struct TeamMember: Codable, Hashable, Sendable {
         case isAgent = "is_agent"
         case isPartner = "is_partner"
         case legalName = "legal_name"
+        case partnerOrgPayoutPercentage = "partner_org_payout_percentage"
         case reports
         case reportsToChain = "reports_to_chain"
         case reportsToId = "reports_to_id"

@@ -18,6 +18,7 @@ public final class Whop: Sendable {
     public let apps: AppsClient
     public let articles: ArticlesClient
     public let audiences: AudiencesClient
+    public let authorizedRoles: AuthorizedRolesClient
     public let authorizedUsers: AuthorizedUsersClient
     public let automationEnrollments: AutomationEnrollmentsClient
     public let automationSteps: AutomationStepsClient
@@ -231,6 +232,7 @@ public final class Whop: Sendable {
         self.apps = AppsClient(config: config)
         self.articles = ArticlesClient(config: config)
         self.audiences = AudiencesClient(config: config)
+        self.authorizedRoles = AuthorizedRolesClient(config: config)
         self.authorizedUsers = AuthorizedUsersClient(config: config)
         self.automationEnrollments = AutomationEnrollmentsClient(config: config)
         self.automationSteps = AutomationStepsClient(config: config)
