@@ -1224,6 +1224,7 @@ Sources/Schemas/CreateQuotePayoutsResponseRecommendedMethod.swift
 Sources/Schemas/CreateQuoteShipmentsRequestLineItemsItem.swift
 Sources/Schemas/CreateQuoteShipmentsRequestParcel.swift
 Sources/Schemas/CreateQuoteShipmentsRequestParcelDimensionUnit.swift
+Sources/Schemas/CreateQuoteShipmentsRequestParcelPackageType.swift
 Sources/Schemas/CreateQuoteShipmentsRequestParcelWeightUnit.swift
 Sources/Schemas/CreateQuoteShipmentsRequestShipFrom.swift
 Sources/Schemas/CreateQuoteShipmentsRequestShipFromCountry.swift
@@ -3739,6 +3740,7 @@ Sources/Schemas/ShipmentLabelAddressCountry.swift
 Sources/Schemas/ShipmentLabelLabelFormat.swift
 Sources/Schemas/ShipmentLabelParcel.swift
 Sources/Schemas/ShipmentLabelParcelDimensionUnit.swift
+Sources/Schemas/ShipmentLabelParcelPackageType.swift
 Sources/Schemas/ShipmentLabelParcelWeightUnit.swift
 Sources/Schemas/ShipmentLabelSource.swift
 Sources/Schemas/ShipmentLabelStatus.swift

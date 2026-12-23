@@ -7,6 +7,8 @@ public struct ShipmentLabelParcel: Codable, Hashable, Sendable {
     public let height: Double
     /// The parcel's length.
     public let length: Double
+    /// How the parcel is packed. A `poly_mailer` sent without a `height` is rated at the carriers' minimum height.
+    public let packageType: ShipmentLabelParcelPackageType
     /// The parcel's weight.
     public let weight: Double
     /// The unit of `weight`.
@@ -20,6 +22,7 @@ public struct ShipmentLabelParcel: Codable, Hashable, Sendable {
         dimensionUnit: ShipmentLabelParcelDimensionUnit,
         height: Double,
         length: Double,
+        packageType: ShipmentLabelParcelPackageType,
         weight: Double,
         weightUnit: ShipmentLabelParcelWeightUnit,
         width: Double,
@@ -28,6 +31,7 @@ public struct ShipmentLabelParcel: Codable, Hashable, Sendable {
         self.dimensionUnit = dimensionUnit
         self.height = height
         self.length = length
+        self.packageType = packageType
         self.weight = weight
         self.weightUnit = weightUnit
         self.width = width
@@ -39,6 +43,7 @@ public struct ShipmentLabelParcel: Codable, Hashable, Sendable {
         self.dimensionUnit = try container.decode(ShipmentLabelParcelDimensionUnit.self, forKey: .dimensionUnit)
         self.height = try container.decode(Double.self, forKey: .height)
         self.length = try container.decode(Double.self, forKey: .length)
+        self.packageType = try container.decode(ShipmentLabelParcelPackageType.self, forKey: .packageType)
         self.weight = try container.decode(Double.self, forKey: .weight)
         self.weightUnit = try container.decode(ShipmentLabelParcelWeightUnit.self, forKey: .weightUnit)
         self.width = try container.decode(Double.self, forKey: .width)
@@ -51,6 +56,7 @@ public struct ShipmentLabelParcel: Codable, Hashable, Sendable {
         try container.encode(self.dimensionUnit, forKey: .dimensionUnit)
         try container.encode(self.height, forKey: .height)
         try container.encode(self.length, forKey: .length)
+        try container.encode(self.packageType, forKey: .packageType)
         try container.encode(self.weight, forKey: .weight)
         try container.encode(self.weightUnit, forKey: .weightUnit)
         try container.encode(self.width, forKey: .width)
@@ -61,6 +67,7 @@ public struct ShipmentLabelParcel: Codable, Hashable, Sendable {
         case dimensionUnit = "dimension_unit"
         case height
         case length
+        case packageType = "package_type"
         case weight
         case weightUnit = "weight_unit"
         case width

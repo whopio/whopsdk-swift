@@ -69,6 +69,7 @@ import WhopSDK
                         "dimension_unit": "in",
                         "height": 4,
                         "length": 6,
+                        "package_type": "box",
                         "weight": 16,
                         "weight_unit": "oz",
                         "width": 6
@@ -161,6 +162,7 @@ import WhopSDK
                         dimensionUnit: ShipmentLabelParcelDimensionUnit.in,
                         height: 4,
                         length: 6,
+                        packageType: ShipmentLabelParcelPackageType.box,
                         weight: 16,
                         weightUnit: ShipmentLabelParcelWeightUnit.oz,
                         width: 6
@@ -276,6 +278,7 @@ import WhopSDK
                         "dimension_unit": "in",
                         "height": 1.1,
                         "length": 1.1,
+                        "package_type": "box",
                         "weight": 1.1,
                         "weight_unit": "oz",
                         "width": 1.1
@@ -366,6 +369,7 @@ import WhopSDK
                         "dimension_unit": "in",
                         "height": 1.1,
                         "length": 1.1,
+                        "package_type": "box",
                         "weight": 1.1,
                         "weight_unit": "oz",
                         "width": 1.1
@@ -474,6 +478,7 @@ import WhopSDK
                         dimensionUnit: ShipmentLabelParcelDimensionUnit.in,
                         height: 1.1,
                         length: 1.1,
+                        packageType: ShipmentLabelParcelPackageType.box,
                         weight: 1.1,
                         weightUnit: ShipmentLabelParcelWeightUnit.oz,
                         width: 1.1
@@ -564,6 +569,7 @@ import WhopSDK
                         dimensionUnit: ShipmentLabelParcelDimensionUnit.in,
                         height: 1.1,
                         length: 1.1,
+                        packageType: ShipmentLabelParcelPackageType.box,
                         weight: 1.1,
                         weightUnit: ShipmentLabelParcelWeightUnit.oz,
                         width: 1.1
@@ -656,6 +662,7 @@ import WhopSDK
                     "dimension_unit": "in",
                     "height": 4,
                     "length": 6,
+                    "package_type": "box",
                     "weight": 16,
                     "weight_unit": "oz",
                     "width": 6
@@ -738,6 +745,7 @@ import WhopSDK
                 dimensionUnit: ShipmentLabelParcelDimensionUnit.in,
                 height: 4,
                 length: 6,
+                packageType: ShipmentLabelParcelPackageType.box,
                 weight: 16,
                 weightUnit: ShipmentLabelParcelWeightUnit.oz,
                 width: 6
@@ -848,6 +856,7 @@ import WhopSDK
                     "dimension_unit": "in",
                     "height": 1.1,
                     "length": 1.1,
+                    "package_type": "box",
                     "weight": 1.1,
                     "weight_unit": "oz",
                     "width": 1.1
@@ -946,6 +955,7 @@ import WhopSDK
                 dimensionUnit: ShipmentLabelParcelDimensionUnit.in,
                 height: 1.1,
                 length: 1.1,
+                packageType: ShipmentLabelParcelPackageType.box,
                 weight: 1.1,
                 weightUnit: ShipmentLabelParcelWeightUnit.oz,
                 width: 1.1
@@ -1047,6 +1057,7 @@ import WhopSDK
                       "dimension_unit": "in",
                       "height": 4,
                       "length": 6,
+                      "package_type": "box",
                       "weight": 16,
                       "weight_unit": "oz",
                       "width": 6
@@ -1132,6 +1143,7 @@ import WhopSDK
                     dimensionUnit: ShipmentLabelParcelDimensionUnit.in,
                     height: 4,
                     length: 6,
+                    packageType: ShipmentLabelParcelPackageType.box,
                     weight: 16,
                     weightUnit: ShipmentLabelParcelWeightUnit.oz,
                     width: 6
@@ -1239,6 +1251,7 @@ import WhopSDK
                       "dimension_unit": "in",
                       "height": 1.1,
                       "length": 1.1,
+                      "package_type": "box",
                       "weight": 1.1,
                       "weight_unit": "oz",
                       "width": 1.1
@@ -1340,6 +1353,7 @@ import WhopSDK
                     dimensionUnit: ShipmentLabelParcelDimensionUnit.in,
                     height: 1.1,
                     length: 1.1,
+                    packageType: ShipmentLabelParcelPackageType.box,
                     weight: 1.1,
                     weightUnit: ShipmentLabelParcelWeightUnit.oz,
                     width: 1.1
@@ -1418,7 +1432,6 @@ import WhopSDK
             request: .init(
                 parcel: CreateQuoteShipmentsRequestParcel(
                     dimensionUnit: .in,
-                    height: 4,
                     length: 6,
                     weight: 16,
                     weightUnit: .oz,
@@ -1515,7 +1528,6 @@ import WhopSDK
             request: .init(
                 parcel: CreateQuoteShipmentsRequestParcel(
                     dimensionUnit: .in,
-                    height: 1.1,
                     length: 1.1,
                     weight: 1.1,
                     weightUnit: .oz,
@@ -1599,6 +1611,7 @@ import WhopSDK
                     "dimension_unit": "in",
                     "height": 4,
                     "length": 6,
+                    "package_type": "box",
                     "weight": 16,
                     "weight_unit": "oz",
                     "width": 6
@@ -1681,6 +1694,7 @@ import WhopSDK
                 dimensionUnit: ShipmentLabelParcelDimensionUnit.in,
                 height: 4,
                 length: 6,
+                packageType: ShipmentLabelParcelPackageType.box,
                 weight: 16,
                 weightUnit: ShipmentLabelParcelWeightUnit.oz,
                 width: 6
@@ -1782,6 +1796,7 @@ import WhopSDK
                     "dimension_unit": "in",
                     "height": 1.1,
                     "length": 1.1,
+                    "package_type": "box",
                     "weight": 1.1,
                     "weight_unit": "oz",
                     "width": 1.1
@@ -1880,6 +1895,7 @@ import WhopSDK
                 dimensionUnit: ShipmentLabelParcelDimensionUnit.in,
                 height: 1.1,
                 length: 1.1,
+                packageType: ShipmentLabelParcelPackageType.box,
                 weight: 1.1,
                 weightUnit: ShipmentLabelParcelWeightUnit.oz,
                 width: 1.1
@@ -1967,6 +1983,7 @@ import WhopSDK
                     "dimension_unit": "in",
                     "height": 4,
                     "length": 6,
+                    "package_type": "box",
                     "weight": 16,
                     "weight_unit": "oz",
                     "width": 6
@@ -2049,6 +2066,7 @@ import WhopSDK
                 dimensionUnit: ShipmentLabelParcelDimensionUnit.in,
                 height: 4,
                 length: 6,
+                packageType: ShipmentLabelParcelPackageType.box,
                 weight: 16,
                 weightUnit: ShipmentLabelParcelWeightUnit.oz,
                 width: 6
@@ -2151,6 +2169,7 @@ import WhopSDK
                     "dimension_unit": "in",
                     "height": 1.1,
                     "length": 1.1,
+                    "package_type": "box",
                     "weight": 1.1,
                     "weight_unit": "oz",
                     "width": 1.1
@@ -2249,6 +2268,7 @@ import WhopSDK
                 dimensionUnit: ShipmentLabelParcelDimensionUnit.in,
                 height: 1.1,
                 length: 1.1,
+                packageType: ShipmentLabelParcelPackageType.box,
                 weight: 1.1,
                 weightUnit: ShipmentLabelParcelWeightUnit.oz,
                 width: 1.1
@@ -2337,6 +2357,7 @@ import WhopSDK
                     "dimension_unit": "in",
                     "height": 4,
                     "length": 6,
+                    "package_type": "box",
                     "weight": 16,
                     "weight_unit": "oz",
                     "width": 6
@@ -2419,6 +2440,7 @@ import WhopSDK
                 dimensionUnit: ShipmentLabelParcelDimensionUnit.in,
                 height: 4,
                 length: 6,
+                packageType: ShipmentLabelParcelPackageType.box,
                 weight: 16,
                 weightUnit: ShipmentLabelParcelWeightUnit.oz,
                 width: 6
@@ -2520,6 +2542,7 @@ import WhopSDK
                     "dimension_unit": "in",
                     "height": 1.1,
                     "length": 1.1,
+                    "package_type": "box",
                     "weight": 1.1,
                     "weight_unit": "oz",
                     "width": 1.1
@@ -2618,6 +2641,7 @@ import WhopSDK
                 dimensionUnit: ShipmentLabelParcelDimensionUnit.in,
                 height: 1.1,
                 length: 1.1,
+                packageType: ShipmentLabelParcelPackageType.box,
                 weight: 1.1,
                 weightUnit: ShipmentLabelParcelWeightUnit.oz,
                 width: 1.1

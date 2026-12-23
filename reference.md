@@ -42928,7 +42928,6 @@ private func main() async throws {
     _ = try await client.shipments.createQuote(request: .init(
         parcel: CreateQuoteShipmentsRequestParcel(
             dimensionUnit: .in,
-            height: 4,
             length: 6,
             weight: 16,
             weightUnit: .oz,
