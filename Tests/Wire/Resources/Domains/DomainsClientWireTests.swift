@@ -467,6 +467,10 @@ import WhopSDK
                                 "campaign_ids"
                               ],
                               "done": true,
+                              "kinds": [
+                                "tracking",
+                                "tracking"
+                              ],
                               "last_spend_date": "last_spend_date",
                               "recording_id": "recording_id",
                               "recording_seconds": 1.1,
@@ -482,6 +486,10 @@ import WhopSDK
                                 "campaign_ids"
                               ],
                               "done": true,
+                              "kinds": [
+                                "tracking",
+                                "tracking"
+                              ],
                               "last_spend_date": "last_spend_date",
                               "recording_id": "recording_id",
                               "recording_seconds": 1.1,
@@ -659,6 +667,10 @@ import WhopSDK
                                 "campaign_ids"
                               ],
                               "done": true,
+                              "kinds": [
+                                "tracking",
+                                "tracking"
+                              ],
                               "last_spend_date": "last_spend_date",
                               "recording_id": "recording_id",
                               "recording_seconds": 1.1,
@@ -674,6 +686,10 @@ import WhopSDK
                                 "campaign_ids"
                               ],
                               "done": true,
+                              "kinds": [
+                                "tracking",
+                                "tracking"
+                              ],
                               "last_spend_date": "last_spend_date",
                               "recording_id": "recording_id",
                               "recording_seconds": 1.1,
@@ -871,6 +887,10 @@ import WhopSDK
                                         "campaign_ids"
                                     ],
                                     done: true,
+                                    kinds: [
+                                        DomainPixelAuditFixKindsItem.tracking,
+                                        DomainPixelAuditFixKindsItem.tracking
+                                    ],
                                     lastSpendDate: Nullable<String>.value("last_spend_date"),
                                     recordingId: Nullable<String>.value("recording_id"),
                                     recordingSeconds: Nullable<Double>.value(1.1),
@@ -886,6 +906,10 @@ import WhopSDK
                                         "campaign_ids"
                                     ],
                                     done: true,
+                                    kinds: [
+                                        DomainPixelAuditFixKindsItem.tracking,
+                                        DomainPixelAuditFixKindsItem.tracking
+                                    ],
                                     lastSpendDate: Nullable<String>.value("last_spend_date"),
                                     recordingId: Nullable<String>.value("recording_id"),
                                     recordingSeconds: Nullable<Double>.value(1.1),
@@ -1065,6 +1089,10 @@ import WhopSDK
                                         "campaign_ids"
                                     ],
                                     done: true,
+                                    kinds: [
+                                        DomainPixelAuditFixKindsItem.tracking,
+                                        DomainPixelAuditFixKindsItem.tracking
+                                    ],
                                     lastSpendDate: Nullable<String>.value("last_spend_date"),
                                     recordingId: Nullable<String>.value("recording_id"),
                                     recordingSeconds: Nullable<Double>.value(1.1),
@@ -1080,6 +1108,10 @@ import WhopSDK
                                         "campaign_ids"
                                     ],
                                     done: true,
+                                    kinds: [
+                                        DomainPixelAuditFixKindsItem.tracking,
+                                        DomainPixelAuditFixKindsItem.tracking
+                                    ],
                                     lastSpendDate: Nullable<String>.value("last_spend_date"),
                                     recordingId: Nullable<String>.value("recording_id"),
                                     recordingSeconds: Nullable<Double>.value(1.1),
@@ -1261,6 +1293,9 @@ import WhopSDK
                             "campaign_ids"
                           ],
                           "done": true,
+                          "kinds": [
+                            "tracking"
+                          ],
                           "last_spend_date": null,
                           "recording_id": null,
                           "recording_seconds": null,
@@ -1458,6 +1493,9 @@ import WhopSDK
                                 "campaign_ids"
                             ],
                             done: true,
+                            kinds: [
+                                DomainPixelAuditFixKindsItem.tracking
+                            ],
                             lastSpendDate: .null,
                             recordingId: .null,
                             recordingSeconds: .null,
@@ -1679,6 +1717,10 @@ import WhopSDK
                             "campaign_ids"
                           ],
                           "done": true,
+                          "kinds": [
+                            "tracking",
+                            "tracking"
+                          ],
                           "last_spend_date": "last_spend_date",
                           "recording_id": "recording_id",
                           "recording_seconds": 1.1,
@@ -1708,6 +1750,10 @@ import WhopSDK
                             "campaign_ids"
                           ],
                           "done": true,
+                          "kinds": [
+                            "tracking",
+                            "tracking"
+                          ],
                           "last_spend_date": "last_spend_date",
                           "recording_id": "recording_id",
                           "recording_seconds": 1.1,
@@ -1933,6 +1979,10 @@ import WhopSDK
                                 "campaign_ids"
                             ],
                             done: true,
+                            kinds: [
+                                DomainPixelAuditFixKindsItem.tracking,
+                                DomainPixelAuditFixKindsItem.tracking
+                            ],
                             lastSpendDate: Nullable<String>.value("last_spend_date"),
                             recordingId: Nullable<String>.value("recording_id"),
                             recordingSeconds: Nullable<Double>.value(1.1),
@@ -1962,6 +2012,10 @@ import WhopSDK
                                 "campaign_ids"
                             ],
                             done: true,
+                            kinds: [
+                                DomainPixelAuditFixKindsItem.tracking,
+                                DomainPixelAuditFixKindsItem.tracking
+                            ],
                             lastSpendDate: Nullable<String>.value("last_spend_date"),
                             recordingId: Nullable<String>.value("recording_id"),
                             recordingSeconds: Nullable<Double>.value(1.1),
@@ -2365,6 +2419,10 @@ import WhopSDK
                             "campaign_ids"
                           ],
                           "done": true,
+                          "kinds": [
+                            "tracking",
+                            "tracking"
+                          ],
                           "last_spend_date": "last_spend_date",
                           "recording_id": "recording_id",
                           "recording_seconds": 1.1,
@@ -2394,6 +2452,10 @@ import WhopSDK
                             "campaign_ids"
                           ],
                           "done": true,
+                          "kinds": [
+                            "tracking",
+                            "tracking"
+                          ],
                           "last_spend_date": "last_spend_date",
                           "recording_id": "recording_id",
                           "recording_seconds": 1.1,
@@ -2619,6 +2681,10 @@ import WhopSDK
                                 "campaign_ids"
                             ],
                             done: true,
+                            kinds: [
+                                DomainPixelAuditFixKindsItem.tracking,
+                                DomainPixelAuditFixKindsItem.tracking
+                            ],
                             lastSpendDate: Nullable<String>.value("last_spend_date"),
                             recordingId: Nullable<String>.value("recording_id"),
                             recordingSeconds: Nullable<Double>.value(1.1),
@@ -2648,6 +2714,10 @@ import WhopSDK
                                 "campaign_ids"
                             ],
                             done: true,
+                            kinds: [
+                                DomainPixelAuditFixKindsItem.tracking,
+                                DomainPixelAuditFixKindsItem.tracking
+                            ],
                             lastSpendDate: Nullable<String>.value("last_spend_date"),
                             recordingId: Nullable<String>.value("recording_id"),
                             recordingSeconds: Nullable<Double>.value(1.1),
@@ -2857,6 +2927,9 @@ import WhopSDK
                             "campaign_ids"
                           ],
                           "done": true,
+                          "kinds": [
+                            "tracking"
+                          ],
                           "last_spend_date": null,
                           "recording_id": null,
                           "recording_seconds": null,
@@ -3054,6 +3127,9 @@ import WhopSDK
                                 "campaign_ids"
                             ],
                             done: true,
+                            kinds: [
+                                DomainPixelAuditFixKindsItem.tracking
+                            ],
                             lastSpendDate: .null,
                             recordingId: .null,
                             recordingSeconds: .null,
@@ -3275,6 +3351,10 @@ import WhopSDK
                             "campaign_ids"
                           ],
                           "done": true,
+                          "kinds": [
+                            "tracking",
+                            "tracking"
+                          ],
                           "last_spend_date": "last_spend_date",
                           "recording_id": "recording_id",
                           "recording_seconds": 1.1,
@@ -3304,6 +3384,10 @@ import WhopSDK
                             "campaign_ids"
                           ],
                           "done": true,
+                          "kinds": [
+                            "tracking",
+                            "tracking"
+                          ],
                           "last_spend_date": "last_spend_date",
                           "recording_id": "recording_id",
                           "recording_seconds": 1.1,
@@ -3529,6 +3613,10 @@ import WhopSDK
                                 "campaign_ids"
                             ],
                             done: true,
+                            kinds: [
+                                DomainPixelAuditFixKindsItem.tracking,
+                                DomainPixelAuditFixKindsItem.tracking
+                            ],
                             lastSpendDate: Nullable<String>.value("last_spend_date"),
                             recordingId: Nullable<String>.value("recording_id"),
                             recordingSeconds: Nullable<Double>.value(1.1),
@@ -3558,6 +3646,10 @@ import WhopSDK
                                 "campaign_ids"
                             ],
                             done: true,
+                            kinds: [
+                                DomainPixelAuditFixKindsItem.tracking,
+                                DomainPixelAuditFixKindsItem.tracking
+                            ],
                             lastSpendDate: Nullable<String>.value("last_spend_date"),
                             recordingId: Nullable<String>.value("recording_id"),
                             recordingSeconds: Nullable<Double>.value(1.1),
@@ -3767,6 +3859,9 @@ import WhopSDK
                             "campaign_ids"
                           ],
                           "done": true,
+                          "kinds": [
+                            "tracking"
+                          ],
                           "last_spend_date": null,
                           "recording_id": null,
                           "recording_seconds": null,
@@ -3964,6 +4059,9 @@ import WhopSDK
                                 "campaign_ids"
                             ],
                             done: true,
+                            kinds: [
+                                DomainPixelAuditFixKindsItem.tracking
+                            ],
                             lastSpendDate: .null,
                             recordingId: .null,
                             recordingSeconds: .null,
@@ -4186,6 +4284,10 @@ import WhopSDK
                             "campaign_ids"
                           ],
                           "done": true,
+                          "kinds": [
+                            "tracking",
+                            "tracking"
+                          ],
                           "last_spend_date": "last_spend_date",
                           "recording_id": "recording_id",
                           "recording_seconds": 1.1,
@@ -4215,6 +4317,10 @@ import WhopSDK
                             "campaign_ids"
                           ],
                           "done": true,
+                          "kinds": [
+                            "tracking",
+                            "tracking"
+                          ],
                           "last_spend_date": "last_spend_date",
                           "recording_id": "recording_id",
                           "recording_seconds": 1.1,
@@ -4440,6 +4546,10 @@ import WhopSDK
                                 "campaign_ids"
                             ],
                             done: true,
+                            kinds: [
+                                DomainPixelAuditFixKindsItem.tracking,
+                                DomainPixelAuditFixKindsItem.tracking
+                            ],
                             lastSpendDate: Nullable<String>.value("last_spend_date"),
                             recordingId: Nullable<String>.value("recording_id"),
                             recordingSeconds: Nullable<Double>.value(1.1),
@@ -4469,6 +4579,10 @@ import WhopSDK
                                 "campaign_ids"
                             ],
                             done: true,
+                            kinds: [
+                                DomainPixelAuditFixKindsItem.tracking,
+                                DomainPixelAuditFixKindsItem.tracking
+                            ],
                             lastSpendDate: Nullable<String>.value("last_spend_date"),
                             recordingId: Nullable<String>.value("recording_id"),
                             recordingSeconds: Nullable<Double>.value(1.1),
@@ -4679,6 +4793,9 @@ import WhopSDK
                             "campaign_ids"
                           ],
                           "done": true,
+                          "kinds": [
+                            "tracking"
+                          ],
                           "last_spend_date": null,
                           "recording_id": null,
                           "recording_seconds": null,
@@ -4876,6 +4993,9 @@ import WhopSDK
                                 "campaign_ids"
                             ],
                             done: true,
+                            kinds: [
+                                DomainPixelAuditFixKindsItem.tracking
+                            ],
                             lastSpendDate: .null,
                             recordingId: .null,
                             recordingSeconds: .null,
@@ -5098,6 +5218,10 @@ import WhopSDK
                             "campaign_ids"
                           ],
                           "done": true,
+                          "kinds": [
+                            "tracking",
+                            "tracking"
+                          ],
                           "last_spend_date": "last_spend_date",
                           "recording_id": "recording_id",
                           "recording_seconds": 1.1,
@@ -5127,6 +5251,10 @@ import WhopSDK
                             "campaign_ids"
                           ],
                           "done": true,
+                          "kinds": [
+                            "tracking",
+                            "tracking"
+                          ],
                           "last_spend_date": "last_spend_date",
                           "recording_id": "recording_id",
                           "recording_seconds": 1.1,
@@ -5352,6 +5480,10 @@ import WhopSDK
                                 "campaign_ids"
                             ],
                             done: true,
+                            kinds: [
+                                DomainPixelAuditFixKindsItem.tracking,
+                                DomainPixelAuditFixKindsItem.tracking
+                            ],
                             lastSpendDate: Nullable<String>.value("last_spend_date"),
                             recordingId: Nullable<String>.value("recording_id"),
                             recordingSeconds: Nullable<Double>.value(1.1),
@@ -5381,6 +5513,10 @@ import WhopSDK
                                 "campaign_ids"
                             ],
                             done: true,
+                            kinds: [
+                                DomainPixelAuditFixKindsItem.tracking,
+                                DomainPixelAuditFixKindsItem.tracking
+                            ],
                             lastSpendDate: Nullable<String>.value("last_spend_date"),
                             recordingId: Nullable<String>.value("recording_id"),
                             recordingSeconds: Nullable<Double>.value(1.1),

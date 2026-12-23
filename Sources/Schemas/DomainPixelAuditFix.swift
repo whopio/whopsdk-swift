@@ -6,6 +6,7 @@ public struct DomainPixelAuditFix: Codable, Hashable, Sendable {
     public let campaignIds: [String]
     /// Whether the account's campaigns already have the change `action` makes: the daily budget is the recommended amount, or the ad group is paused. A done fix has no `action`. `false` when you can't read the account's ad campaigns.
     public let done: Bool
+    public let kinds: [DomainPixelAuditFixKindsItem]
     /// The last day those campaigns spent, as an ISO 8601 date. `null` when they spent nothing in the last 30 days.
     public let lastSpendDate: Nullable<String>
     /// The recording that shows the problem, from `recordings`. `null` when no recording shows it.
@@ -27,6 +28,7 @@ public struct DomainPixelAuditFix: Codable, Hashable, Sendable {
         action: Nullable<DomainPixelAuditFixAction>,
         campaignIds: [String],
         done: Bool,
+        kinds: [DomainPixelAuditFixKindsItem],
         lastSpendDate: Nullable<String>,
         recordingId: Nullable<String>,
         recordingSeconds: Nullable<Double>,
@@ -39,6 +41,7 @@ public struct DomainPixelAuditFix: Codable, Hashable, Sendable {
         self.action = action
         self.campaignIds = campaignIds
         self.done = done
+        self.kinds = kinds
         self.lastSpendDate = lastSpendDate
         self.recordingId = recordingId
         self.recordingSeconds = recordingSeconds
@@ -54,6 +57,7 @@ public struct DomainPixelAuditFix: Codable, Hashable, Sendable {
         self.action = try container.decode(Nullable<DomainPixelAuditFixAction>.self, forKey: .action)
         self.campaignIds = try container.decode([String].self, forKey: .campaignIds)
         self.done = try container.decode(Bool.self, forKey: .done)
+        self.kinds = try container.decode([DomainPixelAuditFixKindsItem].self, forKey: .kinds)
         self.lastSpendDate = try container.decode(Nullable<String>.self, forKey: .lastSpendDate)
         self.recordingId = try container.decode(Nullable<String>.self, forKey: .recordingId)
         self.recordingSeconds = try container.decode(Nullable<Double>.self, forKey: .recordingSeconds)
@@ -70,6 +74,7 @@ public struct DomainPixelAuditFix: Codable, Hashable, Sendable {
         try container.encode(self.action, forKey: .action)
         try container.encode(self.campaignIds, forKey: .campaignIds)
         try container.encode(self.done, forKey: .done)
+        try container.encode(self.kinds, forKey: .kinds)
         try container.encode(self.lastSpendDate, forKey: .lastSpendDate)
         try container.encode(self.recordingId, forKey: .recordingId)
         try container.encode(self.recordingSeconds, forKey: .recordingSeconds)
@@ -84,6 +89,7 @@ public struct DomainPixelAuditFix: Codable, Hashable, Sendable {
         case action
         case campaignIds = "campaign_ids"
         case done
+        case kinds
         case lastSpendDate = "last_spend_date"
         case recordingId = "recording_id"
         case recordingSeconds = "recording_seconds"

@@ -1442,6 +1442,7 @@ Sources/Schemas/DomainPixelAudit.swift
 Sources/Schemas/DomainPixelAuditFix.swift
 Sources/Schemas/DomainPixelAuditFixAction.swift
 Sources/Schemas/DomainPixelAuditFixActionType.swift
+Sources/Schemas/DomainPixelAuditFixKindsItem.swift
 Sources/Schemas/DomainPixelAuditRecording.swift
 Sources/Schemas/DomainPixelAuditStatus.swift
 Sources/Schemas/DomainPixelAuditVerdict.swift
