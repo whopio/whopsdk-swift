@@ -1544,6 +1544,7 @@ Sources/Schemas/ExperimentControl.swift
 Sources/Schemas/ExperimentDecisionMode.swift
 Sources/Schemas/ExperimentExposure.swift
 Sources/Schemas/ExperimentExposureBatch.swift
+Sources/Schemas/ExperimentExposureBatchErrorsValue.swift
 Sources/Schemas/ExperimentKind.swift
 Sources/Schemas/ExperimentReading.swift
 Sources/Schemas/ExperimentReadingDirection.swift
