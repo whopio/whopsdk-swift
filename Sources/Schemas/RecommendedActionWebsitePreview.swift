@@ -13,6 +13,7 @@ public struct RecommendedActionWebsitePreview: Codable, Hashable, Sendable {
     /// Flag key of the experiment the drafted build gates its change on. `null` when the change shows to every visitor.
     public let flagKey: Nullable<String>
     public let pagePaths: [String]
+    public let seoChanges: [RecommendedActionSeoChange]
     /// Percentage of visitors who see the drafted build during the test, such as `50`. `null` when running the action publishes the drafted build to every visitor.
     public let trafficPercent: Nullable<Int>
     /// Additional properties that are not explicitly defined in the schema
@@ -26,6 +27,7 @@ public struct RecommendedActionWebsitePreview: Codable, Hashable, Sendable {
         draftBuildId: String,
         flagKey: Nullable<String>,
         pagePaths: [String],
+        seoChanges: [RecommendedActionSeoChange],
         trafficPercent: Nullable<Int>,
         additionalProperties: [String: JSONValue] = .init()
     ) {
@@ -36,6 +38,7 @@ public struct RecommendedActionWebsitePreview: Codable, Hashable, Sendable {
         self.draftBuildId = draftBuildId
         self.flagKey = flagKey
         self.pagePaths = pagePaths
+        self.seoChanges = seoChanges
         self.trafficPercent = trafficPercent
         self.additionalProperties = additionalProperties
     }
@@ -49,6 +52,7 @@ public struct RecommendedActionWebsitePreview: Codable, Hashable, Sendable {
         self.draftBuildId = try container.decode(String.self, forKey: .draftBuildId)
         self.flagKey = try container.decode(Nullable<String>.self, forKey: .flagKey)
         self.pagePaths = try container.decode([String].self, forKey: .pagePaths)
+        self.seoChanges = try container.decode([RecommendedActionSeoChange].self, forKey: .seoChanges)
         self.trafficPercent = try container.decode(Nullable<Int>.self, forKey: .trafficPercent)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
@@ -63,6 +67,7 @@ public struct RecommendedActionWebsitePreview: Codable, Hashable, Sendable {
         try container.encode(self.draftBuildId, forKey: .draftBuildId)
         try container.encode(self.flagKey, forKey: .flagKey)
         try container.encode(self.pagePaths, forKey: .pagePaths)
+        try container.encode(self.seoChanges, forKey: .seoChanges)
         try container.encode(self.trafficPercent, forKey: .trafficPercent)
     }
 
@@ -75,6 +80,7 @@ public struct RecommendedActionWebsitePreview: Codable, Hashable, Sendable {
         case draftBuildId = "draft_build_id"
         case flagKey = "flag_key"
         case pagePaths = "page_paths"
+        case seoChanges = "seo_changes"
         case trafficPercent = "traffic_percent"
     }
 }

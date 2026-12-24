@@ -3368,6 +3368,8 @@ Sources/Schemas/RecommendedActionCheckoutChangePreview.swift
 Sources/Schemas/RecommendedActionCheckoutPreviewSide.swift
 Sources/Schemas/RecommendedActionEmailPreview.swift
 Sources/Schemas/RecommendedActionPreview.swift
+Sources/Schemas/RecommendedActionSeoChange.swift
+Sources/Schemas/RecommendedActionSeoPage.swift
 Sources/Schemas/RecommendedActionStat.swift
 Sources/Schemas/RecommendedActionStatDirection.swift
 Sources/Schemas/RecommendedActionStatus.swift

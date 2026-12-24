@@ -30,6 +30,23 @@ import WhopSDK
                         "page_paths": [
                           "/"
                         ],
+                        "seo_changes": [
+                          {
+                            "after": {
+                              "description": null,
+                              "heading": null,
+                              "images_missing_alt": 1,
+                              "title": null
+                            },
+                            "before": {
+                              "description": null,
+                              "heading": null,
+                              "images_missing_alt": 1,
+                              "title": null
+                            },
+                            "path": "path"
+                          }
+                        ],
                         "traffic_percent": 50
                       },
                       "reasoning": "Visitors who reach your pricing section buy at 4.1%, but 62% leave the home page before they scroll to it. Showing before and after detailing photos first helps drivers see the finish.",
@@ -174,6 +191,23 @@ import WhopSDK
                             flagKey: Nullable<String>.value("ei_reca_8kq2mztv4nlp"),
                             pagePaths: [
                                 "/"
+                            ],
+                            seoChanges: [
+                                RecommendedActionSeoChange(
+                                    after: RecommendedActionSeoPage(
+                                        description: .null,
+                                        heading: .null,
+                                        imagesMissingAlt: 1,
+                                        title: .null
+                                    ),
+                                    before: RecommendedActionSeoPage(
+                                        description: .null,
+                                        heading: .null,
+                                        imagesMissingAlt: 1,
+                                        title: .null
+                                    ),
+                                    path: "path"
+                                )
                             ],
                             trafficPercent: Nullable<Int>.value(50)
                         )
@@ -336,6 +370,38 @@ import WhopSDK
                           "page_paths",
                           "page_paths"
                         ],
+                        "seo_changes": [
+                          {
+                            "after": {
+                              "description": "description",
+                              "heading": "heading",
+                              "images_missing_alt": 1,
+                              "title": "title"
+                            },
+                            "before": {
+                              "description": "description",
+                              "heading": "heading",
+                              "images_missing_alt": 1,
+                              "title": "title"
+                            },
+                            "path": "path"
+                          },
+                          {
+                            "after": {
+                              "description": "description",
+                              "heading": "heading",
+                              "images_missing_alt": 1,
+                              "title": "title"
+                            },
+                            "before": {
+                              "description": "description",
+                              "heading": "heading",
+                              "images_missing_alt": 1,
+                              "title": "title"
+                            },
+                            "path": "path"
+                          }
+                        ],
                         "traffic_percent": 1
                       },
                       "reasoning": "reasoning",
@@ -420,6 +486,38 @@ import WhopSDK
                         "page_paths": [
                           "page_paths",
                           "page_paths"
+                        ],
+                        "seo_changes": [
+                          {
+                            "after": {
+                              "description": "description",
+                              "heading": "heading",
+                              "images_missing_alt": 1,
+                              "title": "title"
+                            },
+                            "before": {
+                              "description": "description",
+                              "heading": "heading",
+                              "images_missing_alt": 1,
+                              "title": "title"
+                            },
+                            "path": "path"
+                          },
+                          {
+                            "after": {
+                              "description": "description",
+                              "heading": "heading",
+                              "images_missing_alt": 1,
+                              "title": "title"
+                            },
+                            "before": {
+                              "description": "description",
+                              "heading": "heading",
+                              "images_missing_alt": 1,
+                              "title": "title"
+                            },
+                            "path": "path"
+                          }
                         ],
                         "traffic_percent": 1
                       },
@@ -525,6 +623,38 @@ import WhopSDK
                                 "page_paths",
                                 "page_paths"
                             ],
+                            seoChanges: [
+                                RecommendedActionSeoChange(
+                                    after: RecommendedActionSeoPage(
+                                        description: Nullable<String>.value("description"),
+                                        heading: Nullable<String>.value("heading"),
+                                        imagesMissingAlt: 1,
+                                        title: Nullable<String>.value("title")
+                                    ),
+                                    before: RecommendedActionSeoPage(
+                                        description: Nullable<String>.value("description"),
+                                        heading: Nullable<String>.value("heading"),
+                                        imagesMissingAlt: 1,
+                                        title: Nullable<String>.value("title")
+                                    ),
+                                    path: "path"
+                                ),
+                                RecommendedActionSeoChange(
+                                    after: RecommendedActionSeoPage(
+                                        description: Nullable<String>.value("description"),
+                                        heading: Nullable<String>.value("heading"),
+                                        imagesMissingAlt: 1,
+                                        title: Nullable<String>.value("title")
+                                    ),
+                                    before: RecommendedActionSeoPage(
+                                        description: Nullable<String>.value("description"),
+                                        heading: Nullable<String>.value("heading"),
+                                        imagesMissingAlt: 1,
+                                        title: Nullable<String>.value("title")
+                                    ),
+                                    path: "path"
+                                )
+                            ],
                             trafficPercent: Nullable<Int>.value(1)
                         )
                     )),
@@ -619,6 +749,38 @@ import WhopSDK
                             pagePaths: [
                                 "page_paths",
                                 "page_paths"
+                            ],
+                            seoChanges: [
+                                RecommendedActionSeoChange(
+                                    after: RecommendedActionSeoPage(
+                                        description: Nullable<String>.value("description"),
+                                        heading: Nullable<String>.value("heading"),
+                                        imagesMissingAlt: 1,
+                                        title: Nullable<String>.value("title")
+                                    ),
+                                    before: RecommendedActionSeoPage(
+                                        description: Nullable<String>.value("description"),
+                                        heading: Nullable<String>.value("heading"),
+                                        imagesMissingAlt: 1,
+                                        title: Nullable<String>.value("title")
+                                    ),
+                                    path: "path"
+                                ),
+                                RecommendedActionSeoChange(
+                                    after: RecommendedActionSeoPage(
+                                        description: Nullable<String>.value("description"),
+                                        heading: Nullable<String>.value("heading"),
+                                        imagesMissingAlt: 1,
+                                        title: Nullable<String>.value("title")
+                                    ),
+                                    before: RecommendedActionSeoPage(
+                                        description: Nullable<String>.value("description"),
+                                        heading: Nullable<String>.value("heading"),
+                                        imagesMissingAlt: 1,
+                                        title: Nullable<String>.value("title")
+                                    ),
+                                    path: "path"
+                                )
                             ],
                             trafficPercent: Nullable<Int>.value(1)
                         )
@@ -725,6 +887,23 @@ import WhopSDK
                     "flag_key": "ei_reca_8kq2mztv4nlp",
                     "page_paths": [
                       "/"
+                    ],
+                    "seo_changes": [
+                      {
+                        "after": {
+                          "description": null,
+                          "heading": null,
+                          "images_missing_alt": 1,
+                          "title": null
+                        },
+                        "before": {
+                          "description": null,
+                          "heading": null,
+                          "images_missing_alt": 1,
+                          "title": null
+                        },
+                        "path": "path"
+                      }
                     ],
                     "traffic_percent": 50
                   },
@@ -860,6 +1039,23 @@ import WhopSDK
                     flagKey: Nullable<String>.value("ei_reca_8kq2mztv4nlp"),
                     pagePaths: [
                         "/"
+                    ],
+                    seoChanges: [
+                        RecommendedActionSeoChange(
+                            after: RecommendedActionSeoPage(
+                                description: .null,
+                                heading: .null,
+                                imagesMissingAlt: 1,
+                                title: .null
+                            ),
+                            before: RecommendedActionSeoPage(
+                                description: .null,
+                                heading: .null,
+                                imagesMissingAlt: 1,
+                                title: .null
+                            ),
+                            path: "path"
+                        )
                     ],
                     trafficPercent: Nullable<Int>.value(50)
                 )
@@ -1015,6 +1211,38 @@ import WhopSDK
                       "page_paths",
                       "page_paths"
                     ],
+                    "seo_changes": [
+                      {
+                        "after": {
+                          "description": "description",
+                          "heading": "heading",
+                          "images_missing_alt": 1,
+                          "title": "title"
+                        },
+                        "before": {
+                          "description": "description",
+                          "heading": "heading",
+                          "images_missing_alt": 1,
+                          "title": "title"
+                        },
+                        "path": "path"
+                      },
+                      {
+                        "after": {
+                          "description": "description",
+                          "heading": "heading",
+                          "images_missing_alt": 1,
+                          "title": "title"
+                        },
+                        "before": {
+                          "description": "description",
+                          "heading": "heading",
+                          "images_missing_alt": 1,
+                          "title": "title"
+                        },
+                        "path": "path"
+                      }
+                    ],
                     "traffic_percent": 1
                   },
                   "reasoning": "reasoning",
@@ -1108,6 +1336,38 @@ import WhopSDK
                     pagePaths: [
                         "page_paths",
                         "page_paths"
+                    ],
+                    seoChanges: [
+                        RecommendedActionSeoChange(
+                            after: RecommendedActionSeoPage(
+                                description: Nullable<String>.value("description"),
+                                heading: Nullable<String>.value("heading"),
+                                imagesMissingAlt: 1,
+                                title: Nullable<String>.value("title")
+                            ),
+                            before: RecommendedActionSeoPage(
+                                description: Nullable<String>.value("description"),
+                                heading: Nullable<String>.value("heading"),
+                                imagesMissingAlt: 1,
+                                title: Nullable<String>.value("title")
+                            ),
+                            path: "path"
+                        ),
+                        RecommendedActionSeoChange(
+                            after: RecommendedActionSeoPage(
+                                description: Nullable<String>.value("description"),
+                                heading: Nullable<String>.value("heading"),
+                                imagesMissingAlt: 1,
+                                title: Nullable<String>.value("title")
+                            ),
+                            before: RecommendedActionSeoPage(
+                                description: Nullable<String>.value("description"),
+                                heading: Nullable<String>.value("heading"),
+                                imagesMissingAlt: 1,
+                                title: Nullable<String>.value("title")
+                            ),
+                            path: "path"
+                        )
                     ],
                     trafficPercent: Nullable<Int>.value(1)
                 )
@@ -1210,6 +1470,23 @@ import WhopSDK
                     "page_paths": [
                       "/"
                     ],
+                    "seo_changes": [
+                      {
+                        "after": {
+                          "description": null,
+                          "heading": null,
+                          "images_missing_alt": 1,
+                          "title": null
+                        },
+                        "before": {
+                          "description": null,
+                          "heading": null,
+                          "images_missing_alt": 1,
+                          "title": null
+                        },
+                        "path": "path"
+                      }
+                    ],
                     "traffic_percent": 50
                   },
                   "reasoning": "Visitors who reach your pricing section buy, but most leave the home page before they scroll to it.",
@@ -1277,6 +1554,23 @@ import WhopSDK
                     flagKey: Nullable<String>.value("ei_reca_xxxxxxxxxxxxxx"),
                     pagePaths: [
                         "/"
+                    ],
+                    seoChanges: [
+                        RecommendedActionSeoChange(
+                            after: RecommendedActionSeoPage(
+                                description: .null,
+                                heading: .null,
+                                imagesMissingAlt: 1,
+                                title: .null
+                            ),
+                            before: RecommendedActionSeoPage(
+                                description: .null,
+                                heading: .null,
+                                imagesMissingAlt: 1,
+                                title: .null
+                            ),
+                            path: "path"
+                        )
                     ],
                     trafficPercent: Nullable<Int>.value(50)
                 )
@@ -1361,6 +1655,38 @@ import WhopSDK
                     "page_paths": [
                       "page_paths",
                       "page_paths"
+                    ],
+                    "seo_changes": [
+                      {
+                        "after": {
+                          "description": "description",
+                          "heading": "heading",
+                          "images_missing_alt": 1,
+                          "title": "title"
+                        },
+                        "before": {
+                          "description": "description",
+                          "heading": "heading",
+                          "images_missing_alt": 1,
+                          "title": "title"
+                        },
+                        "path": "path"
+                      },
+                      {
+                        "after": {
+                          "description": "description",
+                          "heading": "heading",
+                          "images_missing_alt": 1,
+                          "title": "title"
+                        },
+                        "before": {
+                          "description": "description",
+                          "heading": "heading",
+                          "images_missing_alt": 1,
+                          "title": "title"
+                        },
+                        "path": "path"
+                      }
                     ],
                     "traffic_percent": 1
                   },
@@ -1455,6 +1781,38 @@ import WhopSDK
                     pagePaths: [
                         "page_paths",
                         "page_paths"
+                    ],
+                    seoChanges: [
+                        RecommendedActionSeoChange(
+                            after: RecommendedActionSeoPage(
+                                description: Nullable<String>.value("description"),
+                                heading: Nullable<String>.value("heading"),
+                                imagesMissingAlt: 1,
+                                title: Nullable<String>.value("title")
+                            ),
+                            before: RecommendedActionSeoPage(
+                                description: Nullable<String>.value("description"),
+                                heading: Nullable<String>.value("heading"),
+                                imagesMissingAlt: 1,
+                                title: Nullable<String>.value("title")
+                            ),
+                            path: "path"
+                        ),
+                        RecommendedActionSeoChange(
+                            after: RecommendedActionSeoPage(
+                                description: Nullable<String>.value("description"),
+                                heading: Nullable<String>.value("heading"),
+                                imagesMissingAlt: 1,
+                                title: Nullable<String>.value("title")
+                            ),
+                            before: RecommendedActionSeoPage(
+                                description: Nullable<String>.value("description"),
+                                heading: Nullable<String>.value("heading"),
+                                imagesMissingAlt: 1,
+                                title: Nullable<String>.value("title")
+                            ),
+                            path: "path"
+                        )
                     ],
                     trafficPercent: Nullable<Int>.value(1)
                 )
@@ -1566,6 +1924,23 @@ import WhopSDK
                     "flag_key": "ei_reca_8kq2mztv4nlp",
                     "page_paths": [
                       "/"
+                    ],
+                    "seo_changes": [
+                      {
+                        "after": {
+                          "description": null,
+                          "heading": null,
+                          "images_missing_alt": 1,
+                          "title": null
+                        },
+                        "before": {
+                          "description": null,
+                          "heading": null,
+                          "images_missing_alt": 1,
+                          "title": null
+                        },
+                        "path": "path"
+                      }
                     ],
                     "traffic_percent": 50
                   },
@@ -1701,6 +2076,23 @@ import WhopSDK
                     flagKey: Nullable<String>.value("ei_reca_8kq2mztv4nlp"),
                     pagePaths: [
                         "/"
+                    ],
+                    seoChanges: [
+                        RecommendedActionSeoChange(
+                            after: RecommendedActionSeoPage(
+                                description: .null,
+                                heading: .null,
+                                imagesMissingAlt: 1,
+                                title: .null
+                            ),
+                            before: RecommendedActionSeoPage(
+                                description: .null,
+                                heading: .null,
+                                imagesMissingAlt: 1,
+                                title: .null
+                            ),
+                            path: "path"
+                        )
                     ],
                     trafficPercent: Nullable<Int>.value(50)
                 )
@@ -1856,6 +2248,38 @@ import WhopSDK
                       "page_paths",
                       "page_paths"
                     ],
+                    "seo_changes": [
+                      {
+                        "after": {
+                          "description": "description",
+                          "heading": "heading",
+                          "images_missing_alt": 1,
+                          "title": "title"
+                        },
+                        "before": {
+                          "description": "description",
+                          "heading": "heading",
+                          "images_missing_alt": 1,
+                          "title": "title"
+                        },
+                        "path": "path"
+                      },
+                      {
+                        "after": {
+                          "description": "description",
+                          "heading": "heading",
+                          "images_missing_alt": 1,
+                          "title": "title"
+                        },
+                        "before": {
+                          "description": "description",
+                          "heading": "heading",
+                          "images_missing_alt": 1,
+                          "title": "title"
+                        },
+                        "path": "path"
+                      }
+                    ],
                     "traffic_percent": 1
                   },
                   "reasoning": "reasoning",
@@ -1949,6 +2373,38 @@ import WhopSDK
                     pagePaths: [
                         "page_paths",
                         "page_paths"
+                    ],
+                    seoChanges: [
+                        RecommendedActionSeoChange(
+                            after: RecommendedActionSeoPage(
+                                description: Nullable<String>.value("description"),
+                                heading: Nullable<String>.value("heading"),
+                                imagesMissingAlt: 1,
+                                title: Nullable<String>.value("title")
+                            ),
+                            before: RecommendedActionSeoPage(
+                                description: Nullable<String>.value("description"),
+                                heading: Nullable<String>.value("heading"),
+                                imagesMissingAlt: 1,
+                                title: Nullable<String>.value("title")
+                            ),
+                            path: "path"
+                        ),
+                        RecommendedActionSeoChange(
+                            after: RecommendedActionSeoPage(
+                                description: Nullable<String>.value("description"),
+                                heading: Nullable<String>.value("heading"),
+                                imagesMissingAlt: 1,
+                                title: Nullable<String>.value("title")
+                            ),
+                            before: RecommendedActionSeoPage(
+                                description: Nullable<String>.value("description"),
+                                heading: Nullable<String>.value("heading"),
+                                imagesMissingAlt: 1,
+                                title: Nullable<String>.value("title")
+                            ),
+                            path: "path"
+                        )
                     ],
                     trafficPercent: Nullable<Int>.value(1)
                 )
@@ -2050,6 +2506,23 @@ import WhopSDK
                     "flag_key": "ei_reca_8kq2mztv4nlp",
                     "page_paths": [
                       "/"
+                    ],
+                    "seo_changes": [
+                      {
+                        "after": {
+                          "description": null,
+                          "heading": null,
+                          "images_missing_alt": 1,
+                          "title": null
+                        },
+                        "before": {
+                          "description": null,
+                          "heading": null,
+                          "images_missing_alt": 1,
+                          "title": null
+                        },
+                        "path": "path"
+                      }
                     ],
                     "traffic_percent": 50
                   },
@@ -2185,6 +2658,23 @@ import WhopSDK
                     flagKey: Nullable<String>.value("ei_reca_8kq2mztv4nlp"),
                     pagePaths: [
                         "/"
+                    ],
+                    seoChanges: [
+                        RecommendedActionSeoChange(
+                            after: RecommendedActionSeoPage(
+                                description: .null,
+                                heading: .null,
+                                imagesMissingAlt: 1,
+                                title: .null
+                            ),
+                            before: RecommendedActionSeoPage(
+                                description: .null,
+                                heading: .null,
+                                imagesMissingAlt: 1,
+                                title: .null
+                            ),
+                            path: "path"
+                        )
                     ],
                     trafficPercent: Nullable<Int>.value(50)
                 )
@@ -2340,6 +2830,38 @@ import WhopSDK
                       "page_paths",
                       "page_paths"
                     ],
+                    "seo_changes": [
+                      {
+                        "after": {
+                          "description": "description",
+                          "heading": "heading",
+                          "images_missing_alt": 1,
+                          "title": "title"
+                        },
+                        "before": {
+                          "description": "description",
+                          "heading": "heading",
+                          "images_missing_alt": 1,
+                          "title": "title"
+                        },
+                        "path": "path"
+                      },
+                      {
+                        "after": {
+                          "description": "description",
+                          "heading": "heading",
+                          "images_missing_alt": 1,
+                          "title": "title"
+                        },
+                        "before": {
+                          "description": "description",
+                          "heading": "heading",
+                          "images_missing_alt": 1,
+                          "title": "title"
+                        },
+                        "path": "path"
+                      }
+                    ],
                     "traffic_percent": 1
                   },
                   "reasoning": "reasoning",
@@ -2433,6 +2955,38 @@ import WhopSDK
                     pagePaths: [
                         "page_paths",
                         "page_paths"
+                    ],
+                    seoChanges: [
+                        RecommendedActionSeoChange(
+                            after: RecommendedActionSeoPage(
+                                description: Nullable<String>.value("description"),
+                                heading: Nullable<String>.value("heading"),
+                                imagesMissingAlt: 1,
+                                title: Nullable<String>.value("title")
+                            ),
+                            before: RecommendedActionSeoPage(
+                                description: Nullable<String>.value("description"),
+                                heading: Nullable<String>.value("heading"),
+                                imagesMissingAlt: 1,
+                                title: Nullable<String>.value("title")
+                            ),
+                            path: "path"
+                        ),
+                        RecommendedActionSeoChange(
+                            after: RecommendedActionSeoPage(
+                                description: Nullable<String>.value("description"),
+                                heading: Nullable<String>.value("heading"),
+                                imagesMissingAlt: 1,
+                                title: Nullable<String>.value("title")
+                            ),
+                            before: RecommendedActionSeoPage(
+                                description: Nullable<String>.value("description"),
+                                heading: Nullable<String>.value("heading"),
+                                imagesMissingAlt: 1,
+                                title: Nullable<String>.value("title")
+                            ),
+                            path: "path"
+                        )
                     ],
                     trafficPercent: Nullable<Int>.value(1)
                 )
