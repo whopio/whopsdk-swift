@@ -60,6 +60,7 @@ Sources/Requests/Requests+CreateAdGroupsRequest.swift
 Sources/Requests/Requests+CreateAdPixelsRequest.swift
 Sources/Requests/Requests+CreateAdsRequest.swift
 Sources/Requests/Requests+CreateAffiliatesRequest.swift
+Sources/Requests/Requests+CreateAiChatMessagesRequest.swift
 Sources/Requests/Requests+CreateAiChatsRequest.swift
 Sources/Requests/Requests+CreateApiKeysRequest.swift
 Sources/Requests/Requests+CreateAppBuildsRequest.swift
@@ -261,6 +262,7 @@ Sources/Resources/AdPixels/AdPixelsClient.swift
 Sources/Resources/Ads/AdsClient.swift
 Sources/Resources/Affiliates/AffiliatesClient.swift
 Sources/Resources/Affiliates/Overrides/OverridesClient.swift
+Sources/Resources/AiChatMessages/AiChatMessagesClient.swift
 Sources/Resources/AiChats/AiChatsClient.swift
 Sources/Resources/ApiKeys/ApiKeysClient.swift
 Sources/Resources/ApiLogs/ApiLogsClient.swift
@@ -613,6 +615,8 @@ Sources/Schemas/AiChat.swift
 Sources/Schemas/AiChatAgentIdentifiers.swift
 Sources/Schemas/AiChatListItem.swift
 Sources/Schemas/AiChatListItemUser.swift
+Sources/Schemas/AiChatMessage.swift
+Sources/Schemas/AiChatMessageRole.swift
 Sources/Schemas/AiChatMessageSourceTypes.swift
 Sources/Schemas/AiChatNotificationPreferences.swift
 Sources/Schemas/AiChatUser.swift
@@ -1812,6 +1816,8 @@ Sources/Schemas/ListAdsRequestStatus.swift
 Sources/Schemas/ListAdsResponse.swift
 Sources/Schemas/ListAdsResponsePageInfo.swift
 Sources/Schemas/ListAffiliatesResponse.swift
+Sources/Schemas/ListAiChatMessagesResponse.swift
+Sources/Schemas/ListAiChatMessagesResponsePageInfo.swift
 Sources/Schemas/ListAiChatsResponse.swift
 Sources/Schemas/ListAiChatsResponsePageInfo.swift
 Sources/Schemas/ListApiKeysRequestCreatedAfter.swift
@@ -4375,6 +4381,7 @@ Tests/Wire/Resources/AdPixels/AdPixelsClientWireTests.swift
 Tests/Wire/Resources/Ads/AdsClientWireTests.swift
 Tests/Wire/Resources/Affiliates/AffiliatesClientWireTests.swift
 Tests/Wire/Resources/Affiliates/Overrides/OverridesClientWireTests.swift
+Tests/Wire/Resources/AiChatMessages/AiChatMessagesClientWireTests.swift
 Tests/Wire/Resources/AiChats/AiChatsClientWireTests.swift
 Tests/Wire/Resources/ApiKeys/ApiKeysClientWireTests.swift
 Tests/Wire/Resources/ApiLogs/ApiLogsClientWireTests.swift

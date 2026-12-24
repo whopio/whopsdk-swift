@@ -10,6 +10,7 @@ public final class Whop: Sendable {
     public let ads: AdsClient
     public let adPixels: AdPixelsClient
     public let affiliates: AffiliatesClient
+    public let aiChatMessages: AiChatMessagesClient
     public let aiChats: AiChatsClient
     public let apiKeys: ApiKeysClient
     public let apiLogs: ApiLogsClient
@@ -224,6 +225,7 @@ public final class Whop: Sendable {
         self.ads = AdsClient(config: config)
         self.adPixels = AdPixelsClient(config: config)
         self.affiliates = AffiliatesClient(config: config)
+        self.aiChatMessages = AiChatMessagesClient(config: config)
         self.aiChats = AiChatsClient(config: config)
         self.apiKeys = ApiKeysClient(config: config)
         self.apiLogs = ApiLogsClient(config: config)

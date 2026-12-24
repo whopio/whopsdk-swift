@@ -5006,6 +5006,158 @@ try await main()
 </dl>
 </details>
 
+## AI Chat Messages
+<details><summary><code>client.aiChatMessages.<a href="/Sources/Resources/AiChatMessages/AiChatMessagesClient.swift">list</a>(aiChatId: String, requestOptions: RequestOptions?) -> ListAiChatMessagesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists every message of one Whop AI chat, oldest first, in one page.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.aiChatMessages.list(aiChatId: "ai_chat_id")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**aiChatId:** `String` — The AI chat to list messages for, prefixed `aich_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.aiChatMessages.<a href="/Sources/Resources/AiChatMessages/AiChatMessagesClient.swift">create</a>(request: Requests.CreateAiChatMessagesRequest, requestOptions: RequestOptions?) -> AiChatMessage</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sends a user message to one of the authenticated user's Whop AI chats and starts an agent reply.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.aiChatMessages.create(request: .init(
+        aiChatId: "aich_xxxxxxxxxxxxxx",
+        text: "Can you check my payout status?"
+    ))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Requests.CreateAiChatMessagesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## AiChats
 <details><summary><code>client.aiChats.<a href="/Sources/Resources/AiChats/AiChatsClient.swift">list</a>(first: Int?, after: String?, last: Int?, before: String?, agentIdentifier: AiChatAgentIdentifiers?, accountId: String?, onlyActiveCrons: Bool?, requestOptions: RequestOptions?) -> ListAiChatsResponse</code></summary>
 <dl>
