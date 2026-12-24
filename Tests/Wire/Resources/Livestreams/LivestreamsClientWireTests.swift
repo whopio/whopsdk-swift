@@ -33,6 +33,7 @@ import WhopSDK
                               "user_name": "Dana Whitfield"
                             },
                             "offset_seconds": 1412,
+                            "thumbnail_url": "https://img.whop.com/livestream-moment.jpeg",
                             "title": "Marcus demonstrates the ceramic coating process"
                           }
                         ],
@@ -86,6 +87,7 @@ import WhopSDK
                                     userName: Nullable<String>.value("Dana Whitfield")
                                 ),
                                 offsetSeconds: 1412,
+                                thumbnailUrl: Nullable<String>.value("https://img.whop.com/livestream-moment.jpeg"),
                                 title: "Marcus demonstrates the ceramic coating process"
                             )
                         ],
@@ -144,6 +146,7 @@ import WhopSDK
                               "user_name": "user_name"
                             },
                             "offset_seconds": 1,
+                            "thumbnail_url": "thumbnail_url",
                             "title": "title"
                           },
                           {
@@ -155,6 +158,7 @@ import WhopSDK
                               "user_name": "user_name"
                             },
                             "offset_seconds": 1,
+                            "thumbnail_url": "thumbnail_url",
                             "title": "title"
                           }
                         ],
@@ -191,6 +195,7 @@ import WhopSDK
                               "user_name": "user_name"
                             },
                             "offset_seconds": 1,
+                            "thumbnail_url": "thumbnail_url",
                             "title": "title"
                           },
                           {
@@ -202,6 +207,7 @@ import WhopSDK
                               "user_name": "user_name"
                             },
                             "offset_seconds": 1,
+                            "thumbnail_url": "thumbnail_url",
                             "title": "title"
                           }
                         ],
@@ -256,6 +262,7 @@ import WhopSDK
                                     userName: Nullable<String>.value("user_name")
                                 ),
                                 offsetSeconds: 1,
+                                thumbnailUrl: Nullable<String>.value("thumbnail_url"),
                                 title: "title"
                             ),
                             LivestreamRecapMoment(
@@ -267,6 +274,7 @@ import WhopSDK
                                     userName: Nullable<String>.value("user_name")
                                 ),
                                 offsetSeconds: 1,
+                                thumbnailUrl: Nullable<String>.value("thumbnail_url"),
                                 title: "title"
                             )
                         ],
@@ -303,6 +311,7 @@ import WhopSDK
                                     userName: Nullable<String>.value("user_name")
                                 ),
                                 offsetSeconds: 1,
+                                thumbnailUrl: Nullable<String>.value("thumbnail_url"),
                                 title: "title"
                             ),
                             LivestreamRecapMoment(
@@ -314,6 +323,7 @@ import WhopSDK
                                     userName: Nullable<String>.value("user_name")
                                 ),
                                 offsetSeconds: 1,
+                                thumbnailUrl: Nullable<String>.value("thumbnail_url"),
                                 title: "title"
                             )
                         ],
@@ -369,6 +379,7 @@ import WhopSDK
                           "user_name": "Dana Whitfield"
                         },
                         "offset_seconds": 1412,
+                        "thumbnail_url": "https://img.whop.com/livestream-moment.jpeg",
                         "title": "Marcus demonstrates the ceramic coating process"
                       }
                     ],
@@ -412,6 +423,7 @@ import WhopSDK
                             userName: Nullable<String>.value("Dana Whitfield")
                         ),
                         offsetSeconds: 1412,
+                        thumbnailUrl: Nullable<String>.value("https://img.whop.com/livestream-moment.jpeg"),
                         title: "Marcus demonstrates the ceramic coating process"
                     )
                 ],
@@ -460,6 +472,7 @@ import WhopSDK
                           "user_name": "user_name"
                         },
                         "offset_seconds": 1,
+                        "thumbnail_url": "thumbnail_url",
                         "title": "title"
                       },
                       {
@@ -471,6 +484,7 @@ import WhopSDK
                           "user_name": "user_name"
                         },
                         "offset_seconds": 1,
+                        "thumbnail_url": "thumbnail_url",
                         "title": "title"
                       }
                     ],
@@ -515,6 +529,7 @@ import WhopSDK
                             userName: Nullable<String>.value("user_name")
                         ),
                         offsetSeconds: 1,
+                        thumbnailUrl: Nullable<String>.value("thumbnail_url"),
                         title: "title"
                     ),
                     LivestreamRecapMoment(
@@ -526,6 +541,7 @@ import WhopSDK
                             userName: Nullable<String>.value("user_name")
                         ),
                         offsetSeconds: 1,
+                        thumbnailUrl: Nullable<String>.value("thumbnail_url"),
                         title: "title"
                     )
                 ],
@@ -573,6 +589,7 @@ import WhopSDK
                           "user_name": "Dana Whitfield"
                         },
                         "offset_seconds": 1412,
+                        "thumbnail_url": "https://img.whop.com/livestream-moment.jpeg",
                         "title": "Marcus demonstrates the ceramic coating process"
                       }
                     ],
@@ -616,6 +633,7 @@ import WhopSDK
                             userName: Nullable<String>.value("Dana Whitfield")
                         ),
                         offsetSeconds: 1412,
+                        thumbnailUrl: Nullable<String>.value("https://img.whop.com/livestream-moment.jpeg"),
                         title: "Marcus demonstrates the ceramic coating process"
                     )
                 ],
@@ -665,6 +683,7 @@ import WhopSDK
                           "user_name": "user_name"
                         },
                         "offset_seconds": 1,
+                        "thumbnail_url": "thumbnail_url",
                         "title": "title"
                       },
                       {
@@ -676,6 +695,7 @@ import WhopSDK
                           "user_name": "user_name"
                         },
                         "offset_seconds": 1,
+                        "thumbnail_url": "thumbnail_url",
                         "title": "title"
                       }
                     ],
@@ -720,6 +740,7 @@ import WhopSDK
                             userName: Nullable<String>.value("user_name")
                         ),
                         offsetSeconds: 1,
+                        thumbnailUrl: Nullable<String>.value("thumbnail_url"),
                         title: "title"
                     ),
                     LivestreamRecapMoment(
@@ -731,6 +752,7 @@ import WhopSDK
                             userName: Nullable<String>.value("user_name")
                         ),
                         offsetSeconds: 1,
+                        thumbnailUrl: Nullable<String>.value("thumbnail_url"),
                         title: "title"
                     )
                 ],
@@ -779,6 +801,7 @@ import WhopSDK
                           "user_name": "Dana Whitfield"
                         },
                         "offset_seconds": 1412,
+                        "thumbnail_url": "https://img.whop.com/livestream-moment.jpeg",
                         "title": "Marcus demonstrates the ceramic coating process"
                       }
                     ],
@@ -822,6 +845,7 @@ import WhopSDK
                             userName: Nullable<String>.value("Dana Whitfield")
                         ),
                         offsetSeconds: 1412,
+                        thumbnailUrl: Nullable<String>.value("https://img.whop.com/livestream-moment.jpeg"),
                         title: "Marcus demonstrates the ceramic coating process"
                     )
                 ],
@@ -871,6 +895,7 @@ import WhopSDK
                           "user_name": "user_name"
                         },
                         "offset_seconds": 1,
+                        "thumbnail_url": "thumbnail_url",
                         "title": "title"
                       },
                       {
@@ -882,6 +907,7 @@ import WhopSDK
                           "user_name": "user_name"
                         },
                         "offset_seconds": 1,
+                        "thumbnail_url": "thumbnail_url",
                         "title": "title"
                       }
                     ],
@@ -926,6 +952,7 @@ import WhopSDK
                             userName: Nullable<String>.value("user_name")
                         ),
                         offsetSeconds: 1,
+                        thumbnailUrl: Nullable<String>.value("thumbnail_url"),
                         title: "title"
                     ),
                     LivestreamRecapMoment(
@@ -937,6 +964,7 @@ import WhopSDK
                             userName: Nullable<String>.value("user_name")
                         ),
                         offsetSeconds: 1,
+                        thumbnailUrl: Nullable<String>.value("thumbnail_url"),
                         title: "title"
                     )
                 ],
@@ -985,6 +1013,7 @@ import WhopSDK
                           "user_name": "Dana Whitfield"
                         },
                         "offset_seconds": 1412,
+                        "thumbnail_url": "https://img.whop.com/livestream-moment.jpeg",
                         "title": "Marcus demonstrates the ceramic coating process"
                       }
                     ],
@@ -1028,6 +1057,7 @@ import WhopSDK
                             userName: Nullable<String>.value("Dana Whitfield")
                         ),
                         offsetSeconds: 1412,
+                        thumbnailUrl: Nullable<String>.value("https://img.whop.com/livestream-moment.jpeg"),
                         title: "Marcus demonstrates the ceramic coating process"
                     )
                 ],
@@ -1077,6 +1107,7 @@ import WhopSDK
                           "user_name": "user_name"
                         },
                         "offset_seconds": 1,
+                        "thumbnail_url": "thumbnail_url",
                         "title": "title"
                       },
                       {
@@ -1088,6 +1119,7 @@ import WhopSDK
                           "user_name": "user_name"
                         },
                         "offset_seconds": 1,
+                        "thumbnail_url": "thumbnail_url",
                         "title": "title"
                       }
                     ],
@@ -1132,6 +1164,7 @@ import WhopSDK
                             userName: Nullable<String>.value("user_name")
                         ),
                         offsetSeconds: 1,
+                        thumbnailUrl: Nullable<String>.value("thumbnail_url"),
                         title: "title"
                     ),
                     LivestreamRecapMoment(
@@ -1143,6 +1176,7 @@ import WhopSDK
                             userName: Nullable<String>.value("user_name")
                         ),
                         offsetSeconds: 1,
+                        thumbnailUrl: Nullable<String>.value("thumbnail_url"),
                         title: "title"
                     )
                 ],
@@ -1191,6 +1225,7 @@ import WhopSDK
                           "user_name": "Dana Whitfield"
                         },
                         "offset_seconds": 1412,
+                        "thumbnail_url": "https://img.whop.com/livestream-moment.jpeg",
                         "title": "Marcus demonstrates the ceramic coating process"
                       }
                     ],
@@ -1234,6 +1269,7 @@ import WhopSDK
                             userName: Nullable<String>.value("Dana Whitfield")
                         ),
                         offsetSeconds: 1412,
+                        thumbnailUrl: Nullable<String>.value("https://img.whop.com/livestream-moment.jpeg"),
                         title: "Marcus demonstrates the ceramic coating process"
                     )
                 ],
@@ -1282,6 +1318,7 @@ import WhopSDK
                           "user_name": "user_name"
                         },
                         "offset_seconds": 1,
+                        "thumbnail_url": "thumbnail_url",
                         "title": "title"
                       },
                       {
@@ -1293,6 +1330,7 @@ import WhopSDK
                           "user_name": "user_name"
                         },
                         "offset_seconds": 1,
+                        "thumbnail_url": "thumbnail_url",
                         "title": "title"
                       }
                     ],
@@ -1337,6 +1375,7 @@ import WhopSDK
                             userName: Nullable<String>.value("user_name")
                         ),
                         offsetSeconds: 1,
+                        thumbnailUrl: Nullable<String>.value("thumbnail_url"),
                         title: "title"
                     ),
                     LivestreamRecapMoment(
@@ -1348,6 +1387,7 @@ import WhopSDK
                             userName: Nullable<String>.value("user_name")
                         ),
                         offsetSeconds: 1,
+                        thumbnailUrl: Nullable<String>.value("thumbnail_url"),
                         title: "title"
                     )
                 ],

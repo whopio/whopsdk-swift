@@ -9,7 +9,7 @@ public struct Livestream: Codable, Hashable, Sendable {
     public let id: String
     /// When the recording was pinned or last moved, as an ISO 8601 timestamp. Pinned livestreams are ordered by it, newest first. `null` when not pinned.
     public let pinnedAt: Nullable<String>
-    /// Top moments AI picked from chat, and chat activity. Only `retrieve` returns it, and only to callers with the `livestream:moderate` permission.
+    /// Top moments AI picked from chat, and chat activity. Only `retrieve` returns it.
     public let recap: LivestreamRecap?
     /// When the recording's first frame was captured, as an ISO 8601 timestamp. Offsets into the recording count from here, not from `started_at`. `null` until recording starts.
     public let recordingStartedAt: Nullable<String>

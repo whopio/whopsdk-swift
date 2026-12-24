@@ -9,6 +9,8 @@ public struct LivestreamRecapMoment: Codable, Hashable, Sendable {
     public let message: LivestreamRecapMessage
     /// Where the moment starts, shortly before chat reacted, in seconds from `recording_started_at`, or from `started_at` when the livestream was not recorded.
     public let offsetSeconds: Int
+    /// A temporary link to an image from the livestream, captured near the moment. Retrieve the livestream again for a fresh link. `null` when no image was saved, or when the recording was deleted.
+    public let thumbnailUrl: Nullable<String>
     /// What happened on stream, in at most 60 characters.
     public let title: String
     /// Additional properties that are not explicitly defined in the schema
@@ -19,6 +21,7 @@ public struct LivestreamRecapMoment: Codable, Hashable, Sendable {
         endOffsetSeconds: Int,
         message: LivestreamRecapMessage,
         offsetSeconds: Int,
+        thumbnailUrl: Nullable<String>,
         title: String,
         additionalProperties: [String: JSONValue] = .init()
     ) {
@@ -26,6 +29,7 @@ public struct LivestreamRecapMoment: Codable, Hashable, Sendable {
         self.endOffsetSeconds = endOffsetSeconds
         self.message = message
         self.offsetSeconds = offsetSeconds
+        self.thumbnailUrl = thumbnailUrl
         self.title = title
         self.additionalProperties = additionalProperties
     }
@@ -36,6 +40,7 @@ public struct LivestreamRecapMoment: Codable, Hashable, Sendable {
         self.endOffsetSeconds = try container.decode(Int.self, forKey: .endOffsetSeconds)
         self.message = try container.decode(LivestreamRecapMessage.self, forKey: .message)
         self.offsetSeconds = try container.decode(Int.self, forKey: .offsetSeconds)
+        self.thumbnailUrl = try container.decode(Nullable<String>.self, forKey: .thumbnailUrl)
         self.title = try container.decode(String.self, forKey: .title)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
@@ -47,6 +52,7 @@ public struct LivestreamRecapMoment: Codable, Hashable, Sendable {
         try container.encode(self.endOffsetSeconds, forKey: .endOffsetSeconds)
         try container.encode(self.message, forKey: .message)
         try container.encode(self.offsetSeconds, forKey: .offsetSeconds)
+        try container.encode(self.thumbnailUrl, forKey: .thumbnailUrl)
         try container.encode(self.title, forKey: .title)
     }
 
@@ -56,6 +62,7 @@ public struct LivestreamRecapMoment: Codable, Hashable, Sendable {
         case endOffsetSeconds = "end_offset_seconds"
         case message
         case offsetSeconds = "offset_seconds"
+        case thumbnailUrl = "thumbnail_url"
         case title
     }
 }
