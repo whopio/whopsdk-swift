@@ -40177,7 +40177,7 @@ try await main()
 <dl>
 <dd>
 
-Lists the actions Whop recommends for accounts with Economic Intelligence, newest first.
+Lists recommended actions, newest first.
 </dd>
 </dl>
 </dd>
@@ -40219,7 +40219,7 @@ try await main()
 <dl>
 <dd>
 
-**accountId:** `String?` — Only this account's actions, prefixed `biz_`. Without it, a user gets the actions of every account they can read that has Economic Intelligence. An account credential gets its own account.
+**accountId:** `String?` — Only this account's actions, prefixed `biz_`. Without it, a user gets the actions of every account they can read. An account credential gets its own account.
     
 </dd>
 </dl>

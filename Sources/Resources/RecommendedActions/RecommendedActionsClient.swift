@@ -7,7 +7,7 @@ public final class RecommendedActionsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Lists the actions Whop recommends for accounts with Economic Intelligence, newest first.
+    /// Lists recommended actions, newest first.
     ///
     /// ```swift
     /// import Foundation
@@ -25,7 +25,7 @@ public final class RecommendedActionsClient: Sendable {
     /// try await main()
     /// ```
     ///
-    /// - Parameter accountId: Only this account's actions, prefixed `biz_`. Without it, a user gets the actions of every account they can read that has Economic Intelligence. An account credential gets its own account.
+    /// - Parameter accountId: Only this account's actions, prefixed `biz_`. Without it, a user gets the actions of every account they can read. An account credential gets its own account.
     /// - Parameter statuses: Only actions in any of these statuses. Repeat the parameter to pass several.
     /// - Parameter order: Field to sort by. With `lift`, the list holds only the actions whose experiment has a result.
     /// - Parameter direction: Sort direction.
