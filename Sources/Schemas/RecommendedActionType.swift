@@ -8,6 +8,7 @@ public enum RecommendedActionType: String, Codable, Hashable, CaseIterable, Send
     case sendEmailBlast = "send_email_blast"
     case testRevisedChatAutomation = "test_revised_chat_automation"
     case testRevisedEmailAutomation = "test_revised_email_automation"
+    case testRevisedAutomation = "test_revised_automation"
     case requestCardUpdateAfterFailedRenewal = "request_card_update_after_failed_renewal"
     case sendTrialEndingReminder = "send_trial_ending_reminder"
     case askWhySubscribersAreCancelling = "ask_why_subscribers_are_cancelling"
