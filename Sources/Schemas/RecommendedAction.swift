@@ -28,7 +28,7 @@ public struct RecommendedAction: Codable, Hashable, Sendable {
     public let type: RecommendedActionType
     /// When the action was last updated, as an ISO 8601 timestamp.
     public let updatedAt: String
-    /// The API calls the action makes when it runs. `null` while the action is `preparing`, or when it has no steps.
+    /// The API calls the action makes when it runs. `null` while the action is `preparing`, when it was retired before that finished, or when it has no steps.
     public let workflow: Nullable<RecommendedActionWorkflow>
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
