@@ -64,6 +64,7 @@ public final class Whop: Sendable {
     public let invoices: InvoicesClient
     public let ledgerAccounts: LedgerAccountsClient
     public let livestreams: LivestreamsClient
+    public let mailingAddresses: MailingAddressesClient
     public let media: MediaClient
     public let members: MembersClient
     public let memberships: MembershipsClient
@@ -279,6 +280,7 @@ public final class Whop: Sendable {
         self.invoices = InvoicesClient(config: config)
         self.ledgerAccounts = LedgerAccountsClient(config: config)
         self.livestreams = LivestreamsClient(config: config)
+        self.mailingAddresses = MailingAddressesClient(config: config)
         self.media = MediaClient(config: config)
         self.members = MembersClient(config: config)
         self.memberships = MembershipsClient(config: config)

@@ -6,7 +6,7 @@
     "moduleName": "WhopSDK",
     "clientClassName": "Whop"
   },
-  "originGitCommit": "6e074d13041a2d1ad816c201535971f3c655f59f",
+  "originGitCommit": "525a37051e90195dde5ef5b9799435cbd9842549",
   "invokedBy": "ci",
   "requestedVersion": "2.9.0",
   "ciProvider": "unknown"

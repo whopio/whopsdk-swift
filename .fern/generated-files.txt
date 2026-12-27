@@ -323,6 +323,7 @@ Sources/Resources/Invoices/Sends/SendsClient.swift
 Sources/Resources/LedgerAccounts/LedgerAccountsClient.swift
 Sources/Resources/Ledgers/LedgersClient.swift
 Sources/Resources/Livestreams/LivestreamsClient.swift
+Sources/Resources/MailingAddresses/MailingAddressesClient.swift
 Sources/Resources/Media/MediaClient.swift
 Sources/Resources/Members/Logs/LogsClient.swift
 Sources/Resources/Members/MembersClient.swift
@@ -2122,6 +2123,8 @@ Sources/Schemas/ListLogsResponse.swift
 Sources/Schemas/ListLogsResponseDataItem.swift
 Sources/Schemas/ListLogsResponseDataItemActor.swift
 Sources/Schemas/ListLogsResponsePageInfo.swift
+Sources/Schemas/ListMailingAddressesResponse.swift
+Sources/Schemas/ListMailingAddressesResponsePageInfo.swift
 Sources/Schemas/ListMarketsRequestInstrumentType.swift
 Sources/Schemas/ListMarketsResponse.swift
 Sources/Schemas/ListMarketsResponsePageInfo.swift
@@ -2460,6 +2463,7 @@ Sources/Schemas/LogsAppsResponseDataItem.swift
 Sources/Schemas/LogsAppsResponseDataItemLevel.swift
 Sources/Schemas/LogsAppsResponseDataItemSource.swift
 Sources/Schemas/LogsAppsResponsePageInfo.swift
+Sources/Schemas/MailingAddress.swift
 Sources/Schemas/MarkReadNotificationsResponse.swift
 Sources/Schemas/Market.swift
 Sources/Schemas/MarketInstrumentType.swift
@@ -4442,6 +4446,7 @@ Tests/Wire/Resources/Invoices/Sends/SendsClientWireTests.swift
 Tests/Wire/Resources/LedgerAccounts/LedgerAccountsClientWireTests.swift
 Tests/Wire/Resources/Ledgers/LedgersClientWireTests.swift
 Tests/Wire/Resources/Livestreams/LivestreamsClientWireTests.swift
+Tests/Wire/Resources/MailingAddresses/MailingAddressesClientWireTests.swift
 Tests/Wire/Resources/Media/MediaClientWireTests.swift
 Tests/Wire/Resources/Members/Logs/LogsClientWireTests.swift
 Tests/Wire/Resources/Members/MembersClientWireTests.swift
