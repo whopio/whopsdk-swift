@@ -10,7 +10,7 @@ extension Requests {
         public let channelId: String
         /// Markdown content. May be empty when the message contains media or a poll.
         public let content: String
-        /// Also send this message as an email from this email address. Pass the address, like `support@example.com`, or its ID, prefixed `emaddr_`.
+        /// Send this message as an email from this email address. The customer does not see it in the chat. Pass the address, like `support@example.com`, or its ID, prefixed `emaddr_`.
         public let emailAddress: String?
         /// Up to 10 GIFs to attach. URLs must use HTTPS on static.klipy.com, static1.klipy.com, or static2.klipy.com. Omit to preserve on edit; an empty list clears them.
         public let gifs: [CreateMessagesRequestGifsItem]?
