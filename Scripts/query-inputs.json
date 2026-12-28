@@ -75,6 +75,11 @@
     "type": "[ListInvoicesRequestStatusesItem]"
   },
   {
+    "path": "Sources/Resources/Livestreams/LivestreamsClient.swift",
+    "field": "recording_statuses",
+    "type": "[ListLivestreamsRequestRecordingStatusesItem]"
+  },
+  {
     "path": "Sources/Resources/Members/MembersClient.swift",
     "field": "most_recent_actions",
     "type": "[ListMembersRequestMostRecentActionsItem]"

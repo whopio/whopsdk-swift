@@ -97,6 +97,7 @@ Sources/Requests/Requests+CreateFinancingApplicationsRequest.swift
 Sources/Requests/Requests+CreateForumPostsRequest.swift
 Sources/Requests/Requests+CreateImportsRequest.swift
 Sources/Requests/Requests+CreateInvoicesRequest.swift
+Sources/Requests/Requests+CreateLivestreamsRequest.swift
 Sources/Requests/Requests+CreateMembersRequest.swift
 Sources/Requests/Requests+CreateMembershipsRequest.swift
 Sources/Requests/Requests+CreateMessagesRequest.swift
@@ -178,6 +179,7 @@ Sources/Requests/Requests+ResumePaymentsRequest.swift
 Sources/Requests/Requests+ReverseDepositsRequest.swift
 Sources/Requests/Requests+SendInvoicesRequest.swift
 Sources/Requests/Requests+SetNotificationsRequest.swift
+Sources/Requests/Requests+StartLivestreamsRequest.swift
 Sources/Requests/Requests+SubmitAssessmentCourseLessonsRequest.swift
 Sources/Requests/Requests+SubmitBountySubmissionsRequest.swift
 Sources/Requests/Requests+SubmitFinancingApplicationsRequest.swift
@@ -220,6 +222,7 @@ Sources/Requests/Requests+UpdateFinancingApplicationsRequest.swift
 Sources/Requests/Requests+UpdateForumPostsRequest.swift
 Sources/Requests/Requests+UpdateForumsRequest.swift
 Sources/Requests/Requests+UpdateInvoicesRequest.swift
+Sources/Requests/Requests+UpdateLivestreamsRequest.swift
 Sources/Requests/Requests+UpdateMeUsersRequest.swift
 Sources/Requests/Requests+UpdateMembersRequest.swift
 Sources/Requests/Requests+UpdateMembershipsRequest.swift
@@ -1365,6 +1368,7 @@ Sources/Schemas/DeleteBusinessesResponse.swift
 Sources/Schemas/DeleteCheckoutConfigurationsResponse.swift
 Sources/Schemas/DeleteExternalAccountsResponse.swift
 Sources/Schemas/DeleteInvoicesResponse.swift
+Sources/Schemas/DeleteLivestreamsResponse.swift
 Sources/Schemas/DeleteMethodsResponse.swift
 Sources/Schemas/DeleteNotesResponse.swift
 Sources/Schemas/DeletePasskeysResponse.swift
@@ -2117,6 +2121,10 @@ Sources/Schemas/ListInvoicesRequestStatus.swift
 Sources/Schemas/ListInvoicesRequestStatusesItem.swift
 Sources/Schemas/ListInvoicesResponse.swift
 Sources/Schemas/ListInvoicesResponsePageInfo.swift
+Sources/Schemas/ListLivestreamsRequestDirection.swift
+Sources/Schemas/ListLivestreamsRequestOrder.swift
+Sources/Schemas/ListLivestreamsRequestRecordingStatusesItem.swift
+Sources/Schemas/ListLivestreamsRequestStatus.swift
 Sources/Schemas/ListLivestreamsResponse.swift
 Sources/Schemas/ListLivestreamsResponsePageInfo.swift
 Sources/Schemas/ListLogsResponse.swift
@@ -2455,6 +2463,7 @@ Sources/Schemas/LivestreamRecapMessage.swift
 Sources/Schemas/LivestreamRecapMoment.swift
 Sources/Schemas/LivestreamRecapStatus.swift
 Sources/Schemas/LivestreamRecordingStatus.swift
+Sources/Schemas/LivestreamStatus.swift
 Sources/Schemas/LivestreamViewersPoint.swift
 Sources/Schemas/LivestreamViewership.swift
 Sources/Schemas/LogsAppsRequestLevel.swift

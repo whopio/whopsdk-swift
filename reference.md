@@ -27204,7 +27204,7 @@ try await main()
 </details>
 
 ## Livestreams
-<details><summary><code>client.livestreams.<a href="/Sources/Resources/Livestreams/LivestreamsClient.swift">list</a>(experienceId: String, pinned: Bool?, recorded: Bool?, first: Int?, after: String?, last: Int?, before: String?, requestOptions: RequestOptions?) -> ListLivestreamsResponse</code></summary>
+<details><summary><code>client.livestreams.<a href="/Sources/Resources/Livestreams/LivestreamsClient.swift">list</a>(experienceId: String?, pinned: Bool?, recordingStatuses: [ListLivestreamsRequestRecordingStatusesItem]?, status: ListLivestreamsRequestStatus?, order: ListLivestreamsRequestOrder?, direction: ListLivestreamsRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, includeTotalCount: Bool?, recorded: Bool?, requestOptions: RequestOptions?) -> ListLivestreamsResponse</code></summary>
 <dl>
 <dd>
 
@@ -27216,7 +27216,7 @@ try await main()
 <dl>
 <dd>
 
-Lists the livestreams in an experience, live and ended, newest first.
+Lists livestreams, the one that went live most recently first. Set `order` to `scheduled_at` and `direction` to `asc` to list scheduled livestreams soonest first. Without authentication, send `experience_id` for a public experience.
 </dd>
 </dl>
 </dd>
@@ -27240,7 +27240,7 @@ private func main() async throws {
         token: "<token>"
     )
 
-    _ = try await client.livestreams.list(experienceId: "experience_id")
+    _ = try await client.livestreams.list()
 }
 
 try await main()
@@ -27258,7 +27258,7 @@ try await main()
 <dl>
 <dd>
 
-**experienceId:** `String` — ID of a livestreams experience, prefixed `exp_`.
+**experienceId:** `String?` — Only livestreams in this livestreams experience, prefixed `exp_`. Without it, lists livestreams in every livestreams experience the caller can access.
     
 </dd>
 </dl>
@@ -27274,7 +27274,31 @@ try await main()
 <dl>
 <dd>
 
-**recorded:** `Bool?` — When `true`, only ended livestreams that were recorded, including recordings still processing. `false` or omitted lists every livestream.
+**recordingStatuses:** `[ListLivestreamsRequestRecordingStatusesItem]?` — Only livestreams whose `recording_status` is one of these.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `ListLivestreamsRequestStatus?` — Only livestreams with this `status`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**order:** `ListLivestreamsRequestOrder?` — The field to sort livestreams by. When `order` and `direction` are omitted, pinned livestreams keep their pinned order.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**direction:** `ListLivestreamsRequestDirection?` — Sort direction.
     
 </dd>
 </dl>
@@ -27314,6 +27338,99 @@ try await main()
 <dl>
 <dd>
 
+**includeTotalCount:** `Bool?` — Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**recorded:** `Bool?` — Deprecated: send `status` set to `ended` with `recording_statuses` instead. When `true`, lists ended livestreams that were recorded, including recordings still processing.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.livestreams.<a href="/Sources/Resources/Livestreams/LivestreamsClient.swift">create</a>(request: Requests.CreateLivestreamsRequest, requestOptions: RequestOptions?) -> Livestream</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Goes live now, or schedules a livestream when you send `scheduled_at`. Going live starts a livestream hosted by you. Join it to get a token for your camera and microphone. When a scheduled livestream in the experience is due, going live starts that livestream. Members see a scheduled livestream as upcoming and get a reminder 15 minutes before `scheduled_at`. An experience can have up to 10 scheduled livestreams.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.livestreams.create(request: .init(
+        experienceId: "exp_xxxxxxxxxxxxxx",
+        title: "Ceramic coating walkthrough"
+    ))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Requests.CreateLivestreamsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
     
 </dd>
@@ -27338,7 +27455,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves a livestream by ID, with a `recap` of the top moments AI picked from chat. Callers with the `livestream:moderate` permission also get the chat activity in its `recap`.
+Retrieves a livestream by ID, with a `recap` of the top moments AI picked from chat. Callers with the `livestream:moderate` permission also get the chat activity in its `recap`. Without authentication, retrieves a livestream in a public experience, without its `recap`.
 </dd>
 </dl>
 </dd>
@@ -27381,6 +27498,165 @@ try await main()
 <dd>
 
 **id:** `String` — Livestream ID, prefixed `lfeed_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.livestreams.<a href="/Sources/Resources/Livestreams/LivestreamsClient.swift">delete</a>(id: String, requestOptions: RequestOptions?) -> DeleteLivestreamsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a livestream. Deleting a livestream that has not started cancels the members' reminder. Deleting an ended livestream deletes its recording. End a live livestream before you delete it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.livestreams.delete(id: "id")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Livestream ID, prefixed `lfeed_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.livestreams.<a href="/Sources/Resources/Livestreams/LivestreamsClient.swift">update</a>(id: String, request: Requests.UpdateLivestreamsRequest, requestOptions: RequestOptions?) -> Livestream</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates a livestream's title and live reactions, or reschedules a livestream that has not started. Rescheduling moves the members' reminder to the new time. Co-hosts of a live livestream can turn live reactions on or off.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.livestreams.update(
+        id: "id",
+        request: .init()
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Livestream ID, prefixed `lfeed_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.UpdateLivestreamsRequest` 
     
 </dd>
 </dl>
@@ -27466,6 +27742,154 @@ try await main()
 <dd>
 
 **request:** `Requests.AddCoHostLivestreamsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.livestreams.<a href="/Sources/Resources/Livestreams/LivestreamsClient.swift">end</a>(id: String, requestOptions: RequestOptions?) -> Livestream</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Ends a live livestream. Everyone in it is disconnected, and the recording starts processing. The host or a team admin can end it. Ending a livestream that already ended changes nothing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.livestreams.end(id: "id")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Livestream ID, prefixed `lfeed_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.livestreams.<a href="/Sources/Resources/Livestreams/LivestreamsClient.swift">notify</a>(id: String, requestOptions: RequestOptions?) -> Livestream</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sends members a notification that the livestream is live. Only the host can send it, once every 20 minutes.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.livestreams.notify(id: "id")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Livestream ID, prefixed `lfeed_`.
     
 </dd>
 </dl>
@@ -27636,6 +28060,91 @@ try await main()
 <dd>
 
 **request:** `Requests.RemoveCoHostLivestreamsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.livestreams.<a href="/Sources/Resources/Livestreams/LivestreamsClient.swift">start</a>(id: String, request: Requests.StartLivestreamsRequest, requestOptions: RequestOptions?) -> Livestream</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Starts a scheduled livestream, from an hour before its `scheduled_at`. The caller becomes its host, and members waiting for it join the live stream.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.livestreams.start(
+        id: "id",
+        request: .init()
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Livestream ID, prefixed `lfeed_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.StartLivestreamsRequest` 
     
 </dd>
 </dl>
