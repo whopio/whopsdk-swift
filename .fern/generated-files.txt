@@ -3374,6 +3374,7 @@ Sources/Schemas/RecommendedAction.swift
 Sources/Schemas/RecommendedActionAdConversionEventFunnelStep.swift
 Sources/Schemas/RecommendedActionAdConversionEventPreview.swift
 Sources/Schemas/RecommendedActionAdImagePreview.swift
+Sources/Schemas/RecommendedActionAdImagePreviewAd.swift
 Sources/Schemas/RecommendedActionAdImagePreviewCallToAction.swift
 Sources/Schemas/RecommendedActionAdVideoPreview.swift
 Sources/Schemas/RecommendedActionAdVideoPreviewCallToAction.swift
