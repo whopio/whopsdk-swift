@@ -4,7 +4,7 @@ import Foundation
 public struct UpdateApiKeysRequestPermissions: Codable, Hashable, Sendable {
     /// Explicit permission statements. Required unless `system_role` is set.
     public let statements: [UpdateApiKeysRequestPermissionsStatementsItem]?
-    /// A system role to inherit permissions from. Only Account API keys can use a system role.
+    /// A system role to inherit permissions from. Only Account API keys can use a system role. A key never inherits `authorized_role:manage`: to grant it, list the key's permissions in `statements`.
     public let systemRole: Nullable<UpdateApiKeysRequestPermissionsSystemRole>?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
