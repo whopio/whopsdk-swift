@@ -13,7 +13,7 @@ public struct CreateMethodsResponse: Codable, Hashable, Sendable {
     public let feeStructure: Nullable<[String: JSONValue]>
     /// Payout method ID, usable as payout_method_id on POST /payouts.
     public let id: String
-    /// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
+    /// Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.
     public let instantUnavailableReason: Nullable<CreateMethodsResponseInstantUnavailableReason>?
     public let institutionName: Nullable<String>
     /// Whether this method is a copy of one saved on another of the payer's accounts.

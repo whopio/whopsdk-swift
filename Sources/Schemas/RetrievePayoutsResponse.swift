@@ -40,7 +40,7 @@ public struct RetrievePayoutsResponse: Codable, Hashable, Sendable {
     /// Free-form notes attached by the payout creator, or `null` when none were provided. Maximum 255 characters.
     public let notes: Nullable<String>
     public let object: RetrievePayoutsResponseObject
-    /// Name of the entity processing the payout.
+    /// Display name of the payout rail this payout used, such as `ACH Bank Deposit`. It can differ from the saved payout method's rail when a US bank account is paid at its other speed.
     public let payerName: Nullable<String>
     /// Payout method display details. The nickname requires payout:destination:read on the owning ledger; otherwise it is null.
     public let payoutMethod: Nullable<RetrievePayoutsResponsePayoutMethod>

@@ -36,7 +36,7 @@ public struct ListPayoutsResponseDataItem: Codable, Hashable, Sendable {
     /// Free-form notes attached by the payout creator, or `null` when none were provided. Maximum 255 characters.
     public let notes: Nullable<String>
     public let object: ListPayoutsResponseDataItemObject
-    /// Name of the entity processing the payout.
+    /// Display name of the payout rail this payout used, such as `ACH Bank Deposit`. It can differ from the saved payout method's rail when a US bank account is paid at its other speed.
     public let payerName: Nullable<String>
     /// The saved payout method used. Requires payout:destination:read; null without it.
     public let payoutMethod: Nullable<ListPayoutsResponseDataItemPayoutMethod>
