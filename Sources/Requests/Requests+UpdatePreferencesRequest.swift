@@ -14,6 +14,8 @@ extension Requests {
         public let adsTripleWhaleIntegration: UpdatePreferencesRequestAdsTripleWhaleIntegration?
         /// The account's affiliate program. Only the fields you send change, and fields left out keep their current values. To clear a field, set it to `null`. To turn affiliates on or off, set `global_affiliate_status` and `member_affiliate_status` on each product with `PATCH /products/{id}`. Requires the `affiliate:update` scope on your API key.
         public let affiliateProgram: UpdatePreferencesRequestAffiliateProgram?
+        /// Whether off-session charges, such as renewals, can use a saved card of a brand the account turned off. `false` by default. Checkouts still refuse that brand. Brands that Whop restricted for the account are always refused. Requires the `company:manage_checkout` scope on your API key.
+        public let allowDisabledCardBrandsOnRebills: Bool?
         /// Who pays Apple's 30% fee on one-time purchases made in the Whop iOS app. Set it to `company` to sell at the product's own price and pay the fee from the sale. Set it to `buyer` to add about 43% to the iOS price, so the buyer pays the fee. Requires the `company:update` scope on your API key.
         public let appleIapFeePayer: UpdatePreferencesRequestAppleIapFeePayer?
         /// Whether Whop emails members when their membership is canceled or terminated. Set it to `false` to stop these emails while keeping the account's other customer emails. Requires the `company:update` scope on your API key.
@@ -76,6 +78,7 @@ extension Requests {
             adsSchedulingTimezone: String? = nil,
             adsTripleWhaleIntegration: UpdatePreferencesRequestAdsTripleWhaleIntegration? = nil,
             affiliateProgram: UpdatePreferencesRequestAffiliateProgram? = nil,
+            allowDisabledCardBrandsOnRebills: Bool? = nil,
             appleIapFeePayer: UpdatePreferencesRequestAppleIapFeePayer? = nil,
             cancellationEmails: Bool? = nil,
             cardApplicationImage: Nullable<UpdatePreferencesRequestCardApplicationImage>? = nil,
@@ -110,6 +113,7 @@ extension Requests {
             self.adsSchedulingTimezone = adsSchedulingTimezone
             self.adsTripleWhaleIntegration = adsTripleWhaleIntegration
             self.affiliateProgram = affiliateProgram
+            self.allowDisabledCardBrandsOnRebills = allowDisabledCardBrandsOnRebills
             self.appleIapFeePayer = appleIapFeePayer
             self.cancellationEmails = cancellationEmails
             self.cardApplicationImage = cardApplicationImage
@@ -147,6 +151,7 @@ extension Requests {
             self.adsSchedulingTimezone = try container.decodeIfPresent(String.self, forKey: .adsSchedulingTimezone)
             self.adsTripleWhaleIntegration = try container.decodeIfPresent(UpdatePreferencesRequestAdsTripleWhaleIntegration.self, forKey: .adsTripleWhaleIntegration)
             self.affiliateProgram = try container.decodeIfPresent(UpdatePreferencesRequestAffiliateProgram.self, forKey: .affiliateProgram)
+            self.allowDisabledCardBrandsOnRebills = try container.decodeIfPresent(Bool.self, forKey: .allowDisabledCardBrandsOnRebills)
             self.appleIapFeePayer = try container.decodeIfPresent(UpdatePreferencesRequestAppleIapFeePayer.self, forKey: .appleIapFeePayer)
             self.cancellationEmails = try container.decodeIfPresent(Bool.self, forKey: .cancellationEmails)
             self.cardApplicationImage = try container.decodeNullableIfPresent(UpdatePreferencesRequestCardApplicationImage.self, forKey: .cardApplicationImage)
@@ -185,6 +190,7 @@ extension Requests {
             try container.encodeIfPresent(self.adsSchedulingTimezone, forKey: .adsSchedulingTimezone)
             try container.encodeIfPresent(self.adsTripleWhaleIntegration, forKey: .adsTripleWhaleIntegration)
             try container.encodeIfPresent(self.affiliateProgram, forKey: .affiliateProgram)
+            try container.encodeIfPresent(self.allowDisabledCardBrandsOnRebills, forKey: .allowDisabledCardBrandsOnRebills)
             try container.encodeIfPresent(self.appleIapFeePayer, forKey: .appleIapFeePayer)
             try container.encodeIfPresent(self.cancellationEmails, forKey: .cancellationEmails)
             try container.encodeNullableIfPresent(self.cardApplicationImage, forKey: .cardApplicationImage)
@@ -221,6 +227,7 @@ extension Requests {
             case adsSchedulingTimezone = "ads_scheduling_timezone"
             case adsTripleWhaleIntegration = "ads_triple_whale_integration"
             case affiliateProgram = "affiliate_program"
+            case allowDisabledCardBrandsOnRebills = "allow_disabled_card_brands_on_rebills"
             case appleIapFeePayer = "apple_iap_fee_payer"
             case cancellationEmails = "cancellation_emails"
             case cardApplicationImage = "card_application_image"

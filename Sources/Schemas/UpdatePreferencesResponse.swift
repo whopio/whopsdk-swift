@@ -15,6 +15,8 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
     public let adsTripleWhaleIntegration: UpdatePreferencesResponseAdsTripleWhaleIntegration
     /// The account's affiliate program: its instructions, its application and the product it features for affiliates. `GET /accounts/{account_id}/affiliate_program` returns the same object without authentication.
     public let affiliateProgram: AccountAffiliateProgram
+    /// Whether off-session charges, such as renewals, can use a saved card of a brand the account turned off. `false` by default. Checkouts still refuse that brand. Brands that Whop restricted for the account are always refused.
+    public let allowDisabledCardBrandsOnRebills: Bool
     /// Who pays Apple's 30% fee on one-time purchases made in the Whop iOS app. `buyer` (the default) adds about 43% to the iOS price, so the buyer pays the fee. `company` keeps the product's own price, and the fee comes out of the sale.
     public let appleIapFeePayer: UpdatePreferencesResponseAppleIapFeePayer
     /// Whether Whop emails members when their membership is canceled or terminated. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. They also stop while the account's `send_customer_emails` is `false`.
@@ -96,6 +98,7 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
         adsSchedulingTimezone: String,
         adsTripleWhaleIntegration: UpdatePreferencesResponseAdsTripleWhaleIntegration,
         affiliateProgram: AccountAffiliateProgram,
+        allowDisabledCardBrandsOnRebills: Bool,
         appleIapFeePayer: UpdatePreferencesResponseAppleIapFeePayer,
         cancellationEmails: Bool,
         cardApplicationImageAccountId: Nullable<String>,
@@ -140,6 +143,7 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
         self.adsSchedulingTimezone = adsSchedulingTimezone
         self.adsTripleWhaleIntegration = adsTripleWhaleIntegration
         self.affiliateProgram = affiliateProgram
+        self.allowDisabledCardBrandsOnRebills = allowDisabledCardBrandsOnRebills
         self.appleIapFeePayer = appleIapFeePayer
         self.cancellationEmails = cancellationEmails
         self.cardApplicationImageAccountId = cardApplicationImageAccountId
@@ -187,6 +191,7 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
         self.adsSchedulingTimezone = try container.decode(String.self, forKey: .adsSchedulingTimezone)
         self.adsTripleWhaleIntegration = try container.decode(UpdatePreferencesResponseAdsTripleWhaleIntegration.self, forKey: .adsTripleWhaleIntegration)
         self.affiliateProgram = try container.decode(AccountAffiliateProgram.self, forKey: .affiliateProgram)
+        self.allowDisabledCardBrandsOnRebills = try container.decode(Bool.self, forKey: .allowDisabledCardBrandsOnRebills)
         self.appleIapFeePayer = try container.decode(UpdatePreferencesResponseAppleIapFeePayer.self, forKey: .appleIapFeePayer)
         self.cancellationEmails = try container.decode(Bool.self, forKey: .cancellationEmails)
         self.cardApplicationImageAccountId = try container.decode(Nullable<String>.self, forKey: .cardApplicationImageAccountId)
@@ -235,6 +240,7 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
         try container.encode(self.adsSchedulingTimezone, forKey: .adsSchedulingTimezone)
         try container.encode(self.adsTripleWhaleIntegration, forKey: .adsTripleWhaleIntegration)
         try container.encode(self.affiliateProgram, forKey: .affiliateProgram)
+        try container.encode(self.allowDisabledCardBrandsOnRebills, forKey: .allowDisabledCardBrandsOnRebills)
         try container.encode(self.appleIapFeePayer, forKey: .appleIapFeePayer)
         try container.encode(self.cancellationEmails, forKey: .cancellationEmails)
         try container.encode(self.cardApplicationImageAccountId, forKey: .cardApplicationImageAccountId)
@@ -281,6 +287,7 @@ public struct UpdatePreferencesResponse: Codable, Hashable, Sendable {
         case adsSchedulingTimezone = "ads_scheduling_timezone"
         case adsTripleWhaleIntegration = "ads_triple_whale_integration"
         case affiliateProgram = "affiliate_program"
+        case allowDisabledCardBrandsOnRebills = "allow_disabled_card_brands_on_rebills"
         case appleIapFeePayer = "apple_iap_fee_payer"
         case cancellationEmails = "cancellation_emails"
         case cardApplicationImageAccountId = "card_application_image_account_id"

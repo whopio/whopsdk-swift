@@ -73,6 +73,7 @@ import WhopSDK
                     "featured_product_id": "prod_xxxxxxxxxxxxxx",
                     "instructions": "Share your link on your socials."
                   },
+                  "allow_disabled_card_brands_on_rebills": false,
                   "apple_iap_fee_payer": "buyer",
                   "cancellation_emails": true,
                   "card_application_image_account_id": "card_application_image_account_id",
@@ -234,6 +235,7 @@ import WhopSDK
                 featuredProductId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                 instructions: Nullable<String>.value("Share your link on your socials.")
             ),
+            allowDisabledCardBrandsOnRebills: false,
             appleIapFeePayer: RetrievePreferencesResponseAppleIapFeePayer.buyer,
             cancellationEmails: true,
             cardApplicationImageAccountId: Nullable<String>.value("card_application_image_account_id"),
@@ -421,6 +423,7 @@ import WhopSDK
                     "featured_product_id": "featured_product_id",
                     "instructions": "instructions"
                   },
+                  "allow_disabled_card_brands_on_rebills": true,
                   "apple_iap_fee_payer": "buyer",
                   "cancellation_emails": true,
                   "card_application_image_account_id": "card_application_image_account_id",
@@ -622,6 +625,7 @@ import WhopSDK
                 featuredProductId: Nullable<String>.value("featured_product_id"),
                 instructions: Nullable<String>.value("instructions")
             ),
+            allowDisabledCardBrandsOnRebills: true,
             appleIapFeePayer: RetrievePreferencesResponseAppleIapFeePayer.buyer,
             cancellationEmails: true,
             cardApplicationImageAccountId: Nullable<String>.value("card_application_image_account_id"),
@@ -805,6 +809,7 @@ import WhopSDK
                     "featured_product_id": "prod_xxxxxxxxxxxxxx",
                     "instructions": "Share your link on your socials."
                   },
+                  "allow_disabled_card_brands_on_rebills": false,
                   "apple_iap_fee_payer": "buyer",
                   "cancellation_emails": true,
                   "card_application_image_account_id": "card_application_image_account_id",
@@ -966,6 +971,7 @@ import WhopSDK
                 featuredProductId: Nullable<String>.value("prod_xxxxxxxxxxxxxx"),
                 instructions: Nullable<String>.value("Share your link on your socials.")
             ),
+            allowDisabledCardBrandsOnRebills: false,
             appleIapFeePayer: UpdatePreferencesResponseAppleIapFeePayer.buyer,
             cancellationEmails: true,
             cardApplicationImageAccountId: Nullable<String>.value("card_application_image_account_id"),
@@ -1154,6 +1160,7 @@ import WhopSDK
                     "featured_product_id": "featured_product_id",
                     "instructions": "instructions"
                   },
+                  "allow_disabled_card_brands_on_rebills": true,
                   "apple_iap_fee_payer": "buyer",
                   "cancellation_emails": true,
                   "card_application_image_account_id": "card_application_image_account_id",
@@ -1355,6 +1362,7 @@ import WhopSDK
                 featuredProductId: Nullable<String>.value("featured_product_id"),
                 instructions: Nullable<String>.value("instructions")
             ),
+            allowDisabledCardBrandsOnRebills: true,
             appleIapFeePayer: UpdatePreferencesResponseAppleIapFeePayer.buyer,
             cancellationEmails: true,
             cardApplicationImageAccountId: Nullable<String>.value("card_application_image_account_id"),
