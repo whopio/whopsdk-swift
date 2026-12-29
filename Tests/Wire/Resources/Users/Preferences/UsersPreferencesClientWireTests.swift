@@ -11,6 +11,7 @@ import WhopSDK
                 {
                   "bounty_worker_onboarding_dismissed": false,
                   "cards_auto_top_up": false,
+                  "partner_lead_message": "partner_lead_message",
                   "show_joined_whops": true,
                   "show_level": true,
                   "show_location": true,
@@ -30,6 +31,7 @@ import WhopSDK
         let expectedResponse = UserPreferences(
             bountyWorkerOnboardingDismissed: false,
             cardsAutoTopUp: false,
+            partnerLeadMessage: Nullable<String>.value("partner_lead_message"),
             showJoinedWhops: true,
             showLevel: true,
             showLocation: true,
@@ -50,6 +52,7 @@ import WhopSDK
                 {
                   "bounty_worker_onboarding_dismissed": true,
                   "cards_auto_top_up": true,
+                  "partner_lead_message": "partner_lead_message",
                   "show_joined_whops": true,
                   "show_level": true,
                   "show_location": true,
@@ -69,6 +72,7 @@ import WhopSDK
         let expectedResponse = UserPreferences(
             bountyWorkerOnboardingDismissed: true,
             cardsAutoTopUp: true,
+            partnerLeadMessage: Nullable<String>.value("partner_lead_message"),
             showJoinedWhops: true,
             showLevel: true,
             showLocation: true,
@@ -89,6 +93,7 @@ import WhopSDK
                 {
                   "bounty_worker_onboarding_dismissed": false,
                   "cards_auto_top_up": false,
+                  "partner_lead_message": "partner_lead_message",
                   "show_joined_whops": true,
                   "show_level": true,
                   "show_location": true,
@@ -108,6 +113,7 @@ import WhopSDK
         let expectedResponse = UserPreferences(
             bountyWorkerOnboardingDismissed: false,
             cardsAutoTopUp: false,
+            partnerLeadMessage: Nullable<String>.value("partner_lead_message"),
             showJoinedWhops: true,
             showLevel: true,
             showLocation: true,
@@ -131,6 +137,7 @@ import WhopSDK
                 {
                   "bounty_worker_onboarding_dismissed": true,
                   "cards_auto_top_up": true,
+                  "partner_lead_message": "partner_lead_message",
                   "show_joined_whops": true,
                   "show_level": true,
                   "show_location": true,
@@ -150,6 +157,7 @@ import WhopSDK
         let expectedResponse = UserPreferences(
             bountyWorkerOnboardingDismissed: true,
             cardsAutoTopUp: true,
+            partnerLeadMessage: Nullable<String>.value("partner_lead_message"),
             showJoinedWhops: true,
             showLevel: true,
             showLocation: true,

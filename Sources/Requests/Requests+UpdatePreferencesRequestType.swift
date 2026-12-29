@@ -6,6 +6,8 @@ extension Requests {
         public let bountyWorkerOnboardingDismissed: Bool?
         /// Whether incoming funds, including pending balance, are automatically moved to the user's personal cards balance. Requires a cards balance and the `payout:account:update` permission.
         public let cardsAutoTopUp: Bool?
+        /// First message that each new lead receives from the user as a Whop partner. Use `null` to send Whop's standard message.
+        public let partnerLeadMessage: Nullable<String>?
         /// Whether to show the whops the user joined on their profile.
         public let showJoinedWhops: Bool?
         /// Whether other people can see the user's Whop Level. Set to `false` to hide it.
@@ -24,6 +26,7 @@ extension Requests {
         public init(
             bountyWorkerOnboardingDismissed: Bool? = nil,
             cardsAutoTopUp: Bool? = nil,
+            partnerLeadMessage: Nullable<String>? = nil,
             showJoinedWhops: Bool? = nil,
             showLevel: Bool? = nil,
             showLocation: Bool? = nil,
@@ -34,6 +37,7 @@ extension Requests {
         ) {
             self.bountyWorkerOnboardingDismissed = bountyWorkerOnboardingDismissed
             self.cardsAutoTopUp = cardsAutoTopUp
+            self.partnerLeadMessage = partnerLeadMessage
             self.showJoinedWhops = showJoinedWhops
             self.showLevel = showLevel
             self.showLocation = showLocation
@@ -47,6 +51,7 @@ extension Requests {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.bountyWorkerOnboardingDismissed = try container.decodeIfPresent(Bool.self, forKey: .bountyWorkerOnboardingDismissed)
             self.cardsAutoTopUp = try container.decodeIfPresent(Bool.self, forKey: .cardsAutoTopUp)
+            self.partnerLeadMessage = try container.decodeNullableIfPresent(String.self, forKey: .partnerLeadMessage)
             self.showJoinedWhops = try container.decodeIfPresent(Bool.self, forKey: .showJoinedWhops)
             self.showLevel = try container.decodeIfPresent(Bool.self, forKey: .showLevel)
             self.showLocation = try container.decodeIfPresent(Bool.self, forKey: .showLocation)
@@ -61,6 +66,7 @@ extension Requests {
             try encoder.encodeAdditionalProperties(self.additionalProperties)
             try container.encodeIfPresent(self.bountyWorkerOnboardingDismissed, forKey: .bountyWorkerOnboardingDismissed)
             try container.encodeIfPresent(self.cardsAutoTopUp, forKey: .cardsAutoTopUp)
+            try container.encodeNullableIfPresent(self.partnerLeadMessage, forKey: .partnerLeadMessage)
             try container.encodeIfPresent(self.showJoinedWhops, forKey: .showJoinedWhops)
             try container.encodeIfPresent(self.showLevel, forKey: .showLevel)
             try container.encodeIfPresent(self.showLocation, forKey: .showLocation)
@@ -73,6 +79,7 @@ extension Requests {
         enum CodingKeys: String, CodingKey, CaseIterable {
             case bountyWorkerOnboardingDismissed = "bounty_worker_onboarding_dismissed"
             case cardsAutoTopUp = "cards_auto_top_up"
+            case partnerLeadMessage = "partner_lead_message"
             case showJoinedWhops = "show_joined_whops"
             case showLevel = "show_level"
             case showLocation = "show_location"

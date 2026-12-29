@@ -5,6 +5,8 @@ public struct UserPreferences: Codable, Hashable, Sendable {
     public let bountyWorkerOnboardingDismissed: Bool
     /// Whether incoming funds, including pending balance, are automatically moved to the user's personal cards balance. `false` when the user has no cards balance.
     public let cardsAutoTopUp: Bool
+    /// First message that each new lead receives from the user as a Whop partner. `null` when Whop sends its standard message.
+    public let partnerLeadMessage: Nullable<String>
     /// Whether to show the whops the user joined on their profile.
     public let showJoinedWhops: Bool
     /// Whether other people can see the user's Whop Level. Set to `false` to hide it.
@@ -25,6 +27,7 @@ public struct UserPreferences: Codable, Hashable, Sendable {
     public init(
         bountyWorkerOnboardingDismissed: Bool,
         cardsAutoTopUp: Bool,
+        partnerLeadMessage: Nullable<String>,
         showJoinedWhops: Bool,
         showLevel: Bool,
         showLocation: Bool,
@@ -36,6 +39,7 @@ public struct UserPreferences: Codable, Hashable, Sendable {
     ) {
         self.bountyWorkerOnboardingDismissed = bountyWorkerOnboardingDismissed
         self.cardsAutoTopUp = cardsAutoTopUp
+        self.partnerLeadMessage = partnerLeadMessage
         self.showJoinedWhops = showJoinedWhops
         self.showLevel = showLevel
         self.showLocation = showLocation
@@ -50,6 +54,7 @@ public struct UserPreferences: Codable, Hashable, Sendable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.bountyWorkerOnboardingDismissed = try container.decode(Bool.self, forKey: .bountyWorkerOnboardingDismissed)
         self.cardsAutoTopUp = try container.decode(Bool.self, forKey: .cardsAutoTopUp)
+        self.partnerLeadMessage = try container.decode(Nullable<String>.self, forKey: .partnerLeadMessage)
         self.showJoinedWhops = try container.decode(Bool.self, forKey: .showJoinedWhops)
         self.showLevel = try container.decode(Bool.self, forKey: .showLevel)
         self.showLocation = try container.decode(Bool.self, forKey: .showLocation)
@@ -65,6 +70,7 @@ public struct UserPreferences: Codable, Hashable, Sendable {
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.bountyWorkerOnboardingDismissed, forKey: .bountyWorkerOnboardingDismissed)
         try container.encode(self.cardsAutoTopUp, forKey: .cardsAutoTopUp)
+        try container.encode(self.partnerLeadMessage, forKey: .partnerLeadMessage)
         try container.encode(self.showJoinedWhops, forKey: .showJoinedWhops)
         try container.encode(self.showLevel, forKey: .showLevel)
         try container.encode(self.showLocation, forKey: .showLocation)
@@ -78,6 +84,7 @@ public struct UserPreferences: Codable, Hashable, Sendable {
     enum CodingKeys: String, CodingKey, CaseIterable {
         case bountyWorkerOnboardingDismissed = "bounty_worker_onboarding_dismissed"
         case cardsAutoTopUp = "cards_auto_top_up"
+        case partnerLeadMessage = "partner_lead_message"
         case showJoinedWhops = "show_joined_whops"
         case showLevel = "show_level"
         case showLocation = "show_location"
