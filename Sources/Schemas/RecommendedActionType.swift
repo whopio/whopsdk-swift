@@ -6,6 +6,7 @@ public enum RecommendedActionType: String, Codable, Hashable, CaseIterable, Send
     case createEmailAutomation = "create_email_automation"
     case sendMessageBlast = "send_message_blast"
     case sendEmailBlast = "send_email_blast"
+    case blastCustomersForFeedback = "blast_customers_for_feedback"
     case testRevisedChatAutomation = "test_revised_chat_automation"
     case testRevisedEmailAutomation = "test_revised_email_automation"
     case testRevisedAutomation = "test_revised_automation"
