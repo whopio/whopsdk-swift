@@ -17,6 +17,8 @@ public struct PostEventsCreatedPayloadDataEventsItem: Codable, Hashable, Sendabl
     public let referrerUrl: Nullable<String>?
     /// Records the event relates to. Left out when the event has none.
     public let related: PostEventsCreatedPayloadDataEventsItemRelated?
+    /// On `checkout_started`, the copy's order. Copies of one event share its `id`. Keep the copy with the highest `revision`. Left out on other events, and without the `member:phone:read` permission.
+    public let revision: Int?
     /// The page title.
     public let title: Nullable<String>?
     /// The page the event happened on. On `checkout_started`, a link that reopens the cart on any device.
@@ -41,6 +43,7 @@ public struct PostEventsCreatedPayloadDataEventsItem: Codable, Hashable, Sendabl
         productId: Nullable<String>? = nil,
         referrerUrl: Nullable<String>? = nil,
         related: PostEventsCreatedPayloadDataEventsItemRelated? = nil,
+        revision: Int? = nil,
         title: Nullable<String>? = nil,
         url: Nullable<String>? = nil,
         user: PostEventsCreatedPayloadDataEventsItemUser,
@@ -57,6 +60,7 @@ public struct PostEventsCreatedPayloadDataEventsItem: Codable, Hashable, Sendabl
         self.productId = productId
         self.referrerUrl = referrerUrl
         self.related = related
+        self.revision = revision
         self.title = title
         self.url = url
         self.user = user
@@ -76,6 +80,7 @@ public struct PostEventsCreatedPayloadDataEventsItem: Codable, Hashable, Sendabl
         self.productId = try container.decodeNullableIfPresent(String.self, forKey: .productId)
         self.referrerUrl = try container.decodeNullableIfPresent(String.self, forKey: .referrerUrl)
         self.related = try container.decodeIfPresent(PostEventsCreatedPayloadDataEventsItemRelated.self, forKey: .related)
+        self.revision = try container.decodeIfPresent(Int.self, forKey: .revision)
         self.title = try container.decodeNullableIfPresent(String.self, forKey: .title)
         self.url = try container.decodeNullableIfPresent(String.self, forKey: .url)
         self.user = try container.decode(PostEventsCreatedPayloadDataEventsItemUser.self, forKey: .user)
@@ -96,6 +101,7 @@ public struct PostEventsCreatedPayloadDataEventsItem: Codable, Hashable, Sendabl
         try container.encodeNullableIfPresent(self.productId, forKey: .productId)
         try container.encodeNullableIfPresent(self.referrerUrl, forKey: .referrerUrl)
         try container.encodeIfPresent(self.related, forKey: .related)
+        try container.encodeIfPresent(self.revision, forKey: .revision)
         try container.encodeNullableIfPresent(self.title, forKey: .title)
         try container.encodeNullableIfPresent(self.url, forKey: .url)
         try container.encode(self.user, forKey: .user)
@@ -114,6 +120,7 @@ public struct PostEventsCreatedPayloadDataEventsItem: Codable, Hashable, Sendabl
         case productId = "product_id"
         case referrerUrl = "referrer_url"
         case related
+        case revision
         case title
         case url
         case user
