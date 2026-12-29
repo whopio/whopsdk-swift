@@ -28,6 +28,8 @@ public struct PostAdCampaignPaymentFailedPayloadData: Codable, Hashable, Sendabl
     public let deliveryStatus: PostAdCampaignPaymentFailedPayloadDataDeliveryStatus
     /// The cost per result, in USD, the advertiser wants this campaign to achieve. A target only, unless `bid_type` makes it a cost cap or a bid cap. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set.
     public let desiredCostPerResult: Nullable<Double>?
+    /// The campaign's daily budget in USD. It is the sum of its active ad groups' daily budgets, or the campaign's own daily budget when no ad group sets one. `null` when no daily budget is set.
+    public let effectiveBudgetAmount: Nullable<Double>
     /// When the campaign stops delivering, as an ISO 8601 timestamp. `null` when it runs until paused, or when its ad groups set their own schedule.
     public let endsAt: Nullable<String>
     /// Unique identifier for the ad campaign, prefixed `adcamp_`.
@@ -68,6 +70,7 @@ public struct PostAdCampaignPaymentFailedPayloadData: Codable, Hashable, Sendabl
         deliverySchedule: Nullable<AdGroupDeliverySchedule>,
         deliveryStatus: PostAdCampaignPaymentFailedPayloadDataDeliveryStatus,
         desiredCostPerResult: Nullable<Double>? = nil,
+        effectiveBudgetAmount: Nullable<Double>,
         endsAt: Nullable<String>,
         id: String,
         issues: [AdPlatformIssue],
@@ -96,6 +99,7 @@ public struct PostAdCampaignPaymentFailedPayloadData: Codable, Hashable, Sendabl
         self.deliverySchedule = deliverySchedule
         self.deliveryStatus = deliveryStatus
         self.desiredCostPerResult = desiredCostPerResult
+        self.effectiveBudgetAmount = effectiveBudgetAmount
         self.endsAt = endsAt
         self.id = id
         self.issues = issues
@@ -127,6 +131,7 @@ public struct PostAdCampaignPaymentFailedPayloadData: Codable, Hashable, Sendabl
         self.deliverySchedule = try container.decode(Nullable<AdGroupDeliverySchedule>.self, forKey: .deliverySchedule)
         self.deliveryStatus = try container.decode(PostAdCampaignPaymentFailedPayloadDataDeliveryStatus.self, forKey: .deliveryStatus)
         self.desiredCostPerResult = try container.decodeNullableIfPresent(Double.self, forKey: .desiredCostPerResult)
+        self.effectiveBudgetAmount = try container.decode(Nullable<Double>.self, forKey: .effectiveBudgetAmount)
         self.endsAt = try container.decode(Nullable<String>.self, forKey: .endsAt)
         self.id = try container.decode(String.self, forKey: .id)
         self.issues = try container.decode([AdPlatformIssue].self, forKey: .issues)
@@ -159,6 +164,7 @@ public struct PostAdCampaignPaymentFailedPayloadData: Codable, Hashable, Sendabl
         try container.encode(self.deliverySchedule, forKey: .deliverySchedule)
         try container.encode(self.deliveryStatus, forKey: .deliveryStatus)
         try container.encodeNullableIfPresent(self.desiredCostPerResult, forKey: .desiredCostPerResult)
+        try container.encode(self.effectiveBudgetAmount, forKey: .effectiveBudgetAmount)
         try container.encode(self.endsAt, forKey: .endsAt)
         try container.encode(self.id, forKey: .id)
         try container.encode(self.issues, forKey: .issues)
@@ -189,6 +195,7 @@ public struct PostAdCampaignPaymentFailedPayloadData: Codable, Hashable, Sendabl
         case deliverySchedule = "delivery_schedule"
         case deliveryStatus = "delivery_status"
         case desiredCostPerResult = "desired_cost_per_result"
+        case effectiveBudgetAmount = "effective_budget_amount"
         case endsAt = "ends_at"
         case id
         case issues
