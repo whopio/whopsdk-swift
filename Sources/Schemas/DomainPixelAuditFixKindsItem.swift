@@ -6,7 +6,11 @@ public enum DomainPixelAuditFixKindsItem: String, Codable, Hashable, CaseIterabl
     case goal
     case landingPage = "landing_page"
     case budget
+    case offer
     case settings
+    case costTarget = "cost_target"
+    case networkCopy = "network_copy"
+    case copyDelivery = "copy_delivery"
     case delivery
     case creative
     case other
