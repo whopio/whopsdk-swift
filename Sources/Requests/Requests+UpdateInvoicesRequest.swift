@@ -22,8 +22,8 @@ extension Requests {
         public let memberId: Nullable<String>?
         /// A note to the customer, shown on the invoice email, PDF, and checkout page with its line breaks kept. Trimmed; `null` or blank clears it. Can be updated on draft, open, or uncollectible invoices.
         public let memo: Nullable<String>?
-        /// Up to 50 caller-owned string key/value pairs. An update replaces all of the pairs, and an empty object clears them. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed.
-        public let metadata: [String: String]?
+        /// An update sets the keys you send and keeps the rest. Send a key as `null` to remove it. Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed.
+        public let metadata: [String: Nullable<String>]?
         /// The payment methods the customer can choose from when paying through the invoice's checkout link, in the shape a variant or checkout configuration takes. It takes precedence over the invoice's variants and the account, and changes neither. Send both lists. `null` uses its variants' payment methods. Can be updated on drafts.
         public let paymentMethodConfiguration: Nullable<UpdateInvoicesRequestPaymentMethodConfiguration>?
         /// A saved payment method belonging to the member, prefixed `payt_`. Sending or issuing the invoice charges this method at the `charge_at` passed to that call, otherwise on `due_at`, or right away when there is no `due_at` or it has passed. Sending also emails the invoice now when the charge is later; issuing does not. Setting it needs `payment:charge`.
@@ -50,7 +50,7 @@ extension Requests {
             mailingAddressId: Nullable<String>? = nil,
             memberId: Nullable<String>? = nil,
             memo: Nullable<String>? = nil,
-            metadata: [String: String]? = nil,
+            metadata: [String: Nullable<String>]? = nil,
             paymentMethodConfiguration: Nullable<UpdateInvoicesRequestPaymentMethodConfiguration>? = nil,
             paymentMethodId: Nullable<String>? = nil,
             recipientEmails: [String]? = nil,
@@ -91,7 +91,7 @@ extension Requests {
             self.mailingAddressId = try container.decodeNullableIfPresent(String.self, forKey: .mailingAddressId)
             self.memberId = try container.decodeNullableIfPresent(String.self, forKey: .memberId)
             self.memo = try container.decodeNullableIfPresent(String.self, forKey: .memo)
-            self.metadata = try container.decodeIfPresent([String: String].self, forKey: .metadata)
+            self.metadata = try container.decodeIfPresent([String: Nullable<String>].self, forKey: .metadata)
             self.paymentMethodConfiguration = try container.decodeNullableIfPresent(UpdateInvoicesRequestPaymentMethodConfiguration.self, forKey: .paymentMethodConfiguration)
             self.paymentMethodId = try container.decodeNullableIfPresent(String.self, forKey: .paymentMethodId)
             self.recipientEmails = try container.decodeIfPresent([String].self, forKey: .recipientEmails)
