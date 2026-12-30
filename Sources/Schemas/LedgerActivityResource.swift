@@ -8,7 +8,7 @@ public enum LedgerActivityResource: Codable, Hashable, Sendable {
     case ledgerActivityResourceOwner(LedgerActivityResourceOwner)
     case ledgerActivityResourceBank(LedgerActivityResourceBank)
     case ledgerActivityResourceAccountReference(LedgerActivityResourceAccountReference)
-    case ledgerActivityResourceAuthorizedAt(LedgerActivityResourceAuthorizedAt)
+    case ledgerActivityResourceAuthorizationMethod(LedgerActivityResourceAuthorizationMethod)
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -24,8 +24,8 @@ public enum LedgerActivityResource: Codable, Hashable, Sendable {
             self = .ledgerActivityResourceBank(value)
         } else if let value = try? container.decode(LedgerActivityResourceAccountReference.self) {
             self = .ledgerActivityResourceAccountReference(value)
-        } else if let value = try? container.decode(LedgerActivityResourceAuthorizedAt.self) {
-            self = .ledgerActivityResourceAuthorizedAt(value)
+        } else if let value = try? container.decode(LedgerActivityResourceAuthorizationMethod.self) {
+            self = .ledgerActivityResourceAuthorizationMethod(value)
         } else {
             throw DecodingError.dataCorruptedError(
                 in: container,
@@ -49,7 +49,7 @@ public enum LedgerActivityResource: Codable, Hashable, Sendable {
             try container.encode(value)
         case .ledgerActivityResourceAccountReference(let value):
             try container.encode(value)
-        case .ledgerActivityResourceAuthorizedAt(let value):
+        case .ledgerActivityResourceAuthorizationMethod(let value):
             try container.encode(value)
         }
     }

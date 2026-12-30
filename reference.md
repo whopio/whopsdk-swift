@@ -12112,7 +12112,7 @@ try await main()
 </details>
 
 ## CardTransactions
-<details><summary><code>client.cardTransactions.<a href="/Sources/Resources/CardTransactions/CardTransactionsClient.swift">list</a>(accountId: String?, userId: String?, transactionIds: [String]?, cardId: [String]?, cardholderId: [String]?, status: ListCardTransactionsRequestStatus?, createdAfter: String?, createdBefore: String?, order: ListCardTransactionsRequestOrder?, direction: ListCardTransactionsRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, requestOptions: RequestOptions?) -> ListCardTransactionsResponse</code></summary>
+<details><summary><code>client.cardTransactions.<a href="/Sources/Resources/CardTransactions/CardTransactionsClient.swift">list</a>(accountId: String?, userId: String?, transactionIds: [String]?, cardId: [String]?, cardholderId: [String]?, status: ListCardTransactionsRequestStatus?, createdAfter: String?, createdBefore: String?, merchantExternalId: String?, order: ListCardTransactionsRequestOrder?, direction: ListCardTransactionsRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, requestOptions: RequestOptions?) -> ListCardTransactionsResponse</code></summary>
 <dl>
 <dd>
 
@@ -12233,6 +12233,14 @@ try await main()
 <dd>
 
 **createdBefore:** `String?` — Return only transactions authorized at or before this ISO 8601 timestamp.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**merchantExternalId:** `String?` — Return only transactions at this merchant, matched on the transaction's `merchant_external_id`. Requires `created_after` and `created_before`, no more than 92 days apart.
     
 </dd>
 </dl>

@@ -43,6 +43,7 @@ public final class CardTransactionsClient: Sendable {
     /// - Parameter status: Return only transactions with this status.
     /// - Parameter createdAfter: Return only transactions authorized at or after this ISO 8601 timestamp.
     /// - Parameter createdBefore: Return only transactions authorized at or before this ISO 8601 timestamp.
+    /// - Parameter merchantExternalId: Return only transactions at this merchant, matched on the transaction's `merchant_external_id`. Requires `created_after` and `created_before`, no more than 92 days apart.
     /// - Parameter order: The field to sort by. Defaults to `created_at`.
     /// - Parameter direction: The sort direction. Defaults to `desc`.
     /// - Parameter first: Number of results to return from the start of the range.
@@ -50,7 +51,7 @@ public final class CardTransactionsClient: Sendable {
     /// - Parameter last: Number of results to return from the end of the range.
     /// - Parameter before: Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func list(accountId: String? = nil, userId: String? = nil, transactionIds: [String]? = nil, cardId: [String]? = nil, cardholderId: [String]? = nil, status: ListCardTransactionsRequestStatus? = nil, createdAfter: String? = nil, createdBefore: String? = nil, order: ListCardTransactionsRequestOrder? = nil, direction: ListCardTransactionsRequestDirection? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListCardTransactionsResponse {
+    public func list(accountId: String? = nil, userId: String? = nil, transactionIds: [String]? = nil, cardId: [String]? = nil, cardholderId: [String]? = nil, status: ListCardTransactionsRequestStatus? = nil, createdAfter: String? = nil, createdBefore: String? = nil, merchantExternalId: String? = nil, order: ListCardTransactionsRequestOrder? = nil, direction: ListCardTransactionsRequestDirection? = nil, first: Int? = nil, after: String? = nil, last: Int? = nil, before: String? = nil, requestOptions: RequestOptions? = nil) async throws -> ListCardTransactionsResponse {
         return try await httpClient.performRequest(
             method: .get,
             path: "/card_transactions",
@@ -63,6 +64,7 @@ public final class CardTransactionsClient: Sendable {
                 "status": status.map { .string($0.rawValue) }, 
                 "created_after": createdAfter.map { .string($0) }, 
                 "created_before": createdBefore.map { .string($0) }, 
+                "merchant_external_id": merchantExternalId.map { .string($0) }, 
                 "order": order.map { .string($0.rawValue) }, 
                 "direction": direction.map { .string($0.rawValue) }, 
                 "first": first.map { .int($0) }, 
