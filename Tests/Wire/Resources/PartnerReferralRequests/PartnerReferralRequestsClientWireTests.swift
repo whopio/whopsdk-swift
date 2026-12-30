@@ -691,14 +691,9 @@ import WhopSDK
                             }
                           ],
                           "external_message": {
-                            "clicked_at": null,
-                            "from_address": null,
-                            "id": "id",
                             "object": "email_message",
-                            "opened_at": null,
-                            "status": "received",
-                            "subject": null,
-                            "to_address": null
+                            "id": "id",
+                            "status": "received"
                           },
                           "gifs": [
                             {
@@ -994,14 +989,9 @@ import WhopSDK
                             }
                           ],
                           "external_message": {
-                            "clicked_at": null,
-                            "from_address": null,
-                            "id": "id",
                             "object": "email_message",
-                            "opened_at": null,
-                            "status": "received",
-                            "subject": null,
-                            "to_address": null
+                            "id": "id",
+                            "status": "received"
                           },
                           "gifs": [
                             {
@@ -1314,15 +1304,19 @@ import WhopSDK
                                     url: .null
                                 )
                             ],
-                            externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
-                                clickedAt: .null,
-                                fromAddress: .null,
-                                id: "id",
-                                object: ExternalMessageEmailObject.emailMessage,
-                                openedAt: .null,
-                                status: ExternalMessageEmailStatus.received,
-                                subject: .null,
-                                toAddress: .null
+                            externalMessage: Nullable<ExternalMessage>.value(ExternalMessage.emailMessage(
+                                .init(
+                                    clickedAt: .null,
+                                    fromAddress: .null,
+                                    id: "id",
+                                    openedAt: .null,
+                                    status: ExternalMessageEmailStatus.received,
+                                    subject: .null,
+                                    toAddress: .null,
+                                    additionalProperties: [
+                                        "object": JSONValue.string("email_message")
+                                    ]
+                                )
                             )),
                             gifs: [
                                 Gif(
@@ -1617,15 +1611,19 @@ import WhopSDK
                                     url: .null
                                 )
                             ],
-                            externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
-                                clickedAt: .null,
-                                fromAddress: .null,
-                                id: "id",
-                                object: ExternalMessageEmailObject.emailMessage,
-                                openedAt: .null,
-                                status: ExternalMessageEmailStatus.received,
-                                subject: .null,
-                                toAddress: .null
+                            externalMessage: Nullable<ExternalMessage>.value(ExternalMessage.emailMessage(
+                                .init(
+                                    clickedAt: .null,
+                                    fromAddress: .null,
+                                    id: "id",
+                                    openedAt: .null,
+                                    status: ExternalMessageEmailStatus.received,
+                                    subject: .null,
+                                    toAddress: .null,
+                                    additionalProperties: [
+                                        "object": JSONValue.string("email_message")
+                                    ]
+                                )
                             )),
                             gifs: [
                                 Gif(
@@ -1971,11 +1969,11 @@ import WhopSDK
                         "clicked_at": null,
                         "from_address": null,
                         "id": "id",
-                        "object": "email_message",
                         "opened_at": null,
                         "status": "received",
                         "subject": null,
-                        "to_address": null
+                        "to_address": null,
+                        "object": "email_message"
                       },
                       "gifs": [
                         {
@@ -2257,15 +2255,19 @@ import WhopSDK
                             url: .null
                         )
                     ],
-                    externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
-                        clickedAt: .null,
-                        fromAddress: .null,
-                        id: "id",
-                        object: ExternalMessageEmailObject.emailMessage,
-                        openedAt: .null,
-                        status: ExternalMessageEmailStatus.received,
-                        subject: .null,
-                        toAddress: .null
+                    externalMessage: Nullable<ExternalMessage>.value(ExternalMessage.emailMessage(
+                        .init(
+                            clickedAt: .null,
+                            fromAddress: .null,
+                            id: "id",
+                            openedAt: .null,
+                            status: ExternalMessageEmailStatus.received,
+                            subject: .null,
+                            toAddress: .null,
+                            additionalProperties: [
+                                "object": JSONValue.string("email_message")
+                            ]
+                        )
                     )),
                     gifs: [
                         Gif(
@@ -2624,10 +2626,10 @@ import WhopSDK
                         }
                       ],
                       "external_message": {
+                        "object": "email_message",
                         "clicked_at": "clicked_at",
                         "from_address": "from_address",
                         "id": "id",
-                        "object": "email_message",
                         "opened_at": "opened_at",
                         "status": "received",
                         "subject": "subject",
@@ -3089,15 +3091,19 @@ import WhopSDK
                             url: Nullable<String>.value("url")
                         )
                     ],
-                    externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
-                        clickedAt: Nullable<String>.value("clicked_at"),
-                        fromAddress: Nullable<String>.value("from_address"),
-                        id: "id",
-                        object: ExternalMessageEmailObject.emailMessage,
-                        openedAt: Nullable<String>.value("opened_at"),
-                        status: ExternalMessageEmailStatus.received,
-                        subject: Nullable<String>.value("subject"),
-                        toAddress: Nullable<String>.value("to_address")
+                    externalMessage: Nullable<ExternalMessage>.value(ExternalMessage.emailMessage(
+                        .init(
+                            clickedAt: Nullable<String>.value("clicked_at"),
+                            fromAddress: Nullable<String>.value("from_address"),
+                            id: "id",
+                            openedAt: Nullable<String>.value("opened_at"),
+                            status: ExternalMessageEmailStatus.received,
+                            subject: Nullable<String>.value("subject"),
+                            toAddress: Nullable<String>.value("to_address"),
+                            additionalProperties: [
+                                "object": JSONValue.string("email_message")
+                            ]
+                        )
                     )),
                     gifs: [
                         Gif(
@@ -3495,11 +3501,11 @@ import WhopSDK
                         "clicked_at": null,
                         "from_address": null,
                         "id": "id",
-                        "object": "email_message",
                         "opened_at": null,
                         "status": "received",
                         "subject": null,
-                        "to_address": null
+                        "to_address": null,
+                        "object": "email_message"
                       },
                       "gifs": [
                         {
@@ -3781,15 +3787,19 @@ import WhopSDK
                             url: .null
                         )
                     ],
-                    externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
-                        clickedAt: .null,
-                        fromAddress: .null,
-                        id: "id",
-                        object: ExternalMessageEmailObject.emailMessage,
-                        openedAt: .null,
-                        status: ExternalMessageEmailStatus.received,
-                        subject: .null,
-                        toAddress: .null
+                    externalMessage: Nullable<ExternalMessage>.value(ExternalMessage.emailMessage(
+                        .init(
+                            clickedAt: .null,
+                            fromAddress: .null,
+                            id: "id",
+                            openedAt: .null,
+                            status: ExternalMessageEmailStatus.received,
+                            subject: .null,
+                            toAddress: .null,
+                            additionalProperties: [
+                                "object": JSONValue.string("email_message")
+                            ]
+                        )
                     )),
                     gifs: [
                         Gif(
@@ -4144,10 +4154,10 @@ import WhopSDK
                         }
                       ],
                       "external_message": {
+                        "object": "email_message",
                         "clicked_at": "clicked_at",
                         "from_address": "from_address",
                         "id": "id",
-                        "object": "email_message",
                         "opened_at": "opened_at",
                         "status": "received",
                         "subject": "subject",
@@ -4609,15 +4619,19 @@ import WhopSDK
                             url: Nullable<String>.value("url")
                         )
                     ],
-                    externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
-                        clickedAt: Nullable<String>.value("clicked_at"),
-                        fromAddress: Nullable<String>.value("from_address"),
-                        id: "id",
-                        object: ExternalMessageEmailObject.emailMessage,
-                        openedAt: Nullable<String>.value("opened_at"),
-                        status: ExternalMessageEmailStatus.received,
-                        subject: Nullable<String>.value("subject"),
-                        toAddress: Nullable<String>.value("to_address")
+                    externalMessage: Nullable<ExternalMessage>.value(ExternalMessage.emailMessage(
+                        .init(
+                            clickedAt: Nullable<String>.value("clicked_at"),
+                            fromAddress: Nullable<String>.value("from_address"),
+                            id: "id",
+                            openedAt: Nullable<String>.value("opened_at"),
+                            status: ExternalMessageEmailStatus.received,
+                            subject: Nullable<String>.value("subject"),
+                            toAddress: Nullable<String>.value("to_address"),
+                            additionalProperties: [
+                                "object": JSONValue.string("email_message")
+                            ]
+                        )
                     )),
                     gifs: [
                         Gif(
@@ -5011,11 +5025,11 @@ import WhopSDK
                         "clicked_at": null,
                         "from_address": null,
                         "id": "id",
-                        "object": "email_message",
                         "opened_at": null,
                         "status": "received",
                         "subject": null,
-                        "to_address": null
+                        "to_address": null,
+                        "object": "email_message"
                       },
                       "gifs": [
                         {
@@ -5297,15 +5311,19 @@ import WhopSDK
                             url: .null
                         )
                     ],
-                    externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
-                        clickedAt: .null,
-                        fromAddress: .null,
-                        id: "id",
-                        object: ExternalMessageEmailObject.emailMessage,
-                        openedAt: .null,
-                        status: ExternalMessageEmailStatus.received,
-                        subject: .null,
-                        toAddress: .null
+                    externalMessage: Nullable<ExternalMessage>.value(ExternalMessage.emailMessage(
+                        .init(
+                            clickedAt: .null,
+                            fromAddress: .null,
+                            id: "id",
+                            openedAt: .null,
+                            status: ExternalMessageEmailStatus.received,
+                            subject: .null,
+                            toAddress: .null,
+                            additionalProperties: [
+                                "object": JSONValue.string("email_message")
+                            ]
+                        )
                     )),
                     gifs: [
                         Gif(
@@ -5661,10 +5679,10 @@ import WhopSDK
                         }
                       ],
                       "external_message": {
+                        "object": "email_message",
                         "clicked_at": "clicked_at",
                         "from_address": "from_address",
                         "id": "id",
-                        "object": "email_message",
                         "opened_at": "opened_at",
                         "status": "received",
                         "subject": "subject",
@@ -6126,15 +6144,19 @@ import WhopSDK
                             url: Nullable<String>.value("url")
                         )
                     ],
-                    externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
-                        clickedAt: Nullable<String>.value("clicked_at"),
-                        fromAddress: Nullable<String>.value("from_address"),
-                        id: "id",
-                        object: ExternalMessageEmailObject.emailMessage,
-                        openedAt: Nullable<String>.value("opened_at"),
-                        status: ExternalMessageEmailStatus.received,
-                        subject: Nullable<String>.value("subject"),
-                        toAddress: Nullable<String>.value("to_address")
+                    externalMessage: Nullable<ExternalMessage>.value(ExternalMessage.emailMessage(
+                        .init(
+                            clickedAt: Nullable<String>.value("clicked_at"),
+                            fromAddress: Nullable<String>.value("from_address"),
+                            id: "id",
+                            openedAt: Nullable<String>.value("opened_at"),
+                            status: ExternalMessageEmailStatus.received,
+                            subject: Nullable<String>.value("subject"),
+                            toAddress: Nullable<String>.value("to_address"),
+                            additionalProperties: [
+                                "object": JSONValue.string("email_message")
+                            ]
+                        )
                     )),
                     gifs: [
                         Gif(
@@ -6529,11 +6551,11 @@ import WhopSDK
                         "clicked_at": null,
                         "from_address": null,
                         "id": "id",
-                        "object": "email_message",
                         "opened_at": null,
                         "status": "received",
                         "subject": null,
-                        "to_address": null
+                        "to_address": null,
+                        "object": "email_message"
                       },
                       "gifs": [
                         {
@@ -6815,15 +6837,19 @@ import WhopSDK
                             url: .null
                         )
                     ],
-                    externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
-                        clickedAt: .null,
-                        fromAddress: .null,
-                        id: "id",
-                        object: ExternalMessageEmailObject.emailMessage,
-                        openedAt: .null,
-                        status: ExternalMessageEmailStatus.received,
-                        subject: .null,
-                        toAddress: .null
+                    externalMessage: Nullable<ExternalMessage>.value(ExternalMessage.emailMessage(
+                        .init(
+                            clickedAt: .null,
+                            fromAddress: .null,
+                            id: "id",
+                            openedAt: .null,
+                            status: ExternalMessageEmailStatus.received,
+                            subject: .null,
+                            toAddress: .null,
+                            additionalProperties: [
+                                "object": JSONValue.string("email_message")
+                            ]
+                        )
                     )),
                     gifs: [
                         Gif(
@@ -7178,10 +7204,10 @@ import WhopSDK
                         }
                       ],
                       "external_message": {
+                        "object": "email_message",
                         "clicked_at": "clicked_at",
                         "from_address": "from_address",
                         "id": "id",
-                        "object": "email_message",
                         "opened_at": "opened_at",
                         "status": "received",
                         "subject": "subject",
@@ -7643,15 +7669,19 @@ import WhopSDK
                             url: Nullable<String>.value("url")
                         )
                     ],
-                    externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
-                        clickedAt: Nullable<String>.value("clicked_at"),
-                        fromAddress: Nullable<String>.value("from_address"),
-                        id: "id",
-                        object: ExternalMessageEmailObject.emailMessage,
-                        openedAt: Nullable<String>.value("opened_at"),
-                        status: ExternalMessageEmailStatus.received,
-                        subject: Nullable<String>.value("subject"),
-                        toAddress: Nullable<String>.value("to_address")
+                    externalMessage: Nullable<ExternalMessage>.value(ExternalMessage.emailMessage(
+                        .init(
+                            clickedAt: Nullable<String>.value("clicked_at"),
+                            fromAddress: Nullable<String>.value("from_address"),
+                            id: "id",
+                            openedAt: Nullable<String>.value("opened_at"),
+                            status: ExternalMessageEmailStatus.received,
+                            subject: Nullable<String>.value("subject"),
+                            toAddress: Nullable<String>.value("to_address"),
+                            additionalProperties: [
+                                "object": JSONValue.string("email_message")
+                            ]
+                        )
                     )),
                     gifs: [
                         Gif(
@@ -8045,11 +8075,11 @@ import WhopSDK
                         "clicked_at": null,
                         "from_address": null,
                         "id": "id",
-                        "object": "email_message",
                         "opened_at": null,
                         "status": "received",
                         "subject": null,
-                        "to_address": null
+                        "to_address": null,
+                        "object": "email_message"
                       },
                       "gifs": [
                         {
@@ -8331,15 +8361,19 @@ import WhopSDK
                             url: .null
                         )
                     ],
-                    externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
-                        clickedAt: .null,
-                        fromAddress: .null,
-                        id: "id",
-                        object: ExternalMessageEmailObject.emailMessage,
-                        openedAt: .null,
-                        status: ExternalMessageEmailStatus.received,
-                        subject: .null,
-                        toAddress: .null
+                    externalMessage: Nullable<ExternalMessage>.value(ExternalMessage.emailMessage(
+                        .init(
+                            clickedAt: .null,
+                            fromAddress: .null,
+                            id: "id",
+                            openedAt: .null,
+                            status: ExternalMessageEmailStatus.received,
+                            subject: .null,
+                            toAddress: .null,
+                            additionalProperties: [
+                                "object": JSONValue.string("email_message")
+                            ]
+                        )
                     )),
                     gifs: [
                         Gif(
@@ -8694,10 +8728,10 @@ import WhopSDK
                         }
                       ],
                       "external_message": {
+                        "object": "email_message",
                         "clicked_at": "clicked_at",
                         "from_address": "from_address",
                         "id": "id",
-                        "object": "email_message",
                         "opened_at": "opened_at",
                         "status": "received",
                         "subject": "subject",
@@ -9159,15 +9193,19 @@ import WhopSDK
                             url: Nullable<String>.value("url")
                         )
                     ],
-                    externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
-                        clickedAt: Nullable<String>.value("clicked_at"),
-                        fromAddress: Nullable<String>.value("from_address"),
-                        id: "id",
-                        object: ExternalMessageEmailObject.emailMessage,
-                        openedAt: Nullable<String>.value("opened_at"),
-                        status: ExternalMessageEmailStatus.received,
-                        subject: Nullable<String>.value("subject"),
-                        toAddress: Nullable<String>.value("to_address")
+                    externalMessage: Nullable<ExternalMessage>.value(ExternalMessage.emailMessage(
+                        .init(
+                            clickedAt: Nullable<String>.value("clicked_at"),
+                            fromAddress: Nullable<String>.value("from_address"),
+                            id: "id",
+                            openedAt: Nullable<String>.value("opened_at"),
+                            status: ExternalMessageEmailStatus.received,
+                            subject: Nullable<String>.value("subject"),
+                            toAddress: Nullable<String>.value("to_address"),
+                            additionalProperties: [
+                                "object": JSONValue.string("email_message")
+                            ]
+                        )
                     )),
                     gifs: [
                         Gif(
@@ -9561,11 +9599,11 @@ import WhopSDK
                         "clicked_at": null,
                         "from_address": null,
                         "id": "id",
-                        "object": "email_message",
                         "opened_at": null,
                         "status": "received",
                         "subject": null,
-                        "to_address": null
+                        "to_address": null,
+                        "object": "email_message"
                       },
                       "gifs": [
                         {
@@ -9847,15 +9885,19 @@ import WhopSDK
                             url: .null
                         )
                     ],
-                    externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
-                        clickedAt: .null,
-                        fromAddress: .null,
-                        id: "id",
-                        object: ExternalMessageEmailObject.emailMessage,
-                        openedAt: .null,
-                        status: ExternalMessageEmailStatus.received,
-                        subject: .null,
-                        toAddress: .null
+                    externalMessage: Nullable<ExternalMessage>.value(ExternalMessage.emailMessage(
+                        .init(
+                            clickedAt: .null,
+                            fromAddress: .null,
+                            id: "id",
+                            openedAt: .null,
+                            status: ExternalMessageEmailStatus.received,
+                            subject: .null,
+                            toAddress: .null,
+                            additionalProperties: [
+                                "object": JSONValue.string("email_message")
+                            ]
+                        )
                     )),
                     gifs: [
                         Gif(
@@ -10210,10 +10252,10 @@ import WhopSDK
                         }
                       ],
                       "external_message": {
+                        "object": "email_message",
                         "clicked_at": "clicked_at",
                         "from_address": "from_address",
                         "id": "id",
-                        "object": "email_message",
                         "opened_at": "opened_at",
                         "status": "received",
                         "subject": "subject",
@@ -10675,15 +10717,19 @@ import WhopSDK
                             url: Nullable<String>.value("url")
                         )
                     ],
-                    externalMessage: Nullable<ExternalMessage>.value(ExternalMessageEmail(
-                        clickedAt: Nullable<String>.value("clicked_at"),
-                        fromAddress: Nullable<String>.value("from_address"),
-                        id: "id",
-                        object: ExternalMessageEmailObject.emailMessage,
-                        openedAt: Nullable<String>.value("opened_at"),
-                        status: ExternalMessageEmailStatus.received,
-                        subject: Nullable<String>.value("subject"),
-                        toAddress: Nullable<String>.value("to_address")
+                    externalMessage: Nullable<ExternalMessage>.value(ExternalMessage.emailMessage(
+                        .init(
+                            clickedAt: Nullable<String>.value("clicked_at"),
+                            fromAddress: Nullable<String>.value("from_address"),
+                            id: "id",
+                            openedAt: Nullable<String>.value("opened_at"),
+                            status: ExternalMessageEmailStatus.received,
+                            subject: Nullable<String>.value("subject"),
+                            toAddress: Nullable<String>.value("to_address"),
+                            additionalProperties: [
+                                "object": JSONValue.string("email_message")
+                            ]
+                        )
                     )),
                     gifs: [
                         Gif(

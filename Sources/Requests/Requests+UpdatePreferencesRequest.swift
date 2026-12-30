@@ -48,6 +48,8 @@ extension Requests {
         public let failedPaymentEmails: Bool?
         /// Replaces the account's own cancel reasons, shown to members in this order when they cancel. Pass an option's `id` to keep it, for example when renaming it. Options without an `id` are added, and options left out are removed. Pass an empty array to go back to Whop's default reasons. Members who already picked an option keep the label they saw. Requires the `company:manage_checkout` scope on your API key.
         public let feedbackOptions: [UpdatePreferencesRequestFeedbackOptionsItem]?
+        /// How the account pays for handwritten cards, replaced as a whole.
+        public let handwrittenCardsPaymentMethod: UpdatePreferencesRequestHandwrittenCardsPaymentMethod?
         /// Whether Whop emails customers past due reminders for unpaid invoices. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent. Requires the `company:update` scope on your API key.
         public let invoiceReminderEmails: Bool?
         /// Set it to `account` to make the account the merchant of record. Only some business categories can switch. A subaccount can also switch when Whop has approved its platform. Its business category must not be prohibited. The business must be verified and registered in the United States. The switch cannot be undone. The response shows `pending` until approval. Checkout takes no payments until then. After the switch, the account accepts only card, Apple Pay, Google Pay, crypto and bank wire payments. The account is the merchant of record for card, Apple Pay and Google Pay payments. Whop stays the merchant of record for crypto and bank wire payments. PayPal, buy now pay later and local payment methods stop. Requires the `payout:account:update` scope on your API key.
@@ -95,6 +97,7 @@ extension Requests {
             economicIntelligenceDurationKey: UpdatePreferencesRequestEconomicIntelligenceDurationKey? = nil,
             failedPaymentEmails: Bool? = nil,
             feedbackOptions: [UpdatePreferencesRequestFeedbackOptionsItem]? = nil,
+            handwrittenCardsPaymentMethod: UpdatePreferencesRequestHandwrittenCardsPaymentMethod? = nil,
             invoiceReminderEmails: Bool? = nil,
             merchantOfRecord: UpdatePreferencesRequestMerchantOfRecord? = nil,
             offSessionPaymentRules: Bool? = nil,
@@ -130,6 +133,7 @@ extension Requests {
             self.economicIntelligenceDurationKey = economicIntelligenceDurationKey
             self.failedPaymentEmails = failedPaymentEmails
             self.feedbackOptions = feedbackOptions
+            self.handwrittenCardsPaymentMethod = handwrittenCardsPaymentMethod
             self.invoiceReminderEmails = invoiceReminderEmails
             self.merchantOfRecord = merchantOfRecord
             self.offSessionPaymentRules = offSessionPaymentRules
@@ -168,6 +172,7 @@ extension Requests {
             self.economicIntelligenceDurationKey = try container.decodeIfPresent(UpdatePreferencesRequestEconomicIntelligenceDurationKey.self, forKey: .economicIntelligenceDurationKey)
             self.failedPaymentEmails = try container.decodeIfPresent(Bool.self, forKey: .failedPaymentEmails)
             self.feedbackOptions = try container.decodeIfPresent([UpdatePreferencesRequestFeedbackOptionsItem].self, forKey: .feedbackOptions)
+            self.handwrittenCardsPaymentMethod = try container.decodeIfPresent(UpdatePreferencesRequestHandwrittenCardsPaymentMethod.self, forKey: .handwrittenCardsPaymentMethod)
             self.invoiceReminderEmails = try container.decodeIfPresent(Bool.self, forKey: .invoiceReminderEmails)
             self.merchantOfRecord = try container.decodeIfPresent(UpdatePreferencesRequestMerchantOfRecord.self, forKey: .merchantOfRecord)
             self.offSessionPaymentRules = try container.decodeIfPresent(Bool.self, forKey: .offSessionPaymentRules)
@@ -207,6 +212,7 @@ extension Requests {
             try container.encodeIfPresent(self.economicIntelligenceDurationKey, forKey: .economicIntelligenceDurationKey)
             try container.encodeIfPresent(self.failedPaymentEmails, forKey: .failedPaymentEmails)
             try container.encodeIfPresent(self.feedbackOptions, forKey: .feedbackOptions)
+            try container.encodeIfPresent(self.handwrittenCardsPaymentMethod, forKey: .handwrittenCardsPaymentMethod)
             try container.encodeIfPresent(self.invoiceReminderEmails, forKey: .invoiceReminderEmails)
             try container.encodeIfPresent(self.merchantOfRecord, forKey: .merchantOfRecord)
             try container.encodeIfPresent(self.offSessionPaymentRules, forKey: .offSessionPaymentRules)
@@ -244,6 +250,7 @@ extension Requests {
             case economicIntelligenceDurationKey = "economic_intelligence_duration_key"
             case failedPaymentEmails = "failed_payment_emails"
             case feedbackOptions = "feedback_options"
+            case handwrittenCardsPaymentMethod = "handwritten_cards_payment_method"
             case invoiceReminderEmails = "invoice_reminder_emails"
             case merchantOfRecord = "merchant_of_record"
             case offSessionPaymentRules = "off_session_payment_rules"

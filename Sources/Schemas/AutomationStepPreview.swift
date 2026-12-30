@@ -1,7 +1,7 @@
 import Foundation
 
 public struct AutomationStepPreview: Codable, Hashable, Sendable {
-    /// The step's action type: `email`, `message` or `logic_branch`.
+    /// The step's action type: `email`, `message`, `handwritten_card` or `logic_branch`.
     public let actionType: AutomationStepPreviewActionType
     public let attachments: [File]
     /// The branch the member takes. `null` unless a `logic_branch` step branched.
@@ -16,7 +16,7 @@ public struct AutomationStepPreview: Codable, Hashable, Sendable {
     public let reason: Nullable<String>
     /// The email's subject. `null` unless an `email` step sends.
     public let subject: Nullable<String>
-    /// The message as plain text: the message on a `message` step, or the email's plain-text version with Whop's footer. `null` unless the step sends.
+    /// The message as plain text: the message on a `message` or `handwritten_card` step, or the email's plain-text version with Whop's footer. `null` unless the step sends.
     public let text: Nullable<String>
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]

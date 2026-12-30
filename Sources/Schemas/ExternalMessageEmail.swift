@@ -7,8 +7,6 @@ public struct ExternalMessageEmail: Codable, Hashable, Sendable {
     public let fromAddress: Nullable<String>
     /// The email's ID, prefixed `emsg_`.
     public let id: String
-    /// Always `email_message`.
-    public let object: ExternalMessageEmailObject
     /// When the recipient first opened the email, as an ISO 8601 timestamp. `null` when no open was reported.
     public let openedAt: Nullable<String>
     /// The delivery status for this email.
@@ -24,7 +22,6 @@ public struct ExternalMessageEmail: Codable, Hashable, Sendable {
         clickedAt: Nullable<String>,
         fromAddress: Nullable<String>,
         id: String,
-        object: ExternalMessageEmailObject,
         openedAt: Nullable<String>,
         status: ExternalMessageEmailStatus,
         subject: Nullable<String>,
@@ -34,7 +31,6 @@ public struct ExternalMessageEmail: Codable, Hashable, Sendable {
         self.clickedAt = clickedAt
         self.fromAddress = fromAddress
         self.id = id
-        self.object = object
         self.openedAt = openedAt
         self.status = status
         self.subject = subject
@@ -47,7 +43,6 @@ public struct ExternalMessageEmail: Codable, Hashable, Sendable {
         self.clickedAt = try container.decode(Nullable<String>.self, forKey: .clickedAt)
         self.fromAddress = try container.decode(Nullable<String>.self, forKey: .fromAddress)
         self.id = try container.decode(String.self, forKey: .id)
-        self.object = try container.decode(ExternalMessageEmailObject.self, forKey: .object)
         self.openedAt = try container.decode(Nullable<String>.self, forKey: .openedAt)
         self.status = try container.decode(ExternalMessageEmailStatus.self, forKey: .status)
         self.subject = try container.decode(Nullable<String>.self, forKey: .subject)
@@ -61,7 +56,6 @@ public struct ExternalMessageEmail: Codable, Hashable, Sendable {
         try container.encode(self.clickedAt, forKey: .clickedAt)
         try container.encode(self.fromAddress, forKey: .fromAddress)
         try container.encode(self.id, forKey: .id)
-        try container.encode(self.object, forKey: .object)
         try container.encode(self.openedAt, forKey: .openedAt)
         try container.encode(self.status, forKey: .status)
         try container.encode(self.subject, forKey: .subject)
@@ -73,7 +67,6 @@ public struct ExternalMessageEmail: Codable, Hashable, Sendable {
         case clickedAt = "clicked_at"
         case fromAddress = "from_address"
         case id
-        case object
         case openedAt = "opened_at"
         case status
         case subject

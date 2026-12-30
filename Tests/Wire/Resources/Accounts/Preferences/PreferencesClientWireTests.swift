@@ -130,6 +130,16 @@ import WhopSDK
                       "label": "I don't get my car detailed often enough"
                     }
                   ],
+                  "handwritten_cards_payment_method": {
+                    "card_brand": "visa",
+                    "exp_month": 10,
+                    "exp_year": 2031,
+                    "icon_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                    "id": "ldgr_xxxxxxxxxxxxxx",
+                    "last4": "4242",
+                    "title": "Shine Time Auto Detailing",
+                    "type": "platform_balance"
+                  },
                   "invoice_reminder_emails": true,
                   "merchant_of_record": "whop",
                   "off_session_payment_rules": false,
@@ -292,6 +302,16 @@ import WhopSDK
                     label: "I don't get my car detailed often enough"
                 )
             ],
+            handwrittenCardsPaymentMethod: Nullable<RetrievePreferencesResponseHandwrittenCardsPaymentMethod>.value(RetrievePreferencesResponseHandwrittenCardsPaymentMethod(
+                cardBrand: Optional(Nullable<String>.value("visa")),
+                expMonth: Optional(Nullable<Int>.value(10)),
+                expYear: Optional(Nullable<Int>.value(2031)),
+                iconUrl: Optional(Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx")),
+                id: "ldgr_xxxxxxxxxxxxxx",
+                last4: Optional(Nullable<String>.value("4242")),
+                title: Optional(Nullable<String>.value("Shine Time Auto Detailing")),
+                type: RetrievePreferencesResponseHandwrittenCardsPaymentMethodType.platformBalance
+            )),
             invoiceReminderEmails: true,
             merchantOfRecord: Nullable<RetrievePreferencesResponseMerchantOfRecord>.value(RetrievePreferencesResponseMerchantOfRecord.whop),
             offSessionPaymentRules: false,
@@ -493,6 +513,16 @@ import WhopSDK
                       "label": "label"
                     }
                   ],
+                  "handwritten_cards_payment_method": {
+                    "card_brand": "card_brand",
+                    "exp_month": 1,
+                    "exp_year": 1,
+                    "icon_url": "icon_url",
+                    "id": "id",
+                    "last4": "last4",
+                    "title": "title",
+                    "type": "platform_balance"
+                  },
                   "invoice_reminder_emails": true,
                   "merchant_of_record": "whop",
                   "off_session_payment_rules": true,
@@ -695,6 +725,16 @@ import WhopSDK
                     label: "label"
                 )
             ],
+            handwrittenCardsPaymentMethod: Nullable<RetrievePreferencesResponseHandwrittenCardsPaymentMethod>.value(RetrievePreferencesResponseHandwrittenCardsPaymentMethod(
+                cardBrand: Optional(Nullable<String>.value("card_brand")),
+                expMonth: Optional(Nullable<Int>.value(1)),
+                expYear: Optional(Nullable<Int>.value(1)),
+                iconUrl: Optional(Nullable<String>.value("icon_url")),
+                id: "id",
+                last4: Optional(Nullable<String>.value("last4")),
+                title: Optional(Nullable<String>.value("title")),
+                type: RetrievePreferencesResponseHandwrittenCardsPaymentMethodType.platformBalance
+            )),
             invoiceReminderEmails: true,
             merchantOfRecord: Nullable<RetrievePreferencesResponseMerchantOfRecord>.value(RetrievePreferencesResponseMerchantOfRecord.whop),
             offSessionPaymentRules: true,
@@ -866,6 +906,16 @@ import WhopSDK
                       "label": "The detail missed spots"
                     }
                   ],
+                  "handwritten_cards_payment_method": {
+                    "card_brand": "visa",
+                    "exp_month": 10,
+                    "exp_year": 2031,
+                    "icon_url": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                    "id": "ldgr_xxxxxxxxxxxxxx",
+                    "last4": "4242",
+                    "title": "Shine Time Auto Detailing",
+                    "type": "platform_balance"
+                  },
                   "invoice_reminder_emails": true,
                   "merchant_of_record": "whop",
                   "off_session_payment_rules": false,
@@ -1028,6 +1078,16 @@ import WhopSDK
                     label: "The detail missed spots"
                 )
             ],
+            handwrittenCardsPaymentMethod: Nullable<UpdatePreferencesResponseHandwrittenCardsPaymentMethod>.value(UpdatePreferencesResponseHandwrittenCardsPaymentMethod(
+                cardBrand: Optional(Nullable<String>.value("visa")),
+                expMonth: Optional(Nullable<Int>.value(10)),
+                expYear: Optional(Nullable<Int>.value(2031)),
+                iconUrl: Optional(Nullable<String>.value("https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx")),
+                id: "ldgr_xxxxxxxxxxxxxx",
+                last4: Optional(Nullable<String>.value("4242")),
+                title: Optional(Nullable<String>.value("Shine Time Auto Detailing")),
+                type: UpdatePreferencesResponseHandwrittenCardsPaymentMethodType.platformBalance
+            )),
             invoiceReminderEmails: true,
             merchantOfRecord: Nullable<UpdatePreferencesResponseMerchantOfRecord>.value(UpdatePreferencesResponseMerchantOfRecord.whop),
             offSessionPaymentRules: false,
@@ -1230,6 +1290,16 @@ import WhopSDK
                       "label": "label"
                     }
                   ],
+                  "handwritten_cards_payment_method": {
+                    "card_brand": "card_brand",
+                    "exp_month": 1,
+                    "exp_year": 1,
+                    "icon_url": "icon_url",
+                    "id": "id",
+                    "last4": "last4",
+                    "title": "title",
+                    "type": "platform_balance"
+                  },
                   "invoice_reminder_emails": true,
                   "merchant_of_record": "whop",
                   "off_session_payment_rules": true,
@@ -1432,6 +1502,16 @@ import WhopSDK
                     label: "label"
                 )
             ],
+            handwrittenCardsPaymentMethod: Nullable<UpdatePreferencesResponseHandwrittenCardsPaymentMethod>.value(UpdatePreferencesResponseHandwrittenCardsPaymentMethod(
+                cardBrand: Optional(Nullable<String>.value("card_brand")),
+                expMonth: Optional(Nullable<Int>.value(1)),
+                expYear: Optional(Nullable<Int>.value(1)),
+                iconUrl: Optional(Nullable<String>.value("icon_url")),
+                id: "id",
+                last4: Optional(Nullable<String>.value("last4")),
+                title: Optional(Nullable<String>.value("title")),
+                type: UpdatePreferencesResponseHandwrittenCardsPaymentMethodType.platformBalance
+            )),
             invoiceReminderEmails: true,
             merchantOfRecord: Nullable<UpdatePreferencesResponseMerchantOfRecord>.value(UpdatePreferencesResponseMerchantOfRecord.whop),
             offSessionPaymentRules: true,

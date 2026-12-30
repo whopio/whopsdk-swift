@@ -12,6 +12,8 @@ extension Requests {
         public let content: String
         /// Send this message as an email from this email address. The customer does not see it in the chat. Pass the address, like `support@example.com`, or its ID, prefixed `emaddr_`.
         public let emailAddress: String?
+        /// Mail `content` to the customer as a handwritten card. The customer does not see it in the chat. Works only in a support chat, with up to 500 characters and no emoji. The text can't be edited later. The account pays $3 with its `handwritten_cards_payment_method` preference, and gets a refund if the card can't be mailed. Requires `payment:manage`.
+        public let externalMessage: CreateMessagesRequestExternalMessage?
         /// Up to 10 GIFs to attach. URLs must use HTTPS on static.klipy.com, static1.klipy.com, or static2.klipy.com. Omit to preserve on edit; an empty list clears them.
         public let gifs: [CreateMessagesRequestGifsItem]?
         /// Optional, for clients that show a message before the server confirms it. Use `post_` followed by 22 Base58 characters. Omit to generate an ID. Reuse the same ID and `Idempotency-Key` when retrying a send.
@@ -30,6 +32,7 @@ extension Requests {
             channelId: String,
             content: String,
             emailAddress: String? = nil,
+            externalMessage: CreateMessagesRequestExternalMessage? = nil,
             gifs: [CreateMessagesRequestGifsItem]? = nil,
             id: String? = nil,
             linkPreviews: [CreateMessagesRequestLinkPreviewsItem]? = nil,
@@ -42,6 +45,7 @@ extension Requests {
             self.channelId = channelId
             self.content = content
             self.emailAddress = emailAddress
+            self.externalMessage = externalMessage
             self.gifs = gifs
             self.id = id
             self.linkPreviews = linkPreviews
@@ -57,6 +61,7 @@ extension Requests {
             self.channelId = try container.decode(String.self, forKey: .channelId)
             self.content = try container.decode(String.self, forKey: .content)
             self.emailAddress = try container.decodeIfPresent(String.self, forKey: .emailAddress)
+            self.externalMessage = try container.decodeIfPresent(CreateMessagesRequestExternalMessage.self, forKey: .externalMessage)
             self.gifs = try container.decodeIfPresent([CreateMessagesRequestGifsItem].self, forKey: .gifs)
             self.id = try container.decodeIfPresent(String.self, forKey: .id)
             self.linkPreviews = try container.decodeIfPresent([CreateMessagesRequestLinkPreviewsItem].self, forKey: .linkPreviews)
@@ -73,6 +78,7 @@ extension Requests {
             try container.encode(self.channelId, forKey: .channelId)
             try container.encode(self.content, forKey: .content)
             try container.encodeIfPresent(self.emailAddress, forKey: .emailAddress)
+            try container.encodeIfPresent(self.externalMessage, forKey: .externalMessage)
             try container.encodeIfPresent(self.gifs, forKey: .gifs)
             try container.encodeIfPresent(self.id, forKey: .id)
             try container.encodeIfPresent(self.linkPreviews, forKey: .linkPreviews)
@@ -87,6 +93,7 @@ extension Requests {
             case channelId = "channel_id"
             case content
             case emailAddress = "email_address"
+            case externalMessage = "external_message"
             case gifs
             case id
             case linkPreviews = "link_previews"
