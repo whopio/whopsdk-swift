@@ -43,6 +43,7 @@ import WhopSDK
                         "name": "Business & Productivity",
                         "route": "business-productivity"
                       },
+                      "created_at": "2026-01-01T12:00:00.000Z",
                       "creator": {
                         "id": "user_xxxxxxxxxxxxxx",
                         "name": "Marcus Webb",
@@ -137,6 +138,7 @@ import WhopSDK
                         name: "Business & Productivity",
                         route: "business-productivity"
                     )),
+                    createdAt: "2026-01-01T12:00:00.000Z",
                     creator: AppCreator(
                         id: "user_xxxxxxxxxxxxxx",
                         name: Nullable<String>.value("Marcus Webb"),
@@ -229,6 +231,7 @@ import WhopSDK
                         "name": "name",
                         "route": "route"
                       },
+                      "created_at": "created_at",
                       "creator": {
                         "id": "id",
                         "name": "name",
@@ -305,6 +308,7 @@ import WhopSDK
                         "name": "name",
                         "route": "route"
                       },
+                      "created_at": "created_at",
                       "creator": {
                         "id": "id",
                         "name": "name",
@@ -401,6 +405,7 @@ import WhopSDK
                         name: "name",
                         route: "route"
                     )),
+                    createdAt: "created_at",
                     creator: AppCreator(
                         id: "id",
                         name: Nullable<String>.value("name"),
@@ -477,6 +482,7 @@ import WhopSDK
                         name: "name",
                         route: "route"
                     )),
+                    createdAt: "created_at",
                     creator: AppCreator(
                         id: "id",
                         name: Nullable<String>.value("name"),
@@ -581,6 +587,7 @@ import WhopSDK
                     "name": "Business & Productivity",
                     "route": "business-productivity"
                   },
+                  "created_at": "2026-01-01T12:00:00.000Z",
                   "creator": {
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Marcus Webb",
@@ -740,6 +747,7 @@ import WhopSDK
                 name: "Business & Productivity",
                 route: "business-productivity"
             )),
+            createdAt: "2026-01-01T12:00:00.000Z",
             creator: AppCreator(
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Marcus Webb"),
@@ -900,6 +908,7 @@ import WhopSDK
                     "name": "name",
                     "route": "route"
                   },
+                  "created_at": "created_at",
                   "creator": {
                     "id": "id",
                     "name": "name",
@@ -1074,6 +1083,7 @@ import WhopSDK
                 name: "name",
                 route: "route"
             )),
+            createdAt: "created_at",
             creator: AppCreator(
                 id: "id",
                 name: Nullable<String>.value("name"),
@@ -1257,6 +1267,7 @@ import WhopSDK
                     "name": "Business & Productivity",
                     "route": "business-productivity"
                   },
+                  "created_at": "2026-01-01T12:00:00.000Z",
                   "creator": {
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Marcus Webb",
@@ -1416,6 +1427,7 @@ import WhopSDK
                 name: "Business & Productivity",
                 route: "business-productivity"
             )),
+            createdAt: "2026-01-01T12:00:00.000Z",
             creator: AppCreator(
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Marcus Webb"),
@@ -1576,6 +1588,7 @@ import WhopSDK
                     "name": "name",
                     "route": "route"
                   },
+                  "created_at": "created_at",
                   "creator": {
                     "id": "id",
                     "name": "name",
@@ -1750,6 +1763,7 @@ import WhopSDK
                 name: "name",
                 route: "route"
             )),
+            createdAt: "created_at",
             creator: AppCreator(
                 id: "id",
                 name: Nullable<String>.value("name"),
@@ -1989,6 +2003,7 @@ import WhopSDK
                     "name": "Business & Productivity",
                     "route": "business-productivity"
                   },
+                  "created_at": "2026-01-01T12:00:00.000Z",
                   "creator": {
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Marcus Webb",
@@ -2148,6 +2163,7 @@ import WhopSDK
                 name: "Business & Productivity",
                 route: "business-productivity"
             )),
+            createdAt: "2026-01-01T12:00:00.000Z",
             creator: AppCreator(
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Marcus Webb"),
@@ -2309,6 +2325,7 @@ import WhopSDK
                     "name": "name",
                     "route": "route"
                   },
+                  "created_at": "created_at",
                   "creator": {
                     "id": "id",
                     "name": "name",
@@ -2483,6 +2500,7 @@ import WhopSDK
                 name: "name",
                 route: "route"
             )),
+            createdAt: "created_at",
             creator: AppCreator(
                 id: "id",
                 name: Nullable<String>.value("name"),
@@ -2947,6 +2965,7 @@ import WhopSDK
                     "name": "Business & Productivity",
                     "route": "business-productivity"
                   },
+                  "created_at": "2026-01-01T12:00:00.000Z",
                   "creator": {
                     "id": "user_xxxxxxxxxxxxxx",
                     "name": "Marcus Webb",
@@ -3106,6 +3125,7 @@ import WhopSDK
                 name: "Business & Productivity",
                 route: "business-productivity"
             )),
+            createdAt: "2026-01-01T12:00:00.000Z",
             creator: AppCreator(
                 id: "user_xxxxxxxxxxxxxx",
                 name: Nullable<String>.value("Marcus Webb"),
@@ -3273,6 +3293,7 @@ import WhopSDK
                     "name": "name",
                     "route": "route"
                   },
+                  "created_at": "created_at",
                   "creator": {
                     "id": "id",
                     "name": "name",
@@ -3447,6 +3468,7 @@ import WhopSDK
                 name: "name",
                 route: "route"
             )),
+            createdAt: "created_at",
             creator: AppCreator(
                 id: "id",
                 name: Nullable<String>.value("name"),

@@ -24,6 +24,8 @@ public struct App: Codable, Hashable, Sendable {
     public let businessesWithRecentSalesCount: Int
     /// The app's App Store category, or `null` when none has been set. An app can show a category that `GET /apps/categories` does not list, if it was categorized before the current store categories.
     public let category: Nullable<AppCategory>
+    /// When the app was created, as an ISO 8601 timestamp.
+    public let createdAt: String
     /// The user who owns the publishing account.
     public let creator: AppCreator
     /// URL path for the account dashboard view, or `null` when not configured.
@@ -119,6 +121,7 @@ public struct App: Codable, Hashable, Sendable {
         businessesCreatedLogoUrls: [String],
         businessesWithRecentSalesCount: Int,
         category: Nullable<AppCategory>,
+        createdAt: String,
         creator: AppCreator,
         dashboardPath: Nullable<String>,
         defaultApiKey: Nullable<AppDefaultApiKey>,
@@ -174,6 +177,7 @@ public struct App: Codable, Hashable, Sendable {
         self.businessesCreatedLogoUrls = businessesCreatedLogoUrls
         self.businessesWithRecentSalesCount = businessesWithRecentSalesCount
         self.category = category
+        self.createdAt = createdAt
         self.creator = creator
         self.dashboardPath = dashboardPath
         self.defaultApiKey = defaultApiKey
@@ -232,6 +236,7 @@ public struct App: Codable, Hashable, Sendable {
         self.businessesCreatedLogoUrls = try container.decode([String].self, forKey: .businessesCreatedLogoUrls)
         self.businessesWithRecentSalesCount = try container.decode(Int.self, forKey: .businessesWithRecentSalesCount)
         self.category = try container.decode(Nullable<AppCategory>.self, forKey: .category)
+        self.createdAt = try container.decode(String.self, forKey: .createdAt)
         self.creator = try container.decode(AppCreator.self, forKey: .creator)
         self.dashboardPath = try container.decode(Nullable<String>.self, forKey: .dashboardPath)
         self.defaultApiKey = try container.decode(Nullable<AppDefaultApiKey>.self, forKey: .defaultApiKey)
@@ -291,6 +296,7 @@ public struct App: Codable, Hashable, Sendable {
         try container.encode(self.businessesCreatedLogoUrls, forKey: .businessesCreatedLogoUrls)
         try container.encode(self.businessesWithRecentSalesCount, forKey: .businessesWithRecentSalesCount)
         try container.encode(self.category, forKey: .category)
+        try container.encode(self.createdAt, forKey: .createdAt)
         try container.encode(self.creator, forKey: .creator)
         try container.encode(self.dashboardPath, forKey: .dashboardPath)
         try container.encode(self.defaultApiKey, forKey: .defaultApiKey)
@@ -348,6 +354,7 @@ public struct App: Codable, Hashable, Sendable {
         case businessesCreatedLogoUrls = "businesses_created_logo_urls"
         case businessesWithRecentSalesCount = "businesses_with_recent_sales_count"
         case category
+        case createdAt = "created_at"
         case creator
         case dashboardPath = "dashboard_path"
         case defaultApiKey = "default_api_key"
