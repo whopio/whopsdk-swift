@@ -46,4 +46,38 @@ public final class MailingAddressesClient: Sendable {
             responseType: ListMailingAddressesResponse.self
         )
     }
+
+    /// Adds a mailing address for a member of an account. The address is separate from the ones the member saved, which do not change. It comes first in the member's mailing addresses. If the same address was already added and the caller can list the member's addresses, that address is returned.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import WhopSDK
+    ///
+    /// private func main() async throws {
+    ///     let client = Whop(
+    ///         baseURL: "https://api.whop.com/api/v1",
+    ///         token: "<token>"
+    ///     )
+    ///
+    ///     _ = try await client.mailingAddresses.create(request: .init(
+    ///         city: "San Francisco",
+    ///         country: "US",
+    ///         line1: "500 Howard St",
+    ///         memberId: "mber_xxxxxxxxxxxxx"
+    ///     ))
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func create(request: Requests.CreateMailingAddressesRequest, requestOptions: RequestOptions? = nil) async throws -> MailingAddress {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/mailing_addresses",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: MailingAddress.self
+        )
+    }
 }

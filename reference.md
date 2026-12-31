@@ -28443,6 +28443,85 @@ try await main()
 </dl>
 </details>
 
+<details><summary><code>client.mailingAddresses.<a href="/Sources/Resources/MailingAddresses/MailingAddressesClient.swift">create</a>(request: Requests.CreateMailingAddressesRequest, requestOptions: RequestOptions?) -> MailingAddress</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Adds a mailing address for a member of an account. The address is separate from the ones the member saved, which do not change. It comes first in the member's mailing addresses. If the same address was already added and the caller can list the member's addresses, that address is returned.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.mailingAddresses.create(request: .init(
+        city: "San Francisco",
+        country: "US",
+        line1: "500 Howard St",
+        memberId: "mber_xxxxxxxxxxxxx"
+    ))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Requests.CreateMailingAddressesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Media
 <details><summary><code>client.media.<a href="/Sources/Resources/Media/MediaClient.swift">generate</a>(request: Requests.GenerateMediaRequest, requestOptions: RequestOptions?) -> MediaAsset</code></summary>
 <dl>
