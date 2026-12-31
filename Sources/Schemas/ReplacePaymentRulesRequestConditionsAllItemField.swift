@@ -8,6 +8,7 @@ public enum ReplacePaymentRulesRequestConditionsAllItemField: String, Codable, H
     case cardBrand = "card_brand"
     case cardFunding = "card_funding"
     case cardBin = "card_bin"
+    case cardCurrencyMatch = "card_currency_match"
     case billingCountry = "billing_country"
     case billingPostalCode = "billing_postal_code"
     case billingCity = "billing_city"
