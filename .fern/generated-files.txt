@@ -106,6 +106,7 @@ Sources/Requests/Requests+CreateMethodsRequest.swift
 Sources/Requests/Requests+CreateNotesRequest.swift
 Sources/Requests/Requests+CreateNotificationsRequest.swift
 Sources/Requests/Requests+CreateOauthGrantsRequest.swift
+Sources/Requests/Requests+CreateOidcTrustsRequest.swift
 Sources/Requests/Requests+CreatePasskeysRequest.swift
 Sources/Requests/Requests+CreatePaymentMethodDomainsRequest.swift
 Sources/Requests/Requests+CreatePaymentQuotesRequest.swift
@@ -229,6 +230,7 @@ Sources/Requests/Requests+UpdateMembersRequest.swift
 Sources/Requests/Requests+UpdateMembershipsRequest.swift
 Sources/Requests/Requests+UpdateMessagesRequest.swift
 Sources/Requests/Requests+UpdateMethodsRequest.swift
+Sources/Requests/Requests+UpdateOidcTrustsRequest.swift
 Sources/Requests/Requests+UpdateOverridesRequest.swift
 Sources/Requests/Requests+UpdatePartnerReferralRequestsRequest.swift
 Sources/Requests/Requests+UpdatePaymentRulesRequest.swift
@@ -336,6 +338,7 @@ Sources/Resources/Memberships/MembershipsClient.swift
 Sources/Resources/Messages/MessagesClient.swift
 Sources/Resources/Notifications/NotificationsClient.swift
 Sources/Resources/Notifications/Topics/TopicsClient.swift
+Sources/Resources/OidcTrusts/OidcTrustsClient.swift
 Sources/Resources/PartnerReferralRequests/PartnerReferralRequestsClient.swift
 Sources/Resources/Partners/Businesses/BusinessesClient.swift
 Sources/Resources/Partners/Businesses/Earnings/EarningsClient.swift
@@ -1162,6 +1165,10 @@ Sources/Schemas/CreateNotificationsResponse.swift
 Sources/Schemas/CreateOauthGrantsRequestCodeChallengeMethod.swift
 Sources/Schemas/CreateOauthGrantsRequestMcpClient.swift
 Sources/Schemas/CreateOauthGrantsRequestResponseType.swift
+Sources/Schemas/CreateOidcTrustsRequestClaimConditionsItem.swift
+Sources/Schemas/CreateOidcTrustsRequestClaimConditionsItemMatch.swift
+Sources/Schemas/CreateOidcTrustsRequestSubjectPatternsItem.swift
+Sources/Schemas/CreateOidcTrustsRequestSubjectPatternsItemMatch.swift
 Sources/Schemas/CreateOverridesRequestBody.swift
 Sources/Schemas/CreateOverridesRequestBodyRevShare.swift
 Sources/Schemas/CreateOverridesRequestBodyStandard.swift
@@ -1376,6 +1383,7 @@ Sources/Schemas/DeleteInvoicesResponse.swift
 Sources/Schemas/DeleteLivestreamsResponse.swift
 Sources/Schemas/DeleteMethodsResponse.swift
 Sources/Schemas/DeleteNotesResponse.swift
+Sources/Schemas/DeleteOidcTrustsResponse.swift
 Sources/Schemas/DeletePasskeysResponse.swift
 Sources/Schemas/DeletePaymentMethodDomainsResponse.swift
 Sources/Schemas/DeletePaymentMethodResponse.swift
@@ -1867,6 +1875,8 @@ Sources/Schemas/ListArticlesRequestDirection.swift
 Sources/Schemas/ListArticlesRequestOrder.swift
 Sources/Schemas/ListArticlesResponse.swift
 Sources/Schemas/ListArticlesResponsePageInfo.swift
+Sources/Schemas/ListAssumableRolesOidcTrustsResponse.swift
+Sources/Schemas/ListAssumableRolesOidcTrustsResponsePageInfo.swift
 Sources/Schemas/ListAudiencesRequestAudienceType.swift
 Sources/Schemas/ListAudiencesRequestSourceType.swift
 Sources/Schemas/ListAudiencesResponse.swift
@@ -2198,6 +2208,10 @@ Sources/Schemas/ListOauthGrantsRequestDirection.swift
 Sources/Schemas/ListOauthGrantsRequestOrder.swift
 Sources/Schemas/ListOauthGrantsResponse.swift
 Sources/Schemas/ListOauthGrantsResponsePageInfo.swift
+Sources/Schemas/ListOidcTrustsRequestDirection.swift
+Sources/Schemas/ListOidcTrustsRequestOrder.swift
+Sources/Schemas/ListOidcTrustsResponse.swift
+Sources/Schemas/ListOidcTrustsResponsePageInfo.swift
 Sources/Schemas/ListOverridesResponse.swift
 Sources/Schemas/ListOverridesResponseDataItem.swift
 Sources/Schemas/ListPartnerReferralRequestsRequestDirection.swift
@@ -2593,6 +2607,12 @@ Sources/Schemas/NotificationTopicSummary.swift
 Sources/Schemas/NotificationTopicSummaryTopicType.swift
 Sources/Schemas/NotificationTopicTopicType.swift
 Sources/Schemas/OauthGrant.swift
+Sources/Schemas/OidcTrust.swift
+Sources/Schemas/OidcTrustAssumableRole.swift
+Sources/Schemas/OidcTrustClaimCondition.swift
+Sources/Schemas/OidcTrustClaimConditionMatch.swift
+Sources/Schemas/OidcTrustSubjectPattern.swift
+Sources/Schemas/OidcTrustSubjectPatternMatch.swift
 Sources/Schemas/OwnerLevel.swift
 Sources/Schemas/OwnerLevelPoints.swift
 Sources/Schemas/PageInfo.swift
@@ -4203,6 +4223,10 @@ Sources/Schemas/UpdateMethodsResponseSupportedPayoutMethod.swift
 Sources/Schemas/UpdateMethodsResponseSupportedPayoutMethodDeliveryType.swift
 Sources/Schemas/UpdateMethodsResponseType.swift
 Sources/Schemas/UpdateMethodsResponseUnavailableReason.swift
+Sources/Schemas/UpdateOidcTrustsRequestClaimConditionsItem.swift
+Sources/Schemas/UpdateOidcTrustsRequestClaimConditionsItemMatch.swift
+Sources/Schemas/UpdateOidcTrustsRequestSubjectPatternsItem.swift
+Sources/Schemas/UpdateOidcTrustsRequestSubjectPatternsItemMatch.swift
 Sources/Schemas/UpdateOverridesResponse.swift
 Sources/Schemas/UpdatePaymentsRequestLineItemsItem.swift
 Sources/Schemas/UpdatePaymentsRequestLineItemsItemVariant.swift
@@ -4500,6 +4524,7 @@ Tests/Wire/Resources/Memberships/MembershipsClientWireTests.swift
 Tests/Wire/Resources/Messages/MessagesClientWireTests.swift
 Tests/Wire/Resources/Notifications/NotificationsClientWireTests.swift
 Tests/Wire/Resources/Notifications/Topics/TopicsClientWireTests.swift
+Tests/Wire/Resources/OidcTrusts/OidcTrustsClientWireTests.swift
 Tests/Wire/Resources/PartnerReferralRequests/PartnerReferralRequestsClientWireTests.swift
 Tests/Wire/Resources/Partners/Businesses/BusinessesClientWireTests.swift
 Tests/Wire/Resources/Partners/Businesses/Earnings/EarningsClientWireTests.swift

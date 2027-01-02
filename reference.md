@@ -32562,6 +32562,555 @@ try await main()
 </dl>
 </details>
 
+## OIDC Trusts
+<details><summary><code>client.oidcTrusts.<a href="/Sources/Resources/OidcTrusts/OidcTrustsClient.swift">list</a>(accountId: String?, first: Int?, after: String?, last: Int?, before: String?, order: ListOidcTrustsRequestOrder?, direction: ListOidcTrustsRequestDirection?, requestOptions: RequestOptions?) -> ListOidcTrustsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists OIDC trusts, newest first. An API key that omits `account_id` lists its own account's trusts. An API key or a token from an OIDC trust needs `developer:manage_oidc_trust` named in its own permissions, because full access does not include it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.oidcTrusts.list()
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**accountId:** `String?` — Only trusts owned by this account, prefixed `biz_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first:** `Int?` — Number of results to return from the start of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**after:** `String?` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**last:** `Int?` — Number of results to return from the end of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**before:** `String?` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**order:** `ListOidcTrustsRequestOrder?` — The field to sort by.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**direction:** `ListOidcTrustsRequestDirection?` — The sort direction.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.oidcTrusts.<a href="/Sources/Resources/OidcTrusts/OidcTrustsClient.swift">create</a>(request: Requests.CreateOidcTrustsRequest, requestOptions: RequestOptions?) -> OidcTrust</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates an OIDC trust on an account, linking the roles a matching workload may assume when it exchanges a provider token. You need permission to grant every role you link. An API key or a token from an OIDC trust needs `developer:manage_oidc_trust` named in its own permissions, because full access does not include it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.oidcTrusts.create(request: .init(
+        accountId: "biz_xxxxxxxxxxxxxx",
+        assumableRoleIds: [
+            "aurl_xxxxxxxxxxxxxx"
+        ],
+        audience: "https://api.whop.com",
+        issuer: "https://token.actions.githubusercontent.com",
+        subjectPatterns: [
+            CreateOidcTrustsRequestSubjectPatternsItem(
+                match: .exact,
+                value: "repo:shinetime/deploy:ref:refs/tags/v?*"
+            )
+        ]
+    ))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Requests.CreateOidcTrustsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.oidcTrusts.<a href="/Sources/Resources/OidcTrusts/OidcTrustsClient.swift">listAssumableRoles</a>(accountId: String, first: Int?, after: String?, last: Int?, before: String?, requestOptions: RequestOptions?) -> ListAssumableRolesOidcTrustsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the account's roles you can grant, plus any role its trusts already link, oldest first. The `grantable` field tells them apart. Link a role to a trust through `assumable_role_ids`, and name it as `role_id` when exchanging a token. Linking a role requires permission to grant it. An API key or a token from an OIDC trust needs `developer:manage_oidc_trust` named in its own permissions, because full access does not include it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.oidcTrusts.listAssumableRoles(accountId: "account_id")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**accountId:** `String` — The account whose roles to list, prefixed `biz_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first:** `Int?` — Number of results to return from the start of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**after:** `String?` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**last:** `Int?` — Number of results to return from the end of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**before:** `String?` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.oidcTrusts.<a href="/Sources/Resources/OidcTrusts/OidcTrustsClient.swift">retrieve</a>(id: String, requestOptions: RequestOptions?) -> OidcTrust</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieves an OIDC trust. An API key or a token from an OIDC trust needs `developer:manage_oidc_trust` named in its own permissions, because full access does not include it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.oidcTrusts.retrieve(id: "id")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The trust ID, prefixed `oidct_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.oidcTrusts.<a href="/Sources/Resources/OidcTrusts/OidcTrustsClient.swift">delete</a>(id: String, requestOptions: RequestOptions?) -> DeleteOidcTrustsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes an OIDC trust. Access tokens it issued stop authenticating immediately. An API key or a token from an OIDC trust needs `developer:manage_oidc_trust` named in its own permissions, because full access does not include it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.oidcTrusts.delete(id: "id")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The trust ID, prefixed `oidct_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.oidcTrusts.<a href="/Sources/Resources/OidcTrusts/OidcTrustsClient.swift">update</a>(id: String, request: Requests.UpdateOidcTrustsRequest, requestOptions: RequestOptions?) -> OidcTrust</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates the fields you send and leaves the rest unchanged. Changing `assumable_role_ids` replaces the linked roles, and you need permission to grant any role you add. Changing `issuer`, `audience`, `subject_patterns`, `claim_conditions`, or `ip_allowlist` requires permission to grant every linked role. Changing any of those fields, or removing a role, revokes every access token the trust issued. An API key or a token from an OIDC trust needs `developer:manage_oidc_trust` named in its own permissions, because full access does not include it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import WhopSDK
+
+private func main() async throws {
+    let client = Whop(
+        baseURL: "https://api.whop.com/api/v1",
+        token: "<token>"
+    )
+
+    _ = try await client.oidcTrusts.update(
+        id: "id",
+        request: .init()
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The trust ID, prefixed `oidct_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.UpdateOidcTrustsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Partner Referral Requests
 <details><summary><code>client.partnerReferralRequests.<a href="/Sources/Resources/PartnerReferralRequests/PartnerReferralRequestsClient.swift">list</a>(accountId: String?, targetUserId: String?, partnerId: String?, referringAccountId: String?, status: ListPartnerReferralRequestsRequestStatus?, requestType: ListPartnerReferralRequestsRequestRequestType?, authorizedUserId: String?, memberId: String?, personal: Bool?, includeLastMessage: Bool?, order: ListPartnerReferralRequestsRequestOrder?, direction: ListPartnerReferralRequestsRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, requestOptions: RequestOptions?) -> ListPartnerReferralRequestsResponse</code></summary>
 <dl>
@@ -32641,7 +33190,7 @@ try await main()
 <dl>
 <dd>
 
-**referringAccountId:** `String?` — Only the referral links created for memberships on this business's team, prefixed `biz_`. Needs read access to the business: its owner sees every member's links, a manager the links of the people reporting to them, and other members only their own. With `request_type=lead`, it lists your lead offers that count toward this team, plus your personal lead offers.
+**referringAccountId:** `String?` — Only the referral links created for memberships on this business's team, prefixed `biz_`. Needs read access to the business. Its owner sees every member's links. A manager sees the links of the people who report to them, and other members see only their own. With `request_type=lead`, it lists your lead offers that count toward this team, plus your personal lead offers.
     
 </dd>
 </dl>
