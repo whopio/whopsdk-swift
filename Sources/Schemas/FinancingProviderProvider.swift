@@ -14,5 +14,4 @@ public enum FinancingProviderProvider: String, Codable, Hashable, CaseIterable, 
     case alma
     case splitit
     case claritypay
-    case flexPay = "flex_pay"
 }

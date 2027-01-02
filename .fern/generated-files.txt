@@ -2145,6 +2145,7 @@ Sources/Schemas/ListMarketsResponse.swift
 Sources/Schemas/ListMarketsResponsePageInfo.swift
 Sources/Schemas/ListMembersRequestAccessLevel.swift
 Sources/Schemas/ListMembersRequestDirection.swift
+Sources/Schemas/ListMembersRequestInvoiceStatusesItem.swift
 Sources/Schemas/ListMembersRequestMembershipStatus.swift
 Sources/Schemas/ListMembersRequestMostRecentActionsItem.swift
 Sources/Schemas/ListMembersRequestOrder.swift
@@ -2766,6 +2767,7 @@ Sources/Schemas/PaymentProcessingDetails.swift
 Sources/Schemas/PaymentProviders.swift
 Sources/Schemas/PaymentQr.swift
 Sources/Schemas/PaymentQrInstructions.swift
+Sources/Schemas/PaymentQrQrFormat.swift
 Sources/Schemas/PaymentQuote.swift
 Sources/Schemas/PaymentQuoteLineItem.swift
 Sources/Schemas/PaymentQuoteLocatedBy.swift
@@ -3456,8 +3458,11 @@ Sources/Schemas/ReportStatsAdsRequestBreakdownsItem.swift
 Sources/Schemas/ReportStatsAdsRequestBreakdownsItemDimension.swift
 Sources/Schemas/ReportStatsAdsRequestBreakdownsItemImpressions.swift
 Sources/Schemas/ReportStatsAdsRequestBreakdownsItemSpend.swift
+Sources/Schemas/ReportStatsAdsRequestComments.swift
 Sources/Schemas/ReportStatsAdsRequestCostCap.swift
 Sources/Schemas/ReportStatsAdsRequestImpressions.swift
+Sources/Schemas/ReportStatsAdsRequestLikes.swift
+Sources/Schemas/ReportStatsAdsRequestShares.swift
 Sources/Schemas/ReportStatsAdsRequestSpend.swift
 Sources/Schemas/RequestInfoResolutionCenterCasesRequestAttachmentsItem.swift
 Sources/Schemas/ResendInviteBusinessesResponse.swift
@@ -3955,6 +3960,8 @@ Sources/Schemas/UpdateAccountsRequestPaymentControlsReserveAmount.swift
 Sources/Schemas/UpdateAccountsRequestPaymentControlsReserveAmountCurrency.swift
 Sources/Schemas/UpdateAccountsRequestPaymentControlsReserveSetBy.swift
 Sources/Schemas/UpdateAccountsRequestPaymentControlsResolutionCenterAutoRefund.swift
+Sources/Schemas/UpdateAccountsRequestPaymentControlsWithdrawalSchedule.swift
+Sources/Schemas/UpdateAccountsRequestPaymentControlsWithdrawalScheduleFrequency.swift
 Sources/Schemas/UpdateAccountsRequestPrivacyPolicy.swift
 Sources/Schemas/UpdateAccountsRequestReturnPolicy.swift
 Sources/Schemas/UpdateAccountsRequestShippingPolicy.swift

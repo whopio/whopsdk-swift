@@ -23,6 +23,8 @@ public struct AdGroup: Codable, Hashable, Sendable {
     public let clickThroughRate: Double
     /// The number of clicks.
     public let clicks: Double
+    /// Comments on the ad in this period, as reported. Zero when none were reported.
+    public let comments: Double
     /// USD value attributed to complete-registration events. Sums the value sent with each event, normalized to USD; events without a value contribute 0.
     public let completedRegistrationValue: Double
     /// Whop pixel-attributed complete-registration events, last-click.
@@ -91,6 +93,8 @@ public struct AdGroup: Codable, Hashable, Sendable {
     public let leads: Double
     /// Progress toward the conversions this ad group's learning phase needs. Null unless it is learning or learning limited and valid counts are available. Reaching the threshold does not determine delivery status.
     public let learningProgress: Nullable<AdGroupLearningProgress>
+    /// Likes on the ad in this period, as reported. Zero when none were reported.
+    public let likes: Double
     /// Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform.
     public let linkClicks: Double
     /// The object that shows the ad group's ads. `null` outside a `physical` campaign.
@@ -117,6 +121,8 @@ public struct AdGroup: Codable, Hashable, Sendable {
     public let scheduleValue: Double
     /// Whop pixel-attributed schedule events, last-click.
     public let schedules: Double
+    /// Shares of the ad in this period, as reported. Zero when none were reported.
+    public let shares: Double
     /// The amount charged, in spend_currency.
     public let spend: Double
     /// The ISO 4217 currency code of all monetary metrics.
@@ -156,6 +162,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
         budgetType: Nullable<AdGroupBudgetType>,
         clickThroughRate: Double,
         clicks: Double,
+        comments: Double,
         completedRegistrationValue: Double,
         completedRegistrations: Double,
         contactValue: Double,
@@ -192,6 +199,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
         leadValue: Double,
         leads: Double,
         learningProgress: Nullable<AdGroupLearningProgress>,
+        likes: Double,
         linkClicks: Double,
         medium: Nullable<AdGroupMedium>,
         nextScheduleChangeAt: Nullable<String>,
@@ -205,6 +213,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
         returnOnAdSpend: Double,
         scheduleValue: Double,
         schedules: Double,
+        shares: Double,
         spend: Double,
         spendCurrency: Nullable<String>,
         startsAt: Nullable<String>,
@@ -230,6 +239,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
         self.budgetType = budgetType
         self.clickThroughRate = clickThroughRate
         self.clicks = clicks
+        self.comments = comments
         self.completedRegistrationValue = completedRegistrationValue
         self.completedRegistrations = completedRegistrations
         self.contactValue = contactValue
@@ -266,6 +276,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
         self.leadValue = leadValue
         self.leads = leads
         self.learningProgress = learningProgress
+        self.likes = likes
         self.linkClicks = linkClicks
         self.medium = medium
         self.nextScheduleChangeAt = nextScheduleChangeAt
@@ -279,6 +290,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
         self.returnOnAdSpend = returnOnAdSpend
         self.scheduleValue = scheduleValue
         self.schedules = schedules
+        self.shares = shares
         self.spend = spend
         self.spendCurrency = spendCurrency
         self.startsAt = startsAt
@@ -307,6 +319,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
         self.budgetType = try container.decode(Nullable<AdGroupBudgetType>.self, forKey: .budgetType)
         self.clickThroughRate = try container.decode(Double.self, forKey: .clickThroughRate)
         self.clicks = try container.decode(Double.self, forKey: .clicks)
+        self.comments = try container.decode(Double.self, forKey: .comments)
         self.completedRegistrationValue = try container.decode(Double.self, forKey: .completedRegistrationValue)
         self.completedRegistrations = try container.decode(Double.self, forKey: .completedRegistrations)
         self.contactValue = try container.decode(Double.self, forKey: .contactValue)
@@ -343,6 +356,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
         self.leadValue = try container.decode(Double.self, forKey: .leadValue)
         self.leads = try container.decode(Double.self, forKey: .leads)
         self.learningProgress = try container.decode(Nullable<AdGroupLearningProgress>.self, forKey: .learningProgress)
+        self.likes = try container.decode(Double.self, forKey: .likes)
         self.linkClicks = try container.decode(Double.self, forKey: .linkClicks)
         self.medium = try container.decode(Nullable<AdGroupMedium>.self, forKey: .medium)
         self.nextScheduleChangeAt = try container.decode(Nullable<String>.self, forKey: .nextScheduleChangeAt)
@@ -356,6 +370,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
         self.returnOnAdSpend = try container.decode(Double.self, forKey: .returnOnAdSpend)
         self.scheduleValue = try container.decode(Double.self, forKey: .scheduleValue)
         self.schedules = try container.decode(Double.self, forKey: .schedules)
+        self.shares = try container.decode(Double.self, forKey: .shares)
         self.spend = try container.decode(Double.self, forKey: .spend)
         self.spendCurrency = try container.decode(Nullable<String>.self, forKey: .spendCurrency)
         self.startsAt = try container.decode(Nullable<String>.self, forKey: .startsAt)
@@ -385,6 +400,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
         try container.encode(self.budgetType, forKey: .budgetType)
         try container.encode(self.clickThroughRate, forKey: .clickThroughRate)
         try container.encode(self.clicks, forKey: .clicks)
+        try container.encode(self.comments, forKey: .comments)
         try container.encode(self.completedRegistrationValue, forKey: .completedRegistrationValue)
         try container.encode(self.completedRegistrations, forKey: .completedRegistrations)
         try container.encode(self.contactValue, forKey: .contactValue)
@@ -421,6 +437,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
         try container.encode(self.leadValue, forKey: .leadValue)
         try container.encode(self.leads, forKey: .leads)
         try container.encode(self.learningProgress, forKey: .learningProgress)
+        try container.encode(self.likes, forKey: .likes)
         try container.encode(self.linkClicks, forKey: .linkClicks)
         try container.encode(self.medium, forKey: .medium)
         try container.encode(self.nextScheduleChangeAt, forKey: .nextScheduleChangeAt)
@@ -434,6 +451,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
         try container.encode(self.returnOnAdSpend, forKey: .returnOnAdSpend)
         try container.encode(self.scheduleValue, forKey: .scheduleValue)
         try container.encode(self.schedules, forKey: .schedules)
+        try container.encode(self.shares, forKey: .shares)
         try container.encode(self.spend, forKey: .spend)
         try container.encode(self.spendCurrency, forKey: .spendCurrency)
         try container.encode(self.startsAt, forKey: .startsAt)
@@ -461,6 +479,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
         case budgetType = "budget_type"
         case clickThroughRate = "click_through_rate"
         case clicks
+        case comments
         case completedRegistrationValue = "completed_registration_value"
         case completedRegistrations = "completed_registrations"
         case contactValue = "contact_value"
@@ -497,6 +516,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
         case leadValue = "lead_value"
         case leads
         case learningProgress = "learning_progress"
+        case likes
         case linkClicks = "link_clicks"
         case medium
         case nextScheduleChangeAt = "next_schedule_change_at"
@@ -510,6 +530,7 @@ public struct AdGroup: Codable, Hashable, Sendable {
         case returnOnAdSpend = "return_on_ad_spend"
         case scheduleValue = "schedule_value"
         case schedules
+        case shares
         case spend
         case spendCurrency = "spend_currency"
         case startsAt = "starts_at"

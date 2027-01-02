@@ -48,7 +48,7 @@ extension Requests {
         public let otherBusinessDescription: Nullable<String>?
         /// The description of the industry type when industry_type is other.
         public let otherIndustryDescription: Nullable<String>?
-        /// Payment controls to change. Only `resolution_center_auto_refund` and `reserve` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`.
+        /// Payment controls to change. Only `resolution_center_auto_refund`, `reserve` and `withdrawal_schedule` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`. `withdrawal_schedule` requires `company:balance:read`, and `payout:account:update` to change it. Turning automatic withdrawals on, or changing them while on, also requires `payout:withdraw_funds`.
         public let paymentControls: UpdateAccountsRequestPaymentControls?
         /// The account's privacy policy document. PDF only. Pass a JSON object containing an `id` from [Create File](/api-reference/files/create-file), or `null` to remove it.
         public let privacyPolicy: Nullable<UpdateAccountsRequestPrivacyPolicy>?

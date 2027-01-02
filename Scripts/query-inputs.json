@@ -85,6 +85,11 @@
     "type": "[ListMembersRequestMostRecentActionsItem]"
   },
   {
+    "path": "Sources/Resources/Members/MembersClient.swift",
+    "field": "invoice_statuses",
+    "type": "[ListMembersRequestInvoiceStatusesItem]"
+  },
+  {
     "path": "Sources/Resources/Memberships/MembershipsClient.swift",
     "field": "statuses",
     "type": "[ListMembershipsRequestStatusesItem]"

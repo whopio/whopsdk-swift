@@ -16,6 +16,7 @@ struct QueryInputCoverageTests {
             ("Sources/Resources/Invoices/InvoicesClient.swift:statuses", "statuses", .unknown(ListInvoicesRequestStatusesItem.allCases), ListInvoicesRequestStatusesItem.allCases.map(\.rawValue)),
             ("Sources/Resources/Livestreams/LivestreamsClient.swift:recording_statuses", "recording_statuses", .unknown(ListLivestreamsRequestRecordingStatusesItem.allCases), ListLivestreamsRequestRecordingStatusesItem.allCases.map(\.rawValue)),
             ("Sources/Resources/Members/MembersClient.swift:most_recent_actions", "most_recent_actions", .unknown(ListMembersRequestMostRecentActionsItem.allCases), ListMembersRequestMostRecentActionsItem.allCases.map(\.rawValue)),
+            ("Sources/Resources/Members/MembersClient.swift:invoice_statuses", "invoice_statuses", .unknown(ListMembersRequestInvoiceStatusesItem.allCases), ListMembersRequestInvoiceStatusesItem.allCases.map(\.rawValue)),
             ("Sources/Resources/Memberships/MembershipsClient.swift:statuses", "statuses", .unknown(ListMembershipsRequestStatusesItem.allCases), ListMembershipsRequestStatusesItem.allCases.map(\.rawValue)),
             ("Sources/Resources/Messages/MessagesClient.swift:content_types", "content_types", .unknown(SearchMessagesRequestContentTypesItem.allCases), SearchMessagesRequestContentTypesItem.allCases.map(\.rawValue)),
             ("Sources/Resources/Messages/MessagesClient.swift:kind", "kind", .unknown(SearchMessagesRequestKindItem.allCases), SearchMessagesRequestKindItem.allCases.map(\.rawValue)),

@@ -159,6 +159,7 @@ import WhopSDK
                     }
                   ],
                   "clicks": 0,
+                  "comments": 0,
                   "cost_cap": {
                     "amount": "-1234.56",
                     "currency": "usd",
@@ -167,6 +168,8 @@ import WhopSDK
                   },
                   "hour_started_at": "2026-01-01T12:00:00.000Z",
                   "impressions": 6000,
+                  "likes": 0,
+                  "shares": 0,
                   "spend": {
                     "amount": "-1234.56",
                     "currency": "usd",
@@ -206,6 +209,7 @@ import WhopSDK
                 )
             ],
             clicks: 0,
+            comments: 0,
             costCap: Nullable<Money>.value(Money(
                 amount: "-1234.56",
                 currency: "usd",
@@ -214,6 +218,8 @@ import WhopSDK
             )),
             hourStartedAt: "2026-01-01T12:00:00.000Z",
             impressions: 6000,
+            likes: 0,
+            shares: 0,
             spend: Money(
                 amount: "-1234.56",
                 currency: "usd",
@@ -224,10 +230,7 @@ import WhopSDK
         let response = try await client.ads.reportStats(
             request: .init(
                 adId: "ad_xxxxxxxxxxxxxx",
-                hourStartedAt: try! Date("2026-01-01T12:00:00Z", strategy: .iso8601),
-                spend: ReportStatsAdsRequestSpend.double(
-                    1.1
-                )
+                hourStartedAt: try! Date("2026-01-01T12:00:00Z", strategy: .iso8601)
             ),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
@@ -274,6 +277,7 @@ import WhopSDK
                     }
                   ],
                   "clicks": 1,
+                  "comments": 1,
                   "cost_cap": {
                     "amount": "amount",
                     "currency": "currency",
@@ -282,6 +286,8 @@ import WhopSDK
                   },
                   "hour_started_at": "hour_started_at",
                   "impressions": 1,
+                  "likes": 1,
+                  "shares": 1,
                   "spend": {
                     "amount": "amount",
                     "currency": "currency",
@@ -332,6 +338,7 @@ import WhopSDK
                 )
             ],
             clicks: 1,
+            comments: 1,
             costCap: Nullable<Money>.value(Money(
                 amount: "amount",
                 currency: "currency",
@@ -340,6 +347,8 @@ import WhopSDK
             )),
             hourStartedAt: "hour_started_at",
             impressions: 1,
+            likes: 1,
+            shares: 1,
             spend: Money(
                 amount: "amount",
                 currency: "currency",
@@ -350,10 +359,7 @@ import WhopSDK
         let response = try await client.ads.reportStats(
             request: .init(
                 adId: "ad_id",
-                hourStartedAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-                spend: ReportStatsAdsRequestSpend.double(
-                    1.1
-                )
+                hourStartedAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)
             ),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
@@ -380,6 +386,7 @@ import WhopSDK
                       "call_to_action": "learn_more",
                       "click_through_rate": 0.0209,
                       "clicks": 1337,
+                      "comments": 0,
                       "completed_registration_value": 95,
                       "completed_registrations": 19,
                       "contact_value": 175,
@@ -464,7 +471,9 @@ import WhopSDK
                       ],
                       "lead_value": 1180,
                       "leads": 121,
+                      "likes": 0,
                       "link_clicks": 1071,
+                      "post_url": "post_url",
                       "primary_texts": [
                         {
                           "language": null,
@@ -512,6 +521,7 @@ import WhopSDK
                       "return_on_ad_spend": 19.62419113987058,
                       "schedule_value": 640,
                       "schedules": 46,
+                      "shares": 0,
                       "spend": 482.16,
                       "spend_currency": "usd",
                       "status": "active",
@@ -561,6 +571,7 @@ import WhopSDK
                     callToAction: Nullable<AdCallToAction>.value(AdCallToAction.learnMore),
                     clickThroughRate: 0.0209,
                     clicks: 1337,
+                    comments: 0,
                     completedRegistrationValue: 95,
                     completedRegistrations: 19,
                     contactValue: 175,
@@ -645,7 +656,9 @@ import WhopSDK
                     ],
                     leadValue: 1180,
                     leads: 121,
+                    likes: 0,
                     linkClicks: 1071,
+                    postUrl: Nullable<String>.value("post_url"),
                     primaryTexts: [
                         AdText(
                             language: .null,
@@ -693,6 +706,7 @@ import WhopSDK
                     returnOnAdSpend: 19.62419113987058,
                     scheduleValue: 640,
                     schedules: 46,
+                    shares: 0,
                     spend: 482.16,
                     spendCurrency: Nullable<String>.value("usd"),
                     status: AdStatus.active,
@@ -751,6 +765,7 @@ import WhopSDK
                       "call_to_action": "learn_more",
                       "click_through_rate": 1.1,
                       "clicks": 1.1,
+                      "comments": 1.1,
                       "completed_registration_value": 1.1,
                       "completed_registrations": 1.1,
                       "contact_value": 1.1,
@@ -879,7 +894,9 @@ import WhopSDK
                       ],
                       "lead_value": 1.1,
                       "leads": 1.1,
+                      "likes": 1.1,
                       "link_clicks": 1.1,
+                      "post_url": "post_url",
                       "primary_texts": [
                         {
                           "language": "language",
@@ -973,6 +990,7 @@ import WhopSDK
                       "return_on_ad_spend": 1.1,
                       "schedule_value": 1.1,
                       "schedules": 1.1,
+                      "shares": 1.1,
                       "spend": 1.1,
                       "spend_currency": "spend_currency",
                       "status": "active",
@@ -1004,6 +1022,7 @@ import WhopSDK
                       "call_to_action": "learn_more",
                       "click_through_rate": 1.1,
                       "clicks": 1.1,
+                      "comments": 1.1,
                       "completed_registration_value": 1.1,
                       "completed_registrations": 1.1,
                       "contact_value": 1.1,
@@ -1132,7 +1151,9 @@ import WhopSDK
                       ],
                       "lead_value": 1.1,
                       "leads": 1.1,
+                      "likes": 1.1,
                       "link_clicks": 1.1,
+                      "post_url": "post_url",
                       "primary_texts": [
                         {
                           "language": "language",
@@ -1226,6 +1247,7 @@ import WhopSDK
                       "return_on_ad_spend": 1.1,
                       "schedule_value": 1.1,
                       "schedules": 1.1,
+                      "shares": 1.1,
                       "spend": 1.1,
                       "spend_currency": "spend_currency",
                       "status": "active",
@@ -1277,6 +1299,7 @@ import WhopSDK
                     callToAction: Nullable<AdCallToAction>.value(AdCallToAction.learnMore),
                     clickThroughRate: 1.1,
                     clicks: 1.1,
+                    comments: 1.1,
                     completedRegistrationValue: 1.1,
                     completedRegistrations: 1.1,
                     contactValue: 1.1,
@@ -1409,7 +1432,9 @@ import WhopSDK
                     ],
                     leadValue: 1.1,
                     leads: 1.1,
+                    likes: 1.1,
                     linkClicks: 1.1,
+                    postUrl: Nullable<String>.value("post_url"),
                     primaryTexts: [
                         AdText(
                             language: Nullable<String>.value("language"),
@@ -1507,6 +1532,7 @@ import WhopSDK
                     returnOnAdSpend: 1.1,
                     scheduleValue: 1.1,
                     schedules: 1.1,
+                    shares: 1.1,
                     spend: 1.1,
                     spendCurrency: Nullable<String>.value("spend_currency"),
                     status: AdStatus.active,
@@ -1540,6 +1566,7 @@ import WhopSDK
                     callToAction: Nullable<AdCallToAction>.value(AdCallToAction.learnMore),
                     clickThroughRate: 1.1,
                     clicks: 1.1,
+                    comments: 1.1,
                     completedRegistrationValue: 1.1,
                     completedRegistrations: 1.1,
                     contactValue: 1.1,
@@ -1672,7 +1699,9 @@ import WhopSDK
                     ],
                     leadValue: 1.1,
                     leads: 1.1,
+                    likes: 1.1,
                     linkClicks: 1.1,
+                    postUrl: Nullable<String>.value("post_url"),
                     primaryTexts: [
                         AdText(
                             language: Nullable<String>.value("language"),
@@ -1770,6 +1799,7 @@ import WhopSDK
                     returnOnAdSpend: 1.1,
                     scheduleValue: 1.1,
                     schedules: 1.1,
+                    shares: 1.1,
                     spend: 1.1,
                     spendCurrency: Nullable<String>.value("spend_currency"),
                     status: AdStatus.active,
@@ -1822,6 +1852,7 @@ import WhopSDK
                   "call_to_action": "learn_more",
                   "click_through_rate": 0.0209,
                   "clicks": 1337,
+                  "comments": 0,
                   "completed_registration_value": 95,
                   "completed_registrations": 19,
                   "contact_value": 175,
@@ -1906,7 +1937,9 @@ import WhopSDK
                   ],
                   "lead_value": 1180,
                   "leads": 121,
+                  "likes": 0,
                   "link_clicks": 1071,
+                  "post_url": "post_url",
                   "primary_texts": [
                     {
                       "language": "language",
@@ -1954,6 +1987,7 @@ import WhopSDK
                   "return_on_ad_spend": 19.62419113987058,
                   "schedule_value": 640,
                   "schedules": 46,
+                  "shares": 0,
                   "spend": 482.16,
                   "spend_currency": "usd",
                   "status": "active",
@@ -1991,6 +2025,7 @@ import WhopSDK
             callToAction: Nullable<AdCallToAction>.value(AdCallToAction.learnMore),
             clickThroughRate: 0.0209,
             clicks: 1337,
+            comments: 0,
             completedRegistrationValue: 95,
             completedRegistrations: 19,
             contactValue: 175,
@@ -2075,7 +2110,9 @@ import WhopSDK
             ],
             leadValue: 1180,
             leads: 121,
+            likes: 0,
             linkClicks: 1071,
+            postUrl: Nullable<String>.value("post_url"),
             primaryTexts: [
                 AdText(
                     language: Nullable<String>.value("language"),
@@ -2123,6 +2160,7 @@ import WhopSDK
             returnOnAdSpend: 19.62419113987058,
             scheduleValue: 640,
             schedules: 46,
+            shares: 0,
             spend: 482.16,
             spendCurrency: Nullable<String>.value("usd"),
             status: AdStatus.active,
@@ -2164,6 +2202,7 @@ import WhopSDK
                   "call_to_action": "learn_more",
                   "click_through_rate": 1.1,
                   "clicks": 1.1,
+                  "comments": 1.1,
                   "completed_registration_value": 1.1,
                   "completed_registrations": 1.1,
                   "contact_value": 1.1,
@@ -2292,7 +2331,9 @@ import WhopSDK
                   ],
                   "lead_value": 1.1,
                   "leads": 1.1,
+                  "likes": 1.1,
                   "link_clicks": 1.1,
+                  "post_url": "post_url",
                   "primary_texts": [
                     {
                       "language": "language",
@@ -2386,6 +2427,7 @@ import WhopSDK
                   "return_on_ad_spend": 1.1,
                   "schedule_value": 1.1,
                   "schedules": 1.1,
+                  "shares": 1.1,
                   "spend": 1.1,
                   "spend_currency": "spend_currency",
                   "status": "active",
@@ -2425,6 +2467,7 @@ import WhopSDK
             callToAction: Nullable<AdCallToAction>.value(AdCallToAction.learnMore),
             clickThroughRate: 1.1,
             clicks: 1.1,
+            comments: 1.1,
             completedRegistrationValue: 1.1,
             completedRegistrations: 1.1,
             contactValue: 1.1,
@@ -2557,7 +2600,9 @@ import WhopSDK
             ],
             leadValue: 1.1,
             leads: 1.1,
+            likes: 1.1,
             linkClicks: 1.1,
+            postUrl: Nullable<String>.value("post_url"),
             primaryTexts: [
                 AdText(
                     language: Nullable<String>.value("language"),
@@ -2655,6 +2700,7 @@ import WhopSDK
             returnOnAdSpend: 1.1,
             scheduleValue: 1.1,
             schedules: 1.1,
+            shares: 1.1,
             spend: 1.1,
             spendCurrency: Nullable<String>.value("spend_currency"),
             status: AdStatus.active,
@@ -2700,6 +2746,7 @@ import WhopSDK
                   "call_to_action": "learn_more",
                   "click_through_rate": 0.0209,
                   "clicks": 1337,
+                  "comments": 0,
                   "completed_registration_value": 95,
                   "completed_registrations": 19,
                   "contact_value": 175,
@@ -2784,7 +2831,9 @@ import WhopSDK
                   ],
                   "lead_value": 1180,
                   "leads": 121,
+                  "likes": 0,
                   "link_clicks": 1071,
+                  "post_url": "post_url",
                   "primary_texts": [
                     {
                       "language": "language",
@@ -2832,6 +2881,7 @@ import WhopSDK
                   "return_on_ad_spend": 19.62419113987058,
                   "schedule_value": 640,
                   "schedules": 46,
+                  "shares": 0,
                   "spend": 482.16,
                   "spend_currency": "usd",
                   "status": "active",
@@ -2869,6 +2919,7 @@ import WhopSDK
             callToAction: Nullable<AdCallToAction>.value(AdCallToAction.learnMore),
             clickThroughRate: 0.0209,
             clicks: 1337,
+            comments: 0,
             completedRegistrationValue: 95,
             completedRegistrations: 19,
             contactValue: 175,
@@ -2953,7 +3004,9 @@ import WhopSDK
             ],
             leadValue: 1180,
             leads: 121,
+            likes: 0,
             linkClicks: 1071,
+            postUrl: Nullable<String>.value("post_url"),
             primaryTexts: [
                 AdText(
                     language: Nullable<String>.value("language"),
@@ -3001,6 +3054,7 @@ import WhopSDK
             returnOnAdSpend: 19.62419113987058,
             scheduleValue: 640,
             schedules: 46,
+            shares: 0,
             spend: 482.16,
             spendCurrency: Nullable<String>.value("usd"),
             status: AdStatus.active,
@@ -3042,6 +3096,7 @@ import WhopSDK
                   "call_to_action": "learn_more",
                   "click_through_rate": 1.1,
                   "clicks": 1.1,
+                  "comments": 1.1,
                   "completed_registration_value": 1.1,
                   "completed_registrations": 1.1,
                   "contact_value": 1.1,
@@ -3170,7 +3225,9 @@ import WhopSDK
                   ],
                   "lead_value": 1.1,
                   "leads": 1.1,
+                  "likes": 1.1,
                   "link_clicks": 1.1,
+                  "post_url": "post_url",
                   "primary_texts": [
                     {
                       "language": "language",
@@ -3264,6 +3321,7 @@ import WhopSDK
                   "return_on_ad_spend": 1.1,
                   "schedule_value": 1.1,
                   "schedules": 1.1,
+                  "shares": 1.1,
                   "spend": 1.1,
                   "spend_currency": "spend_currency",
                   "status": "active",
@@ -3303,6 +3361,7 @@ import WhopSDK
             callToAction: Nullable<AdCallToAction>.value(AdCallToAction.learnMore),
             clickThroughRate: 1.1,
             clicks: 1.1,
+            comments: 1.1,
             completedRegistrationValue: 1.1,
             completedRegistrations: 1.1,
             contactValue: 1.1,
@@ -3435,7 +3494,9 @@ import WhopSDK
             ],
             leadValue: 1.1,
             leads: 1.1,
+            likes: 1.1,
             linkClicks: 1.1,
+            postUrl: Nullable<String>.value("post_url"),
             primaryTexts: [
                 AdText(
                     language: Nullable<String>.value("language"),
@@ -3533,6 +3594,7 @@ import WhopSDK
             returnOnAdSpend: 1.1,
             scheduleValue: 1.1,
             schedules: 1.1,
+            shares: 1.1,
             spend: 1.1,
             spendCurrency: Nullable<String>.value("spend_currency"),
             status: AdStatus.active,
@@ -3634,6 +3696,7 @@ import WhopSDK
                   "call_to_action": "learn_more",
                   "click_through_rate": 0.0209,
                   "clicks": 1337,
+                  "comments": 0,
                   "completed_registration_value": 95,
                   "completed_registrations": 19,
                   "contact_value": 175,
@@ -3718,7 +3781,9 @@ import WhopSDK
                   ],
                   "lead_value": 1180,
                   "leads": 121,
+                  "likes": 0,
                   "link_clicks": 1071,
+                  "post_url": "post_url",
                   "primary_texts": [
                     {
                       "language": "language",
@@ -3766,6 +3831,7 @@ import WhopSDK
                   "return_on_ad_spend": 19.62419113987058,
                   "schedule_value": 640,
                   "schedules": 46,
+                  "shares": 0,
                   "spend": 482.16,
                   "spend_currency": "usd",
                   "status": "active",
@@ -3803,6 +3869,7 @@ import WhopSDK
             callToAction: Nullable<AdCallToAction>.value(AdCallToAction.learnMore),
             clickThroughRate: 0.0209,
             clicks: 1337,
+            comments: 0,
             completedRegistrationValue: 95,
             completedRegistrations: 19,
             contactValue: 175,
@@ -3887,7 +3954,9 @@ import WhopSDK
             ],
             leadValue: 1180,
             leads: 121,
+            likes: 0,
             linkClicks: 1071,
+            postUrl: Nullable<String>.value("post_url"),
             primaryTexts: [
                 AdText(
                     language: Nullable<String>.value("language"),
@@ -3935,6 +4004,7 @@ import WhopSDK
             returnOnAdSpend: 19.62419113987058,
             scheduleValue: 640,
             schedules: 46,
+            shares: 0,
             spend: 482.16,
             spendCurrency: Nullable<String>.value("usd"),
             status: AdStatus.active,
@@ -3977,6 +4047,7 @@ import WhopSDK
                   "call_to_action": "learn_more",
                   "click_through_rate": 1.1,
                   "clicks": 1.1,
+                  "comments": 1.1,
                   "completed_registration_value": 1.1,
                   "completed_registrations": 1.1,
                   "contact_value": 1.1,
@@ -4105,7 +4176,9 @@ import WhopSDK
                   ],
                   "lead_value": 1.1,
                   "leads": 1.1,
+                  "likes": 1.1,
                   "link_clicks": 1.1,
+                  "post_url": "post_url",
                   "primary_texts": [
                     {
                       "language": "language",
@@ -4199,6 +4272,7 @@ import WhopSDK
                   "return_on_ad_spend": 1.1,
                   "schedule_value": 1.1,
                   "schedules": 1.1,
+                  "shares": 1.1,
                   "spend": 1.1,
                   "spend_currency": "spend_currency",
                   "status": "active",
@@ -4238,6 +4312,7 @@ import WhopSDK
             callToAction: Nullable<AdCallToAction>.value(AdCallToAction.learnMore),
             clickThroughRate: 1.1,
             clicks: 1.1,
+            comments: 1.1,
             completedRegistrationValue: 1.1,
             completedRegistrations: 1.1,
             contactValue: 1.1,
@@ -4370,7 +4445,9 @@ import WhopSDK
             ],
             leadValue: 1.1,
             leads: 1.1,
+            likes: 1.1,
             linkClicks: 1.1,
+            postUrl: Nullable<String>.value("post_url"),
             primaryTexts: [
                 AdText(
                     language: Nullable<String>.value("language"),
@@ -4468,6 +4545,7 @@ import WhopSDK
             returnOnAdSpend: 1.1,
             scheduleValue: 1.1,
             schedules: 1.1,
+            shares: 1.1,
             spend: 1.1,
             spendCurrency: Nullable<String>.value("spend_currency"),
             status: AdStatus.active,
@@ -4514,6 +4592,7 @@ import WhopSDK
                   "call_to_action": "learn_more",
                   "click_through_rate": 0.0209,
                   "clicks": 1337,
+                  "comments": 0,
                   "completed_registration_value": 95,
                   "completed_registrations": 19,
                   "contact_value": 175,
@@ -4598,7 +4677,9 @@ import WhopSDK
                   ],
                   "lead_value": 1180,
                   "leads": 121,
+                  "likes": 0,
                   "link_clicks": 1071,
+                  "post_url": "post_url",
                   "primary_texts": [
                     {
                       "language": "language",
@@ -4646,6 +4727,7 @@ import WhopSDK
                   "return_on_ad_spend": 19.62419113987058,
                   "schedule_value": 640,
                   "schedules": 46,
+                  "shares": 0,
                   "spend": 482.16,
                   "spend_currency": "usd",
                   "status": "active",
@@ -4683,6 +4765,7 @@ import WhopSDK
             callToAction: Nullable<AdCallToAction>.value(AdCallToAction.learnMore),
             clickThroughRate: 0.0209,
             clicks: 1337,
+            comments: 0,
             completedRegistrationValue: 95,
             completedRegistrations: 19,
             contactValue: 175,
@@ -4767,7 +4850,9 @@ import WhopSDK
             ],
             leadValue: 1180,
             leads: 121,
+            likes: 0,
             linkClicks: 1071,
+            postUrl: Nullable<String>.value("post_url"),
             primaryTexts: [
                 AdText(
                     language: Nullable<String>.value("language"),
@@ -4815,6 +4900,7 @@ import WhopSDK
             returnOnAdSpend: 19.62419113987058,
             scheduleValue: 640,
             schedules: 46,
+            shares: 0,
             spend: 482.16,
             spendCurrency: Nullable<String>.value("usd"),
             status: AdStatus.active,
@@ -4857,6 +4943,7 @@ import WhopSDK
                   "call_to_action": "learn_more",
                   "click_through_rate": 1.1,
                   "clicks": 1.1,
+                  "comments": 1.1,
                   "completed_registration_value": 1.1,
                   "completed_registrations": 1.1,
                   "contact_value": 1.1,
@@ -4985,7 +5072,9 @@ import WhopSDK
                   ],
                   "lead_value": 1.1,
                   "leads": 1.1,
+                  "likes": 1.1,
                   "link_clicks": 1.1,
+                  "post_url": "post_url",
                   "primary_texts": [
                     {
                       "language": "language",
@@ -5079,6 +5168,7 @@ import WhopSDK
                   "return_on_ad_spend": 1.1,
                   "schedule_value": 1.1,
                   "schedules": 1.1,
+                  "shares": 1.1,
                   "spend": 1.1,
                   "spend_currency": "spend_currency",
                   "status": "active",
@@ -5118,6 +5208,7 @@ import WhopSDK
             callToAction: Nullable<AdCallToAction>.value(AdCallToAction.learnMore),
             clickThroughRate: 1.1,
             clicks: 1.1,
+            comments: 1.1,
             completedRegistrationValue: 1.1,
             completedRegistrations: 1.1,
             contactValue: 1.1,
@@ -5250,7 +5341,9 @@ import WhopSDK
             ],
             leadValue: 1.1,
             leads: 1.1,
+            likes: 1.1,
             linkClicks: 1.1,
+            postUrl: Nullable<String>.value("post_url"),
             primaryTexts: [
                 AdText(
                     language: Nullable<String>.value("language"),
@@ -5348,6 +5441,7 @@ import WhopSDK
             returnOnAdSpend: 1.1,
             scheduleValue: 1.1,
             schedules: 1.1,
+            shares: 1.1,
             spend: 1.1,
             spendCurrency: Nullable<String>.value("spend_currency"),
             status: AdStatus.active,
@@ -5394,6 +5488,7 @@ import WhopSDK
                   "call_to_action": "learn_more",
                   "click_through_rate": 0.0209,
                   "clicks": 1337,
+                  "comments": 0,
                   "completed_registration_value": 95,
                   "completed_registrations": 19,
                   "contact_value": 175,
@@ -5478,7 +5573,9 @@ import WhopSDK
                   ],
                   "lead_value": 1180,
                   "leads": 121,
+                  "likes": 0,
                   "link_clicks": 1071,
+                  "post_url": "post_url",
                   "primary_texts": [
                     {
                       "language": "language",
@@ -5526,6 +5623,7 @@ import WhopSDK
                   "return_on_ad_spend": 19.62419113987058,
                   "schedule_value": 640,
                   "schedules": 46,
+                  "shares": 0,
                   "spend": 482.16,
                   "spend_currency": "usd",
                   "status": "active",
@@ -5563,6 +5661,7 @@ import WhopSDK
             callToAction: Nullable<AdCallToAction>.value(AdCallToAction.learnMore),
             clickThroughRate: 0.0209,
             clicks: 1337,
+            comments: 0,
             completedRegistrationValue: 95,
             completedRegistrations: 19,
             contactValue: 175,
@@ -5647,7 +5746,9 @@ import WhopSDK
             ],
             leadValue: 1180,
             leads: 121,
+            likes: 0,
             linkClicks: 1071,
+            postUrl: Nullable<String>.value("post_url"),
             primaryTexts: [
                 AdText(
                     language: Nullable<String>.value("language"),
@@ -5695,6 +5796,7 @@ import WhopSDK
             returnOnAdSpend: 19.62419113987058,
             scheduleValue: 640,
             schedules: 46,
+            shares: 0,
             spend: 482.16,
             spendCurrency: Nullable<String>.value("usd"),
             status: AdStatus.active,
@@ -5736,6 +5838,7 @@ import WhopSDK
                   "call_to_action": "learn_more",
                   "click_through_rate": 1.1,
                   "clicks": 1.1,
+                  "comments": 1.1,
                   "completed_registration_value": 1.1,
                   "completed_registrations": 1.1,
                   "contact_value": 1.1,
@@ -5864,7 +5967,9 @@ import WhopSDK
                   ],
                   "lead_value": 1.1,
                   "leads": 1.1,
+                  "likes": 1.1,
                   "link_clicks": 1.1,
+                  "post_url": "post_url",
                   "primary_texts": [
                     {
                       "language": "language",
@@ -5958,6 +6063,7 @@ import WhopSDK
                   "return_on_ad_spend": 1.1,
                   "schedule_value": 1.1,
                   "schedules": 1.1,
+                  "shares": 1.1,
                   "spend": 1.1,
                   "spend_currency": "spend_currency",
                   "status": "active",
@@ -5997,6 +6103,7 @@ import WhopSDK
             callToAction: Nullable<AdCallToAction>.value(AdCallToAction.learnMore),
             clickThroughRate: 1.1,
             clicks: 1.1,
+            comments: 1.1,
             completedRegistrationValue: 1.1,
             completedRegistrations: 1.1,
             contactValue: 1.1,
@@ -6129,7 +6236,9 @@ import WhopSDK
             ],
             leadValue: 1.1,
             leads: 1.1,
+            likes: 1.1,
             linkClicks: 1.1,
+            postUrl: Nullable<String>.value("post_url"),
             primaryTexts: [
                 AdText(
                     language: Nullable<String>.value("language"),
@@ -6227,6 +6336,7 @@ import WhopSDK
             returnOnAdSpend: 1.1,
             scheduleValue: 1.1,
             schedules: 1.1,
+            shares: 1.1,
             spend: 1.1,
             spendCurrency: Nullable<String>.value("spend_currency"),
             status: AdStatus.active,
@@ -6272,6 +6382,7 @@ import WhopSDK
                   "call_to_action": "learn_more",
                   "click_through_rate": 0.0209,
                   "clicks": 1337,
+                  "comments": 0,
                   "completed_registration_value": 95,
                   "completed_registrations": 19,
                   "contact_value": 175,
@@ -6356,7 +6467,9 @@ import WhopSDK
                   ],
                   "lead_value": 1180,
                   "leads": 121,
+                  "likes": 0,
                   "link_clicks": 1071,
+                  "post_url": "post_url",
                   "primary_texts": [
                     {
                       "language": "language",
@@ -6404,6 +6517,7 @@ import WhopSDK
                   "return_on_ad_spend": 19.62419113987058,
                   "schedule_value": 640,
                   "schedules": 46,
+                  "shares": 0,
                   "spend": 482.16,
                   "spend_currency": "usd",
                   "status": "active",
@@ -6441,6 +6555,7 @@ import WhopSDK
             callToAction: Nullable<AdCallToAction>.value(AdCallToAction.learnMore),
             clickThroughRate: 0.0209,
             clicks: 1337,
+            comments: 0,
             completedRegistrationValue: 95,
             completedRegistrations: 19,
             contactValue: 175,
@@ -6525,7 +6640,9 @@ import WhopSDK
             ],
             leadValue: 1180,
             leads: 121,
+            likes: 0,
             linkClicks: 1071,
+            postUrl: Nullable<String>.value("post_url"),
             primaryTexts: [
                 AdText(
                     language: Nullable<String>.value("language"),
@@ -6573,6 +6690,7 @@ import WhopSDK
             returnOnAdSpend: 19.62419113987058,
             scheduleValue: 640,
             schedules: 46,
+            shares: 0,
             spend: 482.16,
             spendCurrency: Nullable<String>.value("usd"),
             status: AdStatus.active,
@@ -6618,6 +6736,7 @@ import WhopSDK
                   "call_to_action": "learn_more",
                   "click_through_rate": 1.1,
                   "clicks": 1.1,
+                  "comments": 1.1,
                   "completed_registration_value": 1.1,
                   "completed_registrations": 1.1,
                   "contact_value": 1.1,
@@ -6746,7 +6865,9 @@ import WhopSDK
                   ],
                   "lead_value": 1.1,
                   "leads": 1.1,
+                  "likes": 1.1,
                   "link_clicks": 1.1,
+                  "post_url": "post_url",
                   "primary_texts": [
                     {
                       "language": "language",
@@ -6840,6 +6961,7 @@ import WhopSDK
                   "return_on_ad_spend": 1.1,
                   "schedule_value": 1.1,
                   "schedules": 1.1,
+                  "shares": 1.1,
                   "spend": 1.1,
                   "spend_currency": "spend_currency",
                   "status": "active",
@@ -6879,6 +7001,7 @@ import WhopSDK
             callToAction: Nullable<AdCallToAction>.value(AdCallToAction.learnMore),
             clickThroughRate: 1.1,
             clicks: 1.1,
+            comments: 1.1,
             completedRegistrationValue: 1.1,
             completedRegistrations: 1.1,
             contactValue: 1.1,
@@ -7011,7 +7134,9 @@ import WhopSDK
             ],
             leadValue: 1.1,
             leads: 1.1,
+            likes: 1.1,
             linkClicks: 1.1,
+            postUrl: Nullable<String>.value("post_url"),
             primaryTexts: [
                 AdText(
                     language: Nullable<String>.value("language"),
@@ -7109,6 +7234,7 @@ import WhopSDK
             returnOnAdSpend: 1.1,
             scheduleValue: 1.1,
             schedules: 1.1,
+            shares: 1.1,
             spend: 1.1,
             spendCurrency: Nullable<String>.value("spend_currency"),
             status: AdStatus.active,
@@ -7160,6 +7286,7 @@ import WhopSDK
                       "call_to_action": "learn_more",
                       "click_through_rate": 0.0209,
                       "clicks": 1337,
+                      "comments": 0,
                       "completed_registration_value": 95,
                       "completed_registrations": 19,
                       "contact_value": 175,
@@ -7244,7 +7371,9 @@ import WhopSDK
                       ],
                       "lead_value": 1180,
                       "leads": 121,
+                      "likes": 0,
                       "link_clicks": 1071,
+                      "post_url": "post_url",
                       "primary_texts": [
                         {
                           "language": null,
@@ -7292,6 +7421,7 @@ import WhopSDK
                       "return_on_ad_spend": 19.62419113987058,
                       "schedule_value": 640,
                       "schedules": 46,
+                      "shares": 0,
                       "spend": 482.16,
                       "spend_currency": "usd",
                       "status": "active",
@@ -7333,6 +7463,7 @@ import WhopSDK
                     callToAction: Nullable<AdCallToAction>.value(AdCallToAction.learnMore),
                     clickThroughRate: 0.0209,
                     clicks: 1337,
+                    comments: 0,
                     completedRegistrationValue: 95,
                     completedRegistrations: 19,
                     contactValue: 175,
@@ -7417,7 +7548,9 @@ import WhopSDK
                     ],
                     leadValue: 1180,
                     leads: 121,
+                    likes: 0,
                     linkClicks: 1071,
+                    postUrl: Nullable<String>.value("post_url"),
                     primaryTexts: [
                         AdText(
                             language: .null,
@@ -7465,6 +7598,7 @@ import WhopSDK
                     returnOnAdSpend: 19.62419113987058,
                     scheduleValue: 640,
                     schedules: 46,
+                    shares: 0,
                     spend: 482.16,
                     spendCurrency: Nullable<String>.value("usd"),
                     status: AdStatus.active,
@@ -7511,6 +7645,7 @@ import WhopSDK
                       "call_to_action": "learn_more",
                       "click_through_rate": 1.1,
                       "clicks": 1.1,
+                      "comments": 1.1,
                       "completed_registration_value": 1.1,
                       "completed_registrations": 1.1,
                       "contact_value": 1.1,
@@ -7639,7 +7774,9 @@ import WhopSDK
                       ],
                       "lead_value": 1.1,
                       "leads": 1.1,
+                      "likes": 1.1,
                       "link_clicks": 1.1,
+                      "post_url": "post_url",
                       "primary_texts": [
                         {
                           "language": "language",
@@ -7733,6 +7870,7 @@ import WhopSDK
                       "return_on_ad_spend": 1.1,
                       "schedule_value": 1.1,
                       "schedules": 1.1,
+                      "shares": 1.1,
                       "spend": 1.1,
                       "spend_currency": "spend_currency",
                       "status": "active",
@@ -7764,6 +7902,7 @@ import WhopSDK
                       "call_to_action": "learn_more",
                       "click_through_rate": 1.1,
                       "clicks": 1.1,
+                      "comments": 1.1,
                       "completed_registration_value": 1.1,
                       "completed_registrations": 1.1,
                       "contact_value": 1.1,
@@ -7892,7 +8031,9 @@ import WhopSDK
                       ],
                       "lead_value": 1.1,
                       "leads": 1.1,
+                      "likes": 1.1,
                       "link_clicks": 1.1,
+                      "post_url": "post_url",
                       "primary_texts": [
                         {
                           "language": "language",
@@ -7986,6 +8127,7 @@ import WhopSDK
                       "return_on_ad_spend": 1.1,
                       "schedule_value": 1.1,
                       "schedules": 1.1,
+                      "shares": 1.1,
                       "spend": 1.1,
                       "spend_currency": "spend_currency",
                       "status": "active",
@@ -8029,6 +8171,7 @@ import WhopSDK
                     callToAction: Nullable<AdCallToAction>.value(AdCallToAction.learnMore),
                     clickThroughRate: 1.1,
                     clicks: 1.1,
+                    comments: 1.1,
                     completedRegistrationValue: 1.1,
                     completedRegistrations: 1.1,
                     contactValue: 1.1,
@@ -8161,7 +8304,9 @@ import WhopSDK
                     ],
                     leadValue: 1.1,
                     leads: 1.1,
+                    likes: 1.1,
                     linkClicks: 1.1,
+                    postUrl: Nullable<String>.value("post_url"),
                     primaryTexts: [
                         AdText(
                             language: Nullable<String>.value("language"),
@@ -8259,6 +8404,7 @@ import WhopSDK
                     returnOnAdSpend: 1.1,
                     scheduleValue: 1.1,
                     schedules: 1.1,
+                    shares: 1.1,
                     spend: 1.1,
                     spendCurrency: Nullable<String>.value("spend_currency"),
                     status: AdStatus.active,
@@ -8292,6 +8438,7 @@ import WhopSDK
                     callToAction: Nullable<AdCallToAction>.value(AdCallToAction.learnMore),
                     clickThroughRate: 1.1,
                     clicks: 1.1,
+                    comments: 1.1,
                     completedRegistrationValue: 1.1,
                     completedRegistrations: 1.1,
                     contactValue: 1.1,
@@ -8424,7 +8571,9 @@ import WhopSDK
                     ],
                     leadValue: 1.1,
                     leads: 1.1,
+                    likes: 1.1,
                     linkClicks: 1.1,
+                    postUrl: Nullable<String>.value("post_url"),
                     primaryTexts: [
                         AdText(
                             language: Nullable<String>.value("language"),
@@ -8522,6 +8671,7 @@ import WhopSDK
                     returnOnAdSpend: 1.1,
                     scheduleValue: 1.1,
                     schedules: 1.1,
+                    shares: 1.1,
                     spend: 1.1,
                     spendCurrency: Nullable<String>.value("spend_currency"),
                     status: AdStatus.active,
@@ -8570,6 +8720,7 @@ import WhopSDK
                   "call_to_action": "learn_more",
                   "click_through_rate": 0.0209,
                   "clicks": 1337,
+                  "comments": 0,
                   "completed_registration_value": 95,
                   "completed_registrations": 19,
                   "contact_value": 175,
@@ -8654,7 +8805,9 @@ import WhopSDK
                   ],
                   "lead_value": 1180,
                   "leads": 121,
+                  "likes": 0,
                   "link_clicks": 1071,
+                  "post_url": "post_url",
                   "primary_texts": [
                     {
                       "language": "language",
@@ -8702,6 +8855,7 @@ import WhopSDK
                   "return_on_ad_spend": 19.62419113987058,
                   "schedule_value": 640,
                   "schedules": 46,
+                  "shares": 0,
                   "spend": 482.16,
                   "spend_currency": "usd",
                   "status": "active",
@@ -8739,6 +8893,7 @@ import WhopSDK
             callToAction: Nullable<AdCallToAction>.value(AdCallToAction.learnMore),
             clickThroughRate: 0.0209,
             clicks: 1337,
+            comments: 0,
             completedRegistrationValue: 95,
             completedRegistrations: 19,
             contactValue: 175,
@@ -8823,7 +8978,9 @@ import WhopSDK
             ],
             leadValue: 1180,
             leads: 121,
+            likes: 0,
             linkClicks: 1071,
+            postUrl: Nullable<String>.value("post_url"),
             primaryTexts: [
                 AdText(
                     language: Nullable<String>.value("language"),
@@ -8871,6 +9028,7 @@ import WhopSDK
             returnOnAdSpend: 19.62419113987058,
             scheduleValue: 640,
             schedules: 46,
+            shares: 0,
             spend: 482.16,
             spendCurrency: Nullable<String>.value("usd"),
             status: AdStatus.active,
@@ -8912,6 +9070,7 @@ import WhopSDK
                   "call_to_action": "learn_more",
                   "click_through_rate": 1.1,
                   "clicks": 1.1,
+                  "comments": 1.1,
                   "completed_registration_value": 1.1,
                   "completed_registrations": 1.1,
                   "contact_value": 1.1,
@@ -9040,7 +9199,9 @@ import WhopSDK
                   ],
                   "lead_value": 1.1,
                   "leads": 1.1,
+                  "likes": 1.1,
                   "link_clicks": 1.1,
+                  "post_url": "post_url",
                   "primary_texts": [
                     {
                       "language": "language",
@@ -9134,6 +9295,7 @@ import WhopSDK
                   "return_on_ad_spend": 1.1,
                   "schedule_value": 1.1,
                   "schedules": 1.1,
+                  "shares": 1.1,
                   "spend": 1.1,
                   "spend_currency": "spend_currency",
                   "status": "active",
@@ -9173,6 +9335,7 @@ import WhopSDK
             callToAction: Nullable<AdCallToAction>.value(AdCallToAction.learnMore),
             clickThroughRate: 1.1,
             clicks: 1.1,
+            comments: 1.1,
             completedRegistrationValue: 1.1,
             completedRegistrations: 1.1,
             contactValue: 1.1,
@@ -9305,7 +9468,9 @@ import WhopSDK
             ],
             leadValue: 1.1,
             leads: 1.1,
+            likes: 1.1,
             linkClicks: 1.1,
+            postUrl: Nullable<String>.value("post_url"),
             primaryTexts: [
                 AdText(
                     language: Nullable<String>.value("language"),
@@ -9403,6 +9568,7 @@ import WhopSDK
             returnOnAdSpend: 1.1,
             scheduleValue: 1.1,
             schedules: 1.1,
+            shares: 1.1,
             spend: 1.1,
             spendCurrency: Nullable<String>.value("spend_currency"),
             status: AdStatus.active,
@@ -9448,6 +9614,7 @@ import WhopSDK
                   "call_to_action": "learn_more",
                   "click_through_rate": 0.0209,
                   "clicks": 1337,
+                  "comments": 0,
                   "completed_registration_value": 95,
                   "completed_registrations": 19,
                   "contact_value": 175,
@@ -9532,7 +9699,9 @@ import WhopSDK
                   ],
                   "lead_value": 1180,
                   "leads": 121,
+                  "likes": 0,
                   "link_clicks": 1071,
+                  "post_url": "post_url",
                   "primary_texts": [
                     {
                       "language": "language",
@@ -9580,6 +9749,7 @@ import WhopSDK
                   "return_on_ad_spend": 19.62419113987058,
                   "schedule_value": 640,
                   "schedules": 46,
+                  "shares": 0,
                   "spend": 482.16,
                   "spend_currency": "usd",
                   "status": "active",
@@ -9617,6 +9787,7 @@ import WhopSDK
             callToAction: Nullable<AdCallToAction>.value(AdCallToAction.learnMore),
             clickThroughRate: 0.0209,
             clicks: 1337,
+            comments: 0,
             completedRegistrationValue: 95,
             completedRegistrations: 19,
             contactValue: 175,
@@ -9701,7 +9872,9 @@ import WhopSDK
             ],
             leadValue: 1180,
             leads: 121,
+            likes: 0,
             linkClicks: 1071,
+            postUrl: Nullable<String>.value("post_url"),
             primaryTexts: [
                 AdText(
                     language: Nullable<String>.value("language"),
@@ -9749,6 +9922,7 @@ import WhopSDK
             returnOnAdSpend: 19.62419113987058,
             scheduleValue: 640,
             schedules: 46,
+            shares: 0,
             spend: 482.16,
             spendCurrency: Nullable<String>.value("usd"),
             status: AdStatus.active,
@@ -9790,6 +9964,7 @@ import WhopSDK
                   "call_to_action": "learn_more",
                   "click_through_rate": 1.1,
                   "clicks": 1.1,
+                  "comments": 1.1,
                   "completed_registration_value": 1.1,
                   "completed_registrations": 1.1,
                   "contact_value": 1.1,
@@ -9918,7 +10093,9 @@ import WhopSDK
                   ],
                   "lead_value": 1.1,
                   "leads": 1.1,
+                  "likes": 1.1,
                   "link_clicks": 1.1,
+                  "post_url": "post_url",
                   "primary_texts": [
                     {
                       "language": "language",
@@ -10012,6 +10189,7 @@ import WhopSDK
                   "return_on_ad_spend": 1.1,
                   "schedule_value": 1.1,
                   "schedules": 1.1,
+                  "shares": 1.1,
                   "spend": 1.1,
                   "spend_currency": "spend_currency",
                   "status": "active",
@@ -10051,6 +10229,7 @@ import WhopSDK
             callToAction: Nullable<AdCallToAction>.value(AdCallToAction.learnMore),
             clickThroughRate: 1.1,
             clicks: 1.1,
+            comments: 1.1,
             completedRegistrationValue: 1.1,
             completedRegistrations: 1.1,
             contactValue: 1.1,
@@ -10183,7 +10362,9 @@ import WhopSDK
             ],
             leadValue: 1.1,
             leads: 1.1,
+            likes: 1.1,
             linkClicks: 1.1,
+            postUrl: Nullable<String>.value("post_url"),
             primaryTexts: [
                 AdText(
                     language: Nullable<String>.value("language"),
@@ -10281,6 +10462,7 @@ import WhopSDK
             returnOnAdSpend: 1.1,
             scheduleValue: 1.1,
             schedules: 1.1,
+            shares: 1.1,
             spend: 1.1,
             spendCurrency: Nullable<String>.value("spend_currency"),
             status: AdStatus.active,

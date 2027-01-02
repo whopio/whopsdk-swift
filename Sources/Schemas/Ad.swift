@@ -17,6 +17,8 @@ public struct Ad: Codable, Hashable, Sendable {
     public let clickThroughRate: Double
     /// The number of clicks.
     public let clicks: Double
+    /// Comments on the ad in this period, as reported. Zero when none were reported.
+    public let comments: Double
     /// USD value attributed to complete-registration events. Sums the value sent with each event, normalized to USD; events without a value contribute 0.
     public let completedRegistrationValue: Double
     /// Whop pixel-attributed complete-registration events, last-click.
@@ -79,8 +81,12 @@ public struct Ad: Codable, Hashable, Sendable {
     public let leadValue: Double
     /// Whop pixel-attributed leads, last-click.
     public let leads: Double
+    /// Likes on the ad in this period, as reported. Zero when none were reported.
+    public let likes: Double
     /// Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform.
     public let linkClicks: Double
+    /// An optional link to the live social post. Whop stores it and does not fetch the post. The ad still needs its uploaded creative.
+    public let postUrl: Nullable<String>
     public let primaryTexts: [AdText]
     /// USD value of pixel-attributed purchases.
     public let purchaseValue: Double
@@ -101,6 +107,8 @@ public struct Ad: Codable, Hashable, Sendable {
     public let scheduleValue: Double
     /// Whop pixel-attributed schedule events, last-click.
     public let schedules: Double
+    /// Shares of the ad in this period, as reported. Zero when none were reported.
+    public let shares: Double
     /// The amount charged, in spend_currency.
     public let spend: Double
     /// The ISO 4217 currency code of all monetary metrics.
@@ -139,6 +147,7 @@ public struct Ad: Codable, Hashable, Sendable {
         callToAction: Nullable<AdCallToAction>,
         clickThroughRate: Double,
         clicks: Double,
+        comments: Double,
         completedRegistrationValue: Double,
         completedRegistrations: Double,
         contactValue: Double,
@@ -172,7 +181,9 @@ public struct Ad: Codable, Hashable, Sendable {
         issues: [AdPlatformIssue],
         leadValue: Double,
         leads: Double,
+        likes: Double,
         linkClicks: Double,
+        postUrl: Nullable<String>,
         primaryTexts: [AdText],
         purchaseValue: Double,
         purchases: Double,
@@ -184,6 +195,7 @@ public struct Ad: Codable, Hashable, Sendable {
         returnOnAdSpend: Double,
         scheduleValue: Double,
         schedules: Double,
+        shares: Double,
         spend: Double,
         spendCurrency: Nullable<String>,
         status: AdStatus,
@@ -207,6 +219,7 @@ public struct Ad: Codable, Hashable, Sendable {
         self.callToAction = callToAction
         self.clickThroughRate = clickThroughRate
         self.clicks = clicks
+        self.comments = comments
         self.completedRegistrationValue = completedRegistrationValue
         self.completedRegistrations = completedRegistrations
         self.contactValue = contactValue
@@ -240,7 +253,9 @@ public struct Ad: Codable, Hashable, Sendable {
         self.issues = issues
         self.leadValue = leadValue
         self.leads = leads
+        self.likes = likes
         self.linkClicks = linkClicks
+        self.postUrl = postUrl
         self.primaryTexts = primaryTexts
         self.purchaseValue = purchaseValue
         self.purchases = purchases
@@ -252,6 +267,7 @@ public struct Ad: Codable, Hashable, Sendable {
         self.returnOnAdSpend = returnOnAdSpend
         self.scheduleValue = scheduleValue
         self.schedules = schedules
+        self.shares = shares
         self.spend = spend
         self.spendCurrency = spendCurrency
         self.status = status
@@ -278,6 +294,7 @@ public struct Ad: Codable, Hashable, Sendable {
         self.callToAction = try container.decode(Nullable<AdCallToAction>.self, forKey: .callToAction)
         self.clickThroughRate = try container.decode(Double.self, forKey: .clickThroughRate)
         self.clicks = try container.decode(Double.self, forKey: .clicks)
+        self.comments = try container.decode(Double.self, forKey: .comments)
         self.completedRegistrationValue = try container.decode(Double.self, forKey: .completedRegistrationValue)
         self.completedRegistrations = try container.decode(Double.self, forKey: .completedRegistrations)
         self.contactValue = try container.decode(Double.self, forKey: .contactValue)
@@ -311,7 +328,9 @@ public struct Ad: Codable, Hashable, Sendable {
         self.issues = try container.decode([AdPlatformIssue].self, forKey: .issues)
         self.leadValue = try container.decode(Double.self, forKey: .leadValue)
         self.leads = try container.decode(Double.self, forKey: .leads)
+        self.likes = try container.decode(Double.self, forKey: .likes)
         self.linkClicks = try container.decode(Double.self, forKey: .linkClicks)
+        self.postUrl = try container.decode(Nullable<String>.self, forKey: .postUrl)
         self.primaryTexts = try container.decode([AdText].self, forKey: .primaryTexts)
         self.purchaseValue = try container.decode(Double.self, forKey: .purchaseValue)
         self.purchases = try container.decode(Double.self, forKey: .purchases)
@@ -323,6 +342,7 @@ public struct Ad: Codable, Hashable, Sendable {
         self.returnOnAdSpend = try container.decode(Double.self, forKey: .returnOnAdSpend)
         self.scheduleValue = try container.decode(Double.self, forKey: .scheduleValue)
         self.schedules = try container.decode(Double.self, forKey: .schedules)
+        self.shares = try container.decode(Double.self, forKey: .shares)
         self.spend = try container.decode(Double.self, forKey: .spend)
         self.spendCurrency = try container.decode(Nullable<String>.self, forKey: .spendCurrency)
         self.status = try container.decode(AdStatus.self, forKey: .status)
@@ -350,6 +370,7 @@ public struct Ad: Codable, Hashable, Sendable {
         try container.encode(self.callToAction, forKey: .callToAction)
         try container.encode(self.clickThroughRate, forKey: .clickThroughRate)
         try container.encode(self.clicks, forKey: .clicks)
+        try container.encode(self.comments, forKey: .comments)
         try container.encode(self.completedRegistrationValue, forKey: .completedRegistrationValue)
         try container.encode(self.completedRegistrations, forKey: .completedRegistrations)
         try container.encode(self.contactValue, forKey: .contactValue)
@@ -383,7 +404,9 @@ public struct Ad: Codable, Hashable, Sendable {
         try container.encode(self.issues, forKey: .issues)
         try container.encode(self.leadValue, forKey: .leadValue)
         try container.encode(self.leads, forKey: .leads)
+        try container.encode(self.likes, forKey: .likes)
         try container.encode(self.linkClicks, forKey: .linkClicks)
+        try container.encode(self.postUrl, forKey: .postUrl)
         try container.encode(self.primaryTexts, forKey: .primaryTexts)
         try container.encode(self.purchaseValue, forKey: .purchaseValue)
         try container.encode(self.purchases, forKey: .purchases)
@@ -395,6 +418,7 @@ public struct Ad: Codable, Hashable, Sendable {
         try container.encode(self.returnOnAdSpend, forKey: .returnOnAdSpend)
         try container.encode(self.scheduleValue, forKey: .scheduleValue)
         try container.encode(self.schedules, forKey: .schedules)
+        try container.encode(self.shares, forKey: .shares)
         try container.encode(self.spend, forKey: .spend)
         try container.encode(self.spendCurrency, forKey: .spendCurrency)
         try container.encode(self.status, forKey: .status)
@@ -420,6 +444,7 @@ public struct Ad: Codable, Hashable, Sendable {
         case callToAction = "call_to_action"
         case clickThroughRate = "click_through_rate"
         case clicks
+        case comments
         case completedRegistrationValue = "completed_registration_value"
         case completedRegistrations = "completed_registrations"
         case contactValue = "contact_value"
@@ -453,7 +478,9 @@ public struct Ad: Codable, Hashable, Sendable {
         case issues
         case leadValue = "lead_value"
         case leads
+        case likes
         case linkClicks = "link_clicks"
+        case postUrl = "post_url"
         case primaryTexts = "primary_texts"
         case purchaseValue = "purchase_value"
         case purchases
@@ -465,6 +492,7 @@ public struct Ad: Codable, Hashable, Sendable {
         case returnOnAdSpend = "return_on_ad_spend"
         case scheduleValue = "schedule_value"
         case schedules
+        case shares
         case spend
         case spendCurrency = "spend_currency"
         case status

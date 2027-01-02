@@ -11,10 +11,10 @@ public struct PaymentQr: Codable, Hashable, Sendable {
     public let expiresAt: String?
     /// An account key the buyer can pay to directly (Colombia's Bre-B llave), for apps that take a key instead of a scan.
     public let key: String?
-    /// The QR code's contents, ready to render as a scannable image. `qr_format` says how it is encoded.
+    /// The QR code to show the buyer. `qr_format` says how to show it.
     public let qrCode: String?
-    /// How `qr_code` is encoded.
-    public let qrFormat: String?
+    /// How to show `qr_code`. `text` means draw a QR code from it. `png_base64` means it is a base64-encoded PNG image. Show it as it is. Present whenever `qr_code` is.
+    public let qrFormat: PaymentQrQrFormat?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -25,7 +25,7 @@ public struct PaymentQr: Codable, Hashable, Sendable {
         expiresAt: String? = nil,
         key: String? = nil,
         qrCode: String? = nil,
-        qrFormat: String? = nil,
+        qrFormat: PaymentQrQrFormat? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.amount = amount
@@ -46,7 +46,7 @@ public struct PaymentQr: Codable, Hashable, Sendable {
         self.expiresAt = try container.decodeIfPresent(String.self, forKey: .expiresAt)
         self.key = try container.decodeIfPresent(String.self, forKey: .key)
         self.qrCode = try container.decodeIfPresent(String.self, forKey: .qrCode)
-        self.qrFormat = try container.decodeIfPresent(String.self, forKey: .qrFormat)
+        self.qrFormat = try container.decodeIfPresent(PaymentQrQrFormat.self, forKey: .qrFormat)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 

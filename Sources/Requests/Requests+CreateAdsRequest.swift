@@ -16,6 +16,8 @@ extension Requests {
         public let descriptions: [CreateAdsRequestDescriptionsItem]?
         /// The headline shown on the ad.
         public let headlines: [CreateAdsRequestHeadlinesItem]?
+        /// An optional link to the live social post. Whop stores it and does not fetch the post. Send an empty string to clear it. The ad still needs its uploaded creative.
+        public let postUrl: Nullable<String>?
         /// The primary text shown in the ad body. Several entries make text variations.
         public let primaryTexts: [CreateAdsRequestPrimaryTextsItem]?
         /// Files that give context for the ad, such as product photos, brand guidelines, or example ads. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. They are never shown in the ad.
@@ -37,6 +39,7 @@ extension Requests {
             creatives: [CreateAdsRequestCreativesItem]? = nil,
             descriptions: [CreateAdsRequestDescriptionsItem]? = nil,
             headlines: [CreateAdsRequestHeadlinesItem]? = nil,
+            postUrl: Nullable<String>? = nil,
             primaryTexts: [CreateAdsRequestPrimaryTextsItem]? = nil,
             referenceFiles: [CreateAdsRequestReferenceFilesItem]? = nil,
             title: String? = nil,
@@ -51,6 +54,7 @@ extension Requests {
             self.creatives = creatives
             self.descriptions = descriptions
             self.headlines = headlines
+            self.postUrl = postUrl
             self.primaryTexts = primaryTexts
             self.referenceFiles = referenceFiles
             self.title = title
@@ -68,6 +72,7 @@ extension Requests {
             self.creatives = try container.decodeIfPresent([CreateAdsRequestCreativesItem].self, forKey: .creatives)
             self.descriptions = try container.decodeIfPresent([CreateAdsRequestDescriptionsItem].self, forKey: .descriptions)
             self.headlines = try container.decodeIfPresent([CreateAdsRequestHeadlinesItem].self, forKey: .headlines)
+            self.postUrl = try container.decodeNullableIfPresent(String.self, forKey: .postUrl)
             self.primaryTexts = try container.decodeIfPresent([CreateAdsRequestPrimaryTextsItem].self, forKey: .primaryTexts)
             self.referenceFiles = try container.decodeIfPresent([CreateAdsRequestReferenceFilesItem].self, forKey: .referenceFiles)
             self.title = try container.decodeIfPresent(String.self, forKey: .title)
@@ -86,6 +91,7 @@ extension Requests {
             try container.encodeIfPresent(self.creatives, forKey: .creatives)
             try container.encodeIfPresent(self.descriptions, forKey: .descriptions)
             try container.encodeIfPresent(self.headlines, forKey: .headlines)
+            try container.encodeNullableIfPresent(self.postUrl, forKey: .postUrl)
             try container.encodeIfPresent(self.primaryTexts, forKey: .primaryTexts)
             try container.encodeIfPresent(self.referenceFiles, forKey: .referenceFiles)
             try container.encodeIfPresent(self.title, forKey: .title)
@@ -102,6 +108,7 @@ extension Requests {
             case creatives
             case descriptions
             case headlines
+            case postUrl = "post_url"
             case primaryTexts = "primary_texts"
             case referenceFiles = "reference_files"
             case title

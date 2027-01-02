@@ -2,7 +2,7 @@ import Foundation
 
 public struct AccountPartner: Codable, Hashable, Sendable {
     public let badges: [UserBadge]
-    /// Email address for contacting the partner. Null when the partner has not added their own email address.
+    /// Email address for contacting the partner. Null when the partner has not added their own email address. Also null for a subaccount whose partner came from an `affiliate_code`.
     public let email: Nullable<String>
     /// User ID, prefixed `user_`.
     public let id: String
@@ -10,7 +10,7 @@ public struct AccountPartner: Codable, Hashable, Sendable {
     public let name: Nullable<String>
     /// Avatar wrapper. Its `url` is always present, and is a generated placeholder when the user set no picture.
     public let profilePicture: UserProfilePicture
-    /// Business the partner referred this account on behalf of, when the referral belongs to their team. `null` for a personal referral.
+    /// Business the partner referred this account on behalf of, when the referral belongs to their team. `null` for a personal referral. Also `null` for a subaccount whose partner came from an `affiliate_code`.
     public let referringAccount: Nullable<AccountSummary>
     /// Public username.
     public let username: String

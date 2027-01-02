@@ -427,7 +427,7 @@ try await main()
 <dl>
 <dd>
 
-Creates an account. User tokens create business accounts; Account API keys create subaccounts. Tax fields (`tax_remitted_by`, `tax_type`, `product_tax_code_id`, `business_address`, `tax_identifiers`) are configured with Update Account, not at creation.
+Creates an account. User tokens create business accounts. Account API keys create subaccounts. Tax fields (`tax_remitted_by`, `tax_type`, `product_tax_code_id`, `business_address`, `tax_identifiers`) are configured with Update Account, not at creation. Partner codes for subaccounts are not available to all accounts yet.
 </dd>
 </dl>
 </dd>
@@ -3008,7 +3008,7 @@ try await main()
 <dl>
 <dd>
 
-Records hourly stats for a claimed ad and credits the caller for the reported spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. Hours before the caller's first report on the campaign can be reported too. Only an ad with its own image or video can be reported, except on a search campaign. An ad the caller added can be reported once the business approves it. `breakdowns` can split the hour by audience or placement. They show how the hour spent and are never credited on their own. Whop credits the spend you report. Reserve your margin within the budget before you spend on ads. The API allows up to 25% above the daily budget for unexpected overages. That budget is the ad group's daily budget, or the campaign's when the campaign sets it. On a split campaign, it is the caller's held daily share. A report that would go past it is refused, and the error names the most the ad's hour can hold. Requires a user API key or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403. Anyone not holding the ad's campaign gets a 404.
+Records hourly stats for a claimed ad and credits the caller for the reported spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. After the campaign is completed, send impressions, likes, comments, and shares without raising spend. Leave spend out then and Whop keeps the spend already recorded for the hour. A higher spend on a completed campaign is refused. Likes, comments, and shares are zero when left out, which replaces what the hour held. Hours before the caller's first report on the campaign can be reported too. Only an ad with its own image or video can be reported, except on a search campaign. An ad the caller added can be reported once the business approves it. `breakdowns` can split the hour by audience or placement. They show how the hour spent and are never credited on their own. Whop credits the spend you report. Reserve your margin within the budget before you spend on ads. The API allows up to 25% above the daily budget for unexpected overages. That budget is the ad group's daily budget, or the campaign's when the campaign sets it. On a split campaign, it is the caller's held daily share. A report that would go past it is refused, and the error names the most the ad's hour can hold. Requires a user API key or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403. Anyone not holding the ad's campaign gets a 404.
 </dd>
 </dl>
 </dd>
@@ -3034,10 +3034,7 @@ private func main() async throws {
 
     _ = try await client.ads.reportStats(request: .init(
         adId: "ad_xxxxxxxxxxxxxx",
-        hourStartedAt: try! Date("2026-01-01T12:00:00Z", strategy: .iso8601),
-        spend: ReportStatsAdsRequestSpend.double(
-            1.1
-        )
+        hourStartedAt: try! Date("2026-01-01T12:00:00Z", strategy: .iso8601)
     ))
 }
 
@@ -28672,7 +28669,7 @@ try await main()
 </details>
 
 ## Members
-<details><summary><code>client.members.<a href="/Sources/Resources/Members/MembersClient.swift">list</a>(accountId: String?, accessLevel: ListMembersRequestAccessLevel?, status: ListMembersRequestStatus?, userIds: [String]?, countries: [String]?, states: [String]?, cities: [String]?, timeZone: String?, locale: String?, usdTotalSpent: Double?, usdTotalSpentMin: Double?, usdTotalSpentMax: Double?, mostRecentActions: [ListMembersRequestMostRecentActionsItem]?, membershipStatus: ListMembersRequestMembershipStatus?, productIds: [String]?, variantIds: [String]?, promoCodeIds: [String]?, affiliateId: String?, buyerAccountIds: [String]?, metadata: String?, supportStatus: ListMembersRequestSupportStatus?, banned: Bool?, query: String?, createdAfter: String?, createdBefore: String?, order: ListMembersRequestOrder?, direction: ListMembersRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, includeTotalCount: Bool?, requestOptions: RequestOptions?) -> ListMembersResponse</code></summary>
+<details><summary><code>client.members.<a href="/Sources/Resources/Members/MembersClient.swift">list</a>(accountId: String?, accessLevel: ListMembersRequestAccessLevel?, status: ListMembersRequestStatus?, userIds: [String]?, countries: [String]?, states: [String]?, cities: [String]?, timeZone: String?, locale: String?, usdTotalSpent: Double?, usdTotalSpentMin: Double?, usdTotalSpentMax: Double?, mostRecentActions: [ListMembersRequestMostRecentActionsItem]?, invoiceStatuses: [ListMembersRequestInvoiceStatusesItem]?, membershipStatus: ListMembersRequestMembershipStatus?, productIds: [String]?, variantIds: [String]?, promoCodeIds: [String]?, affiliateId: String?, buyerAccountIds: [String]?, metadata: String?, supportStatus: ListMembersRequestSupportStatus?, banned: Bool?, query: String?, createdAfter: String?, createdBefore: String?, order: ListMembersRequestOrder?, direction: ListMembersRequestDirection?, first: Int?, after: String?, last: Int?, before: String?, includeTotalCount: Bool?, requestOptions: RequestOptions?) -> ListMembersResponse</code></summary>
 <dl>
 <dd>
 
@@ -28861,6 +28858,14 @@ try await main()
 <dl>
 <dd>
 
+**invoiceStatuses:** `[ListMembersRequestInvoiceStatusesItem]?` — Only return members with at least one invoice in one of these statuses. A quote is a `draft` invoice. An overdue invoice is `open`. Legacy invoices do not count. A search that takes over 5 seconds returns a 400. Requires `payment:basic:read`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **membershipStatus:** `ListMembersRequestMembershipStatus?` — `active` returns members holding at least one membership that currently grants access; `inactive` returns members holding at least one membership that does not. Combined with `product_ids`, `variant_ids`, or `promo_code_ids`, one membership must match all of them.
     
 </dd>
@@ -28933,7 +28938,7 @@ try await main()
 <dl>
 <dd>
 
-**query:** `String?` — Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.
+**query:** `String?` — Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope. A phone number that matches returns only those members when the credential holds the member:phone:read scope. Numbers collected at checkout or imported into member metadata are searched on the account's newest 50,000 members. A phone search that takes over 5 seconds returns a 400, and more than 120 phone searches a minute return a 429.
     
 </dd>
 </dl>

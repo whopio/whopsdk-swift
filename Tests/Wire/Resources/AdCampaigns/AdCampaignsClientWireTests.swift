@@ -41,6 +41,7 @@ import WhopSDK
                       "campaign_type": "standard",
                       "click_through_rate": 0.02,
                       "clicks": 5500,
+                      "comments": 0,
                       "completed_registration_value": 1650,
                       "completed_registrations": 55,
                       "contact_value": 2640,
@@ -130,6 +131,7 @@ import WhopSDK
                       ],
                       "lead_value": 3960,
                       "leads": 132,
+                      "likes": 0,
                       "link_clicks": 4400,
                       "next_schedule_change_at": "next_schedule_change_at",
                       "objective": "awareness",
@@ -142,6 +144,7 @@ import WhopSDK
                       "return_on_ad_spend": 6,
                       "schedule_value": 5400,
                       "schedules": 60,
+                      "shares": 0,
                       "special_ad_categories": [
                         "housing"
                       ],
@@ -209,6 +212,7 @@ import WhopSDK
                     campaignType: AdCampaignCampaignType.standard,
                     clickThroughRate: 0.02,
                     clicks: 5500,
+                    comments: 0,
                     completedRegistrationValue: 1650,
                     completedRegistrations: 55,
                     contactValue: 2640,
@@ -298,6 +302,7 @@ import WhopSDK
                     ],
                     leadValue: 3960,
                     leads: 132,
+                    likes: 0,
                     linkClicks: 4400,
                     nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
                     objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
@@ -310,6 +315,7 @@ import WhopSDK
                     returnOnAdSpend: 6,
                     scheduleValue: 5400,
                     schedules: 60,
+                    shares: 0,
                     specialAdCategories: [
                         AdCampaignSpecialAdCategoriesItem.housing
                     ],
@@ -389,6 +395,7 @@ import WhopSDK
                       "campaign_type": "standard",
                       "click_through_rate": 1.1,
                       "clicks": 1.1,
+                      "comments": 1.1,
                       "completed_registration_value": 1.1,
                       "completed_registrations": 1.1,
                       "contact_value": 1.1,
@@ -516,6 +523,7 @@ import WhopSDK
                       ],
                       "lead_value": 1.1,
                       "leads": 1.1,
+                      "likes": 1.1,
                       "link_clicks": 1.1,
                       "next_schedule_change_at": "next_schedule_change_at",
                       "objective": "awareness",
@@ -528,6 +536,7 @@ import WhopSDK
                       "return_on_ad_spend": 1.1,
                       "schedule_value": 1.1,
                       "schedules": 1.1,
+                      "shares": 1.1,
                       "special_ad_categories": [
                         "housing",
                         "housing"
@@ -589,6 +598,7 @@ import WhopSDK
                       "campaign_type": "standard",
                       "click_through_rate": 1.1,
                       "clicks": 1.1,
+                      "comments": 1.1,
                       "completed_registration_value": 1.1,
                       "completed_registrations": 1.1,
                       "contact_value": 1.1,
@@ -716,6 +726,7 @@ import WhopSDK
                       ],
                       "lead_value": 1.1,
                       "leads": 1.1,
+                      "likes": 1.1,
                       "link_clicks": 1.1,
                       "next_schedule_change_at": "next_schedule_change_at",
                       "objective": "awareness",
@@ -728,6 +739,7 @@ import WhopSDK
                       "return_on_ad_spend": 1.1,
                       "schedule_value": 1.1,
                       "schedules": 1.1,
+                      "shares": 1.1,
                       "special_ad_categories": [
                         "housing",
                         "housing"
@@ -807,6 +819,7 @@ import WhopSDK
                     campaignType: AdCampaignCampaignType.standard,
                     clickThroughRate: 1.1,
                     clicks: 1.1,
+                    comments: 1.1,
                     completedRegistrationValue: 1.1,
                     completedRegistrations: 1.1,
                     contactValue: 1.1,
@@ -938,6 +951,7 @@ import WhopSDK
                     ],
                     leadValue: 1.1,
                     leads: 1.1,
+                    likes: 1.1,
                     linkClicks: 1.1,
                     nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
                     objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
@@ -950,6 +964,7 @@ import WhopSDK
                     returnOnAdSpend: 1.1,
                     scheduleValue: 1.1,
                     schedules: 1.1,
+                    shares: 1.1,
                     specialAdCategories: [
                         AdCampaignSpecialAdCategoriesItem.housing,
                         AdCampaignSpecialAdCategoriesItem.housing
@@ -1011,6 +1026,7 @@ import WhopSDK
                     campaignType: AdCampaignCampaignType.standard,
                     clickThroughRate: 1.1,
                     clicks: 1.1,
+                    comments: 1.1,
                     completedRegistrationValue: 1.1,
                     completedRegistrations: 1.1,
                     contactValue: 1.1,
@@ -1142,6 +1158,7 @@ import WhopSDK
                     ],
                     leadValue: 1.1,
                     leads: 1.1,
+                    likes: 1.1,
                     linkClicks: 1.1,
                     nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
                     objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
@@ -1154,6 +1171,7 @@ import WhopSDK
                     returnOnAdSpend: 1.1,
                     scheduleValue: 1.1,
                     schedules: 1.1,
+                    shares: 1.1,
                     specialAdCategories: [
                         AdCampaignSpecialAdCategoriesItem.housing,
                         AdCampaignSpecialAdCategoriesItem.housing
@@ -1221,6 +1239,7 @@ import WhopSDK
                   "campaign_type": "standard",
                   "click_through_rate": 0.02,
                   "clicks": 5500,
+                  "comments": 0,
                   "completed_registration_value": 1650,
                   "completed_registrations": 55,
                   "contact_value": 2640,
@@ -1310,6 +1329,7 @@ import WhopSDK
                   ],
                   "lead_value": 3960,
                   "leads": 132,
+                  "likes": 0,
                   "link_clicks": 4400,
                   "next_schedule_change_at": "next_schedule_change_at",
                   "objective": "awareness",
@@ -1322,6 +1342,7 @@ import WhopSDK
                   "return_on_ad_spend": 6,
                   "schedule_value": 5400,
                   "schedules": 60,
+                  "shares": 0,
                   "special_ad_categories": [
                     "housing"
                   ],
@@ -1379,6 +1400,7 @@ import WhopSDK
             campaignType: AdCampaignCampaignType.standard,
             clickThroughRate: 0.02,
             clicks: 5500,
+            comments: 0,
             completedRegistrationValue: 1650,
             completedRegistrations: 55,
             contactValue: 2640,
@@ -1468,6 +1490,7 @@ import WhopSDK
             ],
             leadValue: 3960,
             leads: 132,
+            likes: 0,
             linkClicks: 4400,
             nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
             objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
@@ -1480,6 +1503,7 @@ import WhopSDK
             returnOnAdSpend: 6,
             scheduleValue: 5400,
             schedules: 60,
+            shares: 0,
             specialAdCategories: [
                 AdCampaignSpecialAdCategoriesItem.housing
             ],
@@ -1555,6 +1579,7 @@ import WhopSDK
                   "campaign_type": "standard",
                   "click_through_rate": 1.1,
                   "clicks": 1.1,
+                  "comments": 1.1,
                   "completed_registration_value": 1.1,
                   "completed_registrations": 1.1,
                   "contact_value": 1.1,
@@ -1682,6 +1707,7 @@ import WhopSDK
                   ],
                   "lead_value": 1.1,
                   "leads": 1.1,
+                  "likes": 1.1,
                   "link_clicks": 1.1,
                   "next_schedule_change_at": "next_schedule_change_at",
                   "objective": "awareness",
@@ -1694,6 +1720,7 @@ import WhopSDK
                   "return_on_ad_spend": 1.1,
                   "schedule_value": 1.1,
                   "schedules": 1.1,
+                  "shares": 1.1,
                   "special_ad_categories": [
                     "housing",
                     "housing"
@@ -1763,6 +1790,7 @@ import WhopSDK
             campaignType: AdCampaignCampaignType.standard,
             clickThroughRate: 1.1,
             clicks: 1.1,
+            comments: 1.1,
             completedRegistrationValue: 1.1,
             completedRegistrations: 1.1,
             contactValue: 1.1,
@@ -1894,6 +1922,7 @@ import WhopSDK
             ],
             leadValue: 1.1,
             leads: 1.1,
+            likes: 1.1,
             linkClicks: 1.1,
             nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
             objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
@@ -1906,6 +1935,7 @@ import WhopSDK
             returnOnAdSpend: 1.1,
             scheduleValue: 1.1,
             schedules: 1.1,
+            shares: 1.1,
             specialAdCategories: [
                 AdCampaignSpecialAdCategoriesItem.housing,
                 AdCampaignSpecialAdCategoriesItem.housing
@@ -1971,6 +2001,7 @@ import WhopSDK
                   "campaign_type": "standard",
                   "click_through_rate": 0.02,
                   "clicks": 5500,
+                  "comments": 0,
                   "completed_registration_value": 1650,
                   "completed_registrations": 55,
                   "contact_value": 2640,
@@ -2060,6 +2091,7 @@ import WhopSDK
                   ],
                   "lead_value": 3960,
                   "leads": 132,
+                  "likes": 0,
                   "link_clicks": 4400,
                   "next_schedule_change_at": "next_schedule_change_at",
                   "objective": "awareness",
@@ -2072,6 +2104,7 @@ import WhopSDK
                   "return_on_ad_spend": 6,
                   "schedule_value": 5400,
                   "schedules": 60,
+                  "shares": 0,
                   "special_ad_categories": [
                     "housing"
                   ],
@@ -2129,6 +2162,7 @@ import WhopSDK
             campaignType: AdCampaignCampaignType.standard,
             clickThroughRate: 0.02,
             clicks: 5500,
+            comments: 0,
             completedRegistrationValue: 1650,
             completedRegistrations: 55,
             contactValue: 2640,
@@ -2218,6 +2252,7 @@ import WhopSDK
             ],
             leadValue: 3960,
             leads: 132,
+            likes: 0,
             linkClicks: 4400,
             nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
             objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
@@ -2230,6 +2265,7 @@ import WhopSDK
             returnOnAdSpend: 6,
             scheduleValue: 5400,
             schedules: 60,
+            shares: 0,
             specialAdCategories: [
                 AdCampaignSpecialAdCategoriesItem.housing
             ],
@@ -2302,6 +2338,7 @@ import WhopSDK
                   "campaign_type": "standard",
                   "click_through_rate": 1.1,
                   "clicks": 1.1,
+                  "comments": 1.1,
                   "completed_registration_value": 1.1,
                   "completed_registrations": 1.1,
                   "contact_value": 1.1,
@@ -2429,6 +2466,7 @@ import WhopSDK
                   ],
                   "lead_value": 1.1,
                   "leads": 1.1,
+                  "likes": 1.1,
                   "link_clicks": 1.1,
                   "next_schedule_change_at": "next_schedule_change_at",
                   "objective": "awareness",
@@ -2441,6 +2479,7 @@ import WhopSDK
                   "return_on_ad_spend": 1.1,
                   "schedule_value": 1.1,
                   "schedules": 1.1,
+                  "shares": 1.1,
                   "special_ad_categories": [
                     "housing",
                     "housing"
@@ -2510,6 +2549,7 @@ import WhopSDK
             campaignType: AdCampaignCampaignType.standard,
             clickThroughRate: 1.1,
             clicks: 1.1,
+            comments: 1.1,
             completedRegistrationValue: 1.1,
             completedRegistrations: 1.1,
             contactValue: 1.1,
@@ -2641,6 +2681,7 @@ import WhopSDK
             ],
             leadValue: 1.1,
             leads: 1.1,
+            likes: 1.1,
             linkClicks: 1.1,
             nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
             objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
@@ -2653,6 +2694,7 @@ import WhopSDK
             returnOnAdSpend: 1.1,
             scheduleValue: 1.1,
             schedules: 1.1,
+            shares: 1.1,
             specialAdCategories: [
                 AdCampaignSpecialAdCategoriesItem.housing,
                 AdCampaignSpecialAdCategoriesItem.housing
@@ -2771,6 +2813,7 @@ import WhopSDK
                   "campaign_type": "standard",
                   "click_through_rate": 0.02,
                   "clicks": 5500,
+                  "comments": 0,
                   "completed_registration_value": 1650,
                   "completed_registrations": 55,
                   "contact_value": 2640,
@@ -2860,6 +2903,7 @@ import WhopSDK
                   ],
                   "lead_value": 3960,
                   "leads": 132,
+                  "likes": 0,
                   "link_clicks": 4400,
                   "next_schedule_change_at": "next_schedule_change_at",
                   "objective": "awareness",
@@ -2872,6 +2916,7 @@ import WhopSDK
                   "return_on_ad_spend": 6,
                   "schedule_value": 5400,
                   "schedules": 60,
+                  "shares": 0,
                   "special_ad_categories": [
                     "housing"
                   ],
@@ -2929,6 +2974,7 @@ import WhopSDK
             campaignType: AdCampaignCampaignType.standard,
             clickThroughRate: 0.02,
             clicks: 5500,
+            comments: 0,
             completedRegistrationValue: 1650,
             completedRegistrations: 55,
             contactValue: 2640,
@@ -3018,6 +3064,7 @@ import WhopSDK
             ],
             leadValue: 3960,
             leads: 132,
+            likes: 0,
             linkClicks: 4400,
             nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
             objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
@@ -3030,6 +3077,7 @@ import WhopSDK
             returnOnAdSpend: 6,
             scheduleValue: 5400,
             schedules: 60,
+            shares: 0,
             specialAdCategories: [
                 AdCampaignSpecialAdCategoriesItem.housing
             ],
@@ -3103,6 +3151,7 @@ import WhopSDK
                   "campaign_type": "standard",
                   "click_through_rate": 1.1,
                   "clicks": 1.1,
+                  "comments": 1.1,
                   "completed_registration_value": 1.1,
                   "completed_registrations": 1.1,
                   "contact_value": 1.1,
@@ -3230,6 +3279,7 @@ import WhopSDK
                   ],
                   "lead_value": 1.1,
                   "leads": 1.1,
+                  "likes": 1.1,
                   "link_clicks": 1.1,
                   "next_schedule_change_at": "next_schedule_change_at",
                   "objective": "awareness",
@@ -3242,6 +3292,7 @@ import WhopSDK
                   "return_on_ad_spend": 1.1,
                   "schedule_value": 1.1,
                   "schedules": 1.1,
+                  "shares": 1.1,
                   "special_ad_categories": [
                     "housing",
                     "housing"
@@ -3311,6 +3362,7 @@ import WhopSDK
             campaignType: AdCampaignCampaignType.standard,
             clickThroughRate: 1.1,
             clicks: 1.1,
+            comments: 1.1,
             completedRegistrationValue: 1.1,
             completedRegistrations: 1.1,
             contactValue: 1.1,
@@ -3442,6 +3494,7 @@ import WhopSDK
             ],
             leadValue: 1.1,
             leads: 1.1,
+            likes: 1.1,
             linkClicks: 1.1,
             nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
             objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
@@ -3454,6 +3507,7 @@ import WhopSDK
             returnOnAdSpend: 1.1,
             scheduleValue: 1.1,
             schedules: 1.1,
+            shares: 1.1,
             specialAdCategories: [
                 AdCampaignSpecialAdCategoriesItem.housing,
                 AdCampaignSpecialAdCategoriesItem.housing
@@ -3517,6 +3571,7 @@ import WhopSDK
                   "campaign_type": "standard",
                   "click_through_rate": 0.02,
                   "clicks": 5500,
+                  "comments": 0,
                   "completed_registration_value": 1650,
                   "completed_registrations": 55,
                   "contact_value": 2640,
@@ -3606,6 +3661,7 @@ import WhopSDK
                   ],
                   "lead_value": 3960,
                   "leads": 132,
+                  "likes": 0,
                   "link_clicks": 4400,
                   "next_schedule_change_at": "next_schedule_change_at",
                   "objective": "awareness",
@@ -3618,6 +3674,7 @@ import WhopSDK
                   "return_on_ad_spend": 6,
                   "schedule_value": 5400,
                   "schedules": 60,
+                  "shares": 0,
                   "special_ad_categories": [
                     "housing"
                   ],
@@ -3675,6 +3732,7 @@ import WhopSDK
             campaignType: AdCampaignCampaignType.standard,
             clickThroughRate: 0.02,
             clicks: 5500,
+            comments: 0,
             completedRegistrationValue: 1650,
             completedRegistrations: 55,
             contactValue: 2640,
@@ -3764,6 +3822,7 @@ import WhopSDK
             ],
             leadValue: 3960,
             leads: 132,
+            likes: 0,
             linkClicks: 4400,
             nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
             objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
@@ -3776,6 +3835,7 @@ import WhopSDK
             returnOnAdSpend: 6,
             scheduleValue: 5400,
             schedules: 60,
+            shares: 0,
             specialAdCategories: [
                 AdCampaignSpecialAdCategoriesItem.housing
             ],
@@ -3848,6 +3908,7 @@ import WhopSDK
                   "campaign_type": "standard",
                   "click_through_rate": 1.1,
                   "clicks": 1.1,
+                  "comments": 1.1,
                   "completed_registration_value": 1.1,
                   "completed_registrations": 1.1,
                   "contact_value": 1.1,
@@ -3975,6 +4036,7 @@ import WhopSDK
                   ],
                   "lead_value": 1.1,
                   "leads": 1.1,
+                  "likes": 1.1,
                   "link_clicks": 1.1,
                   "next_schedule_change_at": "next_schedule_change_at",
                   "objective": "awareness",
@@ -3987,6 +4049,7 @@ import WhopSDK
                   "return_on_ad_spend": 1.1,
                   "schedule_value": 1.1,
                   "schedules": 1.1,
+                  "shares": 1.1,
                   "special_ad_categories": [
                     "housing",
                     "housing"
@@ -4056,6 +4119,7 @@ import WhopSDK
             campaignType: AdCampaignCampaignType.standard,
             clickThroughRate: 1.1,
             clicks: 1.1,
+            comments: 1.1,
             completedRegistrationValue: 1.1,
             completedRegistrations: 1.1,
             contactValue: 1.1,
@@ -4187,6 +4251,7 @@ import WhopSDK
             ],
             leadValue: 1.1,
             leads: 1.1,
+            likes: 1.1,
             linkClicks: 1.1,
             nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
             objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
@@ -4199,6 +4264,7 @@ import WhopSDK
             returnOnAdSpend: 1.1,
             scheduleValue: 1.1,
             schedules: 1.1,
+            shares: 1.1,
             specialAdCategories: [
                 AdCampaignSpecialAdCategoriesItem.housing,
                 AdCampaignSpecialAdCategoriesItem.housing
@@ -4263,6 +4329,7 @@ import WhopSDK
                       "campaign_type": "standard",
                       "click_through_rate": 0.02,
                       "clicks": 5500,
+                      "comments": 0,
                       "completed_registration_value": 1650,
                       "completed_registrations": 55,
                       "contact_value": 2640,
@@ -4352,6 +4419,7 @@ import WhopSDK
                       ],
                       "lead_value": 3960,
                       "leads": 132,
+                      "likes": 0,
                       "link_clicks": 4400,
                       "next_schedule_change_at": "next_schedule_change_at",
                       "objective": "awareness",
@@ -4364,6 +4432,7 @@ import WhopSDK
                       "return_on_ad_spend": 6,
                       "schedule_value": 5400,
                       "schedules": 60,
+                      "shares": 0,
                       "special_ad_categories": [
                         "housing"
                       ],
@@ -4425,6 +4494,7 @@ import WhopSDK
                     campaignType: AdCampaignCampaignType.standard,
                     clickThroughRate: 0.02,
                     clicks: 5500,
+                    comments: 0,
                     completedRegistrationValue: 1650,
                     completedRegistrations: 55,
                     contactValue: 2640,
@@ -4514,6 +4584,7 @@ import WhopSDK
                     ],
                     leadValue: 3960,
                     leads: 132,
+                    likes: 0,
                     linkClicks: 4400,
                     nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
                     objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
@@ -4526,6 +4597,7 @@ import WhopSDK
                     returnOnAdSpend: 6,
                     scheduleValue: 5400,
                     schedules: 60,
+                    shares: 0,
                     specialAdCategories: [
                         AdCampaignSpecialAdCategoriesItem.housing
                     ],
@@ -4603,6 +4675,7 @@ import WhopSDK
                       "campaign_type": "standard",
                       "click_through_rate": 1.1,
                       "clicks": 1.1,
+                      "comments": 1.1,
                       "completed_registration_value": 1.1,
                       "completed_registrations": 1.1,
                       "contact_value": 1.1,
@@ -4730,6 +4803,7 @@ import WhopSDK
                       ],
                       "lead_value": 1.1,
                       "leads": 1.1,
+                      "likes": 1.1,
                       "link_clicks": 1.1,
                       "next_schedule_change_at": "next_schedule_change_at",
                       "objective": "awareness",
@@ -4742,6 +4816,7 @@ import WhopSDK
                       "return_on_ad_spend": 1.1,
                       "schedule_value": 1.1,
                       "schedules": 1.1,
+                      "shares": 1.1,
                       "special_ad_categories": [
                         "housing",
                         "housing"
@@ -4803,6 +4878,7 @@ import WhopSDK
                       "campaign_type": "standard",
                       "click_through_rate": 1.1,
                       "clicks": 1.1,
+                      "comments": 1.1,
                       "completed_registration_value": 1.1,
                       "completed_registrations": 1.1,
                       "contact_value": 1.1,
@@ -4930,6 +5006,7 @@ import WhopSDK
                       ],
                       "lead_value": 1.1,
                       "leads": 1.1,
+                      "likes": 1.1,
                       "link_clicks": 1.1,
                       "next_schedule_change_at": "next_schedule_change_at",
                       "objective": "awareness",
@@ -4942,6 +5019,7 @@ import WhopSDK
                       "return_on_ad_spend": 1.1,
                       "schedule_value": 1.1,
                       "schedules": 1.1,
+                      "shares": 1.1,
                       "special_ad_categories": [
                         "housing",
                         "housing"
@@ -5015,6 +5093,7 @@ import WhopSDK
                     campaignType: AdCampaignCampaignType.standard,
                     clickThroughRate: 1.1,
                     clicks: 1.1,
+                    comments: 1.1,
                     completedRegistrationValue: 1.1,
                     completedRegistrations: 1.1,
                     contactValue: 1.1,
@@ -5146,6 +5225,7 @@ import WhopSDK
                     ],
                     leadValue: 1.1,
                     leads: 1.1,
+                    likes: 1.1,
                     linkClicks: 1.1,
                     nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
                     objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
@@ -5158,6 +5238,7 @@ import WhopSDK
                     returnOnAdSpend: 1.1,
                     scheduleValue: 1.1,
                     schedules: 1.1,
+                    shares: 1.1,
                     specialAdCategories: [
                         AdCampaignSpecialAdCategoriesItem.housing,
                         AdCampaignSpecialAdCategoriesItem.housing
@@ -5219,6 +5300,7 @@ import WhopSDK
                     campaignType: AdCampaignCampaignType.standard,
                     clickThroughRate: 1.1,
                     clicks: 1.1,
+                    comments: 1.1,
                     completedRegistrationValue: 1.1,
                     completedRegistrations: 1.1,
                     contactValue: 1.1,
@@ -5350,6 +5432,7 @@ import WhopSDK
                     ],
                     leadValue: 1.1,
                     leads: 1.1,
+                    likes: 1.1,
                     linkClicks: 1.1,
                     nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
                     objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
@@ -5362,6 +5445,7 @@ import WhopSDK
                     returnOnAdSpend: 1.1,
                     scheduleValue: 1.1,
                     schedules: 1.1,
+                    shares: 1.1,
                     specialAdCategories: [
                         AdCampaignSpecialAdCategoriesItem.housing,
                         AdCampaignSpecialAdCategoriesItem.housing
@@ -5427,6 +5511,7 @@ import WhopSDK
                   "campaign_type": "standard",
                   "click_through_rate": 0.02,
                   "clicks": 5500,
+                  "comments": 0,
                   "completed_registration_value": 1650,
                   "completed_registrations": 55,
                   "contact_value": 2640,
@@ -5516,6 +5601,7 @@ import WhopSDK
                   ],
                   "lead_value": 3960,
                   "leads": 132,
+                  "likes": 0,
                   "link_clicks": 4400,
                   "next_schedule_change_at": "next_schedule_change_at",
                   "objective": "awareness",
@@ -5528,6 +5614,7 @@ import WhopSDK
                   "return_on_ad_spend": 6,
                   "schedule_value": 5400,
                   "schedules": 60,
+                  "shares": 0,
                   "special_ad_categories": [
                     "housing"
                   ],
@@ -5585,6 +5672,7 @@ import WhopSDK
             campaignType: AdCampaignCampaignType.standard,
             clickThroughRate: 0.02,
             clicks: 5500,
+            comments: 0,
             completedRegistrationValue: 1650,
             completedRegistrations: 55,
             contactValue: 2640,
@@ -5674,6 +5762,7 @@ import WhopSDK
             ],
             leadValue: 3960,
             leads: 132,
+            likes: 0,
             linkClicks: 4400,
             nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
             objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
@@ -5686,6 +5775,7 @@ import WhopSDK
             returnOnAdSpend: 6,
             scheduleValue: 5400,
             schedules: 60,
+            shares: 0,
             specialAdCategories: [
                 AdCampaignSpecialAdCategoriesItem.housing
             ],
@@ -5758,6 +5848,7 @@ import WhopSDK
                   "campaign_type": "standard",
                   "click_through_rate": 1.1,
                   "clicks": 1.1,
+                  "comments": 1.1,
                   "completed_registration_value": 1.1,
                   "completed_registrations": 1.1,
                   "contact_value": 1.1,
@@ -5885,6 +5976,7 @@ import WhopSDK
                   ],
                   "lead_value": 1.1,
                   "leads": 1.1,
+                  "likes": 1.1,
                   "link_clicks": 1.1,
                   "next_schedule_change_at": "next_schedule_change_at",
                   "objective": "awareness",
@@ -5897,6 +5989,7 @@ import WhopSDK
                   "return_on_ad_spend": 1.1,
                   "schedule_value": 1.1,
                   "schedules": 1.1,
+                  "shares": 1.1,
                   "special_ad_categories": [
                     "housing",
                     "housing"
@@ -5966,6 +6059,7 @@ import WhopSDK
             campaignType: AdCampaignCampaignType.standard,
             clickThroughRate: 1.1,
             clicks: 1.1,
+            comments: 1.1,
             completedRegistrationValue: 1.1,
             completedRegistrations: 1.1,
             contactValue: 1.1,
@@ -6097,6 +6191,7 @@ import WhopSDK
             ],
             leadValue: 1.1,
             leads: 1.1,
+            likes: 1.1,
             linkClicks: 1.1,
             nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
             objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
@@ -6109,6 +6204,7 @@ import WhopSDK
             returnOnAdSpend: 1.1,
             scheduleValue: 1.1,
             schedules: 1.1,
+            shares: 1.1,
             specialAdCategories: [
                 AdCampaignSpecialAdCategoriesItem.housing,
                 AdCampaignSpecialAdCategoriesItem.housing
@@ -6171,6 +6267,7 @@ import WhopSDK
                   "campaign_type": "standard",
                   "click_through_rate": 0.02,
                   "clicks": 5500,
+                  "comments": 0,
                   "completed_registration_value": 1650,
                   "completed_registrations": 55,
                   "contact_value": 2640,
@@ -6260,6 +6357,7 @@ import WhopSDK
                   ],
                   "lead_value": 3960,
                   "leads": 132,
+                  "likes": 0,
                   "link_clicks": 4400,
                   "next_schedule_change_at": "next_schedule_change_at",
                   "objective": "awareness",
@@ -6272,6 +6370,7 @@ import WhopSDK
                   "return_on_ad_spend": 6,
                   "schedule_value": 5400,
                   "schedules": 60,
+                  "shares": 0,
                   "special_ad_categories": [
                     "housing"
                   ],
@@ -6329,6 +6428,7 @@ import WhopSDK
             campaignType: AdCampaignCampaignType.standard,
             clickThroughRate: 0.02,
             clicks: 5500,
+            comments: 0,
             completedRegistrationValue: 1650,
             completedRegistrations: 55,
             contactValue: 2640,
@@ -6418,6 +6518,7 @@ import WhopSDK
             ],
             leadValue: 3960,
             leads: 132,
+            likes: 0,
             linkClicks: 4400,
             nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
             objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
@@ -6430,6 +6531,7 @@ import WhopSDK
             returnOnAdSpend: 6,
             scheduleValue: 5400,
             schedules: 60,
+            shares: 0,
             specialAdCategories: [
                 AdCampaignSpecialAdCategoriesItem.housing
             ],
@@ -6502,6 +6604,7 @@ import WhopSDK
                   "campaign_type": "standard",
                   "click_through_rate": 1.1,
                   "clicks": 1.1,
+                  "comments": 1.1,
                   "completed_registration_value": 1.1,
                   "completed_registrations": 1.1,
                   "contact_value": 1.1,
@@ -6629,6 +6732,7 @@ import WhopSDK
                   ],
                   "lead_value": 1.1,
                   "leads": 1.1,
+                  "likes": 1.1,
                   "link_clicks": 1.1,
                   "next_schedule_change_at": "next_schedule_change_at",
                   "objective": "awareness",
@@ -6641,6 +6745,7 @@ import WhopSDK
                   "return_on_ad_spend": 1.1,
                   "schedule_value": 1.1,
                   "schedules": 1.1,
+                  "shares": 1.1,
                   "special_ad_categories": [
                     "housing",
                     "housing"
@@ -6710,6 +6815,7 @@ import WhopSDK
             campaignType: AdCampaignCampaignType.standard,
             clickThroughRate: 1.1,
             clicks: 1.1,
+            comments: 1.1,
             completedRegistrationValue: 1.1,
             completedRegistrations: 1.1,
             contactValue: 1.1,
@@ -6841,6 +6947,7 @@ import WhopSDK
             ],
             leadValue: 1.1,
             leads: 1.1,
+            likes: 1.1,
             linkClicks: 1.1,
             nextScheduleChangeAt: Nullable<String>.value("next_schedule_change_at"),
             objective: Nullable<AdCampaignObjective>.value(AdCampaignObjective.awareness),
@@ -6853,6 +6960,7 @@ import WhopSDK
             returnOnAdSpend: 1.1,
             scheduleValue: 1.1,
             schedules: 1.1,
+            shares: 1.1,
             specialAdCategories: [
                 AdCampaignSpecialAdCategoriesItem.housing,
                 AdCampaignSpecialAdCategoriesItem.housing

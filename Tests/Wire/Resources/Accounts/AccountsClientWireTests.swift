@@ -305,7 +305,8 @@ import WhopSDK
                         "withdrawal_schedule": {
                           "day": null,
                           "frequency": "manual",
-                          "next_payout_date": null
+                          "next_payout_date": null,
+                          "payout_method_id": null
                         }
                       },
                       "payment_method_configuration": {
@@ -1031,7 +1032,8 @@ import WhopSDK
                         withdrawalSchedule: AccountWithdrawalScheduleControl(
                             day: .null,
                             frequency: AccountWithdrawalScheduleControlFrequency.manual,
-                            nextPayoutDate: .null
+                            nextPayoutDate: .null,
+                            payoutMethodId: .null
                         )
                     )),
                     paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>.value(CheckoutSessionPaymentMethodConfiguration(
@@ -1829,7 +1831,8 @@ import WhopSDK
                         "withdrawal_schedule": {
                           "day": 1,
                           "frequency": "manual",
-                          "next_payout_date": "next_payout_date"
+                          "next_payout_date": "next_payout_date",
+                          "payout_method_id": "payout_method_id"
                         }
                       },
                       "payment_method_configuration": {
@@ -2669,7 +2672,8 @@ import WhopSDK
                         "withdrawal_schedule": {
                           "day": 1,
                           "frequency": "manual",
-                          "next_payout_date": "next_payout_date"
+                          "next_payout_date": "next_payout_date",
+                          "payout_method_id": "payout_method_id"
                         }
                       },
                       "payment_method_configuration": {
@@ -3539,7 +3543,8 @@ import WhopSDK
                         withdrawalSchedule: AccountWithdrawalScheduleControl(
                             day: Nullable<Int>.value(1),
                             frequency: AccountWithdrawalScheduleControlFrequency.manual,
-                            nextPayoutDate: Nullable<String>.value("next_payout_date")
+                            nextPayoutDate: Nullable<String>.value("next_payout_date"),
+                            payoutMethodId: Nullable<String>.value("payout_method_id")
                         )
                     )),
                     paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>.value(CheckoutSessionPaymentMethodConfiguration(
@@ -4401,7 +4406,8 @@ import WhopSDK
                         withdrawalSchedule: AccountWithdrawalScheduleControl(
                             day: Nullable<Int>.value(1),
                             frequency: AccountWithdrawalScheduleControlFrequency.manual,
-                            nextPayoutDate: Nullable<String>.value("next_payout_date")
+                            nextPayoutDate: Nullable<String>.value("next_payout_date"),
+                            payoutMethodId: Nullable<String>.value("payout_method_id")
                         )
                     )),
                     paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>.value(CheckoutSessionPaymentMethodConfiguration(
@@ -5201,7 +5207,8 @@ import WhopSDK
                     "withdrawal_schedule": {
                       "day": 1,
                       "frequency": "manual",
-                      "next_payout_date": "next_payout_date"
+                      "next_payout_date": "next_payout_date",
+                      "payout_method_id": "payout_method_id"
                     }
                   },
                   "payment_method_configuration": {
@@ -5921,7 +5928,8 @@ import WhopSDK
                 withdrawalSchedule: AccountWithdrawalScheduleControl(
                     day: Nullable<Int>.value(1),
                     frequency: AccountWithdrawalScheduleControlFrequency.manual,
-                    nextPayoutDate: Nullable<String>.value("next_payout_date")
+                    nextPayoutDate: Nullable<String>.value("next_payout_date"),
+                    payoutMethodId: Nullable<String>.value("payout_method_id")
                 )
             )),
             paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>.value(CheckoutSessionPaymentMethodConfiguration(
@@ -6712,7 +6720,8 @@ import WhopSDK
                     "withdrawal_schedule": {
                       "day": 1,
                       "frequency": "manual",
-                      "next_payout_date": "next_payout_date"
+                      "next_payout_date": "next_payout_date",
+                      "payout_method_id": "payout_method_id"
                     }
                   },
                   "payment_method_configuration": {
@@ -7635,7 +7644,8 @@ import WhopSDK
                 withdrawalSchedule: AccountWithdrawalScheduleControl(
                     day: Nullable<Int>.value(1),
                     frequency: AccountWithdrawalScheduleControlFrequency.manual,
-                    nextPayoutDate: Nullable<String>.value("next_payout_date")
+                    nextPayoutDate: Nullable<String>.value("next_payout_date"),
+                    payoutMethodId: Nullable<String>.value("payout_method_id")
                 )
             )),
             paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>.value(CheckoutSessionPaymentMethodConfiguration(
@@ -8493,7 +8503,8 @@ import WhopSDK
                     "withdrawal_schedule": {
                       "day": 1,
                       "frequency": "manual",
-                      "next_payout_date": "next_payout_date"
+                      "next_payout_date": "next_payout_date",
+                      "payout_method_id": "payout_method_id"
                     }
                   },
                   "payment_method_configuration": {
@@ -9213,7 +9224,8 @@ import WhopSDK
                 withdrawalSchedule: AccountWithdrawalScheduleControl(
                     day: Nullable<Int>.value(1),
                     frequency: AccountWithdrawalScheduleControlFrequency.manual,
-                    nextPayoutDate: Nullable<String>.value("next_payout_date")
+                    nextPayoutDate: Nullable<String>.value("next_payout_date"),
+                    payoutMethodId: Nullable<String>.value("payout_method_id")
                 )
             )),
             paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>.value(CheckoutSessionPaymentMethodConfiguration(
@@ -10001,7 +10013,8 @@ import WhopSDK
                     "withdrawal_schedule": {
                       "day": 1,
                       "frequency": "manual",
-                      "next_payout_date": "next_payout_date"
+                      "next_payout_date": "next_payout_date",
+                      "payout_method_id": "payout_method_id"
                     }
                   },
                   "payment_method_configuration": {
@@ -10924,7 +10937,8 @@ import WhopSDK
                 withdrawalSchedule: AccountWithdrawalScheduleControl(
                     day: Nullable<Int>.value(1),
                     frequency: AccountWithdrawalScheduleControlFrequency.manual,
-                    nextPayoutDate: Nullable<String>.value("next_payout_date")
+                    nextPayoutDate: Nullable<String>.value("next_payout_date"),
+                    payoutMethodId: Nullable<String>.value("payout_method_id")
                 )
             )),
             paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>.value(CheckoutSessionPaymentMethodConfiguration(
@@ -11895,7 +11909,8 @@ import WhopSDK
                     "withdrawal_schedule": {
                       "day": 1,
                       "frequency": "manual",
-                      "next_payout_date": "next_payout_date"
+                      "next_payout_date": "next_payout_date",
+                      "payout_method_id": "payout_method_id"
                     }
                   },
                   "payment_method_configuration": {
@@ -12615,7 +12630,8 @@ import WhopSDK
                 withdrawalSchedule: AccountWithdrawalScheduleControl(
                     day: Nullable<Int>.value(1),
                     frequency: AccountWithdrawalScheduleControlFrequency.manual,
-                    nextPayoutDate: Nullable<String>.value("next_payout_date")
+                    nextPayoutDate: Nullable<String>.value("next_payout_date"),
+                    payoutMethodId: Nullable<String>.value("payout_method_id")
                 )
             )),
             paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>.value(CheckoutSessionPaymentMethodConfiguration(
@@ -13406,7 +13422,8 @@ import WhopSDK
                     "withdrawal_schedule": {
                       "day": 1,
                       "frequency": "manual",
-                      "next_payout_date": "next_payout_date"
+                      "next_payout_date": "next_payout_date",
+                      "payout_method_id": "payout_method_id"
                     }
                   },
                   "payment_method_configuration": {
@@ -14329,7 +14346,8 @@ import WhopSDK
                 withdrawalSchedule: AccountWithdrawalScheduleControl(
                     day: Nullable<Int>.value(1),
                     frequency: AccountWithdrawalScheduleControlFrequency.manual,
-                    nextPayoutDate: Nullable<String>.value("next_payout_date")
+                    nextPayoutDate: Nullable<String>.value("next_payout_date"),
+                    payoutMethodId: Nullable<String>.value("payout_method_id")
                 )
             )),
             paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>.value(CheckoutSessionPaymentMethodConfiguration(
@@ -15243,7 +15261,8 @@ import WhopSDK
                     "withdrawal_schedule": {
                       "day": 1,
                       "frequency": "manual",
-                      "next_payout_date": "next_payout_date"
+                      "next_payout_date": "next_payout_date",
+                      "payout_method_id": "payout_method_id"
                     }
                   },
                   "payment_method_configuration": {
@@ -15963,7 +15982,8 @@ import WhopSDK
                 withdrawalSchedule: AccountWithdrawalScheduleControl(
                     day: Nullable<Int>.value(1),
                     frequency: AccountWithdrawalScheduleControlFrequency.manual,
-                    nextPayoutDate: Nullable<String>.value("next_payout_date")
+                    nextPayoutDate: Nullable<String>.value("next_payout_date"),
+                    payoutMethodId: Nullable<String>.value("payout_method_id")
                 )
             )),
             paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>.value(CheckoutSessionPaymentMethodConfiguration(
@@ -16755,7 +16775,8 @@ import WhopSDK
                     "withdrawal_schedule": {
                       "day": 1,
                       "frequency": "manual",
-                      "next_payout_date": "next_payout_date"
+                      "next_payout_date": "next_payout_date",
+                      "payout_method_id": "payout_method_id"
                     }
                   },
                   "payment_method_configuration": {
@@ -17678,7 +17699,8 @@ import WhopSDK
                 withdrawalSchedule: AccountWithdrawalScheduleControl(
                     day: Nullable<Int>.value(1),
                     frequency: AccountWithdrawalScheduleControlFrequency.manual,
-                    nextPayoutDate: Nullable<String>.value("next_payout_date")
+                    nextPayoutDate: Nullable<String>.value("next_payout_date"),
+                    payoutMethodId: Nullable<String>.value("payout_method_id")
                 )
             )),
             paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>.value(CheckoutSessionPaymentMethodConfiguration(
@@ -18736,7 +18758,8 @@ import WhopSDK
                     "withdrawal_schedule": {
                       "day": 1,
                       "frequency": "manual",
-                      "next_payout_date": "next_payout_date"
+                      "next_payout_date": "next_payout_date",
+                      "payout_method_id": "payout_method_id"
                     }
                   },
                   "payment_method_configuration": {
@@ -19456,7 +19479,8 @@ import WhopSDK
                 withdrawalSchedule: AccountWithdrawalScheduleControl(
                     day: Nullable<Int>.value(1),
                     frequency: AccountWithdrawalScheduleControlFrequency.manual,
-                    nextPayoutDate: Nullable<String>.value("next_payout_date")
+                    nextPayoutDate: Nullable<String>.value("next_payout_date"),
+                    payoutMethodId: Nullable<String>.value("payout_method_id")
                 )
             )),
             paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>.value(CheckoutSessionPaymentMethodConfiguration(
@@ -20247,7 +20271,8 @@ import WhopSDK
                     "withdrawal_schedule": {
                       "day": 1,
                       "frequency": "manual",
-                      "next_payout_date": "next_payout_date"
+                      "next_payout_date": "next_payout_date",
+                      "payout_method_id": "payout_method_id"
                     }
                   },
                   "payment_method_configuration": {
@@ -21170,7 +21195,8 @@ import WhopSDK
                 withdrawalSchedule: AccountWithdrawalScheduleControl(
                     day: Nullable<Int>.value(1),
                     frequency: AccountWithdrawalScheduleControlFrequency.manual,
-                    nextPayoutDate: Nullable<String>.value("next_payout_date")
+                    nextPayoutDate: Nullable<String>.value("next_payout_date"),
+                    payoutMethodId: Nullable<String>.value("payout_method_id")
                 )
             )),
             paymentMethodConfiguration: Nullable<CheckoutSessionPaymentMethodConfiguration>.value(CheckoutSessionPaymentMethodConfiguration(

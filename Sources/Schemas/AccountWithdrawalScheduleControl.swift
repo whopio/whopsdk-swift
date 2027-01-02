@@ -7,6 +7,8 @@ public struct AccountWithdrawalScheduleControl: Codable, Hashable, Sendable {
     public let frequency: AccountWithdrawalScheduleControlFrequency
     /// Next date the automatic withdrawal is scheduled to run, as an ISO 8601 date. `null` for `manual` and `daily`, where no single next date applies.
     public let nextPayoutDate: Nullable<String>
+    /// Payout method ID, prefixed `potk_`, that automatic withdrawals pay out to. `null` without the `payout:destination:read` scope, when no payout method is set, or when it can no longer receive payouts.
+    public let payoutMethodId: Nullable<String>
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -14,11 +16,13 @@ public struct AccountWithdrawalScheduleControl: Codable, Hashable, Sendable {
         day: Nullable<Int>,
         frequency: AccountWithdrawalScheduleControlFrequency,
         nextPayoutDate: Nullable<String>,
+        payoutMethodId: Nullable<String>,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.day = day
         self.frequency = frequency
         self.nextPayoutDate = nextPayoutDate
+        self.payoutMethodId = payoutMethodId
         self.additionalProperties = additionalProperties
     }
 
@@ -27,6 +31,7 @@ public struct AccountWithdrawalScheduleControl: Codable, Hashable, Sendable {
         self.day = try container.decode(Nullable<Int>.self, forKey: .day)
         self.frequency = try container.decode(AccountWithdrawalScheduleControlFrequency.self, forKey: .frequency)
         self.nextPayoutDate = try container.decode(Nullable<String>.self, forKey: .nextPayoutDate)
+        self.payoutMethodId = try container.decode(Nullable<String>.self, forKey: .payoutMethodId)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -36,6 +41,7 @@ public struct AccountWithdrawalScheduleControl: Codable, Hashable, Sendable {
         try container.encode(self.day, forKey: .day)
         try container.encode(self.frequency, forKey: .frequency)
         try container.encode(self.nextPayoutDate, forKey: .nextPayoutDate)
+        try container.encode(self.payoutMethodId, forKey: .payoutMethodId)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -43,5 +49,6 @@ public struct AccountWithdrawalScheduleControl: Codable, Hashable, Sendable {
         case day
         case frequency
         case nextPayoutDate = "next_payout_date"
+        case payoutMethodId = "payout_method_id"
     }
 }
